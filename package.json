@@ -65,14 +65,14 @@
     "subscription:verify": "node --test scripts/tests/subscription-cohort.test.mjs"
   },
   "devDependencies": {
-    "@astrojs/cloudflare": "13.7.0",
+    "@astrojs/cloudflare": "14.4.9",
     "@eslint/js": "^9.0.0",
-    "astro": "6.4.8",
+    "astro": "7.4.13",
     "eslint": "^9.0.0",
     "globals": "^17.14.0",
     "prettier": "^3.6.0",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.0.0",
-    "wrangler": "4.158.0"
+    "typescript-eslint": "^8.74.0",
+    "wrangler": "4.169.1"
   }
 }
