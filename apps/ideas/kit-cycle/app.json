@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Emergency Kit: KitCycle",
+    "slug": "foundry-idea-115",
+    "scheme": "foundry-idea-115",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.streamentry.foundry.idea.i115"
+    },
+    "android": {
+      "edgeToEdgeEnabled": true,
+      "package": "com.streamentry.foundry.idea.i115"
+    },
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}

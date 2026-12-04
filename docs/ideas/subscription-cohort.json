@@ -1,0 +1,753 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "status": "unvalidated hypotheses",
+  "weights": {
+    "demand": 25,
+    "lowCompetition": 20,
+    "willingnessToPay": 15,
+    "retention": 15,
+    "distribution": 15,
+    "economics": 10
+  },
+  "candidates": [
+    {
+      "id": "101",
+      "rank": 1,
+      "slug": "acre-folio",
+      "title": "Septic & Well Log: Acrefolio",
+      "subtitle": "Home service & upkeep dates",
+      "status": "Strong",
+      "query": "septic tank maintenance log",
+      "keywordHypotheses": [
+        "septic tank maintenance log",
+        "home service",
+        "upkeep dates"
+      ],
+      "market": "EPA: >23m US households use private wells and >1 in 5 use septic/decentralized systems (overlap). 10–20m illustrative reachable households implies 0.05–0.10% for 10k payers. [Wells](https://www.epa.gov/privatewells) · [Septic](https://www.epa.gov/septic/about-septic-systems).",
+      "competitors": "[Rural Home](https://apps.apple.com/vn/app/rural-home-systems-tracker/id6782223468), [PumpRemind](https://apps.apple.com/us/app/pumpremind/id6774914149), [SepticCue](https://apps.apple.com/us/app/septiccue-septic-care/id6792508923), [WellKept](https://apps.apple.com/vn/app/wellkept-well-water-tracker/id6792701568).",
+      "job": "Record systems, service dates, contractors and maintenance history",
+      "design": "Property systems passport; land-survey notebook and dated service cards.",
+      "distributionRetentionRisk": "Multi-system history; septic/well contractors, rural owner communities, maintenance-calendar SEO. Risk: multi-year intervals and free Calendar.",
+      "experiment": "100 qualified owners through five communities/contractors; concierge calendar; ≥10% start, ≥20% of completers email, ≥5 paid $19.99 annual preorders/100. Stop <2 after 200.",
+      "releaseBlockers": "Verified system templates, notification scheduling, receipts, PDF handoff. No water safety advice. Overlap septic-maintenance, WattRota.",
+      "reportedScores": {
+        "demand": 5,
+        "lowCompetition": 4.5,
+        "willingnessToPay": 4,
+        "retention": 4.5,
+        "distribution": 4,
+        "economics": 5,
+        "total": 91
+      },
+      "legacyLabScore": 88,
+      "maturity": "offline-research-mvp-unverified",
+      "priceHypothesis": {
+        "monthlyUSD": 1.99,
+        "annualUSD": 19.99,
+        "implemented": false
+      }
+    },
+    {
+      "id": "102",
+      "rank": 2,
+      "slug": "rig-atlas",
+      "title": "RV Maintenance: RigAtlas",
+      "subtitle": "Motorhome service & checklists",
+      "status": "Strong",
+      "query": "RV maintenance schedule",
+      "keywordHypotheses": [
+        "RV maintenance schedule",
+        "motorhome service",
+        "checklists"
+      ],
+      "market": "RVIA 2025: 8.1m US RV households; median 30 use days/year. 10k ≈0.12%. [RVIA](https://www.rvia.org/market-pulse-dashboard).",
+      "competitors": "[RVKeeper](https://apps.apple.com/us/app/rvkeeper-rv-maintenance-app/id6766019916), [Wrench Wise](https://apps.apple.com/us/app/wrench-wise-car-rv-boat/id6760318442), [CampSavvy](https://apps.apple.com/us/app/campsavvy-rv-leveler-trips/id6827559900), [Rigly](https://apps.apple.com/us/app/rv-maintenance-trip-rigly/id6773945621) ($39.99/year), [Coach Garage](https://apps.apple.com/be/app/coach-garage-rv-motorhome/id6822937332) ($19.99 one-time; reported).",
+      "job": "Record component services and source-linked manual references",
+      "design": "Manual-to-maintenance-plan accuracy; road atlas with component and meter cards.",
+      "distributionRetentionRisk": "Calendar, mileage, hours, seasonal and resale history; model-specific SEO, RV repair channels and dealers. Risk: direct competition growing.",
+      "experiment": "Source-verified schedules for 20 models; ≥15% activate; ≥5% pay $1.99/mo or $19.99/year. Stop <2% or dealer/OEM substitute solves job.",
+      "releaseBlockers": "Manual parsing, meter triggers, reminders, seasonal checklists, attachments. Overlap vehicle-service-history.",
+      "reportedScores": {
+        "demand": 5,
+        "lowCompetition": 4,
+        "willingnessToPay": 4.5,
+        "retention": 4.5,
+        "distribution": 4,
+        "economics": 4.5,
+        "total": 89
+      },
+      "legacyLabScore": 93,
+      "maturity": "offline-research-mvp-unverified",
+      "priceHypothesis": {
+        "monthlyUSD": 1.99,
+        "annualUSD": 19.99,
+        "implemented": false
+      }
+    },
+    {
+      "id": "103",
+      "rank": 3,
+      "slug": "hull-ledger",
+      "title": "Boat Maintenance: HullLedger",
+      "subtitle": "Marine service & safety log",
+      "status": "Strong",
+      "query": "boat maintenance log",
+      "keywordHypotheses": [
+        "boat maintenance log",
+        "marine service",
+        "safety log"
+      ],
+      "market": "USCG 2025: 11.63m registered recreational vessels, 10.84m mechanically propelled; 10k <0.1% registrations, not unique owners. [USCG p.83](https://www.uscgboating.org/library/accident-statistics/Recreational-Boating-Statistics-2025.pdf#page=83).",
+      "competitors": "[Boat Care](https://apps.apple.com/us/app/boat-care-fuel-service-log/id6762068154) ($4.99 one-time reported), [BoatMatey](https://apps.apple.com/us/app/boatmatey-boat-maintenance/id6758239609).",
+      "job": "Record vessel service and equipment expiry dates",
+      "design": "Nautical chart and launch-preparation ledger, not safety certification.",
+      "distributionRetentionRisk": "Engine-hour and seasonal upkeep; marinas, marine mechanics, model clubs. Risk: spring commissioning churn.",
+      "experiment": "30 owners via marina/mechanic partners; concierge schedules; ≥6 pay $20/year; stop <3.",
+      "releaseBlockers": "Verified schedules, run-hour triggers, reminders and PDF; no guarantee of seaworthiness.",
+      "reportedScores": {
+        "demand": 5,
+        "lowCompetition": 4,
+        "willingnessToPay": 4.5,
+        "retention": 4.5,
+        "distribution": 3.5,
+        "economics": 4.5,
+        "total": 87
+      },
+      "legacyLabScore": 90,
+      "maturity": "offline-research-mvp-unverified",
+      "priceHypothesis": {
+        "monthlyUSD": 1.99,
+        "annualUSD": 19.99,
+        "implemented": false
+      }
+    },
+    {
+      "id": "104",
+      "rank": 4,
+      "slug": "cert-oak",
+      "title": "IT Cert & CPE Tracker: CertOak",
+      "subtitle": "Renewal dates & learning log",
+      "status": "Strong",
+      "query": "IT certification renewal tracker",
+      "keywordHypotheses": [
+        "IT certification renewal tracker",
+        "renewal dates",
+        "learning log"
+      ],
+      "market": "AWS Jan 2025: 1.05m unique certified people, 1.42m active certifications; multi-vendor denominator unknown. [AWS](https://aws.amazon.com/certification/) · [Policy](https://aws.amazon.com/certification/policies/recertification/) · [June 2026 update](https://aws.amazon.com/blogs/training-and-certification/a-new-way-to-keep-your-aws-certification-current/).",
+      "competitors": "[Renew IT](https://apps.apple.com/us/app/renew-it/id6761226169), [CertifydPro](https://apps.apple.com/us/app/certifydpro/id6751298103) ($2.99/mo or $24.99/year reported), [NotAfter](https://apps.apple.com/sg/app/notafter-cpe-tracker/id6799803769).",
+      "job": "Record certification deadlines, user-entered credits and evidence",
+      "design": "Precision credential-cycle dashboard and evidence ledger.",
+      "distributionRetentionRisk": "Monthly CPE capture; cloud/security communities and credential-specific SEO. Risk: issuer portals and long renewal cycles.",
+      "experiment": "100 multi-certified prospects; ≥10 add ≥2 certifications and ≥5 prepay $20/year; stop/reframe <5.",
+      "releaseBlockers": "Versioned issuer rules, credit mapping, attachments. No compliance certification. Overlap CredRota.",
+      "reportedScores": {
+        "demand": 4.5,
+        "lowCompetition": 4,
+        "willingnessToPay": 4.5,
+        "retention": 4,
+        "distribution": 4.5,
+        "economics": 5,
+        "total": 87
+      },
+      "legacyLabScore": 90,
+      "maturity": "offline-research-mvp-unverified",
+      "priceHypothesis": {
+        "monthlyUSD": 1.99,
+        "annualUSD": 19.99,
+        "implemented": false
+      }
+    },
+    {
+      "id": "105",
+      "rank": 5,
+      "slug": "scale-rota",
+      "title": "Reptile Tracker: ScaleRota",
+      "subtitle": "Feeding, sheds & weight log",
+      "status": "Strong",
+      "query": "reptile feeding tracker",
+      "keywordHypotheses": [
+        "reptile feeding tracker",
+        "feeding, sheds",
+        "weight log"
+      ],
+      "market": "APPA 2025: 6m US reptile households, 10k ≈0.17%; multi-animal subset unknown. [APPA](https://americanpetproducts.org/news/from-bigger-tanks-to-stronger-bonds-fish-reptile-ownership-evolves-in-2025).",
+      "competitors": "[ScaleNote](https://apps.apple.com/us/app/scalenote/id6762964531), [ReptiCare](https://apps.apple.com/us/app/repticare-track-your-reptiles/id6755394469), [Reptile Tracker](https://apps.apple.com/vn/app/reptile-tracker-pets/id6746460491), [Reptile Registry](https://apps.apple.com/us/app/reptile-registry-care-log/id6760258169).",
+      "job": "Log feeding, sheds and enclosure care per animal",
+      "design": "Terrarium roster, rapid per-animal entries, future QR enclosure labels.",
+      "distributionRetentionRisk": "Daily/weekly husbandry; breeders, species forums, care creators. Risk: spreadsheets and specialized breeder tools.",
+      "experiment": "20 keepers with ≥10 animals; ≥50% use ≥3 times/week, ≥25% prepay $20/year. Stop if either fails.",
+      "releaseBlockers": "QR/bulk logs, charts, inventory, breeding, reminders; no veterinary advice. Overlap reptile-feeding-log.",
+      "reportedScores": {
+        "demand": 4.5,
+        "lowCompetition": 3.5,
+        "willingnessToPay": 4,
+        "retention": 5,
+        "distribution": 4.5,
+        "economics": 5,
+        "total": 85
+      },
+      "legacyLabScore": 88,
+      "maturity": "offline-research-mvp-unverified",
+      "priceHypothesis": {
+        "monthlyUSD": 1.99,
+        "annualUSD": 19.99,
+        "implemented": false
+      }
+    },
+    {
+      "id": "106",
+      "rank": 6,
+      "slug": "reef-journal",
+      "title": "Aquarium Log: ReefJournal",
+      "subtitle": "Water tests & tank upkeep",
+      "status": "Strong",
+      "query": "aquarium water parameter log",
+      "keywordHypotheses": [
+        "aquarium water parameter log",
+        "water tests",
+        "tank upkeep"
+      ],
+      "market": "APPA 2025: 10m freshwater and 2m saltwater US households, overlapping; enthusiast subset unknown. [APPA](https://americanpetproducts.org/news/from-bigger-tanks-to-stronger-bonds-fish-reptile-ownership-evolves-in-2025).",
+      "competitors": "[AquaTrack](https://apps.apple.com/us/app/aquatrack-aquarium-tracker/id6757683461), [Aquarium Tracker](https://apps.apple.com/vn/app/aquarium-tracker-water-log/id6836791159).",
+      "job": "Record dated water tests and tank observations",
+      "design": "Tank tiles and scientific numeric-reading timeline.",
+      "distributionRetentionRisk": "Recurring tests and maintenance; reef forums, aquarium stores, test-log templates. Risk: abandoned logging habit and free OEM apps.",
+      "experiment": "50 hobbyists; ≥30% seven-day logging retention, ≥10% annual-prepay intent; require actual payment before promotion.",
+      "releaseBlockers": "Per-tank charts, dosing history and reminders; no dosing or safety advice. Overlap aquarium-water-parameters.",
+      "reportedScores": {
+        "demand": 5,
+        "lowCompetition": 3.5,
+        "willingnessToPay": 4,
+        "retention": 4.5,
+        "distribution": 4,
+        "economics": 4.5,
+        "total": 84
+      },
+      "legacyLabScore": 88,
+      "maturity": "offline-research-mvp-unverified",
+      "priceHypothesis": {
+        "monthlyUSD": 1.99,
+        "annualUSD": 19.99,
+        "implemented": false
+      }
+    },
+    {
+      "id": "107",
+      "rank": 7,
+      "slug": "hoof-day",
+      "title": "Horse Care Log: HoofDay",
+      "subtitle": "Farrier, vet & care dates",
+      "status": "Strong",
+      "query": "horse farrier reminder app",
+      "keywordHypotheses": [
+        "horse farrier reminder app",
+        "farrier, vet",
+        "care dates"
+      ],
+      "market": "APPA 2025: 2m US horse households; 2024: 55% own ≥2 horses. 10k ≈0.5%. [APPA 2025](https://americanpetproducts.org/news/appa-releases-comprehensive-2025-report-on-bird-small-animal-horse-ownership) · [APPA 2024](https://americanpetproducts.org/news/the-american-pet-products-association-appa-releases-2024-bird-small-animal-horse-owner-insight-report).",
+      "competitors": "[EquiSentry](https://apps.apple.com/us/app/equisentry/id6803513588), [Equestrian](https://apps.apple.com/us/app/equestrian-horse-care-log/id6780118469).",
+      "job": "Record farrier visits, care appointments and horse history",
+      "design": "Equestrian notebook and individual care timelines.",
+      "distributionRetentionRisk": "Care cycles; barns, farriers and horse groups. Risk: premium competitors and support.",
+      "experiment": "20 owners; concierge calendar migration; ≥5 pay $20/year; stop <5.",
+      "releaseBlockers": "Per-horse profiles, notifications, export, shared care; no prescribed medical schedule. Overlap horse-farrier-log.",
+      "reportedScores": {
+        "demand": 4,
+        "lowCompetition": 4,
+        "willingnessToPay": 5,
+        "retention": 5,
+        "distribution": 3.5,
+        "economics": 4.5,
+        "total": 84
+      },
+      "legacyLabScore": 85,
+      "maturity": "offline-research-mvp-unverified",
+      "priceHypothesis": {
+        "monthlyUSD": 1.99,
+        "annualUSD": 19.99,
+        "implemented": false
+      }
+    },
+    {
+      "id": "108",
+      "rank": 8,
+      "slug": "volt-care",
+      "title": "E-Bike Service: VoltCare",
+      "subtitle": "Battery & component log",
+      "status": "Strong",
+      "query": "e bike maintenance tracker",
+      "keywordHypotheses": [
+        "e bike maintenance tracker",
+        "battery",
+        "component log"
+      ],
+      "market": "PeopleForBikes estimated nearly 1m US e-bike transactions including DTC/used in 2024, not installed owners. [Source](https://www.peopleforbikes.org/news/e-bike-market-bigger-than-numbers-show).",
+      "competitors": "[E-Bike Maintenance Tracker](https://apps.apple.com/us/app/e-bike-maintenance-tracker/id6780237213), [My E-Bikes](https://apps.apple.com/vn/app/my-e-bikes/id6788622655).",
+      "job": "Record battery cycles and component service dates",
+      "design": "Brand-independent workshop cards; no invented battery-health score.",
+      "distributionRetentionRisk": "Battery/component lifecycle and resale; brand communities and repair dealers. Risk: OEM telemetry and manual friction.",
+      "experiment": "100 commuter owners; ≥15 add bike, ≥5 pay annual; stop <5.",
+      "releaseBlockers": "Telemetry, mileage reminders, trends; no battery diagnostics. Overlap bike-tyre-pressure.",
+      "reportedScores": {
+        "demand": 4,
+        "lowCompetition": 4,
+        "willingnessToPay": 4,
+        "retention": 4.5,
+        "distribution": 4,
+        "economics": 4.5,
+        "total": 82
+      },
+      "legacyLabScore": 83,
+      "maturity": "offline-research-mvp-unverified",
+      "priceHypothesis": {
+        "monthlyUSD": 1.99,
+        "annualUSD": 19.99,
+        "implemented": false
+      }
+    },
+    {
+      "id": "109",
+      "rank": 9,
+      "slug": "trip-docket",
+      "title": "Passport Expiry: TripDocket",
+      "subtitle": "Family visa renewal dates",
+      "status": "Plausible",
+      "query": "family passport expiry tracker",
+      "keywordHypotheses": [
+        "family passport expiry tracker",
+        "family visa renewal dates"
+      ],
+      "market": "Reliable multi-document traveler denominator unavailable.",
+      "competitors": "[FlyID](https://apps.apple.com/vn/app/flyid/id6759621564), [PassportAlert](https://apps.apple.com/us/app/passportalert-visa-expiry/id6782294746).",
+      "job": "Record household expiry dates without passport numbers",
+      "design": "Privacy-first family renewal wallet, no document images or IDs.",
+      "distributionRetentionRisk": "Household deadlines; expat groups, relocation referrals. Risk: low frequency, privacy, free Calendar.",
+      "experiment": "100 qualified travelers; ≥7 annual prepayments; stop <7 or test one-time pricing.",
+      "releaseBlockers": "Opt-in reminders, family sync, sourced rules; no visa eligibility claim. Overlap passport-expiry-family.",
+      "reportedScores": {
+        "demand": 4,
+        "lowCompetition": 4,
+        "willingnessToPay": 4,
+        "retention": 3.5,
+        "distribution": 4,
+        "economics": 5,
+        "total": 80
+      },
+      "legacyLabScore": 77,
+      "maturity": "offline-research-mvp-unverified",
+      "priceHypothesis": {
+        "monthlyUSD": 1.99,
+        "annualUSD": 19.99,
+        "implemented": false
+      }
+    },
+    {
+      "id": "110",
+      "rank": 10,
+      "slug": "feather-log",
+      "title": "Parrot Care Log: FeatherLog",
+      "subtitle": "Bird weight & daily care",
+      "status": "Plausible",
+      "query": "parrot weight tracker",
+      "keywordHypotheses": [
+        "parrot weight tracker",
+        "bird weight",
+        "daily care"
+      ],
+      "market": "APPA 2025: 6m US bird households; parrot enthusiast subset unknown. [APPA](https://americanpetproducts.org/news/appa-releases-comprehensive-2025-report-on-bird-small-animal-horse-ownership).",
+      "competitors": "[Bird Tracker](https://apps.apple.com/us/app/bird-tracker-parrot-care/id6756287689), [ParrotKeeper AI](https://apps.apple.com/us/app/parrotkeeper-ai/id6770866978), [Exotic Bird Care](https://apps.apple.com/id/app/exotic-bird-care/id6760437609).",
+      "job": "Record bird weights and daily observations",
+      "design": "Airy field journal with large weigh-in and bird identity.",
+      "distributionRetentionRisk": "Daily weigh-in and long-lived birds; breeders and bird communities. Risk: casual owners don't log.",
+      "experiment": "100 owners; ≥25% week-one logging retention, ≥5% annual prepayment. Stop if either fails.",
+      "releaseBlockers": "Per-bird chart, vet export and reminders; no diagnostics. Overlap bird-molt-diary.",
+      "reportedScores": {
+        "demand": 4,
+        "lowCompetition": 4,
+        "willingnessToPay": 3.5,
+        "retention": 5,
+        "distribution": 4,
+        "economics": 5,
+        "total": 80
+      },
+      "legacyLabScore": 83,
+      "maturity": "offline-research-mvp-unverified",
+      "priceHypothesis": {
+        "monthlyUSD": 1.99,
+        "annualUSD": 19.99,
+        "implemented": false
+      }
+    },
+    {
+      "id": "111",
+      "rank": 11,
+      "slug": "cred-rota",
+      "title": "License & CE Tracker: CredRota",
+      "subtitle": "Professional renewal records",
+      "status": "Plausible",
+      "query": "professional license renewal tracker",
+      "keywordHypotheses": [
+        "professional license renewal tracker",
+        "professional renewal records"
+      ],
+      "market": "Large structural demand; no deduplicated denominator; jurisdiction-specific rules.",
+      "competitors": "Direct competitor audit incomplete; issuer portals, spreadsheets and CertOak are substitutes.",
+      "job": "Record user-supplied deadlines and continuing-education evidence",
+      "design": "Professional register; explicit authority and deadline columns.",
+      "distributionRetentionRisk": "Continuing education and renewals; one association or professional community. Risk: rules burden and legal liability.",
+      "experiment": "One profession, 100 qualified prospects; ≥10 annual prepayments. Stop <10.",
+      "releaseBlockers": "Verified profession-specific rules and reminders; no legal compliance certification. Overlap CertOak.",
+      "reportedScores": {
+        "demand": 5,
+        "lowCompetition": 3,
+        "willingnessToPay": 4.5,
+        "retention": 4,
+        "distribution": 3.5,
+        "economics": 5,
+        "total": 79
+      },
+      "legacyLabScore": 87,
+      "maturity": "offline-research-mvp-unverified",
+      "priceHypothesis": {
+        "monthlyUSD": 1.99,
+        "annualUSD": 19.99,
+        "implemented": false
+      }
+    },
+    {
+      "id": "112",
+      "rank": 12,
+      "slug": "hen-tally",
+      "title": "Chicken Egg Tracker: HenTally",
+      "subtitle": "Flock counts & daily egg log",
+      "status": "Plausible",
+      "query": "chicken egg tracker",
+      "keywordHypotheses": [
+        "chicken egg tracker",
+        "flock counts",
+        "daily egg log"
+      ],
+      "market": "Reliable English-speaking backyard-chicken household denominator unavailable.",
+      "competitors": "[EggBasket](https://apps.apple.com/vn/app/eggbasket-chicken-egg-tracker/id6795516977), [FlockFriend](https://apps.apple.com/us/app/flockfriend-backyard-chickens/id6745474579).",
+      "job": "Record daily egg counts and optional expense notes",
+      "design": "Morning tally board; big count and future weekly egg strip.",
+      "distributionRetentionRisk": "Daily counts and feed economics; homestead groups and cost-per-dozen templates. Risk: free/lifetime options.",
+      "experiment": "100 flock owners; ≥40% week-one retention and ≥7% paid intent; require actual payment to promote.",
+      "releaseBlockers": "Per-flock aggregation, cost-per-egg, feed inventory and share cards. Overlap chicken-egg-tally.",
+      "reportedScores": {
+        "demand": 3.5,
+        "lowCompetition": 4,
+        "willingnessToPay": 3.5,
+        "retention": 5,
+        "distribution": 4.5,
+        "economics": 5,
+        "total": 78
+      },
+      "legacyLabScore": 83,
+      "maturity": "offline-research-mvp-unverified",
+      "priceHypothesis": {
+        "monthlyUSD": 1.99,
+        "annualUSD": 19.99,
+        "implemented": false
+      }
+    },
+    {
+      "id": "113",
+      "rank": 13,
+      "slug": "hutch-diary",
+      "title": "Rabbit & Guinea Pig: HutchLog",
+      "subtitle": "Small pet weight & care",
+      "status": "Plausible",
+      "query": "guinea pig care tracker",
+      "keywordHypotheses": [
+        "guinea pig care tracker",
+        "small pet weight",
+        "care"
+      ],
+      "market": "APPA 2025: 6m small-animal US households; rabbit/guinea-pig subset unknown. [APPA](https://americanpetproducts.org/news/appa-releases-comprehensive-2025-report-on-bird-small-animal-horse-ownership).",
+      "competitors": "[Wheeky](https://apps.apple.com/vg/app/wheeky-piggy-planner/id6804232574).",
+      "job": "Record small-pet weight and daily care",
+      "design": "Animal-centered companion cards and weight-first entry.",
+      "distributionRetentionRisk": "Regular care; rescues and species groups. Risk: free generic reminders.",
+      "experiment": "100 engaged multi-pet owners; ≥5 annual prepayments; stop <5.",
+      "releaseBlockers": "Species-specific workflows, charts, handoff; no clinical advice. Overlap pet-weight-record.",
+      "reportedScores": {
+        "demand": 4,
+        "lowCompetition": 4,
+        "willingnessToPay": 3.5,
+        "retention": 5,
+        "distribution": 3.5,
+        "economics": 5,
+        "total": 78
+      },
+      "legacyLabScore": 83,
+      "maturity": "offline-research-mvp-unverified",
+      "priceHypothesis": {
+        "monthlyUSD": 1.99,
+        "annualUSD": 19.99,
+        "implemented": false
+      }
+    },
+    {
+      "id": "114",
+      "rank": 14,
+      "slug": "fix-folio",
+      "title": "Appliance Warranty: FixFolio",
+      "subtitle": "Repair records & expiry dates",
+      "status": "Plausible",
+      "query": "appliance warranty tracker",
+      "keywordHypotheses": [
+        "appliance warranty tracker",
+        "repair records",
+        "expiry dates"
+      ],
+      "market": "Large homeowner TAM, paid intent unproven.",
+      "competitors": "[Homi](https://apps.apple.com/vn/app/homi-warranty-tracker/id6808879019), [ApplianceIQ](https://apps.apple.com/vn/app/applianceiq-home-tracker/id6764036961), [Nestory](https://apps.apple.com/vn/app/nestory-warranty-tracker/id6826665963).",
+      "job": "Record appliance model, repair history and warranty dates",
+      "design": "Home archive with labels and evidence-first cards.",
+      "distributionRetentionRisk": "Long-lived records and infrequent repairs; repair stores and model SEO. Risk: free apps, receipts and Calendar.",
+      "experiment": "100 owners add ≥3 appliances; ≥5% annual prepayment; stop <5% or consolidate.",
+      "releaseBlockers": "Label OCR, official recall data, attachments, notifications. No automatic recall monitoring. Overlap warranty-tracker/appliance-maintenance.",
+      "reportedScores": {
+        "demand": 5,
+        "lowCompetition": 3,
+        "willingnessToPay": 3,
+        "retention": 4,
+        "distribution": 4,
+        "economics": 4.5,
+        "total": 77
+      },
+      "legacyLabScore": 80,
+      "maturity": "offline-research-mvp-unverified",
+      "priceHypothesis": {
+        "monthlyUSD": 1.99,
+        "annualUSD": 19.99,
+        "implemented": false
+      }
+    },
+    {
+      "id": "115",
+      "rank": 15,
+      "slug": "kit-cycle",
+      "title": "Emergency Kit: KitCycle",
+      "subtitle": "Supply inventory & expiry",
+      "status": "Plausible",
+      "query": "emergency kit expiry tracker",
+      "keywordHypotheses": [
+        "emergency kit expiry tracker",
+        "supply inventory",
+        "expiry"
+      ],
+      "market": "Recurring willingness-to-pay and eligible denominator unknown.",
+      "competitors": "[Burrow](https://apps.apple.com/vn/app/burrow-supply-expiry-tracker/id6744749251), [Abrigo](https://apps.apple.com/vn/app/abrigo-emergency-kit-go-bag/id6833717512), [Kigen](https://apps.apple.com/vn/app/kigen-expiry-date-tracker/id6804410878).",
+      "job": "Record kit quantities, expiration and review dates",
+      "design": "Inventory crate view, earliest expiry first, neutral language.",
+      "distributionRetentionRisk": "Quarterly rotation; preparedness groups and retailers. Risk: one-time checklist sufficient.",
+      "experiment": "100 prospects; ≥30% quarterly-review intent, ≥5% annual prepayment; stop <5%.",
+      "releaseBlockers": "Batch rotation, barcode, sourced quantities and reminders; no readiness guarantee.",
+      "reportedScores": {
+        "demand": 4,
+        "lowCompetition": 4,
+        "willingnessToPay": 3,
+        "retention": 4,
+        "distribution": 4,
+        "economics": 5,
+        "total": 76
+      },
+      "legacyLabScore": 75,
+      "maturity": "offline-research-mvp-unverified",
+      "priceHypothesis": {
+        "monthlyUSD": 1.99,
+        "annualUSD": 19.99,
+        "implemented": false
+      }
+    },
+    {
+      "id": "116",
+      "rank": 16,
+      "slug": "day-tally",
+      "title": "Schengen Trip Log: DayTally",
+      "subtitle": "Travel dates & stay history",
+      "status": "Speculative",
+      "query": "Schengen 90 180 day calculator",
+      "keywordHypotheses": [
+        "Schengen 90 180 day calculator",
+        "travel dates",
+        "stay history"
+      ],
+      "market": "Eligible recurring audience unknown; competitors have family planners. [Official EU calculator](https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/border-crossing/short-stay-visa-calculator_en).",
+      "competitors": "[Schengen Calculator](https://apps.apple.com/vn/app/schengen-calculator-90-days/id6838074223), [Schengen 90-180](https://apps.apple.com/vn/app/schengen-calculator-90-180/id6758725983), [Visa Tracker](https://apps.apple.com/us/app/schengen-visa-tracker/id6758756990).",
+      "job": "Calculate inclusive days for one recorded trip and keep stay history",
+      "design": "Passport-free trip timeline; single-trip arithmetic only.",
+      "distributionRetentionRisk": "Travel planning; nomad/second-home groups and SEO. Risk: churn, competition, legal nuance.",
+      "experiment": "100 travelers with ≥3 Schengen trips/year; ≥10% annual payments; stop <10%.",
+      "releaseBlockers": "Rolling 180-day union, future plans, exceptions, official validation. NOT a visa eligibility calculator. Overlap TripDocket.",
+      "reportedScores": {
+        "demand": 4,
+        "lowCompetition": 3,
+        "willingnessToPay": 4.5,
+        "retention": 2.5,
+        "distribution": 4.5,
+        "economics": 5,
+        "total": 75
+      },
+      "legacyLabScore": 79,
+      "maturity": "offline-research-mvp-unverified",
+      "priceHypothesis": {
+        "monthlyUSD": 1.99,
+        "annualUSD": 19.99,
+        "implemented": false
+      }
+    },
+    {
+      "id": "117",
+      "rank": 17,
+      "slug": "spool-tally",
+      "title": "3D Print Filament: SpoolTally",
+      "subtitle": "Spool inventory & print notes",
+      "status": "Speculative",
+      "query": "3D printer filament inventory",
+      "keywordHypotheses": [
+        "3D printer filament inventory",
+        "spool inventory",
+        "print notes"
+      ],
+      "market": "Active English-speaking printer owners denominator unavailable.",
+      "competitors": "[Gyroid](https://apps.apple.com/us/app/gyroid-3d-print-tracker/id6805195681).",
+      "job": "Track spool grams remaining and reorder thresholds",
+      "design": "Physical spool shelf, color and weight labels.",
+      "distributionRetentionRisk": "Material usage and replenishment; print-farm creators and slicer communities. Risk: free/self-hosted tools.",
+      "experiment": "Owners with ≥3 printers; ≥20% week-one retention and ≥10% annual payments; stop if either fails.",
+      "releaseBlockers": "Printer maintenance, integrations, cost and QR; no hardware control. Overlap craft-supply-reorder.",
+      "reportedScores": {
+        "demand": 3,
+        "lowCompetition": 3.5,
+        "willingnessToPay": 4,
+        "retention": 4.5,
+        "distribution": 4.5,
+        "economics": 4.5,
+        "total": 74
+      },
+      "legacyLabScore": 78,
+      "maturity": "offline-research-mvp-unverified",
+      "priceHypothesis": {
+        "monthlyUSD": 1.99,
+        "annualUSD": 19.99,
+        "implemented": false
+      }
+    },
+    {
+      "id": "118",
+      "rank": 18,
+      "slug": "camp-window",
+      "title": "Campsite Watch: CampWindow",
+      "subtitle": "Booking dates & watchlist",
+      "status": "Speculative",
+      "query": "campsite cancellation alerts",
+      "keywordHypotheses": [
+        "campsite cancellation alerts",
+        "booking dates",
+        "watchlist"
+      ],
+      "market": "Reported competitor: $4.99/mo one alert, $9.99/mo unlimited. No reliable market denominator.",
+      "competitors": "[Campsite Reservation Alert](https://apps.apple.com/vn/app/campsite-reservation-alert/id6788990076).",
+      "job": "Maintain a manual booking watchlist and next check dates",
+      "design": "Trip board with manual observations; no live data.",
+      "distributionRetentionRisk": "Seasonal booking; campground SEO and lawful partnerships. Risk: polling/anti-bot costs, source restrictions and churn.",
+      "experiment": "Prove permitted stable API and sustainable costs; 100 qualified prospects, ≥5 real annual commitments; stop without legal data access.",
+      "releaseBlockers": "Automatic monitoring, push alerts and source integrations absent; no scraping workaround. Manual watchlist only.",
+      "reportedScores": {
+        "demand": 4.5,
+        "lowCompetition": 2,
+        "willingnessToPay": 5,
+        "retention": 2,
+        "distribution": 4,
+        "economics": 2.5,
+        "total": 68
+      },
+      "legacyLabScore": 73,
+      "maturity": "offline-research-mvp-unverified",
+      "priceHypothesis": {
+        "monthlyUSD": 1.99,
+        "annualUSD": 19.99,
+        "implemented": false
+      }
+    },
+    {
+      "id": "119",
+      "rank": 19,
+      "slug": "bell-inbox",
+      "title": "School Calendar: BellInbox",
+      "subtitle": "Parent dates & school tasks",
+      "status": "Speculative",
+      "query": "school calendar organizer for parents",
+      "keywordHypotheses": [
+        "school calendar organizer for parents",
+        "parent dates",
+        "school tasks"
+      ],
+      "market": "Exact-job WTP and reachable audience not established.",
+      "competitors": "School portals, Gmail, Calendar and AI assistants; named direct competitor audit incomplete.",
+      "job": "Manually turn messages into dated action items",
+      "design": "Tomorrow-first family noticeboard, large check-off controls.",
+      "distributionRetentionRisk": "Recurring term-time school communications; parent groups and templates. Risk: privacy, extraction errors, strong substitutes.",
+      "experiment": "20 families over four weeks; ≥50% weekly retention and ≥5 annual paid commitments; kill if forwarding drops after week two.",
+      "releaseBlockers": "Email/PDF extraction, calendar sync, review confidence and sharing absent; no mailbox access. Overlap school-paperwork.",
+      "reportedScores": {
+        "demand": 5,
+        "lowCompetition": 3,
+        "willingnessToPay": 3.5,
+        "retention": 4,
+        "distribution": 3,
+        "economics": 2.5,
+        "total": 68
+      },
+      "legacyLabScore": 78,
+      "maturity": "offline-research-mvp-unverified",
+      "priceHypothesis": {
+        "monthlyUSD": 1.99,
+        "annualUSD": 19.99,
+        "implemented": false
+      }
+    },
+    {
+      "id": "120",
+      "rank": 20,
+      "slug": "watt-rota",
+      "title": "Generator Log: WattRota",
+      "subtitle": "Run hours & service dates",
+      "status": "Speculative",
+      "query": "generator maintenance log",
+      "keywordHypotheses": [
+        "generator maintenance log",
+        "run hours",
+        "service dates"
+      ],
+      "market": "Standalone market unknown; probably rural-home feature.",
+      "competitors": "[Rural Home](https://apps.apple.com/vn/app/rural-home-systems-tracker/id6782223468), [PumpRemind](https://apps.apple.com/us/app/pumpremind/id6774914149).",
+      "job": "Record meter readings and service dates",
+      "design": "Workshop meter and service ledger, not readiness certification.",
+      "distributionRetentionRisk": "Run hours and seasonal care; generator dealers, model SEO. Risk: too narrow and bundled.",
+      "experiment": "100 owners through dealer; ≥5 annual payments and distinct dealer channel; otherwise fold into Acrefolio.",
+      "releaseBlockers": "Verified manual intervals, meter reminders; no control or safety-readiness guarantee. Overlap Acrefolio.",
+      "reportedScores": {
+        "demand": 3,
+        "lowCompetition": 4,
+        "willingnessToPay": 3,
+        "retention": 3.5,
+        "distribution": 3,
+        "economics": 5,
+        "total": 68
+      },
+      "legacyLabScore": 67,
+      "maturity": "offline-research-mvp-unverified",
+      "priceHypothesis": {
+        "monthlyUSD": 1.99,
+        "annualUSD": 19.99,
+        "implemented": false
+      }
+    }
+  ]
+}

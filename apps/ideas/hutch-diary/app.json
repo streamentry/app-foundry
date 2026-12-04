@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Rabbit & Guinea Pig: HutchLog",
+    "slug": "foundry-idea-113",
+    "scheme": "foundry-idea-113",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.streamentry.foundry.idea.i113"
+    },
+    "android": {
+      "edgeToEdgeEnabled": true,
+      "package": "com.streamentry.foundry.idea.i113"
+    },
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}

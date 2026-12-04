@@ -1,0 +1,23 @@
+{
+  "status": "draft-unverified-do-not-publish",
+  "locale": "en-US",
+  "title": "Chicken Egg Tracker: HenTally",
+  "subtitle": "Flock counts & daily egg log",
+  "primaryQuery": "chicken egg tracker",
+  "keywordHypotheses": [
+    "chicken egg tracker",
+    "flock counts",
+    "daily egg log"
+  ],
+  "googlePlayShortDescription": "Record daily egg counts and optional expense notes",
+  "seoTitle": "Chicken Egg Tracker: HenTally | Flock counts & daily egg log",
+  "seoSlug": "hen-tally",
+  "seoDescription": "Record daily egg counts and optional expense notes",
+  "descriptionDraft": "Record daily egg counts and optional expense notes. Create, edit and export local records. Private, local records. No account required. Research prototype.",
+  "priceHypothesis": {
+    "monthlyUSD": 1.99,
+    "annualUSD": 19.99,
+    "implemented": false
+  },
+  "releaseGate": "Live keyword, competitor, naming and trademark audit; original screenshots/design, accurate claims, privacy, billing, device QA and human approval."
+}

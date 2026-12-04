@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Septic & Well Log: Acrefolio",
+    "slug": "foundry-idea-101",
+    "scheme": "foundry-idea-101",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.streamentry.foundry.idea.i101"
+    },
+    "android": {
+      "edgeToEdgeEnabled": true,
+      "package": "com.streamentry.foundry.idea.i101"
+    },
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}

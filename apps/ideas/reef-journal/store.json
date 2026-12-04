@@ -1,0 +1,23 @@
+{
+  "status": "draft-unverified-do-not-publish",
+  "locale": "en-US",
+  "title": "Aquarium Log: ReefJournal",
+  "subtitle": "Water tests & tank upkeep",
+  "primaryQuery": "aquarium water parameter log",
+  "keywordHypotheses": [
+    "aquarium water parameter log",
+    "water tests",
+    "tank upkeep"
+  ],
+  "googlePlayShortDescription": "Record dated water tests and tank observations",
+  "seoTitle": "Aquarium Log: ReefJournal | Water tests & tank upkeep",
+  "seoSlug": "reef-journal",
+  "seoDescription": "Record dated water tests and tank observations",
+  "descriptionDraft": "Record dated water tests and tank observations. Create, edit and export local records. Private, local records. No account required. Research prototype.",
+  "priceHypothesis": {
+    "monthlyUSD": 1.99,
+    "annualUSD": 19.99,
+    "implemented": false
+  },
+  "releaseGate": "Live keyword, competitor, naming and trademark audit; original screenshots/design, accurate claims, privacy, billing, device QA and human approval."
+}

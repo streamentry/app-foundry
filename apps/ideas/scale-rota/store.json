@@ -1,0 +1,23 @@
+{
+  "status": "draft-unverified-do-not-publish",
+  "locale": "en-US",
+  "title": "Reptile Tracker: ScaleRota",
+  "subtitle": "Feeding, sheds & weight log",
+  "primaryQuery": "reptile feeding tracker",
+  "keywordHypotheses": [
+    "reptile feeding tracker",
+    "feeding, sheds",
+    "weight log"
+  ],
+  "googlePlayShortDescription": "Log feeding, sheds and enclosure care per animal",
+  "seoTitle": "Reptile Tracker: ScaleRota | Feeding, sheds & weight log",
+  "seoSlug": "scale-rota",
+  "seoDescription": "Log feeding, sheds and enclosure care per animal",
+  "descriptionDraft": "Log feeding, sheds and enclosure care per animal. Create, edit and export local records. Private, local records. No account required. Research prototype.",
+  "priceHypothesis": {
+    "monthlyUSD": 1.99,
+    "annualUSD": 19.99,
+    "implemented": false
+  },
+  "releaseGate": "Live keyword, competitor, naming and trademark audit; original screenshots/design, accurate claims, privacy, billing, device QA and human approval."
+}

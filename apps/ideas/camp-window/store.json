@@ -1,0 +1,23 @@
+{
+  "status": "draft-unverified-do-not-publish",
+  "locale": "en-US",
+  "title": "Campsite Watch: CampWindow",
+  "subtitle": "Booking dates & watchlist",
+  "primaryQuery": "campsite cancellation alerts",
+  "keywordHypotheses": [
+    "campsite cancellation alerts",
+    "booking dates",
+    "watchlist"
+  ],
+  "googlePlayShortDescription": "Maintain a manual booking watchlist and next check dates",
+  "seoTitle": "Campsite Watch: CampWindow | Booking dates & watchlist",
+  "seoSlug": "camp-window",
+  "seoDescription": "Maintain a manual booking watchlist and next check dates",
+  "descriptionDraft": "Maintain a manual booking watchlist and next check dates. Create, edit and export local records. Manual watchlist; no live availability or alerts. No account required. Research prototype.",
+  "priceHypothesis": {
+    "monthlyUSD": 1.99,
+    "annualUSD": 19.99,
+    "implemented": false
+  },
+  "releaseGate": "Live keyword, competitor, naming and trademark audit; original screenshots/design, accurate claims, privacy, billing, device QA and human approval."
+}

@@ -1,0 +1,23 @@
+{
+  "status": "draft-unverified-do-not-publish",
+  "locale": "en-US",
+  "title": "IT Cert & CPE Tracker: CertOak",
+  "subtitle": "Renewal dates & learning log",
+  "primaryQuery": "IT certification renewal tracker",
+  "keywordHypotheses": [
+    "IT certification renewal tracker",
+    "renewal dates",
+    "learning log"
+  ],
+  "googlePlayShortDescription": "Record certification deadlines, user-entered credits and evidence",
+  "seoTitle": "IT Cert & CPE Tracker: CertOak | Renewal dates & learning log",
+  "seoSlug": "cert-oak",
+  "seoDescription": "Record certification deadlines, user-entered credits and evidence",
+  "descriptionDraft": "Record certification deadlines, user-entered credits and evidence. Create, edit and export local records. Private, local records. No account required. Research prototype.",
+  "priceHypothesis": {
+    "monthlyUSD": 1.99,
+    "annualUSD": 19.99,
+    "implemented": false
+  },
+  "releaseGate": "Live keyword, competitor, naming and trademark audit; original screenshots/design, accurate claims, privacy, billing, device QA and human approval."
+}

@@ -1,4 +1,4 @@
-/** Exactly 100 explicit job-specific prototypes, derived from docs/ideas/ideas.json (2026-11-14).
+/** 120 explicit job-specific prototypes, derived from docs/ideas/ideas.json (2026-11-14).
  *  Not verified demand, not a license to mass-publish. */
 import type { IdeaSpec } from './types';
 export const ideaSpecs: readonly IdeaSpec[] = [
@@ -4393,6 +4393,1366 @@ export const ideaSpecs: readonly IdeaSpec[] = [
     "rule": "reorder",
     "cta": "Track material",
     "layout": "board"
+  },
+  {
+    "id": "101",
+    "slug": "acre-folio",
+    "name": "Septic & Well Log: Acrefolio",
+    "category": "Home & property",
+    "icp": "Rural homeowners with private utility systems",
+    "job": "Record systems, service dates, contractors and maintenance history",
+    "query": "septic tank maintenance log",
+    "ratings": {
+      "intent": 5,
+      "pay": 4,
+      "repeat": 5,
+      "fast": 4,
+      "safe": 4
+    },
+    "score": 88,
+    "flow": "timeline",
+    "fields": [
+      {
+        "key": "asset",
+        "type": "text",
+        "label": "System or location",
+        "required": true
+      },
+      {
+        "key": "due",
+        "type": "date",
+        "label": "Next due date",
+        "required": true
+      },
+      {
+        "key": "system",
+        "type": "choice",
+        "label": "System type",
+        "required": true,
+        "options": [
+          "Septic",
+          "Private well",
+          "Propane",
+          "Generator",
+          "Sump pump",
+          "Water softener",
+          "Other"
+        ]
+      },
+      {
+        "key": "last",
+        "type": "date",
+        "label": "Last service date",
+        "required": true
+      },
+      {
+        "key": "contractor",
+        "type": "text",
+        "label": "Contractor",
+        "required": false
+      },
+      {
+        "key": "cost",
+        "type": "number",
+        "label": "Cost (your currency)",
+        "required": false
+      },
+      {
+        "key": "source",
+        "type": "notes",
+        "label": "Manual or service reference",
+        "required": false
+      }
+    ],
+    "rule": "none",
+    "cta": "Add system service",
+    "layout": "paper"
+  },
+  {
+    "id": "102",
+    "slug": "rig-atlas",
+    "name": "RV Maintenance: RigAtlas",
+    "category": "Travel & vehicle",
+    "icp": "RV and travel trailer owners",
+    "job": "Record component services and source-linked manual references",
+    "query": "RV maintenance schedule",
+    "ratings": {
+      "intent": 5,
+      "pay": 5,
+      "repeat": 5,
+      "fast": 4,
+      "safe": 4
+    },
+    "score": 93,
+    "flow": "timeline",
+    "fields": [
+      {
+        "key": "component",
+        "type": "text",
+        "label": "RV component or job",
+        "required": true
+      },
+      {
+        "key": "due",
+        "type": "date",
+        "label": "Next due date",
+        "required": true
+      },
+      {
+        "key": "system",
+        "type": "choice",
+        "label": "Component",
+        "required": true,
+        "options": [
+          "Chassis",
+          "Roof",
+          "Generator",
+          "Plumbing",
+          "HVAC",
+          "Battery",
+          "Tires",
+          "Other"
+        ]
+      },
+      {
+        "key": "model",
+        "type": "text",
+        "label": "Year / make / model",
+        "required": true
+      },
+      {
+        "key": "hours",
+        "type": "number",
+        "label": "Meter hours",
+        "required": false
+      },
+      {
+        "key": "mileage",
+        "type": "number",
+        "label": "Odometer (your units)",
+        "required": false
+      },
+      {
+        "key": "last",
+        "type": "date",
+        "label": "Last serviced",
+        "required": true
+      },
+      {
+        "key": "source",
+        "type": "notes",
+        "label": "Manual page and notes",
+        "required": false
+      }
+    ],
+    "rule": "none",
+    "cta": "Add RV service",
+    "layout": "ledger"
+  },
+  {
+    "id": "103",
+    "slug": "hull-ledger",
+    "name": "Boat Maintenance: HullLedger",
+    "category": "Travel & vehicle",
+    "icp": "Recreational boat and yacht owners",
+    "job": "Record vessel service and equipment expiry dates",
+    "query": "boat maintenance log",
+    "ratings": {
+      "intent": 5,
+      "pay": 5,
+      "repeat": 5,
+      "fast": 4,
+      "safe": 3
+    },
+    "score": 90,
+    "flow": "timeline",
+    "fields": [
+      {
+        "key": "task",
+        "type": "text",
+        "label": "Vessel or equipment task",
+        "required": true
+      },
+      {
+        "key": "due",
+        "type": "date",
+        "label": "Next due date",
+        "required": true
+      },
+      {
+        "key": "system",
+        "type": "choice",
+        "label": "Category",
+        "required": true,
+        "options": [
+          "Engine",
+          "Hull",
+          "Rigging",
+          "Battery",
+          "Registration",
+          "Safety gear",
+          "Seasonal",
+          "Other"
+        ]
+      },
+      {
+        "key": "vessel",
+        "type": "text",
+        "label": "Vessel / engine model",
+        "required": true
+      },
+      {
+        "key": "hours",
+        "type": "number",
+        "label": "Engine hours",
+        "required": false
+      },
+      {
+        "key": "last",
+        "type": "date",
+        "label": "Last checked",
+        "required": true
+      },
+      {
+        "key": "source",
+        "type": "notes",
+        "label": "Manual or inspection reference",
+        "required": false
+      }
+    ],
+    "rule": "none",
+    "cta": "Add vessel check",
+    "layout": "board"
+  },
+  {
+    "id": "104",
+    "slug": "cert-oak",
+    "name": "IT Cert & CPE Tracker: CertOak",
+    "category": "Work & field operations",
+    "icp": "Multi-certified cloud and security professionals",
+    "job": "Record certification deadlines, user-entered credits and evidence",
+    "query": "IT certification renewal tracker",
+    "ratings": {
+      "intent": 5,
+      "pay": 5,
+      "repeat": 4,
+      "fast": 4,
+      "safe": 4
+    },
+    "score": 90,
+    "flow": "timeline",
+    "fields": [
+      {
+        "key": "credential",
+        "type": "text",
+        "label": "Certification",
+        "required": true
+      },
+      {
+        "key": "due",
+        "type": "date",
+        "label": "Renewal deadline",
+        "required": true
+      },
+      {
+        "key": "issuer",
+        "type": "text",
+        "label": "Issuer",
+        "required": true
+      },
+      {
+        "key": "target",
+        "type": "number",
+        "label": "Credits required (entered)",
+        "required": true
+      },
+      {
+        "key": "amount",
+        "type": "number",
+        "label": "Credits earned (entered)",
+        "required": true
+      },
+      {
+        "key": "reference",
+        "type": "text",
+        "label": "Evidence reference",
+        "required": false
+      },
+      {
+        "key": "source",
+        "type": "notes",
+        "label": "Official rules or URL",
+        "required": false
+      }
+    ],
+    "rule": "none",
+    "cta": "Add certification",
+    "layout": "ledger"
+  },
+  {
+    "id": "105",
+    "slug": "scale-rota",
+    "name": "Reptile Tracker: ScaleRota",
+    "category": "Pets & animals",
+    "icp": "Multi-reptile keepers and breeders",
+    "job": "Log feeding, sheds and enclosure care per animal",
+    "query": "reptile feeding tracker",
+    "ratings": {
+      "intent": 5,
+      "pay": 4,
+      "repeat": 5,
+      "fast": 4,
+      "safe": 4
+    },
+    "score": 88,
+    "flow": "journal",
+    "fields": [
+      {
+        "key": "animal",
+        "type": "text",
+        "label": "Reptile / enclosure",
+        "required": true
+      },
+      {
+        "key": "date",
+        "type": "date",
+        "label": "Care date",
+        "required": true
+      },
+      {
+        "key": "event",
+        "type": "choice",
+        "label": "Care event",
+        "required": true,
+        "options": [
+          "Feeding",
+          "Shed",
+          "Weight",
+          "Cleaning",
+          "UVB replaced",
+          "Observation"
+        ]
+      },
+      {
+        "key": "weight",
+        "type": "number",
+        "label": "Weight (g)",
+        "required": false
+      },
+      {
+        "key": "food",
+        "type": "text",
+        "label": "Food or feeder",
+        "required": false
+      },
+      {
+        "key": "note",
+        "type": "notes",
+        "label": "Observation",
+        "required": false
+      }
+    ],
+    "rule": "none",
+    "cta": "Log reptile care",
+    "layout": "shelf"
+  },
+  {
+    "id": "106",
+    "slug": "reef-journal",
+    "name": "Aquarium Log: ReefJournal",
+    "category": "Pets & animals",
+    "icp": "Reef and planted-tank enthusiasts",
+    "job": "Record dated water tests and tank observations",
+    "query": "aquarium water parameter log",
+    "ratings": {
+      "intent": 5,
+      "pay": 4,
+      "repeat": 5,
+      "fast": 4,
+      "safe": 4
+    },
+    "score": 88,
+    "flow": "measure",
+    "fields": [
+      {
+        "key": "tank",
+        "type": "text",
+        "label": "Tank name",
+        "required": true
+      },
+      {
+        "key": "date",
+        "type": "date",
+        "label": "Test date",
+        "required": true
+      },
+      {
+        "key": "ph",
+        "type": "number",
+        "label": "pH",
+        "required": true
+      },
+      {
+        "key": "temperature",
+        "type": "number",
+        "label": "Temperature (°C)",
+        "required": false
+      },
+      {
+        "key": "ammonia",
+        "type": "number",
+        "label": "Ammonia (ppm)",
+        "required": false
+      },
+      {
+        "key": "nitrite",
+        "type": "number",
+        "label": "Nitrite (ppm)",
+        "required": false
+      },
+      {
+        "key": "nitrate",
+        "type": "number",
+        "label": "Nitrate (ppm)",
+        "required": false
+      },
+      {
+        "key": "salinity",
+        "type": "number",
+        "label": "Salinity (ppt)",
+        "required": false
+      },
+      {
+        "key": "note",
+        "type": "notes",
+        "label": "Water change or test notes",
+        "required": false
+      }
+    ],
+    "rule": "none",
+    "cta": "Log water test",
+    "layout": "tiles"
+  },
+  {
+    "id": "107",
+    "slug": "hoof-day",
+    "name": "Horse Care Log: HoofDay",
+    "category": "Pets & animals",
+    "icp": "Private owners with one to five horses",
+    "job": "Record farrier visits, care appointments and horse history",
+    "query": "horse farrier reminder app",
+    "ratings": {
+      "intent": 4,
+      "pay": 5,
+      "repeat": 5,
+      "fast": 4,
+      "safe": 3
+    },
+    "score": 85,
+    "flow": "timeline",
+    "fields": [
+      {
+        "key": "horse",
+        "type": "text",
+        "label": "Horse name",
+        "required": true
+      },
+      {
+        "key": "due",
+        "type": "date",
+        "label": "Next care date",
+        "required": true
+      },
+      {
+        "key": "event",
+        "type": "choice",
+        "label": "Care type",
+        "required": true,
+        "options": [
+          "Farrier",
+          "Dental",
+          "Vet",
+          "Vaccination",
+          "Feed review",
+          "Document",
+          "Other"
+        ]
+      },
+      {
+        "key": "last",
+        "type": "date",
+        "label": "Last visit",
+        "required": true
+      },
+      {
+        "key": "provider",
+        "type": "text",
+        "label": "Provider",
+        "required": false
+      },
+      {
+        "key": "note",
+        "type": "notes",
+        "label": "Owner or vet instructions",
+        "required": false
+      }
+    ],
+    "rule": "none",
+    "cta": "Add horse care date",
+    "layout": "paper"
+  },
+  {
+    "id": "108",
+    "slug": "volt-care",
+    "name": "E-Bike Service: VoltCare",
+    "category": "Travel & vehicle",
+    "icp": "Daily e-bike commuters and multi-brand owners",
+    "job": "Record battery cycles and component service dates",
+    "query": "e bike maintenance tracker",
+    "ratings": {
+      "intent": 4,
+      "pay": 4,
+      "repeat": 5,
+      "fast": 4,
+      "safe": 4
+    },
+    "score": 83,
+    "flow": "timeline",
+    "fields": [
+      {
+        "key": "bike",
+        "type": "text",
+        "label": "Bike or component",
+        "required": true
+      },
+      {
+        "key": "due",
+        "type": "date",
+        "label": "Next service date",
+        "required": true
+      },
+      {
+        "key": "system",
+        "type": "choice",
+        "label": "Component",
+        "required": true,
+        "options": [
+          "Battery",
+          "Brakes",
+          "Chain",
+          "Tires",
+          "Motor",
+          "Other"
+        ]
+      },
+      {
+        "key": "mileage",
+        "type": "number",
+        "label": "Distance (your units)",
+        "required": false
+      },
+      {
+        "key": "cycles",
+        "type": "number",
+        "label": "Recorded charge cycles",
+        "required": false
+      },
+      {
+        "key": "model",
+        "type": "text",
+        "label": "Make / model",
+        "required": false
+      },
+      {
+        "key": "note",
+        "type": "notes",
+        "label": "Service notes",
+        "required": false
+      }
+    ],
+    "rule": "none",
+    "cta": "Add bike service",
+    "layout": "tiles"
+  },
+  {
+    "id": "109",
+    "slug": "trip-docket",
+    "name": "Passport Expiry: TripDocket",
+    "category": "Family & caregiving",
+    "icp": "Expat and frequent-traveler families",
+    "job": "Record household expiry dates without passport numbers",
+    "query": "family passport expiry tracker",
+    "ratings": {
+      "intent": 4,
+      "pay": 4,
+      "repeat": 4,
+      "fast": 4,
+      "safe": 3
+    },
+    "score": 77,
+    "flow": "timeline",
+    "fields": [
+      {
+        "key": "person",
+        "type": "text",
+        "label": "Person nickname",
+        "required": true
+      },
+      {
+        "key": "due",
+        "type": "date",
+        "label": "Expiry date",
+        "required": true
+      },
+      {
+        "key": "document",
+        "type": "choice",
+        "label": "Document type",
+        "required": true,
+        "options": [
+          "Passport",
+          "Visa",
+          "Residence permit",
+          "Travel authorization",
+          "Driving permit",
+          "Other"
+        ]
+      },
+      {
+        "key": "issuer",
+        "type": "text",
+        "label": "Issuing country or authority",
+        "required": false
+      },
+      {
+        "key": "note",
+        "type": "notes",
+        "label": "Renewal steps (no document numbers)",
+        "required": false
+      }
+    ],
+    "rule": "none",
+    "cta": "Add renewal date",
+    "layout": "paper"
+  },
+  {
+    "id": "110",
+    "slug": "feather-log",
+    "name": "Parrot Care Log: FeatherLog",
+    "category": "Pets & animals",
+    "icp": "Engaged bird and parrot owners",
+    "job": "Record bird weights and daily observations",
+    "query": "parrot weight tracker",
+    "ratings": {
+      "intent": 4,
+      "pay": 4,
+      "repeat": 5,
+      "fast": 4,
+      "safe": 4
+    },
+    "score": 83,
+    "flow": "measure",
+    "fields": [
+      {
+        "key": "bird",
+        "type": "text",
+        "label": "Bird name",
+        "required": true
+      },
+      {
+        "key": "date",
+        "type": "date",
+        "label": "Record date",
+        "required": true
+      },
+      {
+        "key": "weight",
+        "type": "number",
+        "label": "Weight (g)",
+        "required": true
+      },
+      {
+        "key": "activity",
+        "type": "choice",
+        "label": "Activity",
+        "required": true,
+        "options": [
+          "Weighing",
+          "Feeding",
+          "Cleaning",
+          "Molt",
+          "Training",
+          "Other"
+        ]
+      },
+      {
+        "key": "note",
+        "type": "notes",
+        "label": "Food or behavior",
+        "required": false
+      }
+    ],
+    "rule": "none",
+    "cta": "Log bird care",
+    "layout": "atelier"
+  },
+  {
+    "id": "111",
+    "slug": "cred-rota",
+    "name": "License & CE Tracker: CredRota",
+    "category": "Work & field operations",
+    "icp": "Professionals in one initially chosen licensed profession",
+    "job": "Record user-supplied deadlines and continuing-education evidence",
+    "query": "professional license renewal tracker",
+    "ratings": {
+      "intent": 5,
+      "pay": 5,
+      "repeat": 4,
+      "fast": 4,
+      "safe": 3
+    },
+    "score": 87,
+    "flow": "timeline",
+    "fields": [
+      {
+        "key": "license",
+        "type": "text",
+        "label": "Credential or license",
+        "required": true
+      },
+      {
+        "key": "due",
+        "type": "date",
+        "label": "Renewal deadline",
+        "required": true
+      },
+      {
+        "key": "authority",
+        "type": "text",
+        "label": "Authority / jurisdiction",
+        "required": true
+      },
+      {
+        "key": "target",
+        "type": "number",
+        "label": "Credits required (entered)",
+        "required": true
+      },
+      {
+        "key": "amount",
+        "type": "number",
+        "label": "Credits earned (entered)",
+        "required": true
+      },
+      {
+        "key": "note",
+        "type": "notes",
+        "label": "Evidence / official rule reference",
+        "required": false
+      }
+    ],
+    "rule": "none",
+    "cta": "Add license record",
+    "layout": "ledger"
+  },
+  {
+    "id": "112",
+    "slug": "hen-tally",
+    "name": "Chicken Egg Tracker: HenTally",
+    "category": "Pets & animals",
+    "icp": "Backyard chicken and hobby flock keepers",
+    "job": "Record daily egg counts and optional expense notes",
+    "query": "chicken egg tracker",
+    "ratings": {
+      "intent": 4,
+      "pay": 4,
+      "repeat": 5,
+      "fast": 4,
+      "safe": 4
+    },
+    "score": 83,
+    "flow": "ledger",
+    "fields": [
+      {
+        "key": "flock",
+        "type": "text",
+        "label": "Flock name",
+        "required": true
+      },
+      {
+        "key": "date",
+        "type": "date",
+        "label": "Collection date",
+        "required": true
+      },
+      {
+        "key": "quantity",
+        "type": "number",
+        "label": "Eggs collected",
+        "required": true
+      },
+      {
+        "key": "amount",
+        "type": "number",
+        "label": "Feed / supplies cost (optional)",
+        "required": false
+      },
+      {
+        "key": "note",
+        "type": "notes",
+        "label": "Flock notes",
+        "required": false
+      }
+    ],
+    "rule": "sum",
+    "cta": "Record egg count",
+    "layout": "hero"
+  },
+  {
+    "id": "113",
+    "slug": "hutch-diary",
+    "name": "Rabbit & Guinea Pig: HutchLog",
+    "category": "Pets & animals",
+    "icp": "Multi-rabbit/guinea-pig households",
+    "job": "Record small-pet weight and daily care",
+    "query": "guinea pig care tracker",
+    "ratings": {
+      "intent": 4,
+      "pay": 4,
+      "repeat": 5,
+      "fast": 4,
+      "safe": 4
+    },
+    "score": 83,
+    "flow": "measure",
+    "fields": [
+      {
+        "key": "pet",
+        "type": "text",
+        "label": "Pet name",
+        "required": true
+      },
+      {
+        "key": "date",
+        "type": "date",
+        "label": "Date",
+        "required": true
+      },
+      {
+        "key": "species",
+        "type": "choice",
+        "label": "Species",
+        "required": true,
+        "options": [
+          "Guinea pig",
+          "Rabbit",
+          "Other small pet"
+        ]
+      },
+      {
+        "key": "weight",
+        "type": "number",
+        "label": "Weight (g)",
+        "required": true
+      },
+      {
+        "key": "activity",
+        "type": "choice",
+        "label": "Care activity",
+        "required": true,
+        "options": [
+          "Weighing",
+          "Feeding",
+          "Cleaning",
+          "Vet visit",
+          "Observation"
+        ]
+      },
+      {
+        "key": "note",
+        "type": "notes",
+        "label": "Care notes",
+        "required": false
+      }
+    ],
+    "rule": "none",
+    "cta": "Record small pet care",
+    "layout": "shelf"
+  },
+  {
+    "id": "114",
+    "slug": "fix-folio",
+    "name": "Appliance Warranty: FixFolio",
+    "category": "Home & property",
+    "icp": "Homeowners with multiple appliances",
+    "job": "Record appliance model, repair history and warranty dates",
+    "query": "appliance warranty tracker",
+    "ratings": {
+      "intent": 5,
+      "pay": 3,
+      "repeat": 4,
+      "fast": 4,
+      "safe": 4
+    },
+    "score": 80,
+    "flow": "timeline",
+    "fields": [
+      {
+        "key": "asset",
+        "type": "text",
+        "label": "Appliance",
+        "required": true
+      },
+      {
+        "key": "due",
+        "type": "date",
+        "label": "Warranty or service deadline",
+        "required": true
+      },
+      {
+        "key": "model",
+        "type": "text",
+        "label": "Make / model",
+        "required": false
+      },
+      {
+        "key": "event",
+        "type": "choice",
+        "label": "Record type",
+        "required": true,
+        "options": [
+          "Warranty",
+          "Maintenance",
+          "Repair",
+          "Manual recall check"
+        ]
+      },
+      {
+        "key": "reference",
+        "type": "text",
+        "label": "Receipt or service reference",
+        "required": false
+      },
+      {
+        "key": "note",
+        "type": "notes",
+        "label": "Repair or source notes",
+        "required": false
+      }
+    ],
+    "rule": "none",
+    "cta": "Add appliance record",
+    "layout": "shelf"
+  },
+  {
+    "id": "115",
+    "slug": "kit-cycle",
+    "name": "Emergency Kit: KitCycle",
+    "category": "Home & property",
+    "icp": "Preparedness-oriented households",
+    "job": "Record kit quantities, expiration and review dates",
+    "query": "emergency kit expiry tracker",
+    "ratings": {
+      "intent": 4,
+      "pay": 3,
+      "repeat": 4,
+      "fast": 4,
+      "safe": 4
+    },
+    "score": 75,
+    "flow": "timeline",
+    "fields": [
+      {
+        "key": "item",
+        "type": "text",
+        "label": "Supply item",
+        "required": true
+      },
+      {
+        "key": "due",
+        "type": "date",
+        "label": "Expiry or review date",
+        "required": true
+      },
+      {
+        "key": "kit",
+        "type": "text",
+        "label": "Kit / location",
+        "required": true
+      },
+      {
+        "key": "quantity",
+        "type": "number",
+        "label": "Quantity",
+        "required": true
+      },
+      {
+        "key": "unit",
+        "type": "text",
+        "label": "Unit",
+        "required": true
+      },
+      {
+        "key": "status",
+        "type": "choice",
+        "label": "Condition",
+        "required": true,
+        "options": [
+          "Stored",
+          "Use soon",
+          "Replace",
+          "Review"
+        ]
+      },
+      {
+        "key": "note",
+        "type": "notes",
+        "label": "Replacement notes",
+        "required": false
+      }
+    ],
+    "rule": "none",
+    "cta": "Add supply expiry",
+    "layout": "board"
+  },
+  {
+    "id": "116",
+    "slug": "day-tally",
+    "name": "Schengen Trip Log: DayTally",
+    "category": "Travel & vehicle",
+    "icp": "Frequent Schengen travelers and second-home couples",
+    "job": "Calculate inclusive days for one recorded trip and keep stay history",
+    "query": "Schengen 90 180 day calculator",
+    "ratings": {
+      "intent": 4,
+      "pay": 5,
+      "repeat": 3,
+      "fast": 4,
+      "safe": 3
+    },
+    "score": 79,
+    "flow": "calculator",
+    "fields": [
+      {
+        "key": "traveler",
+        "type": "text",
+        "label": "Traveler nickname",
+        "required": true
+      },
+      {
+        "key": "start",
+        "type": "date",
+        "label": "Entry date",
+        "required": true
+      },
+      {
+        "key": "end",
+        "type": "date",
+        "label": "Exit date",
+        "required": true
+      },
+      {
+        "key": "country",
+        "type": "text",
+        "label": "Destination",
+        "required": false
+      },
+      {
+        "key": "note",
+        "type": "notes",
+        "label": "Notes (no passport numbers)",
+        "required": false
+      }
+    ],
+    "rule": "stayDays",
+    "cta": "Calculate trip days",
+    "layout": "timeline"
+  },
+  {
+    "id": "117",
+    "slug": "spool-tally",
+    "name": "3D Print Filament: SpoolTally",
+    "category": "Hobbies & crafts",
+    "icp": "Multi-printer hobbyists and Etsy sellers",
+    "job": "Track spool grams remaining and reorder thresholds",
+    "query": "3D printer filament inventory",
+    "ratings": {
+      "intent": 3,
+      "pay": 4,
+      "repeat": 5,
+      "fast": 4,
+      "safe": 4
+    },
+    "score": 78,
+    "flow": "inventory",
+    "fields": [
+      {
+        "key": "spool",
+        "type": "text",
+        "label": "Spool ID / name",
+        "required": true
+      },
+      {
+        "key": "material",
+        "type": "choice",
+        "label": "Material",
+        "required": true,
+        "options": [
+          "PLA",
+          "PETG",
+          "ABS",
+          "ASA",
+          "TPU",
+          "Other"
+        ]
+      },
+      {
+        "key": "color",
+        "type": "text",
+        "label": "Color",
+        "required": true
+      },
+      {
+        "key": "quantity",
+        "type": "number",
+        "label": "Grams remaining",
+        "required": true
+      },
+      {
+        "key": "threshold",
+        "type": "number",
+        "label": "Reorder threshold (g)",
+        "required": true
+      },
+      {
+        "key": "location",
+        "type": "text",
+        "label": "Storage location",
+        "required": false
+      },
+      {
+        "key": "note",
+        "type": "notes",
+        "label": "Print / drying notes",
+        "required": false
+      }
+    ],
+    "rule": "reorder",
+    "cta": "Add filament spool",
+    "layout": "shelf"
+  },
+  {
+    "id": "118",
+    "slug": "camp-window",
+    "name": "Campsite Watch: CampWindow",
+    "category": "Travel & vehicle",
+    "icp": "Campers seeking sold-out campsites",
+    "job": "Maintain a manual booking watchlist and next check dates",
+    "query": "campsite cancellation alerts",
+    "ratings": {
+      "intent": 5,
+      "pay": 5,
+      "repeat": 2,
+      "fast": 2,
+      "safe": 3
+    },
+    "score": 73,
+    "flow": "timeline",
+    "fields": [
+      {
+        "key": "campground",
+        "type": "text",
+        "label": "Campground / site",
+        "required": true
+      },
+      {
+        "key": "due",
+        "type": "date",
+        "label": "Next manual check date",
+        "required": true
+      },
+      {
+        "key": "arrival",
+        "type": "date",
+        "label": "Desired arrival",
+        "required": true
+      },
+      {
+        "key": "departure",
+        "type": "date",
+        "label": "Desired departure",
+        "required": true
+      },
+      {
+        "key": "provider",
+        "type": "text",
+        "label": "Reservation website",
+        "required": false
+      },
+      {
+        "key": "status",
+        "type": "choice",
+        "label": "Status",
+        "required": true,
+        "options": [
+          "To check",
+          "Waitlist",
+          "Available at last check",
+          "Booked",
+          "No longer needed"
+        ]
+      },
+      {
+        "key": "note",
+        "type": "notes",
+        "label": "Last manually observed availability",
+        "required": false
+      }
+    ],
+    "rule": "none",
+    "cta": "Add booking target",
+    "layout": "board"
+  },
+  {
+    "id": "119",
+    "slug": "bell-inbox",
+    "name": "School Calendar: BellInbox",
+    "category": "Family & caregiving",
+    "icp": "Parents with recurring school admin",
+    "job": "Manually turn messages into dated action items",
+    "query": "school calendar organizer for parents",
+    "ratings": {
+      "intent": 5,
+      "pay": 4,
+      "repeat": 4,
+      "fast": 3,
+      "safe": 3
+    },
+    "score": 78,
+    "flow": "checklist",
+    "fields": [
+      {
+        "key": "task",
+        "type": "text",
+        "label": "School action or event",
+        "required": true
+      },
+      {
+        "key": "due",
+        "type": "date",
+        "label": "Due date",
+        "required": true
+      },
+      {
+        "key": "child",
+        "type": "text",
+        "label": "Child nickname",
+        "required": false
+      },
+      {
+        "key": "category",
+        "type": "choice",
+        "label": "Type",
+        "required": true,
+        "options": [
+          "Event",
+          "Permission slip",
+          "Payment",
+          "Bring item",
+          "Homework",
+          "Other"
+        ]
+      },
+      {
+        "key": "source",
+        "type": "text",
+        "label": "Source reference",
+        "required": false
+      },
+      {
+        "key": "note",
+        "type": "notes",
+        "label": "Details (avoid sensitive child data)",
+        "required": false
+      }
+    ],
+    "rule": "none",
+    "cta": "Add school action",
+    "layout": "board"
+  },
+  {
+    "id": "120",
+    "slug": "watt-rota",
+    "name": "Generator Log: WattRota",
+    "category": "Home & property",
+    "icp": "Standby or portable generator owners",
+    "job": "Record meter readings and service dates",
+    "query": "generator maintenance log",
+    "ratings": {
+      "intent": 3,
+      "pay": 3,
+      "repeat": 4,
+      "fast": 4,
+      "safe": 3
+    },
+    "score": 67,
+    "flow": "timeline",
+    "fields": [
+      {
+        "key": "generator",
+        "type": "text",
+        "label": "Generator or service job",
+        "required": true
+      },
+      {
+        "key": "due",
+        "type": "date",
+        "label": "Next due date",
+        "required": true
+      },
+      {
+        "key": "task",
+        "type": "choice",
+        "label": "Service type",
+        "required": true,
+        "options": [
+          "Oil",
+          "Filter",
+          "Battery",
+          "Exercise",
+          "Fuel check",
+          "Inspection",
+          "Other"
+        ]
+      },
+      {
+        "key": "hours",
+        "type": "number",
+        "label": "Recorded run hours",
+        "required": false
+      },
+      {
+        "key": "model",
+        "type": "text",
+        "label": "Make / model",
+        "required": false
+      },
+      {
+        "key": "last",
+        "type": "date",
+        "label": "Last service",
+        "required": true
+      },
+      {
+        "key": "source",
+        "type": "notes",
+        "label": "Manual / technician notes",
+        "required": false
+      }
+    ],
+    "rule": "none",
+    "cta": "Add generator service",
+    "layout": "ledger"
   }
 ];
 export function findIdea(slug:string): IdeaSpec | undefined {return ideaSpecs.find((idea)=>idea.slug===slug);}

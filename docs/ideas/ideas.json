@@ -2,7 +2,7 @@
   "schema": 1,
   "generated": "2026-11-14",
   "status": "unvalidated hypotheses",
-  "count": 100,
+  "count": 120,
   "scoring": {
     "intent": 5,
     "pay": 5,
@@ -1710,6 +1710,351 @@
         "safe": 4
       },
       "score": 80
+    },
+    {
+      "id": "101",
+      "slug": "acre-folio",
+      "name": "Septic & Well Log: Acrefolio",
+      "category": "Home & property",
+      "icp": "Rural homeowners with private utility systems",
+      "job": "Record systems, service dates, contractors and maintenance history",
+      "query": "septic tank maintenance log",
+      "ratings": {
+        "intent": 5,
+        "pay": 4,
+        "repeat": 5,
+        "fast": 4,
+        "safe": 4
+      },
+      "score": 88
+    },
+    {
+      "id": "102",
+      "slug": "rig-atlas",
+      "name": "RV Maintenance: RigAtlas",
+      "category": "Travel & vehicle",
+      "icp": "RV and travel trailer owners",
+      "job": "Record component services and source-linked manual references",
+      "query": "RV maintenance schedule",
+      "ratings": {
+        "intent": 5,
+        "pay": 5,
+        "repeat": 5,
+        "fast": 4,
+        "safe": 4
+      },
+      "score": 93
+    },
+    {
+      "id": "103",
+      "slug": "hull-ledger",
+      "name": "Boat Maintenance: HullLedger",
+      "category": "Travel & vehicle",
+      "icp": "Recreational boat and yacht owners",
+      "job": "Record vessel service and equipment expiry dates",
+      "query": "boat maintenance log",
+      "ratings": {
+        "intent": 5,
+        "pay": 5,
+        "repeat": 5,
+        "fast": 4,
+        "safe": 3
+      },
+      "score": 90
+    },
+    {
+      "id": "104",
+      "slug": "cert-oak",
+      "name": "IT Cert & CPE Tracker: CertOak",
+      "category": "Work & field operations",
+      "icp": "Multi-certified cloud and security professionals",
+      "job": "Record certification deadlines, user-entered credits and evidence",
+      "query": "IT certification renewal tracker",
+      "ratings": {
+        "intent": 5,
+        "pay": 5,
+        "repeat": 4,
+        "fast": 4,
+        "safe": 4
+      },
+      "score": 90
+    },
+    {
+      "id": "105",
+      "slug": "scale-rota",
+      "name": "Reptile Tracker: ScaleRota",
+      "category": "Pets & animals",
+      "icp": "Multi-reptile keepers and breeders",
+      "job": "Log feeding, sheds and enclosure care per animal",
+      "query": "reptile feeding tracker",
+      "ratings": {
+        "intent": 5,
+        "pay": 4,
+        "repeat": 5,
+        "fast": 4,
+        "safe": 4
+      },
+      "score": 88
+    },
+    {
+      "id": "106",
+      "slug": "reef-journal",
+      "name": "Aquarium Log: ReefJournal",
+      "category": "Pets & animals",
+      "icp": "Reef and planted-tank enthusiasts",
+      "job": "Record dated water tests and tank observations",
+      "query": "aquarium water parameter log",
+      "ratings": {
+        "intent": 5,
+        "pay": 4,
+        "repeat": 5,
+        "fast": 4,
+        "safe": 4
+      },
+      "score": 88
+    },
+    {
+      "id": "107",
+      "slug": "hoof-day",
+      "name": "Horse Care Log: HoofDay",
+      "category": "Pets & animals",
+      "icp": "Private owners with one to five horses",
+      "job": "Record farrier visits, care appointments and horse history",
+      "query": "horse farrier reminder app",
+      "ratings": {
+        "intent": 4,
+        "pay": 5,
+        "repeat": 5,
+        "fast": 4,
+        "safe": 3
+      },
+      "score": 85
+    },
+    {
+      "id": "108",
+      "slug": "volt-care",
+      "name": "E-Bike Service: VoltCare",
+      "category": "Travel & vehicle",
+      "icp": "Daily e-bike commuters and multi-brand owners",
+      "job": "Record battery cycles and component service dates",
+      "query": "e bike maintenance tracker",
+      "ratings": {
+        "intent": 4,
+        "pay": 4,
+        "repeat": 5,
+        "fast": 4,
+        "safe": 4
+      },
+      "score": 83
+    },
+    {
+      "id": "109",
+      "slug": "trip-docket",
+      "name": "Passport Expiry: TripDocket",
+      "category": "Family & caregiving",
+      "icp": "Expat and frequent-traveler families",
+      "job": "Record household expiry dates without passport numbers",
+      "query": "family passport expiry tracker",
+      "ratings": {
+        "intent": 4,
+        "pay": 4,
+        "repeat": 4,
+        "fast": 4,
+        "safe": 3
+      },
+      "score": 77
+    },
+    {
+      "id": "110",
+      "slug": "feather-log",
+      "name": "Parrot Care Log: FeatherLog",
+      "category": "Pets & animals",
+      "icp": "Engaged bird and parrot owners",
+      "job": "Record bird weights and daily observations",
+      "query": "parrot weight tracker",
+      "ratings": {
+        "intent": 4,
+        "pay": 4,
+        "repeat": 5,
+        "fast": 4,
+        "safe": 4
+      },
+      "score": 83
+    },
+    {
+      "id": "111",
+      "slug": "cred-rota",
+      "name": "License & CE Tracker: CredRota",
+      "category": "Work & field operations",
+      "icp": "Professionals in one initially chosen licensed profession",
+      "job": "Record user-supplied deadlines and continuing-education evidence",
+      "query": "professional license renewal tracker",
+      "ratings": {
+        "intent": 5,
+        "pay": 5,
+        "repeat": 4,
+        "fast": 4,
+        "safe": 3
+      },
+      "score": 87
+    },
+    {
+      "id": "112",
+      "slug": "hen-tally",
+      "name": "Chicken Egg Tracker: HenTally",
+      "category": "Pets & animals",
+      "icp": "Backyard chicken and hobby flock keepers",
+      "job": "Record daily egg counts and optional expense notes",
+      "query": "chicken egg tracker",
+      "ratings": {
+        "intent": 4,
+        "pay": 4,
+        "repeat": 5,
+        "fast": 4,
+        "safe": 4
+      },
+      "score": 83
+    },
+    {
+      "id": "113",
+      "slug": "hutch-diary",
+      "name": "Rabbit & Guinea Pig: HutchLog",
+      "category": "Pets & animals",
+      "icp": "Multi-rabbit/guinea-pig households",
+      "job": "Record small-pet weight and daily care",
+      "query": "guinea pig care tracker",
+      "ratings": {
+        "intent": 4,
+        "pay": 4,
+        "repeat": 5,
+        "fast": 4,
+        "safe": 4
+      },
+      "score": 83
+    },
+    {
+      "id": "114",
+      "slug": "fix-folio",
+      "name": "Appliance Warranty: FixFolio",
+      "category": "Home & property",
+      "icp": "Homeowners with multiple appliances",
+      "job": "Record appliance model, repair history and warranty dates",
+      "query": "appliance warranty tracker",
+      "ratings": {
+        "intent": 5,
+        "pay": 3,
+        "repeat": 4,
+        "fast": 4,
+        "safe": 4
+      },
+      "score": 80
+    },
+    {
+      "id": "115",
+      "slug": "kit-cycle",
+      "name": "Emergency Kit: KitCycle",
+      "category": "Home & property",
+      "icp": "Preparedness-oriented households",
+      "job": "Record kit quantities, expiration and review dates",
+      "query": "emergency kit expiry tracker",
+      "ratings": {
+        "intent": 4,
+        "pay": 3,
+        "repeat": 4,
+        "fast": 4,
+        "safe": 4
+      },
+      "score": 75
+    },
+    {
+      "id": "116",
+      "slug": "day-tally",
+      "name": "Schengen Trip Log: DayTally",
+      "category": "Travel & vehicle",
+      "icp": "Frequent Schengen travelers and second-home couples",
+      "job": "Calculate inclusive days for one recorded trip and keep stay history",
+      "query": "Schengen 90 180 day calculator",
+      "ratings": {
+        "intent": 4,
+        "pay": 5,
+        "repeat": 3,
+        "fast": 4,
+        "safe": 3
+      },
+      "score": 79
+    },
+    {
+      "id": "117",
+      "slug": "spool-tally",
+      "name": "3D Print Filament: SpoolTally",
+      "category": "Hobbies & crafts",
+      "icp": "Multi-printer hobbyists and Etsy sellers",
+      "job": "Track spool grams remaining and reorder thresholds",
+      "query": "3D printer filament inventory",
+      "ratings": {
+        "intent": 3,
+        "pay": 4,
+        "repeat": 5,
+        "fast": 4,
+        "safe": 4
+      },
+      "score": 78
+    },
+    {
+      "id": "118",
+      "slug": "camp-window",
+      "name": "Campsite Watch: CampWindow",
+      "category": "Travel & vehicle",
+      "icp": "Campers seeking sold-out campsites",
+      "job": "Maintain a manual booking watchlist and next check dates",
+      "query": "campsite cancellation alerts",
+      "ratings": {
+        "intent": 5,
+        "pay": 5,
+        "repeat": 2,
+        "fast": 2,
+        "safe": 3
+      },
+      "score": 73
+    },
+    {
+      "id": "119",
+      "slug": "bell-inbox",
+      "name": "School Calendar: BellInbox",
+      "category": "Family & caregiving",
+      "icp": "Parents with recurring school admin",
+      "job": "Manually turn messages into dated action items",
+      "query": "school calendar organizer for parents",
+      "ratings": {
+        "intent": 5,
+        "pay": 4,
+        "repeat": 4,
+        "fast": 3,
+        "safe": 3
+      },
+      "score": 78
+    },
+    {
+      "id": "120",
+      "slug": "watt-rota",
+      "name": "Generator Log: WattRota",
+      "category": "Home & property",
+      "icp": "Standby or portable generator owners",
+      "job": "Record meter readings and service dates",
+      "query": "generator maintenance log",
+      "ratings": {
+        "intent": 3,
+        "pay": 3,
+        "repeat": 4,
+        "fast": 4,
+        "safe": 3
+      },
+      "score": 67
     }
-  ]
+  ],
+  "subscriptionCohort": {
+    "ids": "101–120",
+    "research": "../research/2026-12-04-subscription-opportunities.md",
+    "rankings": "subscription-cohort.json"
+  }
 }
