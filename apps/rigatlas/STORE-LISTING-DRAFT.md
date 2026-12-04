@@ -55,7 +55,8 @@ Play Console: create two subscription products with these IDs, each with one aut
 - [ ] Trademark / name search for "RigAtlas" and store-name availability.
 - [x] Interstate-style shield replaced with a generic map-callout plate (icon) and rounded route tag (UI) on 2026-12-04; owner still to approve the icon.
 - [ ] Resolve overlap with other vehicle-service ideas in the portfolio before release.
-- [ ] Confirm `PUBLIC_SUPPORT_EMAIL` is set for the site and deploy the RigAtlas pages.
+- [x] Support contact set to hi@cjs.vn (`site/src/data/contact.json`) on 2026-12-04.
+- [ ] Deploy the RigAtlas pages (`npm run site:deploy`).
 - [ ] Create IAP products and test purchase, restore, cancel and lapse in sandbox on both stores.
 - [ ] Screenshots from a real build with sample records.
 - [ ] Device QA in `QA.md`, including VoiceOver/TalkBack and largest text size.
