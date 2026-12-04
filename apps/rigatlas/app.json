@@ -83,6 +83,17 @@
     "platforms": [
       "ios",
       "android"
-    ]
+    ],
+    "owner": "locuno",
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "95719364-e784-44bb-b6fe-60e6a316f595"
+      }
+    }
   }
 }
