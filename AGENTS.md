@@ -42,7 +42,7 @@ Use the cheapest model that can do the job reliably. When delegating to a subage
 - `apps/*` owns brand, product logic and store identity. `packages/*` contains narrowly scoped shared contracts or proven reusable behavior.
 - Default offline-first, no mandatory account, no undisclosed telemetry; `EXPO_PUBLIC_*` variables are public.
 - Request permissions at point of need. Never put keys, signing assets, credentials or personal data into repo or logs.
-- Pin dependencies with a lockfile once generated. Never bypass CI or force-push to solve warnings.
+- Keep `package-lock.json` committed and synchronized with workspace manifests. Use `npm ci` in CI; update the lockfile intentionally with `npm install` and review dependency diffs. Never bypass CI or force-push to solve warnings.
 
 ## Authority boundary
 
@@ -51,3 +51,26 @@ Agents may propose/edit code, docs and tests. **Obtain explicit human authorizat
 ## Completion
 
 Acceptance criteria + verified tests + human device QA + privacy/security/accessibility review + honest caveats. Incomplete work must be labeled clearly; never invent verification evidence.
+
+
+## Guardrails for the 100-idea research laboratory
+
+- `apps/ideas/*` are **prototypes**, never automatic publish targets. Do not mass-submit or advertise them as original finished apps.
+- Each app must correspond exactly to a catalog entry in `docs/ideas/ideas.json` and a validated schema in `packages/idea-engine/src/specs.ts`.
+- The research renderer is for workflow testing. Before release, a human approves a genuinely distinct design, store claims, privacy disclosures, native features and purchase behavior.
+- When editing form schemas, preserve the user's data; document migrations before any incompatible persistence change. Do not silently overwrite or auto-upload local records.
+- Preserve strict validation of imported JSON, CSV formula injection protection, user-confirmed destructive actions, and accessibility semantics.
+- Verify with `npm run idea:verify`, `npm run check`, `npm run lint` and `npm run idea:smoke` and report actual results, not assumptions.
+- Treat README scoring and keyword estimates as unvalidated hypotheses. No brand, medical, tax or legal claims without appropriate evidence.
+
+## Counter Close cash safety invariant
+
+For [Counter Close](apps/ideas/cash-float-count/README.md), preserve integer minor-unit cash arithmetic, strict money parsing, currency-specific denomination IDs, user-confirmed destructive actions, and separate storage for drafts, new saved closes, and legacy prototype records. Never silently re-interpret USD as VND, mix totals across currencies, claim certified POS accuracy, auto-upload drawer records, or overwrite unreadable drafts. Run the domain, theme-contrast and full monorepo suites before merging; physical-device cash UX remains a manual release gate.
+
+## Hours Left retainer invariants
+
+For [Retainer Hours Ledger](apps/ideas/freelance-retainer-hours/README.md), use only integer whole minutes for balances. Every period has an explicit inclusive start/end date. Keep allowance changes as independent dated credit entries; never silently change opening terms after work exists. Validate the **entire collection** and foreign keys on restore; reject malformed/unapproved imports, preserve original older data, require user confirmation for destructive operations. Never call user-entered credits "client approved", certify legal or tax amounts, sync identifiable client records automatically, or fabricate time entries. A passing JS bundle is not a native-device or real-client test.
+
+## Folio invoice-reference invariants
+
+For [Folio / Invoice Number Ledger](apps/ideas/invoice-number-ledger/README.md), **never recycle a reserved, issued or void reference**. Only a reserved number can transition to issued or void, and void needs an explanation. Explicitly distinguish an unaccounted number in local history from an actual missing/void legal invoice. Validate the whole linked collection and event transitions before restores; preserve event histories and reject manual duplicate imports. A local SQLite log is **not** tamper-proof, synchronized across devices, official legal evidence or an invoice issuing system. No implicit annual resets, statutory compliance claims, background sharing or cross-device uniqueness claims. Run all strict type, domain, contrast and native JS smoke checks; real-device QA and legal review are separate release gates.

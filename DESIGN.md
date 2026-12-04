@@ -31,3 +31,28 @@ Apple's recent Liquid Glass guidance distinguishes floating controls from brande
 6. Measure successful task completion and comprehension before polishing decoration.
 
 **Stop condition:** if two apps can swap palettes and still look or behave nearly identical, redesign before release.
+
+
+## Idea Lab is not a consumer design system
+
+The 100 new `apps/ideas/*` packages currently use a **shared research UX renderer** with category-based color tokens and workflow-specific composition. This enables real user testing of a specific job; it does **not** meet the standard of distinct production brands for each app.
+
+Before promoting an idea to a consumer release:
+1. Write a bespoke design brief using `docs/templates/APP-DESIGN-BRIEF.md`.
+2. Replace the generic renderer with a first-screen experience optimized for its specific user task.
+3. Validate novelty against competing screenshots and App Store Guideline 4.3.
+4. Verify accessibility, dark mode, platform conventions, user delight and the full data lifecycle on real devices.
+
+A palette swap or changing the app name is never an acceptable differentiation strategy.
+
+## Promoted proof-of-work: Counter Close
+
+[Counter Close design contract](docs/design/apps/cash-float-count.md) is the first idea-portfolio application to replace the shared research renderer with a bespoke first-screen experience. Its distinctive contribution is **physical-count-first, POS-compare-second** cash reconciliation with mono-aligned receipt records. Engineering completion is not proof of merchant demand or a clearance to publish.
+
+## Second independent product — Hours Left
+
+[Hours Left design](docs/design/apps/freelance-retainer-hours.md) is a dedicated prepaid-hour reconciliation experience. It uses warm-ivory/indigo editorial typography, an exact time-consumption strip and dated debit/credit ledger. This is deliberately distinct from Counter Close's receipt-first physical cash counting. A color swap alone would not be distinct.
+
+## Third independent visual mechanism — Folio
+
+[Invoice Reference Ledger design](docs/design/apps/invoice-number-ledger.md): typography-first number register in warm paper and sienna, with a press-stamped next reference, status-filtered entries and transparent missing-range reconciliation. It is deliberately distinct from Counter Close's green receipt and Hours Left's indigo hours bar. Do not make it an invoice-generator clone or falsely suggest a cryptographic audit trail.

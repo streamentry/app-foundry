@@ -31,3 +31,15 @@ npm run start
 ```
 
 Open the starter gallery, choose a product, toggle day/night. This gallery is a prototype and does **not** replace a real device QA or professional design review.
+
+## First promoted research app
+
+[**Counter Close / Cash Drawer Count**](apps/cash-float-count.md) — receipt-led industrial calm. Physical note/coin counting comes before optional POS reconciliation; separate from the ten original utility design directions and the generic research renderer. Working brand only.
+
+## New independent design direction
+
+[Hours Left / Retainer Hours Ledger](apps/freelance-retainer-hours.md) — indigo editorial ledger with a time-consumption strip and exact remaining hours. **One client, one period, one explainable balance.** The standalone UI is separate from the shared Idea Lab prototype. Research status only.
+
+## Further independently designed app
+
+[**Folio / Invoice Number Ledger (#011)**](apps/invoice-number-ledger.md) — letterpress ledger, sienna paper-stamped reference numbers, manual lifecycle (reserved / issued / void) and true local gap ranges. Bespoke interface; no legal/commercial validation or signed mobile release yet.

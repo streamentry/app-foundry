@@ -5,6 +5,8 @@ node_modules/
 .playwright-cli/
 **/.wrangler/
 dist/
+dist-ios/
+dist-android/
 web-build/
 coverage/
 *.log

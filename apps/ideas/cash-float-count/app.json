@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Counter Close Preview",
+    "slug": "foundry-idea-012",
+    "scheme": "foundry-idea-012",
+    "version": "0.2.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.streamentry.foundry.idea.i012"
+    },
+    "android": {
+      "edgeToEdgeEnabled": true,
+      "package": "com.streamentry.foundry.idea.i012"
+    },
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}
