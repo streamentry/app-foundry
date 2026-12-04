@@ -1,0 +1,23 @@
+{
+  "status": "draft-unverified-do-not-publish",
+  "locale": "en-US",
+  "title": "School Calendar: BellInbox",
+  "subtitle": "Parent dates & school tasks",
+  "primaryQuery": "school calendar organizer for parents",
+  "keywordHypotheses": [
+    "school calendar organizer for parents",
+    "parent dates",
+    "school tasks"
+  ],
+  "googlePlayShortDescription": "Manually turn messages into dated action items",
+  "seoTitle": "School Calendar: BellInbox | Parent dates & school tasks",
+  "seoSlug": "bell-inbox",
+  "seoDescription": "Manually turn messages into dated action items",
+  "descriptionDraft": "Manually turn messages into dated action items. Create, edit and export local records. Manual entry; no email or PDF extraction. No account required. Research prototype.",
+  "priceHypothesis": {
+    "monthlyUSD": 1.99,
+    "annualUSD": 19.99,
+    "implemented": false
+  },
+  "releaseGate": "Live keyword, competitor, naming and trademark audit; original screenshots/design, accurate claims, privacy, billing, device QA and human approval."
+}

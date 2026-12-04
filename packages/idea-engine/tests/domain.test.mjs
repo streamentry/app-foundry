@@ -17,10 +17,10 @@ const sample=(spec)=>{
   if(spec.rule==='cutlist'){v.board='100';v.cut='25';v.quantity='2';}
   return v;
 };
-test('all 100 specs have unique IDs and valid, distinct job-specific forms',()=>{
-  assert.equal(ideaSpecs.length,100);
-  assert.equal(new Set(ideaSpecs.map(s=>s.slug)).size,100);
-  assert.equal(new Set(ideaSpecs.map(s=>s.id)).size,100);
+test('all 120 specs have unique IDs and valid, distinct job-specific forms',()=>{
+  assert.equal(ideaSpecs.length,120);
+  assert.equal(new Set(ideaSpecs.map(s=>s.slug)).size,120);
+  assert.equal(new Set(ideaSpecs.map(s=>s.id)).size,120);
   assert.ok(new Set(ideaSpecs.map(s=>s.flow)).size>=10);
   for(const spec of ideaSpecs){
     assert.doesNotThrow(()=>validateSpec(spec));
@@ -86,4 +86,12 @@ test('backup restore rejects duplicate invoice identifiers (case-insensitive)',(
   const second=makeEntry(spec,'invoice_b',{...sample(spec),number:'ABC-01'});
   const payload={schema:1,slug:spec.slug,entries:[first,second]};
   assert.throws(()=>validateBackup(spec,payload),/already recorded/);
+});
+
+test('DayTally inclusive trip days, never visa eligibility',()=>{
+  const spec=by('day-tally');
+  const values={...sample(spec),start:'2028-02-28',end:'2028-03-01'};
+  assert.equal(calculate(spec,makeEntry(spec,'trip_1',values))?.value,3);
+  assert.equal(calculate(spec,makeEntry(spec,'trip_2',{...values,end:values.start}))?.value,1);
+  assert.throws(()=>makeEntry(spec,'trip_3',{...values,start:'2028-03-02'}),/Exit date/);
 });

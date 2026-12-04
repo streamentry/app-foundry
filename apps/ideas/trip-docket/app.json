@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Passport Expiry: TripDocket",
+    "slug": "foundry-idea-109",
+    "scheme": "foundry-idea-109",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.streamentry.foundry.idea.i109"
+    },
+    "android": {
+      "edgeToEdgeEnabled": true,
+      "package": "com.streamentry.foundry.idea.i109"
+    },
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}

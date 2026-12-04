@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Boat Maintenance: HullLedger",
+    "slug": "foundry-idea-103",
+    "scheme": "foundry-idea-103",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.streamentry.foundry.idea.i103"
+    },
+    "android": {
+      "edgeToEdgeEnabled": true,
+      "package": "com.streamentry.foundry.idea.i103"
+    },
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}

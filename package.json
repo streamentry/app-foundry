@@ -22,7 +22,7 @@
     "site:build": "astro build --root site",
     "site:preview": "npm run site:build && wrangler dev --config site/dist/server/wrangler.json",
     "site:deploy": "node site/scripts/check-deploy.mjs && npm run site:build && wrangler deploy --config site/dist/server/wrangler.json",
-    "check": "npm run typecheck && npm run test && npm run architecture:check && npm run idea:verify && npm run retainer:pilot:test",
+    "check": "npm run typecheck && npm run test && npm run architecture:check && npm run idea:verify && npm run retainer:pilot:test && npm run subscription:verify",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "lint": "eslint .",
@@ -61,7 +61,8 @@
     "invoice:ios": "npm run ios -w @foundry/idea-invoice-number-ledger",
     "invoice:android": "npm run android -w @foundry/idea-invoice-number-ledger",
     "invoice:test": "npm run test -w @foundry/idea-invoice-number-ledger",
-    "invoice:bundle": "npm run bundle -w @foundry/idea-invoice-number-ledger"
+    "invoice:bundle": "npm run bundle -w @foundry/idea-invoice-number-ledger",
+    "subscription:verify": "node --test scripts/tests/subscription-cohort.test.mjs"
   },
   "devDependencies": {
     "@astrojs/cloudflare": "13.7.0",

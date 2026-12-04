@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "RV Maintenance: RigAtlas",
+    "slug": "foundry-idea-102",
+    "scheme": "foundry-idea-102",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.streamentry.foundry.idea.i102"
+    },
+    "android": {
+      "edgeToEdgeEnabled": true,
+      "package": "com.streamentry.foundry.idea.i102"
+    },
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}

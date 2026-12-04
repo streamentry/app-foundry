@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Horse Care Log: HoofDay",
+    "slug": "foundry-idea-107",
+    "scheme": "foundry-idea-107",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.streamentry.foundry.idea.i107"
+    },
+    "android": {
+      "edgeToEdgeEnabled": true,
+      "package": "com.streamentry.foundry.idea.i107"
+    },
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}

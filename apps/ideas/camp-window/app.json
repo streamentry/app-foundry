@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Campsite Watch: CampWindow",
+    "slug": "foundry-idea-118",
+    "scheme": "foundry-idea-118",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.streamentry.foundry.idea.i118"
+    },
+    "android": {
+      "edgeToEdgeEnabled": true,
+      "package": "com.streamentry.foundry.idea.i118"
+    },
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}
