@@ -1,0 +1,44 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+export const prerender = true;
+const updatedAt = 'November 15, 2026';
+---
+
+<SiteLayout
+  title="Privacy"
+  description="How the TiniGames website handles visitor data."
+  path="/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Privacy</p>
+    <h1>A quiet website.</h1>
+    <p class="page-intro">
+      This site has no sign-up, contact form, advertising, or analytics.
+    </p>
+    <p class="updated-line">Updated {updatedAt}</p>
+
+    <div class="prose-block">
+      <h2>What this site does</h2>
+      <p>
+        TiniGames does not ask you to create an account or submit personal information through this site. It does not use analytics or advertising scripts.
+      </p>
+
+      <h2>Website hosting</h2>
+      <p>
+        Cloudflare serves and protects this website. Cloudflare may process technical request data as part of that service. See
+        <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a> for its practices.
+      </p>
+
+      <h2>Games</h2>
+      <p>
+        No game is available through this site yet. If a future game handles information differently, its product page and privacy notice will describe that separately.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        For questions about this site or privacy, email <a href="mailto:contact@cjs.vn">contact@cjs.vn</a>.
+      </p>
+    </div>
+  </article>
+</SiteLayout>

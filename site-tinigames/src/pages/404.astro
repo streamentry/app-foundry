@@ -1,0 +1,19 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Page not found"
+  description="This TiniGames page could not be found."
+  path="/404/"
+  noIndex
+>
+  <article class="page-width document-page support-page">
+    <p class="eyebrow">404</p>
+    <h1>This page isn’t here.</h1>
+    <p class="page-intro">The address may have changed or the page may not exist.</p>
+    <a class="button" href="/">Go to TiniGames</a>
+  </article>
+</SiteLayout>

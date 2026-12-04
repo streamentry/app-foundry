@@ -1,0 +1,75 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Small games. Room to think."
+  description="TiniGames is exploring original mobile puzzle games with clear rules and satisfying play. Nothing is available to download yet."
+>
+  <section class="hero page-width">
+    <div class="hero-copy">
+      <p class="eyebrow">Independent mobile games</p>
+      <h1>Small games.<span>Room to think.</span></h1>
+      <p class="hero-lede">
+        We’re exploring original mobile puzzle games with clear rules and satisfying play. Nothing is available to download yet.
+      </p>
+      <a class="button" href="#availability">See release status</a>
+    </div>
+    <figure class="hero-art">
+      <img
+        src="/assets/puzzle-study.jpg"
+        alt="Forest-green, ivory, coral, and chartreuse square tiles arranged on a warm tabletop."
+        width="1536"
+        height="1024"
+        fetchpriority="high"
+      />
+    </figure>
+  </section>
+
+  <section class="approach page-width" id="approach">
+    <figure class="process-art">
+      <img
+        src="/assets/puzzle-process.jpg"
+        alt="Blank grid sketches and colored tiles on a paper notebook, an early visual study."
+        width="1448"
+        height="1086"
+        loading="lazy"
+      />
+      <figcaption>Concept art for the studio, not a game screenshot.</figcaption>
+    </figure>
+    <div class="approach-copy">
+      <h2>Play should feel clear.</h2>
+      <p class="section-lede">
+        We start with a player need, build an original idea, and check how it works before release.
+      </p>
+      <dl class="principles">
+        <div>
+          <dt>Easy to understand</dt>
+          <dd>Rules and feedback should make sense as you play.</dd>
+        </div>
+        <div>
+          <dt>Comfortable on a phone</dt>
+          <dd>Readable text and forgiving controls matter.</dd>
+        </div>
+        <div>
+          <dt>Worth playing</dt>
+          <dd>Each game needs a reason to exist beyond a familiar mechanic.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="availability" id="availability">
+    <div class="page-width availability-inner">
+      <div>
+        <h2>No games released yet.</h2>
+        <p>
+          We haven’t announced a first title or release date. We’ll update this page when a game is ready.
+        </p>
+      </div>
+      <a class="availability-link" href="/support/">Support and contact</a>
+    </div>
+  </section>
+</SiteLayout>
