@@ -63,7 +63,8 @@ uses the first offer token returned). No free trial configured; add one delibera
 - [ ] Trademark / name search for "HullLedger" and store-name availability.
 - [ ] Decide on "safety log" in the subtitle (see note above).
 - [ ] Add the workspace to `package-lock.json` with a root install; review the lockfile diff.
-- [ ] Confirm `PUBLIC_SUPPORT_EMAIL` is set for the site and deploy the HullLedger pages.
+- [x] Support contact set to hi@cjs.vn (`site/src/data/contact.json`) on 2026-12-04.
+- [ ] Deploy the HullLedger pages (`npm run site:deploy`).
 - [ ] Create IAP products and test purchase, restore, cancel and lapse in sandbox on both stores.
 - [ ] Screenshots (6.9" iPhone, 13" iPad, Android phone) from a real build with sample records.
 - [ ] Device QA in `QA.md`, including VoiceOver/TalkBack and largest text size.

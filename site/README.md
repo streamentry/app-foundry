@@ -16,10 +16,10 @@ npm run site:preview
 
 ## Deploy
 
-The Worker binds the custom domain `tiniapps.runlumi.app`. Before production deploy,
-set `PUBLIC_SUPPORT_EMAIL` to the real public privacy and support contact. The
-privacy page intentionally displays a pre-release notice while this value is
-missing. The compatibility date is pinned to the newest date supported by the
+The Worker binds the custom domain `tiniapps.runlumi.app`. The public privacy and
+support contact is committed in `src/data/contact.json`; set `PUBLIC_SUPPORT_EMAIL`
+only to override it for a build. The privacy page displays a pre-release notice if
+neither is set, and `site:deploy` refuses to run without a valid address. The compatibility date is pinned to the newest date supported by the
 age-eligible local Worker runtime. Update it after upgrading Wrangler and its
 runtime. Confirm the contact, policy text, and Cloudflare zone before running:
 
