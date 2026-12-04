@@ -19,6 +19,15 @@ Build useful, original, accessible mobile utilities with measurable demand. Corr
 5. Run `npm run check`, `npm run lint`, `npm run doctor`; run `npm run format:check` once sources are formatted. For UI, validate real screenshots and interactive flows on iOS/Android.
 6. Report exact commands/results, unresolved uncertainties, risk and rollback. Never claim builds or screenshots occurred unless they did.
 
+## Subagents and model cost
+
+Use the cheapest model that can do the job reliably. When delegating to a subagent, set the model explicitly (for example `model: "haiku"` in Claude Code) rather than inheriting the parent's.
+
+- **Use Haiku for:** read-only exploration and file/symbol search, summarizing logs or test output, running `npm run check`/`lint`/`doctor`/`format:check` and reporting results, mechanical edits with a precise spec (renames, copy tweaks, token swaps, import fixes), docs lookups, and fan-out tasks repeated per app or per file.
+- **Keep on the stronger default model:** architecture and cross-package changes, security/privacy/accessibility review, design and originality judgment, ambiguous bug diagnosis, release/store-readiness decisions, and anything touching the authority boundary below.
+- Give Haiku subagents a narrow, explicit brief (files, exact change, done condition). If a Haiku result is uncertain, inconsistent or fails verification, re-run on the stronger model instead of iterating cheaply.
+- Cheaper delegation never relaxes verification: the parent agent still checks results before reporting them.
+
 ## Design-specific contract
 
 - Each app has a specific design brief and unique composition, typography, density, editorial voice and primary interaction. Shared tokens are guarantees, not marketing identity.

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tinigames.runlumi.app/sitemap.xml

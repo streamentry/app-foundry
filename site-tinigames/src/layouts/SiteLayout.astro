@@ -1,0 +1,63 @@
+---
+import '../styles/site.css';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  noIndex?: boolean;
+}
+
+const { title, description, path = '/', noIndex = false } = Astro.props;
+const siteOrigin = 'https://tinigames.runlumi.app';
+const canonical = new URL(path, siteOrigin).toString();
+const imageUrl = new URL('/assets/puzzle-study.jpg', siteOrigin).toString();
+const pageTitle = `${title} | TiniGames`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#f4f0e6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#17251e" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TiniGames" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="TiniGames home">
+          <span class="brand-mark" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+          </span>
+          <span>TiniGames</span>
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="/#approach">Approach</a>
+          <a href="/privacy/">Privacy</a>
+        </nav>
+      </header>
+      <main id="main"><slot /></main>
+      <footer class="site-footer">
+        <a class="footer-brand" href="/">TiniGames</a>
+        <p>Original mobile games, in progress.</p>
+        <nav aria-label="Footer navigation">
+          <a href="/support/">Support</a>
+          <a href="/privacy/">Privacy</a>
+        </nav>
+      </footer>
+    </div>
+  </body>
+</html>

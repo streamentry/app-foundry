@@ -1,0 +1,23 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Support"
+  description="Support information for TiniGames."
+  path="/support/"
+>
+  <article class="page-width document-page support-page">
+    <p class="eyebrow">Support</p>
+    <h1>Nothing to troubleshoot yet.</h1>
+    <p class="page-intro">
+      TiniGames has not released a game. Support details will appear here when the first title is ready.
+    </p>
+    <p class="contact-line">
+      For questions about this website, email <a href="mailto:contact@cjs.vn">contact@cjs.vn</a>.
+    </p>
+    <a class="text-link" href="/">Back to TiniGames</a>
+  </article>
+</SiteLayout>
