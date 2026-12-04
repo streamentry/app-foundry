@@ -38,3 +38,21 @@ npm run idea:start -- cert-oak
 ```
 
 Do not mass-submit or charge users. Start three staggered payment-validation experiments (#1, #2, #4). Resolve overlapping apps. Each app has README, DESIGN.md and store.json; shared offline renderer is not a finished original production design. Device QA, billing and live ASO/trademark checks are outstanding.
+
+## Promoted to store-ready builds (2026-12-04)
+
+The owner chose ranks 1–5 for promotion. Each now has a standalone app with its own design, data model, icon,
+EAS config, on-device subscription (`@foundry/pro-access`, expo-iap) and Tini Apps identity. The research
+prototypes above are unchanged.
+
+| Rank | App | Folder | Bundle ID |
+| --- | --- | --- | --- |
+| 1 | Acrefolio | [apps/acrefolio](../../apps/acrefolio/README.md) | `app.runlumi.tiniapps.acrefolio` |
+| 2 | RigAtlas | [apps/rigatlas](../../apps/rigatlas/README.md) | `app.runlumi.tiniapps.rigatlas` |
+| 3 | HullLedger | [apps/hullledger](../../apps/hullledger/README.md) | `app.runlumi.tiniapps.hullledger` |
+| 4 | CertOak | [apps/certoak](../../apps/certoak/README.md) | `app.runlumi.tiniapps.certoak` |
+| 5 | ScaleRota | [apps/scalerota](../../apps/scalerota/README.md) | `app.runlumi.tiniapps.scalerota` |
+
+Free tier: one asset with unlimited history. Pro ($1.99/month, $19.99/year hypotheses): more assets, reminders,
+CSV export, backup/restore. `npm run store:check` enforces identity and billing invariants. Store submission,
+IAP product creation, trademark checks and device QA remain owner-gated (see each app's STORE-LISTING-DRAFT.md).

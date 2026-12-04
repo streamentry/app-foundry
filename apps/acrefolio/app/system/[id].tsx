@@ -1,0 +1,107 @@
+import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { describeDue, formatMoney, sortEntries, SYSTEM_LABELS, WORK_LABELS } from '../../src/domain/property';
+import { useRecords } from '../../src/state/AppState';
+import { Body, Button, Screen, SectionLabel, StatusStamp, SurveyHeader } from '../../src/ui/components';
+import { fonts, MIN_TARGET, space, statusColor, useAcreTheme } from '../../src/ui/theme';
+
+export default function SystemDetail() {
+  const { p } = useAcreTheme();
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const { summaries, entries } = useRecords();
+  const summary = summaries.find((s) => s.system.id === id);
+
+  if (!summary) {
+    return (
+      <Screen>
+        <Body>This system is no longer in your records.</Body>
+        <Button kind="quiet" label="Back to all systems" onPress={() => router.back()} />
+      </Screen>
+    );
+  }
+
+  const { system } = summary;
+  const history = sortEntries(entries.filter((e) => e.systemId === system.id));
+  const c = statusColor(p, summary.status);
+  const plan = system.dueOverride
+    ? `Next date set by you: ${system.dueOverride}`
+    : system.intervalMonths
+      ? `Repeats every ${system.intervalMonths} months after the last service (your setting)`
+      : 'No repeat interval set';
+
+  return (
+    <Screen footer={<Button label="Log a service" onPress={() => router.push({ pathname: '/service-form', params: { systemId: system.id } })} />}>
+      <Stack.Screen options={{
+        headerRight: () => (
+          <Pressable accessibilityRole="button" accessibilityLabel={`Edit ${system.name}`} style={styles.edit}
+            onPress={() => router.push({ pathname: '/system-form', params: { id: system.id } })}>
+            <Text style={[styles.editText, { color: p.accent }]}>Edit</Text>
+          </Pressable>
+        ),
+      }} />
+      <SurveyHeader plot={SYSTEM_LABELS[system.kind].toUpperCase()} title={system.name} note={system.notes || undefined} />
+
+      <View style={[styles.dueBox, { borderColor: c, backgroundColor: p.paper }]}>
+        <View style={styles.dueTop}>
+          <Text style={[styles.dueLabel, { color: p.muted }]}>NEXT DUE</Text>
+          <StatusStamp status={summary.status} />
+        </View>
+        <Text style={[styles.dueDate, { color: c }]}>{summary.due ?? 'Not set'}</Text>
+        <Text style={[styles.dueLine, { color: c }]}>{describeDue(summary)}</Text>
+        <Text style={[styles.plan, { color: p.muted }]}>{plan}</Text>
+      </View>
+
+      <SectionLabel>{`Service history · ${history.length}`}</SectionLabel>
+      {history.length === 0 ? <Body muted>No services logged yet. Log the most recent one you know of to start the record.</Body> : null}
+      <View>
+        {history.map((e, i) => (
+          <Pressable
+            key={e.id}
+            accessibilityRole="button"
+            accessibilityLabel={`${WORK_LABELS[e.work]} on ${e.date}${e.contractor ? ` by ${e.contractor}` : ''}${e.costMinor !== null ? `, cost ${formatMoney(e.costMinor)}` : ''}`}
+            accessibilityHint="Edit this service"
+            onPress={() => router.push({ pathname: '/service-form', params: { systemId: system.id, id: e.id } })}
+            style={({ pressed }) => [styles.entry, { opacity: pressed ? 0.7 : 1 }]}
+          >
+            <View style={styles.gutter}>
+              <View style={[styles.dot, { borderColor: p.accent, backgroundColor: i === 0 ? p.accent : p.canvas }]} />
+              {i < history.length - 1 ? <View style={[styles.line, { backgroundColor: p.rule }]} /> : null}
+            </View>
+            <View style={styles.entryBody}>
+              <Text style={[styles.entryDate, { color: p.muted }]}>{e.date}</Text>
+              <Text style={[styles.entryWork, { color: p.ink }]}>
+                {WORK_LABELS[e.work]}{e.contractor ? ` · ${e.contractor}` : ''}
+              </Text>
+              {e.costMinor !== null ? <Text style={[styles.entryCost, { color: p.ink }]}>{formatMoney(e.costMinor)}</Text> : null}
+              {e.note ? <Text style={[styles.entryNote, { color: p.muted }]}>{e.note}</Text> : null}
+            </View>
+          </Pressable>
+        ))}
+      </View>
+      {summary.spentMinor > 0 ? (
+        <Text style={[styles.total, { color: p.muted }]}>Recorded spend: {formatMoney(summary.spentMinor)}</Text>
+      ) : null}
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  edit: { minHeight: MIN_TARGET, minWidth: MIN_TARGET, justifyContent: 'center', alignItems: 'flex-end' },
+  editText: { fontSize: 17, fontWeight: '600' },
+  dueBox: { borderWidth: 1.5, borderRadius: 4, padding: space.l },
+  dueTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  dueLabel: { fontFamily: fonts.mono, fontSize: 12, letterSpacing: 1.2 },
+  dueDate: { fontFamily: fonts.mono, fontSize: 30, fontWeight: '700', marginTop: space.s },
+  dueLine: { fontSize: 17, fontWeight: '600' },
+  plan: { fontSize: 14, lineHeight: 20, marginTop: space.s },
+  entry: { flexDirection: 'row', minHeight: MIN_TARGET + 20 },
+  gutter: { width: 28, alignItems: 'center' },
+  dot: { width: 14, height: 14, borderRadius: 7, borderWidth: 2, marginTop: 4 },
+  line: { width: 2, flex: 1, marginTop: 2 },
+  entryBody: { flex: 1, paddingBottom: space.l, paddingLeft: space.s },
+  entryDate: { fontFamily: fonts.mono, fontSize: 14 },
+  entryWork: { fontFamily: fonts.serif, fontSize: 19, fontWeight: '700', marginTop: 2 },
+  entryCost: { fontFamily: fonts.mono, fontSize: 15, marginTop: 2 },
+  entryNote: { fontSize: 15, lineHeight: 21, marginTop: 2 },
+  total: { fontFamily: fonts.mono, fontSize: 14, marginTop: space.s },
+});

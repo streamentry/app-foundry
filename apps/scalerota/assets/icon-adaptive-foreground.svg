@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>ScaleRota adaptive icon foreground</title>
+  <defs><clipPath id="plate"><path d="M232 548 H792 V772 a52 52 0 0 1 -52 52 H284 a52 52 0 0 1 -52 -52 Z"/></clipPath></defs>
+  <g transform="translate(512 512) scale(0.78) translate(-512 -512)"><g>
+    <circle cx="512" cy="272" r="228" fill="#F2A73A" opacity="0.16"/>
+    <circle cx="512" cy="272" r="160" fill="#F2A73A" opacity="0.30"/>
+    <circle cx="512" cy="272" r="102" fill="#F6BC5C"/>
+    <rect x="456" y="142" width="112" height="32" rx="10" fill="#0E2520"/>
+    <rect x="232" y="452" width="560" height="372" rx="52" fill="#FFF1D2"/>
+    <g clip-path="url(#plate)">
+      <circle cx="182" cy="848" r="50" fill="#1E5B4A" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="282" cy="848" r="50" fill="#2E7A5F" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="382" cy="848" r="50" fill="#1E5B4A" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="482" cy="848" r="50" fill="#1E5B4A" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="582" cy="848" r="50" fill="#2E7A5F" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="682" cy="848" r="50" fill="#1E5B4A" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="782" cy="848" r="50" fill="#1E5B4A" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="232" cy="798" r="50" fill="#2E7A5F" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="332" cy="798" r="50" fill="#1E5B4A" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="432" cy="798" r="50" fill="#1E5B4A" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="532" cy="798" r="50" fill="#2E7A5F" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="632" cy="798" r="50" fill="#1E5B4A" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="732" cy="798" r="50" fill="#1E5B4A" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="832" cy="798" r="50" fill="#2E7A5F" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="182" cy="748" r="50" fill="#1E5B4A" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="282" cy="748" r="50" fill="#1E5B4A" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="382" cy="748" r="50" fill="#2E7A5F" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="482" cy="748" r="50" fill="#1E5B4A" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="582" cy="748" r="50" fill="#1E5B4A" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="682" cy="748" r="50" fill="#2E7A5F" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="782" cy="748" r="50" fill="#1E5B4A" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="232" cy="698" r="50" fill="#1E5B4A" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="332" cy="698" r="50" fill="#2E7A5F" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="432" cy="698" r="50" fill="#1E5B4A" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="532" cy="698" r="50" fill="#1E5B4A" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="632" cy="698" r="50" fill="#2E7A5F" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="732" cy="698" r="50" fill="#1E5B4A" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="832" cy="698" r="50" fill="#1E5B4A" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="182" cy="648" r="50" fill="#2E7A5F" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="282" cy="648" r="50" fill="#1E5B4A" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="382" cy="648" r="50" fill="#1E5B4A" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="482" cy="648" r="50" fill="#2E7A5F" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="582" cy="648" r="50" fill="#1E5B4A" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="682" cy="648" r="50" fill="#1E5B4A" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="782" cy="648" r="50" fill="#2E7A5F" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="232" cy="598" r="50" fill="#1E5B4A" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="332" cy="598" r="50" fill="#1E5B4A" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="432" cy="598" r="50" fill="#2E7A5F" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="532" cy="598" r="50" fill="#1E5B4A" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="632" cy="598" r="50" fill="#1E5B4A" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="732" cy="598" r="50" fill="#2E7A5F" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="832" cy="598" r="50" fill="#1E5B4A" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="182" cy="548" r="50" fill="#1E5B4A" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="282" cy="548" r="50" fill="#2E7A5F" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="382" cy="548" r="50" fill="#1E5B4A" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="482" cy="548" r="50" fill="#1E5B4A" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="582" cy="548" r="50" fill="#2E7A5F" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="682" cy="548" r="50" fill="#1E5B4A" stroke="#FFF1D2" stroke-width="7"/>
+      <circle cx="782" cy="548" r="50" fill="#1E5B4A" stroke="#FFF1D2" stroke-width="7"/>
+    </g>
+    <circle cx="300" cy="500" r="18" fill="#16362E"/>
+    <rect x="352" y="488" width="300" height="24" rx="12" fill="#16362E" opacity="0.85"/>
+    <rect x="232" y="452" width="560" height="372" rx="52" fill="none" stroke="#0E2520" stroke-width="10"/>
+  </g></g>
+</svg>
