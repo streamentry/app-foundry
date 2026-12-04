@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>RigAtlas icon</title>
+  <rect width="1024" height="1024" fill="#F6F0DC"/>
+  <g stroke="#C3D3E3" stroke-width="6">
+    <line x1="256" y1="0" x2="256" y2="1024"/><line x1="512" y1="0" x2="512" y2="1024"/><line x1="768" y1="0" x2="768" y2="1024"/>
+    <line x1="0" y1="256" x2="1024" y2="256"/><line x1="0" y1="512" x2="1024" y2="512"/><line x1="0" y1="768" x2="1024" y2="768"/>
+  </g>
+  <g>
+    <path d="M-40 860 C 180 820, 230 640, 420 600 S 760 520, 1064 300" fill="none" stroke="#15233F" stroke-width="64" stroke-linecap="round"/>
+    <path d="M-40 860 C 180 820, 230 640, 420 600 S 760 520, 1064 300" fill="none" stroke="#F6C445" stroke-width="10" stroke-dasharray="34 30" stroke-linecap="round"/>
+    <path d="M296 250 H728 Q790 250 790 312 V650 Q790 712 728 712 H584 L512 812 L440 712 H296 Q234 712 234 650 V312 Q234 250 296 250 Z" fill="#1C4A93" stroke="#FFFCF2" stroke-width="22" stroke-linejoin="round"/>
+    <rect x="300" y="300" width="88" height="14" rx="7" fill="#F6C445"/>
+    <g fill="#FFFCF2">
+      <path d="M352 412 h236 q18 0 28 14 l52 72 q10 14 10 30 v58 q0 16 -16 16 h-310 q-16 0 -16 -16 v-158 q0 -16 16 -16 Z"/>
+    </g>
+    <g fill="#1C4A93">
+      <rect x="374" y="440" width="70" height="46" rx="6"/>
+      <rect x="460" y="440" width="70" height="46" rx="6"/>
+      <path d="M552 440 h44 l40 56 h-84 Z"/>
+      <rect x="336" y="526" width="342" height="10"/>
+    </g>
+    <g fill="#15233F" stroke="#FFFCF2" stroke-width="12">
+      <circle cx="412" cy="602" r="34"/>
+      <circle cx="606" cy="602" r="34"/>
+    </g>
+  </g>
+</svg>

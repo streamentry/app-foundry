@@ -22,7 +22,7 @@
     "site:build": "astro build --root site",
     "site:preview": "npm run site:build && wrangler dev --config site/dist/server/wrangler.json",
     "site:deploy": "node site/scripts/check-deploy.mjs && npm run site:build && wrangler deploy --config site/dist/server/wrangler.json",
-    "check": "npm run typecheck && npm run test && npm run architecture:check && npm run idea:verify && npm run retainer:pilot:test && npm run subscription:verify",
+    "check": "npm run typecheck && npm run test && npm run architecture:check && npm run idea:verify && npm run retainer:pilot:test && npm run subscription:verify && npm run store:check",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "lint": "eslint .",
@@ -62,7 +62,18 @@
     "invoice:android": "npm run android -w @foundry/idea-invoice-number-ledger",
     "invoice:test": "npm run test -w @foundry/idea-invoice-number-ledger",
     "invoice:bundle": "npm run bundle -w @foundry/idea-invoice-number-ledger",
-    "subscription:verify": "node --test scripts/tests/subscription-cohort.test.mjs"
+    "subscription:verify": "node --test scripts/tests/subscription-cohort.test.mjs",
+    "store:check": "node scripts/check-store-apps.mjs",
+    "acrefolio:ios": "npm run ios -w @foundry/acrefolio",
+    "acrefolio:android": "npm run android -w @foundry/acrefolio",
+    "rigatlas:ios": "npm run ios -w @foundry/rigatlas",
+    "rigatlas:android": "npm run android -w @foundry/rigatlas",
+    "hullledger:ios": "npm run ios -w @foundry/hullledger",
+    "hullledger:android": "npm run android -w @foundry/hullledger",
+    "certoak:ios": "npm run ios -w @foundry/certoak",
+    "certoak:android": "npm run android -w @foundry/certoak",
+    "scalerota:ios": "npm run ios -w @foundry/scalerota",
+    "scalerota:android": "npm run android -w @foundry/scalerota"
   },
   "devDependencies": {
     "@astrojs/cloudflare": "13.7.0",

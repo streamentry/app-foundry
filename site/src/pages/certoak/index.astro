@@ -1,0 +1,59 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="CertOak — IT Cert & CPE Tracker"
+  description="Track IT certification renewal cycles, continuing-education credits and evidence in one offline record."
+  path="/certoak/"
+>
+  <article class="page-width document-page product-page">
+    <p class="eyebrow">Tini Apps product</p>
+    <h1>CertOak</h1>
+    <p class="page-intro">
+      A renewal tracker for IT certifications. Enter each cycle's dates and the credits you
+      need, log every course, webinar and conference with a reference to its evidence, and see
+      how far along you are — on your phone, with no account.
+    </p>
+
+    <div class="product-facts">
+      <section>
+        <h2>Read the cycle at a glance</h2>
+        <p>A dial for each certification shows credits logged against time elapsed, with days left and the pace per month you need.</p>
+      </section>
+      <section>
+        <h2>Keep the evidence ledger</h2>
+        <p>Date, activity, provider, category, credits in steps of 0.25, and a certificate number or link for each entry.</p>
+      </section>
+      <section>
+        <h2>Renew without losing history</h2>
+        <p>Start the next cycle when you renew. Earlier cycles and every entry in them are kept.</p>
+      </section>
+    </div>
+
+    <section class="prose-block">
+      <h2>Free and Pro</h2>
+      <p>
+        Free covers one certification with unlimited credit entries. CertOak Pro adds more
+        certifications, local reminders before cycle ends and fee dates and when your pace slips,
+        a CSV evidence ledger export, and backup and restore, as a monthly or annual auto-renewing
+        subscription through the App Store or Google Play.
+      </p>
+      <h2>What it does not do</h2>
+      <p>
+        CertOak is a personal record keeper. Credit requirements, dates and amounts are what you
+        enter; it does not look up requirements, connect to any certification body, or tell you
+        whether credits were accepted. Entries can be marked "submitted to issuer" by you — never
+        "approved". It is not a compliance certificate and does not sync between devices. CertOak is
+        not affiliated with any certification issuer.
+      </p>
+    </section>
+
+    <div class="page-links">
+      <a class="button button-primary" href="/certoak/privacy/">Privacy and data</a>
+      <a class="text-link" href="/certoak/support/">Get help</a>
+    </div>
+  </article>
+</SiteLayout>

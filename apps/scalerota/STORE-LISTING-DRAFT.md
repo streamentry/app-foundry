@@ -1,0 +1,60 @@
+# ScaleRota store listing draft
+
+**Status: draft. Name, keywords and identifier availability are not verified. Not submitted.**
+
+## Identity
+
+- Publisher: Tini Apps
+- Home-screen name: ScaleRota
+- App Store name: **Reptile Tracker: ScaleRota** (26 characters)
+- Subtitle: Feeding, sheds & weight log (27 characters)
+- Google Play short description: Log feeding, sheds, weights and enclosure care per animal
+- Bundle / package ID: `app.runlumi.tiniapps.scalerota` (availability not checked)
+- Category: Lifestyle (candidate; alternative Productivity)
+- Age rating: 4+ / Everyone (no user-generated sharing, no web content)
+- Privacy policy: <https://tiniapps.runlumi.app/scalerota/privacy/>
+- Support: <https://tiniapps.runlumi.app/scalerota/support/>
+- Keyword hypotheses (unverified volume): reptile feeding tracker, snake feeding log, gecko, shed tracker, reptile weight
+
+## Description draft
+
+ScaleRota is a fast care log for reptile keepers. Every animal gets a roster tile with one-tap
+Fed, Refused, Shed and Weigh buttons — log it the moment it happens, undo if you tapped the wrong one.
+
+• Days since the last meal and the next feeding day from your own interval
+• Refusals in a row, last shed and the days between recent sheds
+• Weights in grams and length in cm, with the change since the last weigh-in
+• Enclosure care: spot clean, full clean, substrate, water, bulb/UVB
+• No account. Your records stay on your device.
+
+ScaleRota Pro adds more animals, feeding-day reminders, CSV export and backup & restore.
+
+ScaleRota is a record keeper. It does not give veterinary, health or husbandry advice and does not
+suggest feeding schedules. If you're worried about your animal, contact a reptile veterinarian.
+
+## In-app purchases (create before TestFlight / internal testing)
+
+One subscription group "ScaleRota Pro", two auto-renewing subscriptions:
+
+| Product ID | Period | Price hypothesis |
+| --- | --- | --- |
+| `app.runlumi.tiniapps.scalerota.pro.monthly` | 1 month | $1.99 |
+| `app.runlumi.tiniapps.scalerota.pro.annual` | 1 year | $19.99 |
+
+Play Console: create two subscription products with these IDs, each with one auto-renewing base plan
+(the app uses the first offer token returned). No free trial configured.
+
+## Data safety / privacy labels
+
+- Apple: Data Not Collected. No tracking.
+- Google Play: no data collected or shared; nothing is transmitted.
+- Purchases are handled by Apple/Google; the app reads entitlement on-device only.
+
+## Outstanding before submission (owner)
+
+- [ ] Trademark / name search for "ScaleRota"; resolve overlap with the `reptile-feeding-log` idea.
+- [ ] Confirm `PUBLIC_SUPPORT_EMAIL` is set for the site and deploy the ScaleRota pages.
+- [ ] Create IAP products and test purchase, restore, cancel and lapse in sandbox on both stores.
+- [ ] Screenshots (6.9" iPhone, 13" iPad, Android phone) from a real build with sample records.
+- [ ] Device QA in `QA.md`, including VoiceOver/TalkBack, largest text size and Reduce Motion.
+- [ ] Owner approval of icon, listing copy and price.

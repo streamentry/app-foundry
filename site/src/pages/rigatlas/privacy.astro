@@ -1,0 +1,64 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="RigAtlas privacy"
+  description="How RigAtlas stores RV, service, meter and checklist records."
+  path="/rigatlas/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Privacy · RigAtlas</p>
+    <h1>Your RV records stay on your phone.</h1>
+    <p class="updated-line">Effective 4 December 2026</p>
+
+    {!supportEmail && (
+      <aside class="draft-notice" aria-label="Publication status">
+        <strong>Pre-release notice</strong>
+        <p>The privacy contact is not set yet. This page is not ready to serve as the store privacy policy.</p>
+      </aside>
+    )}
+
+    <div class="prose-block">
+      <h2>What the app stores</h2>
+      <p>
+        Rig names, types, distance unit and notes; component names, types, the intervals you set and your manual
+        references; service dates, odometer and hour readings, shop names, costs, references and notes; meter
+        readings; your seasonal checklists; and your reminder and plan preferences. These are kept in a local
+        database on your device. RigAtlas has no account, cloud sync, location access, advertising, analytics or
+        tracking, and Tini Apps does not receive your records.
+      </p>
+
+      <h2>Purchases</h2>
+      <p>
+        RigAtlas Pro is sold through the App Store or Google Play. Apple or Google process the payment under their own
+        privacy policies. The app asks the store on your device whether a subscription is active and remembers the
+        answer locally. Tini Apps does not receive your payment details or store account identity.
+      </p>
+
+      <h2>Reminders</h2>
+      <p>
+        If you turn on reminders, the app asks for notification permission and schedules local notifications on the
+        device for date-based intervals. They show the component name, rig name and due date. No push token is
+        created or sent anywhere.
+      </p>
+
+      <h2>Export, backup and deletion</h2>
+      <p>
+        CSV export and backup files are created only when you ask, and passed to the system share sheet; the
+        destination you choose may keep its own copy. Restoring a backup replaces your current records after you
+        confirm. Settings → Delete all records removes everything from the app. Deleting the app removes its data
+        unless your operating system keeps it in a device backup.
+      </p>
+
+      <h2>Children</h2>
+      <p>RigAtlas is not directed to children and does not knowingly collect information from them.</p>
+
+      <h2>Contact</h2>
+      {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </div>
+  </article>
+</SiteLayout>

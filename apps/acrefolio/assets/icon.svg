@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Acrefolio icon</title>
+  <rect width="1024" height="1024" fill="#355E32"/>
+  <g>
+    <rect x="212" y="212" width="600" height="600" rx="56" fill="#F4EFE0"/>
+    <path d="M212 392 C 352 332, 472 452, 612 392 S 812 352, 812 352" fill="none" stroke="#355E32" stroke-width="22" stroke-linecap="round"/>
+    <path d="M212 512 C 362 452, 452 572, 592 512 S 812 472, 812 472" fill="none" stroke="#355E32" stroke-width="22" stroke-linecap="round" opacity="0.55"/>
+    <path d="M212 632 C 342 592, 412 662, 512 640" fill="none" stroke="#355E32" stroke-width="22" stroke-linecap="round" opacity="0.3"/>
+    <circle cx="664" cy="664" r="84" fill="#F4EFE0" stroke="#A35A1C" stroke-width="30"/>
+    <circle cx="664" cy="664" r="22" fill="#A35A1C"/>
+    <rect x="212" y="212" width="600" height="600" rx="56" fill="none" stroke="#1E2A1C" stroke-width="10"/>
+  </g>
+</svg>

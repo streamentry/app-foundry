@@ -1,0 +1,65 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Acrefolio privacy"
+  description="How Acrefolio stores property system and service records."
+  path="/acrefolio/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Privacy · Acrefolio</p>
+    <h1>Your property records stay on your phone.</h1>
+    <p class="updated-line">Effective 4 December 2026</p>
+
+    {!supportEmail && (
+      <aside class="draft-notice" aria-label="Publication status">
+        <strong>Pre-release notice</strong>
+        <p>The privacy contact is not set yet. This page is not ready to serve as the store privacy policy.</p>
+      </aside>
+    )}
+
+    <div class="prose-block">
+      <h2>What the app stores</h2>
+      <p>
+        System names, types, repeat intervals, due dates and notes; service dates, work type,
+        contractor names, costs and notes; and your reminder and plan preferences. These are
+        kept in a local database on your device. Acrefolio has no account, cloud sync,
+        advertising, analytics or tracking, and Tini Apps does not receive your records.
+      </p>
+
+      <h2>Purchases</h2>
+      <p>
+        Acrefolio Pro is sold through the App Store or Google Play. Apple or Google process
+        the payment under their own privacy policies. The app asks the store on your device
+        whether a subscription is active and remembers the answer locally. Tini Apps does not
+        receive your payment details or store account identity.
+      </p>
+
+      <h2>Reminders</h2>
+      <p>
+        If you turn on reminders, the app asks for notification permission and schedules
+        local notifications on the device. They show the system name and due date. No push
+        token is created or sent anywhere.
+      </p>
+
+      <h2>Export, backup and deletion</h2>
+      <p>
+        CSV export and backup files are created only when you ask, and passed to the system
+        share sheet; the destination you choose may keep its own copy. Restoring a backup
+        replaces your current records after you confirm. Settings → Delete all records
+        removes everything from the app. Deleting the app removes its data unless your
+        operating system keeps it in a device backup.
+      </p>
+
+      <h2>Children</h2>
+      <p>Acrefolio is not directed to children and does not knowingly collect information from them.</p>
+
+      <h2>Contact</h2>
+      {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </div>
+  </article>
+</SiteLayout>

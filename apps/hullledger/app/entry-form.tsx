@@ -1,0 +1,91 @@
+import { useState } from 'react';
+import { router, useLocalSearchParams } from 'expo-router';
+import { deleteEntry, saveEntry } from '../src/data/repository';
+import {
+  DONE_BY, DONE_BY_LABELS, formatHours, formatMoney, isAfter, makeEntry, MAX_TEXT, meterPoints, newId, parseHours, parseMoney,
+  serviceName, type DoneBy,
+} from '../src/domain';
+import { errorText, useRecords } from '../src/state/AppState';
+import { Banner, Body, Button, Choice, DateField, Field, Screen } from '../src/ui/components';
+import { confirmDestructive, decideMeter } from '../src/ui/prompts';
+
+export default function EntryForm() {
+  const { itemId, id } = useLocalSearchParams<{ itemId: string; id?: string }>();
+  const { records, fleet, refresh, today } = useRecords();
+  const item = records.items.find((i) => i.id === itemId);
+  const existing = id ? records.entries.find((e) => e.id === id) : undefined;
+  const meter = fleet.find((v) => v.vessel.id === item?.vesselId)?.meter;
+
+  const [date, setDate] = useState<string | null>(existing?.date ?? today);
+  const [hours, setHours] = useState(existing ? formatHours(existing.tenths) : '');
+  const [doneBy, setDoneBy] = useState<DoneBy>(existing?.doneBy ?? 'diy');
+  const [cost, setCost] = useState(existing ? formatMoney(existing.costMinor) : '');
+  const [note, setNote] = useState(existing?.note ?? '');
+  const [error, setError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+
+  if (!item) {
+    return (
+      <Screen>
+        <Body>This service item is no longer in your records.</Body>
+        <Button kind="quiet" label="Close" onPress={() => router.back()} />
+      </Screen>
+    );
+  }
+
+  const save = async () => {
+    setError(null);
+    if (!date) { setError('Choose the date the work was done.'); return; }
+    if (isAfter(date, today)) { setError('The service date cannot be in the future.'); return; }
+    try {
+      setSaving(true);
+      const entryId = existing?.id ?? newId('svc');
+      const tenths = parseHours(hours);
+      let meterReset = false;
+      if (tenths !== null) {
+        const points = meterPoints(item.vesselId, records.readings, records.entries, records.items);
+        const decision = await decideMeter(points, { id: entryId, date, tenths }, 'service', existing?.meterReset ?? false);
+        if (decision === 'cancel') return;
+        meterReset = decision === 'save-reset';
+      }
+      const entry = makeEntry({ id: entryId, itemId: item.id, date, tenths, meterReset, doneBy, costMinor: parseMoney(cost), note });
+      await saveEntry(entry, item.vesselId);
+      await refresh();
+      router.back();
+    } catch (e: unknown) {
+      setError(errorText(e, 'This service could not be saved.'));
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const remove = async () => {
+    if (!existing) return;
+    const ok = await confirmDestructive('Delete this log entry?', `${serviceName(item)} on ${existing.date} will be removed. This cannot be undone.`, 'Delete');
+    if (!ok) return;
+    try {
+      await deleteEntry(existing.id);
+      await refresh();
+      router.back();
+    } catch (e: unknown) {
+      setError(errorText(e, 'This entry could not be deleted.'));
+    }
+  };
+
+  const meterHelp = meter?.display !== null && meter?.display !== undefined
+    ? `Optional. Last known meter: ${formatHours(meter.display)} h on ${meter.date}. Needed for engine-hour intervals.`
+    : 'Optional. Needed for engine-hour intervals.';
+
+  return (
+    <Screen footer={<Button label={existing ? 'Save changes' : 'Log service'} onPress={() => void save()} disabled={saving} />}>
+      {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
+      <Body muted>{serviceName(item)}</Body>
+      <DateField label="Date of work" value={date} onChange={setDate} maximumDate={new Date()} />
+      <Field label="Engine hours at service" value={hours} onChangeText={setHours} keyboardType="decimal-pad" placeholder="e.g. 1,234.5" help={meterHelp} maxLength={9} />
+      <Choice label="Done by" options={DONE_BY} labels={DONE_BY_LABELS} value={doneBy} onChange={setDoneBy} />
+      <Field label="Cost" value={cost} onChangeText={setCost} placeholder="Optional, e.g. 185.00" keyboardType="decimal-pad" help="In your own currency. Stored exactly, to the cent." maxLength={14} />
+      <Field label="Note" value={note} onChangeText={setNote} placeholder="Yard, parts, oil grade, findings…" multiline maxLength={MAX_TEXT} />
+      {existing ? <Button kind="danger" label="Delete this entry" onPress={() => void remove()} /> : null}
+    </Screen>
+  );
+}

@@ -1,0 +1,214 @@
+import { useState } from 'react';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import {
+  CATEGORY_CODES, creditsText, cycleProgress, daysBetween, cycleYears, cyclesFor, describeDaysLeft, describeFee, describeGauge,
+  describePace, ENTRY_STATUS_LABELS, formatCredits, formatMoney, inCycle, sortEntries, type CreditEntry, type Cycle,
+} from '../../src/domain/certs';
+import { useRecords } from '../../src/state/AppState';
+import { Banner, Body, Button, CycleGauge, HeaderLink, PanelHeader, Readout, Screen, SectionLabel, StatusTag } from '../../src/ui/components';
+import { fonts, MIN_TARGET, space, statusColor, tabular, useOakTheme } from '../../src/ui/theme';
+
+function cycleLabel(c: Cycle): string {
+  return `${c.start.slice(0, 4)}–${c.end.slice(0, 4)}${c.closedOn ? ' · archived' : ' · current'}`;
+}
+
+function LedgerRow({ entry, cycle, onPress }: { entry: CreditEntry; cycle: Cycle; onPress: () => void }) {
+  const { p } = useOakTheme();
+  const outside = !inCycle(cycle, entry.date);
+  const meta = [CATEGORY_CODES[entry.category], ENTRY_STATUS_LABELS[entry.status], entry.evidence ? 'Evidence noted' : 'No evidence noted'];
+  const spoken = `${entry.date}. ${entry.title}${entry.provider ? `, ${entry.provider}` : ''}. ${creditsText(entry.quarters)} credits. ${ENTRY_STATUS_LABELS[entry.status]}. ${entry.evidence ? `Evidence: ${entry.evidence}` : 'No evidence noted'}.${outside ? ' Outside cycle dates, not counted.' : ''}`;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={spoken}
+      accessibilityHint="Edit this entry"
+      onPress={onPress}
+      style={({ pressed }) => [styles.row, { borderBottomColor: p.rule, backgroundColor: pressed ? p.well : p.panel }]}
+    >
+      <Text style={[styles.cDate, tabular, { color: p.muted }]}>{entry.date}</Text>
+      <View style={styles.cActivity}>
+        <Text style={[styles.activity, { color: p.ink }]}>{entry.title}</Text>
+        {entry.provider ? <Text style={[styles.provider, { color: p.muted }]}>{entry.provider}</Text> : null}
+        <Text style={[styles.meta, { color: entry.status === 'submitted' ? p.signal : p.muted }]}>{meta.join(' · ')}</Text>
+        {outside ? <Text style={[styles.meta, { color: p.behind }]}>Outside cycle dates — not counted</Text> : null}
+      </View>
+      <Text style={[styles.cCredits, tabular, { color: outside ? p.muted : p.ink, textDecorationLine: outside ? 'line-through' : 'none' }]}>
+        {formatCredits(entry.quarters)}
+      </Text>
+    </Pressable>
+  );
+}
+
+export default function CertDetail() {
+  const { p } = useOakTheme();
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const { certs, cycles, entries, today } = useRecords();
+  const cert = certs.find((c) => c.id === id);
+  const own = cert ? cyclesFor(cert.id, cycles) : [];
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const cycle = own.find((c) => c.id === selectedId) ?? own.find((c) => c.closedOn === null) ?? own[0];
+
+  if (!cert || !cycle) {
+    return (
+      <Screen>
+        <Body>This certification is no longer in your records.</Body>
+        <Button kind="quiet" label="Back to all certifications" onPress={() => router.back()} />
+      </Screen>
+    );
+  }
+
+  const progress = cycleProgress(cycle, entries, today);
+  const ledger = sortEntries(entries.filter((e) => e.cycleId === cycle.id));
+  const years = cert.annualMinQuarters !== null ? cycleYears(cycle, entries, cert.annualMinQuarters, today) : [];
+  const archived = cycle.closedOn !== null;
+  const c = statusColor(p, progress.status);
+  const req = cycle.requiredQuarters;
+  const fee = describeFee(cert.feeDue ? daysBetween(today, cert.feeDue) : null);
+  const reference = [cert.issuer.toUpperCase(), cert.credentialId ? `ID ${cert.credentialId}` : ''].filter(Boolean).join(' · ');
+
+  const footer = archived
+    ? <Button kind="quiet" label="Show current cycle" onPress={() => setSelectedId(null)} />
+    : <Button label="Log credits" onPress={() => router.push({ pathname: '/entry-form', params: { certId: cert.id } })} />;
+
+  return (
+    <Screen footer={footer}>
+      <Stack.Screen options={{
+        title: '',
+        headerRight: () => (
+          <HeaderLink label="Edit" accessibilityLabel={`Edit ${cert.name}`} onPress={() => router.push({ pathname: '/cert-form', params: { id: cert.id } })} />
+        ),
+      }} />
+      <PanelHeader reference={reference} title={cert.name} note={cert.notes || undefined} />
+
+      {own.length > 1 ? (
+        <View style={styles.cycles} accessibilityRole="radiogroup" accessibilityLabel="Cycle">
+          {own.map((y) => {
+            const on = y.id === cycle.id;
+            return (
+              <Pressable key={y.id} accessibilityRole="radio" accessibilityState={{ checked: on }} onPress={() => setSelectedId(y.id)}
+                style={[styles.cycleChip, { borderColor: on ? p.ink : p.rule, backgroundColor: on ? p.ink : p.panel }]}>
+                <Text style={[styles.cycleChipText, tabular, { color: on ? p.canvas : p.ink }]}>{cycleLabel(y)}</Text>
+              </Pressable>
+            );
+          })}
+        </View>
+      ) : null}
+
+      {archived ? <Banner text={`Archived cycle, closed ${cycle.closedOn}. Its entries are kept and still editable.`} /> : null}
+
+      <View style={[styles.instrument, { backgroundColor: p.panel, borderColor: p.rule }]}>
+        <View style={styles.instrumentTop}>
+          <Text style={[styles.cycleDates, tabular, { color: p.muted }]}>{cycle.start} → {cycle.end}</Text>
+          <StatusTag status={progress.status} />
+        </View>
+        <View style={styles.gaugeWrap}>
+          <CycleGauge
+            size={220}
+            creditFraction={progress.creditFraction}
+            timeFraction={progress.timeFraction}
+            status={progress.status}
+            center={req === null ? formatCredits(progress.loggedQuarters) : `${Math.round((progress.creditFraction ?? 0) * 100)}%`}
+            centerLabel={req === null ? 'CREDITS LOGGED' : 'OF TARGET LOGGED'}
+            description={describeGauge(progress)}
+          />
+          <Text style={[styles.legend, { color: p.muted }]}>
+            Ticks fill with logged credits. The long needle marks {Math.round(progress.timeFraction * 100)}% of the cycle elapsed.
+          </Text>
+        </View>
+        <View style={styles.readouts}>
+          <Readout label="Logged" value={formatCredits(progress.loggedQuarters)} unit="credits" />
+          <Readout label="Required" value={req === null ? '—' : formatCredits(req)} unit={req === null ? 'not set' : 'your entry'} />
+          <Readout label="Remaining" value={progress.remainingQuarters === null ? '—' : formatCredits(progress.remainingQuarters)} unit="credits" />
+        </View>
+        <View style={styles.readouts}>
+          <Readout label="Days left" value={String(Math.max(0, progress.daysLeft))} unit={describeDaysLeft(progress.daysLeft)} color={progress.daysLeft < 0 ? p.ended : undefined} />
+          <Readout label="Pace" value={progress.paceQuartersPerMonth === null ? '—' : formatCredits(progress.paceQuartersPerMonth)} unit="credits / month" color={c} />
+          <Readout label="Submitted" value={formatCredits(progress.submittedQuarters)} unit="owner-marked" />
+        </View>
+        <Text style={[styles.paceLine, { color: c }]}>{describePace(progress)}</Text>
+      </View>
+
+      {!archived ? (
+        <Button kind="quiet" label="Start next cycle" hint="Archives this cycle with all its entries and opens a new one"
+          onPress={() => router.push({ pathname: '/cycle-form', params: { certId: cert.id } })} />
+      ) : null}
+
+      {years.length > 0 && cert.annualMinQuarters !== null ? (
+        <>
+          <SectionLabel>{`Annual minimum · ${formatCredits(cert.annualMinQuarters)}`}</SectionLabel>
+          {years.map((y) => (
+            <View key={y.index} style={[styles.yearRow, { borderBottomColor: p.rule }]} accessible
+              accessibilityLabel={`Cycle year ${y.index}, ${y.start} to ${y.end}: ${creditsText(y.loggedQuarters)} credits logged. ${y.met ? 'Minimum met in your log' : 'Below minimum in your log'}${y.current ? ', current year' : ''}.`}>
+              <Text style={[styles.yearIdx, tabular, { color: p.muted }]}>Y{y.index}</Text>
+              <Text style={[styles.yearDates, tabular, { color: p.ink }]}>{y.start} – {y.end}{y.current ? '  ◂ now' : ''}</Text>
+              <Text style={[styles.yearVal, tabular, { color: y.met ? p.complete : p.ink }]}>{formatCredits(y.loggedQuarters)}</Text>
+              <Text style={[styles.yearMet, { color: y.met ? p.complete : p.muted }]}>{y.met ? 'MET' : 'BELOW'}</Text>
+            </View>
+          ))}
+        </>
+      ) : null}
+
+      {fee ? (
+        <Text style={[styles.fee, tabular, { color: p.muted }]}>
+          {fee} · {cert.feeDue}{cert.feeMinor !== null ? ` · ${formatMoney(cert.feeMinor)}` : ''}
+        </Text>
+      ) : null}
+
+      <SectionLabel right={<Text style={[styles.count, tabular, { color: p.muted }]}>{ledger.length} {ledger.length === 1 ? 'entry' : 'entries'}</Text>}>Evidence ledger</SectionLabel>
+      {ledger.length === 0 ? (
+        <Body muted>No credits logged in this cycle yet. Log a course, webinar or conference with a certificate number or link as evidence.</Body>
+      ) : (
+        <View style={[styles.table, { borderColor: p.rule }]}>
+          <View style={[styles.thead, { backgroundColor: p.well }]} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+            <Text style={[styles.th, styles.cDate, { color: p.muted }]}>DATE</Text>
+            <Text style={[styles.th, styles.cActivity, { color: p.muted }]}>ACTIVITY · EVIDENCE</Text>
+            <Text style={[styles.th, styles.cCreditsHead, { color: p.muted }]}>CREDITS</Text>
+          </View>
+          {ledger.map((e) => (
+            <LedgerRow key={e.id} entry={e} cycle={cycle}
+              onPress={() => router.push({ pathname: '/entry-form', params: { certId: cert.id, id: e.id } })} />
+          ))}
+          <View style={[styles.tfoot, { backgroundColor: p.well }]}>
+            <Text style={[styles.th, { color: p.muted, flex: 1 }]}>COUNTED IN CYCLE</Text>
+            <Text style={[styles.total, tabular, { color: p.ink }]}>{formatCredits(progress.loggedQuarters)}</Text>
+          </View>
+        </View>
+      )}
+      <Body muted>Statuses are your own notes. CertOak does not contact issuers and cannot tell whether credits were accepted.</Body>
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  cycles: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s, marginBottom: space.l },
+  cycleChip: { minHeight: MIN_TARGET, justifyContent: 'center', paddingHorizontal: space.m, borderWidth: 1, borderRadius: 3 },
+  cycleChipText: { fontFamily: fonts.figure, fontSize: 15, fontWeight: '600' },
+  instrument: { borderWidth: 1, borderRadius: 4, padding: space.l, marginBottom: space.s },
+  instrumentTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: space.s, flexWrap: 'wrap' },
+  cycleDates: { fontFamily: fonts.figure, fontSize: 15, fontWeight: '600' },
+  gaugeWrap: { alignItems: 'center', marginVertical: space.l },
+  legend: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18, textAlign: 'center', marginTop: space.s, maxWidth: 300 },
+  readouts: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s, marginTop: space.s },
+  paceLine: { fontFamily: fonts.figure, fontSize: 16, fontWeight: '700', marginTop: space.m, fontVariant: ['tabular-nums'] },
+  yearRow: { flexDirection: 'row', alignItems: 'center', gap: space.s, minHeight: MIN_TARGET, borderBottomWidth: StyleSheet.hairlineWidth },
+  yearIdx: { fontFamily: fonts.display, fontSize: 14, fontWeight: '700', width: 28 },
+  yearDates: { fontFamily: fonts.figure, fontSize: 14, flex: 1 },
+  yearVal: { fontFamily: fonts.figure, fontSize: 16, fontWeight: '700', minWidth: 64, textAlign: 'right' },
+  yearMet: { fontFamily: fonts.display, fontSize: 13, fontWeight: '700', letterSpacing: 1, width: 52, textAlign: 'right' },
+  fee: { fontFamily: fonts.figure, fontSize: 15, marginTop: space.l },
+  count: { fontFamily: fonts.figure, fontSize: 14 },
+  table: { borderWidth: 1, borderRadius: 3, overflow: 'hidden', marginBottom: space.l },
+  thead: { flexDirection: 'row', paddingHorizontal: space.m, paddingVertical: space.s, gap: space.s },
+  th: { fontFamily: fonts.display, fontSize: 12, fontWeight: '700', letterSpacing: 1.2 },
+  row: { flexDirection: 'row', alignItems: 'flex-start', paddingHorizontal: space.m, paddingVertical: space.m, gap: space.s, minHeight: MIN_TARGET + 12, borderBottomWidth: StyleSheet.hairlineWidth },
+  cDate: { fontFamily: fonts.figure, fontSize: 14, width: 88 },
+  cActivity: { flex: 1 },
+  cCredits: { fontFamily: fonts.figure, fontSize: 17, fontWeight: '700', minWidth: 60, textAlign: 'right' },
+  cCreditsHead: { minWidth: 60, textAlign: 'right' },
+  activity: { fontFamily: fonts.body, fontSize: 16, lineHeight: 21, fontWeight: '700' },
+  provider: { fontFamily: fonts.body, fontSize: 14, lineHeight: 19 },
+  meta: { fontFamily: fonts.display, fontSize: 13, fontWeight: '600', letterSpacing: 0.4, marginTop: 2 },
+  tfoot: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: space.m, paddingVertical: space.m },
+  total: { fontFamily: fonts.figure, fontSize: 18, fontWeight: '800' },
+});

@@ -1,0 +1,123 @@
+import { useState } from 'react';
+import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { deleteReading, saveReading } from '../src/data/repository';
+import {
+  checkMeterOrder, currentMeter, dateKey, describeMeterConflict, formatWhole, makeReading, MAX_HOURS, MAX_ODOMETER,
+  METER_LABELS, meterObservations, meterUnit, METERS, newId, parseWhole, type Meter,
+} from '../src/domain/rig';
+import { useRecords } from '../src/state/AppState';
+import { Banner, Body, Button, DateField, Field, Screen, SectionLabel } from '../src/ui/components';
+import { fonts, MIN_TARGET, space, useAtlasTheme } from '../src/ui/theme';
+
+const HISTORY_LIMIT = 30;
+
+export default function MeterLog() {
+  const { p } = useAtlasTheme();
+  const params = useLocalSearchParams<{ rigId: string; meter: string }>();
+  const { rigs, components, entries, readings, refresh } = useRecords();
+  const rig = rigs.find((r) => r.id === params.rigId);
+  const meter = (METERS as readonly string[]).includes(params.meter) ? params.meter as Meter : null;
+
+  const [date, setDate] = useState<string | null>(dateKey(new Date()));
+  const [value, setValue] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+
+  if (!rig || !meter) {
+    return (
+      <Screen>
+        <Body>This meter is no longer in your records.</Body>
+        <Button kind="quiet" label="Close" onPress={() => router.back()} />
+      </Screen>
+    );
+  }
+
+  const unit = meterUnit(meter, rig.distanceUnit);
+  const observations = meterObservations(rig.id, meter, readings, components, entries);
+  const current = currentMeter(observations);
+  const recent = [...observations].reverse().slice(0, HISTORY_LIMIT);
+
+  const save = async () => {
+    setError(null);
+    if (!date) { setError('Choose the date of the reading.'); return; }
+    try {
+      setSaving(true);
+      const parsed = parseWhole(value, METER_LABELS[meter], meter === 'odometer' ? MAX_ODOMETER : MAX_HOURS);
+      if (parsed === null) { setError('Enter the reading shown on the meter.'); return; }
+      const reading = makeReading({ id: newId('mtr'), rigId: rig.id, meter, date, value: parsed });
+      const conflict = describeMeterConflict(checkMeterOrder({ date, value: parsed }, observations), meter, rig.distanceUnit);
+      if (conflict) {
+        const ok = await new Promise<boolean>((resolve) => Alert.alert(
+          'Meter would go backwards',
+          `${conflict}\n\nSave anyway only if the gauge was replaced or an earlier entry was wrong.`,
+          [{ text: 'Go back and fix', style: 'cancel', onPress: () => resolve(false) }, { text: 'Save anyway', style: 'destructive', onPress: () => resolve(true) }],
+          { cancelable: true, onDismiss: () => resolve(false) },
+        ));
+        if (!ok) return;
+      }
+      await saveReading(reading);
+      await refresh();
+      router.back();
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : 'This reading could not be saved.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const remove = (id: string, label: string) => {
+    Alert.alert('Delete this reading?', `${label} will be removed. This cannot be undone.`, [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Delete', style: 'destructive', onPress: async () => {
+          try {
+            await deleteReading(id);
+            await refresh();
+          } catch (e: unknown) {
+            setError(e instanceof Error ? e.message : 'This reading could not be deleted.');
+          }
+        },
+      },
+    ]);
+  };
+
+  return (
+    <Screen footer={<Button label="Save reading" onPress={save} disabled={saving} />}>
+      <Stack.Screen options={{ title: METER_LABELS[meter] }} />
+      {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
+      <Body muted>{`${rig.name} · now ${current ? `${formatWhole(current.value)} ${unit} (${current.date})` : 'no reading yet'}`}</Body>
+      <DateField label="Date of reading" value={date} onChange={setDate} />
+      <Field label={`Reading (${unit})`} value={value} onChangeText={setValue} keyboardType="number-pad" placeholder={current ? formatWhole(current.value) : 'e.g. 42,180'}
+        maxLength={11} autoFocus help="Whole numbers. Meters only count up — RigAtlas asks before saving a lower value." />
+
+      <SectionLabel>{`Recent · ${observations.length}`}</SectionLabel>
+      {recent.length === 0 ? <Body muted>No readings yet.</Body> : null}
+      {recent.map((o) => {
+        const label = `${formatWhole(o.value)} ${unit} on ${o.date}`;
+        return (
+          <View key={`${o.source}-${o.id}`} style={[styles.row, { borderColor: p.grid }]}>
+            <View style={styles.rowBody}>
+              <Text style={[styles.value, { color: p.ink }]}>{`${formatWhole(o.value)} ${unit}`}</Text>
+              <Text style={[styles.meta, { color: p.muted }]}>{o.source === 'service' ? `${o.date} · from a service entry` : o.date}</Text>
+            </View>
+            {o.source === 'reading' ? (
+              <Pressable accessibilityRole="button" accessibilityLabel={`Delete reading ${label}`} onPress={() => remove(o.id, label)} style={styles.delete}>
+                <Text style={[styles.deleteText, { color: p.overdue }]}>Delete</Text>
+              </Pressable>
+            ) : null}
+          </View>
+        );
+      })}
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: { flexDirection: 'row', alignItems: 'center', borderBottomWidth: StyleSheet.hairlineWidth, minHeight: MIN_TARGET + 8, gap: space.m },
+  rowBody: { flex: 1, paddingVertical: space.s },
+  value: { fontFamily: fonts.mono, fontSize: 18, fontWeight: '700' },
+  meta: { fontFamily: fonts.body, fontSize: 14 },
+  delete: { minHeight: MIN_TARGET, minWidth: MIN_TARGET, justifyContent: 'center', alignItems: 'center' },
+  deleteText: { fontFamily: fonts.body, fontSize: 15, fontWeight: '700' },
+});
