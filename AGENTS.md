@@ -21,11 +21,12 @@ Build useful, original, accessible mobile utilities with measurable demand. Corr
 
 ## Subagents and model cost
 
-Use the cheapest model that can do the job reliably. When delegating to a subagent, set the model explicitly (for example `model: "haiku"` in Claude Code) rather than inheriting the parent's.
+Use the cheapest model that can do the job reliably. When delegating to a subagent or worker, always set the model explicitly (`model: "haiku"` or `model: "sonnet"` in Claude Code) rather than inheriting the parent's. Escalate one tier at a time: Haiku → Sonnet → the stronger default model (Opus).
 
-- **Use Haiku for:** read-only exploration and file/symbol search, summarizing logs or test output, running `npm run check`/`lint`/`doctor`/`format:check` and reporting results, mechanical edits with a precise spec (renames, copy tweaks, token swaps, import fixes), docs lookups, and fan-out tasks repeated per app or per file.
-- **Keep on the stronger default model:** architecture and cross-package changes, security/privacy/accessibility review, design and originality judgment, ambiguous bug diagnosis, release/store-readiness decisions, and anything touching the authority boundary below.
-- Give Haiku subagents a narrow, explicit brief (files, exact change, done condition). If a Haiku result is uncertain, inconsistent or fails verification, re-run on the stronger model instead of iterating cheaply.
+- **Use Haiku for:** read-only exploration and file/symbol search, summarizing logs or test output, running `npm run check`/`lint`/`doctor`/`format:check`/`idea:verify`/`idea:smoke` and reporting results, mechanical edits with a precise spec (renames, copy tweaks, token swaps, import fixes), docs lookups, and fan-out tasks repeated per app or per file.
+- **Use Sonnet for:** routine implementation inside one app or package with a clear spec, writing and fixing unit tests for pure business logic, fixing type/lint/build errors, bounded refactors, first-pass code review of a diff, and parallel workers in multi-agent fan-outs that need real coding judgment but not architectural decisions.
+- **Keep on the stronger default model:** architecture and cross-package changes, security/privacy/accessibility review, design and originality judgment, ambiguous bug diagnosis, the domain invariants below (cash, retainer, invoice-reference), release/store-readiness decisions, orchestrating multi-agent work, and anything touching the authority boundary below.
+- Give Haiku and Sonnet workers a narrow, explicit brief (files, exact change, done condition). If a result is uncertain, inconsistent or fails verification, re-run one tier higher instead of iterating cheaply.
 - Cheaper delegation never relaxes verification: the parent agent still checks results before reporting them.
 
 ## Design-specific contract
