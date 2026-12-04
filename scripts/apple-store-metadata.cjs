@@ -102,7 +102,7 @@ function appleMetadata(app) {
     configVersion: 0,
     apple: {
       version: '1.0.0',
-      copyright: `${new Date().getFullYear()} Tini Apps`,
+      copyright: `${new Date().getFullYear()} Cloudjet Solutions Pte. Ltd.`,
       categories: app.categories,
       release: { automaticRelease: true, phasedRelease: false },
       advisory: ADVISORY_NONE,
