@@ -53,6 +53,7 @@ export function validateSpec(spec: IdeaSpec): void {
   if(!spec.cta.trim()||!spec.job.trim()||!spec.icp.trim())throw new RangeError('Missing product promise: '+spec.slug);
   const required:Record<string,readonly string[]>={
     rounding:['clockIn','clockOut','interval'],
+    stayDays:['start','end'],
     cash:['hundreds','fifties','twenties','tens','fives','ones'],
     shortage:['ordered','received'],
     commission:['amount','percent'],
@@ -118,6 +119,11 @@ export function calculate(spec:IdeaSpec, entry:Entry):Metric|null {
   };
   switch(spec.rule){
     case 'none':case 'unique:first':return null;
+    case 'stayDays': {
+      const days=daysBetween(v.start??'',v.end??'')+1;
+      if(days<1)throw new RangeError('Exit date must be on or after entry date');
+      return m(days,'Inclusive trip days (not visa eligibility)',' days');
+    }
     case 'counterValue':return m(entry.count,'Current count');
     case 'rounding':{
       const interval=get('interval');if(![5,10,15,30].includes(interval))throw new RangeError('Unsupported rounding interval');

@@ -18,8 +18,8 @@ for(const id of products){
 }
 assert.equal(ids.size,products.length,'Ten existing apps must keep distinct iOS identifiers');
 const ideas=read('docs/ideas/ideas.json').ideas;
-assert.equal(ideas.length,100);
+assert.equal(ideas.length,120);
 assert.ok(existsSync(new URL('../packages/idea-engine/src/specs.ts',import.meta.url)));
 assert.equal(read('apps/idea-lab/package.json').name,'@foundry/idea-lab');
 assert.equal(read('apps/starter/package.json').main,'expo-router/entry');
-console.log('Architecture verified: ten original apps, 100 independent research MVPs and Idea Lab.');
+console.log('Architecture verified: ten original apps, 120 independent research MVPs and Idea Lab.');

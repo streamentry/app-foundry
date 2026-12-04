@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "License & CE Tracker: CredRota",
+    "slug": "foundry-idea-111",
+    "scheme": "foundry-idea-111",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.streamentry.foundry.idea.i111"
+    },
+    "android": {
+      "edgeToEdgeEnabled": true,
+      "package": "com.streamentry.foundry.idea.i111"
+    },
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}

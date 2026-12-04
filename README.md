@@ -53,15 +53,15 @@ Each app owns its user workflows and design composition, not just a color skin.
 **Dependency installs:** Commit `package-lock.json` and use `npm ci` in CI and for a clean local checkout. **Still unfinished:** real iOS/Android device QA, accessible interaction review, original branding, store registration and privacy disclosures. Do not publish yet.
 
 
-## 100 additional working research prototypes
+## 120 additional research prototypes
 
-The [100 idea backlog](docs/ideas/README.md) now has **100 separately launchable offline Expo research apps** under `apps/ideas/<slug>/`. These reuse a typed workflow engine (13 workflow types, targeted formula rules), rather than 100 bespoke production UIs. They are **not 100 release-ready consumer products**.
+The [100 idea backlog](docs/ideas/README.md) now has **120 separately launchable offline Expo research apps** under `apps/ideas/<slug>/`. These reuse a typed workflow engine (13 workflow types, targeted formula rules), rather than bespoke production UIs. They are **not 120 release-ready consumer products**.
 
 ```sh
 npm install
-npm run idea:lab                         # browse and test all 100 in one app
+npm run idea:lab                         # browse and test all 120 in one app
 npm run idea:start -- cash-float-count  # launch standalone app by slug
-npm run idea:verify                      # validate all 100 manifests
+npm run idea:verify                      # validate all 120 manifests
 npm run idea:smoke                       # representative iOS + Android JS bundles
 ```
 
@@ -104,3 +104,7 @@ The [five-person Hours Left study kit](docs/research/retainer-hours/README.md) i
     npm run invoice:bundle
 
 [Design](docs/design/apps/invoice-number-ledger.md) · [Decision](docs/ideas/DECISIONS/2026-11-15-invoice-number.md) · [Pilot](docs/research/INVOICE_NUMBER_PILOT.md). This remains an **unvalidated** opportunity, not permission to release or charge users.
+
+### December 2026 subscription cohort
+
+[20 ranked subscription candidates and draft ASO names](docs/ideas/SUBSCRIPTION-COHORT.md) · [Source-linked research](docs/research/2026-12-04-subscription-opportunities.md). IDs 101–120 have independent Expo projects, job-specific forms, design briefs, store metadata and real-world validation gates. Start `npm run idea:start -- acre-folio`. These are research MVPs; no billing, native QA or publication implied.

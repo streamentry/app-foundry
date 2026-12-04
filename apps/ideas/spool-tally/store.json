@@ -1,0 +1,23 @@
+{
+  "status": "draft-unverified-do-not-publish",
+  "locale": "en-US",
+  "title": "3D Print Filament: SpoolTally",
+  "subtitle": "Spool inventory & print notes",
+  "primaryQuery": "3D printer filament inventory",
+  "keywordHypotheses": [
+    "3D printer filament inventory",
+    "spool inventory",
+    "print notes"
+  ],
+  "googlePlayShortDescription": "Track spool grams remaining and reorder thresholds",
+  "seoTitle": "3D Print Filament: SpoolTally | Spool inventory & print notes",
+  "seoSlug": "spool-tally",
+  "seoDescription": "Track spool grams remaining and reorder thresholds",
+  "descriptionDraft": "Track spool grams remaining and reorder thresholds. Create, edit and export local records. Private, local records. No account required. Research prototype.",
+  "priceHypothesis": {
+    "monthlyUSD": 1.99,
+    "annualUSD": 19.99,
+    "implemented": false
+  },
+  "releaseGate": "Live keyword, competitor, naming and trademark audit; original screenshots/design, accurate claims, privacy, billing, device QA and human approval."
+}

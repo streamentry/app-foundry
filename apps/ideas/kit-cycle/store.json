@@ -1,0 +1,23 @@
+{
+  "status": "draft-unverified-do-not-publish",
+  "locale": "en-US",
+  "title": "Emergency Kit: KitCycle",
+  "subtitle": "Supply inventory & expiry",
+  "primaryQuery": "emergency kit expiry tracker",
+  "keywordHypotheses": [
+    "emergency kit expiry tracker",
+    "supply inventory",
+    "expiry"
+  ],
+  "googlePlayShortDescription": "Record kit quantities, expiration and review dates",
+  "seoTitle": "Emergency Kit: KitCycle | Supply inventory & expiry",
+  "seoSlug": "kit-cycle",
+  "seoDescription": "Record kit quantities, expiration and review dates",
+  "descriptionDraft": "Record kit quantities, expiration and review dates. Create, edit and export local records. Private, local records. No account required. Research prototype.",
+  "priceHypothesis": {
+    "monthlyUSD": 1.99,
+    "annualUSD": 19.99,
+    "implemented": false
+  },
+  "releaseGate": "Live keyword, competitor, naming and trademark audit; original screenshots/design, accurate claims, privacy, billing, device QA and human approval."
+}

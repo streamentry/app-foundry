@@ -17,3 +17,7 @@ No more than 1–2 new discovery experiments at a time. Don't treat coding speed
 - [BUILD.md](BUILD.md) — 100 runnable app projects, architecture and status.
 - [QA.md](QA.md) — native validation and safety gates.
 - Run all 100 in one place using `npm run idea:lab`.
+
+## December 2026 subscription cohort
+
+[20 additional opportunities](SUBSCRIPTION-COHORT.md) · [Research archive](../research/2026-12-04-subscription-opportunities.md). The original 100-item inventory above is historical; combined catalog and Idea Lab now contain 120 prototypes.

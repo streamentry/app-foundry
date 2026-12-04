@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "3D Print Filament: SpoolTally",
+    "slug": "foundry-idea-117",
+    "scheme": "foundry-idea-117",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.streamentry.foundry.idea.i117"
+    },
+    "android": {
+      "edgeToEdgeEnabled": true,
+      "package": "com.streamentry.foundry.idea.i117"
+    },
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}

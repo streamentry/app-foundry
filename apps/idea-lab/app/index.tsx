@@ -43,12 +43,12 @@ export default function IdeaLabHome() {
       ItemSeparatorComponent={()=> <View style={{height:12}}/>}
       ListHeaderComponent={<View style={{paddingBottom:16,gap:16}}>
         <Text style={{fontSize:12,fontWeight:'800',color:p.accent,letterSpacing:1.3}}>PRIVATE PRODUCT EXPERIMENTS</Text>
-        <Text accessibilityRole="header" style={{fontSize:33,lineHeight:42,fontWeight:'800',color:p.text}}>100 jobs. 100 prototypes.</Text>
+        <Text accessibilityRole="header" style={{fontSize:33,lineHeight:42,fontWeight:'800',color:p.text}}>{ideaSpecs.length} jobs. {ideaSpecs.length} prototypes.</Text>
         <Text style={{fontSize:16,lineHeight:25,color:p.muted}}>
-          Test the actual workflow before creating 100 consumer brands. All interactions are local to this Idea Lab installation.
+          Test the actual workflow before creating consumer brands. All interactions are local to this Idea Lab installation.
         </Text>
         <TextInput
-          accessibilityLabel="Search 100 app ideas"
+          accessibilityLabel="Search app ideas"
           value={query} onChangeText={setQuery} placeholder="Search users, tasks, keywords…"
           placeholderTextColor={p.muted}
           style={{padding:15,minHeight:52,backgroundColor:p.surface,borderColor:p.line,borderWidth:1,

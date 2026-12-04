@@ -1,0 +1,23 @@
+{
+  "status": "draft-unverified-do-not-publish",
+  "locale": "en-US",
+  "title": "Schengen Trip Log: DayTally",
+  "subtitle": "Travel dates & stay history",
+  "primaryQuery": "Schengen 90 180 day calculator",
+  "keywordHypotheses": [
+    "Schengen 90 180 day calculator",
+    "travel dates",
+    "stay history"
+  ],
+  "googlePlayShortDescription": "Calculate inclusive days for one recorded trip and keep stay history",
+  "seoTitle": "Schengen Trip Log: DayTally | Travel dates & stay history",
+  "seoSlug": "day-tally",
+  "seoDescription": "Calculate inclusive days for one recorded trip and keep stay history",
+  "descriptionDraft": "Calculate inclusive days for one recorded trip and keep stay history. Create, edit and export local records. Individual trip days only, not visa eligibility. No account required. Research prototype.",
+  "priceHypothesis": {
+    "monthlyUSD": 1.99,
+    "annualUSD": 19.99,
+    "implemented": false
+  },
+  "releaseGate": "Live keyword, competitor, naming and trademark audit; original screenshots/design, accurate claims, privacy, billing, device QA and human approval."
+}

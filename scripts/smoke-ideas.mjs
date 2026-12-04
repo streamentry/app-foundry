@@ -1,6 +1,6 @@
 import { spawnSync } from 'node:child_process';
 
-/** One independently compiled app per representative workflow, plus the 100-idea gallery.
+/** One independently compiled app per representative workflow, plus the 120-idea gallery.
  * Shared engine is typechecked/tested once; native JS entrypoints are generated from the same template. */
 const workspaces=[
   '@foundry/idea-lab',
@@ -10,6 +10,9 @@ const workspaces=[
   '@foundry/idea-truck-pretrip',
   '@foundry/idea-knitting-row-counter',
   '@foundry/idea-home-filter-replacement',
+  '@foundry/idea-acre-folio',
+  '@foundry/idea-day-tally',
+  '@foundry/idea-spool-tally',
 ];
 for(const name of workspaces){
   console.log('=== iOS/Android export: '+name+' ===');
