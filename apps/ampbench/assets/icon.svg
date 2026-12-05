@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>AmpBench icon</title>
+  <rect width="1024" height="1024" fill="#16140F"/>
+  <g>
+    <path d="M140 512 H300 L340 422 L420 602 L500 422 L580 602 L660 422 L724 512 H884" fill="none" stroke="#F2EEE4" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M140 512 C207.7 205 258.3 205 326 512 C393.7 819 444.3 819 512 512 C579.7 205 630.3 205 698 512 C765.7 819 816.3 819 884 512" fill="none" stroke="#F2B33D" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

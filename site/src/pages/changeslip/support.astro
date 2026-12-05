@@ -1,0 +1,53 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="ChangeSlip support"
+  description="Answers about change order numbers, statuses, approval records, the revised sum, PDFs and backups in ChangeSlip."
+  path="/changeslip/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Support · ChangeSlip</p>
+    <h1>Help with ChangeSlip</h1>
+
+    <div class="faq-list">
+      <section>
+        <h2>How is the revised contract sum worked out?</h2>
+        <p>Original contract plus every approved change order. A credit is subtracted. Draft, sent, rejected and void slips are not counted. Voiding an approved slip takes it out of the sum again.</p>
+      </section>
+      <section>
+        <h2>How are line totals and tax rounded?</h2>
+        <p>Each line is quantity times unit price, rounded half up to the cent. Tax is worked out once on the subtotal and rounded half up. A credit is the same amount, subtracted.</p>
+      </section>
+      <section>
+        <h2>Why is a number missing from the ledger?</h2>
+        <p>A deleted draft keeps its number as a "deleted draft" line. Numbers are assigned in order for each project and never reused.</p>
+      </section>
+      <section>
+        <h2>What do the statuses mean?</h2>
+        <p>Draft is still being written. Sent means the client has the slip. Approved and rejected record the client's answer. Void means the slip no longer stands, and it needs a reason. Anything but a draft is locked; a correction is a new change order.</p>
+      </section>
+      <section>
+        <h2>Is an approval record a signature?</h2>
+        <p>No. It notes who agreed, when and how, as you enter it. It is not an electronic signature and has no legal effect of its own. Check your contract for how changes must be agreed.</p>
+      </section>
+      <section>
+        <h2>Can I change the currency of a project?</h2>
+        <p>Only before it has change orders. After that the currency is fixed so totals never mix currencies.</p>
+      </section>
+      <section>
+        <h2>How do I move to a new phone?</h2>
+        <p>Use Settings → Save a backup, keep the file somewhere you trust, then Settings → Restore from backup on the new phone. Restoring replaces the records already on that phone after you confirm.</p>
+      </section>
+    </div>
+
+    <section class="contact-block">
+      <h2>Need something else?</h2>
+      {supportEmail ? <p>Email <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </section>
+  </article>
+</SiteLayout>

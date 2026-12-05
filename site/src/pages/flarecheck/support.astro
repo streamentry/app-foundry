@@ -1,0 +1,53 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="FlareCheck support"
+  description="Answers about walks, deficiencies, due dates, checklists, reports, reminders and backups in FlareCheck."
+  path="/flarecheck/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Support · FlareCheck</p>
+    <h1>Help with FlareCheck</h1>
+
+    <div class="faq-list">
+      <section>
+        <h2>How is a site's next due date worked out?</h2>
+        <p>It is the date of the site's latest finished inspection plus the interval in months that you set for the site. A draft does not count. A site with no finished inspection shows "No inspection recorded yet". FlareCheck does not know any required interval; you choose it.</p>
+      </section>
+      <section>
+        <h2>What happens to a deficiency?</h2>
+        <p>Finishing an inspection creates one deficiency for each item you marked Deficient. It stays open until you open it and mark it corrected with a date and a note. Corrected deficiencies stay in the site history, and you can reopen one if you marked it by mistake.</p>
+      </section>
+      <section>
+        <h2>Can I change an inspection after I finish it?</h2>
+        <p>No. A finished inspection is read-only so the record stays as it was. A draft can be resumed or deleted after a confirmation. If you finish with unanswered items, the report lists them as "Not checked".</p>
+      </section>
+      <section>
+        <h2>Do edits to a checklist change old inspections?</h2>
+        <p>No. Each inspection keeps its own copy of the checklist as it was when you started it.</p>
+      </section>
+      <section>
+        <h2>Does the report say a building passes?</h2>
+        <p>No. It says the findings were recorded by the inspector. FlareCheck does not judge whether a building meets any code or standard.</p>
+      </section>
+      <section>
+        <h2>How do I move to a new phone?</h2>
+        <p>Use Settings, Save a backup, keep the file somewhere you trust, then Settings, Restore from backup on the new phone. Restoring replaces the records already on that phone after you confirm.</p>
+      </section>
+      <section>
+        <h2>Why did a reminder not arrive?</h2>
+        <p>Reminders are local and best effort. Check that the reminder switch is on in Settings and that notifications are allowed for FlareCheck in your device settings. They arrive 14 days before a site is due and on the due date, at 9:00.</p>
+      </section>
+    </div>
+
+    <section class="contact-block">
+      <h2>Need something else?</h2>
+      {supportEmail ? <p>Email <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </section>
+  </article>
+</SiteLayout>

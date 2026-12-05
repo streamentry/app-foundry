@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>CoilNote adaptive icon foreground</title>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="44">
+    <path d="M512 214 C 560 290 644 350 644 410 A 132 132 0 0 1 380 410 C 380 350 464 290 512 214 Z" stroke="#FF9B9F"/>
+    <path d="M300 590 H 724 A 52 52 0 0 1 724 694 H 300 A 52 52 0 0 0 300 798 H 724" stroke="#7DB7F0"/>
+  </g>
+</svg>

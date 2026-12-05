@@ -1,0 +1,64 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="FlareCheck privacy"
+  description="How FlareCheck stores site, checklist, inspection and deficiency records."
+  path="/flarecheck/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Privacy · FlareCheck</p>
+    <h1>Your inspection records stay on your phone.</h1>
+    <p class="updated-line">Effective 5 December 2026</p>
+
+    {!supportEmail && (
+      <aside class="draft-notice" aria-label="Publication status">
+        <strong>Pre-release notice</strong>
+        <p>The privacy contact is not set yet. This page is not ready to serve as the store privacy policy.</p>
+      </aside>
+    )}
+
+    <div class="prose-block">
+      <h2>What the app stores</h2>
+      <p>
+        Sites with their name, address, contact, inspection interval and notes; checklists with their
+        sections and items; inspections with their date, the inspector name you type, a copy of the
+        checklist used, each answer, severity and note; deficiencies with their correction date and
+        note; and a few preferences: whether reminders are on, the last inspector name you used, and
+        a flag that the starter checklist was added. All of it is kept in a local database on your
+        device. FlareCheck has no account, cloud sync, advertising, analytics or tracking, makes no
+        network requests, and Tini Apps does not receive your records.
+      </p>
+
+      <h2>Purchases</h2>
+      <p>FlareCheck is free and has no purchases.</p>
+
+      <h2>Reminders</h2>
+      <p>
+        If you turn on reminders, the app asks for notification permission and schedules local
+        notifications on the device. They show a site name and a due date message. No push token is
+        created or sent anywhere. If you decline the permission, the app works the same without
+        reminders.
+      </p>
+
+      <h2>Reports, export, backup and deletion</h2>
+      <p>
+        PDF reports, CSV exports and backup files are created on your device only when you ask, and
+        passed to the system share sheet; the destination you choose may keep its own copy. Restoring
+        a backup replaces your current records after you confirm. Settings, Delete all records removes
+        everything from the app after two confirmations. Deleting the app removes its data unless your
+        operating system keeps it in a device backup.
+      </p>
+
+      <h2>Children</h2>
+      <p>FlareCheck is not directed to children and does not knowingly collect information from them.</p>
+
+      <h2>Contact</h2>
+      {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </div>
+  </article>
+</SiteLayout>

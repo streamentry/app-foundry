@@ -1,0 +1,57 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="PitchSquare support"
+  description="Answers about pitch, squares, waste, bundles, prices, estimates, PDFs and backups in PitchSquare."
+  path="/pitchsquare/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Support · PitchSquare</p>
+    <h1>Help with PitchSquare</h1>
+
+    <div class="faq-list">
+      <section>
+        <h2>How is the sloped area worked out?</h2>
+        <p>The slope factor is the square root of rise squared plus 144, divided by 12, where rise is the inches of rise per 12 inches of run. A plane's sloped area is its footprint length times width times that factor, rounded to 0.01 sq ft. A square is 100 sq ft.</p>
+      </section>
+      <section>
+        <h2>What do I enter for length and width?</h2>
+        <p>The footprint as seen from above, not measured along the slope. For a gable roof that is usually the building length and half the building width for each side, plus overhangs.</p>
+      </section>
+      <section>
+        <h2>How are waste and bundles calculated?</h2>
+        <p>Squares with waste is the total sloped area times one plus your waste percentage, divided by 100. Bundles is squares with waste times your bundles per square, rounded up to a whole bundle. Waste starts at 10 percent and three bundles per square; change both per job or in Settings.</p>
+      </section>
+      <section>
+        <h2>Why does a line say "No price"?</h2>
+        <p>The price list item has no price yet. The line counts as zero until you enter one. PitchSquare includes no supplier prices.</p>
+      </section>
+      <section>
+        <h2>I changed a price and an old estimate did not change.</h2>
+        <p>Estimate lines copy the price when you add them so an estimate you already shared stays the same. Edit the line to change its price.</p>
+      </section>
+      <section>
+        <h2>Does it measure my roof?</h2>
+        <p>No. You type in measurements from a tape, a laser or a report you already have. PitchSquare does not use aerial imagery or augmented reality and makes no claim about measurement accuracy.</p>
+      </section>
+      <section>
+        <h2>Is the PDF an invoice?</h2>
+        <p>No. It is an estimate, and it says so in its footer, with the validity period you set.</p>
+      </section>
+      <section>
+        <h2>How do I move to a new phone?</h2>
+        <p>Use Settings, Save a backup, keep the file somewhere you trust, then Settings, Restore from backup on the new phone. Restoring replaces the data already on that phone after you confirm.</p>
+      </section>
+    </div>
+
+    <section class="contact-block">
+      <h2>Need something else?</h2>
+      {supportEmail ? <p>Email <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </section>
+  </article>
+</SiteLayout>

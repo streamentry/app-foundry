@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>DryTrace adaptive icon foreground</title>
+  <g transform="translate(512 512) scale(0.8) translate(-512 -505)">
+    <path d="M512 150 C512 150 392 290 392 360 a120 120 0 0 0 240 0 C632 290 512 150 512 150 Z" fill="#6FD3CF"/>
+    <rect x="218" y="560" width="120" height="300" rx="14" fill="#86C3EE"/>
+    <rect x="374" y="630" width="120" height="230" rx="14" fill="#86C3EE"/>
+    <rect x="530" y="700" width="120" height="160" rx="14" fill="#86C3EE"/>
+    <rect x="686" y="760" width="120" height="100" rx="14" fill="#82D6A0"/>
+    <line x1="170" y1="760" x2="854" y2="760" stroke="#E6F2F1" stroke-width="10" stroke-linecap="round" stroke-dasharray="28 24"/>
+  </g>
+</svg>

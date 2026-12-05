@@ -1,0 +1,53 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="AmpBench support"
+  description="Answers about formulas, rounding, job sheets, export and backups in AmpBench."
+  path="/ampbench/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Support · AmpBench</p>
+    <h1>Help with AmpBench</h1>
+
+    <div class="faq-list">
+      <section>
+        <h2>Which formulas does it use?</h2>
+        <p>Ohm's law and the power relation for V, I, R and P. For voltage drop, VD = 2·K·I·L ÷ CM for single-phase and √3·K·I·L ÷ CM for three-phase, then %VD = VD ÷ V × 100. For circular mils, d = 0.005 in × 92^((36 − n) ÷ 39) and CM = (1000 × d)². Each result shows its formula and the values put into it.</p>
+      </section>
+      <section>
+        <h2>What is the K constant?</h2>
+        <p>The resistivity of the conductor in ohm-circular-mils per foot. AmpBench starts at 12.9 for copper and 21.2 for aluminium, common values near 75 °C. You can edit it to match the reference you work from.</p>
+      </section>
+      <section>
+        <h2>How is rounding done?</h2>
+        <p>Results are rounded to three significant figures, and each result's working shows the longer value before rounding. Tap a result to see its value to ten significant figures.</p>
+      </section>
+      <section>
+        <h2>Is there a built-in voltage drop limit?</h2>
+        <p>No. You can enter a percentage, and the result then reads "within your limit" or "over your limit". The limit is yours; AmpBench does not suggest one.</p>
+      </section>
+      <section>
+        <h2>Why is there no ampacity or conduit fill calculator?</h2>
+        <p>Those depend on licensed code tables, which AmpBench does not include. It only calculates from physics and geometry formulas.</p>
+      </section>
+      <section>
+        <h2>How do I keep a calculation?</h2>
+        <p>Choose Save to a job sheet under a result, pick or create a job, and optionally edit the title. Open the sheet to review the working, share it as text or CSV, or delete a calculation.</p>
+      </section>
+      <section>
+        <h2>How do I move to a new phone?</h2>
+        <p>Use Settings → Save a backup, keep the file somewhere you trust, then Settings → Restore from backup on the new phone. Restoring replaces the records already on that phone after you confirm.</p>
+      </section>
+    </div>
+
+    <section class="contact-block">
+      <h2>Need something else?</h2>
+      {supportEmail ? <p>Email <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </section>
+  </article>
+</SiteLayout>

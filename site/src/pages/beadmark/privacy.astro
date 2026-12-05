@@ -1,0 +1,64 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="BeadMark privacy"
+  description="How BeadMark stores welder, qualification, project and inspection ticket records."
+  path="/beadmark/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Privacy · BeadMark</p>
+    <h1>Your inspection records stay on your phone.</h1>
+    <p class="updated-line">Effective 5 December 2026</p>
+
+    {!supportEmail && (
+      <aside class="draft-notice" aria-label="Publication status">
+        <strong>Pre-release notice</strong>
+        <p>The privacy contact is not set yet. This page is not ready to serve as the store privacy policy.</p>
+      </aside>
+    )}
+
+    <div class="prose-block">
+      <h2>What the app stores</h2>
+      <p>
+        Welder stamp IDs, names and notes; each welder's qualified processes, positions and qualified-on
+        dates; project names and notes; inspection tickets with their project, joint ID, date, welder,
+        process, position, WPS reference, ACCEPT or REJECT result, defect type, note, any correction link and
+        the time they were logged; your defect type list; and your continuity window, reminder lead time and
+        reminder preference. These are kept in a local database on your device. BeadMark has no account,
+        cloud sync, advertising, analytics or tracking, makes no network requests of its own, and Tini Apps
+        does not receive your records. The names you enter belong to other people, such as welders, so
+        keep to the practices your workplace expects.
+      </p>
+
+      <h2>Purchases</h2>
+      <p>BeadMark is free. It has no in-app purchases and no payment details are collected.</p>
+
+      <h2>Reminders</h2>
+      <p>
+        If you turn on reminders, the app asks for notification permission and schedules local
+        notifications on the device. They show a welder's name and stamp ID, the process and the date a
+        continuity window ends. No push token is created or sent anywhere.
+      </p>
+
+      <h2>Export, backup and deletion</h2>
+      <p>
+        CSV export and backup files are created only when you ask, and passed to the system share sheet; the
+        destination you choose may keep its own copy, and the files contain the names and records you
+        entered. Restoring a backup replaces your current records after you confirm. Settings → Delete all
+        data removes everything from the app after two confirmations. Deleting the app removes its data
+        unless your operating system keeps it in a device backup.
+      </p>
+
+      <h2>Children</h2>
+      <p>BeadMark is not directed to children and does not knowingly collect information from them.</p>
+
+      <h2>Contact</h2>
+      {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </div>
+  </article>
+</SiteLayout>

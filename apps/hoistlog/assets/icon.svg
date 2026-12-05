@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>HoistLog icon</title>
+  <rect width="1024" height="1024" fill="#1A1D16"/>
+  <g transform="translate(512 512) scale(1.0) translate(-512 -512)">
+    <rect x="372" y="160" width="280" height="704" rx="24" fill="none" stroke="#B9D48A" stroke-width="32"/>
+    <rect x="408" y="400" width="208" height="224" rx="16" fill="#E0A94A"/>
+    <rect x="440" y="432" width="64" height="160" rx="8" fill="#1A1D16"/>
+    <rect x="520" y="432" width="64" height="160" rx="8" fill="#1A1D16"/>
+    <path d="M440 330 L512 262 L584 330" fill="none" stroke="#B9D48A" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M440 694 L512 762 L584 694" fill="none" stroke="#B9D48A" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

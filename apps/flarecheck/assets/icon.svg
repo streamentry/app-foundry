@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>FlareCheck icon</title>
+  <rect width="1024" height="1024" fill="#1B1A19"/>
+  <rect x="250" y="250" width="524" height="524" rx="96" fill="none" stroke="#F4F1EC" stroke-width="36"/>
+  <path d="M512 322 C562 404 652 466 652 582 C652 672 590 734 512 734 C434 734 372 672 372 590 C372 538 398 498 430 466 C440 518 468 542 492 542 C470 468 482 388 512 322 Z" fill="#E5483B"/>
+  <path d="M512 530 C546 580 588 608 588 656 C588 694 554 718 512 718 C470 718 436 694 436 656 C436 614 478 584 512 530 Z" fill="#F6A04D"/>
+</svg>

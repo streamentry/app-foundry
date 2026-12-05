@@ -1,0 +1,54 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="ColdHold — Kitchen Temp Log"
+  description="Log fridge, freezer and hot-holding temperatures with required corrective actions, rechecks and daily checklists. Free, offline, no account."
+  path="/coldhold/"
+>
+  <article class="page-width document-page product-page">
+    <p class="eyebrow">Tini Apps product</p>
+    <h1>ColdHold</h1>
+    <p class="page-intro">
+      A temperature log for the walk-in door. See which units are due a check, record a reading on a large
+      keypad, and be asked what you did whenever a reading is outside the limit you set — on your phone, with no
+      account.
+    </p>
+
+    <div class="product-facts">
+      <section>
+        <h2>Today's board</h2>
+        <p>Fridges, freezers and hot holding, each with a thermometer scale showing the allowed band and the last reading marked on it. Status is always written in words: due now, OK or out of range.</p>
+      </section>
+      <section>
+        <h2>An action that cannot be skipped</h2>
+        <p>A reading outside the limits cannot be saved until you choose what you did from your own editable list. You can set a reminder to recheck in 30 minutes, and the later reading is linked as the recheck.</p>
+      </section>
+      <section>
+        <h2>Checklists and a clean log</h2>
+        <p>Opening and closing tasks you define, ticked with initials and time. A day-by-day log of every reading, action and recheck, with CSV export and a text summary for any date range.</p>
+      </section>
+    </div>
+
+    <section class="prose-block">
+      <h2>Free</h2>
+      <p>
+        ColdHold is free. There are no purchases, no ads and no account. Your records stay on your device.
+      </p>
+      <h2>What it does not do</h2>
+      <p>
+        ColdHold is a personal log of the temperatures and actions you enter. The limits are yours; the starting values
+        it suggests are common references to confirm with your local food code. It does not read sensors, does not decide
+        what is safe, and is not a food-safety, inspection or health-code record. It does not sync between devices.
+      </p>
+    </section>
+
+    <div class="page-links">
+      <a class="button button-primary" href="/coldhold/privacy/">Privacy and data</a>
+      <a class="text-link" href="/coldhold/support/">Get help</a>
+    </div>
+  </article>
+</SiteLayout>

@@ -1,0 +1,67 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="CoilNote privacy"
+  description="How CoilNote stores equipment, readings and visit records."
+  path="/coilnote/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Privacy · CoilNote</p>
+    <h1>Your service records stay on your phone.</h1>
+    <p class="updated-line">Effective 5 December 2026</p>
+
+    {!supportEmail && (
+      <aside class="draft-notice" aria-label="Publication status">
+        <strong>Pre-release notice</strong>
+        <p>The privacy contact is not set yet. This page is not ready to serve as the store privacy policy.</p>
+      </aside>
+    )}
+
+    <div class="prose-block">
+      <h2>What the app stores</h2>
+      <p>
+        For each unit you add: its label, customer or site name, kind, make, model, serial number, refrigerant
+        label, metering device, filter size, location note, and the targets and tolerances you enter. For each
+        visit: the date, the temperatures you type (suction and liquid saturation and line temps, return and
+        supply air, and optionally outdoor ambient), any refrigerant amount and notes, and a copy of the unit's
+        targets at that time. The superheat, subcooling and split figures are calculated on your device from
+        those numbers. Your temperature unit choice is kept as a preference. All of this is kept in a local
+        database on your device. CoilNote has no account, cloud sync, advertising, analytics or tracking, makes no
+        network requests, and Tini Apps does not receive your records.
+      </p>
+      <p>
+        Customer and site names are whatever you type. Enter only what you are comfortable keeping on your
+        phone, and follow your own employer's or customers' rules about their information.
+      </p>
+
+      <h2>Purchases</h2>
+      <p>CoilNote is free. It has no purchases, no payment features and no store account integration.</p>
+
+      <h2>Notifications and permissions</h2>
+      <p>
+        CoilNote does not send notifications and does not ask for location, camera, microphone, contacts or
+        photo access.
+      </p>
+
+      <h2>Sharing, export, backup and deletion</h2>
+      <p>
+        Sharing a visit as text, exporting readings to CSV and saving a backup happen only when you ask, and are
+        passed to the system share sheet; the destination you choose may keep its own copy. Restoring a backup
+        replaces your current records after you confirm. Deleting a unit removes its visits. Settings → Delete all
+        records removes everything from the app after two confirmations. Deleting the app removes its data unless
+        your operating system keeps it in a device backup.
+      </p>
+
+      <h2>Children</h2>
+      <p>CoilNote is not directed to children and does not knowingly collect information from them.</p>
+
+      <h2>Contact</h2>
+      {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </div>
+  </article>
+</SiteLayout>

@@ -75,6 +75,15 @@ function subscriptionTerms(app) {
 }
 
 function reviewNotes(app) {
+  if (app.free) {
+    return [
+      `${app.name} is a free offline record keeper. There is no account, login, server or in-app purchase: records are stored only on the device, so no demo account is needed.`,
+      `To try it: ${app.tryIt}`,
+      app.reminders
+        ? 'Reminders are local notifications, requested only when the user turns a reminder on. The app makes no network requests.'
+        : 'The app makes no network requests and uses no notifications.',
+    ].join('\n\n');
+  }
   return [
     `${app.name} is an offline record keeper. There is no account, login or server: records are stored only on the device, so no demo account is needed.`,
     `To try it: ${app.tryIt}`,
@@ -94,7 +103,9 @@ function reviewNotes(app) {
  * @param {string} app.promoText     (<= 170)
  * @param {string[]} app.keywords    joined length <= 100
  * @param {string[]} app.categories  primary first
- * @param {string} app.assetNoun     what the free plan's single slot holds
+ * @param {string} [app.assetNoun]   what the free plan's single slot holds (subscription apps only)
+ * @param {boolean} [app.free]       free app: no subscription terms or paywall review notes
+ * @param {boolean} [app.reminders]  free app uses local notifications
  * @param {string} app.tryIt         one sentence for the reviewer
  */
 function appleMetadata(app) {
@@ -115,7 +126,7 @@ function appleMetadata(app) {
         'en-US': {
           title: app.title,
           subtitle: app.subtitle,
-          description: `${app.description}\n\n${subscriptionTerms(app)}`,
+          description: app.free ? app.description : `${app.description}\n\n${subscriptionTerms(app)}`,
           keywords: app.keywords,
           promoText: app.promoText,
           marketingUrl: `${SITE}/${app.slug}/`,

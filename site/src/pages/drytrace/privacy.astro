@@ -1,0 +1,64 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="DryTrace privacy"
+  description="How DryTrace stores job, moisture point, reading and equipment records."
+  path="/drytrace/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Privacy · DryTrace</p>
+    <h1>Your drying records stay on your phone.</h1>
+    <p class="updated-line">Effective 5 December 2026</p>
+
+    {!supportEmail && (
+      <aside class="draft-notice" aria-label="Publication status">
+        <strong>Pre-release notice</strong>
+        <p>The privacy contact is not set yet. This page is not ready to serve as the store privacy policy.</p>
+      </aside>
+    )}
+
+    <div class="prose-block">
+      <h2>What the app stores</h2>
+      <p>
+        Job names, addresses, loss dates, category and class labels and notes; rooms; moisture points with
+        their material, location, meter mode and dry goal; daily readings with their dates, the time each
+        was saved and, when a value was changed, the edit time and first value; equipment records with
+        type, unit ID, room and placed and removed dates; and your reminder preferences. These are kept in
+        a local database on your device. DryTrace has no account, cloud sync, advertising, analytics or
+        tracking, makes no network requests, and Tini Apps does not receive your records. Addresses and
+        names are stored only if you type them.
+      </p>
+
+      <h2>Purchases</h2>
+      <p>DryTrace is free and has no purchases.</p>
+
+      <h2>Reminders</h2>
+      <p>
+        If you turn on the daily reminder, the app asks for notification permission and schedules one
+        repeating local notification at the time you choose, while a job is active. The message does not
+        include any job details. No push token is created or sent anywhere. If you decline permission, the
+        app keeps working without a reminder.
+      </p>
+
+      <h2>Export, backup and deletion</h2>
+      <p>
+        PDF and CSV logs and backup files are created only when you tap a button, and are passed to the
+        system share sheet; the destination you choose may keep its own copy. Restoring a backup replaces
+        your current records after you confirm. Settings → Delete all records removes everything from the
+        app after two confirmations. Deleting the app removes its data unless your operating system keeps it
+        in a device backup.
+      </p>
+
+      <h2>Children</h2>
+      <p>DryTrace is not directed to children and does not knowingly collect information from them.</p>
+
+      <h2>Contact</h2>
+      {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </div>
+  </article>
+</SiteLayout>

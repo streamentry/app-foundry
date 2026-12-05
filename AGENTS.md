@@ -74,6 +74,16 @@ Screens must not be walls of text and bare text boxes. Show the user's data and 
 - **Every QA rubric must score strictly above 9/10 to publish.** Evaluate each check on the exact signed candidates, record evidence for every rubric, and have a separate reviewer verify the completed checklist. A score of 9 fails. Missing scores or incomplete checks also fail. Correct and retest the affected cases on the new candidate.
 - Follow [the release checklist](docs/RELEASE.md) for first releases and updates. Require independent QA, an app-owned design brief, passing checks on the exact source revision and signed builds, and explicit human authorization. Run `npm run release:check -- <app-path> <evidence.json>` before submission. Any change to the candidate invalidates the evidence for the previous candidate.
 
+## Build output location
+
+The internal disk is small, and a full set of iOS builds fills it. Keep all local build output on the external SSD, outside the repository:
+
+- Use `$FOUNDRY_BUILD_DIR`, defaulting to `/Volumes/SANDISK-Data/app-foundry-builds`. Give each app its own folder, `<build-dir>/<app-id>/`.
+- Put Xcode DerivedData (`xcodebuild -derivedDataPath <build-dir>/<app-id>/DerivedData`), simulator and device `.app`/`.ipa` files, Android Gradle outputs, local EAS build artifacts (`eas build --local --output <build-dir>/<app-id>/...`), and screenshots or recordings from builds there.
+- Do not write builds to `/tmp`, `$TMPDIR`, `~/Library/Developer/Xcode/DerivedData` or an agent scratchpad on the internal disk. Generated `ios/` and `android/` folders stay inside each app (they are gitignored, and the repository is already on the external drive).
+- If the external drive is not mounted, stop and say so. Do not fall back to the internal disk.
+- Delete intermediates you no longer need. Keep the final `.app`/`.ipa`/`.aab` for any candidate whose release evidence refers to it.
+
 ## Security and architecture
 
 - Strict TypeScript, no `any`, no unnecessary side effects; test pure business logic without device dependencies.

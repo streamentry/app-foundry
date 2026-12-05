@@ -1,0 +1,62 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="HoistLog privacy"
+  description="How HoistLog stores building, unit, task, visit and finding records."
+  path="/hoistlog/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Privacy · HoistLog</p>
+    <h1>Your route records stay on your phone.</h1>
+    <p class="updated-line">Effective 5 December 2026</p>
+
+    {!supportEmail && (
+      <aside class="draft-notice" aria-label="Publication status">
+        <strong>Pre-release notice</strong>
+        <p>The privacy contact is not set yet. This page is not ready to serve as the store privacy policy.</p>
+      </aside>
+    )}
+
+    <div class="prose-block">
+      <h2>What the app stores</h2>
+      <p>
+        Building names, addresses and access notes; unit designations, types, registry numbers, capacities and
+        floors served; task names, intervals and last-done dates; task templates; visits with their dates,
+        call-back flags, work notes and the tasks completed; findings with their descriptions, priorities,
+        red-tag notes, dates and resolutions; and your reminder preference. These are kept in a local database on
+        your device. HoistLog has no account, cloud sync, advertising, analytics or tracking, makes no network
+        requests, and Tini Apps does not receive your records. Access notes are plain text, so please do not
+        store door or lockbox codes in them.
+      </p>
+
+      <h2>Purchases</h2>
+      <p>HoistLog is free and has no purchases.</p>
+
+      <h2>Reminder</h2>
+      <p>
+        If you turn on the monthly summary, the app asks for notification permission and schedules local
+        notifications on the device for the 1st of each month. They show counts of tasks due and open findings.
+        No push token is created or sent anywhere. If you decline permission, the app works the same without it.
+      </p>
+
+      <h2>Export, backup and deletion</h2>
+      <p>
+        CSV export and backup files are created only when you ask, and passed to the system share sheet; the
+        destination you choose may keep its own copy. Restoring a backup replaces your current records after you
+        confirm. Settings, Delete all records removes everything from the app after two confirmations. Deleting
+        the app removes its data unless your operating system keeps it in a device backup.
+      </p>
+
+      <h2>Children</h2>
+      <p>HoistLog is not directed to children and does not knowingly collect information from them.</p>
+
+      <h2>Contact</h2>
+      {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </div>
+  </article>
+</SiteLayout>
