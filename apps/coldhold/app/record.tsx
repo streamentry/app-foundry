@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { formatClock } from '../src/domain/dates.ts';
 import { isOut } from '../src/domain/readings.ts';
-import { formatTemp } from '../src/domain/temperature.ts';
+import { showTemp } from '../src/ui/numbers.ts';
 import { describeLimits, hasLimits } from '../src/domain/units.ts';
 import { useHold } from '../src/state/AppState';
 import { Banner, Body, Button, Screen, StatusTag } from '../src/ui/components';
@@ -31,7 +31,7 @@ export default function Record() {
   if (f.saved) {
     return <Screen><Stack.Screen options={{ title: unit.name }} /><RecheckPrompt reading={f.saved} unitName={unit.name} scale={scale} onDone={() => router.back()} /></Screen>;
   }
-  const limits = describeLimits(unit, (t) => formatTemp(t, scale));
+  const limits = describeLimits(unit, (t) => showTemp(t, scale));
   return (
     <Screen footer={<Button label={f.out ? 'Save out-of-range reading' : 'Save reading'} onPress={() => void f.save()} disabled={!f.ready || f.saving}
       hint={f.out && f.action === '' ? 'Choose a corrective action first' : undefined} />}>
@@ -39,7 +39,7 @@ export default function Record() {
       {f.error ? <Banner tone="error" text={f.error} onDismiss={() => f.setError(null)} /> : null}
       <Text style={[styles.limits, { color: p.muted }]}>Limits: {limits}</Text>
       {f.last && isOut(f.last.status) ? (
-        <Banner text={`Recheck of the ${formatTemp(f.last.tenths, scale)} reading at ${formatClock(f.last.takenAt)} by ${f.last.initials}. A reading inside the limits clears the alert.`} />
+        <Banner text={`Recheck of the ${showTemp(f.last.tenths, scale)} reading at ${formatClock(f.last.takenAt)} by ${f.last.initials}. A reading inside the limits clears the alert.`} />
       ) : null}
       <Keypad text={f.text} onChange={f.setText} scaleLabel={`°${scale}`} />
       <View style={styles.status} accessibilityLiveRegion="polite">

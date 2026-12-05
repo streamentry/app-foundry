@@ -59,8 +59,9 @@ function EmptyBoard() {
         what you did whenever a reading is outside the limit. Everything stays on this device.
       </Body>
       <Button label="Add your first fridge" onPress={() => router.push({ pathname: '/unit-form', params: { kind: 'cold' } })} />
-      <Button kind="quiet" label="Add starter units (names only, limits to set)" onPress={() => void addStarters()}
+      <Button kind="quiet" label="Add starter units" onPress={() => void addStarters()}
         hint="Adds a walk-in cooler, a freezer and a hot-holding unit with no limits yet" />
+      <Body muted>Starter units are names only. You set each limit before recording.</Body>
     </View>
   );
 }

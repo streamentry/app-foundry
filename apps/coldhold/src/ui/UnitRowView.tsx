@@ -1,7 +1,8 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { bandScale, type UnitRow } from '../domain/board.ts';
 import { formatClock } from '../domain/dates.ts';
-import { formatTemp, type TempScale } from '../domain/temperature.ts';
+import type { TempScale } from '../domain/temperature.ts';
+import { showTemp } from './numbers.ts';
 import { BandBar } from './BandBar';
 import { StatusTag } from './components';
 import { describeRow, limitsCaption } from './describe.ts';
@@ -26,7 +27,7 @@ export function UnitRowView({ row, scale, onPress }: { row: UnitRow; scale: Temp
         <View style={styles.top}>
           <Text style={[styles.name, { color: p.ink }]} numberOfLines={2}>{unit.name}</Text>
           <Text style={[styles.value, tabular, { color: status === 'out' ? p.out : p.ink }]}>
-            {last ? formatTemp(last.tenths, scale) : '—'}
+            {last ? showTemp(last.tenths, scale) : '—'}
           </Text>
         </View>
         {band ? <BandBar scale={band} tenths={last?.tenths ?? null} status={status} /> : null}

@@ -2,7 +2,8 @@ import { StyleSheet, Text, View } from 'react-native';
 import { formatClock } from '../domain/dates.ts';
 import type { DayGroup } from '../domain/log.ts';
 import { isOut, STATUS_WORDS, type Reading } from '../domain/readings.ts';
-import { formatTemp, spokenTemp, type TempScale } from '../domain/temperature.ts';
+import type { TempScale } from '../domain/temperature.ts';
+import { sayTemp, showTemp } from './numbers.ts';
 import type { HoldUnit } from '../domain/units.ts';
 import { StatusTag } from './components';
 import { fonts, space, tabular, useHoldTheme } from './theme.ts';
@@ -12,15 +13,15 @@ function ReadingLine({ r, unit, scale, recheck }: { r: Reading; unit: HoldUnit |
   const out = isOut(r.status);
   const name = unit?.name ?? 'Unit removed';
   const follow = !out ? '' : recheck
-    ? ` Rechecked at ${formatClock(recheck.takenAt)}: ${spokenTemp(recheck.tenths, scale)}, ${STATUS_WORDS[recheck.status]}.`
+    ? ` Rechecked at ${formatClock(recheck.takenAt)}: ${sayTemp(recheck.tenths, scale)}, ${STATUS_WORDS[recheck.status]}.`
     : ' No recheck logged.';
-  const label = `${formatClock(r.takenAt)}, ${name}, ${spokenTemp(r.tenths, scale)}, ${STATUS_WORDS[r.status]}, by ${r.initials}.${out ? ` Action: ${r.action}.` : ''}${r.note ? ` Note: ${r.note}.` : ''}${follow}`;
+  const label = `${formatClock(r.takenAt)}, ${name}, ${sayTemp(r.tenths, scale)}, ${STATUS_WORDS[r.status]}, by ${r.initials}.${out ? ` Action: ${r.action}.` : ''}${r.note ? ` Note: ${r.note}.` : ''}${follow}`;
   return (
     <View accessible accessibilityLabel={label} style={[styles.line, { borderTopColor: p.rule }]}>
       <View style={styles.head}>
         <Text style={[styles.time, tabular, { color: p.muted }]}>{formatClock(r.takenAt)}</Text>
         <Text style={[styles.unit, { color: p.ink }]} numberOfLines={2}>{name}</Text>
-        <Text style={[styles.temp, tabular, { color: out ? p.out : p.ink }]}>{formatTemp(r.tenths, scale)}</Text>
+        <Text style={[styles.temp, tabular, { color: out ? p.out : p.ink }]}>{showTemp(r.tenths, scale)}</Text>
       </View>
       <View style={styles.sub}>
         <StatusTag status={out ? 'out' : 'ok'} word={STATUS_WORDS[r.status].toUpperCase()} />
@@ -29,7 +30,7 @@ function ReadingLine({ r, unit, scale, recheck }: { r: Reading; unit: HoldUnit |
       {out ? <Text style={[styles.detail, { color: p.ink }]}>Action: {r.action}{r.note ? `. ${r.note}` : ''}</Text> : r.note ? <Text style={[styles.detail, { color: p.ink }]}>{r.note}</Text> : null}
       {out ? (
         <Text style={[styles.detail, { color: recheck ? p.ok : p.due }]}>
-          {recheck ? `Rechecked ${formatClock(recheck.takenAt)}: ${formatTemp(recheck.tenths, scale)}, ${STATUS_WORDS[recheck.status]}` : 'No recheck logged'}
+          {recheck ? `Rechecked ${formatClock(recheck.takenAt)}: ${showTemp(recheck.tenths, scale)}, ${STATUS_WORDS[recheck.status]}` : 'No recheck logged'}
         </Text>
       ) : null}
     </View>

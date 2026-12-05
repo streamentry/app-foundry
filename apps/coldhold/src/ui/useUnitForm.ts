@@ -2,13 +2,14 @@ import { useState } from 'react';
 import { Alert } from 'react-native';
 import { router } from 'expo-router';
 import { countReadings, deleteUnit, saveUnit } from '../data/repository.ts';
-import { formatTenths, parseTempInput, toScale, type TempScale } from '../domain/temperature.ts';
+import { parseTempInput, toScale, type TempScale } from '../domain/temperature.ts';
+import { showTenths } from './numbers.ts';
 import { newId, plural } from '../domain/text.ts';
 import { applySuggestion, DEFAULT_INTERVAL_HOURS, LIMIT_SUGGESTIONS, makeUnit, MAX_UNITS, type HoldUnit, type UnitKind } from '../domain/units.ts';
 import { useHold } from '../state/AppState';
 import { hapticSelection, hapticSuccess } from './haptics.ts';
 
-const limitText = (tenthsC: number | null, scale: TempScale): string => (tenthsC === null ? '' : formatTenths(toScale(tenthsC, scale)));
+const limitText = (tenthsC: number | null, scale: TempScale): string => (tenthsC === null ? '' : showTenths(toScale(tenthsC, scale)));
 
 async function confirmDeleteUnit(existing: HoldUnit, refresh: () => Promise<void>, setError: (message: string) => void): Promise<void> {
   const count = await countReadings(existing.id);

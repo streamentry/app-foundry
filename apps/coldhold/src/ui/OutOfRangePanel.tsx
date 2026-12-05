@@ -2,7 +2,8 @@ import { StyleSheet, Text, View } from 'react-native';
 import { STATUS_WORDS, type ReadingStatus } from '../domain/readings.ts';
 import type { ActionOption } from '../domain/corrective.ts';
 import { describeLimits } from '../domain/units.ts';
-import { formatTemp, type TempScale } from '../domain/temperature.ts';
+import type { TempScale } from '../domain/temperature.ts';
+import { showTemp } from './numbers.ts';
 import type { HoldUnit } from '../domain/units.ts';
 import { StatusTag } from './components';
 import { Choice, Field } from './forms';
@@ -15,7 +16,7 @@ export function OutOfRangePanel({ unit, status, scale, actions, actionId, onActi
 }) {
   const { p } = useHoldTheme();
   const labels = Object.fromEntries(actions.map((a) => [a.id, a.label]));
-  const limits = describeLimits(unit, (t) => formatTemp(t, scale));
+  const limits = describeLimits(unit, (t) => showTemp(t, scale));
   return (
     <View style={[styles.panel, { borderColor: p.out, backgroundColor: p.panel }]}>
       <StatusTag status="out" word={STATUS_WORDS[status].toUpperCase()} />

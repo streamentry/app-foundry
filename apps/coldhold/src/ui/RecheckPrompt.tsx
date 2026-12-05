@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { formatClock } from '../domain/dates.ts';
 import { RECHECK_MINUTES, STATUS_WORDS, type Reading } from '../domain/readings.ts';
-import { formatTemp, type TempScale } from '../domain/temperature.ts';
+import type { TempScale } from '../domain/temperature.ts';
+import { showTemp } from './numbers.ts';
 import { scheduleRecheck, type RecheckResult } from '../services/reminders.ts';
 import { Banner, Body, Button, StatusTag } from './components';
 import { fonts, space, tabular, useHoldTheme } from './theme.ts';
@@ -27,7 +28,7 @@ export function RecheckPrompt({ reading, unitName, scale, onDone }: { reading: R
     <View>
       <View style={[styles.card, { borderColor: p.out, backgroundColor: p.panel }]}>
         <StatusTag status="out" word={STATUS_WORDS[reading.status].toUpperCase()} />
-        <Text style={[styles.value, tabular, { color: p.out }]}>{formatTemp(reading.tenths, scale)}</Text>
+        <Text style={[styles.value, tabular, { color: p.out }]}>{showTemp(reading.tenths, scale)}</Text>
         <Body>{unitName} at {formatClock(reading.takenAt)}. Action saved: {reading.action}.</Body>
         <Body muted>The unit stays OUT OF RANGE on the board until a reading inside the limits is logged as the recheck.</Body>
       </View>

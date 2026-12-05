@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  cToF, formatTemp, formatTenths, fromScale, fToC, keypadPress, MAX_TENTHS_C, MIN_TENTHS_C, parseDisplayTenths,
+  cToF, deviceDecimalSeparator, displayEntry, formatTemp, formatTenths, fromScale, fToC, keypadPress, MAX_TENTHS_C, MIN_TENTHS_C, parseDisplayTenths,
   parseTempInput, roundDiv, spokenTemp, toScale,
 } from '../src/domain/temperature.ts';
 
@@ -83,7 +83,7 @@ test('entry text parsing is strict', () => {
   assert.equal(parseDisplayTenths('-18.0'), -180);
   assert.equal(parseDisplayTenths('-0.4'), -4);
   assert.equal(Object.is(parseDisplayTenths('-0'), -0), false);
-  for (const bad of ['.5', '5.', '1.25', '1e2', '1,5', 'abc', '--1', '1000', '-', '+3', '4 1']) {
+  for (const bad of ['.5', '5.', '1.25', '1e2', '1,25', ',5', 'abc', '--1', '1000', '-', '+3', '4 1']) {
     assert.throws(() => parseDisplayTenths(bad), RangeError, bad);
   }
 });
@@ -119,4 +119,32 @@ test('keypad builds strict entries and respects its limits', () => {
   assert.equal(type(['back']), '');
   assert.equal(type(['sign', '0', '5']), '-5');
   for (const text of ['38.5', '-18', '0.5', '-0.4', '123']) assert.doesNotThrow(() => parseDisplayTenths(text));
+});
+
+test('parseDisplayTenths accepts a comma decimal point', () => {
+  assert.equal(parseDisplayTenths('5,0'), 50);
+  assert.equal(parseDisplayTenths('-18,5'), -185);
+  assert.throws(() => parseDisplayTenths('1,2,3'));
+});
+
+test('display formatters use the given decimal separator; the default stays "."', () => {
+  assert.equal(formatTenths(-185, ','), '-18,5');
+  assert.equal(formatTenths(-185), '-18.5');
+  assert.equal(formatTemp(50, 'C', ','), '5,0°C');
+  assert.equal(spokenTemp(-180, 'C', ','), 'minus 18,0 degrees Celsius');
+  assert.equal(displayEntry('38.5', ','), '38,5');
+  assert.equal(displayEntry('38.5'), '38.5');
+  assert.equal(displayEntry('', ','), '');
+  // A value shown with "," parses back to the same tenths.
+  assert.equal(parseDisplayTenths(formatTenths(-185, ',')), -185);
+});
+
+test('deviceDecimalSeparator works without formatToParts (Hermes on iOS)', () => {
+  const original = Intl.NumberFormat.prototype.formatToParts;
+  Intl.NumberFormat.prototype.formatToParts = undefined;
+  try {
+    assert.ok(['.', ','].includes(deviceDecimalSeparator()));
+  } finally {
+    Intl.NumberFormat.prototype.formatToParts = original;
+  }
 });

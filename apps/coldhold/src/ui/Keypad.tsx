@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { keypadPress, type KeypadKey } from '../domain/temperature.ts';
+import { SEP, showEntry } from './numbers.ts';
 import { fonts, MIN_TARGET, space, tabular, useCompact, useHoldTheme } from './theme.ts';
 
 const ROWS: readonly (readonly KeypadKey[])[] = [
@@ -11,7 +12,7 @@ const ROWS: readonly (readonly KeypadKey[])[] = [
 
 const LABELS: Readonly<Record<KeypadKey, string>> = {
   '0': '0', '1': '1', '2': '2', '3': '3', '4': '4', '5': '5', '6': '6', '7': '7', '8': '8', '9': '9',
-  '.': '.', sign: '±', back: '⌫',
+  '.': SEP, sign: '±', back: '⌫',
 };
 
 const SPOKEN: Readonly<Record<KeypadKey, string>> = {
@@ -28,7 +29,7 @@ export function Keypad({ text, onChange, scaleLabel }: { text: string; onChange:
   const compact = useCompact();
   const size = compact ? Math.max(MIN_TARGET + 8, 56) : 72;
   const gap = compact ? 6 : 10;
-  const shown = text === '' ? '—' : `${text}°`;
+  const shown = text === '' ? '—' : `${showEntry(text)}°`;
   const key = (k: KeypadKey) => (
     <Pressable
       key={k}
@@ -45,7 +46,7 @@ export function Keypad({ text, onChange, scaleLabel }: { text: string; onChange:
       <View style={[styles.display, { backgroundColor: p.panel, borderColor: p.rule }]}>
         <Text
           accessibilityRole="text"
-          accessibilityLabel={text === '' ? `No temperature entered, in degrees ${scaleLabel}` : `${text} degrees ${scaleLabel}`}
+          accessibilityLabel={text === '' ? `No temperature entered, in degrees ${scaleLabel}` : `${showEntry(text)} degrees ${scaleLabel}`}
           style={[styles.value, tabular, { color: p.ink }]}
           numberOfLines={1}
           adjustsFontSizeToFit

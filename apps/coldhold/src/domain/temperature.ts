@@ -44,31 +44,51 @@ export function fromScale(tenths: number, scale: TempScale): number {
   return scale === 'C' ? tenths : fToC(tenths);
 }
 
-/** Formats integer tenths with exactly one decimal and no float arithmetic: -185 gives "-18.5". */
-export function formatTenths(tenths: number): string {
+export type DecimalSep = '.' | ',';
+
+/**
+ * The device's decimal separator. Hermes on iOS lacks Intl.NumberFormat#formatToParts, so this formats 1.5
+ * and looks for a comma, falling back to "." when Intl is unavailable.
+ */
+export function deviceDecimalSeparator(): DecimalSep {
+  try {
+    return new Intl.NumberFormat(undefined, { useGrouping: false }).format(1.5).includes(',') ? ',' : '.';
+  } catch {
+    return '.';
+  }
+}
+
+/**
+ * Formats integer tenths with exactly one decimal and no float arithmetic: -185 gives "-18.5", or "-18,5"
+ * with a comma separator. Stored data, CSV and shared reports keep the default ".".
+ */
+export function formatTenths(tenths: number, decimalSep: DecimalSep = '.'): string {
   assertTenths(tenths, 'Temperature');
   const abs = Math.abs(tenths);
   const sign = tenths < 0 ? '-' : '';
-  return `${sign}${Math.trunc(abs / 10)}.${abs % 10}`;
+  return `${sign}${Math.trunc(abs / 10)}${decimalSep}${abs % 10}`;
 }
 
 /** "41.0°F" for the given stored value in the chosen scale. */
-export function formatTemp(tenthsC: number, scale: TempScale): string {
-  return `${formatTenths(toScale(tenthsC, scale))}°${scale}`;
+export function formatTemp(tenthsC: number, scale: TempScale, decimalSep: DecimalSep = '.'): string {
+  return `${formatTenths(toScale(tenthsC, scale), decimalSep)}°${scale}`;
 }
 
 /** Spoken form for screen readers: "41.0 degrees Fahrenheit", negatives read as "minus". */
-export function spokenTemp(tenthsC: number, scale: TempScale): string {
-  const text = formatTenths(toScale(tenthsC, scale));
+export function spokenTemp(tenthsC: number, scale: TempScale, decimalSep: DecimalSep = '.'): string {
+  const text = formatTenths(toScale(tenthsC, scale), decimalSep);
   const words = text.startsWith('-') ? `minus ${text.slice(1)}` : text;
   return `${words} degrees ${scale === 'C' ? 'Celsius' : 'Fahrenheit'}`;
 }
 
 const INPUT_RE = /^-?\d{1,3}(\.\d)?$/;
 
-/** Strict entry text such as "41", "41.5" or "-18.0" to tenths in the entry scale. Empty text gives null. */
+/**
+ * Strict entry text such as "41", "41.5" or "-18.0" to tenths in the entry scale. Empty text gives null.
+ * A single "," is accepted as the decimal point ("-18,5"), as typed in comma-decimal regions.
+ */
 export function parseDisplayTenths(text: string): number | null {
-  const t = text.trim();
+  const t = text.trim().replace(/^(-?\d{1,3}),(\d)$/, '$1.$2');
   if (t === '') return null;
   if (!INPUT_RE.test(t)) throw new RangeError('Enter a temperature like 38.5 or -18.0');
   const negative = t.startsWith('-');
@@ -86,6 +106,11 @@ export function parseTempInput(text: string, scale: TempScale): number | null {
     throw new RangeError('That temperature is outside the range -60 °C to 300 °C (-76 °F to 572 °F)');
   }
   return stored;
+}
+
+/** Keypad entry text (always "." internally) shown with the device separator. */
+export function displayEntry(text: string, decimalSep: DecimalSep = '.'): string {
+  return decimalSep === '.' ? text : text.replace('.', decimalSep);
 }
 
 export type KeypadKey = '0' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '.' | 'sign' | 'back';
