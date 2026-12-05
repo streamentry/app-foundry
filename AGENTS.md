@@ -46,6 +46,15 @@ Use the cheapest model that can do the job reliably. When delegating to a subage
 - Request permissions at point of need. Never put keys, signing assets, credentials or personal data into repo or logs.
 - Keep `package-lock.json` committed and synchronized with workspace manifests. Use `npm ci` in CI; update the lockfile intentionally with `npm install` and review dependency diffs. Never bypass CI or force-push to solve warnings.
 
+## Monetization: launch free, add subscriptions later
+
+From 2026-12-05, new apps ship **free first, with no subscriptions, in-app purchases or paywall**. This saves setup and review effort before we know an app gets used.
+
+- Do not add billing libraries (such as expo-iap), Pro gates, free-tier limits, paywall screens or subscription copy to a new app. Do not create subscription groups, products or prices in App Store Connect or Play Console for it. Store listings, privacy labels and review notes describe a free app.
+- After a few months live, a human reviews usage in the stores' own analytics (App Store Connect, Play Console): installs, active devices, retention, crashes. They decide per app whether to add a subscription. Add billing only after that decision, as its own change.
+- Do not add in-app analytics or tracking to measure usage. Store analytics are the default source. Any in-app telemetry still needs disclosure and explicit human authorization (see the security rules above and the authority boundary below).
+- Apps that already shipped with subscriptions (the top-5 cohort: Acrefolio, RigAtlas, HullLedger, CertOak, ScaleRota) keep them. Do not remove billing from a live app without a human decision.
+
 ## Authority boundary
 
 Agents may propose/edit code, docs and tests. **Obtain explicit human authorization** before publishing, spending money, configuring external services, issuing credentials, deleting personal data, enabling telemetry, changing permissions or merging protected branches. Use draft PRs for unverified changes.
@@ -79,4 +88,4 @@ For [Folio / Invoice Number Ledger](apps/ideas/invoice-number-ledger/README.md),
 
 ## Subscription cohort (101–120)
 
-Preserve the first 100 schemas and bundle IDs. New ranks live in docs/ideas/subscription-cohort.json and docs/research/2026-12-04-subscription-opportunities.md. Verify all 120 apps. Draft names/keywords are hypotheses, not cleared brands or measured keyword volume. DayTally counts single-trip inclusive days, not visa eligibility; CampWindow is a manual watchlist; BellInbox has no mailbox extraction. Avoid passport numbers and sensitive child data. Resolve overlaps (Acrefolio/WattRota, CertOak/CredRota, FixFolio/Warranty Tracker and previous ideas) before release. Require actual paid-user and retention evidence, distinct native design, and human authorization before store submission.
+Preserve the first 100 schemas and bundle IDs. New ranks live in docs/ideas/subscription-cohort.json and docs/research/2026-12-04-subscription-opportunities.md. Verify all 120 apps. Draft names/keywords are hypotheses, not cleared brands or measured keyword volume. DayTally counts single-trip inclusive days, not visa eligibility; CampWindow is a manual watchlist; BellInbox has no mailbox extraction. Avoid passport numbers and sensitive child data. Resolve overlaps (Acrefolio/WattRota, CertOak/CredRota, FixFolio/Warranty Tracker and previous ideas) before release. Require retention evidence, distinct native design, and human authorization before store submission. Ranks not yet released launch free (see "Monetization: launch free, add subscriptions later"); "subscription" in this cohort's name is a hypothesis to test later, not a launch requirement.
