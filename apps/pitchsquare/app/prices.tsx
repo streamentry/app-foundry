@@ -58,7 +58,7 @@ export default function Prices() {
           <Body muted>Add the items you price, or start from generic names such as shingles, underlayment and install labour. The starter names have no prices; enter your own.</Body>
         </View>
       ) : null}
-      <Button kind="quiet" label="Add starter names (no prices)" onPress={addStarters} />
+      <Button kind="quiet" label="Add starter names" hint="Adds item names only, without prices" onPress={addStarters} />
     </View>
   );
 
@@ -71,7 +71,7 @@ export default function Prices() {
         contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 120 + insets.bottom }}
         renderItem={({ item }) => <ItemRow item={item} symbol={settings.currency} />}
       />
-      <ScreenFooter footer={<Button label="Add a price item" onPress={() => router.push('/price-form')} />} />
+      <ScreenFooter footer={<Button label="Add price item" onPress={() => router.push('/price-form')} />} />
     </View>
   );
 }

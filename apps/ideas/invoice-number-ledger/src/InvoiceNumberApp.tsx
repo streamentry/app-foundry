@@ -10,9 +10,10 @@ import {
   type SeriesInput,
 } from './domain.ts';
 import { shareDocument } from './share.ts';
+import { Icon, type IconName } from '@foundry/icons';
 import {
-  LIGHT,DARK,Button,Panel,Field,Rule,Eyebrow,Pair,Status,ReferenceRow,ErrorBanner,
-  mono,type Palette,
+  LIGHT,DARK,Button,Mark,Panel,Field,Rule,Eyebrow,Pair,Status,ReferenceRow,ErrorBanner,
+  STATUS_ICON,mono,type Palette,
 } from './ui.tsx';
 
 type Page='home'|'new-series'|'series'|'reference'|'existing'|'data';
@@ -28,10 +29,11 @@ const picker=(p:Palette)=>({
   canvas:p.bg,surface:p.card,ink:p.ink,muted:p.sub,accent:p.accent,
   onAccent:p.onAccent,tint:p.soft,onTint:p.onSoft,border:p.rule,
 });
-function Heading({p,eyebrow,title,body}:{
-  p:Palette;eyebrow:string;title:string;body:string;
+function Heading({p,eyebrow,title,body,icon}:{
+  p:Palette;eyebrow:string;title:string;body:string;icon?:IconName;
 }){
   return <View style={{gap:10,paddingVertical:12}}>
+    {icon?<Mark p={p} icon={icon} size={44}/>:null}
     <Eyebrow p={p}>{eyebrow}</Eyebrow>
     <Text accessibilityRole="header" style={{
       color:p.ink,fontWeight:'900',fontSize:34,lineHeight:40,letterSpacing:-1,
@@ -39,14 +41,15 @@ function Heading({p,eyebrow,title,body}:{
     <Text style={{color:p.sub,fontSize:16,lineHeight:24}}>{body}</Text>
   </View>;
 }
-function Chip({p,label,active,onPress}:{p:Palette;label:string;active:boolean;onPress:()=>void}){
+function Chip({p,label,active,onPress,icon}:{p:Palette;label:string;active:boolean;onPress:()=>void;icon?:IconName}){
   return <Pressable accessibilityRole="button" accessibilityLabel={label}
     accessibilityState={{selected:active}} onPress={onPress}
     style={({pressed})=>({
       minHeight:46,borderRadius:9,borderWidth:1,borderColor:active?p.accent:p.rule,
-      paddingHorizontal:14,justifyContent:'center',alignItems:'center',
+      paddingHorizontal:14,justifyContent:'center',alignItems:'center',flexDirection:'row',gap:6,
       backgroundColor:active?p.soft:p.card,opacity:pressed?0.78:1,
     })}>
+    {icon?<Icon name={icon} size={16} weight={active?'semibold':'regular'} color={active?p.onSoft:p.ink}/>:null}
     <Text style={{fontSize:13,fontWeight:'800',color:active?p.onSoft:p.ink}}>{label}</Text>
   </Pressable>;
 }
@@ -86,7 +89,10 @@ function ReferenceStamp({p,series,number,subtitle}:{
 }
 function EventTimeline({p,selected}:{p:Palette;selected:Reference}){
   return <Panel p={p} receipt>
-    <Eyebrow p={p}>{'Local event history · '+selected.events.length+' action(s)'}</Eyebrow>
+    <View style={{flexDirection:'row',alignItems:'center',gap:7}}>
+      <Icon name="history" size={17} color={p.sub}/>
+      <Eyebrow p={p}>{'Local event history · '+selected.events.length+' action(s)'}</Eyebrow>
+    </View>
     {selected.events.map((event,index)=><View key={event.id} style={{gap:7,paddingVertical:6}}>
       <View style={{flexDirection:'row',justifyContent:'space-between',gap:8}}>
         <Text style={{color:p.ink,fontSize:15,fontWeight:'900'}}>
@@ -261,13 +267,14 @@ export default function InvoiceNumberApp(){
   return <SafeAreaView style={{flex:1,backgroundColor:p.bg}}>
     <BrandHeader p={p}/>
     <View style={{flexDirection:'row',paddingHorizontal:21,gap:12}}>
-      {([{target:'home',label:'Numbering books',active:page!=='data'},
-        {target:'data',label:'Export & restore',active:page==='data'}] as const).map(item=>
+      {([{target:'home',label:'Numbering books',icon:'number',active:page!=='data'},
+        {target:'data',label:'Export & restore',icon:'backup',active:page==='data'}] as const).map(item=>
         <Pressable key={item.target} accessibilityRole="tab"
-          accessibilityState={{selected:item.active}}
+          accessibilityState={{selected:item.active}} accessibilityLabel={item.label}
           onPress={()=>show(item.target)}
-          style={{flex:1,minHeight:48,borderBottomColor:item.active?p.accent:p.rule,
+          style={{flex:1,minHeight:48,borderBottomColor:item.active?p.accent:p.rule,flexDirection:'row',gap:7,
             borderBottomWidth:item.active?3:1,justifyContent:'center',alignItems:'center'}}>
+          <Icon name={item.icon} size={18} weight={item.active?'semibold':'regular'} color={item.active?p.accent:p.sub}/>
           <Text style={{fontWeight:'900',fontSize:14,color:item.active?p.accent:p.sub}}>
             {item.label}
           </Text>
@@ -279,7 +286,10 @@ export default function InvoiceNumberApp(){
       {error||store.error?<ErrorBanner p={p} text={error??store.error??''}/>:null}
       {store.loading?<Text style={{color:p.sub}}>Opening local reference records…</Text>:null}
       {clean===null&&!store.loading?<Panel p={p}>
-        <Text style={{color:p.ink,fontSize:18,fontWeight:'900'}}>History needs attention</Text>
+        <View style={{flexDirection:'row',alignItems:'center',gap:9}}>
+          <Icon name="warning" size={21} color={p.danger}/>
+          <Text style={{flex:1,color:p.ink,fontSize:18,fontWeight:'900'}}>History needs attention</Text>
+        </View>
         <Text style={{color:p.sub,fontSize:14,lineHeight:22}}>
           The stored ledger has an incompatible format. Editing is blocked to avoid erasing records.
           Restore a verified backup only after recovering the current file with developer support.
@@ -289,22 +299,29 @@ export default function InvoiceNumberApp(){
       {page==='home'?<>
         <Heading p={p} eyebrow="One reference · one recorded decision"
           title="Know each number."
-          body="Know which invoice references were reserved, issued or voided. Each numbering series stays separate and offline."/>
+          body="Reserved, issued and void references. Each series stays separate and offline."/>
         <View style={{backgroundColor:p.soft,padding:18,borderRadius:14,gap:8}}>
-          <Eyebrow p={p}>Important boundary</Eyebrow>
+          <View style={{flexDirection:'row',alignItems:'center',gap:7}}>
+            <Icon name="info" size={17} color={p.onSoft}/>
+            <Eyebrow p={p}>Important boundary</Eyebrow>
+          </View>
           <Text style={{color:p.onSoft,fontSize:14,lineHeight:23}}>
             This app does not create invoices or verify your accounting records.
-            A missing number here may already exist somewhere else. Reconcile with your actual invoicing system.
+            A number missing here may exist elsewhere; reconcile with your actual invoicing system.
           </Text>
         </View>
-        <Button p={p} label="+ Start a numbering series" disabled={!valid||busy}
-          onPress={()=>{setDraft(emptySeries());show('new-series');}}/>
+        {series.length>0?<Button p={p} label="New series" icon="add" accessibilityLabel="Start a numbering series"
+          disabled={!valid||busy} onPress={()=>{setDraft(emptySeries());show('new-series');}}/>:null}
         {series.length===0&&!store.loading?<Panel p={p}>
-          <Text style={{color:p.ink,fontSize:20,fontWeight:'900'}}>Begin with your real sequence.</Text>
-          <Text style={{color:p.sub,lineHeight:23}}>
-            Choose a prefix and the next reference number from your own records.
-            We won't invent earlier invoices or reset numbering automatically.
-          </Text>
+          <View style={{alignItems:'center',gap:11,paddingVertical:6}}>
+            <Mark p={p} icon="number" size={64}/>
+            <Text style={{color:p.ink,fontSize:20,fontWeight:'900',textAlign:'center'}}>Begin with your real sequence.</Text>
+            <Text style={{color:p.sub,lineHeight:23,textAlign:'center'}}>
+              We won't invent earlier invoices or reset numbering automatically.
+            </Text>
+          </View>
+          <Button p={p} label="New series" icon="add" accessibilityLabel="Start a numbering series"
+            disabled={!valid||busy} onPress={()=>{setDraft(emptySeries());show('new-series');}}/>
         </Panel>:null}
         {series.map(s=>{
           const summary=summaryOf(s,referencesOf(clean??[],s));
@@ -314,7 +331,10 @@ export default function InvoiceNumberApp(){
             <Panel p={p}>
               <View style={{flexDirection:'row',justifyContent:'space-between',gap:12}}>
                 <View style={{flex:1,gap:5}}>
-                  <Eyebrow p={p}>{s.archived?'Archived series':'Active series'}</Eyebrow>
+                  <View style={{flexDirection:'row',alignItems:'center',gap:6}}>
+                    <Icon name={s.archived?'locked':'number'} size={15} color={p.sub}/>
+                    <Eyebrow p={p}>{s.archived?'Archived series':'Active series'}</Eyebrow>
+                  </View>
                   <Text style={{color:p.ink,fontSize:20,fontWeight:'900'}}>{s.label}</Text>
                 </View>
                 <Text style={{color:p.accent,fontSize:13,fontWeight:'900'}}>{s.code}</Text>
@@ -329,27 +349,33 @@ export default function InvoiceNumberApp(){
                 <Text style={{color:p.sub,fontWeight:'700',fontSize:13}}>
                   {summary.issued} issued · {summary.reserved} reserved · {summary.voided} void
                 </Text>
-                <Text style={{color:summary.unaccounted?p.danger:p.sub,fontWeight:'800',fontSize:13}}>
-                  {summary.unaccounted} unaccounted here
-                </Text>
+                <View style={{flexDirection:'row',alignItems:'center',gap:5}}>
+                  {summary.unaccounted?<Icon name="warning" size={15} color={p.danger}/>:null}
+                  <Text style={{color:summary.unaccounted?p.danger:p.sub,fontWeight:'800',fontSize:13}}>
+                    {summary.unaccounted} unaccounted here
+                  </Text>
+                </View>
               </View>
-              <Text style={{color:p.accent,fontSize:14,fontWeight:'900'}}>Open ledger ›</Text>
+              <View style={{flexDirection:'row',justifyContent:'flex-end'}}>
+                <Icon name="chevronRight" size={19} weight="semibold" color={p.accent}/>
+              </View>
             </Panel>
           </Pressable>;
         })}
       </>:null}
 
       {page==='new-series'?<>
-        <Button p={p} label="← Back without saving" kind="outline" onPress={()=>show('home')}/>
-        <Heading p={p} eyebrow="New reference book"
+        <Button p={p} label="Back" icon="chevronLeft" kind="outline" accessibilityLabel="Back without saving"
+          onPress={()=>show('home')}/>
+        <Heading p={p} icon="number" eyebrow="New reference book"
           title="Define the sequence."
-          body="Every series has a permanent prefix and independent increasing number. Use a new prefix for a new year or business unit."/>
+          body="Permanent prefix, increasing number. Use a new prefix for a new year or business unit."/>
         <Panel p={p}>
-          <Field p={p} label="Series name" value={draft.label} maxLength={72}
+          <Field p={p} label="Series name" icon="document" value={draft.label} maxLength={72}
             placeholder="e.g. Consulting invoices" onChange={label=>setDraft(s=>({...s,label}))}/>
-          <Field p={p} label="Prefix (must end in -)" value={draft.code} maxLength={18}
+          <Field p={p} label="Prefix (must end in -)" icon="tag" value={draft.code} maxLength={18}
             placeholder="INV-2026-" onChange={code=>setDraft(s=>({...s,code}))}/>
-          <Field p={p} label="Next number to use" value={draft.start}
+          <Field p={p} label="Next number to use" icon="number" value={draft.start}
             keyboard="number-pad" maxLength={8}
             onChange={start=>setDraft(s=>({...s,start}))}/>
           <Field p={p} label="Minimum digits (1 to 8)" value={draft.width}
@@ -368,35 +394,45 @@ export default function InvoiceNumberApp(){
             </Text>
           </View>
         </Panel>
-        <Button p={p} label={busy?'Saving…':'Create reference book'} disabled={!valid||busy}
+        <Button p={p} label={busy?'Saving…':'Create book'} icon="add"
+          accessibilityLabel={busy?'Saving':'Create reference book'} disabled={!valid||busy}
           onPress={()=>{void addSeries();}}/>
       </>:null}
 
       {page==='series'&&chosen&&stats?<>
-        <Button p={p} label="← Numbering books" kind="outline" onPress={()=>show('home')}/>
+        <Button p={p} label="Books" icon="chevronLeft" kind="outline" accessibilityLabel="Back to numbering books"
+          onPress={()=>show('home')}/>
         <Heading p={p} eyebrow={'Reference series / '+chosen.code}
           title={chosen.label}
           body={'Started at '+formatReference(chosen,chosen.start)+
-            '. Each reserved or issued number remains in this record.'}/>
+            '. Reserved and issued numbers stay recorded.'}/>
         <ReferenceStamp p={p} series={chosen} number={stats.next}
           subtitle={chosen.archived?'Archived / next counter':'Next reference to reserve'}/>
-        <Button p={p} label={chosen.archived?'Archived (read-only)':'Reserve next number'}
+        <Button p={p} label={chosen.archived?'Archived':'Reserve next'} icon={chosen.archived?'locked':'number'}
+          accessibilityLabel={chosen.archived?'Archived, read-only':'Reserve next number'}
           disabled={!valid||busy||chosen.archived||stats.next===null}
           onPress={()=>{void reserve();}}/>
-        <Button p={p} label="+ Record an existing external number" kind="outline"
+        <Button p={p} label="Record existing" icon="add" kind="outline"
+          accessibilityLabel="Record an existing external number"
           disabled={!valid||busy||chosen.archived} onPress={beginExisting}/>
         <Panel p={p}>
-          <Eyebrow p={p}>Number audit · this device only</Eyebrow>
+          <View style={{flexDirection:'row',alignItems:'center',gap:7}}>
+            <Icon name="chart" size={17} color={p.sub}/>
+            <Eyebrow p={p}>Number audit · this device only</Eyebrow>
+          </View>
           <Pair p={p} label="Marked issued" value={String(stats.issued)}/>
           <Pair p={p} label="Reserved, unresolved" value={String(stats.reserved)}/>
           <Pair p={p} label="Voided, never reused" value={String(stats.voided)}/>
           <Rule p={p}/>
           <Pair p={p} label="Unaccounted in local ledger" value={String(stats.unaccounted)} emphasis/>
           {stats.gaps.length>0?<View style={{backgroundColor:p.soft,padding:14,gap:8,borderRadius:9}}>
-            <Text style={{color:p.onSoft,fontWeight:'900'}}>Check these missing ranges</Text>
+            <View style={{flexDirection:'row',alignItems:'center',gap:7}}>
+              <Icon name="warning" size={17} color={p.onSoft}/>
+              <Text style={{flex:1,color:p.onSoft,fontWeight:'900'}}>Check these missing ranges</Text>
+            </View>
             {stats.gaps.slice(0,5).map(g=><Text key={g.first} style={{color:p.onSoft,
               fontFamily:mono,fontSize:13}}>
-              {formatReference(chosen,g.first)}{g.last===g.first?'':' → '+formatReference(chosen,g.last)}
+              {formatReference(chosen,g.first)}{g.last===g.first?'':' – '+formatReference(chosen,g.last)}
             </Text>)}
             {stats.gaps.length>5?<Text style={{color:p.onSoft,fontSize:12}}>
               {stats.gaps.length-5} further ranges omitted here; export for full history.
@@ -407,21 +443,28 @@ export default function InvoiceNumberApp(){
           </View>:null}
         </Panel>
         <View style={{gap:11}}>
-          <Text accessibilityRole="header" style={{color:p.ink,fontSize:23,fontWeight:'900'}}>
-            Reference history
-          </Text>
+          <View style={{flexDirection:'row',alignItems:'center',gap:9}}>
+            <Icon name="history" size={22} color={p.ink}/>
+            <Text accessibilityRole="header" style={{color:p.ink,fontSize:23,fontWeight:'900'}}>
+              Reference history
+            </Text>
+          </View>
           <View style={{flexDirection:'row',gap:8,flexWrap:'wrap'}}>
             {(['all','reserved','issued','void'] as const).map(value=>
               <Chip key={value} p={p} label={value==='all'?'All':value==='void'?'Voided':
-                value==='issued'?'Issued':'Reserved'} active={filter===value}
+                value==='issued'?'Issued':'Reserved'} icon={value==='all'?'list':STATUS_ICON[value]}
+                active={filter===value}
                 onPress={()=>setFilter(value)}/>)}
           </View>
-          <Field p={p} label="Find a reference or client" value={search}
-            placeholder="e.g. INV-2026-0003" onChange={setSearch}/>
+          <Field p={p} label="Find a reference or client" icon="search" hideLabel value={search}
+            placeholder="Reference or client" onChange={setSearch}/>
           {visible.length===0?<Panel p={p}>
-            <Text style={{color:p.sub,fontSize:14,lineHeight:21}}>
-              No references match this view. Reserving a number is always an explicit action.
-            </Text>
+            <View style={{flexDirection:'row',alignItems:'center',gap:12}}>
+              <Mark p={p} icon={refs.length===0?'number':'search'} size={44}/>
+              <Text style={{flex:1,color:p.sub,fontSize:14,lineHeight:21}}>
+                No references match this view.
+              </Text>
+            </View>
           </Panel>:null}
           {visible.map(value=><ReferenceRow key={value.ordinal} p={p} ref={value}
             onPress={()=>viewRef(value.ordinal)}/>)}
@@ -432,19 +475,21 @@ export default function InvoiceNumberApp(){
         <Panel p={p}>
           <Eyebrow p={p}>Close or reopen a book</Eyebrow>
           <Button p={p} kind="outline" disabled={busy||!valid}
-            label={chosen.archived?'Reopen numbering series':'Archive numbering series'}
+            label={chosen.archived?'Reopen series':'Archive series'} icon={chosen.archived?'restore':'box'}
+            accessibilityLabel={chosen.archived?'Reopen numbering series':'Archive numbering series'}
             onPress={changeArchived}/>
           <Text style={{color:p.sub,fontSize:13,lineHeight:22}}>
-            No series deletion button exists. Prior allocations and voids remain visible, including in backups.
+            Series can't be deleted; prior allocations and voids stay visible, including in backups.
           </Text>
         </Panel>
       </>:null}
 
       {page==='reference'&&chosen&&ref?<>
-        <Button p={p} label="← Back to series" kind="outline" onPress={()=>show('series')}/>
+        <Button p={p} label="Series" icon="chevronLeft" kind="outline" accessibilityLabel="Back to series"
+          onPress={()=>show('series')}/>
         <Heading p={p} eyebrow={'Reference / '+chosen.code}
           title="A number with history."
-          body="Reservations, issues and voids stay linked to this exact reference. Nothing is sent to a customer."/>
+          body="Every event stays linked to this reference. Nothing is sent to a customer."/>
         <Panel p={p} receipt>
           <Eyebrow p={p}>Recorded invoice reference</Eyebrow>
           <Text numberOfLines={1} adjustsFontSizeToFit
@@ -461,11 +506,11 @@ export default function InvoiceNumberApp(){
             <Eyebrow p={p}>Resolve this reservation</Eyebrow>
             <View style={{flexDirection:'row',gap:9}}>
               <View style={{flex:1}}>
-                <Button p={p} label="Mark issued" kind={resolveAction==='issue'?'primary':'outline'}
+                <Button p={p} label="Mark issued" icon="done" kind={resolveAction==='issue'?'primary':'outline'}
                   onPress={()=>{setResolveAction('issue');setError(null);}}/>
               </View>
               <View style={{flex:1}}>
-                <Button p={p} label="Void number" kind={resolveAction==='void'?'primary':'outline'}
+                <Button p={p} label="Void number" icon="close" kind={resolveAction==='void'?'primary':'outline'}
                   onPress={()=>{setResolveAction('void');setError(null);}}/>
               </View>
             </View>
@@ -476,21 +521,27 @@ export default function InvoiceNumberApp(){
                   'This number will be permanently marked void, and will not be reused.'}
               </Text>
               <DateField p={picker(p)} label="Event date" day={entryDay} onChange={setEntryDay}/>
-              <Field p={p} label="Client label (optional)" value={entryClient}
+              <Field p={p} label="Client label (optional)" icon="person" value={entryClient}
                 placeholder="e.g. Westbrook Studio" onChange={setEntryClient}/>
               <Field p={p} label={resolveAction==='void'?'Why was it voided? (required)':'Note (optional)'}
-                value={entryNote} multiline maxLength={500}
+                icon="note" value={entryNote} multiline maxLength={500}
                 placeholder={resolveAction==='void'?'e.g. Draft was cancelled before sending':'e.g. Issued in accounting app'}
                 onChange={setEntryNote}/>
               <Button p={p} disabled={!valid||busy}
-                label={resolveAction==='issue'?'Confirm issued':'Confirm void — no reuse'}
+                label={resolveAction==='issue'?'Confirm issued':'Confirm void'}
+                icon={resolveAction==='issue'?'done':'void'}
+                accessibilityLabel={resolveAction==='issue'?'Confirm issued':'Confirm void, number is never reused'}
                 onPress={applyResolution}/>
             </View>:null}
           </Panel>
         </>:<Panel p={p}>
-          <Text style={{color:p.ink,fontSize:16,fontWeight:'900'}}>
-            {chosen.archived?'Series archived.':ref.status==='issued'?'Already marked issued.':'This number was voided.'}
-          </Text>
+          <View style={{flexDirection:'row',alignItems:'center',gap:8}}>
+            <Icon name={chosen.archived?'locked':STATUS_ICON[ref.status]} size={20}
+              color={ref.status==='void'&&!chosen.archived?p.danger:p.ink}/>
+            <Text style={{flex:1,color:p.ink,fontSize:16,fontWeight:'900'}}>
+              {chosen.archived?'Series archived.':ref.status==='issued'?'Already marked issued.':'This number was voided.'}
+            </Text>
+          </View>
           <Text style={{color:p.sub,fontSize:14,lineHeight:22}}>
             This local ledger will not recycle the reference. Real invoice cancellation or correction must
             follow your accounting process outside this app.
@@ -500,29 +551,30 @@ export default function InvoiceNumberApp(){
       </>:null}
 
       {page==='existing'&&chosen?<>
-        <Button p={p} label="← Back to series" kind="outline" onPress={()=>show('series')}/>
-        <Heading p={p} eyebrow="Bring an old number into the ledger"
+        <Button p={p} label="Series" icon="chevronLeft" kind="outline" accessibilityLabel="Back to series"
+          onPress={()=>show('series')}/>
+        <Heading p={p} icon="receipt" eyebrow="Bring an old number into the ledger"
           title="Reconcile an existing reference."
           body="Only log a number that exists in your external records. This does not verify or import the invoice itself."/>
         <Panel p={p}>
           <Eyebrow p={p}>{'Existing prefix / '+chosen.code}</Eyebrow>
-          <Field p={p} label="Numeric suffix" value={existingNumber}
+          <Field p={p} label="Numeric suffix" icon="number" value={existingNumber}
             onChange={setExistingNumber} keyboard="number-pad" maxLength={7}
             placeholder={'At least '+chosen.start}/>
           <View style={{flexDirection:'row',gap:10}}>
             <View style={{flex:1}}>
-              <Chip p={p} label="Already issued" active={existingStatus==='issued'}
+              <Chip p={p} label="Already issued" icon="done" active={existingStatus==='issued'}
                 onPress={()=>setExistingStatus('issued')}/>
             </View>
             <View style={{flex:1}}>
-              <Chip p={p} label="Previously voided" active={existingStatus==='void'}
+              <Chip p={p} label="Previously voided" icon="close" active={existingStatus==='void'}
                 onPress={()=>setExistingStatus('void')}/>
             </View>
           </View>
           <DateField p={picker(p)} label="External record date" day={entryDay} onChange={setEntryDay}/>
-          <Field p={p} label="Client label (optional)" value={entryClient}
+          <Field p={p} label="Client label (optional)" icon="person" value={entryClient}
             placeholder="Only the name or local alias you choose" onChange={setEntryClient}/>
-          <Field p={p} label="Source / explanation (required)" value={entryNote}
+          <Field p={p} label="Source / explanation (required)" icon="note" value={entryNote}
             multiline maxLength={500} onChange={setEntryNote}
             placeholder="e.g. Confirmed INV-0215 in accountant export"/>
           <Text style={{color:p.sub,fontSize:13,lineHeight:21}}>
@@ -530,31 +582,31 @@ export default function InvoiceNumberApp(){
             until you deliberately log evidence for each external reference.
           </Text>
         </Panel>
-        <Button p={p} label={busy?'Saving…':'Record existing reference'}
+        <Button p={p} label={busy?'Saving…':'Record reference'} icon="save"
+          accessibilityLabel={busy?'Saving':'Record existing reference'}
           onPress={()=>{void record();}} disabled={!valid||busy||chosen.archived}/>
       </>:null}
 
       {page==='data'?<>
-        <Heading p={p} eyebrow="Manual exports / local-only"
+        <Heading p={p} icon="privacy" eyebrow="Manual exports / local-only"
           title="Keep your ledger portable."
-          body="Your records stay on this device until you deliberately share them. Keep your own backup before replacing a device."/>
+          body="Records stay on this device until you deliberately share them."/>
         <Panel p={p}>
           <Eyebrow p={p}>Export what actually happened</Eyebrow>
           <Text style={{color:p.sub,fontSize:14,lineHeight:22}}>
-            CSV records every allocation, issue and void event, with timestamp, date and optional note.
-            JSON includes the full linked history for restoration in this app.
+            CSV lists every reserve, issue and void event; JSON restores the full linked history here.
           </Text>
-          <Button p={p} kind="outline" label="Export full event CSV"
+          <Button p={p} kind="outline" label="Export CSV" icon="exportTable" accessibilityLabel="Export full event CSV"
             disabled={!valid||busy} onPress={()=>{void share('csv');}}/>
-          <Button p={p} kind="outline" label="Export complete JSON backup"
+          <Button p={p} kind="outline" label="Export JSON" icon="backup" accessibilityLabel="Export complete JSON backup"
             disabled={!valid||busy} onPress={()=>{void share('json');}}/>
           <Button p={p} kind="outline"
-            label={restoreVisible?'Hide restore':'Restore JSON backup'}
+            label={restoreVisible?'Hide restore':'Restore'} icon={restoreVisible?'chevronUp':'restore'}
+            accessibilityLabel={restoreVisible?'Hide restore':'Restore JSON backup'}
             onPress={()=>setRestoreVisible(s=>!s)}/>
           {restoreVisible?<View style={{gap:13}}>
             <Text style={{color:p.sub,fontSize:14,lineHeight:22}}>
-              Paste a JSON export from Folio. This replaces ALL series and records after validation
-              and a destructive confirmation. Export current history first.
+              Paste a Folio JSON export. After validation and confirmation it replaces ALL series and records; export current history first.
             </Text>
             <TextInput accessibilityLabel="Paste JSON backup" value={backupText}
               onChangeText={setBackupText} multiline maxLength={2_000_000}
@@ -562,12 +614,16 @@ export default function InvoiceNumberApp(){
               placeholderTextColor={p.sub} style={{color:p.ink,backgroundColor:p.bg,
                 padding:14,borderRadius:9,borderColor:p.rule,borderWidth:1,
                 minHeight:140,fontSize:13,fontFamily:mono}}/>
-            <Button p={p} kind="danger" label="Validate and replace all records"
+            <Button p={p} kind="danger" label="Replace all" icon="restore"
+              accessibilityLabel="Validate and replace all records"
               disabled={!valid||busy||!backupText.trim()} onPress={restore}/>
           </View>:null}
         </Panel>
         <Panel p={p}>
-          <Eyebrow p={p}>Data and safety boundaries</Eyebrow>
+          <View style={{flexDirection:'row',alignItems:'center',gap:7}}>
+            <Icon name="privacy" size={17} color={p.sub}/>
+            <Eyebrow p={p}>Data and safety boundaries</Eyebrow>
+          </View>
           <Text style={{color:p.sub,fontSize:14,lineHeight:24}}>
             No login, analytics, cloud sync, digital signatures, invoice creation, amount calculations
             or tax compliance checks. Local device storage is not a tamper-proof audit system.

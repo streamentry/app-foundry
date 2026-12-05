@@ -49,7 +49,7 @@ export default function Checklist() {
         <View>
           <Body muted>No tasks yet. Add your own, or start from generic headings you can rename or remove.</Body>
           <Button label="Add starter tasks" onPress={() => void c.addStarters()} hint="Adds six editable generic opening and closing tasks" />
-          <Button kind="quiet" label="Add my own tasks" onPress={() => router.push('/tasks')} />
+          <Button kind="quiet" label="Add tasks" hint="Adds your own tasks" onPress={() => router.push('/tasks')} />
         </View>
       ) : null}
       {sections.filter((s) => s.rows.length > 0).map((s) => (

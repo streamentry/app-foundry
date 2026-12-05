@@ -5,7 +5,7 @@ import { canAddAsset } from '@foundry/pro-access';
 import { deleteAnimal, saveAnimal } from '../src/data/repository';
 import { makeAnimal, MAX_INTERVAL_DAYS, MAX_NAME, MAX_TEXT, newId, SEX_LABELS, SEXES, type Sex } from '../src/domain/roster';
 import { PRO_PLAN, usePro, useRecords } from '../src/state/AppState';
-import { Banner, Body, Button, Choice, DateField, Field, Screen } from '../src/ui/components';
+import { Banner, Button, Choice, DateField, Field, Screen } from '../src/ui/components';
 import { hapticSuccess } from '../src/ui/haptics';
 
 export default function AnimalForm() {
@@ -76,7 +76,7 @@ export default function AnimalForm() {
   };
 
   return (
-    <Screen footer={<Button label={existing ? 'Save changes' : 'Add to roster'} onPress={save} disabled={saving} />}>
+    <Screen footer={<Button icon={existing ? 'save' : 'add'} label={existing ? 'Save' : 'Add animal'} accessibilityLabel={existing ? 'Save changes' : 'Add to roster'} onPress={save} disabled={saving} />}>
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
       <Field label="Name" value={name} onChangeText={setName} placeholder="e.g. Mango" maxLength={MAX_NAME} autoFocus={!existing} returnKeyType="next" />
       <Field label="Species" value={species} onChangeText={setSpecies} placeholder="Optional, e.g. Ball python" maxLength={MAX_NAME} />
@@ -84,22 +84,19 @@ export default function AnimalForm() {
       <Choice label="Sex" options={SEXES} labels={SEX_LABELS} value={sex} onChange={setSex} />
       <DateField label="Hatched or acquired (optional)" value={sinceDate} onChange={setSinceDate} optional />
       <Field label="Enclosure label" value={enclosure} onChangeText={setEnclosure} placeholder="Optional, e.g. Rack A · Tub 3" maxLength={MAX_NAME}
-        help="Shown on the label strip of the roster tile." />
+        help="Shown on the tile's label strip." />
       <Field
         label="Feeding interval (days)"
         value={interval}
         onChangeText={(t) => setInterval(t.replace(/[^0-9]/g, ''))}
         keyboardType="number-pad"
         placeholder="Optional"
-        help="Your own schedule. ScaleRota counts from the last feeding entry and never suggests an interval."
+        help="Your own schedule, counted from the last feeding. Never suggested."
         maxLength={3}
       />
       <Field label="Notes" value={notes} onChangeText={setNotes} placeholder="Anything you want on the record" multiline maxLength={MAX_TEXT} />
       {existing ? (
-        <>
-          <Body muted>Deleting removes the animal and its whole care log from this device.</Body>
-          <Button kind="danger" label="Delete animal and its log" onPress={remove} />
-        </>
+        <Button kind="danger" icon="delete" label="Delete animal" accessibilityLabel="Delete animal and its log" hint="Removes the whole care log from this device" onPress={remove} />
       ) : null}
     </Screen>
   );

@@ -75,7 +75,7 @@ export default function RigForm() {
   };
 
   return (
-    <Screen footer={<Button label={existing ? 'Save changes' : 'Add rig'} onPress={save} disabled={saving} />}>
+    <Screen footer={<Button icon="save" label={existing ? 'Save' : 'Add rig'} accessibilityLabel={existing ? 'Save changes' : undefined} onPress={save} disabled={saving} />}>
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
       <Field label="Rig name" value={name} onChangeText={setName} placeholder="e.g. Big Blue, 2019 Class C" maxLength={60} autoFocus={!existing} returnKeyType="done" />
       <Choice label="Rig type" options={RIG_KINDS} labels={RIG_LABELS} value={kind} onChange={setKind} />
@@ -87,11 +87,11 @@ export default function RigForm() {
         onChange={setUnit}
         disabled={unitLocked}
         help={unitLocked
-          ? 'Locked: odometer readings or distance intervals are already recorded in this unit, so changing it would misread them.'
-          : 'Used for the odometer and every distance interval on this rig.'}
+          ? 'Locked: records already use this unit.'
+          : 'Used for the odometer and distance intervals.'}
       />
       <Field label="Notes" value={notes} onChangeText={setNotes} placeholder="VIN location, chassis, tire size…" multiline maxLength={500} />
-      {existing ? <Button kind="danger" label="Delete rig and all its records" onPress={remove} /> : null}
+      {existing ? <Button kind="danger" icon="delete" label="Delete rig" accessibilityLabel="Delete rig and all its records" onPress={remove} /> : null}
     </Screen>
   );
 }

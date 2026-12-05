@@ -118,7 +118,7 @@ export function RecordsSection({ busy, run }: SectionProps) {
     <>
       <SectionLabel>Your records</SectionLabel>
       <Body muted>Everything stays on this device. Nothing is uploaded unless you choose where to send a file.</Body>
-      <Button kind="quiet" label="Export all tickets (CSV)" disabled={busy}
+      <Button kind="quiet" label="Export CSV" hint="Saves all tickets as a CSV file" disabled={busy}
         onPress={() => void run(async () => `Exported ${plural(await shareTicketsCSV(), 'ticket', 'tickets')}.`)} />
       <Button kind="quiet" label="Save a backup" disabled={busy} onPress={() => void run(async () => { await shareBackup(); return null; })} />
       <Button kind="quiet" label="Restore from backup" disabled={busy} onPress={restore} />

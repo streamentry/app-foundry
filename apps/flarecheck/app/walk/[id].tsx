@@ -139,7 +139,7 @@ export default function Walk() {
       />
       {/* In the layout flow (not absolute) so the keyboard pushes it up instead of covering it. */}
       <View style={[styles.footer, { paddingBottom: (keyboardVisible ? 0 : insets.bottom) + space.m, backgroundColor: p.canvas, borderTopColor: p.rule }]}>
-        <Button label="Finish and make report" onPress={confirmFinish} />
+        <Button label="Finish walk" hint="Finishes the walk and makes the report" onPress={confirmFinish} />
       </View>
     </KeyboardFill>
   );

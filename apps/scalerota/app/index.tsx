@@ -1,15 +1,19 @@
 import { useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator } from 'react-native';
+import type { IconName } from '@foundry/icons';
 import { router } from 'expo-router';
 import { canAddAsset } from '@foundry/pro-access';
 import {
   describeNextFeed, describeSinceMeal, formatGrams, SEX_LABELS, type AnimalSummary, type QuickAction,
 } from '../src/domain/roster';
 import { PRO_PLAN, usePro, useRecords } from '../src/state/AppState';
-import { AnimalTile, Banner, Body, Button, LampHeader, Screen, SectionLabel, UndoSnackbar, type QuickActionSpec } from '../src/ui/components';
-import { fonts, MIN_TARGET, space, useScaleTheme } from '../src/ui/theme';
+import {
+  AnimalTile, Banner, Body, Button, EmptyState, IconButton, LampHeader, Screen, SectionLabel, UndoSnackbar, type QuickActionSpec,
+} from '../src/ui/components';
+import { useScaleTheme } from '../src/ui/theme';
 
 const QUICK_WORD: Readonly<Record<QuickAction, string>> = { fed: 'Fed', refused: 'Refused', shed: 'Shed' };
+const QUICK_ICON: Readonly<Record<QuickAction, IconName>> = { fed: 'feed', refused: 'refuse', shed: 'shed' };
 
 interface Undoable { readonly token: string; readonly eventId: string; readonly message: string }
 
@@ -67,12 +71,14 @@ export default function Roster() {
     ...(['fed', 'refused', 'shed'] as const).map((action) => ({
       key: action,
       label: QUICK_WORD[action].toUpperCase(),
+      icon: QUICK_ICON[action],
       a11y: `Log ${QUICK_WORD[action].toLowerCase()} today for ${s.animal.name}`,
       onPress: () => void log(s, action),
     })),
     {
       key: 'weigh',
       label: 'WEIGH',
+      icon: 'weight' as const,
       a11y: `Log a weight for ${s.animal.name}`,
       onPress: () => router.push({ pathname: '/event-form', params: { animalId: s.animal.id, kind: 'weight' } }),
     },
@@ -88,32 +94,25 @@ export default function Roster() {
     ].filter(Boolean).join(' · ')
     : undefined;
 
-  const settings = (
-    <Pressable accessibilityRole="button" accessibilityLabel="Settings" onPress={() => router.push('/settings')} style={styles.settings}>
-      <Text style={[styles.settingsText, { color: p.accent }]}>Settings</Text>
-    </Pressable>
-  );
+  const settings = <IconButton icon="settings" label="Settings" onPress={() => router.push('/settings')} />;
 
   return (
     <Screen
-      footer={<Button label={summaries.length ? 'Add an animal' : 'Add your first animal'} onPress={addAnimal} />}
+      footer={summaries.length ? <Button icon="add" label="Add animal" onPress={addAnimal} /> : undefined}
       overlay={pending ? (
         <UndoSnackbar token={pending.token} message={pending.message} onUndo={() => void undoPending()} onTimeout={() => setPending(null)} />
       ) : null}
     >
-      <LampHeader kicker={`Roster · ${today}`} title="Your animals" note={tally} right={settings} />
+      <LampHeader icon="animal" kicker={`Roster · ${today}`} title="Your animals" note={tally} right={settings} />
       {error ? <Banner tone="error" text={`Records could not be opened: ${error}`} /> : null}
       {message ? <Banner tone="error" text={message} onDismiss={() => setMessage(null)} /> : null}
       {loading ? <ActivityIndicator accessibilityLabel="Loading records" color={p.accent} /> : null}
 
       {!loading && summaries.length === 0 ? (
-        <View style={[styles.empty, { borderColor: p.rule, backgroundColor: p.tile }]}>
-          <Text style={[styles.emptyTitle, { color: p.ink }]}>Label your first enclosure.</Text>
-          <Body muted>
-            Add an animal, then tap Fed, Refused, Shed or Weigh on its tile whenever it happens. ScaleRota keeps
-            the dates and counts on this device, with no account.
-          </Body>
-        </View>
+        <EmptyState icon="animal" title="Label your first enclosure.">
+          <Body muted>Tap Fed, Refused, Shed or Weigh on a tile. On this device, no account.</Body>
+          <Button icon="add" label="Add animal" onPress={addAnimal} />
+        </EmptyState>
       ) : null}
 
       {summaries.map((s) => {
@@ -139,24 +138,16 @@ export default function Roster() {
 
       {summaries.length > 0 ? (
         <>
-          <SectionLabel>About these numbers</SectionLabel>
+          <SectionLabel icon="info">About these numbers</SectionLabel>
           <Body muted>
-            Feeding days come only from the interval you set for each animal. ScaleRota describes your entries and does
-            not assess health. If you&apos;re worried about your animal, contact a reptile veterinarian.
+            Feeding days come only from your own intervals. ScaleRota doesn&apos;t assess health; if you&apos;re worried, contact a reptile vet.
           </Body>
         </>
       ) : null}
 
       {!pro.isPro && summaries.length >= PRO_PLAN.freeAssetLimit ? (
-        <Body muted>Free covers one animal with unlimited logs. Pro adds more animals, feeding-day reminders, export and backup.</Body>
+        <Body muted>Free covers one animal. Pro adds more animals, reminders, export and backup.</Body>
       ) : null}
     </Screen>
   );
 }
-
-const styles = StyleSheet.create({
-  settings: { minHeight: MIN_TARGET, minWidth: MIN_TARGET, justifyContent: 'center', alignItems: 'flex-end' },
-  settingsText: { fontFamily: fonts.body, fontSize: 16, fontWeight: '600' },
-  empty: { borderWidth: 1, borderStyle: 'dashed', borderRadius: 14, padding: space.xl, marginBottom: space.l },
-  emptyTitle: { fontFamily: fonts.display, fontSize: 24, fontWeight: '700', marginBottom: space.s },
-});

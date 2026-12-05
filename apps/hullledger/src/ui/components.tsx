@@ -3,6 +3,7 @@ import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, typ
 import DateTimePicker, { type DateTimePickerEvent } from '@react-native-community/datetimepicker';
 import { FlashList } from '@shopify/flash-list';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Icon, type IconName } from '@foundry/icons';
 import { dateKey, fromDateKey } from '../domain';
 import { hapticSelection } from './haptics';
 import { fonts, MIN_TARGET, soundingText, space, useChartTheme } from './theme';
@@ -71,11 +72,14 @@ export function Screen({ children, footer }: { children: ReactNode; footer?: Rea
   );
 }
 
-export function SectionLabel({ children, right }: { children: string; right?: ReactNode }) {
+export function SectionLabel({ children, right, icon }: { children: string; right?: ReactNode; icon?: IconName }) {
   const { p } = useChartTheme();
   return (
     <View style={styles.sectionRow}>
-      <Text accessibilityRole="header" style={[styles.section, { color: p.ink }]}>{children.toUpperCase()}</Text>
+      <View style={styles.sectionTitle}>
+        {icon ? <Icon name={icon} size={16} color={p.accent} weight="semibold" /> : null}
+        <Text accessibilityRole="header" style={[styles.section, { color: p.ink }]}>{children.toUpperCase()}</Text>
+      </View>
       {right}
     </View>
   );
@@ -88,9 +92,13 @@ export interface ButtonProps {
   disabled?: boolean;
   hint?: string;
   compact?: boolean;
+  /** Native symbol shown left of the label, in the label's colour. */
+  icon?: IconName;
+  /** Full spoken name when the visible label is shortened. */
+  accessibilityLabel?: string;
 }
 
-export function Button({ label, onPress, kind = 'primary', disabled = false, hint, compact = false }: ButtonProps) {
+export function Button({ label, onPress, kind = 'primary', disabled = false, hint, compact = false, icon, accessibilityLabel }: ButtonProps) {
   const { p } = useChartTheme();
   const bg = kind === 'primary' ? p.accent : 'transparent';
   const fg = kind === 'primary' ? p.onAccent : kind === 'danger' ? p.overdue : p.accent;
@@ -98,6 +106,7 @@ export function Button({ label, onPress, kind = 'primary', disabled = false, hin
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel ?? label}
       accessibilityHint={hint}
       accessibilityState={{ disabled }}
       disabled={disabled}
@@ -108,8 +117,51 @@ export function Button({ label, onPress, kind = 'primary', disabled = false, hin
         { backgroundColor: bg, borderColor: border, opacity: disabled ? 0.45 : pressed ? 0.75 : 1 },
       ]}
     >
+      {icon ? <Icon name={icon} size={19} color={fg} weight="semibold" /> : null}
       <Text style={[styles.buttonText, { color: fg }]}>{label}</Text>
     </Pressable>
+  );
+}
+
+/**
+ * A square, neatline-ruled icon control (48pt target) for universal actions. The chart look:
+ * hard corners, ink rule; `plain` drops the rule for use inside the native header.
+ */
+export function IconButton({ icon, label, onPress, hint, disabled = false, tone = 'accent', ruled = true }: {
+  icon: IconName; label: string; onPress: () => void; hint?: string; disabled?: boolean; tone?: 'accent' | 'danger'; ruled?: boolean;
+}) {
+  const { p } = useChartTheme();
+  const color = tone === 'danger' ? p.overdue : p.accent;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityHint={hint}
+      accessibilityState={{ disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.iconButton,
+        ruled ? { borderWidth: 2, borderColor: color } : null,
+        { backgroundColor: pressed ? p.depth : 'transparent', opacity: disabled ? 0.45 : 1 },
+      ]}
+    >
+      <Icon name={icon} size={22} color={color} weight="semibold" />
+    </Pressable>
+  );
+}
+
+/** Dashed chart-margin panel: a domain symbol in a depth-tinted disc, one short line, then the action. */
+export function EmptyState({ icon, title, children }: { icon: IconName; title: string; children?: ReactNode }) {
+  const { p } = useChartTheme();
+  return (
+    <View style={[styles.empty, { borderColor: p.ink }]}>
+      <View style={[styles.emptyDisc, { backgroundColor: p.depth, borderColor: p.ink }]}>
+        <Icon name={icon} size={30} color={p.ink} />
+      </View>
+      <Text accessibilityRole="header" style={[styles.emptyTitle, { color: p.ink }]}>{title}</Text>
+      {children}
+    </View>
   );
 }
 
@@ -192,9 +244,10 @@ export function DateField({ label, value, onChange, optional = false, maximumDat
           onPress={() => setOpen((v) => !v)}
           style={[styles.input, styles.dateButton, { backgroundColor: p.paper, borderColor: p.ink }]}
         >
-          <Text style={[styles.dateText, { color: value ? p.ink : p.muted }]}>{value ?? 'Choose a date'}</Text>
+          <Icon name="calendar" size={20} color={p.accent} weight="semibold" />
+          <Text style={[styles.dateText, { color: value ? p.ink : p.muted }]}>{value ?? 'Choose date'}</Text>
         </Pressable>
-        {optional && value ? <TextAction label="Clear" a11yLabel={`Clear ${label}`} onPress={() => onChange(null)} /> : null}
+        {optional && value ? <IconButton icon="close" ruled={false} label={`Clear ${label}`} onPress={() => onChange(null)} /> : null}
       </View>
       {open ? (
         <DateTimePicker
@@ -216,8 +269,9 @@ export function Banner({ text, tone = 'info', onDismiss }: { text: string; tone?
   const c = tone === 'error' ? p.overdue : p.ink;
   return (
     <View accessibilityRole="alert" style={[styles.banner, { borderLeftColor: c, backgroundColor: p.depth }]}>
+      <Icon name={tone === 'error' ? 'overdue' : 'info'} size={20} color={c} />
       <Text style={[styles.bannerText, { color: c }]}>{text}</Text>
-      {onDismiss ? <TextAction label="Dismiss" a11yLabel="Dismiss message" onPress={onDismiss} /> : null}
+      {onDismiss ? <IconButton icon="close" ruled={false} label="Dismiss message" onPress={onDismiss} /> : null}
     </View>
   );
 }
@@ -232,10 +286,15 @@ const styles = StyleSheet.create({
   column: { width: '100%', maxWidth: CONTENT_MAX_WIDTH, alignSelf: 'center' },
   footer: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 20, paddingTop: space.m, borderTopWidth: 2 },
   sectionRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: space.xl, marginBottom: space.s, gap: space.s },
+  sectionTitle: { flexDirection: 'row', alignItems: 'center', gap: space.s, flexShrink: 1 },
   section: { fontFamily: fonts.title, fontSize: 14, fontWeight: '700', letterSpacing: 2, flexShrink: 1 },
-  button: { minHeight: MIN_TARGET + 6, borderWidth: 2, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.l, marginTop: space.s },
+  button: { minHeight: MIN_TARGET + 6, borderWidth: 2, flexDirection: 'row', gap: space.s, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.l, marginTop: space.s },
   buttonCompact: { minHeight: MIN_TARGET, marginTop: 0, paddingHorizontal: space.m },
   buttonText: { fontFamily: fonts.title, fontSize: 17, fontWeight: '700', letterSpacing: 0.5 },
+  iconButton: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
+  empty: { borderWidth: 1, borderStyle: 'dashed', padding: space.xl, marginBottom: space.l, alignItems: 'center', gap: space.m },
+  emptyDisc: { width: 64, height: 64, borderRadius: 32, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
+  emptyTitle: { fontFamily: fonts.title, fontSize: 22, fontWeight: '700', textAlign: 'center' },
   textAction: { minHeight: MIN_TARGET, minWidth: MIN_TARGET, justifyContent: 'center', alignItems: 'center', paddingHorizontal: space.s },
   textActionLabel: { fontSize: 16, fontWeight: '600' },
   field: { marginBottom: space.l },
@@ -247,7 +306,7 @@ const styles = StyleSheet.create({
   chip: { minHeight: MIN_TARGET, justifyContent: 'center', paddingHorizontal: space.m, borderWidth: 1 },
   chipText: { fontSize: 15, fontWeight: '600' },
   dateRow: { flexDirection: 'row', alignItems: 'center', gap: space.s },
-  dateButton: { flex: 1, justifyContent: 'center' },
+  dateButton: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: space.s },
   dateText: { ...soundingText, fontSize: 18 },
   banner: { borderLeftWidth: 4, padding: space.m, marginBottom: space.l, flexDirection: 'row', alignItems: 'center', gap: space.s },
   bannerText: { flex: 1, fontSize: 15, lineHeight: 21 },

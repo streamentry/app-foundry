@@ -48,6 +48,15 @@ Type: Futura / sans-serif-condensed display, Avenir Next / sans-serif body, Menl
 Primary interactions: "Log a service" (footer) and tapping a meter card to update it.
 Palette contrast is unit tested (`tests/palette.test.mjs`).
 
+### Icons
+
+- **Domain anchors.** `truck` marks the atlas header and empty state (solid accent tile with an on-accent symbol). Meters use `gauge` (odometer), `bolt` (generator hours), `engine` (engine hours) (`METER_ICON`). Components map to `bolt`, `home` (roof), `gauge` (tires), `wrench`, `drop`, `swap`, `engine`, `flame`, `thermometer` (`COMPONENT_ICON` in `src/ui/theme.ts`) and show beside the route shield in the index kicker and in the component header tile.
+- **Status.** Road-sign plates pair colour, symbol and word: overdue `overdue`, soon `soon`, not due `ok`, unscheduled `calendar` (`STATUS_ICON`).
+- **Controls.** Settings, Edit, Add component, Clear ticks, Remove and Dismiss are 48pt `IconButton`s with 12pt corners and a 2pt border in the action colour. Footer buttons carry a leading symbol (add, addCircle, wrench, save, delete). Checklist ticks are a `save` checkmark in a filled box.
+- **Rows.** Index rows, season cards and service log rows end with `chevronRight`. Season cards lead with `thermometer` (winterize) or `sun` (de-winterize). Meter cards show an `edit` mark in place of the word "Update".
+- **Weight and colour.** Semibold at 13-22pt in controls, plates and kickers; regular for large symbols (header tile, empty states). Colour roles are `accent` for marks, `ink` or `muted` for chrome, `overdue` for destructive and error.
+- **Pro.** Perks lead with `truck`, `bell`, `exportTable`, `backup`; the annual button uses `pro`.
+
 ## Safety boundaries
 
 Record keeper only. No manufacturer-approved schedules, no suggested intervals, no reading or extraction from

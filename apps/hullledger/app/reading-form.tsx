@@ -28,7 +28,7 @@ export default function ReadingForm() {
     return (
       <Screen>
         <Body>This vessel is no longer in your records.</Body>
-        <Button kind="quiet" label="Close" onPress={() => router.back()} />
+        <Button kind="quiet" icon="close" label="Close" onPress={() => router.back()} />
       </Screen>
     );
   }
@@ -71,13 +71,13 @@ export default function ReadingForm() {
   const recent = [...points].reverse().slice(0, RECENT);
 
   return (
-    <Screen footer={<Button label={existing ? 'Save reading' : 'Log reading'} onPress={() => void save()} disabled={saving} />}>
+    <Screen footer={<Button icon={existing ? 'save' : 'gauge'} label={existing ? 'Save reading' : 'Log reading'} onPress={() => void save()} disabled={saving} />}>
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
       <Body muted>{`${vessel.name} · engine hour meter`}</Body>
       <DateField label="Date read" value={date} onChange={setDate} maximumDate={new Date()} />
       <Field label="Hours on the meter" value={hours} onChangeText={setHours} keyboardType="decimal-pad" placeholder="e.g. 1,234.5" maxLength={9} autoFocus={!existing}
-        help="Exactly as the meter shows. If the meter was replaced, HullLedger will ask before accepting a lower number." />
-      {existing ? <Button kind="danger" label="Delete this reading" onPress={() => void remove()} /> : null}
+        help="Exactly as the meter shows. A lower number asks for confirmation." />
+      {existing ? <Button kind="danger" icon="delete" label="Delete reading" accessibilityLabel="Delete this reading" onPress={() => void remove()} /> : null}
 
       {!existing && recent.length > 0 ? (
         <>

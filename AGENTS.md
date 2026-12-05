@@ -51,6 +51,16 @@ Every change to a shipped app should leave it looking more deliberate, feeling m
 - **Performance:** keep the New Architecture (Fabric + JSI) on and add no dependency that needs the old bridge. Run interactive animation and gestures on the UI thread with `react-native-reanimated` + `react-native-gesture-handler`, never `PanResponder` or JS-driven `Animated` (simple non-interactive `Animated` with `useNativeDriver: true` is fine). Use `@shopify/flash-list` for lists that grow with use; leave short static lists as plain views. Avoid re-render churn, heavy work on the JS thread at startup, and unneeded libraries.
 - Add a dependency only when one of these practices needs it, and note in the PR what was measured or checked on a simulator or device.
 
+## Icons and concise controls
+
+Screens must read as tools, not forms. Follow [icons and concise controls](docs/design/ICONS-AND-CONTROLS.md) in every app, prototype and shared package:
+
+- Use only `@foundry/icons` (SF Symbols on iOS, Material Symbols on Android, through `expo-symbols`). Ask for a semantic name. To add a symbol, add a registry entry that names both platform symbols; its test checks them. Do not add other icon libraries, use custom icons for standard actions, or put emoji or text glyphs (`+`, `←`, `✓`) in labels.
+- Give every action a symbol. Make universal actions (add, edit, delete, share, close, settings, search, undo) icon-only `IconButton`s with a spoken `label`. Keep visible button labels to one to three words, verb first; put the full meaning in `accessibilityLabel`.
+- Give each view one dominant action, a non-text visual anchor above the fold, and an empty state with a symbol, one line and the action. Prefer pickers, chips, steppers and toggles to free-text fields. Pair every status color with a symbol and a word.
+- Cut helper copy to one short sentence and state each disclaimer once, but never drop a claim an app's invariants or honesty rules require.
+- `npm run ui:copy` (part of `npm run check`) fails on literal button labels over three words or labels that start with a text glyph.
+
 ## Icons, visual craft and concise copy
 
 Screens must not be walls of text and bare text boxes. Show the user's data and actions visually and keep words to what the task needs.

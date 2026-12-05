@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import { router, useFocusEffect } from 'expo-router';
 import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Icon } from '@foundry/icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   addDays, currentOrNextShift, dateKey, monthSummary, SHIFT_LABELS,
@@ -10,7 +11,9 @@ import { listShifts, remindersEnabled } from '../src/data/repository';
 import { syncReminders } from '../src/services/reminders';
 import { fullDate, monthTitle, readableError, shortDate } from '../src/utils/presentation';
 import { useSignalTheme } from '../src/ui/theme';
-import { Action, MonthGrid, PageHeader, Section, ShiftCard, WeekStrip, styles } from '../src/ui/components';
+import {
+  Action, EmptyState, IconAction, MonthGrid, PageHeader, Section, ShiftCard, SHIFT_ICONS, SymbolBadge, WeekStrip, styles,
+} from '../src/ui/components';
 
 export default function HomeScreen() {
   const { p } = useSignalTheme();
@@ -57,22 +60,16 @@ export default function HomeScreen() {
     <SafeAreaView style={[styles.safe, { backgroundColor: p.canvas }]}>
       <ScrollView contentContainerStyle={[styles.page, { gap: 22 }]} keyboardShouldPersistTaps="handled">
         <PageHeader eyebrow="SHIFT CALENDAR" title="Your roster." subtitle="One glance. Know what's next." p={p}
-          right={
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Open settings"
-              onPress={() => router.push('/settings')}
-              style={{ padding: 12, minHeight: 48, justifyContent: 'center', borderRadius: 9, backgroundColor: p.surface, borderWidth: 1, borderColor: p.border }}
-            >
-              <Text style={{ color: p.ink, fontWeight: '800' }}>Settings</Text>
-            </Pressable>
-          }
+          right={<IconAction icon="settings" label="Open settings" kind="outlined" p={p} onPress={() => router.push('/settings')} />}
         />
 
         <View style={{ borderRadius: 11, backgroundColor: p.ink, padding: 22, overflow: 'hidden', gap: 10, minHeight: 155 }}>
-          <Text style={{ color: p.canvas, opacity: 0.82, letterSpacing: 1.5, fontSize: 12, fontWeight: '800' }}>
-            {focus?.state === 'ongoing' ? 'ON SHIFT' : 'NEXT SHIFT'}
-          </Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <SymbolBadge icon={focus ? SHIFT_ICONS[focus.shift.kind] : 'calendar'} p={p} size={40} onInk />
+            <Text style={{ color: p.canvas, opacity: 0.82, letterSpacing: 1.5, fontSize: 12, fontWeight: '800' }}>
+              {focus?.state === 'ongoing' ? 'ON SHIFT' : 'NEXT SHIFT'}
+            </Text>
+          </View>
           {focus ? (
             <>
               <Text style={{ color: p.canvas, fontSize: 38, fontWeight: '800', letterSpacing: -1.5, fontVariant: ['tabular-nums'] }}>
@@ -85,7 +82,6 @@ export default function HomeScreen() {
           ) : (
             <>
               <Text style={{ color: p.canvas, fontSize: 30, fontWeight: '800', letterSpacing: -1 }}>No upcoming shifts.</Text>
-              <Text style={{ color: p.canvas, opacity: 0.82, lineHeight: 21 }}>Add one shift or fill a repeating rotation.</Text>
             </>
           )}
           <View style={{ width: 58, height: 5, marginTop: 5, backgroundColor: p.canvas, opacity: 0.75 }} />
@@ -94,7 +90,7 @@ export default function HomeScreen() {
         {error ? (
           <View accessibilityRole="alert" style={{ borderColor: p.accent, borderWidth: 1, padding: 14 }}>
             <Text style={{ color: p.ink }}>Unable to load your local schedule: {error}</Text>
-            <Action label="Try again" p={p} onPress={() => router.replace('/')} secondary />
+            <Action label="Try again" icon="restore" p={p} onPress={() => router.replace('/')} secondary />
           </View>
         ) : null}
 
@@ -106,24 +102,24 @@ export default function HomeScreen() {
                   <Pressable key={value} accessibilityRole="tab" accessibilityState={{ selected: mode === value }}
                     onPress={() => setMode(value)}
                     style={{ minHeight: 44, justifyContent: 'center', paddingHorizontal: 14, borderRadius: 9, backgroundColor: mode === value ? p.accent : p.surface, borderWidth: 1, borderColor: mode === value ? p.accent : p.border }}>
-                    <Text style={{ color: mode === value ? p.onAccent : p.ink, fontWeight: '800', textTransform: 'capitalize' }}>{value}</Text>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                      <Icon name={value === 'week' ? 'list' : 'calendar'} size={17} color={mode === value ? p.onAccent : p.ink} weight="semibold" />
+                      <Text style={{ color: mode === value ? p.onAccent : p.ink, fontWeight: '800', textTransform: 'capitalize' }}>{value}</Text>
+                    </View>
                   </Pressable>
                 ))}
               </View>
             }
           />
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-            <Pressable accessibilityRole="button" accessibilityLabel={'Previous ' + mode} onPress={() => move(-1)}
-              style={{ minWidth: 48, minHeight: 48, justifyContent: 'center', alignItems: 'flex-start' }}>
-              <Text style={{ color: p.accent, fontSize: 26, fontWeight: '700' }}>‹</Text>
-            </Pressable>
-            <Text style={{ color: p.ink, fontSize: 16, fontWeight: '800', textAlign: 'center' }}>
+            <IconAction icon="chevronLeft" label={'Previous ' + mode} p={p} onPress={() => move(-1)} />
+            <Text style={{ color: p.ink, fontSize: 16, fontWeight: '800', textAlign: 'center', flex: 1 }}>
               {mode === 'month' ? monthTitle(selected) : shortDate(addDays(selected, -((new Date(selected + 'T12:00:00').getDay() + 6) % 7))) + ' week'}
             </Text>
-            <Pressable accessibilityRole="button" accessibilityLabel={'Next ' + mode} onPress={() => move(1)}
-              style={{ minWidth: 48, minHeight: 48, justifyContent: 'center', alignItems: 'flex-end' }}>
-              <Text style={{ color: p.accent, fontSize: 26, fontWeight: '700' }}>›</Text>
-            </Pressable>
+            <View style={{ flexDirection: 'row' }}>
+              {selected !== today ? <IconAction icon="today" label="Jump to today" p={p} onPress={() => setSelected(today)} /> : null}
+              <IconAction icon="chevronRight" label={'Next ' + mode} p={p} onPress={() => move(1)} />
+            </View>
           </View>
           {mode === 'week' ? <WeekStrip selected={selected} shifts={shifts} onSelect={setSelected} p={p} /> :
             <MonthGrid selected={selected} shifts={shifts} onSelect={setSelected} p={p} />}
@@ -133,8 +129,8 @@ export default function HomeScreen() {
           <Section title="Selected day" p={p} />
           <ShiftCard date={selected} shift={highlighted} onPress={() => edit()} p={p} />
           <View style={{ flexDirection: 'row', gap: 10 }}>
-            <View style={{ flex: 1 }}><Action label={highlighted ? 'Edit shift' : '+ Add shift'} p={p} onPress={() => edit()} /></View>
-            <View style={{ flex: 1 }}><Action label="Fill rotation" p={p} secondary onPress={rotate} /></View>
+            <View style={{ flex: 1 }}><Action label={highlighted ? 'Edit shift' : 'Add shift'} icon={highlighted ? 'edit' : 'add'} p={p} onPress={() => edit()} /></View>
+            <View style={{ flex: 1 }}><Action label="Fill rotation" icon="swap" accessibilityHint="Repeat a shift pattern from the selected day" p={p} secondary onPress={rotate} /></View>
           </View>
         </View>
 
@@ -142,30 +138,35 @@ export default function HomeScreen() {
           <Section title={monthTitle(selected) + ' · overview'} p={p} />
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 12 }}>
             {[
-              { label: 'WORK SHIFTS', value: String(stats.shifts) },
-              { label: 'DAYS OFF', value: String(stats.off) },
-              { label: 'SCHEDULED HRS', value: String(stats.hours) },
+              { label: 'WORK SHIFTS', value: String(stats.shifts), icon: 'sun' as const },
+              { label: 'DAYS OFF', value: String(stats.off), icon: 'home' as const },
+              { label: 'SCHEDULED HRS', value: String(stats.hours), icon: 'clock' as const },
             ].map((metric) => (
               <View key={metric.label} style={{ flex: 1, backgroundColor: p.surface, padding: 12, borderRadius: 9, gap: 7, borderColor: p.border, borderWidth: 1 }}>
+                <Icon name={metric.icon} size={18} color={p.accent} weight="semibold" />
                 <Text adjustsFontSizeToFit minimumFontScale={0.7} numberOfLines={1} style={{ color: p.ink, fontSize: 26, fontWeight: '800', fontVariant: ['tabular-nums'] }}>{metric.value}</Text>
                 <Text style={{ color: p.muted, fontSize: 10, fontWeight: '700', lineHeight: 15 }}>{metric.label}</Text>
               </View>
             ))}
           </View>
           <Text style={{ color: p.muted, fontSize: 12, lineHeight: 18 }}>
-            Nominal scheduled hours only. Breaks, payroll and daylight-saving changes aren't calculated.
+            Nominal hours only. No breaks, payroll or daylight-saving changes.
           </Text>
         </View>
 
         <View style={{ gap: 10, paddingTop: 4 }}>
           <Section title="Coming up" p={p} />
           {loading ? <Text style={{ color: p.muted }}>Loading your schedule…</Text> :
-            upcoming.length === 0 ? <Text style={{ color: p.muted, fontSize: 15, lineHeight: 23 }}>No upcoming working shifts. Start by adding one above.</Text> :
+            upcoming.length === 0 ? (
+              <EmptyState icon="calendar" line="Nothing coming up" p={p}
+                action={<Action secondary label="Add shift" icon="add" p={p} onPress={() => edit()} />} />
+            ) :
             upcoming.map((shift) => <ShiftCard key={shift.date} date={shift.date} shift={shift} p={p} onPress={() => edit(shift.date)} />)}
         </View>
-        <Text style={{ textAlign: 'center', color: p.muted, fontSize: 12, lineHeight: 18 }}>
-          Private by default · Available offline · No account required
-        </Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+          <Icon name="privacy" size={14} color={p.muted} />
+          <Text style={{ color: p.muted, fontSize: 12, lineHeight: 18 }}>Private · Offline · No account</Text>
+        </View>
       </ScrollView>
     </SafeAreaView>
   );

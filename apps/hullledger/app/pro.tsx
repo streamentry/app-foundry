@@ -1,18 +1,19 @@
 import { useEffect } from 'react';
 import { ActivityIndicator, Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
+import { Icon, type IconName } from '@foundry/icons';
 import { usePro } from '../src/state/AppState';
 import { LINKS } from '../src/links';
 import { ChartHeader } from '../src/ui/chart';
 import { Banner, Body, Button, Screen } from '../src/ui/components';
 import { fonts, MIN_TARGET, space, useChartTheme } from '../src/ui/theme';
 
-const PERKS = [
-  ['More vessels', 'Keep a ledger for every boat, PWC and tender. The free plan covers one vessel.'],
-  ['Date reminders', 'Local notifications a week before a service date and 30 days before an expiry date you entered. No account, no server.'],
-  ['CSV export', 'Hand a buyer, surveyor or mechanic the service log, meter readings and expiry dates.'],
-  ['Backup & restore', 'Save a file you control and restore it on a new phone.'],
-] as const;
+const PERKS: readonly (readonly [IconName, string, string])[] = [
+  ['boat', 'More vessels', 'A ledger for every boat, PWC and tender. Free covers one.'],
+  ['bell', 'Date reminders', 'Local notifications a week before service dates and 30 days before expiry dates. No account.'],
+  ['exportTable', 'CSV export', 'Hand a buyer or mechanic your log, readings and dates.'],
+  ['backup', 'Backup & restore', 'Save a file you control; restore it on a new phone.'],
+];
 
 export default function ProScreen() {
   const { p } = useChartTheme();
@@ -33,14 +34,18 @@ export default function ProScreen() {
       <ChartHeader
         kicker="HULLLEDGER PRO"
         title={pro.isPro ? 'Pro is active.' : 'Every boat, every date.'}
-        note={reason === 'vessels' ? 'The free plan keeps one vessel with unlimited items and logs. Pro adds more vessels.' : undefined}
+        icon="pro"
+        note={reason === 'vessels' ? 'Free keeps one vessel. Pro adds more.' : undefined}
       />
       {pro.error ? <Banner tone="error" text={pro.error} onDismiss={pro.clearError} /> : null}
 
-      {PERKS.map(([title, text]) => (
+      {PERKS.map(([icon, title, text]) => (
         <View key={title} style={[styles.perk, { borderColor: p.rule }]}>
-          <Text style={[styles.perkTitle, { color: p.ink }]}>{title}</Text>
-          <Text style={[styles.perkText, { color: p.muted }]}>{text}</Text>
+          <Icon name={icon} size={24} color={p.accent} />
+          <View style={styles.perkBody}>
+            <Text style={[styles.perkTitle, { color: p.ink }]}>{title}</Text>
+            <Text style={[styles.perkText, { color: p.muted }]}>{text}</Text>
+          </View>
         </View>
       ))}
 
@@ -54,10 +59,10 @@ export default function ProScreen() {
       ) : null}
 
       {!pro.isPro && annual ? (
-        <Button label={`${annual.displayPrice} per year`} hint="Starts an annual subscription through your store account" disabled={pro.busy} onPress={() => void pro.purchase('annual')} />
+        <Button icon="pro" label={`${annual.displayPrice} per year`} hint="Starts an annual subscription through your store account" disabled={pro.busy} onPress={() => void pro.purchase('annual')} />
       ) : null}
       {!pro.isPro && monthly ? (
-        <Button kind="quiet" label={`${monthly.displayPrice} per month`} hint="Starts a monthly subscription through your store account" disabled={pro.busy} onPress={() => void pro.purchase('monthly')} />
+        <Button kind="quiet" icon="calendar" label={`${monthly.displayPrice} per month`} hint="Starts a monthly subscription through your store account" disabled={pro.busy} onPress={() => void pro.purchase('monthly')} />
       ) : null}
       {pro.busy ? <ActivityIndicator accessibilityLabel="Waiting for the store" color={p.accent} style={styles.loading} /> : null}
 
@@ -88,7 +93,8 @@ function LinkText({ label, onPress }: { label: string; onPress: () => void }) {
 }
 
 const styles = StyleSheet.create({
-  perk: { borderBottomWidth: StyleSheet.hairlineWidth, paddingVertical: space.m },
+  perk: { flexDirection: 'row', alignItems: 'flex-start', gap: space.m, borderBottomWidth: StyleSheet.hairlineWidth, paddingVertical: space.m },
+  perkBody: { flex: 1 },
   perkTitle: { fontFamily: fonts.title, fontSize: 19, fontWeight: '700' },
   perkText: { fontSize: 15, lineHeight: 21, marginTop: 2 },
   loading: { marginVertical: space.l },

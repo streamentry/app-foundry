@@ -1,10 +1,11 @@
 import { router } from 'expo-router';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Icon } from '@foundry/icons';
 import { canAddAsset } from '@foundry/pro-access';
 import { formatHours, plural, VESSEL_LABELS, type VesselSummary } from '../src/domain';
 import { PRO_PLAN, usePro, useRecords } from '../src/state/AppState';
 import { ChartHeader, CompassMark, StatusTag } from '../src/ui/chart';
-import { Banner, Body, Button, Screen, TextAction } from '../src/ui/components';
+import { Banner, Body, Button, EmptyState, IconButton, Screen } from '../src/ui/components';
 import { fonts, MIN_TARGET, soundingText, space, useChartTheme, type Tone } from '../src/ui/theme';
 
 function overall(v: VesselSummary): { word: string; tone: Tone } {
@@ -32,6 +33,7 @@ function VesselPanel({ v }: { v: VesselSummary }) {
     >
       <View style={[styles.panelInner, { borderColor: p.ink }]}>
         <View style={styles.panelTop}>
+          <Icon name="boat" size={28} color={p.accent} />
           <View style={styles.flex}>
             <Text style={[styles.name, { color: p.ink }]}>{v.vessel.name}</Text>
             <Text style={[styles.sub, { color: p.muted }]}>{subtitle}</Text>
@@ -43,8 +45,15 @@ function VesselPanel({ v }: { v: VesselSummary }) {
         </View>
         <View style={[styles.panelFoot, { borderTopColor: p.rule }]}>
           <StatusTag word={tag.word} tone={tag.tone} />
-          <Text style={[styles.sub, { color: p.muted }]}>{tracked}</Text>
-          <Text style={[styles.sub, { color: p.muted }]}>{prep}</Text>
+          <View style={styles.footLine}>
+            <Icon name="wrench" size={14} color={p.muted} />
+            <Text style={[styles.sub, { color: p.muted }]}>{tracked}</Text>
+          </View>
+          <View style={styles.footLine}>
+            <Icon name="list" size={14} color={p.muted} />
+            <Text style={[styles.sub, { color: p.muted }]}>{prep}</Text>
+          </View>
+          <Icon name="chevronRight" size={16} color={p.muted} weight="semibold" style={styles.panelChevron} />
         </View>
       </View>
     </Pressable>
@@ -64,36 +73,32 @@ export default function Fleet() {
   const right = (
     <View style={styles.headerRight}>
       <CompassMark size={36} />
-      <TextAction label="Settings" onPress={() => router.push('/settings')} />
+      <IconButton icon="settings" label="Settings" onPress={() => router.push('/settings')} />
     </View>
   );
 
   return (
-    <Screen footer={<Button label={fleet.length ? 'Add a vessel' : 'Add your vessel'} onPress={addVessel} />}>
+    <Screen footer={fleet.length ? <Button icon="add" label="Add vessel" onPress={addVessel} /> : undefined}>
       <ChartHeader
+        icon="anchor"
         kicker={`CHART TABLE · ${today}`}
         title="Vessels"
-        note="Service by months or engine hours, equipment expiry dates, and your launch-prep list."
         right={right}
       />
       {error ? <Banner tone="error" text={`Records could not be opened: ${error}`} /> : null}
       {loading ? <ActivityIndicator accessibilityLabel="Loading records" color={p.accent} /> : null}
 
       {!loading && fleet.length === 0 ? (
-        <View style={[styles.empty, { borderColor: p.ink }]}>
-          <Text style={[styles.emptyTitle, { color: p.ink }]}>Start with your boat.</Text>
-          <Body muted>
-            Add the vessel, note the hour meter, then set the service items and equipment dates you keep track of —
-            oil, impeller, anodes, flares, extinguisher. You choose every interval and date; HullLedger counts them.
-          </Body>
-          <Body muted>Records stay on this device. No account.</Body>
-        </View>
+        <EmptyState icon="boat" title="Start with your boat.">
+          <Body muted>You set every interval and date; HullLedger counts them. On this device, no account.</Body>
+          <Button icon="add" label="Add vessel" onPress={addVessel} />
+        </EmptyState>
       ) : null}
 
       {fleet.map((v) => <VesselPanel key={v.vessel.id} v={v} />)}
 
       {!pro.isPro && fleet.length >= PRO_PLAN.freeAssetLimit ? (
-        <Body muted>Free covers one vessel with unlimited items and logs. Pro adds more vessels, reminders, CSV export and backup.</Body>
+        <Body muted>Free covers one vessel. Pro adds more vessels, reminders, CSV export and backup.</Body>
       ) : null}
     </Screen>
   );
@@ -102,11 +107,11 @@ export default function Fleet() {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   headerRight: { alignItems: 'flex-end', gap: space.xs },
-  empty: { borderWidth: 1, borderStyle: 'dashed', padding: space.xl, marginBottom: space.l },
-  emptyTitle: { fontFamily: fonts.title, fontSize: 24, fontWeight: '700', marginBottom: space.s },
+  footLine: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
+  panelChevron: { position: 'absolute', right: 0, bottom: 0 },
   panel: { borderWidth: 2, padding: 3, marginBottom: space.l, minHeight: MIN_TARGET },
   panelInner: { borderWidth: StyleSheet.hairlineWidth, padding: space.l },
-  panelTop: { flexDirection: 'row', flexWrap: 'wrap', gap: space.m, alignItems: 'flex-start' },
+  panelTop: { flexDirection: 'row', flexWrap: 'wrap', gap: space.m, alignItems: 'center' },
   name: { fontFamily: fonts.title, fontSize: 24, lineHeight: 30, fontWeight: '700' },
   sub: { fontSize: 14, lineHeight: 19 },
   meter: { alignItems: 'flex-end' },

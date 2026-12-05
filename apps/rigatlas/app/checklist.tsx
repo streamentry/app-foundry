@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { Icon } from '@foundry/icons';
 import { deleteChecklistItem, resetChecklist, saveChecklistItems } from '../src/data/repository';
 import { newId } from '../src/domain/rig';
 import {
@@ -8,7 +9,7 @@ import {
   type ChecklistItem, type Season,
 } from '../src/domain/records';
 import { useRecords } from '../src/state/AppState';
-import { Banner, Body, Button, Field, HeaderLink, Screen, SectionLabel } from '../src/ui/components';
+import { Banner, Body, Button, EmptyState, Field, IconButton, Screen, SectionLabel } from '../src/ui/components';
 import { fonts, MIN_TARGET, space, useAtlasTheme } from '../src/ui/theme';
 
 export default function Checklist() {
@@ -25,7 +26,7 @@ export default function Checklist() {
     return (
       <Screen>
         <Body>This checklist is no longer in your records.</Body>
-        <Button kind="quiet" label="Close" onPress={() => router.back()} />
+        <Button kind="quiet" icon="close" label="Close" onPress={() => router.back()} />
       </Screen>
     );
   }
@@ -70,23 +71,27 @@ export default function Checklist() {
     <Screen>
       <Stack.Screen options={{
         title: SEASON_LABELS[season],
-        headerRight: total ? () => <HeaderLink label={editing ? 'Done' : 'Edit'} a11yLabel={editing ? 'Finish editing' : 'Edit checklist items'} onPress={() => setEditing((v) => !v)} /> : undefined,
+        headerRight: total ? () => <IconButton icon={editing ? 'save' : 'edit'} label={editing ? 'Finish editing' : 'Edit checklist items'} onPress={() => setEditing((v) => !v)} /> : undefined,
       }} />
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
       <View style={[styles.notice, { borderColor: p.soon, backgroundColor: p.statusTint }]}>
-        <Text style={[styles.noticeTitle, { color: p.ink }]}>YOUR CHECKLIST</Text>
+        <View style={styles.noticeHead}>
+          <Icon name="info" size={16} color={p.ink} weight="semibold" />
+          <Text style={[styles.noticeTitle, { color: p.ink }]}>YOUR CHECKLIST</Text>
+        </View>
         <Text style={[styles.noticeText, { color: p.ink }]}>
-          {`A list you write and edit for ${rig.name}. Any starter items are reminders, not a procedure — follow your RV's and equipment manuals.`}
+          {`Your own list for ${rig.name}. Starter items are reminders, not a procedure — follow your RV manuals.`}
         </Text>
       </View>
 
       {total === 0 ? (
         <>
-          <Body muted>This checklist is empty. Start from a short list of common items and edit it to match your rig, or write your own below.</Body>
-          <Button kind="quiet" label="Add editable starter items" onPress={addStarters} />
+          <EmptyState icon="list" title="Empty checklist.">
+            <Button kind="quiet" icon="addCircle" label="Add starters" accessibilityLabel="Add editable starter items" onPress={addStarters} />
+          </EmptyState>
         </>
       ) : (
-        <SectionLabel right={done ? <HeaderLink label="Clear ticks" onPress={reset} /> : undefined}>{`${done} of ${total} done`}</SectionLabel>
+        <SectionLabel right={done ? <IconButton icon="undo" label="Clear ticks" onPress={reset} /> : undefined}>{`${done} of ${total} done`}</SectionLabel>
       )}
 
       {items.map((item) => editing ? (
@@ -98,9 +103,7 @@ export default function Checklist() {
             maxLength={120}
             style={[styles.editInput, { color: p.ink, borderColor: p.rule, backgroundColor: p.paper }]}
           />
-          <Pressable accessibilityRole="button" accessibilityLabel={`Remove ${item.text}`} onPress={() => remove(item)} style={styles.side}>
-            <Text style={[styles.sideText, { color: p.overdue }]}>Remove</Text>
-          </Pressable>
+          <IconButton icon="delete" tone="danger" label={`Remove ${item.text}`} onPress={() => remove(item)} />
         </View>
       ) : (
         <Pressable
@@ -112,16 +115,16 @@ export default function Checklist() {
           style={[styles.row, { borderColor: p.grid }]}
         >
           <View style={[styles.box, { borderColor: item.done ? p.ok : p.ink, backgroundColor: item.done ? p.ok : 'transparent' }]}>
-            {item.done ? <Text style={[styles.tick, { color: p.paper }]}>✓</Text> : null}
+            {item.done ? <Icon name="save" size={16} color={p.paper} weight="bold" /> : null}
           </View>
           <Text style={[styles.itemText, { color: item.done ? p.muted : p.ink, textDecorationLine: item.done ? 'line-through' : 'none' }]}>{item.text}</Text>
-          <Text style={[styles.state, { color: item.done ? p.ok : p.muted }]}>{item.done ? 'DONE' : ''}</Text>
+          {item.done ? <Text style={[styles.state, { color: p.ok }]}>DONE</Text> : null}
         </Pressable>
       ))}
 
-      <SectionLabel>Add an item</SectionLabel>
-      <Field label="New item" value={draft} onChangeText={setDraft} placeholder="e.g. Check awning fabric" maxLength={120} onSubmitEditing={add} returnKeyType="done" />
-      <Button kind="quiet" label="Add to checklist" onPress={add} disabled={!draft.trim()} />
+      <SectionLabel>New item</SectionLabel>
+      <Field label="Item" value={draft} onChangeText={setDraft} placeholder="e.g. Check awning fabric" maxLength={120} onSubmitEditing={add} returnKeyType="done" />
+      <Button kind="quiet" icon="add" label="Add item" accessibilityLabel="Add to checklist" onPress={add} disabled={!draft.trim()} />
     </Screen>
   );
 }
@@ -132,10 +135,8 @@ const styles = StyleSheet.create({
   noticeText: { fontFamily: fonts.body, fontSize: 15, lineHeight: 21, marginTop: 2 },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.m, borderBottomWidth: StyleSheet.hairlineWidth, minHeight: MIN_TARGET + 8, paddingVertical: space.xs },
   box: { width: 26, height: 26, borderWidth: 2, borderRadius: 4, alignItems: 'center', justifyContent: 'center' },
-  tick: { fontSize: 16, fontWeight: '900' },
+  noticeHead: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
   itemText: { flex: 1, fontFamily: fonts.body, fontSize: 16, lineHeight: 22 },
   state: { fontFamily: fonts.mono, fontSize: 11, letterSpacing: 1 },
   editInput: { flex: 1, minHeight: MIN_TARGET, borderWidth: 1, borderRadius: 8, paddingHorizontal: space.m, fontSize: 16 },
-  side: { minHeight: MIN_TARGET, minWidth: MIN_TARGET, justifyContent: 'center', alignItems: 'center' },
-  sideText: { fontFamily: fonts.body, fontSize: 15, fontWeight: '700' },
 });

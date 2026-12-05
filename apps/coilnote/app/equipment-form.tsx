@@ -92,7 +92,7 @@ export default function EquipmentForm() {
         <>
           <SectionLabel>Remove</SectionLabel>
           <Body muted>Deleting a unit also deletes every visit recorded against it.</Body>
-          <Button kind="danger" label="Delete unit and its visits" onPress={remove} />
+          <Button kind="danger" label="Delete unit" hint="Also deletes its visits" onPress={remove} />
         </>
       ) : null}
     </Screen>

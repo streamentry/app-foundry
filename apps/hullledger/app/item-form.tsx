@@ -36,7 +36,7 @@ export default function ServiceItemForm() {
     return (
       <Screen>
         <Body>This vessel is no longer in your records.</Body>
-        <Button kind="quiet" label="Close" onPress={() => router.back()} />
+        <Button kind="quiet" icon="close" label="Close" onPress={() => router.back()} />
       </Screen>
     );
   }
@@ -80,7 +80,7 @@ export default function ServiceItemForm() {
   };
 
   return (
-    <Screen footer={<Button label={existing ? 'Save changes' : 'Add service item'} onPress={() => void save()} disabled={saving} />}>
+    <Screen footer={<Button icon={existing ? 'save' : 'add'} label={existing ? 'Save' : 'Add item'} accessibilityLabel={existing ? 'Save changes' : 'Add service item'} onPress={() => void save()} disabled={saving} />}>
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
       <Body muted>{vessel.name}</Body>
       <Choice label="What gets serviced" options={SERVICE_KINDS} labels={SERVICE_LABELS} value={kind} onChange={setKind} />
@@ -106,13 +106,11 @@ export default function ServiceItemForm() {
         keyboardType="number-pad"
         placeholder="Optional"
         maxLength={5}
-        help="Set one or both. When both are set, the item is due at whichever comes first."
+        help="Set one or both; whichever comes first is due."
       />
-      <Body muted>
-        Use the intervals from your engine manual, manufacturer or mechanic. HullLedger does not suggest intervals.
-      </Body>
+      <Body muted>Use intervals from your manual or mechanic. HullLedger suggests none.</Body>
       <Field label="Notes" value={notes} onChangeText={setNotes} placeholder="Oil grade, filter part number…" multiline maxLength={MAX_TEXT} />
-      {existing ? <Button kind="danger" label="Delete item and its log" onPress={() => void remove()} /> : null}
+      {existing ? <Button kind="danger" icon="delete" label="Delete item" accessibilityLabel="Delete item and its log" onPress={() => void remove()} /> : null}
     </Screen>
   );
 }

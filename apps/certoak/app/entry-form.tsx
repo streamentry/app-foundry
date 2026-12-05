@@ -33,7 +33,7 @@ export default function EntryForm() {
     return (
       <Screen>
         <Body>This certification or cycle is no longer in your records.</Body>
-        <Button kind="quiet" label="Close" onPress={() => router.back()} />
+        <Button kind="quiet" icon="close" label="Close" onPress={() => router.back()} />
       </Screen>
     );
   }
@@ -82,11 +82,11 @@ export default function EntryForm() {
   };
 
   return (
-    <Screen footer={<Button label={existing ? 'Save changes' : 'Log credits'} onPress={save} disabled={saving} />}>
+    <Screen footer={<Button icon={existing ? 'save' : 'add'} label={existing ? 'Save' : 'Log credits'} accessibilityLabel={existing ? 'Save changes' : 'Log credits'} onPress={save} disabled={saving} />}>
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
-      <Body muted>{`${cert.name} · cycle ${cycle.start} → ${cycle.end}`}</Body>
+      <Body muted>{`${cert.name} · cycle ${cycle.start} – ${cycle.end}`}</Body>
       <DateField label="Date of activity" value={date} onChange={setDate} maximumDate={new Date()} />
-      {outside ? <Banner text="This date is outside the cycle. The entry will be kept in the ledger but not counted toward this cycle." /> : null}
+      {outside ? <Banner text="Outside the cycle: kept in the ledger, not counted." /> : null}
       <Field label="Activity" value={title} onChangeText={setTitle} placeholder="Course, session or talk title" maxLength={80} autoFocus={!existing} />
       <Field label="Provider" value={provider} onChangeText={setProvider} placeholder="Optional" maxLength={80} />
       <Choice label="Category" options={CATEGORIES} labels={CATEGORY_LABELS} value={category} onChange={setCategory} />
@@ -96,15 +96,15 @@ export default function EntryForm() {
         onChangeText={setCredits}
         keyboardType="decimal-pad"
         placeholder="e.g. 1.5"
-        help="Steps of 0.25. Use the amount your issuer's rules give this activity — CertOak does not convert hours."
+        help="Steps of 0.25, as your issuer's rules give it."
         maxLength={7}
       />
       <Field label="Evidence" value={evidence} onChangeText={setEvidence} placeholder="Certificate number, link or file name"
-        help="A reference to where your proof is kept. CertOak does not store files." maxLength={300} autoCapitalize="none" autoCorrect={false} />
+        help="Where your proof is kept. No files stored." maxLength={300} autoCapitalize="none" autoCorrect={false} />
       <Choice label="Status (your own note)" options={ENTRY_STATUSES} labels={ENTRY_STATUS_LABELS} value={status} onChange={setStatus}
-        help="Mark “Submitted to issuer” once you have reported it. Only the issuer can accept credits." />
+        help="Only the issuer can accept credits." />
       <Field label="Note" value={note} onChangeText={setNote} placeholder="Topics covered, domain, audit notes…" multiline maxLength={500} />
-      {existing ? <Button kind="danger" label="Delete this entry" onPress={remove} /> : null}
+      {existing ? <Button kind="danger" icon="delete" label="Delete entry" accessibilityLabel="Delete this entry" onPress={remove} /> : null}
     </Screen>
   );
 }

@@ -20,7 +20,7 @@ export function WelderHeader({ item, tickets }: { item: WelderContinuity; ticket
         <ProcessPanel key={pc.qualification.id} pc={pc}
           onPress={() => router.push({ pathname: '/qualification-form', params: { welderId: welder.id, id: pc.qualification.id } })} />
       ))}
-      <Button kind="quiet" label="Add a qualified process" onPress={() => router.push({ pathname: '/qualification-form', params: { welderId: welder.id } })} />
+      <Button kind="quiet" label="Add process" hint="Adds a qualified welding process" onPress={() => router.push({ pathname: '/qualification-form', params: { welderId: welder.id } })} />
       <Body muted>Rejected welds still count as process use. The window is the number of days you set in Settings.</Body>
       <SectionLabel>Ticket history</SectionLabel>
       <View style={styles.stats}>

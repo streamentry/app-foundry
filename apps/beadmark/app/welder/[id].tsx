@@ -22,7 +22,7 @@ export default function WelderDetail() {
       <ScreenFrame>
         <View style={listStyle}>
           <Body>This welder is no longer in your records.</Body>
-          <Button kind="quiet" label="Back to the board" onPress={() => router.back()} />
+          <Button kind="quiet" label="Back to board" onPress={() => router.back()} />
         </View>
       </ScreenFrame>
     );

@@ -1,12 +1,13 @@
 import { router } from 'expo-router';
+import { Icon } from '@foundry/icons';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { canAddAsset } from '@foundry/pro-access';
 import { COMPONENT_CODES, COMPONENT_LABELS, gridRef, METER_LABELS, RIG_LABELS, UNIT_LABELS, type Meter } from '../src/domain/rig';
 import { headline } from '../src/domain/due';
 import { checklistFor, checklistProgress, SEASON_LABELS, SEASONS } from '../src/domain/records';
 import { PRO_PLAN, usePro, useRecords } from '../src/state/AppState';
-import { AtlasHeader, Banner, Body, Button, HeaderLink, IndexRow, MeterCard, Screen, SectionLabel } from '../src/ui/components';
-import { fonts, MIN_TARGET, space, useAtlasTheme } from '../src/ui/theme';
+import { AtlasHeader, Banner, Button, EmptyState, IconButton, IndexRow, MeterCard, Screen, SectionLabel, Body } from '../src/ui/components';
+import { COMPONENT_ICON, fonts, MIN_TARGET, space, useAtlasTheme } from '../src/ui/theme';
 
 function LegendItem({ value, label, color }: { value: number; label: string; color: string }) {
   const { p } = useAtlasTheme();
@@ -28,22 +29,17 @@ export default function AtlasPage() {
     router.push(gate.allowed ? '/rig-form' : { pathname: '/pro', params: { reason: 'rigs' } });
   };
 
-  const settings = <HeaderLink label="Settings" onPress={() => router.push('/settings')} />;
+  const settings = <IconButton icon="settings" label="Settings" onPress={() => router.push('/settings')} />;
 
   if (!rig) {
     return (
-      <Screen footer={loading ? undefined : <Button label="Add your rig" onPress={addRig} />}>
-        <AtlasHeader kicker={`ROAD ATLAS · ${today}`} title="Your rig atlas" right={settings} />
+      <Screen footer={loading ? undefined : <Button icon="add" label="Add rig" onPress={addRig} />}>
+        <AtlasHeader icon="truck" kicker={`ROAD ATLAS · ${today}`} title="Your rig atlas" right={settings} />
         {error ? <Banner tone="error" text={`Records could not be opened: ${error}`} /> : null}
         {loading ? <ActivityIndicator accessibilityLabel="Loading records" color={p.accent} /> : (
-          <View style={[styles.empty, { borderColor: p.grid }]}>
-            <Text style={[styles.emptyTitle, { color: p.ink }]}>Start with one rig.</Text>
-            <Body muted>
-              Add your motorhome, trailer or camper, then its components — generator, roof, tires, batteries. Set the intervals
-              from your own manuals and log each service with the odometer or hour meter reading. Everything stays on this
-              device, with no account.
-            </Body>
-          </View>
+          <EmptyState icon="truck" title="Start with one rig.">
+            <Body muted>Motorhome, trailer or camper. Kept on this device, no account.</Body>
+          </EmptyState>
         )}
       </Screen>
     );
@@ -59,17 +55,19 @@ export default function AtlasPage() {
 
   const meterNote = (m: Meter): string => {
     const last = readings.filter((r) => r.rigId === rig.id && r.meter === m).at(-1);
-    if (meters[m] === null) return 'No reading yet — tap to add one';
+    if (meters[m] === null) return 'No reading yet';
     return last ? `Reading logged ${last.date}` : 'From your latest service entry';
   };
 
   return (
-    <Screen footer={<Button label={own.length ? 'Log a service' : 'Add a component'}
+    <Screen footer={<Button icon={own.length ? 'addCircle' : 'wrench'} label={own.length ? 'Log service' : 'Add component'}
+      accessibilityLabel={own.length ? 'Log a service' : 'Add a component'}
       onPress={() => router.push(own.length ? '/service-form' : { pathname: '/component-form', params: { rigId: rig.id } })} />}>
       <AtlasHeader
         kicker={`PAGE ${String(page).padStart(2, '0')} · ${RIG_LABELS[rig.kind].toUpperCase()}`}
+        icon="truck"
         title={rig.name}
-        note={`Distances in ${UNIT_LABELS[rig.distanceUnit].toLowerCase()}. Intervals are the ones you set.`}
+        note={`Distances in ${UNIT_LABELS[rig.distanceUnit].toLowerCase()}.`}
         right={settings}
       />
       {error ? <Banner tone="error" text={`Records could not be opened: ${error}`} /> : null}
@@ -88,18 +86,20 @@ export default function AtlasPage() {
         })}
         <Pressable accessibilityRole="button" accessibilityLabel={`Add a rig${pro.isPro ? '' : ' (Pro)'}`} onPress={addRig}
           style={[styles.tab, { borderColor: p.accent, borderStyle: 'dashed' }]}>
-          <Text style={[styles.tabText, { color: p.accent }]}>+ Rig{pro.isPro ? '' : ' (Pro)'}</Text>
+          <Icon name="add" size={16} color={p.accent} weight="semibold" />
+          <Text style={[styles.tabText, { color: p.accent }]}>Rig{pro.isPro ? '' : ' (Pro)'}</Text>
         </Pressable>
         <Pressable accessibilityRole="button" accessibilityLabel={`Edit ${rig.name}`}
           onPress={() => router.push({ pathname: '/rig-form', params: { id: rig.id } })} style={styles.tab}>
-          <Text style={[styles.tabText, { color: p.accent }]}>Edit rig</Text>
+          <Icon name="edit" size={16} color={p.accent} weight="semibold" />
+          <Text style={[styles.tabText, { color: p.accent }]}>Edit</Text>
         </Pressable>
       </ScrollView>
 
       <SectionLabel>Meters</SectionLabel>
       <View style={styles.meters}>
         {shownMeters.map((m) => (
-          <MeterCard key={m} label={METER_LABELS[m]} value={meters[m]} unit={m === 'odometer' ? rig.distanceUnit : 'hrs'}
+          <MeterCard key={m} meter={m} label={METER_LABELS[m]} value={meters[m]} unit={m === 'odometer' ? rig.distanceUnit : 'hrs'}
             note={meterNote(m)} onPress={() => router.push({ pathname: '/meter', params: { rigId: rig.id, meter: m } })} />
         ))}
       </View>
@@ -112,9 +112,9 @@ export default function AtlasPage() {
         </View>
       ) : null}
 
-      <SectionLabel right={<HeaderLink label="+ Component" a11yLabel="Add a component"
+      <SectionLabel right={<IconButton icon="add" label="Add a component"
         onPress={() => router.push({ pathname: '/component-form', params: { rigId: rig.id } })} />}>Index · first due</SectionLabel>
-      {own.length === 0 ? <Body muted>No components yet. Add the generator, roof, tires or anything else you keep a schedule for.</Body> : null}
+      {own.length === 0 ? <EmptyState icon="wrench" title="No components yet." /> : null}
       {summaries.map((s) => (
         <IndexRow
           key={s.component.id}
@@ -122,6 +122,7 @@ export default function AtlasPage() {
           code={COMPONENT_CODES[s.component.kind]}
           title={s.component.name}
           kicker={COMPONENT_LABELS[s.component.kind]}
+          kindIcon={COMPONENT_ICON[s.component.kind]}
           status={s.status}
           headline={headline(s)}
           onPress={() => router.push({ pathname: '/component/[id]', params: { id: s.component.id } })}
@@ -137,7 +138,11 @@ export default function AtlasPage() {
               accessibilityLabel={`${SEASON_LABELS[season]} checklist, ${total ? `${done} of ${total} done` : 'empty'}`}
               onPress={() => router.push({ pathname: '/checklist', params: { rigId: rig.id, season } })}
               style={({ pressed }) => [styles.season, { borderColor: p.rule, backgroundColor: pressed ? p.statusTint : p.paper }]}>
-              <Text style={[styles.seasonTitle, { color: p.ink }]}>{SEASON_LABELS[season]}</Text>
+              <View style={styles.seasonTop}>
+                <Icon name={season === 'winterize' ? 'thermometer' : 'sun'} size={20} color={p.accent} weight="semibold" />
+                <Text style={[styles.seasonTitle, { color: p.ink }]}>{SEASON_LABELS[season]}</Text>
+                <Icon name="chevronRight" size={16} color={p.muted} weight="semibold" />
+              </View>
               <Text style={[styles.seasonCount, { color: p.muted }]}>{total ? `${done} / ${total} done` : 'Not set up'}</Text>
             </Pressable>
           );
@@ -145,15 +150,13 @@ export default function AtlasPage() {
       </View>
 
       {!pro.isPro && rigs.length >= PRO_PLAN.freeAssetLimit ? (
-        <Body muted>Free covers one rig with unlimited components and logs. Pro adds more rigs, reminders, export and backup.</Body>
+        <Body muted>Free covers one rig. Pro adds more rigs, reminders, export and backup.</Body>
       ) : null}
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  empty: { borderWidth: 2, borderStyle: 'dashed', padding: space.xl, marginBottom: space.l },
-  emptyTitle: { fontFamily: fonts.display, fontSize: 24, fontWeight: '700', marginBottom: space.s },
   tabs: { gap: space.s, paddingBottom: space.xs },
   tab: { minHeight: MIN_TARGET, maxWidth: 220, flexDirection: 'row', alignItems: 'center', gap: space.s, borderWidth: 1.5, borderRadius: 4, paddingHorizontal: space.m },
   tabRef: { fontFamily: fonts.mono, fontSize: 12 },
@@ -165,6 +168,7 @@ const styles = StyleSheet.create({
   legendLabel: { fontFamily: fonts.mono, fontSize: 11, letterSpacing: 1, marginTop: 2, textAlign: 'center' },
   seasons: { flexDirection: 'row', flexWrap: 'wrap', gap: space.m, marginBottom: space.l },
   season: { flex: 1, minWidth: 150, minHeight: MIN_TARGET + 20, borderWidth: 1, borderRadius: 10, padding: space.m, justifyContent: 'center' },
-  seasonTitle: { fontFamily: fonts.display, fontSize: 18, fontWeight: '700' },
+  seasonTop: { flexDirection: 'row', alignItems: 'center', gap: space.s },
+  seasonTitle: { flex: 1, fontFamily: fonts.display, fontSize: 18, fontWeight: '700' },
   seasonCount: { fontFamily: fonts.mono, fontSize: 13, marginTop: 2 },
 });

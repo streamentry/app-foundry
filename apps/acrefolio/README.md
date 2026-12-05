@@ -20,6 +20,15 @@ Each system is a dated service card with a status rail and a stamped status word
 (OVERDUE / DUE SOON / ON TRACK / NO DATE), so status never relies on colour alone.
 History is a vertical survey-line timeline. See `src/ui/palette.ts` (contrast is unit tested).
 
+### Icons
+
+- **Domain anchors.** `home` marks the parcel log header and the septic system. System kinds map septic `home`, well/sump/softener `drop`, propane `flame`, generator `bolt`, other `wrench` (`SYSTEM_ICON` in `src/ui/theme.ts`). The detail header shows the kind symbol in a square, ruled tile. Empty states use `drop` (no systems) and `wrench` (no services) in a tinted circle with one short line.
+- **Status.** Stamps pair colour, symbol and word: overdue `overdue`, soon `soon`, on track `ok`, no date `calendar` (`STATUS_ICON`).
+- **Controls.** Settings, Edit, Clear and Dismiss are 48pt square `IconButton`s with 4pt corners, `paper` fill and a `rule` border. Footer buttons carry a leading symbol (add, addCircle, save, delete); delete uses the danger colour. Back uses `chevronLeft` only on the missing-record fallback; native back otherwise.
+- **Rows.** Service cards and history rows end with a `chevronRight`; card kickers get a small kind symbol in the accent colour.
+- **Weight and colour.** Semibold at 13-20pt inside buttons, stamps and kickers; light or regular for large decorative symbols (empty states, header tile). Colour roles are `accent` for domain marks, `ink` or `muted` for chrome, `overdue` for destructive and error, never a colour used only for an icon.
+- **Pro.** Perks lead with `home`, `bell`, `exportTable`, `backup`; the annual button uses `pro`.
+
 ## Safety boundaries
 
 Record keeper only. No water-safety, health, environmental or code-compliance advice; no suggested

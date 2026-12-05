@@ -70,8 +70,8 @@ export default function UnitScreen() {
           {summary.tasks.map((t) => <TaskRow key={t.id} task={t} today={today} />)}
         </View>
       )}
-      <Button kind="quiet" label="Add tasks from templates" onPress={() => router.push({ pathname: '/task-picker', params: { unitId: unit.id } })} />
-      <Button kind="quiet" label="Add a custom task" onPress={() => router.push({ pathname: '/task-form', params: { unitId: unit.id } })} />
+      <Button kind="quiet" label="Add from templates" onPress={() => router.push({ pathname: '/task-picker', params: { unitId: unit.id } })} />
+      <Button kind="quiet" label="Add custom task" onPress={() => router.push({ pathname: '/task-form', params: { unitId: unit.id } })} />
 
       <SectionLabel>Findings</SectionLabel>
       {own.length === 0 ? <Body muted>No findings recorded for this unit.</Body> : (

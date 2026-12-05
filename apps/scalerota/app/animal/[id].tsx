@@ -1,18 +1,26 @@
 import type { ReactNode } from 'react';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Icon, type IconName } from '@foundry/icons';
 import {
-  describeEvent, describeNextFeed, describeSinceMeal, describeTrend, EVENT_LABELS, SEX_LABELS, sortEvents,
+  describeEvent, describeNextFeed, describeSinceMeal, describeTrend, EVENT_LABELS, SEX_LABELS, sortEvents, type EventKind,
 } from '../../src/domain/roster';
 import { useRecords } from '../../src/state/AppState';
-import { Body, Button, FeedTag, LabelStrip, LampHeader, ListScreen, Screen, SectionLabel } from '../../src/ui/components';
+import { Body, Button, EmptyState, FeedTag, IconButton, LabelStrip, LampHeader, ListScreen, Screen, SectionLabel } from '../../src/ui/components';
 import { feedColor, fonts, MIN_TARGET, space, useScaleTheme } from '../../src/ui/theme';
 
-function Stat({ title, children }: { title: string; children: ReactNode }) {
+const EVENT_ICON: Readonly<Record<EventKind, IconName>> = {
+  feed: 'feed', shed: 'shed', weight: 'weight', care: 'medical', note: 'note',
+};
+
+function Stat({ title, icon, children }: { title: string; icon: IconName; children: ReactNode }) {
   const { p } = useScaleTheme();
   return (
     <View style={[styles.stat, { backgroundColor: p.tile, borderColor: p.rule }]} accessible>
-      <Text style={[styles.statTitle, { color: p.muted }]}>{title.toUpperCase()}</Text>
+      <View style={styles.statHead}>
+        <Icon name={icon} size={16} color={p.accent} weight="semibold" />
+        <Text style={[styles.statTitle, { color: p.muted }]}>{title.toUpperCase()}</Text>
+      </View>
       {children}
     </View>
   );
@@ -28,7 +36,7 @@ export default function AnimalDetail() {
     return (
       <Screen>
         <Body>This animal is no longer in your records.</Body>
-        <Button kind="quiet" label="Back to the roster" onPress={() => router.back()} />
+        <Button kind="quiet" icon="chevronLeft" label="Back" accessibilityLabel="Back to the roster" onPress={() => router.back()} />
       </Screen>
     );
   }
@@ -39,59 +47,54 @@ export default function AnimalDetail() {
   const facts = [animal.species, animal.morph, animal.sex === 'unknown' ? '' : SEX_LABELS[animal.sex], animal.sinceDate ? `since ${animal.sinceDate}` : '']
     .filter(Boolean).join(' · ');
   const rota = animal.feedIntervalDays
-    ? `Every ${animal.feedIntervalDays} day${animal.feedIntervalDays === 1 ? '' : 's'} after the last feeding entry (your setting)`
-    : 'Set an interval on this animal to see feeding days';
+    ? `Every ${animal.feedIntervalDays} day${animal.feedIntervalDays === 1 ? '' : 's'} (your setting)`
+    : 'Set an interval to see feeding days';
 
   const header = (
     <>
       <Stack.Screen options={{
         title: animal.name,
         headerRight: () => (
-          <Pressable accessibilityRole="button" accessibilityLabel={`Edit ${animal.name}`} style={styles.edit}
-            onPress={() => router.push({ pathname: '/animal-form', params: { id: animal.id } })}>
-            <Text style={[styles.editText, { color: p.accent }]}>Edit</Text>
-          </Pressable>
+          <IconButton icon="edit" bare label={`Edit ${animal.name}`}
+            onPress={() => router.push({ pathname: '/animal-form', params: { id: animal.id } })} />
         ),
       }} />
       <View style={[styles.labelWrap, { borderColor: p.rule }]}>
         <LabelStrip code={animal.enclosure || 'No enclosure label'} />
       </View>
-      <LampHeader kicker={facts || 'Care log'} title={animal.name} note={animal.notes || undefined} />
+      <LampHeader icon="animal" kicker={facts || 'Care log'} title={animal.name} note={animal.notes || undefined} />
 
       <View style={styles.grid}>
-        <Stat title="Last meal">
+        <Stat title="Last meal" icon="leaf">
           <Text style={[styles.statBig, { color: p.ink }]}>{describeSinceMeal(summary)}</Text>
           <Text style={[styles.statSmall, { color: p.muted }]}>
-            {summary.lastMeal ? `Eaten ${summary.lastMeal.date}` : 'Log a feeding with outcome “eaten”'}
+            {summary.lastMeal ? `Eaten ${summary.lastMeal.date}` : 'No eaten feeding logged'}
           </Text>
         </Stat>
-        <Stat title="Next feeding">
+        <Stat title="Next feeding" icon="calendar">
           <FeedTag status={summary.feedStatus} />
           <Text style={[styles.statBig, { color: c }]}>{describeNextFeed(summary)}</Text>
           <Text style={[styles.statSmall, { color: p.muted }]}>{summary.nextFeed ? `${summary.nextFeed} · ${rota}` : rota}</Text>
         </Stat>
-        <Stat title="Refusals in a row">
+        <Stat title="Refusals in a row" icon="close">
           <Text style={[styles.statBig, { color: p.ink }]}>{summary.refusals === 0 ? 'None' : String(summary.refusals)}</Text>
-          <Text style={[styles.statSmall, { color: p.muted }]}>Counted back from the latest feeding entry</Text>
+          <Text style={[styles.statSmall, { color: p.muted }]}>From the latest feeding entry</Text>
         </Stat>
-        <Stat title="Sheds">
+        <Stat title="Sheds" icon="swap">
           <Text style={[styles.statBig, { color: p.ink }]}>{summary.lastShed ? `Last ${summary.lastShed.date}` : 'No shed logged'}</Text>
           <Text style={[styles.statSmall, { color: p.muted }]}>
-            {summary.shedGaps.length ? `Days between recent sheds: ${summary.shedGaps.join(' · ')}` : 'Gaps appear after two sheds'}
+            {summary.shedGaps.length ? `Days between recent sheds: ${summary.shedGaps.join(' · ')}` : 'Gaps show after two sheds'}
           </Text>
         </Stat>
-        <Stat title="Weight">
+        <Stat title="Weight" icon="weight">
           <Text style={[styles.statBig, { color: p.ink }]}>{describeTrend(summary.trend)}</Text>
-          <Text style={[styles.statSmall, { color: p.muted }]}>Latest compared with the one before</Text>
+          <Text style={[styles.statSmall, { color: p.muted }]}>Latest vs the one before</Text>
         </Stat>
       </View>
-      <Body muted>
-        These figures only describe what you logged. They are not a health assessment. If you&apos;re worried about your
-        animal, contact a reptile veterinarian.
-      </Body>
+      <Body muted>Describes what you logged, not health. If you&apos;re worried, contact a reptile vet.</Body>
 
-      <SectionLabel>{`Care log · ${history.length}`}</SectionLabel>
-      {history.length === 0 ? <Body muted>Nothing logged yet. Use the roster tile or Log an entry below.</Body> : null}
+      <SectionLabel icon="history">{`Care log · ${history.length}`}</SectionLabel>
+      {history.length === 0 ? <EmptyState icon="note" title="Nothing logged yet." /> : null}
     </>
   );
 
@@ -100,7 +103,7 @@ export default function AnimalDetail() {
       header={header}
       data={history}
       keyExtractor={(e) => e.id}
-      footer={<Button label="Log an entry" onPress={() => router.push({ pathname: '/event-form', params: { animalId: animal.id } })} />}
+      footer={<Button icon="add" label="Log entry" accessibilityLabel="Log an entry" onPress={() => router.push({ pathname: '/event-form', params: { animalId: animal.id } })} />}
       renderItem={(e) => (
         <Pressable
           accessibilityRole="button"
@@ -110,8 +113,14 @@ export default function AnimalDetail() {
           style={({ pressed }) => [styles.entry, { borderBottomColor: p.rule, opacity: pressed ? 0.7 : 1 }]}
         >
           <View style={styles.entryHead}>
-            <Text style={[styles.entryKind, { color: p.accent }]}>{EVENT_LABELS[e.kind].toUpperCase()}</Text>
-            <Text style={[styles.entryDate, { color: p.muted }]}>{e.date}</Text>
+            <View style={styles.entryKindRow}>
+              <Icon name={EVENT_ICON[e.kind]} size={15} color={p.accent} weight="semibold" />
+              <Text style={[styles.entryKind, { color: p.accent }]}>{EVENT_LABELS[e.kind].toUpperCase()}</Text>
+            </View>
+            <View style={styles.entryKindRow}>
+              <Text style={[styles.entryDate, { color: p.muted }]}>{e.date}</Text>
+              <Icon name="chevronRight" size={14} color={p.muted} weight="semibold" />
+            </View>
           </View>
           {e.kind !== 'note' ? <Text style={[styles.entryText, { color: p.ink }]}>{describeEvent(e)}</Text> : null}
           {e.note ? <Text style={[styles.entryNote, { color: e.kind === 'note' ? p.ink : p.muted }]}>{e.note}</Text> : null}
@@ -122,8 +131,8 @@ export default function AnimalDetail() {
 }
 
 const styles = StyleSheet.create({
-  edit: { minHeight: MIN_TARGET, minWidth: MIN_TARGET, justifyContent: 'center', alignItems: 'flex-end' },
-  editText: { fontFamily: fonts.body, fontSize: 17, fontWeight: '600' },
+  statHead: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
+  entryKindRow: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
   labelWrap: { borderRadius: 10, overflow: 'hidden', borderWidth: 1, marginBottom: space.l },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: space.m, marginBottom: space.m },
   stat: { flexGrow: 1, flexBasis: 260, borderWidth: 1, borderRadius: 12, padding: space.l, gap: space.xs },

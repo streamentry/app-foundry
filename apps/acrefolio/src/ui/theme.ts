@@ -1,6 +1,7 @@
 import { Platform, useColorScheme } from 'react-native';
 import { DARK, LIGHT, type AcrePalette } from './palette';
-import type { DueStatus } from '../domain/property';
+import type { IconName } from '@foundry/icons';
+import type { DueStatus, SystemKind } from '../domain/property';
 
 export type { AcrePalette } from './palette';
 
@@ -33,4 +34,21 @@ export const STATUS_WORD: Readonly<Record<DueStatus, string>> = {
   soon: 'DUE SOON',
   scheduled: 'ON TRACK',
   unscheduled: 'NO DATE',
+};
+
+export const STATUS_ICON: Readonly<Record<DueStatus, IconName>> = {
+  overdue: 'overdue',
+  soon: 'soon',
+  scheduled: 'ok',
+  unscheduled: 'calendar',
+};
+
+export const SYSTEM_ICON: Readonly<Record<SystemKind, IconName>> = {
+  septic: 'home',
+  well: 'drop',
+  propane: 'flame',
+  generator: 'bolt',
+  sump: 'drop',
+  softener: 'drop',
+  other: 'wrench',
 };

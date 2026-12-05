@@ -13,7 +13,7 @@ Record only what was actually run. Screenshots go in `qa/`.
 ## Device checklist (iOS + Android, light + dark)
 
 ### First run and empty states
-- [ ] Clean install: board shows "Start with a welder." and the footer reads "Add your first welder". No counters.
+- [ ] Clean install: board shows "Start with a welder." and the footer reads "Add welder". No counters.
 - [ ] Add welder: stamp and name required; duplicate stamp (different case) is refused; after saving, the qualified
       process form opens.
 - [ ] Welder with no qualified process shows "Add a qualified process to track continuity" on the board and detail.

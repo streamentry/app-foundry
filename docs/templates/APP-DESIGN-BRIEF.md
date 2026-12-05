@@ -18,6 +18,8 @@ Save this document as `DESIGN.md` at the app root. Mark design assumptions and s
 
 **Shape / spacing / density:**
 
+**Icons and controls:** Which `@foundry/icons` symbols anchor the main screens, the icon color roles and weights, which actions are icon-only, and the visual anchor above the fold on each screen. Follow [icons and concise controls](../design/ICONS-AND-CONTROLS.md): button labels of one to three words, no text glyphs as icons.
+
 **Art direction, image roles, and sources:** Describe intended use, original or licensed references, any use of the Codex `imagegen` skill, and how to judge imagery in the app.
 
 **Motion and reduced-motion equivalent:**

@@ -109,9 +109,9 @@ export default function Settings() {
 
       <SectionLabel>Your records</SectionLabel>
       <Body muted>Everything stays on this device. Nothing is uploaded unless you choose where to send a file.</Body>
-      <Button kind="quiet" label="Export visit log (CSV)" disabled={busy}
+      <Button kind="quiet" label="Export visits CSV" hint="Saves the visit log as a CSV file" disabled={busy}
         onPress={() => void run(async () => `Exported ${plural(await shareVisitLog(), 'visit', 'visits')}.`)} />
-      <Button kind="quiet" label="Export task status (CSV)" disabled={busy}
+      <Button kind="quiet" label="Export tasks CSV" hint="Saves task status as a CSV file" disabled={busy}
         onPress={() => void run(async () => `Exported ${plural(await shareTaskStatus(), 'task', 'tasks')}.`)} />
       <Button kind="quiet" label="Export findings (CSV)" disabled={busy}
         onPress={() => void run(async () => `Exported ${plural(await shareFindings(), 'finding', 'findings')}.`)} />

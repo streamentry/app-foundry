@@ -4,7 +4,7 @@ import { canAddAsset } from '@foundry/pro-access';
 import { deleteVessel, saveVessel } from '../src/data/repository';
 import { makeVessel, MAX_NAME, MAX_TEXT, newId, plural, VESSEL_LABELS, VESSEL_TYPES, type VesselType } from '../src/domain';
 import { errorText, PRO_PLAN, usePro, useRecords } from '../src/state/AppState';
-import { Banner, Body, Button, Choice, Field, Screen } from '../src/ui/components';
+import { Banner, Button, Choice, Field, Screen } from '../src/ui/components';
 import { hapticSuccess } from '../src/ui/haptics';
 import { confirmDestructive } from '../src/ui/prompts';
 
@@ -70,7 +70,7 @@ export default function VesselForm() {
   };
 
   return (
-    <Screen footer={<Button label={existing ? 'Save changes' : 'Add vessel'} onPress={() => void save()} disabled={saving} />}>
+    <Screen footer={<Button icon={existing ? 'save' : 'add'} label={existing ? 'Save' : 'Add vessel'} onPress={() => void save()} disabled={saving} />}>
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
       <Field label="Vessel name" value={name} onChangeText={setName} placeholder="e.g. Sea Otter" maxLength={MAX_NAME} autoFocus={!existing} returnKeyType="done" />
       <Choice label="Type" options={VESSEL_TYPES} labels={VESSEL_LABELS} value={type} onChange={setType} />
@@ -80,14 +80,11 @@ export default function VesselForm() {
         onChangeText={setRegistration}
         autoCapitalize="characters"
         maxLength={MAX_NAME}
-        help="Kept as you type it, for your reference. HullLedger does not look it up or check it."
+        help="For your reference only. Never looked up or checked."
       />
       <Field label="Notes" value={notes} onChangeText={setNotes} placeholder="Engine model, mooring, storage…" multiline maxLength={MAX_TEXT} />
       {existing ? (
-        <>
-          <Body muted>Deleting a vessel removes its whole ledger from this device.</Body>
-          <Button kind="danger" label="Delete vessel and its records" onPress={() => void remove()} />
-        </>
+        <Button kind="danger" icon="delete" label="Delete vessel" accessibilityLabel="Delete vessel and its records" hint="Removes the whole ledger from this device" onPress={() => void remove()} />
       ) : null}
     </Screen>
   );

@@ -53,6 +53,17 @@ with dotted leaders running to the due figure, filled status tags, and a single 
 screen. The vessel screen is a tinted hour-meter panel above three tabs: Service, Expiry dates, Launch prep.
 Contrast for every text/surface pair in both themes is unit tested (`tests/palette.test.mjs`).
 
+### Icons
+
+Native symbols via `@foundry/icons`, drawn like chart marks: square, neatline-ruled `IconButton`s (2pt accent rule,
+semibold 22pt) for Settings and Edit; accent-coloured symbols at 16-20pt beside caps kickers and section labels.
+Anchors: `anchor` over the fleet title, `boat` on each vessel panel, vessel header and in the no-vessel empty state;
+`wrench` for service items and the item header, `calendar` for expiry dates (empty state uses `shield`), `list` for
+launch prep, `gauge` for the hour meter, `engine` for the no-service empty state. Status tags carry a symbol in the
+`onStatus` colour (`overdue`, `soon`, `ok`, `info`) beside the status word; ledger and vessel rows end in a muted
+`chevronRight`. Buttons are an icon plus one to three words; full meaning lives in the accessibility label. Empty
+states are a dashed panel with a depth-tinted disc, one line and the primary action.
+
 ## Safety boundaries
 
 Record keeper only. Not a safety certification, inspection or regulatory compliance tool. Never describes a

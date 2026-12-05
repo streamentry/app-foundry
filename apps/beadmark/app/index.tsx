@@ -41,7 +41,7 @@ export default function Board() {
     <ScreenFrame
       footer={hasWelders
         ? <Button label="Log inspection" onPress={() => router.push('/inspect')} />
-        : <Button label="Add your first welder" onPress={() => router.push('/welder-form')} />}
+        : <Button label="Add welder" onPress={() => router.push('/welder-form')} />}
     >
       <FlashList
         data={board as WelderContinuity[]}

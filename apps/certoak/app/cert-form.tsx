@@ -85,29 +85,29 @@ export default function CertForm() {
   };
 
   return (
-    <Screen footer={<Button label={existing ? 'Save changes' : 'Add certification'} onPress={save} disabled={saving} />}>
+    <Screen footer={<Button icon={existing ? 'save' : 'add'} label={existing ? 'Save' : 'Add certification'} accessibilityLabel={existing ? 'Save changes' : 'Add certification'} onPress={save} disabled={saving} />}>
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
       <Field label="Issuer" value={issuer} onChangeText={setIssuer} placeholder="Who issued it" maxLength={80} autoFocus={!existing} />
       <Field label="Certification name" value={name} onChangeText={setName} placeholder="As it appears on your certificate" maxLength={80} />
       <Field label="Credential ID" value={credentialId} onChangeText={setCredentialId} placeholder="Optional" maxLength={80} autoCapitalize="characters" autoCorrect={false} />
       <DateField label="Earned on (optional)" value={earnedOn} onChange={setEarnedOn} optional />
 
-      <SectionLabel>{existing ? 'Current cycle' : 'Renewal cycle'}</SectionLabel>
+      <SectionLabel icon="calendar">{existing ? 'Current cycle' : 'Renewal cycle'}</SectionLabel>
       <DateField label="Cycle starts" value={start} onChange={setStart} />
-      <DateField label="Cycle ends (expiry / renewal deadline)" value={end} onChange={setEnd} help="The last day of the cycle, as your issuer states it." />
+      <DateField label="Cycle ends (expiry / renewal deadline)" value={end} onChange={setEnd} help="Last day, as your issuer states it." />
       <Field
         label="Credits required this cycle"
         value={required}
         onChangeText={setRequired}
         keyboardType="decimal-pad"
         placeholder="Optional, e.g. 120"
-        help="Enter your issuer's requirement yourself. Steps of 0.25. CertOak does not look requirements up."
+        help="Your issuer's requirement, in steps of 0.25. Never looked up."
         maxLength={7}
       />
       <Field label="Annual minimum (optional)" value={annualMin} onChangeText={setAnnualMin} keyboardType="decimal-pad"
         placeholder="e.g. 20" help="Checked per cycle year, counted from the cycle start." maxLength={7} />
 
-      <SectionLabel>Fee</SectionLabel>
+      <SectionLabel icon="money">Fee</SectionLabel>
       <DateField label="Annual fee due (optional)" value={feeDue} onChange={setFeeDue} optional />
       <Field label="Fee amount (optional)" value={fee} onChangeText={setFee} keyboardType="decimal-pad" placeholder="e.g. 125.00"
         help="In your own currency, for your reference only." maxLength={14} />
@@ -115,8 +115,8 @@ export default function CertForm() {
       <Field label="Notes" value={notes} onChangeText={setNotes} placeholder="Renewal steps, portal reminders, who to contact…" multiline maxLength={500} />
       {existing ? (
         <>
-          <Body muted>To begin a new cycle without losing this one, use “Start next cycle” on the dashboard instead of changing these dates.</Body>
-          <Button kind="danger" label="Delete certification and all its cycles" onPress={remove} />
+          <Body muted>For a new cycle, use Next cycle on the certification screen instead of changing dates.</Body>
+          <Button kind="danger" icon="delete" label="Delete certification" accessibilityLabel="Delete certification and all its cycles" onPress={remove} />
         </>
       ) : null}
     </Screen>

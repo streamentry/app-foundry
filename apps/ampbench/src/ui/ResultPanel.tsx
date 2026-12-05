@@ -17,7 +17,7 @@ export function SaveButton({ result }: { result: CalcResult }) {
   const ready = result.status === 'ok';
   return (
     <Button
-      label="Save to a job sheet"
+      label="Save to sheet"
       disabled={!ready}
       hint={ready ? 'Keeps this calculation, with its working, on a job sheet' : 'Enter values to get a result first'}
       onPress={() => {

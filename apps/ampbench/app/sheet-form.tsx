@@ -62,7 +62,7 @@ export default function SheetForm() {
       {existing ? (
         <>
           <Body muted>Deleting a sheet removes every calculation saved on it.</Body>
-          <Button kind="danger" label="Delete sheet and its calculations" onPress={remove} />
+          <Button kind="danger" label="Delete sheet" hint="Also deletes its calculations" onPress={remove} />
         </>
       ) : null}
     </Screen>

@@ -25,7 +25,7 @@ export default function ServiceForm() {
     return (
       <Screen>
         <Body>This system is no longer in your records.</Body>
-        <Button kind="quiet" label="Close" onPress={() => router.back()} />
+        <Button kind="quiet" icon="close" label="Close" onPress={() => router.back()} />
       </Screen>
     );
   }
@@ -68,15 +68,15 @@ export default function ServiceForm() {
   };
 
   return (
-    <Screen footer={<Button label={existing ? 'Save changes' : 'Log service'} onPress={save} disabled={saving} />}>
+    <Screen footer={<Button icon="save" label={existing ? 'Save' : 'Log service'} accessibilityLabel={existing ? 'Save changes' : undefined} onPress={save} disabled={saving} />}>
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
       <Body muted>{system.name}</Body>
       <DateField label="Date of work" value={date} onChange={setDate} />
       <Choice label="What was done" options={WORK_KINDS} labels={WORK_LABELS} value={work} onChange={setWork} />
       <Field label="Contractor" value={contractor} onChangeText={setContractor} placeholder="Optional" maxLength={60} />
-      <Field label="Cost" value={cost} onChangeText={setCost} placeholder="Optional, e.g. 425.00" keyboardType="decimal-pad" help="In your own currency. Stored exactly, to the cent." maxLength={14} />
+      <Field label="Cost" value={cost} onChangeText={setCost} placeholder="Optional, e.g. 425.00" keyboardType="decimal-pad" help="Your own currency, exact to the cent." maxLength={14} />
       <Field label="Note" value={note} onChangeText={setNote} placeholder="Invoice number, findings, parts replaced…" multiline maxLength={500} />
-      {existing ? <Button kind="danger" label="Delete this service" onPress={remove} /> : null}
+      {existing ? <Button kind="danger" icon="delete" label="Delete service" accessibilityLabel="Delete this service" onPress={remove} /> : null}
     </Screen>
   );
 }

@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Icon } from '@foundry/icons';
 import {
   CATEGORY_CODES, creditsText, cycleProgress, daysBetween, cycleYears, cyclesFor, describeDaysLeft, describeFee, describeGauge,
   describePace, ENTRY_STATUS_LABELS, formatCredits, formatMoney, inCycle, sortEntries, type CreditEntry, type Cycle,
 } from '../../src/domain/certs';
 import { useRecords } from '../../src/state/AppState';
-import { Banner, Body, Button, CycleGauge, HeaderLink, PanelHeader, Readout, Screen, SectionLabel, StatusTag } from '../../src/ui/components';
+import { Banner, Body, Button, CycleGauge, EmptyState, IconButton, PanelHeader, Readout, Screen, SectionLabel, StatusTag } from '../../src/ui/components';
 import { fonts, MIN_TARGET, space, statusColor, tabular, useOakTheme } from '../../src/ui/theme';
 
 function cycleLabel(c: Cycle): string {
@@ -30,12 +31,16 @@ function LedgerRow({ entry, cycle, onPress }: { entry: CreditEntry; cycle: Cycle
       <View style={styles.cActivity}>
         <Text style={[styles.activity, { color: p.ink }]}>{entry.title}</Text>
         {entry.provider ? <Text style={[styles.provider, { color: p.muted }]}>{entry.provider}</Text> : null}
-        <Text style={[styles.meta, { color: entry.status === 'submitted' ? p.signal : p.muted }]}>{meta.join(' · ')}</Text>
+        <View style={styles.metaRow}>
+          <Icon name={entry.evidence ? 'attach' : 'warning'} size={13} color={entry.status === 'submitted' ? p.signal : p.muted} />
+          <Text style={[styles.meta, { color: entry.status === 'submitted' ? p.signal : p.muted }]}>{meta.join(' · ')}</Text>
+        </View>
         {outside ? <Text style={[styles.meta, { color: p.behind }]}>Outside cycle dates — not counted</Text> : null}
       </View>
       <Text style={[styles.cCredits, tabular, { color: outside ? p.muted : p.ink, textDecorationLine: outside ? 'line-through' : 'none' }]}>
         {formatCredits(entry.quarters)}
       </Text>
+      <Icon name="chevronRight" size={14} color={p.muted} weight="semibold" style={styles.rowChevron} />
     </Pressable>
   );
 }
@@ -53,7 +58,7 @@ export default function CertDetail() {
     return (
       <Screen>
         <Body>This certification is no longer in your records.</Body>
-        <Button kind="quiet" label="Back to all certifications" onPress={() => router.back()} />
+        <Button kind="quiet" icon="chevronLeft" label="Back" accessibilityLabel="Back to all certifications" onPress={() => router.back()} />
       </Screen>
     );
   }
@@ -68,18 +73,18 @@ export default function CertDetail() {
   const reference = [cert.issuer.toUpperCase(), cert.credentialId ? `ID ${cert.credentialId}` : ''].filter(Boolean).join(' · ');
 
   const footer = archived
-    ? <Button kind="quiet" label="Show current cycle" onPress={() => setSelectedId(null)} />
-    : <Button label="Log credits" onPress={() => router.push({ pathname: '/entry-form', params: { certId: cert.id } })} />;
+    ? <Button kind="quiet" icon="today" label="Current cycle" accessibilityLabel="Show current cycle" onPress={() => setSelectedId(null)} />
+    : <Button icon="add" label="Log credits" onPress={() => router.push({ pathname: '/entry-form', params: { certId: cert.id } })} />;
 
   return (
     <Screen footer={footer}>
       <Stack.Screen options={{
         title: '',
         headerRight: () => (
-          <HeaderLink label="Edit" accessibilityLabel={`Edit ${cert.name}`} onPress={() => router.push({ pathname: '/cert-form', params: { id: cert.id } })} />
+          <IconButton icon="edit" well={false} label={`Edit ${cert.name}`} onPress={() => router.push({ pathname: '/cert-form', params: { id: cert.id } })} />
         ),
       }} />
-      <PanelHeader reference={reference} title={cert.name} note={cert.notes || undefined} />
+      <PanelHeader icon="certificate" reference={reference} title={cert.name} note={cert.notes || undefined} />
 
       {own.length > 1 ? (
         <View style={styles.cycles} accessibilityRole="radiogroup" accessibilityLabel="Cycle">
@@ -95,11 +100,11 @@ export default function CertDetail() {
         </View>
       ) : null}
 
-      {archived ? <Banner text={`Archived cycle, closed ${cycle.closedOn}. Its entries are kept and still editable.`} /> : null}
+      {archived ? <Banner text={`Archived cycle, closed ${cycle.closedOn}. Entries are kept.`} /> : null}
 
       <View style={[styles.instrument, { backgroundColor: p.panel, borderColor: p.rule }]}>
         <View style={styles.instrumentTop}>
-          <Text style={[styles.cycleDates, tabular, { color: p.muted }]}>{cycle.start} → {cycle.end}</Text>
+          <Text style={[styles.cycleDates, tabular, { color: p.muted }]}>{cycle.start} – {cycle.end}</Text>
           <StatusTag status={progress.status} />
         </View>
         <View style={styles.gaugeWrap}>
@@ -113,7 +118,7 @@ export default function CertDetail() {
             description={describeGauge(progress)}
           />
           <Text style={[styles.legend, { color: p.muted }]}>
-            Ticks fill with logged credits. The long needle marks {Math.round(progress.timeFraction * 100)}% of the cycle elapsed.
+            Ticks = credits logged. Needle = {Math.round(progress.timeFraction * 100)}% of cycle elapsed.
           </Text>
         </View>
         <View style={styles.readouts}>
@@ -130,20 +135,23 @@ export default function CertDetail() {
       </View>
 
       {!archived ? (
-        <Button kind="quiet" label="Start next cycle" hint="Archives this cycle with all its entries and opens a new one"
+        <Button kind="quiet" icon="calendar" label="Next cycle" accessibilityLabel="Start next cycle" hint="Archives this cycle with all its entries and opens a new one"
           onPress={() => router.push({ pathname: '/cycle-form', params: { certId: cert.id } })} />
       ) : null}
 
       {years.length > 0 && cert.annualMinQuarters !== null ? (
         <>
-          <SectionLabel>{`Annual minimum · ${formatCredits(cert.annualMinQuarters)}`}</SectionLabel>
+          <SectionLabel icon="gauge">{`Annual minimum · ${formatCredits(cert.annualMinQuarters)}`}</SectionLabel>
           {years.map((y) => (
             <View key={y.index} style={[styles.yearRow, { borderBottomColor: p.rule }]} accessible
               accessibilityLabel={`Cycle year ${y.index}, ${y.start} to ${y.end}: ${creditsText(y.loggedQuarters)} credits logged. ${y.met ? 'Minimum met in your log' : 'Below minimum in your log'}${y.current ? ', current year' : ''}.`}>
               <Text style={[styles.yearIdx, tabular, { color: p.muted }]}>Y{y.index}</Text>
-              <Text style={[styles.yearDates, tabular, { color: p.ink }]}>{y.start} – {y.end}{y.current ? '  ◂ now' : ''}</Text>
+              <Text style={[styles.yearDates, tabular, { color: p.ink }]}>{y.start} – {y.end}{y.current ? ' · now' : ''}</Text>
               <Text style={[styles.yearVal, tabular, { color: y.met ? p.complete : p.ink }]}>{formatCredits(y.loggedQuarters)}</Text>
-              <Text style={[styles.yearMet, { color: y.met ? p.complete : p.muted }]}>{y.met ? 'MET' : 'BELOW'}</Text>
+              <View style={styles.yearMet}>
+                <Icon name={y.met ? 'ok' : 'soon'} size={14} color={y.met ? p.complete : p.muted} weight="semibold" />
+                <Text style={[styles.yearMetText, { color: y.met ? p.complete : p.muted }]}>{y.met ? 'MET' : 'BELOW'}</Text>
+              </View>
             </View>
           ))}
         </>
@@ -155,9 +163,9 @@ export default function CertDetail() {
         </Text>
       ) : null}
 
-      <SectionLabel right={<Text style={[styles.count, tabular, { color: p.muted }]}>{ledger.length} {ledger.length === 1 ? 'entry' : 'entries'}</Text>}>Evidence ledger</SectionLabel>
+      <SectionLabel icon="document" right={<Text style={[styles.count, tabular, { color: p.muted }]}>{ledger.length} {ledger.length === 1 ? 'entry' : 'entries'}</Text>}>Evidence ledger</SectionLabel>
       {ledger.length === 0 ? (
-        <Body muted>No credits logged in this cycle yet. Log a course, webinar or conference with a certificate number or link as evidence.</Body>
+        <EmptyState icon="document" title="No credits logged yet." />
       ) : (
         <View style={[styles.table, { borderColor: p.rule }]}>
           <View style={[styles.thead, { backgroundColor: p.well }]} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
@@ -175,7 +183,7 @@ export default function CertDetail() {
           </View>
         </View>
       )}
-      <Body muted>Statuses are your own notes. CertOak does not contact issuers and cannot tell whether credits were accepted.</Body>
+      <Body muted>Statuses are your own notes. CertOak never contacts issuers.</Body>
     </Screen>
   );
 }
@@ -195,7 +203,10 @@ const styles = StyleSheet.create({
   yearIdx: { fontFamily: fonts.display, fontSize: 14, fontWeight: '700', width: 28 },
   yearDates: { fontFamily: fonts.figure, fontSize: 14, flex: 1 },
   yearVal: { fontFamily: fonts.figure, fontSize: 16, fontWeight: '700', minWidth: 64, textAlign: 'right' },
-  yearMet: { fontFamily: fonts.display, fontSize: 13, fontWeight: '700', letterSpacing: 1, width: 52, textAlign: 'right' },
+  yearMet: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: 3, width: 72 },
+  yearMetText: { fontFamily: fonts.display, fontSize: 13, fontWeight: '700', letterSpacing: 1 },
+  metaRow: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 2 },
+  rowChevron: { alignSelf: 'center' },
   fee: { fontFamily: fonts.figure, fontSize: 15, marginTop: space.l },
   count: { fontFamily: fonts.figure, fontSize: 14 },
   table: { borderWidth: 1, borderRadius: 3, overflow: 'hidden', marginBottom: space.l },
@@ -208,7 +219,7 @@ const styles = StyleSheet.create({
   cCreditsHead: { minWidth: 60, textAlign: 'right' },
   activity: { fontFamily: fonts.body, fontSize: 16, lineHeight: 21, fontWeight: '700' },
   provider: { fontFamily: fonts.body, fontSize: 14, lineHeight: 19 },
-  meta: { fontFamily: fonts.display, fontSize: 13, fontWeight: '600', letterSpacing: 0.4, marginTop: 2 },
+  meta: { fontFamily: fonts.display, fontSize: 13, fontWeight: '600', letterSpacing: 0.4, flexShrink: 1 },
   tfoot: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: space.m, paddingVertical: space.m },
   total: { fontFamily: fonts.figure, fontSize: 18, fontWeight: '800' },
 });

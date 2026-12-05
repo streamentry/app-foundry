@@ -34,7 +34,7 @@ function ProjectHeader({ summary, message, onDismiss, onShare, onEdit }: {
         </View>
         <Text style={[styles.formula, { color: p.muted }]}>Revised sum = original contract + approved change orders. Pending, rejected and void slips are not counted.</Text>
       </Slip>
-      <Button kind="quiet" label="Share ledger as PDF" onPress={onShare} />
+      <Button kind="quiet" label="Share ledger PDF" hint="Shares the ledger as a PDF" onPress={onShare} />
       <Button kind="quiet" label="Edit project" onPress={onEdit} />
       <SectionLabel>Change order ledger</SectionLabel>
     </View>

@@ -6,7 +6,7 @@ import { EquipmentLedger } from '../../src/screens/EquipmentLedger';
 import { LaunchPrep } from '../../src/screens/LaunchPrep';
 import { ServiceLedger } from '../../src/screens/ServiceLedger';
 import { ChartHeader, Neatline, Sounding, Tabs } from '../../src/ui/chart';
-import { Body, Button, Screen, TextAction } from '../../src/ui/components';
+import { Body, Button, IconButton, Screen } from '../../src/ui/components';
 import { space } from '../../src/ui/theme';
 
 const TABS = ['service', 'equipment', 'prep'] as const;
@@ -23,7 +23,7 @@ export default function VesselLedger() {
     return (
       <Screen>
         <Body>This vessel is no longer in your records.</Body>
-        <Button kind="quiet" label="Back to vessels" onPress={() => router.back()} />
+        <Button kind="quiet" icon="chevronLeft" label="Back" accessibilityLabel="Back to vessels" onPress={() => router.back()} />
       </Screen>
     );
   }
@@ -36,10 +36,10 @@ export default function VesselLedger() {
       <Stack.Screen options={{
         title: vessel.name,
         headerRight: () => (
-          <TextAction label="Edit" a11yLabel={`Edit ${vessel.name}`} onPress={() => router.push({ pathname: '/vessel-form', params: { id: vessel.id } })} />
+          <IconButton icon="edit" ruled={false} label={`Edit ${vessel.name}`} onPress={() => router.push({ pathname: '/vessel-form', params: { id: vessel.id } })} />
         ),
       }} />
-      <ChartHeader kicker={kicker} title={vessel.name} note={vessel.notes || undefined} />
+      <ChartHeader icon="boat" kicker={kicker} title={vessel.name} note={vessel.notes || undefined} />
 
       <Neatline tint>
         <View style={styles.meterRow}>
@@ -52,6 +52,7 @@ export default function VesselLedger() {
           </View>
           <Button
             compact
+            icon="gauge"
             label="Log hours"
             hint="Record the current hour-meter reading"
             onPress={() => router.push({ pathname: '/reading-form', params: { vesselId: vessel.id } })}
@@ -63,9 +64,9 @@ export default function VesselLedger() {
         value={tab}
         onChange={(t) => router.setParams({ tab: t })}
         options={[
-          { key: 'service', label: 'Service', count: summary.services.length },
-          { key: 'equipment', label: 'Expiry dates', count: summary.equipment.length },
-          { key: 'prep', label: 'Launch prep', count: summary.checklist.total },
+          { key: 'service', icon: 'wrench', label: 'Service', count: summary.services.length },
+          { key: 'equipment', icon: 'calendar', label: 'Expiry', count: summary.equipment.length },
+          { key: 'prep', icon: 'list', label: 'Prep', count: summary.checklist.total },
         ]}
       />
 

@@ -33,7 +33,7 @@ export default function ComponentForm() {
     return (
       <Screen>
         <Body>This rig is no longer in your records.</Body>
-        <Button kind="quiet" label="Close" onPress={() => router.back()} />
+        <Button kind="quiet" icon="close" label="Close" onPress={() => router.back()} />
       </Screen>
     );
   }
@@ -95,20 +95,20 @@ export default function ComponentForm() {
   };
 
   return (
-    <Screen footer={<Button label={existing ? 'Save changes' : 'Add component'} onPress={save} disabled={saving} />}>
+    <Screen footer={<Button icon="save" label={existing ? 'Save' : 'Add component'} accessibilityLabel={existing ? 'Save changes' : undefined} onPress={save} disabled={saving} />}>
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
       <Body muted>{rig.name}</Body>
       <Choice label="Component type" options={COMPONENT_KINDS} labels={COMPONENT_LABELS} value={kind} onChange={pickKind} />
       <Field label="Name" value={name} onChangeText={setName} placeholder="e.g. Onboard 4 kW generator" maxLength={60} returnKeyType="done" />
-      <Body>Service every… (any or all — whichever comes first)</Body>
+      <Body>Service every… (whichever comes first)</Body>
       <Field label="Months" value={months} onChangeText={(t) => setMonths(t.replace(/[^0-9]/g, ''))} keyboardType="number-pad" placeholder="Optional" maxLength={3} />
       <Field label={`${UNIT_LABELS[rig.distanceUnit]}`} value={distance} onChangeText={setDistance} keyboardType="number-pad" placeholder="Optional, e.g. 5,000" maxLength={9} />
       <Field label="Hours" value={hours} onChangeText={setHours} keyboardType="number-pad" placeholder="Optional, e.g. 150" maxLength={7} help={INTERVAL_HELP} />
       <Choice label="Hours are counted on" options={HOUR_METERS} labels={HOUR_METER_LABELS} value={hourMeter} onChange={setHourMeter} />
       <Field label="Where this schedule comes from" value={manualRef} onChangeText={setManualRef} placeholder="e.g. Generator owner's manual p. 42" maxLength={120}
-        help="Your own reference, so you can find the source again. RigAtlas does not read or check manuals." />
+        help="Your own reference. RigAtlas does not check manuals." />
       <Field label="Notes" value={notes} onChangeText={setNotes} placeholder="Part numbers, filter sizes, torque specs from your manual…" multiline maxLength={500} />
-      {existing ? <Button kind="danger" label="Delete component and its history" onPress={remove} /> : null}
+      {existing ? <Button kind="danger" icon="delete" label="Delete component" accessibilityLabel="Delete component and its history" onPress={remove} /> : null}
     </Screen>
   );
 }

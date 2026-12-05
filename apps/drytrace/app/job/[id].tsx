@@ -147,7 +147,7 @@ export default function JobScreen() {
         <>
           <SectionLabel>Drying log</SectionLabel>
           <Body muted>Share the log with an adjuster or keep it for your files. Files are created only when you tap, and you choose where they go.</Body>
-          <Button kind="quiet" label="Share drying log (PDF)" disabled={busy} onPress={() => void run(async () => { await shareJobReport(job.id); return null; })} />
+          <Button kind="quiet" label="Share PDF" hint="Shares the drying log as a PDF" disabled={busy} onPress={() => void run(async () => { await shareJobReport(job.id); return null; })} />
           <Button kind="quiet" label="Share readings (CSV)" disabled={busy} onPress={() => void run(async () => `Exported ${await shareReadingsCSV(job.id)} readings.`)} />
           <Button kind="quiet" label="Share equipment (CSV)" disabled={busy} onPress={() => void run(async () => `Exported ${await shareEquipmentCSV(job.id)} units.`)} />
           <SectionLabel>{closed ? 'Reopen' : 'Finish'}</SectionLabel>

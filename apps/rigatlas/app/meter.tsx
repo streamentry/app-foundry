@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, StyleSheet, Text, View } from 'react-native';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { deleteReading, saveReading } from '../src/data/repository';
 import {
@@ -7,9 +7,9 @@ import {
   METER_LABELS, meterObservations, meterUnit, METERS, newId, parseWhole, type Meter,
 } from '../src/domain/rig';
 import { useRecords } from '../src/state/AppState';
-import { Banner, Body, Button, DateField, Field, Screen, SectionLabel } from '../src/ui/components';
+import { Banner, Body, Button, DateField, EmptyState, Field, IconButton, Screen, SectionLabel } from '../src/ui/components';
 import { hapticSuccess } from '../src/ui/haptics';
-import { fonts, MIN_TARGET, space, useAtlasTheme } from '../src/ui/theme';
+import { fonts, METER_ICON, MIN_TARGET, space, useAtlasTheme } from '../src/ui/theme';
 
 const HISTORY_LIMIT = 30;
 
@@ -29,7 +29,7 @@ export default function MeterLog() {
     return (
       <Screen>
         <Body>This meter is no longer in your records.</Body>
-        <Button kind="quiet" label="Close" onPress={() => router.back()} />
+        <Button kind="quiet" icon="close" label="Close" onPress={() => router.back()} />
       </Screen>
     );
   }
@@ -85,16 +85,16 @@ export default function MeterLog() {
   };
 
   return (
-    <Screen footer={<Button label="Save reading" onPress={save} disabled={saving} />}>
+    <Screen footer={<Button icon="save" label="Save reading" onPress={save} disabled={saving} />}>
       <Stack.Screen options={{ title: METER_LABELS[meter] }} />
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
       <Body muted>{`${rig.name} · now ${current ? `${formatWhole(current.value)} ${unit} (${current.date})` : 'no reading yet'}`}</Body>
       <DateField label="Date of reading" value={date} onChange={setDate} />
       <Field label={`Reading (${unit})`} value={value} onChangeText={setValue} keyboardType="number-pad" placeholder={current ? formatWhole(current.value) : 'e.g. 42,180'}
-        maxLength={11} autoFocus help="Whole numbers. Meters only count up — RigAtlas asks before saving a lower value." />
+        maxLength={11} autoFocus help="Whole numbers. RigAtlas asks before saving a lower value." />
 
       <SectionLabel>{`Recent · ${observations.length}`}</SectionLabel>
-      {recent.length === 0 ? <Body muted>No readings yet.</Body> : null}
+      {recent.length === 0 ? <EmptyState icon={METER_ICON[meter]} title="No readings yet." /> : null}
       {recent.map((o) => {
         const label = `${formatWhole(o.value)} ${unit} on ${o.date}`;
         return (
@@ -104,9 +104,7 @@ export default function MeterLog() {
               <Text style={[styles.meta, { color: p.muted }]}>{o.source === 'service' ? `${o.date} · from a service entry` : o.date}</Text>
             </View>
             {o.source === 'reading' ? (
-              <Pressable accessibilityRole="button" accessibilityLabel={`Delete reading ${label}`} onPress={() => remove(o.id, label)} style={styles.delete}>
-                <Text style={[styles.deleteText, { color: p.overdue }]}>Delete</Text>
-              </Pressable>
+              <IconButton icon="delete" tone="danger" label={`Delete reading ${label}`} onPress={() => remove(o.id, label)} />
             ) : null}
           </View>
         );
@@ -120,6 +118,4 @@ const styles = StyleSheet.create({
   rowBody: { flex: 1, paddingVertical: space.s },
   value: { fontFamily: fonts.mono, fontSize: 18, fontWeight: '700' },
   meta: { fontFamily: fonts.body, fontSize: 14 },
-  delete: { minHeight: MIN_TARGET, minWidth: MIN_TARGET, justifyContent: 'center', alignItems: 'center' },
-  deleteText: { fontFamily: fonts.body, fontSize: 15, fontWeight: '700' },
 });

@@ -36,7 +36,7 @@ export default function ItemScreen() {
   ].filter(Boolean).join(' / ');
 
   return (
-    <Screen footer={<Button label="Log maintenance for this item" onPress={() => router.push({ pathname: '/log-form', params: { itemId: item.id } })} />}>
+    <Screen footer={<Button label="Log maintenance" hint="Logs maintenance for this item" onPress={() => router.push({ pathname: '/log-form', params: { itemId: item.id } })} />}>
       <Stack.Screen options={{
         title: '',
         headerRight: () => (
@@ -81,7 +81,7 @@ export default function ItemScreen() {
           {history.slice(0, 10).map((e) => (
             <LogRow key={e.id} entry={e} items={items} onPress={() => router.push({ pathname: '/entry/[id]', params: { id: e.id } })} />
           ))}
-          {history.length > 10 ? <Button kind="quiet" label="Open the full logbook" onPress={() => router.push('/logbook')} /> : null}
+          {history.length > 10 ? <Button kind="quiet" label="Open logbook" hint="Opens the full logbook" onPress={() => router.push('/logbook')} /> : null}
         </View>
       )}
     </Screen>

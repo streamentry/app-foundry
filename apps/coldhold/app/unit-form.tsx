@@ -38,7 +38,7 @@ export default function UnitForm() {
       <Field label="Check every (hours)" value={f.hours} onChangeText={f.setHours} keyboardType="number-pad" maxLength={2}
         help="The unit shows DUE NOW once this many hours have passed since its last reading (1 to 24)." />
 
-      {existing ? <Button kind="danger" label="Delete unit and its readings" onPress={() => void f.remove()} /> : null}
+      {existing ? <Button kind="danger" label="Delete unit" hint="Also deletes its readings" onPress={() => void f.remove()} /> : null}
     </Screen>
   );
 }
