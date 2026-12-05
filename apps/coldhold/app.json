@@ -88,6 +88,9 @@
         "asyncRoutes": {
           "web": true
         }
+      },
+      "eas": {
+        "projectId": "cb4509dd-f496-44cb-81e1-ecde30866f00"
       }
     }
   }
