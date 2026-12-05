@@ -1,0 +1,48 @@
+{
+  "app": "",
+  "commit": "",
+  "version": "",
+  "checks": {
+    "automation": { "passed": false, "evidence": "" },
+    "designAndUsability": { "passed": false, "evidence": "" },
+    "privacyAndSecurity": { "passed": false, "evidence": "" },
+    "storeAndRecovery": { "passed": false, "evidence": "" },
+    "defectReview": { "passed": false, "evidence": "" }
+  },
+  "platforms": {
+    "ios": {
+      "appId": "",
+      "build": "",
+      "artifact": "",
+      "deviceQa": { "passed": false, "evidence": "" },
+      "performance": {
+        "evidence": "",
+        "metrics": {
+          "coldStartP90Ms": null,
+          "feedbackP95Ms": null,
+          "slowFramesPercent": null,
+          "peakMemoryMiB": null,
+          "downloadMiB": null
+        }
+      }
+    },
+    "android": {
+      "appId": "",
+      "build": "",
+      "artifact": "",
+      "deviceQa": { "passed": false, "evidence": "" },
+      "performance": {
+        "evidence": "",
+        "metrics": {
+          "coldStartP90Ms": null,
+          "feedbackP95Ms": null,
+          "slowFramesPercent": null,
+          "peakMemoryMiB": null,
+          "downloadMiB": null
+        }
+      }
+    }
+  },
+  "openDefects": null,
+  "approval": ""
+}

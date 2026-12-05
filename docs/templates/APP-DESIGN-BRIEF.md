@@ -1,12 +1,14 @@
 # [App name] — product-specific design brief
 
+Save this document as `DESIGN.md` at the app root. Mark design assumptions and sketch-stage decisions clearly.
+
 **Audience / accessibility needs:**
 
 **One job the first screen must accomplish:**
 
-**Competitor screenshot references / resemblance risks:**
+**Current alternative, point of improvement, and competitor screenshots:**
 
-**Why this visual personality fits the job:**
+**Design thesis and enduring principles:** What should still be recognizable in decades? Which details can evolve with the platform?
 
 **Distinct content hierarchy / primary action flow:**
 
@@ -16,18 +18,41 @@
 
 **Shape / spacing / density:**
 
-**Brand illustration, imagery and icon direction (original/licensed):**
+**Art direction, image roles, and sources:** Describe intended use, original or licensed references, any use of the Codex `imagegen` skill, and how to judge imagery in the app.
 
 **Motion and reduced-motion equivalent:**
 
-**Empty / completed / error / offline states:**
+**First run, empty, loading, success, offline, error and recovery states:**
 
 **Platform differences and native components:**
 
 **Localization / RTL / dynamic-type checks:**
 
-**Test with five target users: observable task, completion time, errors:**
+**Usability targets:** Define unaided task success, time, errors, and what improves on the current alternative. Observe five target users for a first release or a major workflow redesign.
 
 **Three design anti-patterns / explicit do-not-copy list:**
 
 **Date, owner and design-review evidence:**
+
+## Performance budgets
+
+Replace each `null` with the numeric limit for the platform before implementation. Describe why the limits suit the user. Specify the physical devices, dataset, and flows. Keep this heading and JSON field names for `npm run release:check`. See `docs/RELEASE.md` for the measurement protocol.
+
+```json
+{
+  "ios": {
+    "coldStartP90Ms": null,
+    "feedbackP95Ms": null,
+    "slowFramesPercent": null,
+    "peakMemoryMiB": null,
+    "downloadMiB": null
+  },
+  "android": {
+    "coldStartP90Ms": null,
+    "feedbackP95Ms": null,
+    "slowFramesPercent": null,
+    "peakMemoryMiB": null,
+    "downloadMiB": null
+  }
+}
+```

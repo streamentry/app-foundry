@@ -1,6 +1,6 @@
-# DESIGN — A coherent foundation, ten unmistakable identities
+# Design at App Foundry
 
-**Foundry is not a visual brand.** It is a quality contract. Every consumer app must have its own audience research, product architecture, visual grammar, icon, microcopy, and interaction model.
+Every app owns its design in `apps/<app>/DESIGN.md` or `apps/ideas/<app>/DESIGN.md`. It describes how the real user does the job, what makes the app recognizable, and which principles should endure as devices and conventions change.
 
 ## Shared foundation (non-negotiable)
 
@@ -23,14 +23,20 @@ Apple's recent Liquid Glass guidance distinguishes floating controls from brande
 
 ## New app design flow
 
-1. Validate a job and specific audience; fill in [APP-DESIGN-BRIEF.md](docs/templates/APP-DESIGN-BRIEF.md).
+1. Validate a job and audience. Copy the [app design brief template](docs/templates/APP-DESIGN-BRIEF.md) to the app's `DESIGN.md` and define how to tell if the workflow beats the user's current alternative.
 2. Pick or create a genuinely different visual direction; explain why its information architecture suits the target user.
 3. Define semantic light/dark colors, type, spacing, shape, content behavior, motion and **anti-patterns**.
-4. Run contrast/theme tests and on-device screen-reader, low-vision, smaller-phone and tablet QA.
-5. Check screenshots for resemblance to incumbents, not just local brand consistency.
-6. Measure successful task completion and comprehension before polishing decoration.
+4. Prototype the full primary task and its recovery paths. Observe target users completing the task without coaching and measure success, time, and errors against the app's targets.
+5. Compare screenshots to the closest alternatives and sibling apps. Inspect typography, spacing, alignment, copy, and visuals in the actual app at real device sizes.
+6. Complete the [design quality gate](docs/design/QUALITY-GATE.md), including contrast, screen readers, large text, and every supported theme and layout. Verify [performance and release evidence](docs/RELEASE.md) on the signed candidate.
 
 **Stop condition:** if two apps can swap palettes and still look or behave nearly identical, redesign before release.
+
+## Original art and imagery
+
+Define what the art should help the user see, understand, or feel and where it belongs in the app. Use the Codex `imagegen` skill with the built-in image tool for original raster illustrations, photography, textures, and visual studies when they serve that purpose. Use native controls and live text for the interface. Use vectors for simple geometry or to extend an existing vector system.
+
+Review selected art in the running app. Check the smallest display size, crop, dark mode, contrast, unwanted text, and resemblance to protected brands or other apps. Record sources and usage rights for references and assets. Export only the sizes needed, compress them, and measure their effect on startup, memory, and download size. Store screenshots and QA captures come from the actual candidate.
 
 
 ## Idea Lab is not a consumer design system
@@ -38,7 +44,7 @@ Apple's recent Liquid Glass guidance distinguishes floating controls from brande
 The 100 new `apps/ideas/*` packages currently use a **shared research UX renderer** with category-based color tokens and workflow-specific composition. This enables real user testing of a specific job; it does **not** meet the standard of distinct production brands for each app.
 
 Before promoting an idea to a consumer release:
-1. Write a bespoke design brief using `docs/templates/APP-DESIGN-BRIEF.md`.
+1. Write the app's `DESIGN.md` using `docs/templates/APP-DESIGN-BRIEF.md`.
 2. Replace the generic renderer with a first-screen experience optimized for its specific user task.
 3. Validate novelty against competing screenshots and App Store Guideline 4.3.
 4. Verify accessibility, dark mode, platform conventions, user delight and the full data lifecycle on real devices.
