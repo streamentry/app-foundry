@@ -8,6 +8,8 @@ Identify the user, their job, demand, current alternative, switching reason, dis
 
 Use `docs/templates/APP-DESIGN-BRIEF.md` to write the app's own `DESIGN.md`. Set design principles, the main task and recovery paths, UX acceptance criteria, and numeric performance budgets. Observe people doing the job and look for a measurable advantage over their current workflow.
 
+Copy [the QA checklist master](../QA-checklist-master.md) to the app root as `QA-checklist.md` before building it. Keep the master rubric and case IDs and add app-specific cases for risky paths and supported devices. Refresh the checklist before building updates.
+
 ## 2. Implement (scoped agent)
 
 Use a branch and acceptance tests. Use `packages/design-system` for semantic contracts and app-local screens for the product's identity. Keep pure logic testable separately from UI. Minimize work on startup and keep large lists, data operations, and assets within the app's budgets. Get authorization before adding tracking or changing permissions.
@@ -22,7 +24,7 @@ Run static checks, domain and contrast tests, and per-platform JS bundles. Verif
 
 ## 5. Release (explicit human authorization)
 
-Follow [the app release checklist](RELEASE.md). A candidate with a known defect, a failed check, or missing evidence stays blocked. Verify the fix on the new candidate. Run `npm run release:check` with the app path and its evidence record and obtain explicit human authorization for the builds being submitted.
+Follow [the app release checklist](RELEASE.md). Complete the app's QA checklist on the signed builds and require a score strictly above 9/10 in each rubric. A candidate with a known defect, a failed check, or missing evidence stays blocked. Verify the fix on the new candidate. Run `npm run release:check` with the app path and its evidence record and obtain explicit human authorization for the builds being submitted.
 
 ## 6. Feedback and kill criteria
 

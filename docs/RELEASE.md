@@ -1,6 +1,16 @@
 # App release checklist
 
-Use this gate for each first release and update. Any known defect blocks release, including a visual, copy, or interaction defect. Failed checks, unexplained warnings in the candidate, untested supported paths, and missing evidence also block release. Fix the issue or remove the affected feature and update the store claims, then verify the new candidate. Record which checks genuinely do not apply and why.
+Use this gate for each first release and update. Each rubric in the app's QA checklist must score strictly above 9/10. A score of 9 fails. Any known defect blocks release, including a visual, copy, or interaction defect. Failed checks, unexplained warnings in the candidate, untested supported paths, and missing evidence also block release. Fix the issue or remove the affected feature and update the store claims, then verify the new candidate. Record which conditional checks genuinely do not apply and why.
+
+## Set up the app checklist
+
+Before building the app, copy [the QA checklist master](../QA-checklist-master.md) into the app as `QA-checklist.md`. For an existing app, refresh the copy against the master and keep its app-specific checks. Commit the checklist with the source. Keep `QA.md` or test reports as supporting evidence where applicable.
+
+```sh
+cp -n QA-checklist-master.md apps/acrefolio/QA-checklist.md
+```
+
+For each release candidate, copy the committed app checklist to the evidence folder outside the source checkout. Record the actual build references and complete every case. Link observed results for each rubric, have an independent reviewer verify the results and scores, and fix every check that falls short. Keep the completed Markdown beside the release evidence JSON and set `qaChecklist` in the JSON to its file path relative to the JSON, for example `QA-checklist.md`.
 
 ## Prepare the candidate
 
@@ -10,7 +20,7 @@ Use this gate for each first release and update. Any known defect blocks release
 - [ ] On physical devices for each supported OS, test the main workflow, clean install, update from the current release if one exists, offline behavior, restart, and recovery. Exercise SQLite persistence, permissions, notifications, import, restore, export, deletion, and purchases where offered. Use representative hardware, including the slow end of support, and record device models, OS versions, expected outcomes, observed outcomes, and evidence.
 - [ ] Measure and pass every performance budget. Compare like for like against the previous release where available. Diagnose and fix regressions before asking for approval.
 - [ ] Review security, privacy, data recovery, bundle and package IDs, signing, release permissions, billing where offered, and current store policy and disclosures. Verify metadata, screenshots, supported languages, support, and age rating. Store copy and captures must match the candidate. Document the owner and recovery plan, including what to do if reverting the app would conflict with a data migration.
-- [ ] Have an independent reviewer check the evidence and sweep defects. Close or retest every finding and record zero open defects for the candidate. Obtain explicit human authorization for publication of the exact build numbers.
+- [ ] Have an independent reviewer check the completed QA checklist, evidence, and scores. Require strictly above 9/10 for every rubric. Close and retest every finding and record zero open defects for the candidate. Obtain explicit human authorization for publication of the exact build numbers.
 
 ## Measure performance on the signed build
 
@@ -34,4 +44,4 @@ Start with [the release evidence template](templates/RELEASE-EVIDENCE.json). Fil
 npm run release:check -- apps/acrefolio /path/to/completed-release-evidence.json
 ```
 
-Run the preflight at the candidate commit from a clean checkout. It checks for the app brief, matching source and app identity, build and evidence references, passing check records, measured values within their limits, and an empty open defects list. Reviewers must inspect the linked material and verify that it matches the budgets and builds. After any change to the candidate, verify the new commit and artifacts. Upload only the artifacts that received explicit human authorization under `AGENTS.md`.
+Run the preflight at the candidate commit from a clean checkout. It checks for the app brief, committed app QA checklist, completed cases, scores above 9 in every rubric, matching source and build references, measured values within their limits, and an empty open defects list. Reviewers must inspect the linked material and verify the judgments and measurements. After any change to the candidate, verify the new commit and artifacts. Upload only the artifacts that received explicit human authorization under `AGENTS.md`.

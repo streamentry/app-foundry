@@ -2,6 +2,7 @@
   "app": "",
   "commit": "",
   "version": "",
+  "qaChecklist": "",
   "checks": {
     "automation": { "passed": false, "evidence": "" },
     "designAndUsability": { "passed": false, "evidence": "" },
