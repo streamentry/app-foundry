@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>LiftSheet adaptive foreground</title>
+  <g fill="none" stroke="#FFFFFF" stroke-width="28" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M256 468 V424 Q256 396 290 388 L376 366 L440 294 Q452 280 474 280 H584 Q606 280 620 294 L676 364 L740 384 Q772 392 772 424 V468 Z"/>
+    <path d="M404 366 H640" stroke-width="20"/>
+    <circle cx="350" cy="468" r="46" fill="#12161C"/>
+    <circle cx="674" cy="468" r="46" fill="#12161C"/>
+  </g>
+  <g fill="#F0C070">
+    <rect x="236" y="800" width="560" height="44" rx="12"/>
+    <rect x="252" y="574" width="60" height="230" rx="10"/>
+    <rect x="252" y="574" width="520" height="40" rx="10"/>
+    <rect x="352" y="548" width="64" height="32" rx="8"/>
+    <rect x="608" y="548" width="64" height="32" rx="8"/>
+    <path d="M296 790 L470 614 L520 614 L330 804 Z"/>
+  </g>
+</svg>

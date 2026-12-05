@@ -42,6 +42,8 @@ export const ICONS = {
   sort: { ios: 'arrow.up.arrow.down', android: 'swap_vert' },
   attach: { ios: 'paperclip', android: 'attach_file' },
   camera: { ios: 'camera', android: 'photo_camera' },
+  message: { ios: 'message', android: 'sms' },
+  call: { ios: 'phone', android: 'call' },
 
   // Navigation and disclosure
   chevronRight: { ios: 'chevron.right', android: 'chevron_right' },
@@ -127,6 +129,14 @@ export const ICONS = {
   refuse: { ios: 'hand.raised', android: 'block' },
   void: { ios: 'circle.slash', android: 'do_not_disturb_on' },
   coins: { ios: 'centsign.circle', android: 'toll' },
+  // Rooms (BidWalk pictograms)
+  door: { ios: 'door.left.hand.closed', android: 'door_front' },
+  bed: { ios: 'bed.double', android: 'bed' },
+  bathtub: { ios: 'bathtub', android: 'bathtub' },
+  sofa: { ios: 'sofa', android: 'weekend' },
+  fridge: { ios: 'refrigerator', android: 'kitchen' },
+  tree: { ios: 'tree', android: 'park' },
+  stairs: { ios: 'stairs', android: 'stairs' },
 } as const satisfies Record<string, PlatformSymbol>;
 
 export type IconName = keyof typeof ICONS;

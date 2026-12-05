@@ -1,0 +1,54 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="CabQuote privacy"
+  description="How CabQuote stores customer, quote, invoice and payment records."
+  path="/cabquote/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Privacy · CabQuote</p>
+    <h1>Your quotes and customers stay on your phone.</h1>
+    <p class="updated-line">Effective 5 December 2026</p>
+
+    {!supportEmail && (
+      <aside class="draft-notice" aria-label="Publication status">
+        <strong>Pre-release notice</strong>
+        <p>The privacy contact is not set yet. This page is not ready to serve as the store privacy policy.</p>
+      </aside>
+    )}
+
+    <div class="prose-block">
+      <h2>What the app stores</h2>
+      <p>
+        Your business name, phone, address, invoice prefix and terms; customer names, phone numbers, email addresses and
+        addresses that you enter; your price book; quotes with their lines, job addresses, notes, acceptance records (name,
+        date, method, note) and void reasons; invoices; deposits and payments you record with their amounts, dates, methods
+        and notes; and a visit timer start time while a timer is running. These are kept in a local database on your device.
+        CabQuote makes no network requests and has no account, cloud sync, advertising, analytics or tracking, and Tini Apps
+        does not receive your records.
+      </p>
+
+      <h2>Purchases</h2>
+      <p>CabQuote is free. It has no purchases and no payment collection. Deposits and payments are records you type in.</p>
+
+      <h2>Sharing, export, backup and deletion</h2>
+      <p>
+        PDFs, CSV exports, backups and text messages are created only when you ask. PDFs and files go to the system share sheet,
+        and a text opens your messages app with a summary; the destination you choose may keep its own copy. Restoring a backup
+        replaces your current records after you confirm. Settings → Delete all removes everything from the app after two
+        confirmations. Deleting the app removes its data unless your operating system keeps it in a device backup.
+      </p>
+
+      <h2>Children</h2>
+      <p>CabQuote is not directed to children and does not knowingly collect information from them.</p>
+
+      <h2>Contact</h2>
+      {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </div>
+  </article>
+</SiteLayout>

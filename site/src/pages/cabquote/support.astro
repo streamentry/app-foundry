@@ -1,0 +1,57 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="CabQuote support"
+  description="Answers about quotes, deposits, invoices, numbers, the visit timer, export and backups in CabQuote."
+  path="/cabquote/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Support · CabQuote</p>
+    <h1>Help with CabQuote</h1>
+
+    <div class="faq-list">
+      <section>
+        <h2>How is a line total worked out?</h2>
+        <p>Quantity times unit price, rounded to the nearest cent (half a cent rounds up), once per line. The subtotal is the sum of those rounded lines. Each line shows its working.</p>
+      </section>
+      <section>
+        <h2>How does tax work?</h2>
+        <p>Tax is off by default and there are no built-in rates. If you turn it on, you enter the rate and CabQuote applies it once to the subtotal after any discount.</p>
+      </section>
+      <section>
+        <h2>Why can I not edit a sent or accepted quote?</h2>
+        <p>Once a quote is sent it is locked, so what the customer received stays what you have on record. Use Copy quote to start a new draft with the same lines.</p>
+      </section>
+      <section>
+        <h2>What does Record acceptance do?</h2>
+        <p>It saves who accepted, the date, how, and a note. It is a record of what the customer told you, not an electronic signature.</p>
+      </section>
+      <section>
+        <h2>Does CabQuote take payments?</h2>
+        <p>No. Record deposit and Record payment save amounts you received yourself, such as cash or a check. The app never moves money.</p>
+      </section>
+      <section>
+        <h2>Why is a quote or invoice number missing?</h2>
+        <p>Numbers are never reused. If you delete a draft, its number is skipped and listed under Settings → Numbers. A void quote or invoice keeps its number and shows the reason.</p>
+      </section>
+      <section>
+        <h2>How does the visit timer work?</h2>
+        <p>Start visit saves the start time, so it keeps counting if you close the app. Stop visit asks you to confirm the minutes and your hourly rate before a labor line is added. It does not track you in the background.</p>
+      </section>
+      <section>
+        <h2>How do I move to a new phone?</h2>
+        <p>Use Settings → Save backup, keep the file somewhere you trust, then Settings → Restore backup on the new phone. Restoring replaces the records already on that phone after you confirm.</p>
+      </section>
+    </div>
+
+    <section class="contact-block">
+      <h2>Need something else?</h2>
+      {supportEmail ? <p>Email <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </section>
+  </article>
+</SiteLayout>

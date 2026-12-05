@@ -1,0 +1,57 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="BidWalk privacy"
+  description="How BidWalk stores bids, client details and selections."
+  path="/bidwalk/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Privacy · BidWalk</p>
+    <h1>Your bids stay on your phone.</h1>
+    <p class="updated-line">Effective 5 December 2026</p>
+
+    {!supportEmail && (
+      <aside class="draft-notice" aria-label="Publication status">
+        <strong>Pre-release notice</strong>
+        <p>The privacy contact is not set yet. This page is not ready to serve as the store privacy policy.</p>
+      </aside>
+    )}
+
+    <div class="prose-block">
+      <h2>What the app stores</h2>
+      <p>
+        Bids (title, client name, address, currency, markup, contingency and tax rates, and notes); rooms and their line
+        items (description, category, quantity, unit and cost); allowances and the client's selections (chosen item, actual
+        price and date); acceptance, decline and void records (the name of the person who accepted, date, method and note);
+        the numbers of deleted drafts so they are never reused; and the business name, contact details and default rates you
+        choose to put in Settings. These are kept in a local database on your device. BidWalk has no account, cloud sync,
+        advertising, analytics or tracking, makes no network requests, and Tini Apps does not receive your records.
+      </p>
+
+      <h2>Purchases</h2>
+      <p>BidWalk is free. It has no purchases, no subscriptions and no payment details.</p>
+
+      <h2>PDFs, CSV export and backup</h2>
+      <p>
+        PDF bids and selections sheets, CSV files and backup files are created only when you ask, and passed to the system
+        share sheet. The destination you choose, or the person you send them to, may keep their own copy. Restoring a
+        backup replaces your current records after you confirm. Settings → Delete all removes everything from the app after
+        two confirmations. Deleting the app removes its data unless your operating system keeps it in a device backup.
+      </p>
+
+      <h2>Notifications and permissions</h2>
+      <p>BidWalk does not send notifications and asks for no device permissions.</p>
+
+      <h2>Children</h2>
+      <p>BidWalk is not directed to children and does not knowingly collect information from them.</p>
+
+      <h2>Contact</h2>
+      {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </div>
+  </article>
+</SiteLayout>

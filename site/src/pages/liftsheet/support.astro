@@ -1,0 +1,53 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="LiftSheet support"
+  description="Answers about grades, estimate arithmetic, decision records, inspection numbers, PDFs and backups in LiftSheet."
+  path="/liftsheet/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Support · LiftSheet</p>
+    <h1>Help with LiftSheet</h1>
+
+    <div class="faq-list">
+      <section>
+        <h2>Does LiftSheet grade the car for me?</h2>
+        <p>No. Every system starts as not graded and only changes when you tap OK, Watch or Fix. The grades are your own observations.</p>
+      </section>
+      <section>
+        <h2>How are line totals and tax worked out?</h2>
+        <p>Labor is minutes times your hourly rate divided by 60. A part is quantity times unit cost, plus your markup. A fee or sublet line is quantity times amount. Each line is rounded half up to the cent once. Tax is worked out once on each subtotal and rounded half up.</p>
+      </section>
+      <section>
+        <h2>Why can't I price a system graded OK?</h2>
+        <p>Estimate lines go on Watch or Fix systems. To grade a priced system OK, remove its lines first. General lines, such as a shop fee, can be added from the estimate screen.</p>
+      </section>
+      <section>
+        <h2>What does a decision record do?</h2>
+        <p>It notes who answered, when and how, for one line. It is not an electronic signature and has no legal effect of its own. A decided line is locked; reopen it, with confirmation, to change it.</p>
+      </section>
+      <section>
+        <h2>Why does my VIN show a warning?</h2>
+        <p>A 17-character VIN is checked against the published North American check digit. A mismatch only asks you to verify the VIN. The check does not apply to vehicles made for other regions, and the warning never stops you saving.</p>
+      </section>
+      <section>
+        <h2>Why is a number missing from the list?</h2>
+        <p>Inspection numbers are never reused. A deleted inspection keeps its number as a skipped number, and the home screen lists them.</p>
+      </section>
+      <section>
+        <h2>How do I move to a new phone?</h2>
+        <p>Use Settings → Back up, keep the file somewhere you trust, then Settings → Restore on the new phone. Restoring replaces the records already on that phone after you confirm.</p>
+      </section>
+    </div>
+
+    <section class="contact-block">
+      <h2>Need something else?</h2>
+      {supportEmail ? <p>Email <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </section>
+  </article>
+</SiteLayout>

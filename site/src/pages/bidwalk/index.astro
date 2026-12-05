@@ -1,0 +1,54 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="BidWalk: Remodel Estimates"
+  description="Room-by-room remodel bids with client selections tracked against allowances, kept on your phone."
+  path="/bidwalk/"
+>
+  <article class="page-width document-page product-page">
+    <p class="eyebrow">Tini Apps product</p>
+    <h1>BidWalk</h1>
+    <p class="page-intro">
+      An estimate for small remodelers, built by walking the house. Price each room line by line, track what the client
+      picks against each allowance, and share the bid as a PDF, on your phone, with no account.
+    </p>
+
+    <div class="product-facts">
+      <section>
+        <h2>A card for every room</h2>
+        <p>Rooms sit in walk order with their own subtotal and a gauge of how much of the room's allowances is used.</p>
+      </section>
+      <section>
+        <h2>Allowances in plain numbers</h2>
+        <p>Record the client's choice and its actual price. The app says in words whether it is within the allowance or over by how much.</p>
+      </section>
+      <section>
+        <h2>Totals you can check</h2>
+        <p>Every figure is worked out in whole cents from your own markup, contingency and tax rates. Tap one to see its formula.</p>
+      </section>
+    </div>
+
+    <section class="prose-block">
+      <h2>Free</h2>
+      <p>
+        BidWalk is free, with no purchases, no account and no advertising. Share the bid or a selections sheet as a PDF,
+        export a CSV, or back up and restore your records.
+      </p>
+      <h2>What it does not do</h2>
+      <p>
+        BidWalk is a record keeper. It adds up what you enter. An acceptance record notes who agreed, when and how; it is
+        not an electronic signature and has no legal effect of its own. It does not give legal, tax or licensing advice, it
+        includes no cost data, and it does not sync between devices.
+      </p>
+    </section>
+
+    <div class="page-links">
+      <a class="button button-primary" href="/bidwalk/privacy/">Privacy and data</a>
+      <a class="text-link" href="/bidwalk/support/">Get help</a>
+    </div>
+  </article>
+</SiteLayout>
