@@ -8,6 +8,7 @@ import {
 } from '../src/domain/certs';
 import { PRO_PLAN, usePro, useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, DateField, Field, Screen, SectionLabel } from '../src/ui/components';
+import { hapticSuccess } from '../src/ui/haptics';
 
 export default function CertForm() {
   const { id } = useLocalSearchParams<{ id?: string }>();
@@ -49,6 +50,7 @@ export default function CertForm() {
         id: current?.id ?? newId('cyc'), certId, start, end, requiredQuarters: parseCredits(required), closedOn: null,
       });
       await saveCertification(cert, cycle);
+      hapticSuccess();
       await refresh();
       router.back();
     } catch (e: unknown) {

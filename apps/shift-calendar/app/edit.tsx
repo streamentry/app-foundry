@@ -14,6 +14,7 @@ import { syncReminders } from '../src/services/reminders';
 import { fullDate, readableError } from '../src/utils/presentation';
 import { useSignalTheme } from '../src/ui/theme';
 import { Action, PageHeader, styles } from '../src/ui/components';
+import { hapticSelection, hapticSuccess } from '../src/ui/haptics';
 
 function selectedDate(raw: string | undefined): string {
   if (raw) {
@@ -61,6 +62,7 @@ export default function EditShiftScreen() {
   }, [date]);
 
   function chooseKind(next: ShiftKind): void {
+    if (next !== kind) hapticSelection();
     setKind(next);
     if (next !== 'off') {
       setStart(DEFAULT_TIMES[next].start);
@@ -84,6 +86,7 @@ export default function EditShiftScreen() {
     try {
       const shift = makeShift(date, kind, start, end, note);
       await upsertShift(shift);
+      hapticSuccess();
       await updateReminders();
       router.back();
     } catch (failure) {

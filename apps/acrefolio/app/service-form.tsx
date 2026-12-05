@@ -5,6 +5,7 @@ import { deleteEntry, saveEntry } from '../src/data/repository';
 import { dateKey, formatMoney, makeEntry, newId, parseMoney, WORK_KINDS, WORK_LABELS, type WorkKind } from '../src/domain/property';
 import { useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, Choice, DateField, Field, Screen } from '../src/ui/components';
+import { hapticSuccess } from '../src/ui/haptics';
 
 export default function ServiceForm() {
   const { systemId, id } = useLocalSearchParams<{ systemId: string; id?: string }>();
@@ -38,6 +39,7 @@ export default function ServiceForm() {
         id: existing?.id ?? newId('svc'), systemId: system.id, date, work, contractor, costMinor: parseMoney(cost), note,
       });
       await saveEntry(entry);
+      hapticSuccess();
       await refresh();
       router.back();
     } catch (e: unknown) {

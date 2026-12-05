@@ -10,6 +10,7 @@ import { syncReminders } from '../src/services/reminders';
 import { fullDate, readableError } from '../src/utils/presentation';
 import { useSignalTheme } from '../src/ui/theme';
 import { Action, PageHeader, styles } from '../src/ui/components';
+import { hapticSelection, hapticSuccess } from '../src/ui/haptics';
 
 function safeDate(value?: string): string {
   if (value) { try { assertDateKey(value); return value; } catch { /* use today */ } }
@@ -61,6 +62,7 @@ export default function RotationScreen() {
     setError(null);
     try {
       const count = await insertRotation(plan.additions);
+      hapticSuccess();
       try {
         if (await remindersEnabled()) await syncReminders(await listShifts());
       } catch {
@@ -101,7 +103,10 @@ export default function RotationScreen() {
                   key={rotation.id}
                   accessibilityRole="radio"
                   accessibilityState={{ selected: active }}
-                  onPress={() => setRotationId(rotation.id)}
+                  onPress={() => {
+                    if (!active) hapticSelection();
+                    setRotationId(rotation.id);
+                  }}
                   style={{ padding: 16, gap: 8, minHeight: 78, borderRadius: 9, borderWidth: active ? 2 : 1,
                     borderColor: active ? p.accent : p.border, backgroundColor: active ? p.tint : p.surface }}
                 >
@@ -117,7 +122,10 @@ export default function RotationScreen() {
             <View style={{ flexDirection: 'row', gap: 10 }}>
               {[28, 56, 84].map((length) => (
                 <Pressable key={length} accessibilityRole="radio" accessibilityState={{ selected: days === length }}
-                  onPress={() => setDays(length)}
+                  onPress={() => {
+                    if (days !== length) hapticSelection();
+                    setDays(length);
+                  }}
                   style={{ flex: 1, minHeight: 48, justifyContent: 'center', alignItems: 'center', borderRadius: 9,
                     backgroundColor: days === length ? p.accent : p.surface, borderWidth: 1, borderColor: days === length ? p.accent : p.border }}>
                   <Text style={{ fontWeight: '800', fontSize: 15, color: days === length ? p.onAccent : p.ink }}>{length} days</Text>

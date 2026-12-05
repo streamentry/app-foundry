@@ -7,6 +7,7 @@ import {
 } from '../src/domain';
 import { errorText, useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, Choice, Field, Screen } from '../src/ui/components';
+import { hapticSuccess } from '../src/ui/haptics';
 import { confirmDestructive } from '../src/ui/prompts';
 
 function wholeOrNull(text: string, max: number, label: string): number | null {
@@ -50,6 +51,7 @@ export default function ServiceItemForm() {
         intervalHours: wholeOrNull(hours, MAX_INTERVAL_HOURS, 'Engine hours'),
       });
       await saveServiceItem(item);
+      hapticSuccess();
       await refresh();
       router.back();
     } catch (e: unknown) {

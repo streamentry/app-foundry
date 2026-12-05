@@ -9,6 +9,7 @@ import {
 } from '../src/domain/roster';
 import { useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, Choice, DateField, Field, Screen } from '../src/ui/components';
+import { hapticSuccess } from '../src/ui/haptics';
 
 function isKind(value: string | undefined): value is EventKind {
   return value !== undefined && (EVENT_KINDS as readonly string[]).includes(value);
@@ -64,6 +65,7 @@ export default function EventForm() {
     try {
       setSaving(true);
       await saveEvent(build());
+      hapticSuccess();
       await refresh();
       router.back();
     } catch (e: unknown) {

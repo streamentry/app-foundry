@@ -6,6 +6,7 @@ import { deleteAnimal, saveAnimal } from '../src/data/repository';
 import { makeAnimal, MAX_INTERVAL_DAYS, MAX_NAME, MAX_TEXT, newId, SEX_LABELS, SEXES, type Sex } from '../src/domain/roster';
 import { PRO_PLAN, usePro, useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, Choice, DateField, Field, Screen } from '../src/ui/components';
+import { hapticSuccess } from '../src/ui/haptics';
 
 export default function AnimalForm() {
   const { id } = useLocalSearchParams<{ id?: string }>();
@@ -41,6 +42,7 @@ export default function AnimalForm() {
         id: existing?.id ?? newId('ani'), name, species, morph, sex, sinceDate, enclosure, feedIntervalDays: days, notes,
       });
       await saveAnimal(animal);
+      hapticSuccess();
       await refresh();
       router.back();
     } catch (e: unknown) {

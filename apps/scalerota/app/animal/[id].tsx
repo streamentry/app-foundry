@@ -5,7 +5,7 @@ import {
   describeEvent, describeNextFeed, describeSinceMeal, describeTrend, EVENT_LABELS, SEX_LABELS, sortEvents,
 } from '../../src/domain/roster';
 import { useRecords } from '../../src/state/AppState';
-import { Body, Button, FeedTag, LabelStrip, LampHeader, Screen, SectionLabel } from '../../src/ui/components';
+import { Body, Button, FeedTag, LabelStrip, LampHeader, ListScreen, Screen, SectionLabel } from '../../src/ui/components';
 import { feedColor, fonts, MIN_TARGET, space, useScaleTheme } from '../../src/ui/theme';
 
 function Stat({ title, children }: { title: string; children: ReactNode }) {
@@ -42,8 +42,8 @@ export default function AnimalDetail() {
     ? `Every ${animal.feedIntervalDays} day${animal.feedIntervalDays === 1 ? '' : 's'} after the last feeding entry (your setting)`
     : 'Set an interval on this animal to see feeding days';
 
-  return (
-    <Screen footer={<Button label="Log an entry" onPress={() => router.push({ pathname: '/event-form', params: { animalId: animal.id } })} />}>
+  const header = (
+    <>
       <Stack.Screen options={{
         title: animal.name,
         headerRight: () => (
@@ -92,9 +92,17 @@ export default function AnimalDetail() {
 
       <SectionLabel>{`Care log · ${history.length}`}</SectionLabel>
       {history.length === 0 ? <Body muted>Nothing logged yet. Use the roster tile or Log an entry below.</Body> : null}
-      {history.map((e) => (
+    </>
+  );
+
+  return (
+    <ListScreen
+      header={header}
+      data={history}
+      keyExtractor={(e) => e.id}
+      footer={<Button label="Log an entry" onPress={() => router.push({ pathname: '/event-form', params: { animalId: animal.id } })} />}
+      renderItem={(e) => (
         <Pressable
-          key={e.id}
           accessibilityRole="button"
           accessibilityLabel={`${EVENT_LABELS[e.kind]} on ${e.date}: ${describeEvent(e)}${e.note ? `. ${e.note}` : ''}`}
           accessibilityHint="Edit this entry"
@@ -108,8 +116,8 @@ export default function AnimalDetail() {
           {e.kind !== 'note' ? <Text style={[styles.entryText, { color: p.ink }]}>{describeEvent(e)}</Text> : null}
           {e.note ? <Text style={[styles.entryNote, { color: e.kind === 'note' ? p.ink : p.muted }]}>{e.note}</Text> : null}
         </Pressable>
-      ))}
-    </Screen>
+      )}
+    />
   );
 }
 

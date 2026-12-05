@@ -5,6 +5,7 @@ import { deleteReading, saveReading } from '../src/data/repository';
 import { formatHours, isAfter, makeReading, meterPoints, newId, parseHours } from '../src/domain';
 import { errorText, useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, DateField, Field, Screen, SectionLabel } from '../src/ui/components';
+import { hapticSuccess } from '../src/ui/haptics';
 import { confirmDestructive, decideMeter } from '../src/ui/prompts';
 import { MIN_TARGET, soundingText, space, useChartTheme } from '../src/ui/theme';
 
@@ -44,6 +45,7 @@ export default function ReadingForm() {
       const decision = await decideMeter(points, { id: readingId, date, tenths }, 'reading', existing?.meterReset ?? false);
       if (decision === 'cancel') return;
       await saveReading(makeReading({ id: readingId, vesselId: vessel.id, date, tenths, meterReset: decision === 'save-reset' }));
+      hapticSuccess();
       await refresh();
       router.back();
     } catch (e: unknown) {

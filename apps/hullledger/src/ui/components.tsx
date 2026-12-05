@@ -1,11 +1,58 @@
 import { useState, type ReactNode } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
 import DateTimePicker, { type DateTimePickerEvent } from '@react-native-community/datetimepicker';
+import { FlashList } from '@shopify/flash-list';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { dateKey, fromDateKey } from '../domain';
+import { hapticSelection } from './haptics';
 import { fonts, MIN_TARGET, soundingText, space, useChartTheme } from './theme';
 
 export const CONTENT_MAX_WIDTH = 720;
+
+function ScreenFooter({ footer }: { footer: ReactNode }) {
+  const { p } = useChartTheme();
+  const insets = useSafeAreaInsets();
+  return (
+    <View style={[styles.footer, { paddingBottom: insets.bottom + space.m, backgroundColor: p.canvas, borderTopColor: p.ink }]}>
+      <View style={styles.column}>{footer}</View>
+    </View>
+  );
+}
+
+export interface ListScreenProps<T> {
+  /** Content above the list: header, summary boxes, section label. */
+  header: ReactNode;
+  data: readonly T[];
+  keyExtractor: (item: T) => string;
+  renderItem: (item: T, index: number) => ReactNode;
+  /** Content after the last row (totals, notes). */
+  after?: ReactNode;
+  footer?: ReactNode;
+}
+
+/**
+ * Same page chrome as Screen, but rows are recycled by FlashList so long, unbounded
+ * histories stay smooth. Use it for lists that grow with use; keep Screen for short pages.
+ */
+export function ListScreen<T>({ header, data, keyExtractor, renderItem, after, footer }: ListScreenProps<T>) {
+  const { p } = useChartTheme();
+  const insets = useSafeAreaInsets();
+  return (
+    <View style={{ flex: 1, backgroundColor: p.canvas }}>
+      <FlashList
+        data={data}
+        keyExtractor={keyExtractor}
+        renderItem={({ item, index }) => <View style={styles.column}>{renderItem(item, index)}</View>}
+        ListHeaderComponent={<View style={styles.column}>{header}</View>}
+        ListFooterComponent={after ? <View style={styles.column}>{after}</View> : null}
+        contentInsetAdjustmentBehavior="automatic"
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={{ ...styles.scroll, paddingBottom: (footer ? 124 : 40) + insets.bottom }}
+      />
+      {footer ? <ScreenFooter footer={footer} /> : null}
+    </View>
+  );
+}
 
 export function Screen({ children, footer }: { children: ReactNode; footer?: ReactNode }) {
   const { p } = useChartTheme();
@@ -19,11 +66,7 @@ export function Screen({ children, footer }: { children: ReactNode; footer?: Rea
       >
         <View style={styles.column}>{children}</View>
       </ScrollView>
-      {footer ? (
-        <View style={[styles.footer, { paddingBottom: insets.bottom + space.m, backgroundColor: p.canvas, borderTopColor: p.ink }]}>
-          <View style={styles.column}>{footer}</View>
-        </View>
-      ) : null}
+      {footer ? <ScreenFooter footer={footer} /> : null}
     </View>
   );
 }
@@ -113,7 +156,10 @@ export function Choice<T extends string>({ label, options, value, onChange, labe
               key={o}
               accessibilityRole="radio"
               accessibilityState={{ checked: on }}
-              onPress={() => onChange(o)}
+              onPress={() => {
+                if (!on) hapticSelection();
+                onChange(o);
+              }}
               style={[styles.chip, { borderColor: on ? p.accent : p.rule, backgroundColor: on ? p.accent : p.paper }]}
             >
               <Text style={[styles.chipText, { color: on ? p.onAccent : p.ink }]}>{labels[o]}</Text>

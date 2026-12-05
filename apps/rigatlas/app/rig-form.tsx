@@ -7,6 +7,7 @@ import { DISTANCE_UNITS, makeRig, newId, RIG_KINDS, RIG_LABELS, UNIT_LABELS, typ
 import { canChangeDistanceUnit } from '../src/domain/records';
 import { PRO_PLAN, usePro, useRecords } from '../src/state/AppState';
 import { Banner, Button, Choice, Field, Screen } from '../src/ui/components';
+import { hapticSuccess } from '../src/ui/haptics';
 
 export default function RigForm() {
   const { id } = useLocalSearchParams<{ id?: string }>();
@@ -37,6 +38,7 @@ export default function RigForm() {
       setSaving(true);
       const rig = makeRig({ id: existing?.id ?? newId('rig'), name, kind, distanceUnit: unit, notes });
       await saveRig(rig);
+      hapticSuccess();
       await refresh();
       if (!existing) selectRig(rig.id);
       router.back();

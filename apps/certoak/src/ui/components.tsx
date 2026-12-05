@@ -3,7 +3,18 @@ import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, typ
 import DateTimePicker, { type DateTimePickerEvent } from '@react-native-community/datetimepicker';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { dateKey, fromDateKey, type CycleStatus } from '../domain/certs';
+import { hapticSelection } from './haptics';
 import { fonts, MIN_TARGET, space, STATUS_WORD, statusColor, tabular, useOakTheme } from './theme';
+
+function ScreenFooter({ footer }: { footer: ReactNode }) {
+  const { p } = useOakTheme();
+  const insets = useSafeAreaInsets();
+  return (
+    <View style={[styles.footer, { paddingBottom: insets.bottom + space.m, backgroundColor: p.canvas, borderTopColor: p.rule }]}>
+      <View style={styles.column}>{footer}</View>
+    </View>
+  );
+}
 
 export function Screen({ children, footer }: { children: ReactNode; footer?: ReactNode }) {
   const { p } = useOakTheme();
@@ -17,11 +28,7 @@ export function Screen({ children, footer }: { children: ReactNode; footer?: Rea
       >
         <View style={styles.column}>{children}</View>
       </ScrollView>
-      {footer ? (
-        <View style={[styles.footer, { paddingBottom: insets.bottom + space.m, backgroundColor: p.canvas, borderTopColor: p.rule }]}>
-          <View style={styles.column}>{footer}</View>
-        </View>
-      ) : null}
+      {footer ? <ScreenFooter footer={footer} /> : null}
     </View>
   );
 }
@@ -219,7 +226,10 @@ export function Choice<T extends string>({ label, options, value, onChange, labe
               key={o}
               accessibilityRole="radio"
               accessibilityState={{ checked: on }}
-              onPress={() => onChange(o)}
+              onPress={() => {
+                if (!on) hapticSelection();
+                onChange(o);
+              }}
               style={[styles.chip, { borderColor: on ? p.signal : p.rule, backgroundColor: on ? p.signal : p.panel }]}
             >
               <Text style={[styles.chipText, { color: on ? p.onSignal : p.ink }]}>{labels[o]}</Text>

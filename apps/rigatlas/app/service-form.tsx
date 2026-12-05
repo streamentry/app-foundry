@@ -8,6 +8,7 @@ import {
 } from '../src/domain/rig';
 import { useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, Choice, DateField, Field, Screen } from '../src/ui/components';
+import { hapticSuccess } from '../src/ui/haptics';
 
 function confirmBackwards(messages: readonly string[]): Promise<boolean> {
   return new Promise((resolve) => Alert.alert(
@@ -77,6 +78,7 @@ export default function ServiceForm() {
       const problems = conflicts(entry);
       if (problems.length && !(await confirmBackwards(problems))) return;
       await saveEntry(entry);
+      hapticSuccess();
       await refresh();
       router.back();
     } catch (e: unknown) {
