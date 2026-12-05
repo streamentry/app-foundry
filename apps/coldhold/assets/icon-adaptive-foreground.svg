@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>ColdHold adaptive icon foreground</title>
+  <g transform="translate(512 512) scale(0.82) translate(-512 -512)">
+  <defs>
+    <clipPath id="left"><rect x="0" y="0" width="512" height="1024"/></clipPath>
+    <clipPath id="right"><rect x="512" y="0" width="512" height="1024"/></clipPath>
+  </defs>
+  <path d="M452 230a60 60 0 0 1 120 0V560a150 150 0 1 1-120 0Z" fill="#EEF3F8"/>
+  <g clip-path="url(#left)" fill="#3C9BE0">
+    <rect x="482" y="300" width="60" height="400"/>
+    <circle cx="512" cy="700" r="108"/>
+  </g>
+  <g clip-path="url(#right)" fill="#FF7A45">
+    <rect x="482" y="300" width="60" height="400"/>
+    <circle cx="512" cy="700" r="108"/>
+  </g>
+  <g stroke="#EEF3F8" stroke-width="20" stroke-linecap="round">
+    <line x1="612" y1="250" x2="672" y2="250"/>
+    <line x1="612" y1="340" x2="652" y2="340"/>
+    <line x1="612" y1="430" x2="672" y2="430"/>
+    <line x1="612" y1="520" x2="652" y2="520"/>
+  </g>
+  </g>
+</svg>

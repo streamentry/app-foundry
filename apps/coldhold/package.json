@@ -1,0 +1,38 @@
+{
+  "name": "@foundry/coldhold",
+  "version": "0.1.0",
+  "private": true,
+  "main": "expo-router/entry",
+  "scripts": {
+    "start": "expo start",
+    "ios": "expo run:ios",
+    "android": "expo run:android",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test ./tests/*.test.mjs",
+    "bundle": "expo export --platform ios --output-dir dist-ios && expo export --platform android --output-dir dist-android",
+    "doctor": "expo install --check"
+  },
+  "dependencies": {
+    "@react-native-community/datetimepicker": "9.2.1",
+    "@shopify/flash-list": "2.3.2",
+    "expo": "~58.0.25",
+    "expo-constants": "~58.0.16",
+    "expo-file-system": "~58.0.13",
+    "expo-haptics": "~58.0.8",
+    "expo-linking": "~58.0.17",
+    "expo-notifications": "~58.1.9",
+    "expo-router": "~58.0.31",
+    "expo-sharing": "~58.0.23",
+    "expo-sqlite": "~58.0.17",
+    "expo-status-bar": "~58.0.5",
+    "expo-system-ui": "~58.0.7",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.30.1"
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.0",
+    "typescript": "~6.0.3"
+  }
+}

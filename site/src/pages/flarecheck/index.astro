@@ -1,0 +1,58 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="FlareCheck: inspection walk and deficiency report"
+  description="Walk a building item by item, record deficiencies and share a PDF report. Offline, on your phone."
+  path="/flarecheck/"
+>
+  <article class="page-width document-page product-page">
+    <p class="eyebrow">Tini Apps product</p>
+    <h1>FlareCheck</h1>
+    <p class="page-intro">
+      An inspection log for people who walk buildings. Add a site, answer each checklist item with
+      Pass, Deficient or N/A, and share a PDF report the moment you finish, on your phone and with no
+      account.
+    </p>
+
+    <div class="product-facts">
+      <section>
+        <h2>A walk, not a form</h2>
+        <p>Three large result buttons per item, a running count such as 12 of 30 answered, and the next unanswered item scrolls into view.</p>
+      </section>
+      <section>
+        <h2>Deficiencies that carry forward</h2>
+        <p>Each deficiency has a severity and a note. It stays open at the site until you mark it corrected with a date, and corrected ones stay in the history.</p>
+      </section>
+      <section>
+        <h2>Your own checklists</h2>
+        <p>A general starter list with plain headings is included. Edit it or write your own. Finished inspections keep their own copy.</p>
+      </section>
+    </div>
+
+    <section class="prose-block">
+      <h2>Free</h2>
+      <p>
+        FlareCheck is free. There are no purchases, no account and no ads. Reminders when a site's
+        next inspection is coming due are optional, and the notification permission is asked for only
+        when you turn them on.
+      </p>
+      <h2>What it does not do</h2>
+      <p>
+        FlareCheck is a personal record keeper. Findings are what you enter, and the report says they
+        were recorded by the inspector. It does not judge whether a building meets any code or
+        standard, it is not a certification or a legal record, and it does not sync between devices.
+        Checklists and inspection intervals are yours. FlareCheck is not affiliated with any standards
+        body.
+      </p>
+    </section>
+
+    <div class="page-links">
+      <a class="button button-primary" href="/flarecheck/privacy/">Privacy and data</a>
+      <a class="text-link" href="/flarecheck/support/">Get help</a>
+    </div>
+  </article>
+</SiteLayout>

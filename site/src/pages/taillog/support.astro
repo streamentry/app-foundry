@@ -1,0 +1,57 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="TailLog support"
+  description="Answers about due dates, tach readings, logbook entries, reminders, export and backups in TailLog."
+  path="/taillog/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Support · TailLog</p>
+    <h1>Help with TailLog</h1>
+
+    <div class="faq-list">
+      <section>
+        <h2>Where do the intervals come from?</h2>
+        <p>From you. Enter each interval in hours, months or both, as your mechanic or your own records state. The starter items are editable headings; TailLog does not know the requirements for your aircraft.</p>
+      </section>
+      <section>
+        <h2>How is the next due date worked out?</h2>
+        <p>Next hours are the tach at last done plus the interval in hours. The next date is the date last done plus the interval in months, clamped to the length of the target month. With "due at end of calendar month" on, it moves to that month's last day, so 31 January plus one month is 28 February (29 in a leap year). Each item's screen shows the working.</p>
+      </section>
+      <section>
+        <h2>What do OVERDUE, DUE SOON and OK mean?</h2>
+        <p>OVERDUE means a limit has passed. DUE SOON means a limit is within the hours or days warning you set for that aircraft, counting the due day itself. OK means neither limit is near. NOT SET means the item has no interval or no last-done value yet. When an item has both hours and a date, the one that comes first is marked.</p>
+      </section>
+      <section>
+        <h2>Why did TailLog ask me to confirm a lower tach?</h2>
+        <p>The tach normally only goes up. A lower figure is accepted only as a corrected reading, and both readings stay in the history, so the tach never goes backwards silently.</p>
+      </section>
+      <section>
+        <h2>What does logging maintenance change?</h2>
+        <p>Each item you tick takes the entry's date and tach as its last done, unless it already shows a later date. If the entry's tach is higher than the current tach, the current tach is raised to match.</p>
+      </section>
+      <section>
+        <h2>Is this my official logbook?</h2>
+        <p>No. TailLog is a personal record. It does not replace the official logbook, and it cannot tell you whether an aircraft is legal to fly. The certificate number on an entry is free text that you copy from the sign-off; TailLog does not check it.</p>
+      </section>
+      <section>
+        <h2>How do I move to a new phone?</h2>
+        <p>Use Settings → Save a backup, keep the file somewhere you trust, then Settings → Restore from backup on the new phone. Restoring replaces the records already on that phone after you confirm.</p>
+      </section>
+      <section>
+        <h2>Why did a reminder not arrive?</h2>
+        <p>Reminders are local and best effort. They fire on the day a calendar-based item becomes due soon; items due by hours cannot be dated ahead, so they never notify. Check that reminders are on in Settings and that notifications are allowed for TailLog in your device settings.</p>
+      </section>
+    </div>
+
+    <section class="contact-block">
+      <h2>Need something else?</h2>
+      {supportEmail ? <p>Email <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </section>
+  </article>
+</SiteLayout>

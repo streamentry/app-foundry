@@ -1,0 +1,56 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="BeadMark — Weld Inspection Log"
+  description="Log weld visual inspection tickets and see welder process continuity worked out from your own log, offline."
+  path="/beadmark/"
+>
+  <article class="page-width document-page product-page">
+    <p class="eyebrow">Tini Apps product</p>
+    <h1>BeadMark</h1>
+    <p class="page-intro">
+      A weld visual inspection log. Each inspection is a ticket that ends with a large ACCEPT or REJECT
+      stamp, and each welder's process continuity is worked out from those tickets, on your phone, with no
+      account.
+    </p>
+
+    <div class="product-facts">
+      <section>
+        <h2>Stamp it</h2>
+        <p>Project, joint ID, welder, process, position, WPS reference and date, then ACCEPT or REJECT. On REJECT, choose a defect type from your own list and add a note.</p>
+      </section>
+      <section>
+        <h2>See who is lapsing</h2>
+        <p>The home board lists welders closest to the end of their continuity window first, with days left for each qualified process. Logging a weld updates it automatically.</p>
+      </section>
+      <section>
+        <h2>Keep tickets honest</h2>
+        <p>Logged tickets cannot be edited. To fix a mistake, log a correction that references the original. Both stay on file.</p>
+      </section>
+    </div>
+
+    <section class="prose-block">
+      <h2>Free</h2>
+      <p>
+        BeadMark is free. There is no account, no in-app purchase and no advertising. Optional local
+        reminders, project views with reject rates, CSV export, and backup and restore are all included.
+      </p>
+      <h2>What it does not do</h2>
+      <p>
+        BeadMark is a personal record keeper. The continuity window is a number of days you set; the app
+        adds it to the last logged use of each process. It does not contain or apply any code or standard,
+        does not decide whether a weld or a welder is acceptable or qualified, and is not a certification
+        record. Follow your own procedure and your inspection authority. It does not sync between devices.
+      </p>
+    </section>
+
+    <div class="page-links">
+      <a class="button button-primary" href="/beadmark/privacy/">Privacy and data</a>
+      <a class="text-link" href="/beadmark/support/">Get help</a>
+    </div>
+  </article>
+</SiteLayout>

@@ -1,0 +1,61 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="DryTrace support"
+  description="Answers about moisture points, goals, readings, equipment days, reminders, export and backups in DryTrace."
+  path="/drytrace/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Support · DryTrace</p>
+    <h1>Help with DryTrace</h1>
+
+    <div class="faq-list">
+      <section>
+        <h2>Where does the dry goal come from?</h2>
+        <p>From you. Take a reading from an unaffected reference of the same material, in the same meter mode, and enter it as the goal. DryTrace does not suggest or check goals.</p>
+      </section>
+      <section>
+        <h2>What do the status words mean?</h2>
+        <p>AT GOAL: the latest reading is at or below the goal. DRYING: above the goal and read today. NOT READ TODAY: above the goal with no reading today. NO GOAL SET: the point has no goal yet.</p>
+      </section>
+      <section>
+        <h2>Can I change a reading?</h2>
+        <p>Yes. Open the point, tap the reading and enter the new value. The change is timestamped and the first value is kept in the history, the PDF and the CSV.</p>
+      </section>
+      <section>
+        <h2>How are equipment days counted?</h2>
+        <p>Inclusively: removed date minus placed date, plus one. A unit still on site counts through today. The formula with your dates is shown next to each unit.</p>
+      </section>
+      <section>
+        <h2>Why are meter modes not compared?</h2>
+        <p>Readings in %MC, REL or another mode are different scales. Each point keeps its own mode and each curve uses one mode only.</p>
+      </section>
+      <section>
+        <h2>Can I close a job before every point is at goal?</h2>
+        <p>Yes, after a confirmation. The log then states that the job was closed early with points above goal. You can reopen the job at any time.</p>
+      </section>
+      <section>
+        <h2>How do I share the drying log?</h2>
+        <p>Open the job and choose Share drying log (PDF), or share the readings or equipment as CSV. Settings exports every job. You choose where each file goes.</p>
+      </section>
+      <section>
+        <h2>How do I move to a new phone?</h2>
+        <p>Use Settings → Save a backup, keep the file somewhere you trust, then Settings → Restore from backup on the new phone. Restoring replaces the records already on that phone after you confirm.</p>
+      </section>
+      <section>
+        <h2>Why did the reminder not arrive?</h2>
+        <p>The reminder is a local notification and runs only while a job is active. Check that it is on in Settings and that notifications are allowed for DryTrace in your device settings.</p>
+      </section>
+    </div>
+
+    <section class="contact-block">
+      <h2>Need something else?</h2>
+      {supportEmail ? <p>Email <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </section>
+  </article>
+</SiteLayout>

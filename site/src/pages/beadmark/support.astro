@@ -1,0 +1,57 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="BeadMark support"
+  description="Answers about tickets, corrections, continuity windows, reminders, export and backups in BeadMark."
+  path="/beadmark/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Support · BeadMark</p>
+    <h1>Help with BeadMark</h1>
+
+    <div class="faq-list">
+      <section>
+        <h2>How is continuity worked out?</h2>
+        <p>For each welder and qualified process, the last use is the latest ticket date for that welder and process, or the qualified-on date if there are no tickets. The window ends that many days later, using the number of days you set in Settings. A process shows DUE SOON within the lead days and LAPSED the day after the window ends.</p>
+      </section>
+      <section>
+        <h2>Does a rejected weld count?</h2>
+        <p>Yes. A rejected weld still counts as process use, so it restarts the window the same way an accepted one does.</p>
+      </section>
+      <section>
+        <h2>Which window should I use?</h2>
+        <p>The one in your own procedure or code. The starting value of 180 days is only an editable placeholder. BeadMark does not know any code and does not decide whether a welder is qualified.</p>
+      </section>
+      <section>
+        <h2>How do I fix a mistake on a ticket?</h2>
+        <p>Tickets cannot be edited. Open the ticket and choose "Log a correction". The form starts with the original values; change what was wrong and stamp it. The original stays on file, marked as replaced, and stops counting toward continuity and reject rates.</p>
+      </section>
+      <section>
+        <h2>Why can I not delete a welder or project?</h2>
+        <p>Once a welder or project has tickets, it is kept, because tickets are permanent records. Export a CSV or backup if you need a copy. Settings → Delete all data removes everything.</p>
+      </section>
+      <section>
+        <h2>Can I change the defect types?</h2>
+        <p>Yes. Settings → Edit defect types. Tickets already logged keep the name they were logged with.</p>
+      </section>
+      <section>
+        <h2>How do I move to a new phone?</h2>
+        <p>Use Settings → Save a backup, keep the file somewhere you trust, then Settings → Restore from backup on the new phone. Restoring replaces the records already on that phone after you confirm.</p>
+      </section>
+      <section>
+        <h2>Why did a reminder not arrive?</h2>
+        <p>Reminders are local and best effort. Check that they are on in Settings and that notifications are allowed for BeadMark in your device settings. The app works the same without them.</p>
+      </section>
+    </div>
+
+    <section class="contact-block">
+      <h2>Need something else?</h2>
+      {supportEmail ? <p>Email <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </section>
+  </article>
+</SiteLayout>

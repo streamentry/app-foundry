@@ -1,0 +1,57 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="HoistLog support"
+  description="Answers about tasks, due dates, findings, reminders, export and backups in HoistLog."
+  path="/hoistlog/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Support · HoistLog</p>
+    <h1>Help with HoistLog</h1>
+
+    <div class="faq-list">
+      <section>
+        <h2>Where do the task names and intervals come from?</h2>
+        <p>From you. The six starter templates are generic, editable starting points. Confirm every interval against your jurisdiction and your maintenance control program. HoistLog does not look up or suggest requirements.</p>
+      </section>
+      <section>
+        <h2>How is the next due date worked out?</h2>
+        <p>Next due is the last-done date plus the interval in months, clamped to the end of the month (31 January plus one month is 28 February, or 29 in a leap year). A task is OVERDUE once its due date is before today, and DUE THIS MONTH from today to the end of the month. A task with no last-done date shows NO DATE.</p>
+      </section>
+      <section>
+        <h2>What happens to a task when I log a visit?</h2>
+        <p>Each task you mark done gets the visit date as its last-done date, unless it already has a later date. Deleting a visit later does not change task dates; edit the task if you need to correct one.</p>
+      </section>
+      <section>
+        <h2>What does red-tagged mean in the app?</h2>
+        <p>It is a flag you set to record how you described a finding. HoistLog does not decide whether a unit is safe or out of service.</p>
+      </section>
+      <section>
+        <h2>How do I close a finding?</h2>
+        <p>Open the finding, choose a close date and describe the resolution, then tap Close finding. It stays in the history as CLOSED.</p>
+      </section>
+      <section>
+        <h2>The shaft stack looks like a list.</h2>
+        <p>With large system text sizes the stack switches to a list so nothing is clipped. Turn the text size down to see the shafts.</p>
+      </section>
+      <section>
+        <h2>How do I move to a new phone?</h2>
+        <p>Use Settings, Save a backup, keep the file somewhere you trust, then Settings, Restore from backup on the new phone. Restoring replaces the records already on that phone after you confirm.</p>
+      </section>
+      <section>
+        <h2>Why did the monthly summary not arrive?</h2>
+        <p>The summary is a local, best-effort notification. Check that it is on in Settings and that notifications are allowed for HoistLog in your device settings. Its counts come from your records when you last opened the app.</p>
+      </section>
+    </div>
+
+    <section class="contact-block">
+      <h2>Need something else?</h2>
+      {supportEmail ? <p>Email <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </section>
+  </article>
+</SiteLayout>

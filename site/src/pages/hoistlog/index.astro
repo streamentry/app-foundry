@@ -1,0 +1,57 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="HoistLog — Elevator Route Log"
+  description="An offline route log for elevator mechanics: units by building, recurring tasks due, visits and open findings."
+  path="/hoistlog/"
+>
+  <article class="page-width document-page product-page">
+    <p class="eyebrow">Tini Apps product</p>
+    <h1>HoistLog</h1>
+    <p class="page-intro">
+      A route log for elevator mechanics and small elevator contractors. See this month's route by building,
+      track each unit's recurring tasks with the intervals you set, log visits and keep findings open until
+      you close them. On your phone, with no account.
+    </p>
+
+    <div class="product-facts">
+      <section>
+        <h2>Read the route at a glance</h2>
+        <p>Buildings are sorted by most urgent, with counts of overdue tasks, tasks due this month and open findings.</p>
+      </section>
+      <section>
+        <h2>The hoistway stack</h2>
+        <p>Each unit is a shaft of task cells. Every cell carries a word, OVERDUE, DUE, OK or NO DATE, so status never depends on colour alone.</p>
+      </section>
+      <section>
+        <h2>Log a visit fast</h2>
+        <p>Mark tasks done, note a call-back, add work notes and raise findings. Closed findings stay in the history.</p>
+      </section>
+    </div>
+
+    <section class="prose-block">
+      <h2>Free</h2>
+      <p>
+        HoistLog is free, with no account and no in-app purchases. An optional monthly summary on the 1st is a
+        local notification you turn on yourself.
+      </p>
+      <h2>What it does not do</h2>
+      <p>
+        HoistLog records what you enter and does date arithmetic. Task names and intervals are yours; the starter
+        names are editable starting points to confirm against your jurisdiction and maintenance control program. It
+        is not an inspection, code-compliance or safety tool, and a red-tag flag is only a note you type. Please do
+        not store door or lockbox codes in access notes. HoistLog is not affiliated with any elevator manufacturer
+        or authority.
+      </p>
+    </section>
+
+    <div class="page-links">
+      <a class="button button-primary" href="/hoistlog/privacy/">Privacy and data</a>
+      <a class="text-link" href="/hoistlog/support/">Get help</a>
+    </div>
+  </article>
+</SiteLayout>

@@ -1,0 +1,31 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- EAS Metadata loads this file with require() (CommonJS). */
+// App Store listing for EAS Metadata (`eas metadata:push`). Review contact name and phone come from env vars.
+const { appleMetadata } = require('../../scripts/apple-store-metadata.cjs');
+
+module.exports = appleMetadata({
+  "dir": __dirname,
+  "slug": "hoistlog",
+  "name": "HoistLog",
+  "title": "HoistLog: Elevator Route Log",
+  "subtitle": "Unit tasks due & findings",
+  free: true,
+  reminders: true,
+  "categories": [
+    "PRODUCTIVITY",
+    "BUSINESS"
+  ],
+  "promoText": "Your elevator route by building: units with overdue or due tasks, visits you have logged, and findings that stay open until you close them.",
+  "keywords": [
+    "elevator",
+    "escalator",
+    "route",
+    "maintenance",
+    "mechanic",
+    "service log",
+    "findings",
+    "callback",
+    "tasks due"
+  ],
+  "tryIt": "tap Add your first building, add a unit, then Add tasks from templates. Tap Log visit, mark a task done and add a finding. The route and the unit's task cells update immediately.",
+  "description": "HoistLog is a route log for elevator mechanics and small elevator contractors. See this month's route by building, with each unit's recurring tasks and an honest status in words.\n\n• Route view: buildings sorted by most urgent, with counts like 2 overdue, 3 due this month, 1 open finding\n• The hoistway stack: each unit is a shaft of task cells, labelled OVERDUE, DUE, OK or NO DATE, readable in poor light\n• Your own task templates and intervals; next due is last done plus the months you set\n• Log a visit in under a minute: tasks completed, call-back, work notes and new findings\n• Findings stay open until you close them with a date and resolution; closed findings stay in the history\n• Optional monthly summary on the 1st, as a local notification\n• CSV export, backup and restore. No account. Your records stay on your device.\n\nHoistLog records what you enter and does date arithmetic. It is not an inspection, code-compliance or safety tool, and the starter task names and intervals are editable starting points to confirm against your jurisdiction and maintenance control program. Do not store door or lockbox codes in access notes. Not affiliated with any elevator manufacturer or authority."
+});
