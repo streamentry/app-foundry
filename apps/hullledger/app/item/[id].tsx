@@ -6,7 +6,7 @@ import {
 } from '../../src/domain';
 import { useRecords } from '../../src/state/AppState';
 import { ChartHeader, Neatline, StatusTag } from '../../src/ui/chart';
-import { Body, Button, Screen, SectionLabel, TextAction } from '../../src/ui/components';
+import { Body, Button, ListScreen, Screen, SectionLabel, TextAction } from '../../src/ui/components';
 import { MIN_TARGET, SERVICE_WORD, soundingText, space, toneColor, useChartTheme } from '../../src/ui/theme';
 
 function LimitLine({ label, value, note }: { label: string; value: string; note: string | null }) {
@@ -55,8 +55,8 @@ export default function ServiceItemDetail() {
   const history = sortEntries(records.entries.filter((e) => e.itemId === item.id));
   const c = toneColor(p, summary.status);
 
-  return (
-    <Screen footer={<Button label="Log this service" onPress={() => router.push({ pathname: '/entry-form', params: { itemId: item.id } })} />}>
+  const header = (
+    <>
       <Stack.Screen options={{
         title: name,
         headerRight: () => (
@@ -85,12 +85,21 @@ export default function ServiceItemDetail() {
 
       <SectionLabel>{`Service log · ${history.length}`}</SectionLabel>
       {history.length === 0 ? <Body muted>Nothing logged yet. Log the most recent time this was done to start the count.</Body> : null}
-      {history.map((e) => {
+    </>
+  );
+
+  return (
+    <ListScreen
+      header={header}
+      data={history}
+      keyExtractor={(e) => e.id}
+      footer={<Button label="Log this service" onPress={() => router.push({ pathname: '/entry-form', params: { itemId: item.id } })} />}
+      after={summary.spentMinor > 0 ? <Text style={[styles.total, { color: p.muted }]}>{`Recorded spend: ${formatMoney(summary.spentMinor)}`}</Text> : null}
+      renderItem={(e) => {
         const hours = e.tenths !== null ? `${formatHours(e.tenths)} h${e.meterReset ? ' (meter reset)' : ''}` : 'hours not noted';
         const cost = e.costMinor !== null ? formatMoney(e.costMinor) : null;
         return (
           <Pressable
-            key={e.id}
             accessibilityRole="button"
             accessibilityLabel={`${e.date}, ${DONE_BY_LABELS[e.doneBy]}, ${hours}${cost ? `, cost ${cost}` : ''}${e.note ? `. ${e.note}` : ''}`}
             accessibilityHint="Edit this log entry"
@@ -105,9 +114,8 @@ export default function ServiceItemDetail() {
             {e.note ? <Text style={[styles.entryNote, { color: p.ink }]}>{e.note}</Text> : null}
           </Pressable>
         );
-      })}
-      {summary.spentMinor > 0 ? <Text style={[styles.total, { color: p.muted }]}>{`Recorded spend: ${formatMoney(summary.spentMinor)}`}</Text> : null}
-    </Screen>
+      }}
+    />
   );
 }
 

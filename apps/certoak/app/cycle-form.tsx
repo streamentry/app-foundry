@@ -5,6 +5,7 @@ import { startCycle } from '../src/data/repository';
 import { creditsText, cycleProgress, dateKey, formatCredits, makeCycle, newId, openCycle, parseCredits, suggestNextCycle } from '../src/domain/certs';
 import { useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, DateField, Field, Screen } from '../src/ui/components';
+import { hapticSuccess } from '../src/ui/haptics';
 
 export default function CycleForm() {
   const { certId } = useLocalSearchParams<{ certId: string }>();
@@ -51,6 +52,7 @@ export default function CycleForm() {
             try {
               setSaving(true);
               await startCycle(next, today);
+              hapticSuccess();
               await refresh();
               router.back();
             } catch (e: unknown) {

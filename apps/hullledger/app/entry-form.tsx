@@ -7,6 +7,7 @@ import {
 } from '../src/domain';
 import { errorText, useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, Choice, DateField, Field, Screen } from '../src/ui/components';
+import { hapticSuccess } from '../src/ui/haptics';
 import { confirmDestructive, decideMeter } from '../src/ui/prompts';
 
 export default function EntryForm() {
@@ -50,6 +51,7 @@ export default function EntryForm() {
       }
       const entry = makeEntry({ id: entryId, itemId: item.id, date, tenths, meterReset, doneBy, costMinor: parseMoney(cost), note });
       await saveEntry(entry, item.vesselId);
+      hapticSuccess();
       await refresh();
       router.back();
     } catch (e: unknown) {

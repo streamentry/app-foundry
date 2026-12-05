@@ -5,6 +5,7 @@ import { deleteVessel, saveVessel } from '../src/data/repository';
 import { makeVessel, MAX_NAME, MAX_TEXT, newId, plural, VESSEL_LABELS, VESSEL_TYPES, type VesselType } from '../src/domain';
 import { errorText, PRO_PLAN, usePro, useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, Choice, Field, Screen } from '../src/ui/components';
+import { hapticSuccess } from '../src/ui/haptics';
 import { confirmDestructive } from '../src/ui/prompts';
 
 export default function VesselForm() {
@@ -32,6 +33,7 @@ export default function VesselForm() {
         id: existing?.id ?? newId('ves'), name, type, registration, notes, checklistStarted: existing?.checklistStarted ?? today,
       });
       await saveVessel(vessel);
+      hapticSuccess();
       await refresh();
       if (existing) router.back();
       else router.replace({ pathname: '/vessel/[id]', params: { id: vessel.id } });

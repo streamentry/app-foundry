@@ -8,6 +8,7 @@ import {
 } from '../src/domain/rig';
 import { useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, DateField, Field, Screen, SectionLabel } from '../src/ui/components';
+import { hapticSuccess } from '../src/ui/haptics';
 import { fonts, MIN_TARGET, space, useAtlasTheme } from '../src/ui/theme';
 
 const HISTORY_LIMIT = 30;
@@ -57,6 +58,7 @@ export default function MeterLog() {
         if (!ok) return;
       }
       await saveReading(reading);
+      hapticSuccess();
       await refresh();
       router.back();
     } catch (e: unknown) {

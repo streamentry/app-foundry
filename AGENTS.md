@@ -38,6 +38,15 @@ Use the cheapest model that can do the job reliably. When delegating to a subage
 - Respect Apple's control/navigation material layer and Android's familiar system behavior. Avoid decorative glass, fake native widgets and unnecessary libraries.
 - Profile names (Signal, Orbit, etc.) are **internal codenames** only. Final brands and assets need originality checks and human approval.
 
+## Always focus on design, UX and performance
+
+Every change to a shipped app should leave it looking more deliberate, feeling more native and running at least as fast. Apply current best practice by default, not only when asked:
+
+- **Design:** follow the app's own design brief and the quality gate in `docs/design/`. Use clear hierarchy, purposeful spacing and the app's own typography. No generic template screens.
+- **UX:** use platform conventions first: native stack navigation with swipe-back, native modals/sheets, OS date pickers, menus and `Alert` confirmations, and `expo-haptics` for selection changes and successful saves (never for errors or every tap). Keep empty, loading and error states honest and actionable.
+- **Performance:** keep the New Architecture (Fabric + JSI) on and add no dependency that needs the old bridge. Run interactive animation and gestures on the UI thread with `react-native-reanimated` + `react-native-gesture-handler`, never `PanResponder` or JS-driven `Animated` (simple non-interactive `Animated` with `useNativeDriver: true` is fine). Use `@shopify/flash-list` for lists that grow with use; leave short static lists as plain views. Avoid re-render churn, heavy work on the JS thread at startup, and unneeded libraries.
+- Add a dependency only when one of these practices needs it, and note in the PR what was measured or checked on a simulator or device.
+
 ## Security and architecture
 
 - Strict TypeScript, no `any`, no unnecessary side effects; test pure business logic without device dependencies.

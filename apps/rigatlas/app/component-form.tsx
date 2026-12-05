@@ -8,6 +8,7 @@ import {
 } from '../src/domain/rig';
 import { useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, Choice, Field, Screen } from '../src/ui/components';
+import { hapticSuccess } from '../src/ui/haptics';
 
 const INTERVAL_HELP = 'Use the interval from your owner\'s manual, the equipment maker or your shop. RigAtlas does not suggest or check intervals.';
 
@@ -60,6 +61,7 @@ export default function ComponentForm() {
         notes,
       });
       await saveComponent(component);
+      hapticSuccess();
       await refresh();
       router.back();
     } catch (e: unknown) {

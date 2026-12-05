@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { COMPONENT_CODES, COMPONENT_LABELS, formatMoney, formatWhole, gridRef, PERFORMER_LABELS, type ServiceEntry } from '../../src/domain/rig';
 import { currentMeters, describePlan, DIMENSION_LABELS, sortEntries, summarizeComponent, type ComponentSummary } from '../../src/domain/due';
 import { useRecords } from '../../src/state/AppState';
-import { AtlasHeader, Body, Button, HeaderLink, RouteShield, Screen, SectionLabel, StatusSign } from '../../src/ui/components';
+import { AtlasHeader, Body, Button, HeaderLink, ListScreen, RouteShield, Screen, SectionLabel, StatusSign } from '../../src/ui/components';
 import { fonts, MIN_TARGET, space, statusColor, useAtlasTheme } from '../../src/ui/theme';
 
 function entryLabel(e: ServiceEntry, unit: string): string {
@@ -38,8 +38,8 @@ export default function ComponentDetail() {
   const history = sortEntries(entries.filter((e) => e.componentId === component.id));
   const spent = history.reduce((sum, e) => sum + (e.costMinor ?? 0), 0);
 
-  return (
-    <Screen footer={<Button label="Log a service" onPress={() => router.push({ pathname: '/service-form', params: { componentId: component.id } })} />}>
+  const header = (
+    <>
       <Stack.Screen options={{
         headerRight: () => <HeaderLink label="Edit" a11yLabel={`Edit ${component.name}`}
           onPress={() => router.push({ pathname: '/component-form', params: { id: component.id } })} />,
@@ -62,9 +62,18 @@ export default function ComponentDetail() {
 
       <SectionLabel>{`Service log · ${history.length}`}</SectionLabel>
       {history.length === 0 ? <Body muted>No services logged yet. Log the most recent one you know of — with the odometer or hour reading — to start counting.</Body> : null}
-      {history.map((e) => (
+    </>
+  );
+
+  return (
+    <ListScreen
+      header={header}
+      data={history}
+      keyExtractor={(e) => e.id}
+      footer={<Button label="Log a service" onPress={() => router.push({ pathname: '/service-form', params: { componentId: component.id } })} />}
+      after={spent > 0 ? <Text style={[styles.total, { color: p.muted }]}>Recorded spend: {formatMoney(spent)}</Text> : null}
+      renderItem={(e) => (
         <Pressable
-          key={e.id}
           accessibilityRole="button"
           accessibilityLabel={entryLabel(e, rig.distanceUnit)}
           accessibilityHint="Edit this service"
@@ -82,9 +91,8 @@ export default function ComponentDetail() {
           {e.manualRef ? <Text style={[styles.entryNote, { color: p.muted }]}>Ref: {e.manualRef}</Text> : null}
           {e.note ? <Text style={[styles.entryNote, { color: p.muted }]}>{e.note}</Text> : null}
         </Pressable>
-      ))}
-      {spent > 0 ? <Text style={[styles.total, { color: p.muted }]}>Recorded spend: {formatMoney(spent)}</Text> : null}
-    </Screen>
+      )}
+    />
   );
 }
 

@@ -6,6 +6,7 @@ import { deleteSystem, saveSystem } from '../src/data/repository';
 import { makeSystem, MAX_INTERVAL_MONTHS, newId, SYSTEM_KINDS, SYSTEM_LABELS, type SystemKind } from '../src/domain/property';
 import { PRO_PLAN, usePro, useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, Choice, DateField, Field, Screen } from '../src/ui/components';
+import { hapticSuccess } from '../src/ui/haptics';
 
 export default function SystemForm() {
   const { id } = useLocalSearchParams<{ id?: string }>();
@@ -36,6 +37,7 @@ export default function SystemForm() {
       setSaving(true);
       const system = makeSystem({ id: existing?.id ?? newId('sys'), name, kind, intervalMonths: months, dueOverride: due, notes });
       await saveSystem(system);
+      hapticSuccess();
       await refresh();
       router.back();
     } catch (e: unknown) {

@@ -2,7 +2,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { describeDue, formatMoney, sortEntries, SYSTEM_LABELS, WORK_LABELS } from '../../src/domain/property';
 import { useRecords } from '../../src/state/AppState';
-import { Body, Button, Screen, SectionLabel, StatusStamp, SurveyHeader } from '../../src/ui/components';
+import { Body, Button, ListScreen, Screen, SectionLabel, StatusStamp, SurveyHeader } from '../../src/ui/components';
 import { fonts, MIN_TARGET, space, statusColor, useAcreTheme } from '../../src/ui/theme';
 
 export default function SystemDetail() {
@@ -29,8 +29,8 @@ export default function SystemDetail() {
       ? `Repeats every ${system.intervalMonths} months after the last service (your setting)`
       : 'No repeat interval set';
 
-  return (
-    <Screen footer={<Button label="Log a service" onPress={() => router.push({ pathname: '/service-form', params: { systemId: system.id } })} />}>
+  const header = (
+    <>
       <Stack.Screen options={{
         headerRight: () => (
           <Pressable accessibilityRole="button" accessibilityLabel={`Edit ${system.name}`} style={styles.edit}
@@ -53,35 +53,41 @@ export default function SystemDetail() {
 
       <SectionLabel>{`Service history · ${history.length}`}</SectionLabel>
       {history.length === 0 ? <Body muted>No services logged yet. Log the most recent one you know of to start the record.</Body> : null}
-      <View>
-        {history.map((e, i) => (
-          <Pressable
-            key={e.id}
-            accessibilityRole="button"
-            accessibilityLabel={`${WORK_LABELS[e.work]} on ${e.date}${e.contractor ? ` by ${e.contractor}` : ''}${e.costMinor !== null ? `, cost ${formatMoney(e.costMinor)}` : ''}`}
-            accessibilityHint="Edit this service"
-            onPress={() => router.push({ pathname: '/service-form', params: { systemId: system.id, id: e.id } })}
-            style={({ pressed }) => [styles.entry, { opacity: pressed ? 0.7 : 1 }]}
-          >
-            <View style={styles.gutter}>
-              <View style={[styles.dot, { borderColor: p.accent, backgroundColor: i === 0 ? p.accent : p.canvas }]} />
-              {i < history.length - 1 ? <View style={[styles.line, { backgroundColor: p.rule }]} /> : null}
-            </View>
-            <View style={styles.entryBody}>
-              <Text style={[styles.entryDate, { color: p.muted }]}>{e.date}</Text>
-              <Text style={[styles.entryWork, { color: p.ink }]}>
-                {WORK_LABELS[e.work]}{e.contractor ? ` · ${e.contractor}` : ''}
-              </Text>
-              {e.costMinor !== null ? <Text style={[styles.entryCost, { color: p.ink }]}>{formatMoney(e.costMinor)}</Text> : null}
-              {e.note ? <Text style={[styles.entryNote, { color: p.muted }]}>{e.note}</Text> : null}
-            </View>
-          </Pressable>
-        ))}
-      </View>
-      {summary.spentMinor > 0 ? (
+    </>
+  );
+
+  return (
+    <ListScreen
+      header={header}
+      data={history}
+      keyExtractor={(e) => e.id}
+      footer={<Button label="Log a service" onPress={() => router.push({ pathname: '/service-form', params: { systemId: system.id } })} />}
+      after={summary.spentMinor > 0 ? (
         <Text style={[styles.total, { color: p.muted }]}>Recorded spend: {formatMoney(summary.spentMinor)}</Text>
       ) : null}
-    </Screen>
+      renderItem={(e, i) => (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`${WORK_LABELS[e.work]} on ${e.date}${e.contractor ? ` by ${e.contractor}` : ''}${e.costMinor !== null ? `, cost ${formatMoney(e.costMinor)}` : ''}`}
+          accessibilityHint="Edit this service"
+          onPress={() => router.push({ pathname: '/service-form', params: { systemId: system.id, id: e.id } })}
+          style={({ pressed }) => [styles.entry, { opacity: pressed ? 0.7 : 1 }]}
+        >
+          <View style={styles.gutter}>
+            <View style={[styles.dot, { borderColor: p.accent, backgroundColor: i === 0 ? p.accent : p.canvas }]} />
+            {i < history.length - 1 ? <View style={[styles.line, { backgroundColor: p.rule }]} /> : null}
+          </View>
+          <View style={styles.entryBody}>
+            <Text style={[styles.entryDate, { color: p.muted }]}>{e.date}</Text>
+            <Text style={[styles.entryWork, { color: p.ink }]}>
+              {WORK_LABELS[e.work]}{e.contractor ? ` · ${e.contractor}` : ''}
+            </Text>
+            {e.costMinor !== null ? <Text style={[styles.entryCost, { color: p.ink }]}>{formatMoney(e.costMinor)}</Text> : null}
+            {e.note ? <Text style={[styles.entryNote, { color: p.muted }]}>{e.note}</Text> : null}
+          </View>
+        </Pressable>
+      )}
+    />
   );
 }
 

@@ -8,6 +8,7 @@ import {
 } from '../src/domain/certs';
 import { useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, Choice, DateField, Field, Screen } from '../src/ui/components';
+import { hapticSuccess } from '../src/ui/haptics';
 
 export default function EntryForm() {
   const { certId, id } = useLocalSearchParams<{ certId: string; id?: string }>();
@@ -52,6 +53,7 @@ export default function EntryForm() {
         quarters, evidence, note, status,
       });
       await saveEntry(entry);
+      hapticSuccess();
       await refresh();
       router.back();
     } catch (e: unknown) {
