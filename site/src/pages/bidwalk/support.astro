@@ -1,0 +1,57 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="BidWalk support"
+  description="Answers about bid totals, allowances, statuses, acceptance records, PDFs and backups in BidWalk."
+  path="/bidwalk/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Support · BidWalk</p>
+    <h1>Help with BidWalk</h1>
+
+    <div class="faq-list">
+      <section>
+        <h2>How is the bid total worked out?</h2>
+        <p>Each line is quantity times unit cost, rounded half up to the cent. The subtotal is the sum of the lines. Your markup is a percentage of the subtotal, your contingency a percentage of subtotal plus markup, and tax (if you turn it on) a percentage of everything before it. Each step is rounded half up once. Tap a figure to see its formula.</p>
+      </section>
+      <section>
+        <h2>Are there default markup, contingency or tax rates?</h2>
+        <p>No. BidWalk starts with none. You enter your own rates on each bid, or set defaults in Settings.</p>
+      </section>
+      <section>
+        <h2>What is an allowance?</h2>
+        <p>A line marked as an allowance has an amount the client's choice is measured against. Record the chosen item and its actual price. If the price is above the allowance the app shows "Over by" the difference; below it, a credit. Neither changes the bid total.</p>
+      </section>
+      <section>
+        <h2>What do the statuses mean?</h2>
+        <p>Draft is still being written. Presented means the client has the bid. Accepted and declined record the client's answer. Void means the bid no longer stands, and it needs a reason. Rooms, lines and rates can be edited until a bid is accepted. An accepted bid is final.</p>
+      </section>
+      <section>
+        <h2>Is an acceptance record a signature?</h2>
+        <p>No. It notes who agreed, when and how, as you enter it. It is not an electronic signature and has no legal effect of its own.</p>
+      </section>
+      <section>
+        <h2>Why is a bid number missing?</h2>
+        <p>A deleted draft keeps its number as a "deleted draft" line. Numbers are assigned in order and never reused.</p>
+      </section>
+      <section>
+        <h2>How do I move to a new phone?</h2>
+        <p>Use Settings → Save backup, keep the file somewhere you trust, then Settings → Restore backup on the new phone. Restoring replaces the records already on that phone after you confirm.</p>
+      </section>
+      <section>
+        <h2>The app says my records could not be opened.</h2>
+        <p>Choose Save copy to keep a copy of the database file, then Try again. Reset deletes the unreadable database and starts empty, and asks you to confirm first.</p>
+      </section>
+    </div>
+
+    <section class="contact-block">
+      <h2>Need something else?</h2>
+      {supportEmail ? <p>Email <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </section>
+  </article>
+</SiteLayout>

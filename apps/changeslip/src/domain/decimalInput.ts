@@ -12,7 +12,7 @@ export function deviceDecimalSeparator(): DecimalSep {
   }
 }
 
-const DOT_GROUPED = /^(\s*-?)(\d{1,3}(?:\.\d{3})+)(?:,(\d+))?(\s*)$/;
+const DOT_GROUPED = /^(\s*-?)([1-9]\d{0,2}(?:\.\d{3})+)(?:,(\d+))?(\s*)$/;
 
 /**
  * Rewrites user number text into the app's canonical "." form before strict parsing.

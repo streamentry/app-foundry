@@ -1,0 +1,56 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="LiftSheet: Car Inspection"
+  description="Grade each system of a car OK, Watch or Fix, price the work on the same sheet and record every customer decision, on your phone."
+  path="/liftsheet/"
+>
+  <article class="page-width document-page product-page">
+    <p class="eyebrow">Tini Apps product</p>
+    <h1>LiftSheet</h1>
+    <p class="page-intro">
+      An inspection sheet for mobile mechanics and small shops. Read the car top to bottom, grade each system with one
+      tap, price what needs work on the same sheet, and record what the customer decided, on your phone, with no
+      account.
+    </p>
+
+    <div class="product-facts">
+      <section>
+        <h2>One sheet, graded in words</h2>
+        <p>Each system is OK, Watch or Fix. The app never grades anything for you, and every grade is a word and a symbol, not only a colour.</p>
+      </section>
+      <section>
+        <h2>The estimate on the same surface</h2>
+        <p>Add labor by hours and minutes at your rate, parts with your markup, fees and sublet work. Each line shows its arithmetic, in whole cents.</p>
+      </section>
+      <section>
+        <h2>A record of each decision</h2>
+        <p>Note who answered, when and how for each line. Approved and declined totals stay apart, and declined work stays on the sheet.</p>
+      </section>
+    </div>
+
+    <section class="prose-block">
+      <h2>Free</h2>
+      <p>
+        LiftSheet is free, with no purchases, no account and no advertising. Share a PDF inspection report or estimate,
+        text the customer the figures, export a CSV, or back up and restore your records.
+      </p>
+      <h2>What it does not do</h2>
+      <p>
+        LiftSheet is a record keeper. You grade the car and type every rate and price yourself. It has no labor-time
+        guides, parts catalogue or price lookup. It is not a safety, roadworthiness or repair-quality inspection, and a
+        decision record is a note, not an electronic signature. It does not give legal, tax or accounting advice, and
+        it does not sync between devices.
+      </p>
+    </section>
+
+    <div class="page-links">
+      <a class="button button-primary" href="/liftsheet/privacy/">Privacy and data</a>
+      <a class="text-link" href="/liftsheet/support/">Get help</a>
+    </div>
+  </article>
+</SiteLayout>

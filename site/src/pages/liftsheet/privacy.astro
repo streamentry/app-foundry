@@ -1,0 +1,60 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="LiftSheet privacy"
+  description="How LiftSheet stores inspection and estimate records."
+  path="/liftsheet/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Privacy · LiftSheet</p>
+    <h1>Your inspections stay on your phone.</h1>
+    <p class="updated-line">Effective 5 December 2026</p>
+
+    {!supportEmail && (
+      <aside class="draft-notice" aria-label="Publication status">
+        <strong>Pre-release notice</strong>
+        <p>The privacy contact is not set yet. This page is not ready to serve as the store privacy policy.</p>
+      </aside>
+    )}
+
+    <div class="prose-block">
+      <h2>What the app stores</h2>
+      <p>
+        Inspections with their number, date, status and notes; the vehicle (year, make, model, plate, VIN, odometer);
+        the customer's name and phone number if you enter them; each system with its grade and note; estimate lines
+        (description, labor time, rates, quantities, costs, markup) and the tax rate you choose; decision records (the
+        name of the person who answered, the date, the method and a note); the numbers of deleted inspections so they
+        are never reused; and your shop details (business name, contact details, labor rate, markup, currency and
+        odometer unit). These are kept in a local database on your device. LiftSheet has no account, cloud sync,
+        advertising, analytics or tracking, makes no network requests, and Tini Apps does not receive your records.
+      </p>
+
+      <h2>Purchases</h2>
+      <p>LiftSheet is free. It has no purchases, no subscriptions and no payment details.</p>
+
+      <h2>PDFs, CSV export, backup and messages</h2>
+      <p>
+        PDF reports, PDF estimates, CSV files and backup files are created only when you ask, and passed to the system
+        share sheet. The Call and Text keys open your phone or messaging app with the customer's number and, for text,
+        the estimate figures filled in; nothing is sent until you send it. The destination you choose, or the person you
+        send a file or message to, may keep their own copy. Restoring a backup replaces your current records after you
+        confirm. Settings → Delete all removes everything from the app after two confirmations. Deleting the app removes
+        its data unless your operating system keeps it in a device backup.
+      </p>
+
+      <h2>Notifications and permissions</h2>
+      <p>LiftSheet does not send notifications and asks for no device permissions, such as contacts, camera or location.</p>
+
+      <h2>Children</h2>
+      <p>LiftSheet is not directed to children and does not knowingly collect information from them.</p>
+
+      <h2>Contact</h2>
+      {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </div>
+  </article>
+</SiteLayout>
