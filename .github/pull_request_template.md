@@ -1,20 +1,26 @@
-## User outcome and independent evidence
+## User outcome and acceptance criteria
 
-## Scope / non-goals / privacy and App Store differentiation
+Link the app's `DESIGN.md`. Describe the task, the current alternative, and how to tell that the change improves the result. For a shared change, list the affected apps and regression risks.
 
-## Automated checks (attach observed output)
-- [ ] npm run check
-- [ ] npm run lint
-- [ ] npm run doctor
-- [ ] npm run format:check (after formatting baseline)
+## Automated checks
 
-## Native QA (link evidence, do not assume CI covers it)
-- [ ] iOS simulator and real device
-- [ ] Android emulator or device
-- [ ] Screen reader, large type, dark mode, reduced motion and offline
-- [ ] On-device SQLite persistence, notifications and CSV export
+- [ ] `npm run check`
+- [ ] `npm run lint`
+- [ ] `npm run doctor`
+- [ ] Formatting and affected app bundles
 
-## Risks / rollback / untested paths
+Link observed results and identify checks that are inapplicable or pending.
 
-## Release approval
-- [ ] Explicit human approval for signing, tracking, paid services and store publication
+## UX, design and device QA
+
+Link actual screenshots and flow results, with device, OS, theme, accessibility settings, and build. Include the [design and UX review](../docs/design/QUALITY-GATE.md) and measured usability and performance where affected. Record failures, fixes, and retests.
+
+## Risks and recovery
+
+Cover data migrations, privacy and security, recovery, and untested paths.
+
+## Store release only
+
+- [ ] Signed build artifacts and the source revision match the [release checklist](../docs/RELEASE.md) evidence.
+- [ ] Independent QA is complete with zero open defects and passing performance budgets on each supported platform.
+- [ ] `npm run release:check -- <app-path> <evidence.json>` passes and there is explicit human authorization for the artifacts being submitted.

@@ -1,5 +1,7 @@
 # Ten product directions: distinct by design
 
+Use these directions as references. The app's own `DESIGN.md` sets the product and performance requirements. Use the [design brief template](../templates/APP-DESIGN-BRIEF.md) to create it and the [design and UX review](QUALITY-GATE.md) to review the signed build.
+
 These are **internal design codenames**, not cleared brand names. The common technical foundation lives in `packages/design-system`. Each profile supplies distinct composition, editorial voice, shape, information priority and motion—not just a fresh accent color.
 
 | Concept | Direction | Visual mechanism | Core user need |

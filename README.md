@@ -38,9 +38,13 @@ Run any product with npm run <app-slug>:start, e.g. npm run mileage-log:start, o
     npm run doctor
     npm run bundle:portfolio
 
-The CI pipeline also bundles Shift Calendar. Bundling is **not a signed native build** and does not verify actual device functionality.
+CI exports iOS and Android JS bundles for the standalone app portfolio and representative Idea Lab apps. For release, install and test the signed builds on physical devices.
 
 Read docs/PORTFOLIO.md, AGENTS.md, DESIGN.md, ARCHITECTURE.md, docs/SDLC.md, and the relevant app README.
+
+## App quality and release
+
+Every app owns a `DESIGN.md` with a distinct, durable design, a measurable usability target, and performance budgets. Use the [design brief template](docs/templates/APP-DESIGN-BRIEF.md) and [design and UX review](docs/design/QUALITY-GATE.md). Follow the [app release checklist](docs/RELEASE.md) to verify signed builds, record evidence, and check release readiness with `npm run release:check`. Every known defect blocks publication.
 
 ## Shared foundations
 

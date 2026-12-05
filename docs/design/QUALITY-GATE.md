@@ -1,18 +1,16 @@
-# Release-level design QA
+# Design and UX review
 
-For **every** real app (gallery previews are only a starting point):
+Review each signed release candidate against its own `DESIGN.md`. Open a defect for every failed criterion and retest fixes on the new candidate.
 
-1. **Different by function:** primary screen and user flow could not be mistaken for another Foundry app.
-2. **Native behavior:** navigation/back gestures, modal sheets, system dialogs, haptics and permission triggers feel familiar on each OS.
-3. **Legibility:** body font scalable, labels remain visible at large accessibility sizes, informative colors meet contrast requirements and color is never the sole status cue.
-4. **Screen reader:** clear element names, roles, reading order and focus return after modal actions; tap targets >= 44pt iOS / 48dp Android.
-5. **Screen sizes:** 320pt device through tablet, dynamic text, screen rotation where supported, split view on tablets, RTL text and localization expansion.
-6. **States:** offline, loading, empty, completed, error, destructive confirmation, failed permission, and payment restore if sold.
-7. **Motion:** system reduced-motion respected; no essential information lives only in an animation; no surprise audio.
-8. **Trust:** health, child and pet care claims reviewed; financial calculations and export accurate; no deceptive checkout or artificial urgency.
-9. **Visual originality:** comparative screenshots against competitors; no borrowed icons, art, distinctive screen layout or brand resemblance.
-10. **Evidence:** simulator/device screenshots, usability feedback, known limitations, tested OS versions and dated signoff recorded in PR.
+1. **Useful on first launch.** A target user recognizes the main action, finishes the job without coaching, and can explain the result. Record completion, time, and errors against the declared targets and current alternative. Observe five target users on a first release or a major change to the primary workflow.
+2. **Distinct and coherent.** Compare the first screen and main flow to sibling apps and the closest competitors. Review the brief's four dimensions of difference. At normal size, inspect hierarchy, rhythm, type, alignment, spacing, icon legibility, and the fit of every image. Check art for artifacts and verify usage rights.
+3. **Native interaction.** Verify back and dismissal, keyboard, modal sheets, permissions, haptics, focus, and safe areas on each supported OS. Keep actions responsive, consistent, and reversible where practical.
+4. **Legible and operable.** Test VoiceOver and TalkBack where supported. Check labels, roles, reading order, focus return, 44pt iOS and 48dp Android targets, text scaling, contrast, and status cues beyond color.
+5. **Layout and localization.** Verify the smallest supported phone, supported tablets and orientations, light and dark themes, large text, long translations, RTL, and reduced motion.
+6. **States and recovery.** Exercise clean and returning launches, loading, empty, populated, success, cancel, offline, error, permission denial, and destructive confirmation. For paid apps, test purchase, cancellation, restoration, expiry, and interruption.
+7. **Language and trust.** Read every shipping string in context. Fix unclear instructions, typos, truncation, unexplained status, and misleading claims. Preserve truthful financial, health, child, and pet care language. Keep controls and essential content readable without imagery or animation.
+8. **Evidence.** Record actual device captures, usability results, supported configurations, and a dated independent review for the exact build. Use the [release checklist](../RELEASE.md) to record physical device checks, performance results, and zero open defects.
 
 ### Automated vs manual
 
-`packages/design-system/tests/themes.test.mjs` checks current authored palette pairs for WCAG-style contrast and validates identity diversity. This **does not** prove actual rendered accessibility, icon color contrast, dark-mode legibility, font behavior or proper platform material effects. Human device testing is mandatory.
+`packages/design-system/tests/themes.test.mjs` checks authored palette pairs and identity diversity. A human verifies rendered contrast, dark-mode legibility, type behavior, screen reader behavior, and platform material effects on devices.
