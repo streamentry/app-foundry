@@ -53,17 +53,22 @@ export default function TaskPicker() {
       <Body muted>{`${unit.designation}. Intervals come from your templates and can be edited on each task afterwards.`}</Body>
       {templates.length === 0 ? (
         <Banner text="Your template list is empty. Add templates in Settings, or add a custom task to this unit." />
-      ) : templates.map((t) => (
-        <CheckRow
-          key={t.id}
-          label={t.name}
-          detail={`${intervalText(t.intervalMonths)}${has.has(t.name.toLowerCase()) ? ' · already on this unit' : ''}`}
-          checked={picked.includes(t.id)}
-          onToggle={() => toggle(t.id)}
-          checkedWord="ADDED"
-          uncheckedWord="ADD"
-        />
-      ))}
+      ) : templates.map((t) => {
+        const onUnit = has.has(t.name.toLowerCase());
+        return (
+          <CheckRow
+            key={t.id}
+            label={t.name}
+            detail={intervalText(t.intervalMonths)}
+            checked={picked.includes(t.id)}
+            onToggle={() => toggle(t.id)}
+            disabled={onUnit}
+            checkedWord={null}
+            uncheckedWord={onUnit ? 'ON UNIT' : null}
+            accessibilityNote={onUnit ? 'Already on this unit' : undefined}
+          />
+        );
+      })}
       <DateField label="Last done (optional, applied to all)" value={lastDone} onChange={setLastDone} optional maximumDate={new Date()}
         help="Leave blank if unknown. Tasks with no date show as NO DATE until a visit completes them." />
     </Screen>

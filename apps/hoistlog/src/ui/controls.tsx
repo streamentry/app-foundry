@@ -38,26 +38,34 @@ export function ToggleRow({ label, value, onChange, help, disabled = false }: {
 }
 
 /** Multi-select row. The state is spoken as checked/unchecked and also written as a word. */
-export function CheckRow({ label, detail, checked, onToggle, checkedWord = 'DONE', uncheckedWord = 'NOT DONE' }: {
-  label: string; detail?: string; checked: boolean; onToggle: () => void; checkedWord?: string; uncheckedWord?: string;
+export function CheckRow({ label, detail, checked, onToggle, checkedWord = 'DONE', uncheckedWord = 'NOT DONE', disabled = false, accessibilityNote }: {
+  label: string; detail?: string; checked: boolean; onToggle: () => void;
+  /** Words beside the box. Pass null to rely on the box alone. */
+  checkedWord?: string | null; uncheckedWord?: string | null;
+  /** A row that cannot be chosen, such as a task already on the unit. */
+  disabled?: boolean;
+  /** Extra words for screen readers, such as why a row is disabled. */
+  accessibilityNote?: string;
 }) {
   const { p } = useHoistTheme();
+  const word = checked ? checkedWord : uncheckedWord;
   return (
     <Pressable
       accessibilityRole="checkbox"
-      accessibilityState={{ checked }}
-      accessibilityLabel={detail ? `${label}. ${detail}` : label}
+      accessibilityState={{ checked, disabled }}
+      accessibilityLabel={[label, detail, accessibilityNote].filter(Boolean).join('. ')}
+      disabled={disabled}
       onPress={() => { hapticSelection(); onToggle(); }}
       style={[styles.pick, { borderColor: checked ? p.accent : p.rule, backgroundColor: checked ? p.well : p.panel }]}
     >
-      <View style={[styles.box, { borderColor: checked ? p.accent : p.muted, backgroundColor: checked ? p.accent : 'transparent' }]}>
+      <View style={[styles.box, { borderColor: checked ? p.accent : disabled ? p.rule : p.muted, backgroundColor: checked ? p.accent : 'transparent' }]}>
         <Text style={[styles.tick, { color: p.onAccent }]}>{checked ? '✓' : ''}</Text>
       </View>
       <View style={styles.pickText}>
         <Text style={[styles.pickLabel, { color: p.ink }]}>{label}</Text>
         {detail ? <Text style={[styles.pickDetail, { color: p.muted }]}>{detail}</Text> : null}
       </View>
-      <Text style={[styles.pickState, { color: checked ? p.accent : p.muted }]}>{checked ? checkedWord : uncheckedWord}</Text>
+      {word ? <Text style={[styles.pickState, { color: checked ? p.accent : p.muted }]}>{word}</Text> : null}
     </Pressable>
   );
 }
