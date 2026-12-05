@@ -1,17 +1,18 @@
 import { useEffect } from 'react';
 import { ActivityIndicator, Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
+import { Icon, type IconName } from '@foundry/icons';
 import { usePro } from '../src/state/AppState';
 import { LINKS } from '../src/links';
 import { Banner, Body, Button, Screen, SurveyHeader } from '../src/ui/components';
 import { fonts, MIN_TARGET, space, useAcreTheme } from '../src/ui/theme';
 
-const PERKS = [
-  ['Every system', 'Track septic, well, propane, generator and more — the free plan covers one.'],
-  ['Due-date reminders', 'A local notification a week before and on the day. No account, no server.'],
-  ['CSV export', 'Hand a buyer, inspector or contractor the full service history.'],
-  ['Backup & restore', 'Save a file you control and restore it on a new phone.'],
-] as const;
+const PERKS: readonly (readonly [IconName, string, string])[] = [
+  ['home', 'Every system', 'Free covers one.'],
+  ['bell', 'Due-date reminders', 'Local, a week before and on the day.'],
+  ['exportTable', 'CSV export', 'Full history for a buyer or inspector.'],
+  ['backup', 'Backup & restore', 'A file you control.'],
+];
 
 export default function ProScreen() {
   const { p } = useAcreTheme();
@@ -33,19 +34,23 @@ export default function ProScreen() {
     <Screen>
       <SurveyHeader
         plot="ACREFOLIO PRO"
-        title={pro.isPro ? 'Pro is active.' : 'Keep the whole property on record.'}
-        note={reason === 'systems' ? 'The free plan keeps one system with unlimited history. Pro adds the rest.' : undefined}
+        icon="pro"
+        title={pro.isPro ? 'Pro is active.' : 'Keep it all on record.'}
+        note={reason === 'systems' ? 'Free keeps one system. Pro adds the rest.' : undefined}
       />
       {pro.error ? <Banner tone="error" text={pro.error} onDismiss={pro.clearError} /> : null}
 
-      {PERKS.map(([title, text]) => (
+      {PERKS.map(([icon, title, text]) => (
         <View key={title} style={[styles.perk, { borderColor: p.rule }]}>
-          <Text style={[styles.perkTitle, { color: p.ink }]}>{title}</Text>
-          <Text style={[styles.perkText, { color: p.muted }]}>{text}</Text>
+          <Icon name={icon} size={24} color={p.accent} weight="regular" />
+          <View style={styles.perkBody}>
+            <Text style={[styles.perkTitle, { color: p.ink }]}>{title}</Text>
+            <Text style={[styles.perkText, { color: p.muted }]}>{text}</Text>
+          </View>
         </View>
       ))}
 
-      {pro.isPro ? <Body>Thank you. Everything is unlocked on this device.</Body> : null}
+      {pro.isPro ? <Body>Thank you. Everything is unlocked.</Body> : null}
 
       {!pro.isPro && pro.status === 'loading' ? <ActivityIndicator accessibilityLabel="Loading prices" color={p.accent} style={styles.loading} /> : null}
       {!pro.isPro && pro.status !== 'loading' && pro.offers.length === 0 ? (
@@ -56,6 +61,7 @@ export default function ProScreen() {
 
       {!pro.isPro && annual ? (
         <Button
+          icon="pro"
           label={`${annual.displayPrice} per year`}
           hint="Starts an annual subscription through your store account"
           disabled={pro.busy}
@@ -65,6 +71,7 @@ export default function ProScreen() {
       {!pro.isPro && monthly ? (
         <Button
           kind="quiet"
+          icon="calendar"
           label={`${monthly.displayPrice} per month`}
           hint="Starts a monthly subscription through your store account"
           disabled={pro.busy}
@@ -99,7 +106,8 @@ function LinkText({ label, onPress }: { label: string; onPress: () => void }) {
 }
 
 const styles = StyleSheet.create({
-  perk: { borderBottomWidth: StyleSheet.hairlineWidth, paddingVertical: space.m },
+  perk: { flexDirection: 'row', alignItems: 'center', gap: space.m, borderBottomWidth: StyleSheet.hairlineWidth, paddingVertical: space.m },
+  perkBody: { flex: 1 },
   perkTitle: { fontFamily: fonts.serif, fontSize: 19, fontWeight: '700' },
   perkText: { fontSize: 15, lineHeight: 21, marginTop: 2 },
   loading: { marginVertical: space.l },

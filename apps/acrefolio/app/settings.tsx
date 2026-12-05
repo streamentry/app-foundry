@@ -90,8 +90,8 @@ export default function Settings() {
 
       <SectionLabel>Plan</SectionLabel>
       <Body>{pro.isPro ? 'Acrefolio Pro is active on this device.' : 'Free plan: one system, unlimited service history.'}</Body>
-      {!pro.isPro ? <Button label="See Acrefolio Pro" onPress={() => router.push('/pro')} /> : null}
-      <Button kind="quiet" label="Restore purchases" disabled={pro.busy} onPress={() => void pro.restore()} />
+      {!pro.isPro ? <Button icon="pro" label="See Pro" accessibilityLabel="See Acrefolio Pro" onPress={() => router.push('/pro')} /> : null}
+      <Button kind="quiet" icon="restore" label="Restore purchases" disabled={pro.busy} onPress={() => void pro.restore()} />
 
       <SectionLabel>Reminders</SectionLabel>
       <View style={[styles.row, { borderColor: p.rule }]}>
@@ -106,21 +106,18 @@ export default function Settings() {
       </View>
 
       <SectionLabel>Your records</SectionLabel>
-      <Body muted>Everything stays on this device. Nothing is uploaded unless you choose where to send a file.</Body>
-      <Button kind="quiet" label={`Export CSV${pro.isPro ? '' : ' (Pro)'}`} disabled={busy}
+      <Body muted>Stays on this device. Nothing is uploaded unless you send a file.</Body>
+      <Button kind="quiet" icon="exportTable" label={`Export CSV${pro.isPro ? '' : ' (Pro)'}`} disabled={busy}
         onPress={() => { if (!needPro()) void run(async () => `Exported ${await shareServiceCSV()} services.`); }} />
-      <Button kind="quiet" label={`Save a backup${pro.isPro ? '' : ' (Pro)'}`} disabled={busy}
+      <Button kind="quiet" icon="backup" label={`Backup${pro.isPro ? '' : ' (Pro)'}`} accessibilityLabel="Save a backup" disabled={busy}
         onPress={() => { if (!needPro()) void run(async () => { await shareBackup(); return null; }); }} />
-      <Button kind="quiet" label={`Restore from backup${pro.isPro ? '' : ' (Pro)'}`} disabled={busy} onPress={restore} />
-      <Button kind="danger" label="Delete all records" disabled={busy} onPress={deleteAll} />
+      <Button kind="quiet" icon="history" label={`Restore backup${pro.isPro ? '' : ' (Pro)'}`} accessibilityLabel="Restore from backup" disabled={busy} onPress={restore} />
+      <Button kind="danger" icon="delete" label="Delete all" accessibilityLabel="Delete all records" disabled={busy} onPress={deleteAll} />
 
       <SectionLabel>About</SectionLabel>
-      <Body muted>
-        Acrefolio is a record keeper. It does not give water-safety, health, environmental or code-compliance advice —
-        follow your contractor, local authority and equipment manuals.
-      </Body>
-      <Button kind="quiet" label="Privacy" onPress={() => void Linking.openURL(LINKS.privacy)} />
-      <Button kind="quiet" label="Support" onPress={() => void Linking.openURL(LINKS.support)} />
+      <Body muted>A record keeper, not advice on water safety, health or code. Follow your contractor and local authority.</Body>
+      <Button kind="quiet" icon="privacy" label="Privacy" onPress={() => void Linking.openURL(LINKS.privacy)} />
+      <Button kind="quiet" icon="info" label="Support" onPress={() => void Linking.openURL(LINKS.support)} />
       <Text style={[styles.version, { color: p.muted }]}>Version {Constants.expoConfig?.version ?? '—'}</Text>
     </Screen>
   );

@@ -29,7 +29,7 @@ export default function EntryForm() {
     return (
       <Screen>
         <Body>This service item is no longer in your records.</Body>
-        <Button kind="quiet" label="Close" onPress={() => router.back()} />
+        <Button kind="quiet" icon="close" label="Close" onPress={() => router.back()} />
       </Screen>
     );
   }
@@ -75,11 +75,11 @@ export default function EntryForm() {
   };
 
   const meterHelp = meter?.display !== null && meter?.display !== undefined
-    ? `Optional. Last known meter: ${formatHours(meter.display)} h on ${meter.date}. Needed for engine-hour intervals.`
+    ? `Optional. Last meter: ${formatHours(meter.display)} h on ${meter.date}.`
     : 'Optional. Needed for engine-hour intervals.';
 
   return (
-    <Screen footer={<Button label={existing ? 'Save changes' : 'Log service'} onPress={() => void save()} disabled={saving} />}>
+    <Screen footer={<Button icon={existing ? 'save' : 'wrench'} label={existing ? 'Save' : 'Log service'} accessibilityLabel={existing ? 'Save changes' : 'Log service'} onPress={() => void save()} disabled={saving} />}>
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
       <Body muted>{serviceName(item)}</Body>
       <DateField label="Date of work" value={date} onChange={setDate} maximumDate={new Date()} />
@@ -87,7 +87,7 @@ export default function EntryForm() {
       <Choice label="Done by" options={DONE_BY} labels={DONE_BY_LABELS} value={doneBy} onChange={setDoneBy} />
       <Field label="Cost" value={cost} onChangeText={setCost} placeholder="Optional, e.g. 185.00" keyboardType="decimal-pad" help="In your own currency. Stored exactly, to the cent." maxLength={14} />
       <Field label="Note" value={note} onChangeText={setNote} placeholder="Yard, parts, oil grade, findings…" multiline maxLength={MAX_TEXT} />
-      {existing ? <Button kind="danger" label="Delete this entry" onPress={() => void remove()} /> : null}
+      {existing ? <Button kind="danger" icon="delete" label="Delete entry" accessibilityLabel="Delete this log entry" onPress={() => void remove()} /> : null}
     </Screen>
   );
 }

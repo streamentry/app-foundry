@@ -1,9 +1,10 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { Icon } from '@foundry/icons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { describeDue, formatMoney, sortEntries, SYSTEM_LABELS, WORK_LABELS } from '../../src/domain/property';
 import { useRecords } from '../../src/state/AppState';
-import { Body, Button, ListScreen, Screen, SectionLabel, StatusStamp, SurveyHeader } from '../../src/ui/components';
-import { fonts, MIN_TARGET, space, statusColor, useAcreTheme } from '../../src/ui/theme';
+import { Body, Button, EmptyState, IconButton, ListScreen, Screen, SectionLabel, StatusStamp, SurveyHeader } from '../../src/ui/components';
+import { fonts, MIN_TARGET, space, statusColor, SYSTEM_ICON, useAcreTheme } from '../../src/ui/theme';
 
 export default function SystemDetail() {
   const { p } = useAcreTheme();
@@ -15,7 +16,7 @@ export default function SystemDetail() {
     return (
       <Screen>
         <Body>This system is no longer in your records.</Body>
-        <Button kind="quiet" label="Back to all systems" onPress={() => router.back()} />
+        <Button kind="quiet" icon="chevronLeft" label="Back" accessibilityLabel="Back to all systems" onPress={() => router.back()} />
       </Screen>
     );
   }
@@ -24,22 +25,20 @@ export default function SystemDetail() {
   const history = sortEntries(entries.filter((e) => e.systemId === system.id));
   const c = statusColor(p, summary.status);
   const plan = system.dueOverride
-    ? `Next date set by you: ${system.dueOverride}`
+    ? `Date set by you`
     : system.intervalMonths
-      ? `Repeats every ${system.intervalMonths} months after the last service (your setting)`
+      ? `Repeats every ${system.intervalMonths} months`
       : 'No repeat interval set';
 
   const header = (
     <>
       <Stack.Screen options={{
         headerRight: () => (
-          <Pressable accessibilityRole="button" accessibilityLabel={`Edit ${system.name}`} style={styles.edit}
-            onPress={() => router.push({ pathname: '/system-form', params: { id: system.id } })}>
-            <Text style={[styles.editText, { color: p.accent }]}>Edit</Text>
-          </Pressable>
+          <IconButton icon="edit" label={`Edit ${system.name}`}
+            onPress={() => router.push({ pathname: '/system-form', params: { id: system.id } })} />
         ),
       }} />
-      <SurveyHeader plot={SYSTEM_LABELS[system.kind].toUpperCase()} title={system.name} note={system.notes || undefined} />
+      <SurveyHeader icon={SYSTEM_ICON[system.kind]} plot={SYSTEM_LABELS[system.kind].toUpperCase()} title={system.name} note={system.notes || undefined} />
 
       <View style={[styles.dueBox, { borderColor: c, backgroundColor: p.paper }]}>
         <View style={styles.dueTop}>
@@ -48,11 +47,14 @@ export default function SystemDetail() {
         </View>
         <Text style={[styles.dueDate, { color: c }]}>{summary.due ?? 'Not set'}</Text>
         <Text style={[styles.dueLine, { color: c }]}>{describeDue(summary)}</Text>
-        <Text style={[styles.plan, { color: p.muted }]}>{plan}</Text>
+        <View style={styles.planRow}>
+          <Icon name="calendar" size={16} color={p.muted} weight="semibold" />
+          <Text style={[styles.plan, { color: p.muted }]}>{plan}</Text>
+        </View>
       </View>
 
       <SectionLabel>{`Service history · ${history.length}`}</SectionLabel>
-      {history.length === 0 ? <Body muted>No services logged yet. Log the most recent one you know of to start the record.</Body> : null}
+      {history.length === 0 ? <EmptyState icon="wrench" title="No services yet." /> : null}
     </>
   );
 
@@ -61,7 +63,7 @@ export default function SystemDetail() {
       header={header}
       data={history}
       keyExtractor={(e) => e.id}
-      footer={<Button label="Log a service" onPress={() => router.push({ pathname: '/service-form', params: { systemId: system.id } })} />}
+      footer={<Button icon="addCircle" label="Log service" accessibilityLabel="Log a service" onPress={() => router.push({ pathname: '/service-form', params: { systemId: system.id } })} />}
       after={summary.spentMinor > 0 ? (
         <Text style={[styles.total, { color: p.muted }]}>Recorded spend: {formatMoney(summary.spentMinor)}</Text>
       ) : null}
@@ -85,6 +87,9 @@ export default function SystemDetail() {
             {e.costMinor !== null ? <Text style={[styles.entryCost, { color: p.ink }]}>{formatMoney(e.costMinor)}</Text> : null}
             {e.note ? <Text style={[styles.entryNote, { color: p.muted }]}>{e.note}</Text> : null}
           </View>
+          <View style={styles.chev}>
+            <Icon name="chevronRight" size={18} color={p.muted} weight="semibold" />
+          </View>
         </Pressable>
       )}
     />
@@ -92,14 +97,14 @@ export default function SystemDetail() {
 }
 
 const styles = StyleSheet.create({
-  edit: { minHeight: MIN_TARGET, minWidth: MIN_TARGET, justifyContent: 'center', alignItems: 'flex-end' },
-  editText: { fontSize: 17, fontWeight: '600' },
   dueBox: { borderWidth: 1.5, borderRadius: 4, padding: space.l },
   dueTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   dueLabel: { fontFamily: fonts.mono, fontSize: 12, letterSpacing: 1.2 },
   dueDate: { fontFamily: fonts.mono, fontSize: 30, fontWeight: '700', marginTop: space.s },
   dueLine: { fontSize: 17, fontWeight: '600' },
-  plan: { fontSize: 14, lineHeight: 20, marginTop: space.s },
+  planRow: { flexDirection: 'row', alignItems: 'center', gap: space.s, marginTop: space.s },
+  plan: { fontSize: 14, lineHeight: 20, flexShrink: 1 },
+  chev: { justifyContent: 'flex-start', paddingTop: 6 },
   entry: { flexDirection: 'row', minHeight: MIN_TARGET + 20 },
   gutter: { width: 28, alignItems: 'center' },
   dot: { width: 14, height: 14, borderRadius: 7, borderWidth: 2, marginTop: 4 },

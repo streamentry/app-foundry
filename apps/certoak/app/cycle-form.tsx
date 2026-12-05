@@ -24,7 +24,7 @@ export default function CycleForm() {
     return (
       <Screen>
         <Body>This certification is no longer in your records.</Body>
-        <Button kind="quiet" label="Close" onPress={() => router.back()} />
+        <Button kind="quiet" icon="close" label="Close" onPress={() => router.back()} />
       </Screen>
     );
   }
@@ -67,13 +67,10 @@ export default function CycleForm() {
   };
 
   return (
-    <Screen footer={<Button label="Start next cycle" onPress={submit} disabled={saving} />}>
+    <Screen footer={<Button icon="calendar" label="Start cycle" accessibilityLabel="Start next cycle" onPress={submit} disabled={saving} />}>
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
       <Body>{cert.name}</Body>
-      <Body muted>
-        Use this after you have renewed. The current cycle and every entry in it are archived, not deleted. Dates below are
-        a suggestion based on the current cycle — check them against what your issuer told you.
-      </Body>
+      <Body muted>Use after renewing. The current cycle and its entries are archived, not deleted. Check suggested dates with your issuer.</Body>
       <DateField label="New cycle starts" value={start} onChange={setStart} />
       <DateField label="New cycle ends" value={end} onChange={setEnd} />
       <Field label="Credits required" value={required} onChangeText={setRequired} keyboardType="decimal-pad" placeholder="Optional"

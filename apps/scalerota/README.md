@@ -26,6 +26,16 @@ tiles never jump under the thumb after a log. Feeding status is written in words
 (▲ PAST FEEDING DAY, ● FEEDING DAY, ○ ON ROTA, – NO INTERVAL / NO FEED LOGGED). The snackbar slide is
 skipped when Reduce Motion is on.
 
+### Icons
+
+Native symbols via `@foundry/icons`, in the terrarium's round, label-tag language: circular `IconButton`s (tile fill,
+hairline rule) for Settings and Edit; a deep-green disc with `animal` at the end of the lamp bar on each header; a
+small `animal` mark in every label strip. The quick-log bar stacks a 22pt accent symbol above each caps word:
+`leaf` Fed, `close` Refused, `swap` Shed, `weight` Weigh (closest registry names; see requested additions). Feeding
+status uses symbols (`overdue`, `soon`, `todo`, `info`) in place of the old text shapes, still with the status
+word. Care-log kinds get `leaf`, `swap`, `weight`, `home`, `note`; stat cards lead with a symbol; selected chips show
+a `save` check. Empty states centre a large deep-green disc, one line and the action. Tiles end in `chevronRight`.
+
 ## Domain rules (`src/domain/roster.ts`)
 
 - Next feeding = last feeding entry (any outcome) + the owner's interval in days. No interval → no date.

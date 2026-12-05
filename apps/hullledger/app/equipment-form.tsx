@@ -24,7 +24,7 @@ export default function EquipmentForm() {
     return (
       <Screen>
         <Body>This vessel is no longer in your records.</Body>
-        <Button kind="quiet" label="Close" onPress={() => router.back()} />
+        <Button kind="quiet" icon="close" label="Close" onPress={() => router.back()} />
       </Screen>
     );
   }
@@ -59,7 +59,7 @@ export default function EquipmentForm() {
   };
 
   return (
-    <Screen footer={<Button label={existing ? 'Save changes' : 'Add expiry date'} onPress={() => void save()} disabled={saving} />}>
+    <Screen footer={<Button icon={existing ? 'save' : 'add'} label={existing ? 'Save' : 'Add date'} accessibilityLabel={existing ? 'Save changes' : 'Add expiry date'} onPress={() => void save()} disabled={saving} />}>
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
       <Body muted>{vessel.name}</Body>
       <Choice label="Item" options={EQUIPMENT_KINDS} labels={EQUIPMENT_LABELS} value={kind} onChange={setKind} />
@@ -71,12 +71,9 @@ export default function EquipmentForm() {
         maxLength={MAX_NAME}
       />
       <DateField label="Expiry date" value={expires} onChange={setExpires} />
-      <Body muted>
-        Copy the date from the label, certificate or document. When you replace or renew the item, update the date here.
-        HullLedger cannot tell whether equipment works or meets any requirement.
-      </Body>
+      <Body muted>Copy the date from the label or document. HullLedger can't tell if equipment works or meets any rule.</Body>
       <Field label="Notes" value={notes} onChangeText={setNotes} placeholder="Where it's stowed, serial number, policy number…" multiline maxLength={MAX_TEXT} />
-      {existing ? <Button kind="danger" label="Delete this date" onPress={() => void remove()} /> : null}
+      {existing ? <Button kind="danger" icon="delete" label="Delete date" accessibilityLabel="Delete this expiry date" onPress={() => void remove()} /> : null}
     </Screen>
   );
 }

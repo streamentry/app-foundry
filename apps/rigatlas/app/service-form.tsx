@@ -45,7 +45,7 @@ export default function ServiceForm() {
     return (
       <Screen>
         <Body>{choices.length === 0 && !fixedComponentId ? 'Add a component first, then log services against it.' : 'This component is no longer in your records.'}</Body>
-        <Button kind="quiet" label="Close" onPress={() => router.back()} />
+        <Button kind="quiet" icon="close" label="Close" onPress={() => router.back()} />
       </Screen>
     );
   }
@@ -109,7 +109,7 @@ export default function ServiceForm() {
   const componentLabels = Object.fromEntries(choices.map((c) => [c.id, c.name])) as Record<string, string>;
 
   return (
-    <Screen footer={<Button label={existing ? 'Save changes' : 'Log service'} onPress={save} disabled={saving} />}>
+    <Screen footer={<Button icon="save" label={existing ? 'Save' : 'Log service'} accessibilityLabel={existing ? 'Save changes' : undefined} onPress={save} disabled={saving} />}>
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
       {fixedComponentId ? <Body muted>{`${rig.name} · ${component.name}`}</Body> : (
         <Choice label="Component" options={choices.map((c) => c.id)} labels={componentLabels} value={component.id}
@@ -120,11 +120,11 @@ export default function ServiceForm() {
       {performer === 'shop' ? <Field label="Shop" value={shop} onChangeText={setShop} placeholder="Optional, e.g. Mesa RV Service" maxLength={60} /> : null}
       <Field label={`Odometer at service (${rig.distanceUnit})`} value={odometer} onChangeText={setOdometer} keyboardType="number-pad" placeholder="Optional, e.g. 42,180" maxLength={11} />
       <Field label={`${HOUR_METER_LABELS[component.hourMeter]} at service`} value={hours} onChangeText={setHours} keyboardType="number-pad" placeholder="Optional, whole hours" maxLength={9}
-        help="Readings here count towards distance and hour intervals and the meters on the atlas page." />
-      <Field label="Cost" value={cost} onChangeText={setCost} placeholder="Optional, e.g. 189.95" keyboardType="decimal-pad" help="In your own currency. Stored exactly, to the cent." maxLength={14} />
+        help="Counts toward distance and hour intervals." />
+      <Field label="Cost" value={cost} onChangeText={setCost} placeholder="Optional, e.g. 189.95" keyboardType="decimal-pad" help="Your own currency, exact to the cent." maxLength={14} />
       <Field label="Manual or page reference" value={manualRef} onChangeText={setManualRef} placeholder="e.g. Chassis manual p. 7-3" maxLength={120} />
       <Field label="Note" value={note} onChangeText={setNote} placeholder="Parts, filters, findings, invoice number…" multiline maxLength={500} />
-      {existing ? <Button kind="danger" label="Delete this service" onPress={remove} /> : null}
+      {existing ? <Button kind="danger" icon="delete" label="Delete service" accessibilityLabel="Delete this service" onPress={remove} /> : null}
     </Screen>
   );
 }

@@ -1,12 +1,13 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Icon } from '@foundry/icons';
 import {
   describeDate, describeHours, DONE_BY_LABELS, formatHours, formatMoney, plural, serviceName, SERVICE_LABELS, sortEntries,
   type ServiceSummary,
 } from '../../src/domain';
 import { useRecords } from '../../src/state/AppState';
 import { ChartHeader, Neatline, StatusTag } from '../../src/ui/chart';
-import { Body, Button, ListScreen, Screen, SectionLabel, TextAction } from '../../src/ui/components';
+import { Body, Button, EmptyState, IconButton, ListScreen, Screen, SectionLabel } from '../../src/ui/components';
 import { MIN_TARGET, SERVICE_WORD, soundingText, space, toneColor, useChartTheme } from '../../src/ui/theme';
 
 function LimitLine({ label, value, note }: { label: string; value: string; note: string | null }) {
@@ -25,8 +26,8 @@ function rule(s: ServiceSummary): string {
     s.item.intervalMonths !== null ? `every ${plural(s.item.intervalMonths, 'month')}` : null,
     s.item.intervalHours !== null ? `every ${s.item.intervalHours} engine hours` : null,
   ].filter(Boolean);
-  if (parts.length === 0) return 'No interval set — edit the item to add one.';
-  return `Your interval: ${parts.join(' or ')}${parts.length > 1 ? ', whichever comes first' : ''}, counted from the last logged service.`;
+  if (parts.length === 0) return 'No interval set. Edit the item to add one.';
+  return `Your interval: ${parts.join(' or ')}${parts.length > 1 ? ', whichever first' : ''}, from the last service.`;
 }
 
 function hoursNote(s: ServiceSummary): string | null {
@@ -45,7 +46,7 @@ export default function ServiceItemDetail() {
     return (
       <Screen>
         <Body>This service item is no longer in your records.</Body>
-        <Button kind="quiet" label="Back" onPress={() => router.back()} />
+        <Button kind="quiet" icon="chevronLeft" label="Back" onPress={() => router.back()} />
       </Screen>
     );
   }
@@ -60,14 +61,17 @@ export default function ServiceItemDetail() {
       <Stack.Screen options={{
         title: name,
         headerRight: () => (
-          <TextAction label="Edit" a11yLabel={`Edit ${name}`} onPress={() => router.push({ pathname: '/item-form', params: { vesselId: item.vesselId, id: item.id } })} />
+          <IconButton icon="edit" ruled={false} label={`Edit ${name}`} onPress={() => router.push({ pathname: '/item-form', params: { vesselId: item.vesselId, id: item.id } })} />
         ),
       }} />
-      <ChartHeader kicker={`${vessel.vessel.name.toUpperCase()} · ${SERVICE_LABELS[item.kind].toUpperCase()}`} title={name} note={item.notes || undefined} />
+      <ChartHeader icon="wrench" kicker={`${vessel.vessel.name.toUpperCase()} · ${SERVICE_LABELS[item.kind].toUpperCase()}`} title={name} note={item.notes || undefined} />
 
       <Neatline>
         <View style={styles.dueTop}>
-          <Text style={[styles.dueLabel, { color: c }]}>NEXT DUE</Text>
+          <View style={styles.dueTitle}>
+            <Icon name="calendar" size={16} color={c} weight="semibold" />
+            <Text style={[styles.dueLabel, { color: c }]}>NEXT DUE</Text>
+          </View>
           <StatusTag word={SERVICE_WORD[summary.status]} tone={summary.status} />
         </View>
         {item.intervalMonths !== null ? (
@@ -83,8 +87,12 @@ export default function ServiceItemDetail() {
         <Text style={[styles.rule, { color: p.muted }]}>{rule(summary)}</Text>
       </Neatline>
 
-      <SectionLabel>{`Service log · ${history.length}`}</SectionLabel>
-      {history.length === 0 ? <Body muted>Nothing logged yet. Log the most recent time this was done to start the count.</Body> : null}
+      <SectionLabel icon="history">{`Service log · ${history.length}`}</SectionLabel>
+      {history.length === 0 ? (
+        <EmptyState icon="history" title="Nothing logged yet.">
+          <Body muted>Log the last service to start the count.</Body>
+        </EmptyState>
+      ) : null}
     </>
   );
 
@@ -93,7 +101,7 @@ export default function ServiceItemDetail() {
       header={header}
       data={history}
       keyExtractor={(e) => e.id}
-      footer={<Button label="Log this service" onPress={() => router.push({ pathname: '/entry-form', params: { itemId: item.id } })} />}
+      footer={<Button icon="wrench" label="Log service" accessibilityLabel="Log this service" onPress={() => router.push({ pathname: '/entry-form', params: { itemId: item.id } })} />}
       after={summary.spentMinor > 0 ? <Text style={[styles.total, { color: p.muted }]}>{`Recorded spend: ${formatMoney(summary.spentMinor)}`}</Text> : null}
       renderItem={(e) => {
         const hours = e.tenths !== null ? `${formatHours(e.tenths)} h${e.meterReset ? ' (meter reset)' : ''}` : 'hours not noted';
@@ -112,6 +120,7 @@ export default function ServiceItemDetail() {
             </View>
             <Text style={[styles.entryMeta, { color: p.muted }]}>{[DONE_BY_LABELS[e.doneBy], cost].filter(Boolean).join(' · ')}</Text>
             {e.note ? <Text style={[styles.entryNote, { color: p.ink }]}>{e.note}</Text> : null}
+            <Icon name="chevronRight" size={16} color={p.muted} weight="semibold" style={styles.entryChevron} />
           </Pressable>
         );
       }}
@@ -121,6 +130,8 @@ export default function ServiceItemDetail() {
 
 const styles = StyleSheet.create({
   dueTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: space.s },
+  dueTitle: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
+  entryChevron: { position: 'absolute', right: 0, top: space.m },
   dueLabel: { fontSize: 13, fontWeight: '700', letterSpacing: 1.6 },
   limit: { paddingVertical: space.s },
   limitLabel: { fontSize: 13, fontWeight: '600', letterSpacing: 0.6 },

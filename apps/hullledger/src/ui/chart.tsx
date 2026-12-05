@@ -4,6 +4,7 @@
  */
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Icon, type IconName } from '@foundry/icons';
 import { fonts, MIN_TARGET, soundingText, space, toneColor, useChartTheme, type Tone } from './theme';
 
 const SCALE_SEGMENTS = 18;
@@ -37,13 +38,16 @@ export function CompassMark({ size = 40 }: { size?: number }) {
   );
 }
 
-export function ChartHeader({ kicker, title, note, right }: { kicker: string; title: string; note?: string; right?: ReactNode }) {
+export function ChartHeader({ kicker, title, note, right, icon }: { kicker: string; title: string; note?: string; right?: ReactNode; icon?: IconName }) {
   const { p } = useChartTheme();
   return (
     <View style={styles.header}>
       <View style={styles.headerRow}>
         <View style={styles.flex}>
-          <Text style={[styles.kicker, { color: p.accent }]}>{kicker}</Text>
+          <View style={styles.kickerRow}>
+            {icon ? <Icon name={icon} size={16} color={p.accent} weight="semibold" /> : null}
+            <Text style={[styles.kicker, { color: p.accent }]}>{kicker}</Text>
+          </View>
           <Text accessibilityRole="header" style={[styles.title, { color: p.ink }]}>{title}</Text>
         </View>
         {right}
@@ -64,10 +68,13 @@ export function Neatline({ children, tint = false }: { children: ReactNode; tint
   );
 }
 
+const TONE_ICON: Readonly<Record<Tone, IconName>> = { overdue: 'overdue', soon: 'soon', ahead: 'ok', none: 'info' };
+
 export function StatusTag({ word, tone }: { word: string; tone: Tone }) {
   const { p } = useChartTheme();
   return (
     <View style={[styles.tag, { backgroundColor: toneColor(p, tone) }]}>
+      <Icon name={TONE_ICON[tone]} size={12} color={p.onStatus} weight="bold" />
       <Text style={[styles.tagText, { color: p.onStatus }]}>{word}</Text>
     </View>
   );
@@ -126,13 +133,14 @@ export function LedgerRow({ title, value, tag, detail, a11yLabel, hint, onPress 
           {detail ? <Text style={[styles.rowDetail, { color: p.muted }]}>{detail}</Text> : null}
         </View>
       </View>
+      {onPress ? <Icon name="chevronRight" size={16} color={p.muted} weight="semibold" style={styles.rowChevron} /> : null}
     </Pressable>
   );
 }
 
 export interface TabsProps<T extends string> {
   value: T;
-  options: readonly { key: T; label: string; count?: number }[];
+  options: readonly { key: T; label: string; count?: number; icon?: IconName }[];
   onChange: (v: T) => void;
 }
 
@@ -151,6 +159,7 @@ export function Tabs<T extends string>({ value, options, onChange }: TabsProps<T
             onPress={() => onChange(o.key)}
             style={[styles.tab, { backgroundColor: on ? p.ink : p.paper, borderLeftWidth: i === 0 ? 0 : 1, borderLeftColor: p.ink }]}
           >
+            {o.icon ? <Icon name={o.icon} size={18} color={on ? p.canvas : p.ink} weight="semibold" /> : null}
             <Text style={[styles.tabText, { color: on ? p.canvas : p.ink }]}>{o.label}</Text>
             {o.count !== undefined ? <Text style={[styles.tabCount, { color: on ? p.canvas : p.muted }]}>{o.count}</Text> : null}
           </Pressable>
@@ -169,17 +178,19 @@ const styles = StyleSheet.create({
   hub: { position: 'absolute', top: '50%', marginTop: -3, width: 6, height: 6, borderRadius: 3, borderWidth: 1 },
   header: { marginBottom: space.xl },
   headerRow: { flexDirection: 'row', alignItems: 'flex-end', gap: space.m },
-  kicker: { fontFamily: fonts.title, fontSize: 13, fontWeight: '700', letterSpacing: 2.2, marginBottom: space.xs },
+  kickerRow: { flexDirection: 'row', alignItems: 'center', gap: space.xs, marginBottom: space.xs },
+  kicker: { fontFamily: fonts.title, fontSize: 13, fontWeight: '700', letterSpacing: 2.2, flexShrink: 1 },
   title: { fontFamily: fonts.title, fontSize: 32, lineHeight: 38, fontWeight: '700' },
   note: { fontSize: 16, lineHeight: 22, marginTop: space.s },
   neat: { borderWidth: 2, padding: 3, marginBottom: space.l },
   neatInner: { borderWidth: StyleSheet.hairlineWidth, padding: space.l },
-  tag: { paddingHorizontal: 7, paddingVertical: 3, alignSelf: 'flex-start' },
+  tag: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 7, paddingVertical: 3, alignSelf: 'flex-start' },
   tagText: { fontFamily: fonts.title, fontSize: 11, fontWeight: '700', letterSpacing: 1.4 },
   sounding: { ...soundingText, fontSize: 40, lineHeight: 48, fontWeight: '600' },
   unit: { fontSize: 17, fontStyle: 'italic' },
   caption: { fontSize: 14, lineHeight: 19 },
   row: { flexDirection: 'row', minHeight: MIN_TARGET + 24, borderBottomWidth: StyleSheet.hairlineWidth, paddingVertical: space.m, gap: space.m },
+  rowChevron: { alignSelf: 'center' },
   rowMark: { width: 3 },
   rowLine: { flexDirection: 'row', alignItems: 'baseline', gap: space.xs },
   rowTitle: { fontSize: 17, fontWeight: '600', flexShrink: 1 },
@@ -188,7 +199,7 @@ const styles = StyleSheet.create({
   rowFoot: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.s, marginTop: space.s },
   rowDetail: { fontSize: 14, lineHeight: 19, flexShrink: 1 },
   tabs: { flexDirection: 'row', borderWidth: 2, marginBottom: space.l },
-  tab: { flex: 1, minHeight: MIN_TARGET + 4, alignItems: 'center', justifyContent: 'center', paddingVertical: space.xs, paddingHorizontal: space.xs },
+  tab: { flex: 1, minHeight: MIN_TARGET + 4, gap: 2, alignItems: 'center', justifyContent: 'center', paddingVertical: space.xs, paddingHorizontal: space.xs },
   tabText: { fontFamily: fonts.title, fontSize: 14, fontWeight: '700', letterSpacing: 0.8, textAlign: 'center' },
   tabCount: { ...soundingText, fontSize: 13 },
 });

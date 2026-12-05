@@ -1,17 +1,18 @@
 import { useEffect } from 'react';
 import { ActivityIndicator, Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
+import { Icon, type IconName } from '@foundry/icons';
 import { usePro } from '../src/state/AppState';
 import { LINKS } from '../src/links';
 import { Banner, Body, Button, LampHeader, Screen } from '../src/ui/components';
 import { fonts, MIN_TARGET, space, useScaleTheme } from '../src/ui/theme';
 
-const PERKS = [
-  ['The whole collection', 'Add every animal to the roster — the free plan covers one, with unlimited logs.'],
-  ['Feeding-day reminders', 'A local notification on each feeding day from your own interval. No account, no server.'],
-  ['CSV export', 'Open feeding, shed, weight and care history in any spreadsheet.'],
-  ['Backup & restore', 'Save a file you control and restore it on a new phone.'],
-] as const;
+const PERKS: readonly (readonly [IconName, string, string])[] = [
+  ['animal', 'The whole collection', 'Every animal on the roster. Free covers one.'],
+  ['bell', 'Feeding-day reminders', 'A local notification each feeding day, from your own interval. No account.'],
+  ['exportTable', 'CSV export', 'Feeding, shed, weight and care history in any spreadsheet.'],
+  ['backup', 'Backup & restore', 'Save a file you control; restore it on a new phone.'],
+];
 
 export default function ProScreen() {
   const { p } = useScaleTheme();
@@ -32,15 +33,18 @@ export default function ProScreen() {
   return (
     <Screen>
       <LampHeader
+        icon="pro"
         kicker="ScaleRota Pro"
         title={pro.isPro ? 'Pro is active.' : 'Room for the whole rack.'}
-        note={reason === 'animals' ? 'The free plan keeps one animal with unlimited logs. Pro adds the rest.' : undefined}
+        note={reason === 'animals' ? 'Free keeps one animal. Pro adds more.' : undefined}
       />
       {pro.error ? <Banner tone="error" text={pro.error} onDismiss={pro.clearError} /> : null}
 
-      {PERKS.map(([title, text]) => (
+      {PERKS.map(([icon, title, text]) => (
         <View key={title} style={[styles.perk, { borderColor: p.rule }]}>
-          <View style={[styles.perkDot, { backgroundColor: p.lamp }]} />
+          <View style={[styles.perkDot, { backgroundColor: p.band }]}>
+            <Icon name={icon} size={18} color={p.onBand} />
+          </View>
           <View style={styles.perkBody}>
             <Text style={[styles.perkTitle, { color: p.ink }]}>{title}</Text>
             <Text style={[styles.perkText, { color: p.muted }]}>{text}</Text>
@@ -59,6 +63,7 @@ export default function ProScreen() {
 
       {!pro.isPro && annual ? (
         <Button
+          icon="pro"
           label={`${annual.displayPrice} per year`}
           hint="Starts an annual subscription through your store account"
           disabled={pro.busy}
@@ -68,6 +73,7 @@ export default function ProScreen() {
       {!pro.isPro && monthly ? (
         <Button
           kind="quiet"
+          icon="calendar"
           label={`${monthly.displayPrice} per month`}
           hint="Starts a monthly subscription through your store account"
           disabled={pro.busy}
@@ -103,7 +109,7 @@ function LinkText({ label, onPress }: { label: string; onPress: () => void }) {
 
 const styles = StyleSheet.create({
   perk: { flexDirection: 'row', gap: space.m, borderBottomWidth: StyleSheet.hairlineWidth, paddingVertical: space.m },
-  perkDot: { width: 10, height: 10, borderRadius: 5, marginTop: 8 },
+  perkDot: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
   perkBody: { flex: 1 },
   perkTitle: { fontFamily: fonts.display, fontSize: 19, fontWeight: '700' },
   perkText: { fontFamily: fonts.body, fontSize: 15, lineHeight: 21, marginTop: 2 },

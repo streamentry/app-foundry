@@ -71,7 +71,7 @@ export default function SystemForm() {
   };
 
   return (
-    <Screen footer={<Button label={existing ? 'Save changes' : 'Add system'} onPress={save} disabled={saving} />}>
+    <Screen footer={<Button icon="save" label={existing ? 'Save' : 'Add system'} accessibilityLabel={existing ? 'Save changes' : undefined} onPress={save} disabled={saving} />}>
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
       <Field label="Name or location" value={name} onChangeText={setName} placeholder="e.g. Back field septic tank" maxLength={60} autoFocus={!existing} returnKeyType="done" />
       <Choice label="System type" options={SYSTEM_KINDS} labels={SYSTEM_LABELS} value={kind} onChange={setKind} />
@@ -81,13 +81,13 @@ export default function SystemForm() {
         onChangeText={(t) => setInterval(t.replace(/[^0-9]/g, ''))}
         keyboardType="number-pad"
         placeholder="Optional"
-        help="Use the schedule your contractor, local authority or manual gives you. Acrefolio does not suggest intervals."
+        help="Use your contractor's or manual's schedule. Acrefolio suggests none."
         maxLength={3}
       />
       <DateField label="Next due date (optional)" value={due} onChange={setDue} optional />
-      <Body muted>A date you set here wins over the repeat interval. Clear it to go back to counting from the last service.</Body>
+      <Body muted>A date set here wins over the repeat interval.</Body>
       <Field label="Notes" value={notes} onChangeText={setNotes} placeholder="Tank size, lid location, permit number…" multiline maxLength={500} />
-      {existing ? <Button kind="danger" label="Delete system and its history" onPress={remove} /> : null}
+      {existing ? <Button kind="danger" icon="delete" label="Delete system" accessibilityLabel="Delete system and its history" onPress={remove} /> : null}
     </Screen>
   );
 }

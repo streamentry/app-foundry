@@ -1,0 +1,136 @@
+/**
+ * The Foundry icon vocabulary.
+ *
+ * One semantic name maps to the platform's own symbol set: SF Symbols on iOS and
+ * Material Symbols on Android, both rendered by `expo-symbols`. Screens ask for
+ * meaning (`delete`, `export`), never for a glyph, so the same action always looks
+ * the same across apps and each platform keeps its native shape language.
+ *
+ * Add a name here before using a new icon. `tests/registry.test.mjs` checks every
+ * entry against the real SF Symbols and Material Symbols name lists.
+ */
+export interface PlatformSymbol {
+  /** SF Symbols name, e.g. `trash`. Prefer the outline form; use `.fill` for selected or primary states. */
+  readonly ios: string;
+  /** Material Symbols name in snake_case, e.g. `delete`. */
+  readonly android: string;
+}
+
+export const ICONS = {
+  // Actions
+  add: { ios: 'plus', android: 'add' },
+  addCircle: { ios: 'plus.circle.fill', android: 'add_circle' },
+  edit: { ios: 'pencil', android: 'edit' },
+  delete: { ios: 'trash', android: 'delete' },
+  share: { ios: 'square.and.arrow.up', android: 'share' },
+  exportTable: { ios: 'tablecells', android: 'table_view' },
+  backup: { ios: 'externaldrive.badge.checkmark', android: 'backup' },
+  restore: { ios: 'clock.arrow.circlepath', android: 'restore' },
+  search: { ios: 'magnifyingglass', android: 'search' },
+  settings: { ios: 'gearshape', android: 'settings' },
+  close: { ios: 'xmark', android: 'close' },
+  undo: { ios: 'arrow.uturn.backward', android: 'undo' },
+  increment: { ios: 'plus', android: 'add' },
+  decrement: { ios: 'minus', android: 'remove' },
+  save: { ios: 'checkmark', android: 'check' },
+  reveal: { ios: 'eye', android: 'visibility' },
+  conceal: { ios: 'eye.slash', android: 'visibility_off' },
+  play: { ios: 'play.fill', android: 'play_arrow' },
+  stop: { ios: 'stop.fill', android: 'stop' },
+  more: { ios: 'ellipsis', android: 'more_horiz' },
+  filter: { ios: 'line.3.horizontal.decrease', android: 'filter_list' },
+  sort: { ios: 'arrow.up.arrow.down', android: 'swap_vert' },
+  attach: { ios: 'paperclip', android: 'attach_file' },
+  camera: { ios: 'camera', android: 'photo_camera' },
+
+  // Navigation and disclosure
+  chevronRight: { ios: 'chevron.right', android: 'chevron_right' },
+  chevronLeft: { ios: 'chevron.left', android: 'chevron_left' },
+  chevronDown: { ios: 'chevron.down', android: 'expand_more' },
+  chevronUp: { ios: 'chevron.up', android: 'expand_less' },
+
+  // State and status
+  done: { ios: 'checkmark.circle.fill', android: 'check_circle' },
+  todo: { ios: 'circle', android: 'radio_button_unchecked' },
+  info: { ios: 'info.circle', android: 'info' },
+  warning: { ios: 'exclamationmark.triangle', android: 'warning' },
+  overdue: { ios: 'exclamationmark.circle.fill', android: 'error' },
+  soon: { ios: 'clock.badge.exclamationmark', android: 'schedule' },
+  ok: { ios: 'checkmark.seal', android: 'verified' },
+  locked: { ios: 'lock', android: 'lock' },
+  privacy: { ios: 'lock.shield', android: 'shield' },
+  offline: { ios: 'iphone', android: 'smartphone' },
+  pro: { ios: 'star.circle', android: 'stars' },
+  empty: { ios: 'tray', android: 'inbox' },
+
+  // Objects and fields
+  calendar: { ios: 'calendar', android: 'calendar_month' },
+  clock: { ios: 'clock', android: 'schedule' },
+  timer: { ios: 'timer', android: 'timer' },
+  bell: { ios: 'bell', android: 'notifications' },
+  note: { ios: 'note.text', android: 'sticky_note_2' },
+  list: { ios: 'list.bullet', android: 'list' },
+  tag: { ios: 'tag', android: 'sell' },
+  number: { ios: 'number', android: 'tag' },
+  money: { ios: 'banknote', android: 'payments' },
+  receipt: { ios: 'doc.text', android: 'receipt_long' },
+  document: { ios: 'doc', android: 'description' },
+  person: { ios: 'person', android: 'person' },
+  people: { ios: 'person.2', android: 'group' },
+  location: { ios: 'mappin.and.ellipse', android: 'location_on' },
+  gauge: { ios: 'gauge.with.dots.needle.33percent', android: 'speed' },
+  thermometer: { ios: 'thermometer.medium', android: 'thermostat' },
+  drop: { ios: 'drop', android: 'water_drop' },
+  bolt: { ios: 'bolt', android: 'bolt' },
+  flame: { ios: 'flame', android: 'local_fire_department' },
+  wrench: { ios: 'wrench.and.screwdriver', android: 'build' },
+  history: { ios: 'clock.arrow.trianglehead.counterclockwise.rotate.90', android: 'history' },
+  chart: { ios: 'chart.bar', android: 'bar_chart' },
+  card: { ios: 'rectangle.on.rectangle', android: 'style' },
+
+  // Domains (category marks for research prototypes and app headers)
+  work: { ios: 'hammer', android: 'construction' },
+  business: { ios: 'briefcase', android: 'work' },
+  home: { ios: 'house', android: 'home' },
+  family: { ios: 'figure.2.and.child.holdinghands', android: 'family_restroom' },
+  pets: { ios: 'pawprint', android: 'pets' },
+  travel: { ios: 'car', android: 'directions_car' },
+  crafts: { ios: 'paintbrush', android: 'palette' },
+  learning: { ios: 'book', android: 'menu_book' },
+  admin: { ios: 'folder', android: 'folder' },
+  specialist: { ios: 'square.grid.2x2', android: 'apps' },
+  boat: { ios: 'sailboat', android: 'sailing' },
+  truck: { ios: 'truck.box', android: 'local_shipping' },
+  certificate: { ios: 'rosette', android: 'workspace_premium' },
+  scale: { ios: 'scalemass', android: 'scale' },
+  leaf: { ios: 'leaf', android: 'eco' },
+  medical: { ios: 'cross.case', android: 'medical_services' },
+  anchor: { ios: 'ferry', android: 'anchor' },
+  fuel: { ios: 'fuelpump', android: 'local_gas_station' },
+  engine: { ios: 'engine.combustion', android: 'settings_suggest' },
+  sun: { ios: 'sun.max', android: 'light_mode' },
+  moon: { ios: 'moon', android: 'dark_mode' },
+  sunrise: { ios: 'sunrise', android: 'wb_twilight' },
+  sunset: { ios: 'sunset', android: 'routine' },
+  swap: { ios: 'arrow.left.arrow.right', android: 'swap_horiz' },
+  today: { ios: 'calendar.badge.clock', android: 'today' },
+  weight: { ios: 'scalemass', android: 'monitor_weight' },
+  animal: { ios: 'hare', android: 'cruelty_free' },
+  shield: { ios: 'checkmark.shield', android: 'verified_user' },
+  link: { ios: 'link', android: 'link' },
+  photo: { ios: 'photo', android: 'image' },
+  cart: { ios: 'cart', android: 'shopping_cart' },
+  box: { ios: 'shippingbox', android: 'inventory_2' },
+  pin: { ios: 'pin', android: 'push_pin' },
+  feed: { ios: 'fork.knife', android: 'restaurant' },
+  shed: { ios: 'arrow.triangle.2.circlepath', android: 'autorenew' },
+  refuse: { ios: 'hand.raised', android: 'block' },
+  void: { ios: 'circle.slash', android: 'do_not_disturb_on' },
+  coins: { ios: 'centsign.circle', android: 'toll' },
+} as const satisfies Record<string, PlatformSymbol>;
+
+export type IconName = keyof typeof ICONS;
+
+export function isIconName(value: string): value is IconName {
+  return Object.hasOwn(ICONS, value);
+}

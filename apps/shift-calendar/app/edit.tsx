@@ -5,6 +5,7 @@ import {
   Text, TextInput, View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Icon } from '@foundry/icons';
 import {
   assertDateKey, dateKey, DEFAULT_TIMES, durationMinutes, makeShift,
   SHIFT_KINDS, SHIFT_LABELS, type ShiftKind,
@@ -13,7 +14,7 @@ import { deleteShift, listShifts, remindersEnabled, upsertShift } from '../src/d
 import { syncReminders } from '../src/services/reminders';
 import { fullDate, readableError } from '../src/utils/presentation';
 import { useSignalTheme } from '../src/ui/theme';
-import { Action, PageHeader, styles } from '../src/ui/components';
+import { Action, IconAction, PageHeader, SHIFT_ICONS, styles } from '../src/ui/components';
 import { hapticSelection, hapticSuccess } from '../src/ui/haptics';
 
 function selectedDate(raw: string | undefined): string {
@@ -134,7 +135,8 @@ export default function EditShiftScreen() {
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.page}>
           <PageHeader eyebrow={existing ? 'EDIT ROSTER' : 'NEW ROSTER ENTRY'} title={fullDate(date)}
-            subtitle="One entry per day. Overnight shifts end the next calendar day." p={p} />
+            subtitle="One entry per day. Overnight shifts end the next day." p={p}
+            right={existing ? <IconAction icon="delete" label="Remove entry" kind="danger" p={p} disabled={!ready || saving} onPress={askDelete} /> : undefined} />
 
           <View style={{ gap: 12 }}>
             <Text style={{ color: p.ink, fontSize: 17, fontWeight: '800' }}>Shift type</Text>
@@ -151,7 +153,10 @@ export default function EditShiftScreen() {
                     style={{ width: '48%', minHeight: 66, paddingHorizontal: 12, gap: 5, justifyContent: 'center',
                       borderRadius: 9, borderWidth: 1.5, borderColor: selected ? p.accent : p.border, backgroundColor: selected ? p.tint : p.surface }}
                   >
-                    <Text style={{ fontSize: 16, fontWeight: '800', color: selected ? p.onTint : p.ink }}>{SHIFT_LABELS[value]}</Text>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 7 }}>
+                      <Icon name={SHIFT_ICONS[value]} size={19} color={selected ? p.onTint : p.accent} weight="semibold" />
+                      <Text style={{ fontSize: 16, fontWeight: '800', color: selected ? p.onTint : p.ink }}>{SHIFT_LABELS[value]}</Text>
+                    </View>
                     <Text style={{ fontSize: 12, color: selected ? p.onTint : p.muted }}>
                       {value === 'off' ? 'No scheduled work' : DEFAULT_TIMES[value].start + '–' + DEFAULT_TIMES[value].end}
                     </Text>
@@ -163,10 +168,13 @@ export default function EditShiftScreen() {
 
           {kind !== 'off' ? (
             <View style={{ gap: 12 }}>
-              <Text style={{ color: p.ink, fontSize: 17, fontWeight: '800' }}>Working hours · 24-hour time</Text>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                <Icon name="clock" size={19} color={p.accent} weight="semibold" />
+                <Text style={{ color: p.ink, fontSize: 17, fontWeight: '800' }}>Hours · 24-hour</Text>
+              </View>
               <View style={{ flexDirection: 'row', gap: 12 }}>
                 <View style={{ flex: 1, gap: 8 }}>
-                  <Text style={{ color: p.muted, fontSize: 14 }}>Start (HH:mm)</Text>
+                  <Text style={{ color: p.muted, fontSize: 14 }}>Start</Text>
                   <TextInput
                     style={inputStyle} value={start} onChangeText={setStart}
                     keyboardType="numbers-and-punctuation" autoCorrect={false} maxLength={5}
@@ -174,7 +182,7 @@ export default function EditShiftScreen() {
                   />
                 </View>
                 <View style={{ flex: 1, gap: 8 }}>
-                  <Text style={{ color: p.muted, fontSize: 14 }}>End (HH:mm)</Text>
+                  <Text style={{ color: p.muted, fontSize: 14 }}>End</Text>
                   <TextInput
                     style={inputStyle} value={end} onChangeText={setEnd}
                     keyboardType="numbers-and-punctuation" autoCorrect={false} maxLength={5}
@@ -182,15 +190,21 @@ export default function EditShiftScreen() {
                   />
                 </View>
               </View>
-              <Text style={{ color: p.muted, fontSize: 13 }}>
-                {hours === null ? 'Enter valid times (e.g., 07:00 and 15:00).' :
-                  hours + ' nominal scheduled hours' + (end <= start ? ' · overnight' : '')}
-              </Text>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                <Icon name={hours === null ? 'warning' : end <= start ? 'moon' : 'timer'} size={16} color={p.muted} />
+                <Text style={{ color: p.muted, fontSize: 13, flex: 1 }}>
+                  {hours === null ? 'Use HH:mm, e.g. 07:00.' :
+                    hours + ' nominal hours' + (end <= start ? ' · overnight' : '')}
+                </Text>
+              </View>
             </View>
           ) : null}
 
           <View style={{ gap: 9 }}>
-            <Text style={{ color: p.ink, fontSize: 17, fontWeight: '800' }}>Note (optional)</Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              <Icon name="note" size={19} color={p.accent} weight="semibold" />
+              <Text style={{ color: p.ink, fontSize: 17, fontWeight: '800' }}>Note</Text>
+            </View>
             <TextInput
               style={{ color: p.ink, backgroundColor: p.surface, borderColor: p.border, borderWidth: 1,
                 borderRadius: 9, minHeight: 94, fontSize: 16, padding: 14, textAlignVertical: 'top' }}
@@ -202,14 +216,14 @@ export default function EditShiftScreen() {
           </View>
 
           {error ? <Text accessibilityRole="alert" style={{ color: p.ink, borderWidth: 1, borderColor: p.accent, padding: 12 }}>{error}</Text> : null}
-          <Action label={saving ? 'Saving…' : kind === 'off' ? 'Save day off' : 'Save shift'}
+          <Action label={saving ? 'Saving…' : kind === 'off' ? 'Save day off' : 'Save shift'} icon="save"
             disabled={!ready || saving || (kind !== 'off' && hours === null)} p={p} onPress={() => { void save(); }} />
 
-          {existing ? <Action label="Remove this entry" destructive p={p} disabled={!ready || saving} onPress={askDelete} /> : null}
 
-          <Text style={{ color: p.muted, fontSize: 13, lineHeight: 20 }}>
-            Saved only to this device. No account, no cloud sync. Use Settings to export a CSV backup.
-          </Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+            <Icon name="offline" size={14} color={p.muted} />
+            <Text style={{ color: p.muted, fontSize: 13 }}>Saved on this device only. No account or sync.</Text>
+          </View>
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>

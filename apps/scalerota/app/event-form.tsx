@@ -39,7 +39,7 @@ export default function EventForm() {
     return (
       <Screen>
         <Body>This animal is no longer in your records.</Body>
-        <Button kind="quiet" label="Close" onPress={() => router.back()} />
+        <Button kind="quiet" icon="close" label="Close" onPress={() => router.back()} />
       </Screen>
     );
   }
@@ -94,7 +94,7 @@ export default function EventForm() {
   };
 
   return (
-    <Screen footer={<Button label={existing ? 'Save changes' : `Log ${EVENT_LABELS[kind].toLowerCase()}`} onPress={save} disabled={saving} />}>
+    <Screen footer={<Button icon={existing ? 'save' : 'add'} label={existing ? 'Save' : `Log ${EVENT_LABELS[kind].toLowerCase()}`} accessibilityLabel={existing ? 'Save changes' : `Log ${EVENT_LABELS[kind].toLowerCase()}`} onPress={save} disabled={saving} />}>
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
       <Body muted>{animal.name}</Body>
       <Choice label="Entry type" options={EVENT_KINDS} labels={EVENT_LABELS} value={kind} onChange={setKind} />
@@ -123,7 +123,7 @@ export default function EventForm() {
 
       <Field label={kind === 'note' ? 'Note (required)' : 'Note'} value={note} onChangeText={setNote}
         placeholder={kind === 'note' ? 'What do you want to remember?' : 'Optional'} multiline maxLength={MAX_TEXT} />
-      {existing ? <Button kind="danger" label="Delete this entry" onPress={remove} /> : null}
+      {existing ? <Button kind="danger" icon="delete" label="Delete entry" accessibilityLabel="Delete this entry" onPress={remove} /> : null}
     </Screen>
   );
 }

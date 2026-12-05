@@ -3,9 +3,10 @@ import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, typ
 import DateTimePicker, { type DateTimePickerEvent } from '@react-native-community/datetimepicker';
 import { FlashList } from '@shopify/flash-list';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Icon, type IconName } from '@foundry/icons';
 import { dateKey, fromDateKey, type DueStatus } from '../domain/property';
 import { hapticSelection } from './haptics';
-import { fonts, MIN_TARGET, space, STATUS_WORD, statusColor, useAcreTheme } from './theme';
+import { fonts, MIN_TARGET, STATUS_ICON, space, STATUS_WORD, statusColor, useAcreTheme } from './theme';
 
 function ScreenFooter({ footer }: { footer: ReactNode }) {
   const { p } = useAcreTheme();
@@ -70,11 +71,16 @@ export function Screen({ children, footer }: { children: ReactNode; footer?: Rea
 }
 
 /** Survey-notebook heading: mono plot reference, serif title, ruled underline. */
-export function SurveyHeader({ plot, title, note, right }: { plot: string; title: string; note?: string; right?: ReactNode }) {
+export function SurveyHeader({ plot, title, note, right, icon }: { plot: string; title: string; note?: string; right?: ReactNode; icon?: IconName }) {
   const { p } = useAcreTheme();
   return (
     <View style={styles.header}>
       <View style={styles.headerRow}>
+        {icon ? (
+          <View style={[styles.glyph, { borderColor: p.ink, backgroundColor: p.paper }]}>
+            <Icon name={icon} size={26} color={p.accent} weight="regular" />
+          </View>
+        ) : null}
         <View style={{ flex: 1 }}>
           <Text style={[styles.plot, { color: p.accent }]}>{plot}</Text>
           <Text accessibilityRole="header" style={[styles.title, { color: p.ink }]}>{title}</Text>
@@ -103,6 +109,7 @@ export function StatusStamp({ status }: { status: DueStatus }) {
   const c = statusColor(p, status);
   return (
     <View style={[styles.stamp, { borderColor: c }]}>
+      <Icon name={STATUS_ICON[status]} size={13} color={c} weight="bold" />
       <Text style={[styles.stampText, { color: c }]}>{STATUS_WORD[status]}</Text>
     </View>
   );
@@ -111,6 +118,7 @@ export function StatusStamp({ status }: { status: DueStatus }) {
 export interface ServiceCardProps {
   title: string;
   kicker: string;
+  kindIcon?: IconName;
   status: DueStatus;
   dueLine: string;
   dueDate: string | null;
@@ -119,7 +127,7 @@ export interface ServiceCardProps {
 }
 
 /** A dated service card with a status rail; the whole card is one accessible button. */
-export function ServiceCard({ title, kicker, status, dueLine, dueDate, detail, onPress }: ServiceCardProps) {
+export function ServiceCard({ title, kicker, kindIcon, status, dueLine, dueDate, detail, onPress }: ServiceCardProps) {
   const { p } = useAcreTheme();
   const c = statusColor(p, status);
   return (
@@ -133,7 +141,10 @@ export function ServiceCard({ title, kicker, status, dueLine, dueDate, detail, o
       <View style={[styles.rail, { backgroundColor: c }]} />
       <View style={styles.cardBody}>
         <View style={styles.cardTop}>
-          <Text style={[styles.kicker, { color: p.muted }]}>{kicker.toUpperCase()}</Text>
+          <View style={styles.kickerRow}>
+            {kindIcon ? <Icon name={kindIcon} size={16} color={p.accent} weight="semibold" /> : null}
+            <Text style={[styles.kicker, { color: p.muted }]}>{kicker.toUpperCase()}</Text>
+          </View>
           <StatusStamp status={status} />
         </View>
         <Text style={[styles.cardTitle, { color: p.ink }]}>{title}</Text>
@@ -143,12 +154,16 @@ export function ServiceCard({ title, kicker, status, dueLine, dueDate, detail, o
         </View>
         <Text style={[styles.detail, { color: p.muted }]}>{detail}</Text>
       </View>
+      <View style={styles.disclosure}>
+        <Icon name="chevronRight" size={18} color={p.muted} weight="semibold" />
+      </View>
     </Pressable>
   );
 }
 
-export function Button({ label, onPress, kind = 'primary', disabled = false, hint }: {
+export function Button({ label, onPress, kind = 'primary', disabled = false, hint, icon, accessibilityLabel }: {
   label: string; onPress: () => void; kind?: 'primary' | 'quiet' | 'danger'; disabled?: boolean; hint?: string;
+  icon?: IconName; accessibilityLabel?: string;
 }) {
   const { p } = useAcreTheme();
   const bg = kind === 'primary' ? p.accent : 'transparent';
@@ -157,14 +172,50 @@ export function Button({ label, onPress, kind = 'primary', disabled = false, hin
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
       accessibilityHint={hint}
       accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={onPress}
       style={({ pressed }) => [styles.button, { backgroundColor: bg, borderColor: border, opacity: disabled ? 0.45 : pressed ? 0.78 : 1 }]}
     >
+      {icon ? <Icon name={icon} size={19} color={fg} weight="semibold" /> : null}
       <Text style={[styles.buttonText, { color: fg }]}>{label}</Text>
     </Pressable>
+  );
+}
+
+/** Icon-only square control for universal actions. `label` is the spoken name. */
+export function IconButton({ icon, label, onPress, tone = 'accent', disabled = false }: {
+  icon: IconName; label: string; onPress: () => void; tone?: 'accent' | 'ink' | 'danger'; disabled?: boolean;
+}) {
+  const { p } = useAcreTheme();
+  const fg = tone === 'danger' ? p.overdue : tone === 'ink' ? p.ink : p.accent;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      style={({ pressed }) => [styles.iconButton, { borderColor: p.rule, backgroundColor: pressed ? p.statusTint : p.paper, opacity: disabled ? 0.45 : 1 }]}
+    >
+      <Icon name={icon} size={22} color={fg} weight="semibold" />
+    </Pressable>
+  );
+}
+
+/** Symbol in a tinted circle, one short line, then the primary action (passed as children). */
+export function EmptyState({ icon, title, children }: { icon: IconName; title: string; children?: ReactNode }) {
+  const { p } = useAcreTheme();
+  return (
+    <View style={[styles.empty, { borderColor: p.rule }]}>
+      <View style={[styles.emptyCircle, { backgroundColor: p.statusTint }]}>
+        <Icon name={icon} size={34} color={p.accent} weight="light" />
+      </View>
+      <Text style={[styles.emptyTitle, { color: p.ink }]}>{title}</Text>
+      {children}
+    </View>
   );
 }
 
@@ -237,12 +288,11 @@ export function DateField({ label, value, onChange, optional = false }: {
           onPress={() => setOpen((v) => !v)}
           style={[styles.input, styles.dateButton, { backgroundColor: p.paper, borderColor: p.rule }]}
         >
+          <Icon name="calendar" size={20} color={p.accent} weight="semibold" />
           <Text style={[styles.dateText, { color: value ? p.ink : p.muted }]}>{value ?? 'Choose a date'}</Text>
         </Pressable>
         {optional && value ? (
-          <Pressable accessibilityRole="button" accessibilityLabel={`Clear ${label}`} onPress={() => onChange(null)} style={styles.clear}>
-            <Text style={[styles.chipText, { color: p.accent }]}>Clear</Text>
-          </Pressable>
+          <IconButton icon="close" label={`Clear ${label}`} tone="ink" onPress={() => onChange(null)} />
         ) : null}
       </View>
       {open ? (
@@ -264,12 +314,9 @@ export function Banner({ text, tone = 'info', onDismiss }: { text: string; tone?
   const c = tone === 'error' ? p.overdue : p.ink;
   return (
     <View accessibilityRole="alert" style={[styles.banner, { borderColor: c, backgroundColor: p.statusTint }]}>
+      <Icon name={tone === 'error' ? 'overdue' : 'info'} size={20} color={c} weight="semibold" />
       <Text style={[styles.bannerText, { color: c }]}>{text}</Text>
-      {onDismiss ? (
-        <Pressable accessibilityRole="button" accessibilityLabel="Dismiss message" onPress={onDismiss} style={styles.clear}>
-          <Text style={[styles.chipText, { color: c }]}>Dismiss</Text>
-        </Pressable>
-      ) : null}
+      {onDismiss ? <IconButton icon="close" label="Dismiss message" tone={tone === 'error' ? 'danger' : 'ink'} onPress={onDismiss} /> : null}
     </View>
   );
 }
@@ -284,7 +331,7 @@ const styles = StyleSheet.create({
   column: { width: '100%', maxWidth: 720, alignSelf: 'center' },
   footer: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 20, paddingTop: space.m, borderTopWidth: StyleSheet.hairlineWidth },
   header: { marginBottom: space.xl },
-  headerRow: { flexDirection: 'row', alignItems: 'flex-end', gap: space.m },
+  headerRow: { flexDirection: 'row', alignItems: 'center', gap: space.m },
   plot: { fontFamily: fonts.mono, fontSize: 13, letterSpacing: 1.2, marginBottom: space.xs },
   title: { fontFamily: fonts.serif, fontSize: 34, lineHeight: 40, fontWeight: '700' },
   note: { fontSize: 16, lineHeight: 22, marginTop: space.s },
@@ -292,10 +339,17 @@ const styles = StyleSheet.create({
   ruleThin: { height: StyleSheet.hairlineWidth, marginTop: 3 },
   sectionRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: space.xl, marginBottom: space.s },
   section: { fontFamily: fonts.mono, fontSize: 13, letterSpacing: 1.4 },
-  stamp: { borderWidth: 1.5, borderRadius: 3, paddingHorizontal: 6, paddingVertical: 2, transform: [{ rotate: '-2deg' }] },
+  stamp: { flexDirection: 'row', alignItems: 'center', gap: 4, borderWidth: 1.5, borderRadius: 3, paddingHorizontal: 6, paddingVertical: 2, transform: [{ rotate: '-2deg' }] },
   stampText: { fontFamily: fonts.mono, fontSize: 12, fontWeight: '700', letterSpacing: 1 },
   card: { flexDirection: 'row', borderWidth: 1, borderRadius: 4, marginBottom: space.m, overflow: 'hidden', minHeight: MIN_TARGET },
   rail: { width: 6 },
+  kickerRow: { flexDirection: 'row', alignItems: 'center', gap: space.xs, flexShrink: 1 },
+  disclosure: { justifyContent: 'center', paddingRight: space.m },
+  glyph: { width: 52, height: 52, borderWidth: 1.5, borderRadius: 4, alignItems: 'center', justifyContent: 'center' },
+  iconButton: { width: MIN_TARGET + 4, height: MIN_TARGET + 4, borderWidth: 1, borderRadius: 4, alignItems: 'center', justifyContent: 'center' },
+  empty: { borderWidth: 1, borderStyle: 'dashed', borderRadius: 4, padding: space.xl, marginBottom: space.l, alignItems: 'center', gap: space.m },
+  emptyCircle: { width: 72, height: 72, borderRadius: 36, alignItems: 'center', justifyContent: 'center' },
+  emptyTitle: { fontFamily: fonts.serif, fontSize: 22, fontWeight: '700', textAlign: 'center' },
   cardBody: { flex: 1, padding: space.l },
   cardTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: space.s },
   kicker: { fontFamily: fonts.mono, fontSize: 12, letterSpacing: 1.2, flexShrink: 1 },
@@ -304,7 +358,7 @@ const styles = StyleSheet.create({
   dueDate: { fontFamily: fonts.mono, fontSize: 18, fontWeight: '700' },
   dueLine: { fontSize: 15, fontWeight: '600' },
   detail: { fontSize: 15, lineHeight: 21, marginTop: space.xs },
-  button: { minHeight: MIN_TARGET + 6, borderRadius: 4, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.l, marginTop: space.s },
+  button: { minHeight: MIN_TARGET + 6, borderRadius: 4, borderWidth: 1.5, flexDirection: 'row', gap: space.s, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.l, marginTop: space.s },
   buttonText: { fontSize: 17, fontWeight: '700' },
   field: { marginBottom: space.l },
   label: { fontSize: 16, fontWeight: '600', marginBottom: space.s },
@@ -315,7 +369,7 @@ const styles = StyleSheet.create({
   chip: { minHeight: MIN_TARGET, justifyContent: 'center', paddingHorizontal: space.m, borderWidth: 1, borderRadius: 4 },
   chipText: { fontSize: 15, fontWeight: '600' },
   dateRow: { flexDirection: 'row', alignItems: 'center', gap: space.s },
-  dateButton: { flex: 1, justifyContent: 'center' },
+  dateButton: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: space.s },
   dateText: { fontFamily: fonts.mono, fontSize: 17 },
   clear: { minHeight: MIN_TARGET, minWidth: MIN_TARGET, justifyContent: 'center', alignItems: 'center', paddingHorizontal: space.s },
   banner: { borderWidth: 1, borderRadius: 4, padding: space.m, marginBottom: space.l, flexDirection: 'row', alignItems: 'center', gap: space.s },

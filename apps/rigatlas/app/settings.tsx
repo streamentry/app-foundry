@@ -91,8 +91,8 @@ export default function Settings() {
 
       <SectionLabel>Plan</SectionLabel>
       <Body>{pro.isPro ? 'RigAtlas Pro is active on this device.' : 'Free plan: one rig, unlimited components and logs.'}</Body>
-      {!pro.isPro ? <Button label="See RigAtlas Pro" onPress={() => router.push('/pro')} /> : null}
-      <Button kind="quiet" label="Restore purchases" disabled={pro.busy} onPress={() => void pro.restore()} />
+      {!pro.isPro ? <Button icon="pro" label="See Pro" accessibilityLabel="See RigAtlas Pro" onPress={() => router.push('/pro')} /> : null}
+      <Button kind="quiet" icon="restore" label="Restore purchases" disabled={pro.busy} onPress={() => void pro.restore()} />
 
       <SectionLabel>Reminders</SectionLabel>
       <View style={[styles.row, { borderColor: p.rule }]}>
@@ -105,25 +105,21 @@ export default function Settings() {
           trackColor={{ true: p.accent, false: p.rule }}
         />
       </View>
-      <Body muted>Reminders follow date intervals. Mileage and hour intervals can't be predicted, so they show on the atlas page when you update a meter.</Body>
+      <Body muted>Reminders cover date intervals only. Mileage and hours show on the atlas page.</Body>
 
       <SectionLabel>Your records</SectionLabel>
-      <Body muted>Everything stays on this device. Nothing is uploaded unless you choose where to send a file.</Body>
-      <Button kind="quiet" label={`Export CSV${pro.isPro ? '' : ' (Pro)'}`} disabled={busy}
+      <Body muted>Stays on this device. Nothing is uploaded unless you send a file.</Body>
+      <Button kind="quiet" icon="exportTable" label={`Export CSV${pro.isPro ? '' : ' (Pro)'}`} disabled={busy}
         onPress={() => { if (!needPro()) void run(async () => `Exported ${await shareServiceCSV()} services.`); }} />
-      <Button kind="quiet" label={`Save a backup${pro.isPro ? '' : ' (Pro)'}`} disabled={busy}
+      <Button kind="quiet" icon="backup" label={`Backup${pro.isPro ? '' : ' (Pro)'}`} accessibilityLabel="Save a backup" disabled={busy}
         onPress={() => { if (!needPro()) void run(async () => { await shareBackup(); return null; }); }} />
-      <Button kind="quiet" label={`Restore from backup${pro.isPro ? '' : ' (Pro)'}`} disabled={busy} onPress={restore} />
-      <Button kind="danger" label="Delete all records" disabled={busy} onPress={deleteAll} />
+      <Button kind="quiet" icon="history" label={`Restore backup${pro.isPro ? '' : ' (Pro)'}`} accessibilityLabel="Restore from backup" disabled={busy} onPress={restore} />
+      <Button kind="danger" icon="delete" label="Delete all" accessibilityLabel="Delete all records" disabled={busy} onPress={deleteAll} />
 
       <SectionLabel>About</SectionLabel>
-      <Body muted>
-        RigAtlas is a record keeper. Every interval is one you set; it does not supply manufacturer schedules, read
-        manuals, or certify that a rig is roadworthy or safe. Follow your RV, chassis and equipment manuals and a
-        qualified technician.
-      </Body>
-      <Button kind="quiet" label="Privacy" onPress={() => void Linking.openURL(LINKS.privacy)} />
-      <Button kind="quiet" label="Support" onPress={() => void Linking.openURL(LINKS.support)} />
+      <Body muted>A record keeper. Intervals are yours; it does not certify a rig as roadworthy or safe. Follow your manuals and a qualified technician.</Body>
+      <Button kind="quiet" icon="privacy" label="Privacy" onPress={() => void Linking.openURL(LINKS.privacy)} />
+      <Button kind="quiet" icon="info" label="Support" onPress={() => void Linking.openURL(LINKS.support)} />
       <Text style={[styles.version, { color: p.muted }]}>Version {Constants.expoConfig?.version ?? '—'}</Text>
     </Screen>
   );

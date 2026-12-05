@@ -12,9 +12,10 @@ import {
 import { LEGACY_STORAGE_KEY, legacySessions, appendLegacy } from './legacy.ts';
 import { shareDocument } from './share';
 import {
-  Action, DAY, NIGHT, Label, Panel, Field, DenominationRow, Receipt,
-  errorMessage, formatDay, flexRow, mono,
+  Action, Badge, DAY, NIGHT, Label, Panel, Field, DenominationRow, Receipt,
+  errorMessage, formatDay, flexRow, mono, varianceIcon,
 } from './components';
+import { Icon } from '@foundry/icons';
 const DRAFT_KEY='foundry.cash-close.draft.v1';
 type Step='count'|'review'|'history'|'detail';
 
@@ -255,27 +256,38 @@ export default function CashCloseApp(){
       </View>
     </View>
     <View style={{...flexRow,paddingHorizontal:22,paddingTop:14,gap:10}}>
-      {([{id:'count',label:'Count cash',active:step==='count'||step==='review'},
-        {id:'history',label:'Close history',active:step==='history'||step==='detail'}] as const).map(tab=>
+      {([{id:'count',label:'Count cash',icon:'money',active:step==='count'||step==='review'},
+        {id:'history',label:'Close history',icon:'history',active:step==='history'||step==='detail'}] as const).map(tab=>
         <Pressable key={tab.id} accessibilityRole="tab" accessibilityState={{selected:tab.active}}
+          accessibilityLabel={tab.label}
           onPress={()=>go(tab.id)} style={{flex:1,minHeight:48,backgroundColor:tab.active?c.brand:c.card,
-            borderRadius:12,justifyContent:'center',alignItems:'center'}}>
+            borderRadius:12,justifyContent:'center',alignItems:'center',flexDirection:'row',gap:7}}>
+          <Icon name={tab.icon} size={18} weight={tab.active?'semibold':'regular'} color={tab.active?c.onBrand:c.ink}/>
           <Text style={{color:tab.active?c.onBrand:c.ink,fontWeight:'800'}}>{tab.label}</Text>
         </Pressable>)}
     </View>
     <ScrollView key={step} keyboardShouldPersistTaps="handled"
       contentContainerStyle={{width:'100%',maxWidth:730,alignSelf:'center',padding:22,paddingBottom:84,gap:19}}>
-      {error||store.error?<View style={{backgroundColor:c.card,padding:14,borderWidth:1,borderColor:c.danger,borderRadius:12}}>
-        <Text accessibilityRole="alert" style={{color:c.ink,fontSize:15,lineHeight:23}}>{error||store.error}</Text>
+      {error||store.error?<View style={{backgroundColor:c.card,padding:14,borderWidth:1,borderColor:c.danger,borderRadius:12,
+        flexDirection:'row',gap:10,alignItems:'flex-start'}}>
+        <Icon name="warning" size={19} color={c.danger}/>
+        <Text accessibilityRole="alert" style={{flex:1,color:c.ink,fontSize:15,lineHeight:23}}>{error||store.error}</Text>
       </View>:null}
       {!draftWritable?<Panel c={c}>
-        <Text style={{color:c.ink,fontSize:17,fontWeight:'800'}}>Unreadable draft is protected</Text>
+        <View style={{...flexRow,gap:9}}>
+          <Icon name="locked" size={20} color={c.ink}/>
+          <Text style={{flex:1,color:c.ink,fontSize:17,fontWeight:'800'}}>Unreadable draft is protected</Text>
+        </View>
         <Text style={{color:c.sub,fontSize:14,lineHeight:22}}>The app will not replace your original draft until you explicitly discard it. Saved history is separate.</Text>
-        <Action c={c} kind="danger" onPress={discardUnreadableDraft}>Discard unreadable draft</Action>
+        <Action c={c} kind="danger" label="Discard draft" icon="delete" accessibilityLabel="Discard unreadable draft"
+          onPress={discardUnreadableDraft}/>
       </Panel>:null}
       {!draftReady||store.loading?<Text accessibilityRole="alert" style={{fontSize:15,color:c.sub}}>Opening on-device records…</Text>:null}
       {valid===null&&!store.loading?<Panel c={c}>
-        <Text style={{color:c.ink,fontWeight:'900',fontSize:18}}>Saved record format needs attention</Text>
+        <View style={{...flexRow,gap:9}}>
+          <Icon name="warning" size={20} color={c.danger}/>
+          <Text style={{flex:1,color:c.ink,fontWeight:'900',fontSize:18}}>Saved record format needs attention</Text>
+        </View>
         <Text style={{color:c.sub,lineHeight:23}}>Editing is disabled so incompatible records are not overwritten. Export or inspect local storage with developer support.</Text>
       </Panel>:null}
       {step==='count'?<>
@@ -285,20 +297,27 @@ export default function CashCloseApp(){
             Count what’s there.
           </Text>
           <Text style={{color:c.sub,fontSize:16,lineHeight:25}}>
-            Start with physical notes and coins. Enter your POS expectation only after the count—so it can't anchor the result.
+            Count notes and coins first; enter the POS expectation after, so it can't anchor the result.
           </Text>
-          <Text style={{color:c.sub,fontSize:12}}>{draftStatus}</Text>
+          <View style={{...flexRow,gap:6}}>
+            <Icon name="offline" size={14} color={c.sub}/>
+            <Text style={{color:c.sub,fontSize:12}}>{draftStatus}</Text>
+          </View>
         </View>
         <View style={{backgroundColor:c.brand,padding:25,borderRadius:16,gap:8}}>
-          <Text style={{color:c.onBrand,opacity:0.85,fontSize:12,fontWeight:'800',letterSpacing:1.3}}>CASH COUNTED SO FAR</Text>
+          <View style={{...flexRow,gap:7}}>
+            <Icon name="money" size={18} color={c.onBrand}/>
+            <Text style={{color:c.onBrand,opacity:0.85,fontSize:12,fontWeight:'800',letterSpacing:1.3}}>CASH COUNTED SO FAR</Text>
+          </View>
           <Text accessibilityLiveRegion="polite" adjustsFontSizeToFit numberOfLines={1}
             style={{fontFamily:mono,fontWeight:'900',color:c.onBrand,fontSize:39,lineHeight:49,letterSpacing:-1.1}}>
             {totalError?'—':formatMoney(counted,draft.currency)}
           </Text>
           <Text style={{fontSize:13,color:c.onBrand,opacity:0.9}}>Only the pieces you've counted.</Text>
         </View>
-        {editingId?<View style={{backgroundColor:c.focus,padding:15,borderRadius:12}}>
-          <Text style={{color:c.onFocus,fontWeight:'800',fontSize:14}}>Editing a saved record. Currency stays fixed.</Text>
+        {editingId?<View style={{backgroundColor:c.focus,padding:15,borderRadius:12,flexDirection:'row',gap:9,alignItems:'center'}}>
+          <Icon name="edit" size={18} color={c.onFocus}/>
+          <Text style={{flex:1,color:c.onFocus,fontWeight:'800',fontSize:14}}>Editing a saved record. Currency stays fixed.</Text>
         </View>:null}
         <View style={{gap:12}}>
           <Label c={c}>Currency</Label>
@@ -313,19 +332,19 @@ export default function CashCloseApp(){
             </Pressable>)}
           </View>
           <Text style={{color:c.sub,fontSize:13,lineHeight:21}}>
-            {profile(draft.currency).title}. These are selected everyday denominations; use “Other cash” for verified pieces not listed.
+            {profile(draft.currency).title}. Use “Other cash” for verified pieces not listed.
           </Text>
         </View>
-        <Field c={c} label="Drawer or counter (optional)" value={draft.drawer} maxLength={72}
+        <Field c={c} label="Drawer or counter (optional)" icon="tag" value={draft.drawer} maxLength={72}
           onChange={drawer=>setDraft(old=>({...old,drawer}))} placeholder="e.g. Front counter"/>
         {(['note','coin'] as const).map(kind=>{
           const list=denoms.filter(d=>d.kind===kind);
           if(list.length===0)return null;
           return <Panel key={kind} c={c}>
             <View style={{...flexRow,justifyContent:'space-between',gap:8}}>
-              <View style={{gap:4}}>
+              <View style={{...flexRow,gap:7}}>
+                <Icon name="money" size={18} color={c.sub}/>
                 <Label c={c}>{kind==='note'?'Banknotes':'Coins'}</Label>
-                <Text style={{fontSize:13,color:c.sub}}>Count each {kind==='note'?'bill':'coin'}</Text>
               </View>
               <Text style={{fontFamily:mono,fontSize:19,fontWeight:'800',color:c.ink}}>
                 {formatMoney(sumCash(draft.currency,draft.counts,kind),draft.currency)}
@@ -336,8 +355,10 @@ export default function CashCloseApp(){
               onChange={n=>setQuantity(item.id,n)}/>)}
           </Panel>;
         })}
-        <Action c={c} disabled={!draftReady||!draftWritable||store.loading||valid===null} onPress={()=>go('review')}>Review this count →</Action>
-        <Action c={c} kind="outline" onPress={startOver}>Clear and start fresh</Action>
+        <Action c={c} label="Review count" icon="chevronRight" accessibilityLabel="Review this count"
+          disabled={!draftReady||!draftWritable||store.loading||valid===null} onPress={()=>go('review')}/>
+        <Action c={c} kind="outline" label="Start over" icon="delete" accessibilityLabel="Clear and start fresh"
+          onPress={startOver}/>
       </>:null}
 
       {step==='review'?<>
@@ -346,11 +367,14 @@ export default function CashCloseApp(){
           <Text accessibilityRole="header" style={{color:c.ink,fontSize:34,fontWeight:'900',
             letterSpacing:-1,lineHeight:42}}>Does it balance?</Text>
           <Text style={{color:c.sub,fontSize:16,lineHeight:25}}>
-            Compare with the POS expected balance—or save without comparison.
+            Compare with the POS expected balance, or save without comparing.
           </Text>
         </View>
         <View style={{padding:24,backgroundColor:c.focus,borderRadius:16,gap:8}}>
-          <Text style={{color:c.onFocus,fontSize:12,fontWeight:'800',letterSpacing:1.1}}>COUNTED CASH / {draft.currency}</Text>
+          <View style={{...flexRow,gap:7}}>
+            <Icon name="money" size={18} color={c.onFocus}/>
+            <Text style={{color:c.onFocus,fontSize:12,fontWeight:'800',letterSpacing:1.1}}>COUNTED CASH / {draft.currency}</Text>
+          </View>
           <Text accessibilityLiveRegion="polite" numberOfLines={1} adjustsFontSizeToFit
             style={{color:c.onFocus,fontFamily:mono,fontSize:36,fontWeight:'900'}}>
             {totalError?'Check other cash':formatMoney(counted,draft.currency)}
@@ -359,16 +383,16 @@ export default function CashCloseApp(){
         </View>
         <Panel c={c}>
           <Label c={c}>Additional legal tender</Label>
-          <Field c={c} label="Other verified cash (optional)" value={draft.otherInput}
+          <Field c={c} label="Other verified cash (optional)" icon="money" value={draft.otherInput}
             onChange={otherInput=>setDraft(old=>({...old,otherInput}))}
             keyboardType="decimal-pad" maxLength={32} placeholder={moneyInputHint(draft.currency)}/>
           <Text style={{color:c.sub,fontSize:13,lineHeight:21}}>
-            For unusual denominations or counted bundles. Include only cash you physically verified.
+            Include only cash you physically verified.
           </Text>
         </Panel>
         <Panel c={c}>
           <Label c={c}>Reconciliation / optional</Label>
-          <Field c={c} label="Expected cash from POS" value={draft.expectedInput}
+          <Field c={c} label="Expected cash from POS" icon="receipt" value={draft.expectedInput}
             onChange={expectedInput=>setDraft(old=>({...old,expectedInput}))}
             keyboardType="decimal-pad" maxLength={32} placeholder={moneyInputHint(draft.currency)}/>
           <Text style={{color:c.sub,fontSize:13,lineHeight:20}}>
@@ -379,9 +403,12 @@ export default function CashCloseApp(){
               const expected=parseMoney(draft.expectedInput,draft.currency);
               const difference=counted-expected;
               return <View style={{backgroundColor:c.focus,padding:18,borderRadius:12,gap:7}}>
-                <Text style={{color:c.onFocus,fontWeight:'800',fontSize:12,letterSpacing:1.2}}>
-                  {difference===0?'BALANCED':difference>0?'OVER':'SHORT'}
-                </Text>
+                <View style={{...flexRow,gap:6}}>
+                  <Icon name={varianceIcon(difference)} size={16} weight="semibold" color={c.onFocus}/>
+                  <Text style={{color:c.onFocus,fontWeight:'800',fontSize:12,letterSpacing:1.2}}>
+                    {difference===0?'BALANCED':difference>0?'OVER':'SHORT'}
+                  </Text>
+                </View>
                 <Text accessibilityLiveRegion="polite" style={{color:c.onFocus,fontFamily:mono,fontSize:30,fontWeight:'900'}}>
                   {formatMoney(difference,draft.currency)}
                 </Text>
@@ -396,17 +423,18 @@ export default function CashCloseApp(){
             onAccent:c.onBrand,tint:c.focus,onTint:c.onFocus,border:c.line}}
             label="Business date" day={draft.businessDay}
             onChange={businessDay=>setDraft(old=>({...old,businessDay}))}/>
-          <Field c={c} label="Close note (optional)" value={draft.note} multiline
+          <Field c={c} label="Close note (optional)" icon="note" value={draft.note} multiline
             maxLength={500} placeholder="Explain a discrepancy or note a handover"
             onChange={note=>setDraft(old=>({...old,note}))}/>
         </Panel>
         <Action c={c} disabled={!draftReady||!draftWritable||busy||store.loading||valid===null}
-          onPress={()=>{void saveCount();}}>
-          {editingId?'Save corrected close':'Save close on this device'}
-        </Action>
-        <Action c={c} kind="outline" onPress={()=>go('count')}>← Back to quantities</Action>
+          label={editingId?'Save correction':'Save close'} icon="save"
+          accessibilityLabel={editingId?'Save corrected close':'Save close on this device'}
+          onPress={()=>{void saveCount();}}/>
+        <Action c={c} kind="outline" label="Back" icon="chevronLeft" accessibilityLabel="Back to quantities"
+          onPress={()=>go('count')}/>
         <Text style={{color:c.sub,fontSize:13,lineHeight:22}}>
-          The saved record includes the piece breakdown, date, expected amount and optional notes. Nothing is uploaded automatically.
+          Saved with piece breakdown, date, expectation and notes. Nothing is uploaded automatically.
         </Text>
       </>:null}
 
@@ -416,21 +444,27 @@ export default function CashCloseApp(){
           <Text accessibilityRole="header" style={{fontSize:36,fontWeight:'900',lineHeight:44,
             color:c.ink,letterSpacing:-1.2}}>Every close counts.</Text>
           <Text style={{fontSize:16,lineHeight:24,color:c.sub}}>
-            A clear local history. Different currencies are always kept separate.
+            Different currencies are always kept separate.
           </Text>
         </View>
         {pendingLegacy.length>0?<View style={{backgroundColor:c.focus,borderRadius:13,padding:16,gap:11}}>
-          <Text style={{color:c.onFocus,fontWeight:'900',fontSize:17}}>Old prototype entries found</Text>
+          <View style={{...flexRow,gap:8}}>
+            <Icon name="history" size={20} color={c.onFocus}/>
+            <Text style={{flex:1,color:c.onFocus,fontWeight:'900',fontSize:17}}>Old prototype entries found</Text>
+          </View>
           <Text style={{color:c.onFocus,lineHeight:22,fontSize:14}}>
             {pendingLegacy.length} records can be imported as USD. The original records will not be deleted.
           </Text>
-          <Action c={c} onPress={importOld}>Review & import old records</Action>
+          <Action c={c} label="Review import" icon="history" accessibilityLabel="Review and import old records"
+            onPress={importOld}/>
         </View>:null}
         {legacyError?<Text accessibilityRole="alert" style={{color:c.danger,fontSize:14}}>{legacyError}</Text>:null}
         {entries.length===0&&!store.loading?<Panel c={c}>
-          <Text style={{color:c.ink,fontWeight:'800',fontSize:20}}>Your first close starts here.</Text>
-          <Text style={{color:c.sub,fontSize:15,lineHeight:23}}>No counts are saved yet. Start with one drawer.</Text>
-          <Action c={c} onPress={startOver}>Start counting</Action>
+          <View style={{alignItems:'center',gap:11,paddingVertical:6}}>
+            <Badge c={c} icon="money" size={64}/>
+            <Text style={{color:c.ink,fontWeight:'800',fontSize:20,textAlign:'center'}}>Your first close starts here.</Text>
+          </View>
+          <Action c={c} label="Start counting" icon="add" onPress={startOver}/>
         </Panel>:null}
         {entries.map(session=>{
           const status=reconciliation(session);
@@ -450,51 +484,64 @@ export default function CashCloseApp(){
               {formatMoney(totalMinor(session),session.currency)}
             </Text>
             <View style={{...flexRow,justifyContent:'space-between',gap:12}}>
-              <Text style={{color:c.sub,fontWeight:'700'}}>{status.label}</Text>
+              <View style={{...flexRow,gap:6,flex:1}}>
+                <Icon name={varianceIcon(status.difference)} size={16} color={c.sub}/>
+                <Text style={{color:c.sub,fontWeight:'700'}}>{status.label}</Text>
+              </View>
               <Text style={{color:c.sub,fontFamily:mono}}>
                 {status.difference===null?'Not compared':formatMoney(status.difference,session.currency)}
               </Text>
+              <Icon name="chevronRight" size={17} weight="semibold" color={c.sub}/>
             </View>
           </Pressable>;
         })}
         <Panel c={c}>
-          <Text accessibilityRole="header" style={{color:c.ink,fontSize:19,fontWeight:'900'}}>Your records. Your control.</Text>
+          <View style={{...flexRow,gap:9}}>
+            <Icon name="privacy" size={21} color={c.ink}/>
+            <Text accessibilityRole="header" style={{flex:1,color:c.ink,fontSize:19,fontWeight:'900'}}>Your records. Your control.</Text>
+          </View>
           <Text style={{color:c.sub,fontSize:14,lineHeight:22}}>
-            Export CSV for spreadsheet review or a JSON backup for restoration. You choose where to share the file.
+            CSV for spreadsheets, JSON for restoring. You choose where to share the file.
           </Text>
-          <Action c={c} kind="outline" disabled={busy||store.loading||valid===null}
-            onPress={()=>{void share('csv');}}>Share CSV history</Action>
-          <Action c={c} kind="outline" disabled={busy||store.loading||valid===null}
-            onPress={()=>{void share('json');}}>Share restorable JSON backup</Action>
-          <Action c={c} kind="outline" onPress={()=>setBackupOpen(value=>!value)}>
-            {backupOpen?'Hide restore':'Restore from JSON backup'}
-          </Action>
+          <Action c={c} kind="outline" label="Share CSV" icon="exportTable" accessibilityLabel="Share CSV history"
+            disabled={busy||store.loading||valid===null} onPress={()=>{void share('csv');}}/>
+          <Action c={c} kind="outline" label="Share backup" icon="backup" accessibilityLabel="Share restorable JSON backup"
+            disabled={busy||store.loading||valid===null} onPress={()=>{void share('json');}}/>
+          <Action c={c} kind="outline" label={backupOpen?'Hide restore':'Restore'} icon={backupOpen?'chevronUp':'restore'}
+            accessibilityLabel={backupOpen?'Hide restore':'Restore from JSON backup'}
+            onPress={()=>setBackupOpen(value=>!value)}/>
           {backupOpen?<View style={{gap:12}}>
             <Text style={{color:c.sub,fontSize:14,lineHeight:21}}>
-              Paste a JSON backup from Counter Close. Restoring replaces existing history after confirmation. Export your current records first.
+              Paste a Counter Close JSON backup. It replaces existing history after confirmation; export current records first.
             </Text>
             <TextInput accessibilityLabel="Backup JSON input" multiline textAlignVertical="top"
               value={backupText} maxLength={2_000_000} onChangeText={setBackupText}
               placeholder="Paste complete JSON backup" placeholderTextColor={c.sub}
               style={{minHeight:120,color:c.ink,borderWidth:1,borderColor:c.line,borderRadius:10,
                 padding:13,backgroundColor:c.bg,fontFamily:mono,fontSize:13}}/>
-            <Action c={c} kind="danger" disabled={busy||!backupText.trim()||valid===null}
-              onPress={restoreHistory}>Validate and replace history</Action>
+            <Action c={c} kind="danger" label="Replace history" icon="restore"
+              accessibilityLabel="Validate and replace history"
+              disabled={busy||!backupText.trim()||valid===null} onPress={restoreHistory}/>
           </View>:null}
         </Panel>
       </>:null}
 
       {step==='detail'?selected?<><View style={{gap:10}}>
+        <Badge c={c} icon="done" size={44}/>
         <Label c={c}>Saved / reconciliation</Label>
         <Text accessibilityRole="header" style={{color:c.ink,fontSize:32,fontWeight:'900',lineHeight:39}}>Close recorded.</Text>
       </View>
         <Receipt c={c} session={selected}/>
-        <Action c={c} onPress={()=>edit(selected)}>Edit saved close</Action>
-        <Action c={c} kind="outline" onPress={()=>go('history')}>All saved closes</Action>
-        <Action c={c} kind="danger" onPress={()=>remove(selected)}>Delete this record</Action>
+        <Action c={c} label="Edit close" icon="edit" accessibilityLabel="Edit saved close"
+          onPress={()=>edit(selected)}/>
+        <Action c={c} kind="outline" label="All closes" icon="history" accessibilityLabel="All saved closes"
+          onPress={()=>go('history')}/>
+        <Action c={c} kind="danger" label="Delete record" icon="delete" accessibilityLabel="Delete this record"
+          onPress={()=>remove(selected)}/>
       </>:<View style={{gap:11}}>
+        <Badge c={c} icon="empty" size={52}/>
         <Text style={{color:c.ink,fontSize:19,fontWeight:'800'}}>The selected record is no longer available.</Text>
-        <Action c={c} onPress={()=>go('history')}>Go to history</Action>
+        <Action c={c} label="Go to history" icon="history" onPress={()=>go('history')}/>
       </View>:null}
 
       <View style={{paddingTop:16,borderTopColor:c.line,borderTopWidth:1,gap:8}}>

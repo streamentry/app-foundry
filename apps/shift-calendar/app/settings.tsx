@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
-import { router, useFocusEffect } from 'expo-router';
+import { useFocusEffect } from 'expo-router';
 import { Alert, Linking, Pressable, ScrollView, Text, View } from 'react-native';
+import { Icon } from '@foundry/icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { clearAllShifts, listShifts, remindersEnabled } from '../src/data/repository';
 import { disableReminders, enableReminders, syncReminders } from '../src/services/reminders';
@@ -93,67 +94,70 @@ export default function SettingsScreen() {
   return (
     <SafeAreaView edges={['bottom']} style={[styles.safe, { backgroundColor: p.canvas }]}>
       <ScrollView contentContainerStyle={styles.page}>
-        <PageHeader eyebrow="YOUR DATA / YOUR CONTROL" title="Settings." subtitle="Everything stays on your device unless you export it." p={p} />
+        <PageHeader eyebrow="YOUR DATA / YOUR CONTROL" title="Settings." subtitle="Everything stays on this device unless you export it." p={p} />
         {error ? <Text accessibilityRole="alert" style={{ padding: 13, color: p.ink, borderColor: p.accent, borderWidth: 1 }}>{error}</Text> : null}
 
         <View style={{ gap: 13 }}>
-          <Section title="Shift reminders" p={p} />
+          <Section title="Shift reminders" p={p} right={<Icon name="bell" size={22} color={p.accent} weight="semibold" />} />
           <View style={{ padding: 17, borderWidth: 1, borderColor: p.border, borderRadius: 10, backgroundColor: p.surface, gap: 12 }}>
-            <Text style={{ color: p.ink, fontSize: 17, fontWeight: '700' }}>{enabled ? 'Enabled in app' : 'Off by default'}</Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+              <Icon name={enabled ? 'bell' : 'conceal'} size={22} color={enabled ? p.accent : p.muted} weight="semibold" />
+              <Text style={{ color: p.ink, fontSize: 17, fontWeight: '700' }}>{enabled ? 'On' : 'Off'}</Text>
+            </View>
             <Text style={{ color: p.muted, lineHeight: 23, fontSize: 15 }}>
-              Optional local notification one hour before a shift. Permission is requested only when you turn this on.
-              Only upcoming shifts are scheduled; reminders are refreshed when you open the app or edit your roster.
+              A local notification one hour before each upcoming shift. Permission is asked only when you turn this on.
             </Text>
-            <Action label={enabled ? 'Turn reminders off' : 'Enable reminders'} p={p} secondary disabled={!ready || busy} onPress={() => { void toggle(); }} />
+            <Action label={enabled ? 'Turn off' : 'Turn on'} icon="bell"
+              accessibilityLabel={enabled ? 'Turn reminders off' : 'Turn reminders on'} p={p} secondary disabled={!ready || busy} onPress={() => { void toggle(); }} />
             <Text style={{ color: p.muted, lineHeight: 19, fontSize: 12 }}>
-              Notifications are best effort: device settings, power saving, OS limits, and time changes can affect delivery.
+              Delivery is best effort and depends on device settings.
             </Text>
           </View>
         </View>
 
         <View style={{ gap: 13 }}>
-          <Section title="Export and backup" p={p} />
+          <Section title="Export and backup" p={p} right={<Icon name="backup" size={22} color={p.accent} weight="semibold" />} />
           <View style={{ padding: 17, borderWidth: 1, borderColor: p.border, borderRadius: 10, backgroundColor: p.surface, gap: 12 }}>
-            <Text style={{ color: p.ink, fontSize: 17, fontWeight: '700' }}>{total} saved entries</Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+              <Icon name="list" size={22} color={p.accent} weight="semibold" />
+              <Text style={{ color: p.ink, fontSize: 17, fontWeight: '700' }}>{total} saved entries</Text>
+            </View>
             <Text style={{ color: p.muted, lineHeight: 22, fontSize: 15 }}>
-              Export a spreadsheet-compatible CSV. The share sheet lets you choose where the file goes.
-              No automatic cloud backup or import is provided.
+              A CSV you share where you choose. No cloud backup or import.
             </Text>
-            <Action label="Export my roster (.csv)" p={p} secondary disabled={!ready || busy} onPress={() => { void exportCSV(); }} />
+            <Action label="Export CSV" icon="exportTable" accessibilityLabel="Export my roster as CSV" p={p} secondary disabled={!ready || busy} onPress={() => { void exportCSV(); }} />
           </View>
         </View>
 
         <View style={{ gap: 13 }}>
-          <Section title="Privacy and ownership" p={p} />
+          <Section title="Privacy" p={p} right={<Icon name="privacy" size={22} color={p.accent} weight="semibold" />} />
           <Text style={{ color: p.muted, fontSize: 15, lineHeight: 24 }}>
-            Shift Calendar stores your roster in a local SQLite database. No account, analytics, location tracking,
-            advertising SDK or remote server is used. Uninstalling may remove local data. Export a CSV first if you need a portable copy.
-            CSV files you share are managed by the destination you choose.
+            Stored in a local SQLite database. No account, analytics, location, ads or remote server.
+            Uninstalling may remove your data, so export a CSV first.
           </Text>
           <Pressable
             accessibilityRole="link"
+            accessibilityLabel="Read the full privacy policy"
             accessibilityHint="Opens the Tini Apps privacy page in your browser."
             onPress={() => { void openPrivacyPolicy(); }}
             style={{ minHeight: 48, justifyContent: 'center' }}
           >
-            <Text style={{ color: p.accent, fontSize: 15, fontWeight: '700', textDecorationLine: 'underline' }}>
-              Read the full privacy policy
-            </Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              <Icon name="link" size={18} color={p.accent} weight="semibold" />
+              <Text style={{ color: p.accent, fontSize: 15, fontWeight: '700', textDecorationLine: 'underline' }}>Privacy policy</Text>
+            </View>
           </Pressable>
           <Text style={{ color: p.muted, fontSize: 14, lineHeight: 22 }}>
-            Scheduled hours are estimates, not payroll, tax, overtime or legal advice. Overnight shifts are assigned to their start date.
+            Hours are estimates, not payroll, tax or legal advice. Overnight shifts count on their start date.
           </Text>
         </View>
 
         <View style={{ borderTopWidth: 1, borderColor: p.border, paddingTop: 22, gap: 13 }}>
-          <Section title="Remove data" p={p} />
-          <Text style={{ color: p.muted, fontSize: 14, lineHeight: 21 }}>This removes all saved shifts, including days off. It does not delete a CSV you previously exported.</Text>
-          <Action label="Delete all saved shifts" p={p} destructive disabled={!ready || busy || total === 0} onPress={confirmDelete} />
+          <Section title="Remove data" p={p} right={<Icon name="delete" size={22} color={p.muted} weight="semibold" />} />
+          <Text style={{ color: p.muted, fontSize: 14, lineHeight: 21 }}>Removes every shift and day off. Exported CSVs are kept.</Text>
+          <Action label="Delete all shifts" icon="delete" p={p} destructive disabled={!ready || busy || total === 0} onPress={confirmDelete} />
         </View>
 
-        <Pressable accessibilityRole="button" onPress={() => router.back()} style={{ paddingVertical: 16, minHeight: 48 }}>
-          <Text style={{ textAlign: 'center', fontSize: 15, fontWeight: '700', color: p.accent }}>‹ Back to roster</Text>
-        </Pressable>
         <Text style={{ fontSize: 12, lineHeight: 19, color: p.muted, textAlign: 'center' }}>
           Tini Apps · Personal shift calendar
         </Text>

@@ -92,12 +92,12 @@ export default function Settings() {
     <Screen>
       {message ? <Banner tone={message.tone} text={message.text} onDismiss={() => setMessage(null)} /> : null}
 
-      <SectionLabel>Plan</SectionLabel>
-      <Body>{pro.isPro ? 'CertOak Pro is active on this device.' : 'Free plan: one certification, unlimited credit entries.'}</Body>
-      {!pro.isPro ? <Button label="See CertOak Pro" onPress={() => router.push('/pro')} /> : null}
-      <Button kind="quiet" label="Restore purchases" disabled={pro.busy} onPress={() => void pro.restore()} />
+      <SectionLabel icon="pro">Plan</SectionLabel>
+      <Body>{pro.isPro ? 'CertOak Pro is active on this device.' : 'Free plan: one certification.'}</Body>
+      {!pro.isPro ? <Button icon="pro" label="See Pro" accessibilityLabel="See CertOak Pro" onPress={() => router.push('/pro')} /> : null}
+      <Button kind="quiet" icon="restore" label="Restore purchases" disabled={pro.busy} onPress={() => void pro.restore()} />
 
-      <SectionLabel>Reminders</SectionLabel>
+      <SectionLabel icon="bell">Reminders</SectionLabel>
       <View style={[styles.row, { borderColor: p.rule }]}>
         <Text style={[styles.rowText, { color: p.ink }]}>Cycle, fee and pace reminders{pro.isPro ? '' : ' (Pro)'}</Text>
         <Switch
@@ -109,24 +109,23 @@ export default function Settings() {
         />
       </View>
 
-      <SectionLabel>Your records</SectionLabel>
-      <Body muted>Everything stays on this device. Nothing is uploaded unless you choose where to send a file.</Body>
-      <Button kind="quiet" label={`Export evidence ledger (CSV)${pro.isPro ? '' : ' (Pro)'}`} disabled={busy}
+      <SectionLabel icon="offline">Your records</SectionLabel>
+      <Body muted>Stays on this device. Nothing uploads unless you share a file.</Body>
+      <Button kind="quiet" icon="exportTable" label={`Export CSV${pro.isPro ? '' : ' (Pro)'}`} accessibilityLabel={`Export evidence ledger as CSV${pro.isPro ? '' : ' (Pro)'}`} disabled={busy}
         onPress={() => { if (!needPro()) void run(async () => `Exported ${plural(await shareEvidenceCSV(), 'entry', 'entries')}.`); }} />
-      <Button kind="quiet" label={`Save a backup${pro.isPro ? '' : ' (Pro)'}`} disabled={busy}
+      <Button kind="quiet" icon="backup" label={`Save backup${pro.isPro ? '' : ' (Pro)'}`} accessibilityLabel={`Save a backup${pro.isPro ? '' : ' (Pro)'}`} disabled={busy}
         onPress={() => { if (!needPro()) void run(async () => { await shareBackup(); return null; }); }} />
-      <Button kind="quiet" label={`Restore from backup${pro.isPro ? '' : ' (Pro)'}`} disabled={busy} onPress={restore} />
-      <Button kind="danger" label="Delete all records" disabled={busy} onPress={deleteAll} />
+      <Button kind="quiet" icon="history" label={`Restore backup${pro.isPro ? '' : ' (Pro)'}`} accessibilityLabel={`Restore from backup${pro.isPro ? '' : ' (Pro)'}`} disabled={busy} onPress={restore} />
+      <Button kind="danger" icon="delete" label="Delete all" accessibilityLabel="Delete all records" disabled={busy} onPress={deleteAll} />
 
-      <SectionLabel>About</SectionLabel>
+      <SectionLabel icon="info">About</SectionLabel>
       <Body muted>
-        CertOak is a personal record keeper for IT certifications. Every requirement, date and credit amount comes from
-        what you enter. It does not connect to any issuer, cannot tell whether credits were accepted or approved, and is
-        not a compliance certificate. Always follow your issuer's own renewal rules and portal.
+        CertOak is a personal record keeper. Requirements, dates and credits come from you. It never contacts an issuer,
+        can't tell if credits were accepted, and is not a compliance certificate. Follow your issuer's renewal rules.
+        Not affiliated with any issuer.
       </Body>
-      <Body muted>Certification names you enter are your own data; CertOak is not affiliated with any issuer.</Body>
-      <Button kind="quiet" label="Privacy" onPress={() => void Linking.openURL(LINKS.privacy)} />
-      <Button kind="quiet" label="Support" onPress={() => void Linking.openURL(LINKS.support)} />
+      <Button kind="quiet" icon="privacy" label="Privacy" onPress={() => void Linking.openURL(LINKS.privacy)} />
+      <Button kind="quiet" icon="info" label="Support" onPress={() => void Linking.openURL(LINKS.support)} />
       <Text style={[styles.version, { color: p.muted }]}>Version {Constants.expoConfig?.version ?? '—'}</Text>
     </Screen>
   );

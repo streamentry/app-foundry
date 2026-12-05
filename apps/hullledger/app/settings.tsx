@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Linking, StyleSheet, Switch, Text, View } from 'react-native';
 import { router } from 'expo-router';
+import { Icon } from '@foundry/icons';
 import Constants from 'expo-constants';
 import { deleteAllRecords } from '../src/data/repository';
 import { plural } from '../src/domain';
@@ -90,13 +91,14 @@ export default function Settings() {
     <Screen>
       {message ? <Banner tone={message.tone} text={message.text} onDismiss={() => setMessage(null)} /> : null}
 
-      <SectionLabel>Plan</SectionLabel>
-      <Body>{pro.isPro ? 'HullLedger Pro is active on this device.' : 'Free plan: one vessel, unlimited items and logs.'}</Body>
-      {!pro.isPro ? <Button label="See HullLedger Pro" onPress={() => router.push('/pro')} /> : null}
-      <Button kind="quiet" label="Restore purchases" disabled={pro.busy} onPress={() => void pro.restore()} />
+      <SectionLabel icon="pro">Plan</SectionLabel>
+      <Body>{pro.isPro ? 'HullLedger Pro is active on this device.' : 'Free plan: one vessel.'}</Body>
+      {!pro.isPro ? <Button icon="pro" label="See Pro" accessibilityLabel="See HullLedger Pro" onPress={() => router.push('/pro')} /> : null}
+      <Button kind="quiet" icon="restore" label="Restore purchases" disabled={pro.busy} onPress={() => void pro.restore()} />
 
-      <SectionLabel>Reminders</SectionLabel>
+      <SectionLabel icon="bell">Reminders</SectionLabel>
       <View style={[styles.row, { borderColor: p.rule }]}>
+        <Icon name="bell" size={20} color={p.accent} weight="semibold" />
         <Text style={[styles.rowText, { color: p.ink }]}>{`Service and expiry reminders${proSuffix}`}</Text>
         <Switch
           accessibilityLabel="Service and expiry reminders"
@@ -107,26 +109,26 @@ export default function Settings() {
         />
       </View>
       <Body muted>
-        Reminders follow dates only. Engine-hour limits can't be predicted in time — they update when you log the hour meter.
+        Dates only. Engine-hour limits update when you log hours.
       </Body>
 
-      <SectionLabel>Your records</SectionLabel>
-      <Body muted>Everything stays on this device. Nothing is uploaded unless you choose where to send a file.</Body>
-      <Button kind="quiet" label={`Export CSV${proSuffix}`} disabled={busy}
+      <SectionLabel icon="offline">Your records</SectionLabel>
+      <Body muted>Stays on this device. Nothing uploads unless you share a file.</Body>
+      <Button kind="quiet" icon="exportTable" label={`Export CSV${proSuffix}`} disabled={busy}
         onPress={() => { if (!needPro()) void run(async () => `Exported ${plural(await shareLedgerCSV(), 'row')}.`); }} />
-      <Button kind="quiet" label={`Save a backup${proSuffix}`} disabled={busy}
+      <Button kind="quiet" icon="backup" label={`Save backup${proSuffix}`} accessibilityLabel={`Save a backup${proSuffix}`} disabled={busy}
         onPress={() => { if (!needPro()) void run(async () => { await shareBackup(); return null; }); }} />
-      <Button kind="quiet" label={`Restore from backup${proSuffix}`} disabled={busy} onPress={restore} />
-      <Button kind="danger" label="Delete all records" disabled={busy} onPress={deleteAll} />
+      <Button kind="quiet" icon="history" label={`Restore backup${proSuffix}`} accessibilityLabel={`Restore from backup${proSuffix}`} disabled={busy} onPress={restore} />
+      <Button kind="danger" icon="delete" label="Delete all" accessibilityLabel="Delete all records" disabled={busy} onPress={deleteAll} />
 
-      <SectionLabel>About</SectionLabel>
+      <SectionLabel icon="info">About</SectionLabel>
       <Body muted>
-        HullLedger is a record keeper. It is not a safety certification, inspection or regulatory compliance tool, and it
-        never tells you that a boat or its equipment is safe, approved or compliant. Service intervals and expiry dates come
-        only from you — follow your engine manual, mechanic, equipment labels and local boating authority.
+        HullLedger is a record keeper, not a safety, inspection or compliance tool, and never says a boat or its
+        equipment is safe or approved. Intervals and dates come only from you — follow your manual, mechanic,
+        equipment labels and local boating authority.
       </Body>
-      <Button kind="quiet" label="Privacy" onPress={() => void Linking.openURL(LINKS.privacy)} />
-      <Button kind="quiet" label="Support" onPress={() => void Linking.openURL(LINKS.support)} />
+      <Button kind="quiet" icon="privacy" label="Privacy" onPress={() => void Linking.openURL(LINKS.privacy)} />
+      <Button kind="quiet" icon="info" label="Support" onPress={() => void Linking.openURL(LINKS.support)} />
       <Text style={[styles.version, { color: p.muted }]}>{`Version ${Constants.expoConfig?.version ?? '—'}`}</Text>
     </Screen>
   );

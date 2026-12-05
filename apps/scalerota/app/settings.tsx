@@ -92,12 +92,12 @@ export default function Settings() {
     <Screen>
       {message ? <Banner tone={message.tone} text={message.text} onDismiss={() => setMessage(null)} /> : null}
 
-      <SectionLabel>Plan</SectionLabel>
-      <Body>{pro.isPro ? 'ScaleRota Pro is active on this device.' : 'Free plan: one animal, unlimited logs.'}</Body>
-      {!pro.isPro ? <Button label="See ScaleRota Pro" onPress={() => router.push('/pro')} /> : null}
-      <Button kind="quiet" label="Restore purchases" disabled={pro.busy} onPress={() => void pro.restore()} />
+      <SectionLabel icon="pro">Plan</SectionLabel>
+      <Body>{pro.isPro ? 'ScaleRota Pro is active on this device.' : 'Free plan: one animal.'}</Body>
+      {!pro.isPro ? <Button icon="pro" label="See Pro" accessibilityLabel="See ScaleRota Pro" onPress={() => router.push('/pro')} /> : null}
+      <Button kind="quiet" icon="restore" label="Restore purchases" disabled={pro.busy} onPress={() => void pro.restore()} />
 
-      <SectionLabel>Reminders</SectionLabel>
+      <SectionLabel icon="bell">Reminders</SectionLabel>
       <View style={[styles.row, { borderColor: p.rule }]}>
         <Text style={[styles.rowText, { color: p.ink }]}>Feeding-day reminders{pro.isPro ? '' : ' (Pro)'}</Text>
         <Switch
@@ -108,24 +108,24 @@ export default function Settings() {
           trackColor={{ true: p.accent, false: p.rule }}
         />
       </View>
-      <Body muted>Reminders use the interval you set on each animal. ScaleRota does not suggest schedules.</Body>
+      <Body muted>Uses each animal's own interval. No schedules suggested.</Body>
 
-      <SectionLabel>Your records</SectionLabel>
-      <Body muted>Everything stays on this device. Nothing is uploaded unless you choose where to send a file.</Body>
-      <Button kind="quiet" label={`Export CSV${pro.isPro ? '' : ' (Pro)'}`} disabled={busy}
+      <SectionLabel icon="offline">Your records</SectionLabel>
+      <Body muted>Stays on this device. Nothing uploads unless you share a file.</Body>
+      <Button kind="quiet" icon="exportTable" label={`Export CSV${pro.isPro ? '' : ' (Pro)'}`} disabled={busy}
         onPress={() => { if (!needPro()) void run(async () => `Exported ${plural(await shareCareCSV(), 'log entry', 'log entries')}.`); }} />
-      <Button kind="quiet" label={`Save a backup${pro.isPro ? '' : ' (Pro)'}`} disabled={busy}
+      <Button kind="quiet" icon="backup" label={`Save backup${pro.isPro ? '' : ' (Pro)'}`} accessibilityLabel={`Save a backup${pro.isPro ? '' : ' (Pro)'}`} disabled={busy}
         onPress={() => { if (!needPro()) void run(async () => { await shareBackup(); return null; }); }} />
-      <Button kind="quiet" label={`Restore from backup${pro.isPro ? '' : ' (Pro)'}`} disabled={busy} onPress={restore} />
-      <Button kind="danger" label="Delete all records" disabled={busy} onPress={deleteAll} />
+      <Button kind="quiet" icon="history" label={`Restore backup${pro.isPro ? '' : ' (Pro)'}`} accessibilityLabel={`Restore from backup${pro.isPro ? '' : ' (Pro)'}`} disabled={busy} onPress={restore} />
+      <Button kind="danger" icon="delete" label="Delete all" accessibilityLabel="Delete all records" disabled={busy} onPress={deleteAll} />
 
-      <SectionLabel>About</SectionLabel>
+      <SectionLabel icon="info">About</SectionLabel>
       <Body muted>
-        ScaleRota is a record keeper. It does not give veterinary, health or husbandry advice, and it does not
-        interpret refusals, sheds or weight changes. If you&apos;re worried about your animal, contact a reptile veterinarian.
+        ScaleRota is a record keeper. It gives no veterinary, health or husbandry advice and doesn&apos;t interpret
+        refusals, sheds or weight changes. If you&apos;re worried about your animal, contact a reptile veterinarian.
       </Body>
-      <Button kind="quiet" label="Privacy" onPress={() => void Linking.openURL(LINKS.privacy)} />
-      <Button kind="quiet" label="Support" onPress={() => void Linking.openURL(LINKS.support)} />
+      <Button kind="quiet" icon="privacy" label="Privacy" onPress={() => void Linking.openURL(LINKS.privacy)} />
+      <Button kind="quiet" icon="info" label="Support" onPress={() => void Linking.openURL(LINKS.support)} />
       <Text style={[styles.version, { color: p.muted }]}>Version {Constants.expoConfig?.version ?? '—'}</Text>
     </Screen>
   );

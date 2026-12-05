@@ -1,16 +1,18 @@
 import { router } from 'expo-router';
 import { describeExpiry, equipmentName, EQUIPMENT_LABELS, type VesselSummary } from '../domain';
 import { LedgerRow } from '../ui/chart';
-import { Body, Button } from '../ui/components';
+import { Body, Button, EmptyState } from '../ui/components';
 import { EXPIRY_TONE, EXPIRY_WORD } from '../ui/theme';
 
 export function EquipmentLedger({ v }: { v: VesselSummary }) {
+  const add = () => router.push({ pathname: '/equipment-form', params: { vesselId: v.vessel.id } });
   return (
     <>
-      <Body muted>
-        Dates exactly as printed on the item or document. HullLedger only counts down to the date you enter — it
-        cannot tell whether equipment works or meets any rule.
-      </Body>
+      {v.equipment.length === 0 ? (
+        <EmptyState icon="shield" title="No expiry dates yet.">
+          <Button icon="add" label="Add date" accessibilityLabel="Add an equipment date" onPress={add} />
+        </EmptyState>
+      ) : null}
       {v.equipment.map((e) => {
         const name = equipmentName(e.item);
         const kind = e.item.label ? EQUIPMENT_LABELS[e.item.kind] : null;
@@ -28,7 +30,12 @@ export function EquipmentLedger({ v }: { v: VesselSummary }) {
           />
         );
       })}
-      <Button kind="quiet" label="Add an equipment date" onPress={() => router.push({ pathname: '/equipment-form', params: { vesselId: v.vessel.id } })} />
+      {v.equipment.length > 0 ? (
+        <>
+          <Button kind="quiet" icon="add" label="Add date" accessibilityLabel="Add an equipment date" onPress={add} />
+          <Body muted>Dates as printed on the item. HullLedger only counts down; it can't tell if equipment works.</Body>
+        </>
+      ) : null}
     </>
   );
 }

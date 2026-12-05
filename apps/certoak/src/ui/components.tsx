@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
 import DateTimePicker, { type DateTimePickerEvent } from '@react-native-community/datetimepicker';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Icon, type IconName } from '@foundry/icons';
 import { dateKey, fromDateKey, type CycleStatus } from '../domain/certs';
 import { hapticSelection } from './haptics';
 import { fonts, MIN_TARGET, space, STATUS_WORD, statusColor, tabular, useOakTheme } from './theme';
@@ -46,11 +47,16 @@ export function Graduations() {
 }
 
 /** Panel heading: condensed reference line, heavy title, graduated rule. */
-export function PanelHeader({ reference, title, note, right }: { reference: string; title: string; note?: string; right?: ReactNode }) {
+export function PanelHeader({ reference, title, note, right, icon }: { reference: string; title: string; note?: string; right?: ReactNode; icon?: IconName }) {
   const { p } = useOakTheme();
   return (
     <View style={styles.header}>
       <View style={styles.headerRow}>
+        {icon ? (
+          <View style={[styles.headerTile, { backgroundColor: p.well }]}>
+            <Icon name={icon} size={26} color={p.signal} />
+          </View>
+        ) : null}
         <View style={{ flex: 1 }}>
           <Text style={[styles.reference, tabular, { color: p.signal }]}>{reference}</Text>
           <Text accessibilityRole="header" style={[styles.title, { color: p.ink }]}>{title}</Text>
@@ -63,23 +69,31 @@ export function PanelHeader({ reference, title, note, right }: { reference: stri
   );
 }
 
-export function SectionLabel({ children, right }: { children: string; right?: ReactNode }) {
+export function SectionLabel({ children, right, icon }: { children: string; right?: ReactNode; icon?: IconName }) {
   const { p } = useOakTheme();
   return (
     <View style={[styles.sectionRow, { borderBottomColor: p.ink }]}>
-      <Text accessibilityRole="header" style={[styles.section, { color: p.ink }]}>{children.toUpperCase()}</Text>
+      <View style={styles.sectionTitle}>
+        {icon ? <Icon name={icon} size={16} color={p.signal} weight="semibold" /> : null}
+        <Text accessibilityRole="header" style={[styles.section, { color: p.ink }]}>{children.toUpperCase()}</Text>
+      </View>
       {right}
     </View>
   );
 }
 
-/** Status in words with a solid indicator bar; colour is never the only signal. */
+const STATUS_ICON: Readonly<Record<CycleStatus, IconName>> = {
+  complete: 'ok', onPace: 'done', behind: 'soon', endedShort: 'overdue', noTarget: 'info',
+};
+
+/** Status in words with a solid indicator bar and a symbol; colour is never the only signal. */
 export function StatusTag({ status }: { status: CycleStatus }) {
   const { p } = useOakTheme();
   const c = statusColor(p, status);
   return (
     <View style={[styles.tag, { borderColor: c }]}>
       <View style={[styles.tagBar, { backgroundColor: c }]} />
+      <Icon name={STATUS_ICON[status]} size={14} color={c} weight="bold" style={styles.tagIcon} />
       <Text style={[styles.tagText, { color: c }]}>{STATUS_WORD[status]}</Text>
     </View>
   );
@@ -172,8 +186,12 @@ export function Readout({ label, value, unit, color }: { label: string; value: s
   );
 }
 
-export function Button({ label, onPress, kind = 'primary', disabled = false, hint }: {
+export function Button({ label, onPress, kind = 'primary', disabled = false, hint, icon, accessibilityLabel }: {
   label: string; onPress: () => void; kind?: 'primary' | 'quiet' | 'danger'; disabled?: boolean; hint?: string;
+  /** Native symbol left of the label, in the label's colour. */
+  icon?: IconName;
+  /** Full spoken name when the visible label is shortened. */
+  accessibilityLabel?: string;
 }) {
   const { p } = useOakTheme();
   const bg = kind === 'primary' ? p.signal : 'transparent';
@@ -182,14 +200,53 @@ export function Button({ label, onPress, kind = 'primary', disabled = false, hin
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel ?? label}
       accessibilityHint={hint}
       accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={onPress}
       style={({ pressed }) => [styles.button, { backgroundColor: bg, borderColor: border, opacity: disabled ? 0.45 : pressed ? 0.8 : 1 }]}
     >
+      {icon ? <Icon name={icon} size={19} color={fg} weight="semibold" /> : null}
       <Text style={[styles.buttonText, { color: fg }]}>{label}</Text>
     </Pressable>
+  );
+}
+
+/** Recessed, softly rounded icon key (48pt) in the instrument-panel style; `well` fills it, plain does not. */
+export function IconButton({ icon, label, onPress, hint, disabled = false, tone = 'signal', well = true }: {
+  icon: IconName; label: string; onPress: () => void; hint?: string; disabled?: boolean; tone?: 'signal' | 'danger'; well?: boolean;
+}) {
+  const { p } = useOakTheme();
+  const color = tone === 'danger' ? p.ended : p.signal;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityHint={hint}
+      accessibilityState={{ disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      style={({ pressed }) => [styles.iconButton, { backgroundColor: well ? (pressed ? p.rule : p.well) : 'transparent', opacity: disabled ? 0.45 : pressed && !well ? 0.6 : 1 }]}
+    >
+      <Icon name={icon} size={22} color={color} weight="semibold" />
+    </Pressable>
+  );
+}
+
+/** Instrument-bay empty state: symbol disc on the leading edge, one short line, then the action. */
+export function EmptyState({ icon, title, children }: { icon: IconName; title: string; children?: ReactNode }) {
+  const { p } = useOakTheme();
+  return (
+    <View style={[styles.empty, { borderColor: p.rule, backgroundColor: p.panel }]}>
+      <View style={styles.emptyRow}>
+        <View style={[styles.emptyDisc, { backgroundColor: p.well }]}>
+          <Icon name={icon} size={28} color={p.signal} />
+        </View>
+        <Text accessibilityRole="header" style={[styles.emptyTitle, { color: p.ink }]}>{title}</Text>
+      </View>
+      {children}
+    </View>
   );
 }
 
@@ -263,13 +320,10 @@ export function DateField({ label, value, onChange, optional = false, help, maxi
           onPress={() => setOpen((v) => !v)}
           style={[styles.input, styles.dateButton, { backgroundColor: p.panel, borderColor: p.rule }]}
         >
-          <Text style={[styles.dateText, tabular, { color: value ? p.ink : p.muted }]}>{value ?? 'Choose a date'}</Text>
+          <Icon name="calendar" size={20} color={p.signal} weight="semibold" />
+          <Text style={[styles.dateText, tabular, { color: value ? p.ink : p.muted }]}>{value ?? 'Choose date'}</Text>
         </Pressable>
-        {optional && value ? (
-          <Pressable accessibilityRole="button" accessibilityLabel={`Clear ${label}`} onPress={() => onChange(null)} style={styles.clear}>
-            <Text style={[styles.chipText, { color: p.signal }]}>Clear</Text>
-          </Pressable>
-        ) : null}
+        {optional && value ? <IconButton icon="close" well={false} label={`Clear ${label}`} onPress={() => onChange(null)} /> : null}
       </View>
       {help ? <Text style={[styles.help, { color: p.muted }]}>{help}</Text> : null}
       {open ? (
@@ -292,12 +346,9 @@ export function Banner({ text, tone = 'info', onDismiss }: { text: string; tone?
   const c = tone === 'error' ? p.ended : p.ink;
   return (
     <View accessibilityRole="alert" style={[styles.banner, { borderLeftColor: tone === 'error' ? p.ended : p.signal, backgroundColor: p.well }]}>
+      <Icon name={tone === 'error' ? 'overdue' : 'info'} size={20} color={tone === 'error' ? p.ended : p.signal} />
       <Text style={[styles.bannerText, { color: c }]}>{text}</Text>
-      {onDismiss ? (
-        <Pressable accessibilityRole="button" accessibilityLabel="Dismiss message" onPress={onDismiss} style={styles.clear}>
-          <Text style={[styles.chipText, { color: c }]}>Dismiss</Text>
-        </Pressable>
-      ) : null}
+      {onDismiss ? <IconButton icon="close" well={false} label="Dismiss message" onPress={onDismiss} /> : null}
     </View>
   );
 }
@@ -305,15 +356,6 @@ export function Banner({ text, tone = 'info', onDismiss }: { text: string; tone?
 export function Body({ children, muted = false }: { children: ReactNode; muted?: boolean }) {
   const { p } = useOakTheme();
   return <Text style={[styles.body, { color: muted ? p.muted : p.ink }]}>{children}</Text>;
-}
-
-export function HeaderLink({ label, onPress, accessibilityLabel }: { label: string; onPress: () => void; accessibilityLabel?: string }) {
-  const { p } = useOakTheme();
-  return (
-    <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel ?? label} onPress={onPress} style={styles.headerLink}>
-      <Text style={[styles.headerLinkText, { color: p.signal }]}>{label}</Text>
-    </Pressable>
-  );
 }
 
 const styles = StyleSheet.create({
@@ -338,7 +380,7 @@ const styles = StyleSheet.create({
   readoutLabel: { fontFamily: fonts.display, fontSize: 12, fontWeight: '600', letterSpacing: 1.2 },
   readoutValue: { fontFamily: fonts.figure, fontSize: 24, fontWeight: '700', marginTop: 2 },
   readoutUnit: { fontFamily: fonts.body, fontSize: 13 },
-  button: { minHeight: MIN_TARGET + 6, borderRadius: 3, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.l, marginTop: space.s },
+  button: { minHeight: MIN_TARGET + 6, borderRadius: 3, borderWidth: 1.5, flexDirection: 'row', gap: space.s, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.l, marginTop: space.s },
   buttonText: { fontFamily: fonts.body, fontSize: 17, fontWeight: '700' },
   field: { marginBottom: space.l },
   label: { fontFamily: fonts.body, fontSize: 16, fontWeight: '600', marginBottom: space.s },
@@ -349,12 +391,18 @@ const styles = StyleSheet.create({
   chip: { minHeight: MIN_TARGET, justifyContent: 'center', paddingHorizontal: space.m, borderWidth: 1, borderRadius: 3 },
   chipText: { fontFamily: fonts.body, fontSize: 15, fontWeight: '600' },
   dateRow: { flexDirection: 'row', alignItems: 'center', gap: space.s },
-  dateButton: { flex: 1, justifyContent: 'center' },
+  dateButton: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: space.s },
   dateText: { fontFamily: fonts.figure, fontSize: 17 },
   clear: { minHeight: MIN_TARGET, minWidth: MIN_TARGET, justifyContent: 'center', alignItems: 'center', paddingHorizontal: space.s },
   banner: { borderLeftWidth: 4, borderRadius: 2, padding: space.m, marginBottom: space.l, flexDirection: 'row', alignItems: 'center', gap: space.s },
   bannerText: { flex: 1, fontFamily: fonts.body, fontSize: 15, lineHeight: 21 },
   body: { fontFamily: fonts.body, fontSize: 16, lineHeight: 23, marginBottom: space.s },
-  headerLink: { minHeight: MIN_TARGET, minWidth: MIN_TARGET, justifyContent: 'center', alignItems: 'flex-end' },
-  headerLinkText: { fontFamily: fonts.body, fontSize: 17, fontWeight: '600' },
+  headerTile: { width: 52, height: 52, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  sectionTitle: { flexDirection: 'row', alignItems: 'center', gap: space.s, flexShrink: 1 },
+  tagIcon: { marginLeft: 6 },
+  iconButton: { width: 48, height: 48, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  empty: { borderWidth: 1, borderRadius: 4, padding: space.l, marginBottom: space.l, gap: space.s },
+  emptyRow: { flexDirection: 'row', alignItems: 'center', gap: space.m },
+  emptyDisc: { width: 56, height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center' },
+  emptyTitle: { flex: 1, fontFamily: fonts.body, fontSize: 20, lineHeight: 25, fontWeight: '800' },
 });

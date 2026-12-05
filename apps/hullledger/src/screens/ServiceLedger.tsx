@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { formatHours, headline, describeDate, describeHours, serviceName, type ServiceSummary, type VesselSummary } from '../domain';
 import { LedgerRow } from '../ui/chart';
-import { Body, Button } from '../ui/components';
+import { Button, EmptyState } from '../ui/components';
 import { SERVICE_WORD } from '../ui/theme';
 
 /** The limit not shown in the headline, so both "whichever first" limits are always visible. */
@@ -17,13 +17,13 @@ function figure(s: ServiceSummary): string {
 }
 
 export function ServiceLedger({ v }: { v: VesselSummary }) {
+  const add = () => router.push({ pathname: '/item-form', params: { vesselId: v.vessel.id } });
   return (
     <>
       {v.services.length === 0 ? (
-        <Body muted>
-          Add the things you service on this boat — engine oil, impeller, anodes — with your own interval in months,
-          engine hours, or both. HullLedger flags whichever limit comes first.
-        </Body>
+        <EmptyState icon="engine" title="No service items yet.">
+          <Button icon="add" label="Add item" accessibilityLabel="Add a service item" onPress={add} />
+        </EmptyState>
       ) : null}
       {v.services.map((s) => {
         const name = serviceName(s.item);
@@ -43,7 +43,7 @@ export function ServiceLedger({ v }: { v: VesselSummary }) {
           />
         );
       })}
-      <Button kind="quiet" label="Add a service item" onPress={() => router.push({ pathname: '/item-form', params: { vesselId: v.vessel.id } })} />
+      {v.services.length > 0 ? <Button kind="quiet" icon="add" label="Add item" accessibilityLabel="Add a service item" onPress={add} /> : null}
     </>
   );
 }

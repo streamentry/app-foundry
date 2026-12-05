@@ -1,17 +1,18 @@
 import { useEffect } from 'react';
 import { ActivityIndicator, Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
+import { Icon, type IconName } from '@foundry/icons';
 import { usePro } from '../src/state/AppState';
 import { LINKS } from '../src/links';
 import { Banner, Body, Button, PanelHeader, Screen } from '../src/ui/components';
 import { fonts, MIN_TARGET, space, useOakTheme } from '../src/ui/theme';
 
-const PERKS = [
-  ['01', 'Every certification', 'Track each credential on its own cycle — the free plan covers one.'],
-  ['02', 'Deadline reminders', 'Local notifications 90, 30 and 7 days before a cycle ends, before a fee date, and when your pace slips. No account, no server.'],
-  ['03', 'CSV evidence ledger', 'Every entry with dates, credits, status and evidence references, ready for your own audit file.'],
-  ['04', 'Backup & restore', 'Save a file you control and restore it on a new phone.'],
-] as const;
+const PERKS: readonly (readonly [IconName, string, string])[] = [
+  ['certificate', 'Every certification', 'Each credential on its own cycle. Free covers one.'],
+  ['bell', 'Deadline reminders', 'Local notifications 90, 30 and 7 days before a cycle ends or a fee is due, and when pace slips. No account.'],
+  ['exportTable', 'CSV evidence ledger', 'Entries with dates, credits, status and evidence, ready for your audit file.'],
+  ['backup', 'Backup & restore', 'Save a file you control; restore it on a new phone.'],
+];
 
 export default function ProScreen() {
   const { p } = useOakTheme();
@@ -32,15 +33,18 @@ export default function ProScreen() {
   return (
     <Screen>
       <PanelHeader
+        icon="pro"
         reference="CERTOAK PRO"
         title={pro.isPro ? 'Pro is active.' : 'Every credential, every deadline.'}
-        note={reason === 'certs' ? 'The free plan keeps one certification with unlimited credit entries. Pro adds the rest.' : undefined}
+        note={reason === 'certs' ? 'Free keeps one certification. Pro adds more.' : undefined}
       />
       {pro.error ? <Banner tone="error" text={pro.error} onDismiss={pro.clearError} /> : null}
 
-      {PERKS.map(([n, title, text]) => (
+      {PERKS.map(([icon, title, text]) => (
         <View key={title} style={[styles.perk, { borderColor: p.rule }]}>
-          <Text style={[styles.perkNum, { color: p.signal }]}>{n}</Text>
+          <View style={[styles.perkTile, { backgroundColor: p.well }]}>
+            <Icon name={icon} size={22} color={p.signal} />
+          </View>
           <View style={{ flex: 1 }}>
             <Text style={[styles.perkTitle, { color: p.ink }]}>{title}</Text>
             <Text style={[styles.perkText, { color: p.muted }]}>{text}</Text>
@@ -59,6 +63,7 @@ export default function ProScreen() {
 
       {!pro.isPro && annual ? (
         <Button
+          icon="pro"
           label={`${annual.displayPrice} per year`}
           hint="Starts an annual auto-renewing subscription through your store account"
           disabled={pro.busy}
@@ -68,6 +73,7 @@ export default function ProScreen() {
       {!pro.isPro && monthly ? (
         <Button
           kind="quiet"
+          icon="calendar"
           label={`${monthly.displayPrice} per month`}
           hint="Starts a monthly auto-renewing subscription through your store account"
           disabled={pro.busy}
@@ -104,7 +110,7 @@ function LinkText({ label, onPress }: { label: string; onPress: () => void }) {
 
 const styles = StyleSheet.create({
   perk: { flexDirection: 'row', gap: space.m, borderBottomWidth: StyleSheet.hairlineWidth, paddingVertical: space.m },
-  perkNum: { fontFamily: fonts.display, fontSize: 16, fontWeight: '700', letterSpacing: 1, width: 28, fontVariant: ['tabular-nums'] },
+  perkTile: { width: 44, height: 44, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   perkTitle: { fontFamily: fonts.body, fontSize: 18, fontWeight: '800' },
   perkText: { fontFamily: fonts.body, fontSize: 15, lineHeight: 21, marginTop: 2 },
   loading: { marginVertical: space.l },

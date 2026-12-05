@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Icon } from '@foundry/icons';
 import { deleteCheckItem, resetChecklist, saveCheckItems } from '../data/repository';
 import {
   canAddCheckItems, makeCheckItem, MAX_CHECK_ITEMS, MAX_CHECK_TEXT, moved, newId, nextPosition, sortChecklist,
@@ -7,7 +8,7 @@ import {
 } from '../domain';
 import { errorText, useRecords } from '../state/AppState';
 import { confirmDestructive } from '../ui/prompts';
-import { Banner, Body, Button, Field, TextAction } from '../ui/components';
+import { Banner, Body, Button, EmptyState, Field, IconButton } from '../ui/components';
 import { MIN_TARGET, soundingText, space, useChartTheme } from '../ui/theme';
 
 function CheckRow({ item, editing, onToggle, onMove, onDelete }: {
@@ -28,7 +29,7 @@ function CheckRow({ item, editing, onToggle, onMove, onDelete }: {
         style={styles.check}
       >
         <View style={[styles.box, { borderColor: p.ink, backgroundColor: done ? p.ink : p.paper }]}>
-          {done ? <Text style={[styles.tick, { color: p.canvas }]}>✓</Text> : null}
+          {done ? <Icon name="save" size={16} color={p.canvas} weight="bold" /> : null}
         </View>
         <View style={styles.flex}>
           <Text style={[styles.text, { color: done ? p.muted : p.ink, textDecorationLine: done ? 'line-through' : 'none' }]}>{item.text}</Text>
@@ -37,9 +38,9 @@ function CheckRow({ item, editing, onToggle, onMove, onDelete }: {
       </Pressable>
       {editing ? (
         <View style={styles.tools}>
-          <TextAction label="Up" a11yLabel={`Move ${item.text} up`} onPress={() => onMove(-1)} />
-          <TextAction label="Down" a11yLabel={`Move ${item.text} down`} onPress={() => onMove(1)} />
-          <TextAction label="Delete" a11yLabel={`Delete ${item.text}`} onPress={onDelete} />
+          <IconButton icon="chevronUp" ruled={false} label={`Move ${item.text} up`} onPress={() => onMove(-1)} />
+          <IconButton icon="chevronDown" ruled={false} label={`Move ${item.text} down`} onPress={() => onMove(1)} />
+          <IconButton icon="delete" ruled={false} tone="danger" label={`Delete ${item.text}`} onPress={onDelete} />
         </View>
       ) : null}
     </View>
@@ -86,18 +87,18 @@ export function LaunchPrep({ vessel }: { vessel: Vessel }) {
     <>
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
       <View style={styles.summary}>
+        <Icon name="list" size={24} color={p.accent} />
         <Text style={[styles.count, { color: p.ink }]}>{`${done} / ${list.length}`}</Text>
         <Text style={[styles.when, { color: p.muted }]}>{`ticked · list started ${vessel.checklistStarted}`}</Text>
       </View>
-      <Body muted>This is your own list for getting the boat ready. HullLedger does not check or approve anything on it.</Body>
+      <Body muted>Your own list. HullLedger doesn't check or approve it.</Body>
 
       {list.length === 0 ? (
-        <View style={[styles.starter, { borderColor: p.rule }]}>
-          <Body>Start from a few generic lines, then edit, reorder or delete them to fit your boat — or write your own below.</Body>
-          <Button kind="quiet" label="Add starter lines" onPress={() => void run(
+        <EmptyState icon="list" title="No lines yet.">
+          <Button icon="add" label="Starter lines" accessibilityLabel="Add generic starter lines" hint="Generic prompts you can edit or delete" onPress={() => void run(
             () => saveCheckItems(starterItems(vessel.id, list, () => newId('chk'))), 'The starter lines could not be added.',
           )} />
-        </View>
+        </EmptyState>
       ) : null}
 
       {list.map((item) => (
@@ -116,11 +117,11 @@ export function LaunchPrep({ vessel }: { vessel: Vessel }) {
           <Field label="Add a line" value={draft} onChangeText={setDraft} placeholder="e.g. Fit new impeller before launch" maxLength={MAX_CHECK_TEXT} returnKeyType="done" onSubmitEditing={() => { if (draft.trim()) void add(); }} />
         </View>
       </View>
-      <Button kind="quiet" label="Add line" disabled={!draft.trim()} onPress={() => void add()} />
+      <Button kind="quiet" icon="add" label="Add line" disabled={!draft.trim()} onPress={() => void add()} />
       {list.length > 0 ? (
         <>
-          <Button kind="quiet" label={editing ? 'Done editing' : 'Reorder or delete lines'} onPress={() => setEditing((e) => !e)} />
-          <Button kind="danger" label="Start a new season (clear ticks)" disabled={done === 0} onPress={() => void newSeason()} />
+          <Button kind="quiet" icon={editing ? 'save' : 'edit'} label={editing ? 'Done' : 'Edit list'} accessibilityLabel={editing ? 'Done editing' : 'Reorder or delete lines'} onPress={() => setEditing((e) => !e)} />
+          <Button kind="danger" icon="restore" label="New season" accessibilityLabel="Start a new season and clear ticks" disabled={done === 0} onPress={() => void newSeason()} />
         </>
       ) : null}
     </>
@@ -129,15 +130,13 @@ export function LaunchPrep({ vessel }: { vessel: Vessel }) {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  summary: { flexDirection: 'row', alignItems: 'baseline', gap: space.s, marginBottom: space.s, flexWrap: 'wrap' },
+  summary: { flexDirection: 'row', alignItems: 'center', gap: space.s, marginBottom: space.s, flexWrap: 'wrap' },
   count: { ...soundingText, fontSize: 34, fontWeight: '600' },
   row: { borderBottomWidth: StyleSheet.hairlineWidth, paddingVertical: space.xs },
   check: { flexDirection: 'row', alignItems: 'center', gap: space.m, minHeight: MIN_TARGET + 4 },
   box: { width: 26, height: 26, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
-  tick: { fontSize: 16, fontWeight: '700' },
   text: { fontSize: 17, lineHeight: 23 },
   when: { fontSize: 13, lineHeight: 18 },
   tools: { flexDirection: 'row', justifyContent: 'flex-end', gap: space.s },
-  starter: { borderWidth: 1, borderStyle: 'dashed', padding: space.l, marginVertical: space.m },
   addRow: { flexDirection: 'row', marginTop: space.l },
 });

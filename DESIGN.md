@@ -6,6 +6,7 @@ Every app owns its design in `apps/<app>/DESIGN.md` or `apps/ideas/<app>/DESIGN.
 
 - **Jobs first:** one clear primary action in the first screen; empty, success, error and offline states get proper design.
 - **Navigation:** respect iOS system navigation/controls and Android Material conventions. Apple Liquid Glass belongs primarily to navigation and control chrome, **not** as blurred decoration behind content. Do not imitate glass using hard-to-read overlays.
+- **Icons and concise controls:** one symbol vocabulary, `@foundry/icons` (SF Symbols on iOS, Material Symbols on Android). Every action carries a symbol, and button labels have one to three words. Each screen needs a visual anchor, not just text and fields. See [icons and concise controls](docs/design/ICONS-AND-CONTROLS.md).
 - **Accessibility:** scale fonts, semantic labels, visible focus, text not conveyed only by color, adequate contrast, 44pt iOS / 48dp Android targets, comfortable RTL adaptations, and reduced motion.
 - **Adaptivity:** small iPhones, larger tablets, landscape, dark mode, large-text users, keyboard and safe areas.
 - **Privacy:** ask only for capabilities the user needs, at the time needed. No deceptive urgency or compulsory streaks.

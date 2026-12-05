@@ -11,8 +11,9 @@ import {
 } from './domain.ts';
 import { LEGACY_KEY, previewLegacy, appendLegacy } from './legacy.ts';
 import { shareDocument } from './share.ts';
+import { Icon, type IconName } from '@foundry/icons';
 import {
-  DAY,NIGHT,Button,Card,Field,Rule,Micro,MiniPair,BalanceStrip,DurationInput,AlertLine,
+  DAY,NIGHT,Button,IconAction,Badge,Card,Field,Rule,Micro,MiniPair,BalanceStrip,DurationInput,AlertLine,
   numberFace,type Colors,
 } from './ui.tsx';
 
@@ -27,6 +28,17 @@ const statusLabel=(s:ReturnType<typeof periodStatus>):string=>({
   archived:'Archived',upcoming:'Not started',ended:'Period ended',
   overdrawn:'Over allowance','near-limit':'Almost used','in-progress':'In progress',
 })[s];
+const statusIcon=(s:ReturnType<typeof periodStatus>):IconName=>({
+  archived:'box',upcoming:'calendar',ended:'done',
+  overdrawn:'overdue','near-limit':'soon','in-progress':'timer',
+} as const)[s];
+function StatusMark({c,state}:{c:Colors;state:ReturnType<typeof periodStatus>}){
+  const alarm=state==='overdrawn';
+  return <View style={{flexDirection:'row',alignItems:'center',gap:5}}>
+    <Icon name={statusIcon(state)} size={16} weight="semibold" color={alarm?c.danger:c.primary}/>
+    <Text style={{color:alarm?c.danger:c.primary,fontWeight:'900',fontSize:11}}>{statusLabel(state).toUpperCase()}</Text>
+  </View>;
+}
 const palette=(c:Colors)=>({
   canvas:c.canvas,surface:c.surface,ink:c.ink,muted:c.muted,
   accent:c.primary,onAccent:c.onPrimary,tint:c.soft,onTint:c.onSoft,border:c.border,
@@ -47,16 +59,19 @@ function Header({c}:{c:Colors}){
     </View>
   </View>;
 }
-function Tab({c,label,active,onPress}:{c:Colors;label:string;active:boolean;onPress:()=>void}){
+function Tab({c,label,icon,active,onPress,accessibilityLabel}:{c:Colors;label:string;icon:IconName;active:boolean;
+  onPress:()=>void;accessibilityLabel?:string}){
   return <Pressable accessibilityRole="tab" accessibilityState={{selected:active}}
-    onPress={onPress}
-    style={{flex:1,minHeight:48,borderBottomWidth:active?3:1,
+    accessibilityLabel={accessibilityLabel??label} onPress={onPress}
+    style={{flex:1,minHeight:48,borderBottomWidth:active?3:1,flexDirection:'row',gap:7,
       borderColor:active?c.primary:c.border,alignItems:'center',justifyContent:'center'}}>
+    <Icon name={icon} size={18} weight={active?'semibold':'regular'} color={active?c.primary:c.muted}/>
     <Text style={{fontSize:14,fontWeight:active?'900':'700',color:active?c.primary:c.muted}}>{label}</Text>
   </Pressable>;
 }
-function PageHeading({c,kicker,title,body}:{c:Colors;kicker:string;title:string;body:string}){
+function PageHeading({c,kicker,title,body,icon}:{c:Colors;kicker:string;title:string;body:string;icon?:IconName}){
   return <View style={{gap:10,paddingTop:12,paddingBottom:4}}>
+    {icon?<Badge c={c} icon={icon} size={46}/>:null}
     <Micro c={c}>{kicker}</Micro>
     <Text accessibilityRole="header" style={{fontSize:36,lineHeight:42,letterSpacing:-1.2,
       fontWeight:'900',color:c.ink}}>{title}</Text>
@@ -66,7 +81,10 @@ function PageHeading({c,kicker,title,body}:{c:Colors;kicker:string;title:string;
 function HoursForm({c,hours,minutes,onHours,onMinutes}:{c:Colors;hours:string;minutes:string;
   onHours:(x:string)=>void;onMinutes:(x:string)=>void}){
   return <View style={{gap:7}}>
-    <Micro c={c}>Hours and minutes · exact increments</Micro>
+    <View style={{flexDirection:'row',alignItems:'center',gap:6}}>
+      <Icon name="clock" size={16} color={c.muted}/>
+      <Micro c={c}>Hours and minutes</Micro>
+    </View>
     <DurationInput c={c} hours={hours} minutes={minutes} onHours={onHours} onMinutes={onMinutes}/>
     <Text style={{color:c.muted,fontSize:12,lineHeight:19}}>
       Whole minutes only. No decimal-hour rounding or hidden changes.
@@ -270,9 +288,10 @@ export default function RetainerHoursApp(){
   return <SafeAreaView style={{flex:1,backgroundColor:c.canvas}}>
     <Header c={c}/>
     <View style={{flexDirection:'row',paddingHorizontal:20,gap:9}}>
-      <Tab c={c} label="Retainers" active={page==='home'||page==='agreement'||page==='agreement-form'||page==='line-form'}
+      <Tab c={c} label="Retainers" icon="timer" active={page==='home'||page==='agreement'||page==='agreement-form'||page==='line-form'}
         onPress={()=>go('home')}/>
-      <Tab c={c} label="Data & backups" active={page==='data'} onPress={()=>go('data')}/>
+      <Tab c={c} label="Data" icon="backup" accessibilityLabel="Data and backups"
+        active={page==='data'} onPress={()=>go('data')}/>
     </View>
     <ScrollView key={page+(chosen??'')} keyboardShouldPersistTaps="handled"
       contentContainerStyle={{padding:21,paddingBottom:85,gap:18,maxWidth:740,width:'100%',alignSelf:'center'}}>
@@ -283,31 +302,37 @@ export default function RetainerHoursApp(){
 
       {page==='home'?<>
         <PageHeading c={c} kicker="Your work / your allowance" title="Hours under control."
-          body="Know what is left before you promise another deliverable. Only logged hours count; no background time tracking."/>
+          body="Only logged hours count. No background time tracking."/>
         <View style={{flexDirection:'row',gap:11}}>
           <View style={{flex:1,backgroundColor:c.soft,padding:17,borderRadius:14,gap:6}}>
+            <Icon name="calendar" size={20} color={c.onSoft}/>
             <Micro c={c}>OPEN PERIODS</Micro>
             <Text style={{color:c.onSoft,fontFamily:numberFace,fontWeight:'900',fontSize:32}}>{active.length}</Text>
           </View>
           <View style={{flex:1,backgroundColor:c.soft,padding:17,borderRadius:14,gap:6}}>
+            <Icon name="warning" size={20} color={c.onSoft}/>
             <Micro c={c}>OVER ALLOWANCE</Micro>
             <Text style={{color:c.onSoft,fontFamily:numberFace,fontWeight:'900',fontSize:32}}>
               {active.filter(a=>balanceOf(a,entriesOf(checked??[],a.id)).remaining<0).length}
             </Text>
           </View>
         </View>
-        <Button c={c} label="+ Create a retainer period" onPress={()=>beginAgreement()}
-          disabled={store.loading||checked===null||busy}/>
-        <Field c={c} label="Find a client or project" value={query}
-          placeholder="Search active and archived periods" onChange={setQuery}/>
+        {agreements.length>0?<>
+          <Button c={c} label="New period" icon="add" accessibilityLabel="Create a retainer period"
+            onPress={()=>beginAgreement()} disabled={store.loading||checked===null||busy}/>
+          <Field c={c} label="Find a client or project" value={query} icon="search" hideLabel
+            placeholder="Search clients and projects" onChange={setQuery}/>
+        </>:null}
         <View style={{gap:13}}>
           {matches.length===0&&!store.loading?<Card c={c}>
-            <Text style={{color:c.ink,fontWeight:'800',fontSize:19}}>
-              {agreements.length===0?'Start with one real client period.':'No retainers match this search.'}
-            </Text>
-            <Text style={{color:c.muted,fontSize:15,lineHeight:23}}>
-              {agreements.length===0?'Enter the period, allowance and project; then log work or agreed additional hours. No sample data is fabricated.':'Try another client or project name.'}
-            </Text>
+            <View style={{alignItems:'center',gap:12,paddingVertical:8}}>
+              <Badge c={c} icon={agreements.length===0?'clock':'search'} size={64}/>
+              <Text style={{color:c.ink,fontWeight:'800',fontSize:19,textAlign:'center'}}>
+                {agreements.length===0?'Start with one real client period.':'No retainers match this search.'}
+              </Text>
+            </View>
+            {agreements.length===0?<Button c={c} label="New period" icon="add" accessibilityLabel="Create a retainer period"
+              onPress={()=>beginAgreement()} disabled={store.loading||checked===null||busy}/>:null}
           </Card>:null}
           {matches.map(a=>{
             const lines=entriesOf(checked??[],a.id);
@@ -323,25 +348,28 @@ export default function RetainerHoursApp(){
                     <Text style={{color:c.ink,fontWeight:'900',fontSize:19}}>{a.client}</Text>
                     <Text style={{color:c.muted,fontSize:14}}>{a.project}</Text>
                   </View>
-                  <Text style={{color:c.primary,fontWeight:'900',fontSize:11}}>{statusLabel(state).toUpperCase()}</Text>
+                  <StatusMark c={c} state={state}/>
                 </View>
                 <BalanceStrip c={c} balance={balance}/>
-                <Text style={{color:c.muted,fontSize:12}}>{formatDay(a.from)} – {formatDay(a.to)} · {lines.length} entries</Text>
-                <Text style={{color:c.primary,fontSize:14,fontWeight:'800'}}>Open period ›</Text>
+                <View style={{flexDirection:'row',alignItems:'center',gap:7}}>
+                  <Icon name="calendar" size={16} color={c.muted}/>
+                  <Text style={{flex:1,color:c.muted,fontSize:12}}>{formatDay(a.from)} – {formatDay(a.to)} · {lines.length} entries</Text>
+                  <Icon name="chevronRight" size={18} weight="semibold" color={c.primary}/>
+                </View>
               </Card>
             </Pressable>;
           })}
         </View>
       </>:null}
 
-      {page==='agreement'&&selected?<><Button c={c} label="← All retainers" variant="secondary" onPress={()=>go('home')}/>
-        <PageHeading c={c} kicker="Client / prepaid hours" title={selected.client}
+      {page==='agreement'&&selected?<><Button c={c} label="Retainers" icon="chevronLeft" variant="secondary"
+          accessibilityLabel="Back to all retainers" onPress={()=>go('home')}/>
+        <PageHeading c={c} icon="person" kicker="Client / prepaid hours" title={selected.client}
           body={selected.project+' · '+formatDay(selected.from)+' – '+formatDay(selected.to)}/>
         <BalanceStrip c={c} balance={balanceOf(selected,selectedLines)} large/>
-        <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>
-          <Text style={{color:c.muted,fontSize:13,fontWeight:'800'}}>
-            STATUS · {statusLabel(periodStatus(selected,selectedLines,today))}
-          </Text>
+        <View accessible accessibilityLabel={'Status: '+statusLabel(periodStatus(selected,selectedLines,today))}
+          style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>
+          <StatusMark c={c} state={periodStatus(selected,selectedLines,today)}/>
         </View>
         <Card c={c}>
           <Micro c={c}>PERIOD ACCOUNTING</Micro>
@@ -353,20 +381,33 @@ export default function RetainerHoursApp(){
           {selected.note?<Text style={{color:c.muted,fontSize:13,lineHeight:21}}>{selected.note}</Text>:null}
         </Card>
         {selected.state==='open'?<>
-          <Button c={c} label="+ Log delivered work" onPress={()=>beginLine('work')}/>
-          <Button c={c} label="+ Record added prepaid hours" variant="secondary" onPress={()=>beginLine('topup')}/>
-        </>:<Text style={{color:c.muted,fontSize:14}}>This period is archived. Reopen it to add new entries.</Text>}
-        <Button c={c} label="Share client-ready period statement" variant="secondary"
+          <Button c={c} label="Log work" icon="timer" accessibilityLabel="Log delivered work"
+            onPress={()=>beginLine('work')}/>
+          <Button c={c} label="Add hours" icon="addCircle" variant="secondary"
+            accessibilityLabel="Record added prepaid hours" onPress={()=>beginLine('topup')}/>
+        </>:<View style={{flexDirection:'row',alignItems:'center',gap:8}}>
+          <Icon name="locked" size={18} color={c.muted}/>
+          <Text style={{flex:1,color:c.muted,fontSize:14}}>Archived. Reopen it to add entries.</Text>
+        </View>}
+        <Button c={c} label="Share statement" icon="share" variant="secondary"
+          accessibilityLabel="Share client-ready period statement"
           disabled={busy||store.loading} onPress={()=>{void share('statement');}}/>
         <View style={{gap:13,marginTop:8}}>
-          <Text accessibilityRole="header" style={{color:c.ink,fontSize:22,fontWeight:'900'}}>
-            Dated work ledger · {selectedLines.length}
-          </Text>
+          <View style={{flexDirection:'row',alignItems:'center',gap:9}}>
+            <Icon name="history" size={22} color={c.ink}/>
+            <Text accessibilityRole="header" style={{color:c.ink,fontSize:22,fontWeight:'900'}}>
+              Work ledger · {selectedLines.length}
+            </Text>
+          </View>
           {selectedLines.length===0?<Card c={c}>
-            <Text style={{color:c.muted,fontSize:15}}>No work or additional hours logged yet. Add the first real entry.</Text>
+            <View style={{flexDirection:'row',alignItems:'center',gap:13}}>
+              <Badge c={c} icon="clock" size={44}/>
+              <Text style={{flex:1,color:c.muted,fontSize:15}}>No entries yet.</Text>
+            </View>
           </Card>:null}
           {selectedLines.map(entry=><Card key={entry.id} c={c}>
             <View style={{flexDirection:'row',justifyContent:'space-between',gap:10}}>
+              <Badge c={c} icon={entry.action==='work'?'timer':'addCircle'} size={38}/>
               <View style={{flex:1,gap:5}}>
                 <Micro c={c}>{entry.action==='work'?'WORK DELIVERED':'HOURS ADDED'}</Micro>
                 <Text style={{color:c.ink,fontWeight:'800',fontSize:16}}>{entry.description}</Text>
@@ -377,41 +418,42 @@ export default function RetainerHoursApp(){
               </Text>
             </View>
             <Rule c={c}/>
-            <View style={{flexDirection:'row',gap:17,flexWrap:'wrap'}}>
-              {selected.state==='open'?<Pressable accessibilityRole="button" onPress={()=>beginLine(entry.action,entry)}
-                style={{minHeight:48,justifyContent:'center'}}>
-                <Text style={{color:c.primary,fontWeight:'800'}}>Edit entry</Text>
-              </Pressable>:null}
-              <Pressable accessibilityRole="button" onPress={()=>deleteLine(entry)}
-                style={{minHeight:48,justifyContent:'center'}}>
-                <Text style={{color:c.danger,fontWeight:'800'}}>Remove</Text>
-              </Pressable>
+            <View style={{flexDirection:'row',gap:12,justifyContent:'flex-end'}}>
+              {selected.state==='open'?<IconAction c={c} icon="edit" label={'Edit entry, '+entry.description}
+                onPress={()=>beginLine(entry.action,entry)}/>:null}
+              <IconAction c={c} icon="delete" danger label={'Remove entry, '+entry.description}
+                onPress={()=>deleteLine(entry)}/>
             </View>
           </Card>)}
         </View>
         <Card c={c}>
           <Micro c={c}>PERIOD CONTROLS</Micro>
-          <Button c={c} label="Edit client or period details" variant="secondary" onPress={()=>beginAgreement(selected)}/>
+          <Button c={c} label="Edit period" icon="edit" variant="secondary"
+            accessibilityLabel="Edit client or period details" onPress={()=>beginAgreement(selected)}/>
           <Text style={{color:c.muted,fontSize:12,lineHeight:20}}>
-            Once work is logged, the original allowance and dates are locked. Record extra hours as a separate ledger entry.
+            Dates and allowance lock once work is logged; record extra hours as a separate entry.
           </Text>
-          <Button c={c} label={selected.state==='open'?'Archive this period':'Reopen this period'}
+          <Button c={c} label={selected.state==='open'?'Archive':'Reopen'}
+            icon={selected.state==='open'?'box':'restore'}
+            accessibilityLabel={selected.state==='open'?'Archive this period':'Reopen this period'}
             variant="secondary" onPress={()=>toggleArchive(selected)}/>
-          <Button c={c} label="Delete period and all entries" variant="destructive"
+          <Button c={c} label="Delete period" icon="delete" variant="destructive"
+            accessibilityLabel="Delete period and all entries"
             onPress={()=>deleteAgreement(selected)}/>
         </Card>
       </>:null}
 
       {page==='agreement-form'?<>
-        <Button c={c} label="← Back without saving" variant="secondary" onPress={backFromForm}/>
-        <PageHeading c={c} kicker={editingAgreement?'Update client period':'New prepaid period'}
+        <Button c={c} label="Back" icon="chevronLeft" variant="secondary"
+          accessibilityLabel="Back without saving" onPress={backFromForm}/>
+        <PageHeading c={c} icon="calendar" kicker={editingAgreement?'Update client period':'New prepaid period'}
           title={editingAgreement?'Edit the agreement.':'Define the allowance.'}
-          body="One client, one project, one explicit period. Log every work item or added allowance separately."/>
+          body="One client, one project, one explicit period."/>
         <Card c={c}>
-          <Field c={c} label="Client name" value={agreementDraft.client}
+          <Field c={c} label="Client name" icon="person" value={agreementDraft.client}
             placeholder="e.g. Acme Studio" maxLength={80}
             onChange={client=>setAgreementDraft(old=>({...old,client}))}/>
-          <Field c={c} label="Project / retainer name" value={agreementDraft.project}
+          <Field c={c} label="Project / retainer name" icon="business" value={agreementDraft.project}
             placeholder="e.g. Monthly website support" maxLength={96}
             onChange={project=>setAgreementDraft(old=>({...old,project}))}/>
           <DateField p={palette(c)} label="Period starts" day={agreementDraft.from}
@@ -421,21 +463,24 @@ export default function RetainerHoursApp(){
           <HoursForm c={c} hours={agreementDraft.hours} minutes={agreementDraft.minutes}
             onHours={hours=>setAgreementDraft(old=>({...old,hours}))}
             onMinutes={minutes=>setAgreementDraft(old=>({...old,minutes}))}/>
-          <Field c={c} label="Agreement note (optional)" value={agreementDraft.note}
+          <Field c={c} label="Agreement note (optional)" icon="note" value={agreementDraft.note}
             placeholder="e.g. Work included; exclusions; how the client approved the hours" multiline maxLength={500}
             onChange={note=>setAgreementDraft(old=>({...old,note}))}/>
           <Text style={{color:c.muted,fontSize:13,lineHeight:20}}>
             The saved allowance is user-entered. This does not certify contractual approval, billing rights or rollover.
           </Text>
         </Card>
-        <Button c={c} label={busy?'Saving…':editingAgreement?'Save agreement changes':'Create period'}
+        <Button c={c} label={busy?'Saving…':editingAgreement?'Save changes':'Create period'}
+          icon={editingAgreement?'save':'add'}
+          accessibilityLabel={busy?'Saving':editingAgreement?'Save agreement changes':'Create period'}
           disabled={busy||store.loading||checked===null}
           onPress={()=>{void storeAgreement();}}/>
       </>:null}
 
       {page==='line-form'&&selected?<>
-        <Button c={c} label="← Back to client ledger" variant="secondary" onPress={backFromForm}/>
-        <PageHeading c={c} kicker={lineDraft.action==='work'?'Debit / delivered work':'Credit / additional hours'}
+        <Button c={c} label="Back" icon="chevronLeft" variant="secondary"
+          accessibilityLabel="Back to client ledger" onPress={backFromForm}/>
+        <PageHeading c={c} icon={lineDraft.action==='work'?'timer':'addCircle'} kicker={lineDraft.action==='work'?'Debit / delivered work':'Credit / additional hours'}
           title={editingLine?'Correct this entry.':lineDraft.action==='work'?'Log real work.':'Add prepaid hours.'}
           body={selected.client+' · '+selected.project}/>
         <Card c={c}>
@@ -449,58 +494,70 @@ export default function RetainerHoursApp(){
             onHours={hours=>setLineDraft(old=>({...old,hours}))}
             onMinutes={minutes=>setLineDraft(old=>({...old,minutes}))}/>
           <Field c={c} label={lineDraft.action==='work'?'Work delivered (required)':'Reason / authorization note (required)'}
-            value={lineDraft.description} maxLength={240} multiline
+            icon="note" value={lineDraft.description} maxLength={240} multiline
             placeholder={lineDraft.action==='work'?'e.g. 32-minute client call + API fix':'e.g. Email approval for 2 extra hours'}
             onChange={description=>setLineDraft(old=>({...old,description}))}/>
           <Text style={{color:c.muted,fontSize:13,lineHeight:22}}>
-            Dates outside the agreement period cannot be saved. All durations are exact whole minutes.
+            Dates outside the agreement period cannot be saved.
           </Text>
         </Card>
-        <Button c={c} label={busy?'Saving…':editingLine?'Save corrected entry':
-          lineDraft.action==='work'?'Save worked time':'Record added hours'}
+        <Button c={c} label={busy?'Saving…':editingLine?'Save entry':
+          lineDraft.action==='work'?'Save work':'Record hours'}
+          icon="save"
+          accessibilityLabel={busy?'Saving':editingLine?'Save corrected entry':
+            lineDraft.action==='work'?'Save worked time':'Record added hours'}
           disabled={busy||store.loading||checked===null||selected.state!=='open'}
           onPress={()=>{void storeLine();}}/>
       </>:null}
 
       {page==='data'?<>
-        <PageHeading c={c} kicker="Private / recoverable" title="Your records. Your call."
-          body="No account or backend. Exports happen only when you choose to share a file. Back up before changing phones."/>
+        <PageHeading c={c} icon="privacy" kicker="Private / recoverable" title="Your records. Your call."
+          body="No account or backend; files leave only when you share them."/>
         <Card c={c}>
           <Micro c={c}>FULL PORTFOLIO EXPORTS</Micro>
           <Text style={{color:c.muted,fontSize:14,lineHeight:23}}>
-            CSV includes each prepaid period, every work entry and additional hours as separate lines. JSON supports full restore.
+            CSV lists every period, work entry and added hours; JSON supports full restore.
           </Text>
-          <Button c={c} label="Export ledger to CSV" variant="secondary"
+          <Button c={c} label="Export CSV" icon="exportTable" variant="secondary"
+            accessibilityLabel="Export ledger to CSV"
             disabled={busy||store.loading||checked===null} onPress={()=>{void share('csv');}}/>
-          <Button c={c} label="Export full JSON backup" variant="secondary"
+          <Button c={c} label="Export JSON" icon="backup" variant="secondary"
+            accessibilityLabel="Export full JSON backup"
             disabled={busy||store.loading||checked===null} onPress={()=>{void share('json');}}/>
-          <Button c={c} label={backupOpen?'Hide restore':'Restore from JSON backup'}
+          <Button c={c} label={backupOpen?'Hide restore':'Restore'} icon={backupOpen?'chevronUp':'restore'}
+            accessibilityLabel={backupOpen?'Hide restore':'Restore from JSON backup'}
             variant="secondary" onPress={()=>setBackupOpen(old=>!old)}/>
           {backupOpen?<View style={{gap:12}}>
             <Text style={{color:c.muted,fontSize:14,lineHeight:22}}>
-              Paste the complete JSON export from this same app. You will be asked to confirm before ALL existing records are replaced.
+              Paste a full JSON export from this app. You confirm before ALL existing records are replaced.
             </Text>
             <TextInput accessibilityLabel="Paste full JSON backup" multiline textAlignVertical="top"
               value={backupRaw} maxLength={2000000} onChangeText={setBackupRaw}
               placeholder="Paste JSON backup" placeholderTextColor={c.muted}
               style={{height:145,padding:13,color:c.ink,backgroundColor:c.canvas,
                 borderColor:c.border,borderWidth:1,borderRadius:11,fontFamily:numberFace,fontSize:13}}/>
-            <Button c={c} label="Validate and replace current records" variant="destructive"
+            <Button c={c} label="Replace records" icon="restore" variant="destructive"
+              accessibilityLabel="Validate and replace current records"
               disabled={busy||store.loading||checked===null||!backupRaw.trim()} onPress={restore}/>
           </View>:null}
         </Card>
         {pendingLegacy.length>0?<Card c={c} accent>
+          <Icon name="history" size={24} color={c.onSoft}/>
           <Micro c={c}>OLDER CALCULATOR FOUND</Micro>
           <Text style={{color:c.ink,fontWeight:'900',fontSize:19}}>Old retainer snapshots available</Text>
           <Text style={{color:c.muted,lineHeight:22}}>
             The original calculator did not record contract periods. Import as dated, archived one-day snapshots—never as verified contracts. The original key remains untouched.
           </Text>
-          <Button c={c} label={'Review and import '+pendingLegacy.length+' old record(s)'}
+          <Button c={c} label="Review import" icon="history"
+            accessibilityLabel={'Review and import '+pendingLegacy.length+' old record(s)'}
             onPress={importOld} disabled={store.loading||checked===null}/>
         </Card>:null}
         {legacyProblem?<AlertLine c={c} message={legacyProblem}/>:null}
         <Card c={c}>
-          <Micro c={c}>HOW DATA IS PROTECTED</Micro>
+          <View style={{flexDirection:'row',alignItems:'center',gap:7}}>
+            <Icon name="privacy" size={17} color={c.muted}/>
+            <Micro c={c}>HOW DATA IS PROTECTED</Micro>
+          </View>
           <Text style={{color:c.muted,fontSize:14,lineHeight:24}}>
             On-device SQLite storage, strict backup validation and confirmation before deletion or restore.
             Data is not application-encrypted beyond OS protections and has no automatic remote backup.

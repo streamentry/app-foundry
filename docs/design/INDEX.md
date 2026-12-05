@@ -17,6 +17,10 @@ These are **internal design codenames**, not cleared brand names. The common tec
 | [Cleaning schedule](apps/cleaning-schedule.md) | **Tempo** · kinetic clarity | Progress language and task rhythm | Finish a small daily task |
 | [Elderly routine](apps/elderly-routine.md) | **Daylight** · dignified humanist | High legibility and chronological focus | Know what happens next calmly |
 
+## Icons and controls
+
+Every app uses one icon vocabulary, `@foundry/icons`: SF Symbols on iOS and Material Symbols on Android, through `expo-symbols`. Read [icons and concise controls](ICONS-AND-CONTROLS.md) before designing a screen. It covers icon-only actions, three-word labels, one dominant action, visual anchors, empty states and the anti-patterns that make screens read as forms.
+
 ## What stays the same
 
 Accessibility semantics, touch-target minimums, contrast checks, privacy standards, predictable navigation, motion reduction, safe-area behavior, localization readiness and automated testing.

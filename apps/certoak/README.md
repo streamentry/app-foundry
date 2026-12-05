@@ -48,6 +48,16 @@ Android, tabular numerals everywhere. Signature elements: a 60-graduation cycle 
 also read out as a sentence), graduated rules under headings, recessed readout wells and a ruled ledger
 table. Palette contrast is unit tested (`tests/palette.test.mjs`).
 
+### Icons
+
+Native symbols via `@foundry/icons`, set like instrument keys: soft-cornered, recessed `well`-filled `IconButton`s
+(signal colour, semibold 22pt) for Settings; the header carries a recessed square tile with `certificate`. Anchors:
+`certificate` on the dashboard header, panels (beside the issuer) and cert header, `calendar` for cycles and dates,
+`gauge` for the annual minimum, `document` for the evidence ledger, `attach` / `warning` marking evidence noted /
+missing on each ledger row, `money` for fee dates. Status tags add a symbol (`ok`, `done`, `soon`,
+`overdue`, `info`) between the indicator bar and the word. Counters on the dashboard each get a small symbol above
+the figure. Empty states are horizontal: a well-tinted disc on the leading edge, one line, then the action.
+
 ## Boundaries
 
 Requirements are entered by the owner. No issuer integration, no requirement database, no claim that

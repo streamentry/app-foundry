@@ -1,10 +1,11 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { Icon } from '@foundry/icons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { COMPONENT_CODES, COMPONENT_LABELS, formatMoney, formatWhole, gridRef, PERFORMER_LABELS, type ServiceEntry } from '../../src/domain/rig';
 import { currentMeters, describePlan, DIMENSION_LABELS, sortEntries, summarizeComponent, type ComponentSummary } from '../../src/domain/due';
 import { useRecords } from '../../src/state/AppState';
-import { AtlasHeader, Body, Button, HeaderLink, ListScreen, RouteShield, Screen, SectionLabel, StatusSign } from '../../src/ui/components';
-import { fonts, MIN_TARGET, space, statusColor, useAtlasTheme } from '../../src/ui/theme';
+import { AtlasHeader, Body, Button, EmptyState, IconButton, ListScreen, RouteShield, Screen, SectionLabel, StatusSign } from '../../src/ui/components';
+import { COMPONENT_ICON, fonts, MIN_TARGET, space, statusColor, useAtlasTheme } from '../../src/ui/theme';
 
 function entryLabel(e: ServiceEntry, unit: string): string {
   const parts = [`${PERFORMER_LABELS[e.performer]} service on ${e.date}`];
@@ -26,7 +27,7 @@ export default function ComponentDetail() {
     return (
       <Screen>
         <Body>This component is no longer in your records.</Body>
-        <Button kind="quiet" label="Back to the atlas" onPress={() => router.back()} />
+        <Button kind="quiet" icon="chevronLeft" label="Back" accessibilityLabel="Back to the atlas" onPress={() => router.back()} />
       </Screen>
     );
   }
@@ -41,11 +42,12 @@ export default function ComponentDetail() {
   const header = (
     <>
       <Stack.Screen options={{
-        headerRight: () => <HeaderLink label="Edit" a11yLabel={`Edit ${component.name}`}
+        headerRight: () => <IconButton icon="edit" label={`Edit ${component.name}`}
           onPress={() => router.push({ pathname: '/component-form', params: { id: component.id } })} />,
       }} />
       <AtlasHeader
         kicker={`GRID ${ref} · ${COMPONENT_LABELS[component.kind].toUpperCase()} · ${rig.name.toUpperCase()}`}
+        icon={COMPONENT_ICON[component.kind]}
         title={component.name}
         note={component.notes || undefined}
         right={<RouteShield code={COMPONENT_CODES[component.kind]} size={52} />}
@@ -53,7 +55,10 @@ export default function ComponentDetail() {
       <DuePanel summary={summary} hasReadings={readings.some((r) => r.rigId === rig.id)} />
 
       <View style={[styles.plan, { borderColor: p.grid }]}>
-        <Text style={[styles.planLabel, { color: p.muted }]}>YOUR SCHEDULE</Text>
+        <View style={styles.inline}>
+          <Icon name="calendar" size={14} color={p.muted} weight="semibold" />
+          <Text style={[styles.planLabel, { color: p.muted }]}>YOUR SCHEDULE</Text>
+        </View>
         <Text style={[styles.planText, { color: p.ink }]}>{describePlan(component, rig.distanceUnit)}</Text>
         <Text style={[styles.planRef, { color: p.muted }]}>
           {component.manualRef ? `Source: ${component.manualRef}` : 'No manual reference recorded'}
@@ -61,7 +66,7 @@ export default function ComponentDetail() {
       </View>
 
       <SectionLabel>{`Service log · ${history.length}`}</SectionLabel>
-      {history.length === 0 ? <Body muted>No services logged yet. Log the most recent one you know of — with the odometer or hour reading — to start counting.</Body> : null}
+      {history.length === 0 ? <EmptyState icon="wrench" title="No services yet." /> : null}
     </>
   );
 
@@ -70,7 +75,7 @@ export default function ComponentDetail() {
       header={header}
       data={history}
       keyExtractor={(e) => e.id}
-      footer={<Button label="Log a service" onPress={() => router.push({ pathname: '/service-form', params: { componentId: component.id } })} />}
+      footer={<Button icon="addCircle" label="Log service" accessibilityLabel="Log a service" onPress={() => router.push({ pathname: '/service-form', params: { componentId: component.id } })} />}
       after={spent > 0 ? <Text style={[styles.total, { color: p.muted }]}>Recorded spend: {formatMoney(spent)}</Text> : null}
       renderItem={(e) => (
         <Pressable
@@ -84,10 +89,13 @@ export default function ComponentDetail() {
             <Text style={[styles.entryDate, { color: p.ink }]}>{e.date}</Text>
             <Text style={[styles.entryWho, { color: p.accent }]}>{PERFORMER_LABELS[e.performer].toUpperCase()}{e.shop ? ` · ${e.shop}` : ''}</Text>
           </View>
-          <Text style={[styles.entryMeters, { color: p.ink }]}>
+          <View style={styles.entryRow}>
+          <Text style={[styles.entryMeters, { color: p.ink, flex: 1 }]}>
             {[e.odometer !== null ? `${formatWhole(e.odometer)} ${rig.distanceUnit}` : null, e.hours !== null ? `${formatWhole(e.hours)} hrs` : null, e.costMinor !== null ? formatMoney(e.costMinor) : null]
-              .filter(Boolean).join('   ·   ') || 'No readings or cost recorded'}
+              .filter(Boolean).join('   ·   ') || 'No readings or cost'}
           </Text>
+          <Icon name="chevronRight" size={18} color={p.muted} weight="semibold" />
+          </View>
           {e.manualRef ? <Text style={[styles.entryNote, { color: p.muted }]}>Ref: {e.manualRef}</Text> : null}
           {e.note ? <Text style={[styles.entryNote, { color: p.muted }]}>{e.note}</Text> : null}
         </Pressable>
@@ -102,19 +110,26 @@ function DuePanel({ summary, hasReadings }: { summary: ComponentSummary; hasRead
   return (
     <View style={[styles.due, { borderColor: c, backgroundColor: p.paper }]}>
       <View style={styles.dueTop}>
-        <Text style={[styles.dueLabel, { color: p.muted }]}>NEXT DUE · WHICHEVER FIRST</Text>
+        <View style={[styles.inline, { flexShrink: 1 }]}>
+          <Icon name="soon" size={16} color={p.muted} weight="semibold" />
+          <Text style={[styles.dueLabel, { color: p.muted }]}>NEXT DUE</Text>
+        </View>
         <StatusSign status={summary.status} />
       </View>
-      {summary.lines.length === 0 ? <Body muted>No interval set. Edit this component to add months, distance or hours.</Body> : null}
+      {summary.lines.length === 0 ? <Body muted>No interval set.</Body> : null}
       {summary.lines.map((l) => (
         <View key={l.dimension} style={[styles.dueLine, { borderTopColor: p.grid }]} accessible
           accessibilityLabel={`${DIMENSION_LABELS[l.dimension]}: ${l.text}${summary.trigger === l ? '. Comes due first.' : ''}`}>
-          <Text style={[styles.dim, { color: p.muted }]}>{DIMENSION_LABELS[l.dimension].toUpperCase()}{summary.trigger === l ? '  ◆ FIRST' : ''}</Text>
+          <View style={styles.inline}>
+            <Text style={[styles.dim, { color: p.muted }]}>{DIMENSION_LABELS[l.dimension].toUpperCase()}</Text>
+            {summary.trigger === l ? <Icon name="pin" size={13} color={p.muted} weight="bold" /> : null}
+            {summary.trigger === l ? <Text style={[styles.dim, { color: p.muted }]}>FIRST</Text> : null}
+          </View>
           <Text style={[styles.dueText, { color: statusColor(p, l.status) }]}>{l.text}</Text>
         </View>
       ))}
       {!hasReadings && summary.lines.some((l) => l.dimension !== 'time') ? (
-        <Text style={[styles.hint, { color: p.muted }]}>Update the meters on the atlas page to keep distance and hours current.</Text>
+        <Text style={[styles.hint, { color: p.muted }]}>Update meters on the atlas page.</Text>
       ) : null}
     </View>
   );
@@ -127,6 +142,8 @@ const styles = StyleSheet.create({
   dueLine: { borderTopWidth: StyleSheet.hairlineWidth, paddingVertical: space.s },
   dim: { fontFamily: fonts.mono, fontSize: 11, letterSpacing: 1 },
   dueText: { fontFamily: fonts.mono, fontSize: 17, fontWeight: '700', marginTop: 2 },
+  inline: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
+  entryRow: { flexDirection: 'row', alignItems: 'center', gap: space.s },
   hint: { fontFamily: fonts.body, fontSize: 13, marginTop: space.s },
   plan: { borderWidth: 1, borderStyle: 'dashed', padding: space.m, marginTop: space.l },
   planLabel: { fontFamily: fonts.mono, fontSize: 11, letterSpacing: 1.2 },
