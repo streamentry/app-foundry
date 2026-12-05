@@ -9,7 +9,7 @@ import { UNIT_LABEL } from '../src/domain/units';
 import { useRecords } from '../src/state/AppState';
 import { Baseline } from '../src/ui/Baseline';
 import { Banner, Body, Button, PanelHeader, Screen, SectionLabel } from '../src/ui/components';
-import { Choice, DateField, DoneAccessory, Field, NumberField } from '../src/ui/fields';
+import { Choice, DateField, Field, NumberField } from '../src/ui/fields';
 import { hapticSuccess } from '../src/ui/haptics';
 import { ReadingPanels } from '../src/ui/ReadingPanels';
 
@@ -58,7 +58,6 @@ export default function Check() {
 
   return (
     <Screen footer={<Button label="Save check" onPress={save} disabled={!canSave} hint={canSave ? undefined : 'Enter at least one valid temperature first'} />}>
-      <DoneAccessory />
       <PanelHeader reference={target.site || 'No site'} title={target.name} note="Use your gauge's saturation reading and the equipment manufacturer's targets." />
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
       {previous ? <Baseline equipmentName={target.name} unit={unit} visit={previous} /> : null}

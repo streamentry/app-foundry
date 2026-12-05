@@ -8,7 +8,7 @@ import {
 } from '../src/domain/model';
 import { useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, Screen, SectionLabel } from '../src/ui/components';
-import { Choice, DoneAccessory, Field } from '../src/ui/fields';
+import { Choice, Field } from '../src/ui/fields';
 import { hapticSuccess } from '../src/ui/haptics';
 import { TargetFields } from '../src/ui/TargetFields';
 
@@ -73,7 +73,6 @@ export default function EquipmentForm() {
 
   return (
     <Screen footer={<Button label={existing ? 'Save changes' : 'Add unit'} onPress={save} disabled={saving} />}>
-      <DoneAccessory />
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
       <Field label="Unit label" value={d.name} onChangeText={set('name')} placeholder="e.g. Upstairs AC" maxLength={80} autoFocus={!existing} />
       <Field label="Customer or site" value={d.site} onChangeText={set('site')} placeholder="Groups units on the home screen" maxLength={80} />

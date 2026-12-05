@@ -1,29 +1,11 @@
 import { useState } from 'react';
 import {
-  InputAccessoryView, Keyboard, Platform, Pressable, StyleSheet, Text, TextInput, View, type TextInputProps,
+  Platform, Pressable, StyleSheet, Text, TextInput, View, type TextInputProps,
 } from 'react-native';
 import DateTimePicker, { type DateTimePickerEvent } from '@react-native-community/datetimepicker';
 import { dateKey, fromDateKey } from '../domain/model';
 import { hapticSelection } from './haptics';
 import { FIELD_HEIGHT, fonts, MIN_TARGET, RADIUS, space, tabular, useCoilTheme } from './theme';
-
-/** nativeID shared by every numeric field so the iOS decimal pad gets a "Done" accessory. */
-export const DONE_ID = 'coilnote-done';
-
-/** Renders the iOS keyboard accessory once per screen that has numeric fields. */
-export function DoneAccessory() {
-  const { p } = useCoilTheme();
-  if (Platform.OS !== 'ios') return null;
-  return (
-    <InputAccessoryView nativeID={DONE_ID}>
-      <View style={[styles.accessory, { backgroundColor: p.well, borderTopColor: p.rule }]}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Done" onPress={Keyboard.dismiss} style={styles.accessoryButton}>
-          <Text style={[styles.accessoryText, { color: p.accent }]}>Done</Text>
-        </Pressable>
-      </View>
-    </InputAccessoryView>
-  );
-}
 
 export function Field({ label, help, error, ...input }: TextInputProps & { label: string; help?: string; error?: string | null }) {
   const { p } = useCoilTheme();
@@ -60,7 +42,7 @@ export function NumberField({ label, value, onChangeText, error, unit, help, pla
           placeholder={placeholder ?? '—'}
           placeholderTextColor={p.muted}
           keyboardType="numbers-and-punctuation"
-          inputAccessoryViewID={DONE_ID}
+          returnKeyType="done"
           autoCorrect={false}
           maxLength={8}
           selectTextOnFocus
@@ -156,7 +138,4 @@ const styles = StyleSheet.create({
   chipText: { fontFamily: fonts.body, fontSize: 15, fontWeight: '600' },
   dateButton: { justifyContent: 'center' },
   dateText: { fontFamily: fonts.figure, fontSize: 17 },
-  accessory: { minHeight: MIN_TARGET, alignItems: 'flex-end', justifyContent: 'center', paddingHorizontal: space.l, borderTopWidth: StyleSheet.hairlineWidth },
-  accessoryButton: { minHeight: MIN_TARGET, minWidth: MIN_TARGET, justifyContent: 'center', alignItems: 'flex-end' },
-  accessoryText: { fontFamily: fonts.body, fontSize: 17, fontWeight: '700' },
 });
