@@ -1,0 +1,65 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="SoloLedger support"
+  description="Answers about entries, tax rates, quarters, closing, export and backups in SoloLedger."
+  path="/sololedger/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Support · SoloLedger</p>
+    <h1>Help with SoloLedger</h1>
+
+    <div class="faq-list">
+      <section>
+        <h2>Where do the tax rates come from?</h2>
+        <p>From you. Give a rate a name and type its percent. SoloLedger ships no rates and does not look any up. 0 is always available by choosing No tax.</p>
+      </section>
+      <section>
+        <h2>How is tax worked out?</h2>
+        <p>Once per line, rounded half up, in whole cents. If the amount includes tax, tax is the amount times the rate divided by 100 plus the rate; if it excludes tax, tax is the amount times the rate. The working is shown under the amount.</p>
+      </section>
+      <section>
+        <h2>What does the tax position mean?</h2>
+        <p>Tax collected on income minus tax paid on expenses for the quarter, shown for your own records. SoloLedger does not say what you owe or file anything.</p>
+      </section>
+      <section>
+        <h2>Does changing a rate change old entries?</h2>
+        <p>No. Every entry keeps the rate it was saved with. Editing or deleting a rate only changes the shortcut.</p>
+      </section>
+      <section>
+        <h2>How do I correct an entry in a closed quarter?</h2>
+        <p>Open the entry and choose Adjust. That adds a new line dated in an open quarter that points at the original. The original is not changed. You can also reopen the quarter with a reason.</p>
+      </section>
+      <section>
+        <h2>Why can I not close the current quarter?</h2>
+        <p>A quarter can be closed after its last day has passed. Closing is your own note that you are finished with it.</p>
+      </section>
+      <section>
+        <h2>Why is a line struck through?</h2>
+        <p>It was voided with a reason. Void lines stay on the tape and are left out of every total.</p>
+      </section>
+      <section>
+        <h2>Why can I not change the currency or start month?</h2>
+        <p>The currency is locked once you have entries so totals never mix currencies. The quarter start month is locked once a quarter has been closed.</p>
+      </section>
+      <section>
+        <h2>How do I move to a new phone?</h2>
+        <p>Use Settings → Save backup, keep the file somewhere you trust, then Settings → Restore backup on the new phone. Restoring replaces the records already on that phone after you confirm.</p>
+      </section>
+      <section>
+        <h2>What is in the CSV?</h2>
+        <p>One row per entry, voided entries included, with money in and money out in separate columns. Open it in any spreadsheet.</p>
+      </section>
+    </div>
+
+    <section class="contact-block">
+      <h2>Need something else?</h2>
+      {supportEmail ? <p>Email <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </section>
+  </article>
+</SiteLayout>

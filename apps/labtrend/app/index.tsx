@@ -1,0 +1,98 @@
+import { useMemo, useState } from 'react';
+import { router } from 'expo-router';
+import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { FlashList } from '@shopify/flash-list';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { defaultTestId, recentResults, type Test } from '../src/domain/index.ts';
+import { useApp } from '../src/state/AppState';
+import { Button, EmptyState, IconButton, Screen, SectionLabel } from '../src/ui/components';
+import { ErrorRecovery } from '../src/ui/ErrorRecovery';
+import { Chip } from '../src/ui/fields';
+import { FirstRun } from '../src/ui/FirstRun';
+import { HomeTrend } from '../src/ui/HomeTrend';
+import { ResultRow } from '../src/ui/ResultRow';
+import { TestChips } from '../src/ui/TestChips';
+import { space, useLabTheme } from '../src/ui/theme';
+
+const RECENT_LIMIT = 40;
+
+export default function Home() {
+  const app = useApp();
+  const { p } = useLabTheme();
+  const insets = useSafeAreaInsets();
+  const [chosen, setChosen] = useState<string | null>(null);
+  const { tests, results, events, records, person, sep } = app;
+  const selectedId = tests.some((t) => t.id === chosen) ? chosen : defaultTestId(tests, results);
+  const test: Test | undefined = tests.find((t) => t.id === selectedId);
+  const recent = useMemo(() => recentResults(tests, results, RECENT_LIMIT), [tests, results]);
+  const testResults = useMemo(() => results.filter((r) => r.testId === selectedId), [results, selectedId]);
+
+  if (app.loading) {
+    return <View style={[styles.center, { backgroundColor: p.canvas }]}><ActivityIndicator accessibilityLabel="Opening your records" color={p.accent} /></View>;
+  }
+  if (app.error) return <Screen><ErrorRecovery message={app.error} onReset={app.refresh} /></Screen>;
+  if (!records.settings.setupDone) return <Screen><FirstRun person={person} onDone={app.refresh} /></Screen>;
+
+  const addResult = () => router.push(`/result-form?testId=${selectedId ?? ''}`);
+  const header = (
+    <View>
+      <View style={styles.titleRow}>
+        <Text accessibilityRole="header" style={[styles.title, { color: p.ink }]} numberOfLines={1}>LabTrend</Text>
+        <IconButton icon="document" label="Summary" hint="Makes a one-page PDF" onPress={() => router.push('/summary')} />
+        <IconButton icon="medical" label="Medications" onPress={() => router.push('/medications')} />
+        <IconButton icon="settings" label="Settings" onPress={() => router.push('/settings')} />
+      </View>
+      {records.persons.length > 1 ? (
+        <View style={styles.people} accessibilityRole="radiogroup" accessibilityLabel="Person">
+          {records.persons.map((pr) => <Chip key={pr.id} icon="person" label={pr.name || 'Me'} on={pr.id === person?.id} onPress={() => void app.setActivePerson(pr.id)} />)}
+        </View>
+      ) : null}
+      <TestChips tests={tests} selectedId={selectedId} onSelect={(id) => setChosen(id)} onAdd={() => router.push('/test-form')} />
+      <View style={styles.gap} />
+      {test && testResults.length > 0 ? <HomeTrend test={test} results={results} events={events} /> : null}
+      {tests.length === 0 ? (
+        <View style={styles.pad}>
+          <EmptyState icon="chart" title="No tests yet"><Button icon="add" label="Add test" accessibilityLabel="Add your first test" onPress={() => router.push('/test-form')} /></EmptyState>
+        </View>
+      ) : null}
+      {test && testResults.length === 0 ? (
+        <View style={styles.pad}>
+          <EmptyState icon="chart" title="No results yet"><Button icon="add" label="Add result" accessibilityLabel={`Add a ${test.name} result`} onPress={addResult} /></EmptyState>
+        </View>
+      ) : null}
+      {recent.length > 0 ? <View style={styles.pad}><SectionLabel icon="history">Recent results</SectionLabel></View> : null}
+    </View>
+  );
+
+  return (
+    <View style={[styles.fill, { backgroundColor: p.canvas, paddingTop: insets.top }]}>
+      <FlashList
+        data={recent}
+        keyExtractor={(item) => item.view.result.id}
+        ListHeaderComponent={header}
+        renderItem={({ item }) => (
+          <View style={styles.pad}>
+            <ResultRow test={item.test} view={item.view} sep={sep} onPress={() => router.push(`/result-form?id=${item.view.result.id}`)} />
+          </View>
+        )}
+        contentContainerStyle={{ paddingBottom: space.l }}
+      />
+      {test && results.length > 0 ? (
+        <View style={[styles.footer, { backgroundColor: p.canvas, borderTopColor: p.rule, paddingBottom: insets.bottom + space.m }]}>
+          <Button icon="add" label="Add result" accessibilityLabel={`Add a ${test.name} result`} onPress={addResult} />
+        </View>
+      ) : null}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  fill: { flex: 1 },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  titleRow: { flexDirection: 'row', alignItems: 'center', gap: space.s, paddingHorizontal: 20, marginBottom: space.s },
+  title: { flex: 1, fontSize: 28, fontWeight: '700' },
+  people: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s, paddingHorizontal: 20, marginBottom: space.s },
+  pad: { paddingHorizontal: 20 },
+  gap: { height: space.s },
+  footer: { paddingHorizontal: 20, paddingTop: space.m, borderTopWidth: StyleSheet.hairlineWidth },
+});

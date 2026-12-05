@@ -1,0 +1,53 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="CareLedger support"
+  description="Answers about bills, statements, appeals, expenses, tasks, export and backups in CareLedger."
+  path="/careledger/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Support · CareLedger</p>
+    <h1>Help with CareLedger</h1>
+
+    <div class="faq-list">
+      <section>
+        <h2>What does the difference line mean?</h2>
+        <p>It is the amount the bill asks for minus your share on the plan's statement, both typed by you. The app states the difference and never says a bill is wrong.</p>
+      </section>
+      <section>
+        <h2>Does CareLedger know my appeal deadline?</h2>
+        <p>No. The appeal-by date is one you enter from the plan's letter. Days left are counted in whole days from today, and seven or fewer shows as Soon.</p>
+      </section>
+      <section>
+        <h2>Why can I not edit a paid, closed or void bill?</h2>
+        <p>They are kept as a record. To correct something, add a note on the bill; it is dated and stays on the history.</p>
+      </section>
+      <section>
+        <h2>Does the app pay my bills?</h2>
+        <p>No. Record payment saves the date, amount and method of a payment you made yourself. The app moves no money.</p>
+      </section>
+      <section>
+        <h2>How does a monthly task on the 31st work?</h2>
+        <p>When you tick it, the next one is created for the same day next month, or the last day of a shorter month, then returns to the 31st.</p>
+      </section>
+      <section>
+        <h2>What should I put in names and notes?</h2>
+        <p>A first name or initials is enough. Please do not type member numbers, Social Security numbers or diagnoses.</p>
+      </section>
+      <section>
+        <h2>How do I move to a new phone?</h2>
+        <p>Use Settings → Save backup, keep the file somewhere you trust, then Settings → Restore backup on the new phone. Restoring replaces the records already on that phone after you confirm.</p>
+      </section>
+    </div>
+
+    <section class="contact-block">
+      <h2>Need something else?</h2>
+      {supportEmail ? <p>Email <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </section>
+  </article>
+</SiteLayout>

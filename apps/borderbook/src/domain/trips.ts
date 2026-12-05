@@ -1,0 +1,54 @@
+import { fromEpochDay, inclusiveDays, toEpochDay, type DateKey } from './dates.ts';
+import type { Trip } from './types.ts';
+
+const FAR_FUTURE = 10 ** 9;
+
+/** Inclusive epoch-day range a trip occupies for overlap checks. An open trip has no end. */
+export function tripRange(trip: Pick<Trip, 'entry' | 'exit'>): readonly [number, number] {
+  return [toEpochDay(trip.entry), trip.exit === null ? FAR_FUTURE : toEpochDay(trip.exit)];
+}
+
+/** The first trip in the same place whose dates overlap the candidate (either end inclusive), or null. */
+export function findTripConflict(candidate: Trip, others: readonly Trip[]): Trip | null {
+  const [a, b] = tripRange(candidate);
+  for (const other of others) {
+    if (other.id === candidate.id || other.place !== candidate.place) continue;
+    const [c, d] = tripRange(other);
+    if (a <= d && c <= b) return other;
+  }
+  return null;
+}
+
+/** Throws on the first pair of trips that overlap in the same place. Sorting keeps this O(n log n) for 1,500+ trips. */
+export function assertNoOverlaps(trips: readonly Trip[]): void {
+  const byPlace = new Map<string, Trip[]>();
+  for (const t of trips) byPlace.set(t.place, [...(byPlace.get(t.place) ?? []), t]);
+  for (const group of byPlace.values()) {
+    const sorted = [...group].sort((x, y) => toEpochDay(x.entry) - toEpochDay(y.entry));
+    let reach = -Infinity;
+    for (const t of sorted) {
+      const [start, end] = tripRange(t);
+      if (start <= reach) throw new RangeError(`Two trips in ${t.place} overlap`);
+      reach = Math.max(reach, end);
+    }
+  }
+}
+
+/** Plain-words description for an inline message: "FR, 2026-03-01 to 2026-03-10" or "FR, from 2026-03-01 (still there)". */
+export function describeTrip(trip: Pick<Trip, 'place' | 'entry' | 'exit' | 'planned'>): string {
+  const span = trip.exit === null ? `from ${trip.entry} (still there)` : `${trip.entry} to ${trip.exit}`;
+  return `${trip.place}, ${span}${trip.planned ? ' (planned)' : ''}`;
+}
+
+/** Inclusive days a trip covers, through `today` when open. Physical presence only: no travel-day rules. */
+export function tripLength(trip: Pick<Trip, 'entry' | 'exit'>, today: DateKey): number {
+  return inclusiveDays(trip.entry, trip.exit ?? today);
+}
+
+export const lastDay = (trip: Pick<Trip, 'entry' | 'exit'>, today: DateKey): DateKey =>
+  trip.exit ?? (toEpochDay(today) >= toEpochDay(trip.entry) ? today : fromEpochDay(toEpochDay(trip.entry)));
+
+/** Newest first. */
+export function sortTrips(trips: readonly Trip[]): Trip[] {
+  return [...trips].sort((a, b) => toEpochDay(b.entry) - toEpochDay(a.entry) || a.place.localeCompare(b.place) || a.id.localeCompare(b.id));
+}

@@ -1,0 +1,56 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="LabTrend — Lab Result Tracker"
+  description="Chart the lab results you type, with your medication changes marked on the same dates. Free, offline, no account."
+  path="/labtrend/"
+>
+  <article class="page-width document-page product-page">
+    <p class="eyebrow">Tini Apps product</p>
+    <h1>LabTrend</h1>
+    <p class="page-intro">
+      Type in the lab results from your printouts and see each test as a chart over time, with your
+      medication changes marked on the same dates. Free, on your phone, with no account.
+    </p>
+
+    <div class="product-facts">
+      <section>
+        <h2>See whether a number is moving</h2>
+        <p>One large chart per test on graph paper, a table behind it, and a spoken summary for screen readers. Values are kept exactly as you typed them.</p>
+      </section>
+      <section>
+        <h2>Mark medication changes</h2>
+        <p>Starts, dose changes and stops appear as dashed markers on the same time axis, so you can ask when things changed.</p>
+      </section>
+      <section>
+        <h2>Bring a one-page summary</h2>
+        <p>Share a PDF with a small chart and the last three values for up to six tests, plus your medication list with change dates.</p>
+      </section>
+    </div>
+
+    <section class="prose-block">
+      <h2>Free</h2>
+      <p>
+        LabTrend is free, with no purchases and no advertising. There is no account, and your records are stored only on your device.
+      </p>
+      <h2>What it does not do</h2>
+      <p>
+        LabTrend is a record keeper for numbers you type. It does not read reports, set or suggest
+        ranges, interpret results, diagnose, or give medical advice, and it is not a medical record.
+        If you copy the range printed on your report, the app shows it and describes a result as within,
+        above or below the range you entered. It does not convert units or round the values you type.
+        It does not connect to a patient portal or share anything with a provider. Talk to your
+        clinician about your results.
+      </p>
+    </section>
+
+    <div class="page-links">
+      <a class="button button-primary" href="/labtrend/privacy/">Privacy and data</a>
+      <a class="text-link" href="/labtrend/support/">Get help</a>
+    </div>
+  </article>
+</SiteLayout>

@@ -1,0 +1,57 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="SoloLedger privacy"
+  description="How SoloLedger stores income, expense, tax rate and quarter records."
+  path="/sololedger/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Privacy · SoloLedger</p>
+    <h1>Your ledger stays on your phone.</h1>
+    <p class="updated-line">Effective 5 December 2026</p>
+
+    {!supportEmail && (
+      <aside class="draft-notice" aria-label="Publication status">
+        <strong>Pre-release notice</strong>
+        <p>The privacy contact is not set yet. This page is not ready to serve as the store privacy policy.</p>
+      </aside>
+    )}
+
+    <div class="prose-block">
+      <h2>What the app stores</h2>
+      <p>
+        Your business name (optional), currency and the month your first quarter starts; the tax rates
+        you name and type, and your categories; each entry with its date, kind (income or expense),
+        description, category, amount, tax rate, whether the amount includes tax, a payment method label
+        and a note; the reason you give when you void an entry; the link from an adjusting entry to the
+        entry it corrects; and the history of closing and reopening each quarter, with the reason you give
+        for a reopen. These are kept in a local database on your device. SoloLedger has no account, cloud
+        sync, advertising, analytics or tracking, makes no network requests, and Tini Apps does not receive
+        your records. Keep descriptions and notes free of account numbers and personal details.
+      </p>
+
+      <h2>Purchases</h2>
+      <p>SoloLedger is free. It has no in-app purchases and no advertising.</p>
+
+      <h2>Export, backup and deletion</h2>
+      <p>
+        CSV export, PDF summaries and backup files are created only when you ask, and passed to the
+        system share sheet; the destination you choose may keep its own copy. The temporary copy of each exported file is deleted from the app's cache after sharing, whether or not you finish sharing. Backup files are plain
+        JSON that you control. Restoring a backup replaces your current records after you confirm.
+        Settings → Delete all removes everything from the app after two confirmations. Deleting the app
+        removes its data unless your operating system keeps it in a device backup.
+      </p>
+
+      <h2>Children</h2>
+      <p>SoloLedger is not directed to children and does not knowingly collect information from them.</p>
+
+      <h2>Contact</h2>
+      {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </div>
+  </article>
+</SiteLayout>
