@@ -7,7 +7,12 @@ const path = require('node:path');
 const SITE = 'https://tiniapps.runlumi.app';
 const REVIEW_EMAIL = 'hi@cjs.vn';
 
-/** Age-rating questionnaire answers for an offline record keeper: nothing objectionable, no web, no chat. */
+/**
+ * Age-rating questionnaire answers for an offline record keeper: nothing objectionable, no web, no chat.
+ * Not sent by `eas metadata:push`: eas-cli 27.11 omits the newer required `socialMedia` answer, so App Store
+ * Connect rejects its update. Apply these answers (plus socialMedia, datingAndRelationships and
+ * sharedLocation: false) in App Store Connect instead.
+ */
 const ADVISORY_NONE = {
   alcoholTobaccoOrDrugUseOrReferences: 'NONE',
   contests: 'NONE',
@@ -105,7 +110,6 @@ function appleMetadata(app) {
       copyright: `${new Date().getFullYear()} Cloudjet Solutions Pte. Ltd.`,
       categories: app.categories,
       release: { automaticRelease: true, phasedRelease: false },
-      advisory: ADVISORY_NONE,
       review: { ...reviewContact(), demoRequired: false, notes: reviewNotes(app) },
       info: {
         'en-US': {
@@ -124,4 +128,4 @@ function appleMetadata(app) {
   };
 }
 
-module.exports = { appleMetadata };
+module.exports = { appleMetadata, ADVISORY_NONE };
