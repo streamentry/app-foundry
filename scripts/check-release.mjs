@@ -1,7 +1,8 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { qaChecklistFailures } from './check-qa-checklist.mjs';
 
 const root = new URL('../', import.meta.url);
 const requiredChecks = [
@@ -35,7 +36,7 @@ function readBudgets(design) {
   }
 }
 
-export function releaseFailures({ app, expo, design, commit, clean, evidence }) {
+export function releaseFailures({ app, expo, design, commit, clean, evidence, qa }) {
   const failures = [];
   const require = (condition, message) => {
     if (!condition) failures.push(message);
@@ -70,6 +71,11 @@ export function releaseFailures({ app, expo, design, commit, clean, evidence }) 
       (Array.isArray(expo.platforms) && expo.platforms.includes(platform)),
   );
   require(targets.length > 0, 'The app must declare a supported mobile platform.');
+
+  const artifacts = Object.fromEntries(
+    targets.map(({ platform }) => [platform, evidence?.platforms?.[platform]?.artifact]),
+  );
+  failures.push(...qaChecklistFailures({ ...qa, app, commit, artifacts }));
 
   for (const { platform, id, build } of targets) {
     const record = evidence?.platforms?.[platform];
@@ -113,17 +119,29 @@ function main([app, evidencePath, ...extra]) {
   const git = (...args) =>
     execFileSync('git', ['--no-optional-locks', ...args], { cwd: root, encoding: 'utf8' }).trim();
   const commit = git('rev-parse', 'HEAD');
-  const committedFile = (name) => git('show', `${commit}:${app}/${name}`);
-  const { expo } = JSON.parse(committedFile('app.json'));
-  const designEntry = git('ls-tree', commit, '--', `${app}/DESIGN.md`);
-  const design = /^100\d{3} blob /.test(designEntry) ? committedFile('DESIGN.md') : '';
+  const committedFile = (path) => git('show', `${commit}:${path}`);
+  const committedMarkdown = (path) => {
+    const entry = git('ls-tree', commit, '--', path);
+    return /^100\d{3} blob /.test(entry) ? committedFile(path) : '';
+  };
+  const { expo } = JSON.parse(committedFile(`${app}/app.json`));
+  const evidenceFile = resolve(evidencePath);
+  const evidence = readJson(evidenceFile);
+  const completed = present(evidence?.qaChecklist)
+    ? readFileSync(resolve(dirname(evidenceFile), evidence.qaChecklist), 'utf8')
+    : '';
   const failures = releaseFailures({
     app,
     expo,
-    design,
+    design: committedMarkdown(`${app}/DESIGN.md`),
     commit,
     clean: git('status', '--porcelain=v1', '--untracked-files=normal') === '',
-    evidence: readJson(resolve(evidencePath)),
+    evidence,
+    qa: {
+      master: committedMarkdown('QA-checklist-master.md'),
+      planned: committedMarkdown(`${app}/QA-checklist.md`),
+      completed,
+    },
   });
   if (failures.length) throw new Error(failures.map((failure) => `- ${failure}`).join('\n'));
   console.log(
