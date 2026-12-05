@@ -44,7 +44,7 @@ Read docs/PORTFOLIO.md, AGENTS.md, DESIGN.md, ARCHITECTURE.md, docs/SDLC.md, and
 
 ## App quality and release
 
-Every app owns a `DESIGN.md` with a distinct, durable design, a measurable usability target, and performance budgets. Use the [design brief template](docs/templates/APP-DESIGN-BRIEF.md) and [design and UX review](docs/design/QUALITY-GATE.md). Follow the [app release checklist](docs/RELEASE.md) to verify signed builds, record evidence, and check release readiness with `npm run release:check`. Every known defect blocks publication.
+Every app owns a `DESIGN.md` with a distinct, durable design, a measurable usability target, and performance budgets. Use the [design brief template](docs/templates/APP-DESIGN-BRIEF.md) and copy the [QA checklist master](QA-checklist-master.md) to the app as `QA-checklist.md` before building. Follow the [app release checklist](docs/RELEASE.md) to verify signed builds and run `npm run release:check`. Every rubric must score strictly above 9/10 with evidence, and every known defect blocks publication.
 
 ## Shared foundations
 
