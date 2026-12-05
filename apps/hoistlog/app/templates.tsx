@@ -30,7 +30,7 @@ export default function Templates() {
           ))}
         </View>
       )}
-      <Button kind="quiet" label="Add missing starter templates" hint="Adds back any of the six starter names you deleted" onPress={() => void restoreStarterTemplates().then(refresh)} />
+      <Button kind="quiet" label="Add starters" hint="Adds back any of the six starter names you deleted" onPress={() => void restoreStarterTemplates().then(refresh)} />
     </Screen>
   );
 }

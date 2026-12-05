@@ -65,7 +65,7 @@ export default function SheetDetail() {
           {message ? <Banner tone={message.tone} text={message.text} onDismiss={() => setMessage(null)} /> : null}
           <Button label="Share as text" onPress={() => void share(() => shareSheetText(sheet))} />
           <Button kind="quiet" label="Share as CSV" onPress={() => void share(() => shareSheetCSV(sheet))} />
-          <Button kind="quiet" label="Edit name and note" onPress={() => router.push({ pathname: '/sheet-form', params: { id: sheet.id } })} />
+          <Button kind="quiet" label="Edit sheet" hint="Edits the sheet name and note" onPress={() => router.push({ pathname: '/sheet-form', params: { id: sheet.id } })} />
         </View>
       }
       data={calcs}

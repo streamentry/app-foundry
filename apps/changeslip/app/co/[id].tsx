@@ -17,7 +17,7 @@ function Actions({ co, onSend, onDelete, onShare }: { co: ChangeOrder; onSend: (
       {co.status === 'draft' ? <Button kind="quiet" label="Edit draft" onPress={() => go('/co-form', { id: co.id })} /> : null}
       {co.status === 'sent' ? <Button label="Record approval" onPress={() => go('/co-decision', { id: co.id, mode: 'approve' })} /> : null}
       {co.status === 'sent' ? <Button kind="quiet" label="Record rejection" onPress={() => go('/co-decision', { id: co.id, mode: 'reject' })} /> : null}
-      <Button kind="quiet" label="Share slip as PDF" onPress={onShare} />
+      <Button kind="quiet" label="Share PDF" hint="Shares this slip as a PDF" onPress={onShare} />
       {co.status !== 'void' ? <Button kind="quiet" label="Void change order" onPress={() => go('/co-decision', { id: co.id, mode: 'void' })} /> : null}
       {co.status === 'draft' ? <Button kind="danger" label="Delete draft" onPress={onDelete} /> : null}
     </>

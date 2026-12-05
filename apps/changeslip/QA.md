@@ -41,7 +41,7 @@ Record only what was actually run. Screenshots go in `qa/`. All steps on iOS and
 - [ ] Edit the original amount: the revised sum recalculates.
 
 ### PDF, export, backup, restore, delete
-- [ ] Share slip as PDF (draft, sent, approved): business name and contact appear if set; slip shows the revised sum and, for
+- [ ] Share PDF on a slip (draft, sent, approved): business name and contact appear if set; slip shows the revised sum and, for
       open slips, the sum if approved. Share the project ledger as PDF: deleted-draft rows present.
 - [ ] Titles or notes containing `<b>`, `&` and quotes appear literally in the PDF.
 - [ ] Export CSV opens the share sheet; a title `=1+1` opens as text in a spreadsheet; no cell starts with a minus.

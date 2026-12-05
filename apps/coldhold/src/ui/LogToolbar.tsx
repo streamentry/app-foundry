@@ -24,9 +24,9 @@ export function LogToolbar({ error }: { error: string | null }) {
       <DateField label="From" value={from} onChange={setFrom} maximumDate={new Date()} />
       <DateField label="To" value={to} onChange={setTo} maximumDate={new Date()} />
       {!rangeOk ? <Banner tone="error" text="The From date must be on or before the To date." /> : null}
-      <Button label="Export CSV for these dates" disabled={busy || !rangeOk}
+      <Button label="Export CSV" hint="Saves readings for these dates as a CSV file" disabled={busy || !rangeOk}
         onPress={() => void run(async () => `Exported ${plural(await shareReadingsCSV({ from, to }), 'reading')}.`)} />
-      <Button kind="quiet" label="Share a text summary" disabled={busy || !rangeOk}
+      <Button kind="quiet" label="Share summary" hint="Shares a text summary" disabled={busy || !rangeOk}
         onPress={() => void run(async () => `Summary covers ${plural(await shareTextSummary(from, to, scale), 'reading')}.`)} />
       <View style={{ height: space.l }} />
     </View>

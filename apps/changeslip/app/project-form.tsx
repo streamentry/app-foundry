@@ -111,7 +111,7 @@ export default function ProjectForm() {
       {existing ? (
         <>
           <Body muted>Changing the original amount re-works the revised contract sum from the approved change orders.</Body>
-          <Button kind="danger" label="Delete project and its change orders" onPress={remove} />
+          <Button kind="danger" label="Delete project" hint="Also deletes its change orders" onPress={remove} />
         </>
       ) : null}
     </Screen>

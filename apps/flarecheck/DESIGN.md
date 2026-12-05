@@ -27,7 +27,7 @@ and the dated, unedited record. Platform materials and colour values can evolve.
 2. Site: name, address, contact, inspection interval in months, inspection history, and open deficiencies.
 3. Inspection walk: progress "12 of 30 answered", a section header such as "Extinguishers", then item rows. Each row
    has the item text, three result buttons and, if Deficient, a note field and a severity (Minor / Major / Critical).
-   Footer: Finish and make report.
+   Footer: Finish walk (makes the report).
 4. Report: summary counts and a deficiency list, then Share PDF.
 5. Deficiency detail: mark corrected with a date and a note. A corrected deficiency stays in history.
 6. Checklists: user-editable templates of sections and items. Starter template "General building walk" uses generic
