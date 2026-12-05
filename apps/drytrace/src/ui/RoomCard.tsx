@@ -1,15 +1,15 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { describePoint, sparkline, type PointSummary, type RoomSummary } from '../domain/drying';
-import { formatTenths } from '../domain/model';
 import { Sparkline } from './Spark';
 import { StatusTag } from './components';
 import { CARD_RADIUS, fonts, MIN_TARGET, ROW_HEIGHT, space, tabular, useDryTheme } from './theme';
+import { displayTenths } from './numbers';
 
 /** Dense 48pt point row. At large text sizes the status and sparkline wrap under the text. */
 export function PointRow({ summary, onPress }: { summary: PointSummary; onPress: () => void }) {
   const { p } = useDryTheme();
   const { point, latest } = summary;
-  const goal = point.goalTenths === null ? 'no goal' : `goal ${formatTenths(point.goalTenths)}`;
+  const goal = point.goalTenths === null ? 'no goal' : `goal ${displayTenths(point.goalTenths)}`;
   return (
     <Pressable
       accessibilityRole="button"
@@ -23,7 +23,7 @@ export function PointRow({ summary, onPress }: { summary: PointSummary; onPress:
           {point.location ? `${point.material} · ${point.location}` : point.material}
         </Text>
         <Text style={[styles.figure, tabular, { color: p.muted }]}>
-          {latest ? `${formatTenths(latest.tenths)} ${point.mode}` : `No reading · ${point.mode}`} · {goal}
+          {latest ? `${displayTenths(latest.tenths)} ${point.mode}` : `No reading · ${point.mode}`} · {goal}
         </Text>
       </View>
       <View style={styles.trail} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>

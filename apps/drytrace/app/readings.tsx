@@ -5,11 +5,16 @@ import { saveReading } from '../src/data/repository';
 import { newId } from '../src/domain/dates';
 import { orderedPoints, recordReading } from '../src/domain/drying';
 import { formatTenths, parseTenths } from '../src/domain/model';
+import { deviceDecimalSeparator, localizeNumberText } from '../src/domain/decimalInput';
+
 import { useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, Missing, Screen } from '../src/ui/components';
 import { hapticSuccess } from '../src/ui/haptics';
 import { fonts, MIN_TARGET, space, tabular, useDryTheme } from '../src/ui/theme';
 import { useAction } from '../src/ui/useAction';
+import { displayTenths } from '../src/ui/numbers';
+
+const SEP = deviceDecimalSeparator();
 
 const SLIDE_MS = 180;
 
@@ -50,7 +55,7 @@ export default function Readings() {
   const own = readings.filter((r) => r.pointId === point.id).sort((a, b) => a.date.localeCompare(b.date));
   const todays = own.find((r) => r.date === today);
   const previous = [...own].reverse().find((r) => r.date !== today);
-  const text = value ?? (todays ? formatTenths(todays.tenths) : '');
+  const text = value ?? (todays ? formatTenths(todays.tenths, SEP) : '');
   const last = step === order.length - 1;
 
   const advance = () => {
@@ -62,7 +67,7 @@ export default function Readings() {
 
   const saveAndNext = async () => {
     const ok = await run(async () => {
-      const tenths = parseTenths(text);
+      const tenths = parseTenths(text, SEP);
       if (tenths === null) throw new RangeError('Enter the meter reading, or skip this point.');
       await saveReading(recordReading(readings, { jobId: point.jobId, pointId: point.id, date: today, tenths }, today, new Date().toISOString(), newId('rd')));
       await refresh();
@@ -72,7 +77,7 @@ export default function Readings() {
     advance();
   };
 
-  const goal = point.goalTenths === null ? 'no goal set' : `goal ${formatTenths(point.goalTenths)}`;
+  const goal = point.goalTenths === null ? 'no goal set' : `goal ${displayTenths(point.goalTenths)}`;
   return (
     <Screen>
       <Text accessibilityRole="header" style={[styles.count, tabular, { color: p.accent }]}>{`Point ${step + 1} of ${order.length} · ${today}`}</Text>
@@ -86,7 +91,7 @@ export default function Readings() {
             value={text}
             onChangeText={setValue}
             keyboardType="decimal-pad"
-            placeholder="0.0"
+            placeholder={localizeNumberText('0.0', SEP)}
             placeholderTextColor={p.muted}
             maxLength={7}
             autoFocus
@@ -96,7 +101,7 @@ export default function Readings() {
           <Text style={[styles.mode, { color: p.muted }]}>{point.mode}</Text>
         </View>
         <Body muted>
-          {previous ? `Previous ${formatTenths(previous.tenths)} on ${previous.date}` : 'No earlier reading'} · {goal}
+          {previous ? `Previous ${displayTenths(previous.tenths)} on ${previous.date}` : 'No earlier reading'} · {goal}
           {todays ? '. Already read today: saving changes it and keeps the first value.' : ''}
         </Body>
       </Animated.View>

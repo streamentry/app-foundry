@@ -6,6 +6,7 @@
  * This is a record keeper, not a standards or compliance tool.
  */
 import { assertDateKey, daysBetween, type DateKey } from './dates.ts';
+import { normalizeDecimalInput } from './decimalInput.ts';
 
 export const MAX_NAME = 80;
 export const MAX_ADDRESS = 160;
@@ -109,16 +110,17 @@ function assertTenths(value: number, label: string): number {
 }
 
 /** Strict reading parser: digits with at most one decimal place. Returns tenths, or null when empty. */
-export function parseTenths(input: string): number | null {
-  const raw = input.trim().replace(',', '.');
+export function parseTenths(input: string, decimalSep: '.' | ',' = '.'): number | null {
+  const raw = normalizeDecimalInput(input, decimalSep).trim().replace(',', '.');
   if (raw === '') return null;
   const m = /^(\d{1,4})(?:\.(\d))?$/.exec(raw);
   if (!m) throw new RangeError('Enter a number with at most one decimal place, like 12.5');
   return Number(m[1]) * 10 + Number(m[2] ?? '0');
 }
 
-export function formatTenths(tenths: number): string {
-  return `${Math.floor(tenths / 10)}.${tenths % 10}`;
+/** Display/edit text for tenths. Pass the device separator for TextInput values; exports keep ".". */
+export function formatTenths(tenths: number, decimalSep: '.' | ',' = '.'): string {
+  return `${Math.floor(tenths / 10)}${decimalSep}${tenths % 10}`;
 }
 
 export function nextPosition(items: readonly { readonly position: number }[]): number {

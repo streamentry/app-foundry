@@ -6,14 +6,16 @@
 /** Largest magnitude accepted for any entered quantity. Keeps every result finite and printable. */
 export const MAX_INPUT = 1e9;
 
+import { normalizeDecimalInput, type DecimalSeparator } from './decimalInput.ts';
+
 const PLAIN_NUMBER = /^[+-]?(\d+(\.\d*)?|\.\d+)$/;
 
 /**
  * Strict, locale-tolerant parse: "12.5" and "12,5" are both 12.5. Returns null for empty text and throws a
  * RangeError with a plain-language message for anything else that is not a number.
  */
-export function parseNumber(text: string): number | null {
-  const trimmed = text.trim();
+export function parseNumber(text: string, decimalSep: DecimalSeparator = '.'): number | null {
+  const trimmed = normalizeDecimalInput(text, decimalSep).trim();
   if (trimmed === '') return null;
   const commas = trimmed.split(',').length - 1;
   if (commas > 1 || (commas === 1 && trimmed.includes('.'))) {
@@ -32,9 +34,9 @@ export interface Reading {
 }
 
 /** Reads a field that must be a positive number. Empty is "not entered", not an error. */
-export function readPositive(text: string): Reading {
+export function readPositive(text: string, decimalSep: DecimalSeparator = '.'): Reading {
   try {
-    const value = parseNumber(text);
+    const value = parseNumber(text, decimalSep);
     if (value === null) return { value: null, error: null };
     if (value <= 0) return { value: null, error: 'Must be greater than zero.' };
     if (value > MAX_INPUT) return { value: null, error: 'That is too large to be meaningful.' };

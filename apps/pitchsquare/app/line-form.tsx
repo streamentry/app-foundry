@@ -11,6 +11,8 @@ import { useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, Choice, Field, Screen, SectionLabel } from '../src/ui/components';
 import { hapticSuccess } from '../src/ui/haptics';
 import { MIN_TARGET, RADIUS, space, usePitchTheme } from '../src/ui/theme';
+import { deviceDecimalSeparator } from '../src/domain/decimalInput';
+const DEC = deviceDecimalSeparator();
 
 function ItemPicker({ items, onPick }: { items: readonly PriceItem[]; onPick: (i: PriceItem) => void }) {
   const { p } = usePitchTheme();
@@ -38,8 +40,8 @@ export default function LineForm() {
   const [name, setName] = useState(existing?.name ?? '');
   const [unit, setUnit] = useState<PriceUnit>(existing?.unit ?? 'square');
   const [measure, setMeasure] = useState<Measure>(existing?.measure ?? 'squaresWaste');
-  const [price, setPrice] = useState(moneyBox(existing?.unitPriceCents ?? null));
-  const [qty, setQty] = useState(existing?.qtyCenti === null || !existing ? '' : quantityBox(existing.qtyCenti));
+  const [price, setPrice] = useState(moneyBox(existing?.unitPriceCents ?? null, DEC));
+  const [qty, setQty] = useState(existing?.qtyCenti === null || !existing ? '' : quantityBox(existing.qtyCenti, DEC));
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
@@ -48,7 +50,7 @@ export default function LineForm() {
     setName(copy.name);
     setUnit(copy.unit);
     setMeasure(copy.measure);
-    setPrice(moneyBox(copy.unitPriceCents));
+    setPrice(moneyBox(copy.unitPriceCents, DEC));
   };
   const changeUnit = (u: PriceUnit) => {
     setUnit(u);
@@ -61,8 +63,8 @@ export default function LineForm() {
     try {
       setSaving(true);
       await saveLine(makeLine({
-        id: existing?.id ?? newId('ln'), jobId: summary.job.id, name, unit, measure, unitPriceCents: parseMoney(price),
-        qtyCenti: parseQuantity(qty), position: existing?.position ?? nextPosition(summary.lines),
+        id: existing?.id ?? newId('ln'), jobId: summary.job.id, name, unit, measure, unitPriceCents: parseMoney(price, DEC),
+        qtyCenti: parseQuantity(qty, DEC), position: existing?.position ?? nextPosition(summary.lines),
       }));
       hapticSuccess();
       await refresh();

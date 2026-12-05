@@ -2,18 +2,22 @@ import { useState } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
 import { saveLog } from '../src/data/repository';
 import {
-  dateKey, daysBetween, dueLines, formatTenths, logMaintenance, newId, parseTenths, tenthsInput,
+  dateKey, daysBetween, dueLines, logMaintenance, newId, parseTenths, tenthsInput,
+  deviceDecimalSeparator,
 } from '../src/domain';
 import { useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, DateField, Field, Missing, Screen, SectionLabel } from '../src/ui/components';
 import { CheckRow } from '../src/ui/controls';
 import { hapticSuccess } from '../src/ui/haptics';
+import { displayTenths } from '../src/ui/numbers';
+
+const SEP = deviceDecimalSeparator();
 
 export default function LogForm() {
   const { itemId } = useLocalSearchParams<{ itemId?: string }>();
   const { selected, dues, refresh } = useRecords();
   const [date, setDate] = useState<string | null>(dateKey(new Date()));
-  const [tach, setTach] = useState(selected ? tenthsInput(selected.tachTenths) : '');
+  const [tach, setTach] = useState(selected ? tenthsInput(selected.tachTenths, SEP) : '');
   const [description, setDescription] = useState('');
   const [by, setBy] = useState('');
   const [cert, setCert] = useState('');
@@ -26,7 +30,7 @@ export default function LogForm() {
 
   const toggle = (id: string) => setChosen((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c, id]));
   const today = dateKey(new Date());
-  const entryTach = (() => { try { return parseTenths(tach); } catch { return null; } })();
+  const entryTach = (() => { try { return parseTenths(tach, SEP); } catch { return null; } })();
   const lower = entryTach !== null && entryTach < selected.tachTenths;
 
   const save = async () => {
@@ -34,7 +38,7 @@ export default function LogForm() {
     if (!date) { setError('Choose the date the work was done.'); return; }
     if (daysBetween(today, date) > 0) { setError('Log work once it has been done. The date cannot be in the future.'); return; }
     try {
-      const tenths = parseTenths(tach);
+      const tenths = parseTenths(tach, SEP);
       if (tenths === null) { setError('Enter the tach reading when the work was done.'); return; }
       setSaving(true);
       const items = dues.map((d) => d.item);
@@ -56,7 +60,7 @@ export default function LogForm() {
   return (
     <Screen footer={<Button label="Save entry" onPress={save} disabled={saving} />}>
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
-      <Body muted>{`${selected.tail} · current tach ${formatTenths(selected.tachTenths)} hr`}</Body>
+      <Body muted>{`${selected.tail} · current tach ${displayTenths(selected.tachTenths)} hr`}</Body>
       <DateField label="Date of work" value={date} onChange={setDate} maximumDate={new Date()} />
       <Field label="Tach at the time (hours)" value={tach} onChangeText={setTach} keyboardType="decimal-pad" maxLength={10}
         help="A figure above the current tach also raises the current tach." />

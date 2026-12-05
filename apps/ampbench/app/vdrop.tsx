@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import {
-  K_DEFAULTS, K_UNIT, MATERIAL_LABELS, solveVDrop, SYSTEM_LABELS, type LengthUnit, type Material, type SizeMode, type VDropInput, type VDropSystem,
+  deviceDecimalSeparator, K_DEFAULTS, K_UNIT, MATERIAL_LABELS, solveVDrop, SYSTEM_LABELS, toEditText, type LengthUnit, type Material, type SizeMode, type VDropInput, type VDropSystem,
 } from '../src/domain/index.ts';
 import { Body, Choice, Field, QuickPicks, Screen, SectionLabel } from '../src/ui/components';
 import { ResultPanel, SavedNotice, SaveButton } from '../src/ui/ResultPanel';
@@ -13,14 +13,17 @@ const MODE_LABELS: Readonly<Record<SizeMode, string>> = { size: 'AWG / kcmil siz
 const UNIT_LABELS: Readonly<Record<LengthUnit, string>> = { ft: 'Feet', m: 'Metres' };
 const SIZES = ['14', '12', '10', '8', '6', '4', '2', '1', '1/0', '2/0', '3/0', '4/0', '250', '500'] as const;
 
+const DECIMAL_SEP = deviceDecimalSeparator();
+const kText = (material: Material): string => toEditText(String(K_DEFAULTS[material]), DECIMAL_SEP);
+
 const INITIAL: VDropInput = {
-  system: 'single', material: 'copper', k: String(K_DEFAULTS.copper), sizeMode: 'size', size: '', cm: '',
+  system: 'single', material: 'copper', k: kText('copper'), sizeMode: 'size', size: '', cm: '',
   lengthUnit: 'ft', length: '', current: '', voltage: '', limit: '',
 };
 
 export default function VoltageDrop() {
   const [form, setForm] = useState<VDropInput>(INITIAL);
-  const result = useMemo(() => solveVDrop(form), [form]);
+  const result = useMemo(() => solveVDrop(form, DECIMAL_SEP), [form]);
   const errors = result.status === 'invalid' ? result.fieldErrors : {};
   const update = (patch: Partial<VDropInput>) => setForm((f) => ({ ...f, ...patch }));
   const field = (key: keyof VDropInput) => (value: string) => update({ [key]: value });
@@ -29,7 +32,7 @@ export default function VoltageDrop() {
       <SavedNotice />
       <Choice label="System" options={SYSTEMS} value={form.system} onChange={(system) => update({ system })} labels={SYSTEM_LABELS} />
       <Choice label="Conductor material" options={MATERIALS} value={form.material} labels={MATERIAL_LABELS}
-        onChange={(material) => update({ material, k: String(K_DEFAULTS[material]) })} />
+        onChange={(material) => update({ material, k: kText(material) })} />
       <Field label="K constant" unit={K_UNIT} value={form.k} onChangeText={field('k')} error={errors.k} keyboardType="decimal-pad" maxLength={8}
         help="Resistivity near 75 °C. Starts at a common value for the material; edit it to match your reference." />
 

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Alert } from 'react-native';
 import { deleteAllRecords, saveSettings } from '../data/repository';
-import { formatRatePercent, makeSettings, parseRatePercent, type Backup, type Settings } from '../domain/index.ts';
+import { deviceDecimalSeparator, formatRatePercent, localizeNumberText, makeSettings, parseRatePercent, type Backup, type Settings } from '../domain/index.ts';
 import { pickBackup, restoreBackup, shareBackup, shareChangeOrdersCSV } from '../services/files';
 import { Body, Button, Field, SectionLabel } from './components';
 import { hapticSuccess } from './haptics';
@@ -22,9 +22,9 @@ const restoreMessage = (b: Backup): string => `This backup has ${plural(b.projec
 export function DetailsSection({ settings, run, busy, refresh }: { settings: Settings; run: Run; busy: boolean; refresh: () => Promise<void> }) {
   const [businessName, setBusinessName] = useState(settings.businessName);
   const [contact, setContact] = useState(settings.businessContact);
-  const [tax, setTax] = useState(settings.defaultTaxBps ? formatRatePercent(settings.defaultTaxBps) : '');
+  const [tax, setTax] = useState(settings.defaultTaxBps ? formatRatePercent(settings.defaultTaxBps, deviceDecimalSeparator()) : '');
   const save = () => void run(async () => {
-    await saveSettings(makeSettings({ businessName, businessContact: contact, defaultTaxBps: parseRatePercent(tax) }));
+    await saveSettings(makeSettings({ businessName, businessContact: contact, defaultTaxBps: parseRatePercent(tax, deviceDecimalSeparator()) }));
     hapticSuccess();
     await refresh();
     return 'Saved. These details appear on the PDFs you share.';
@@ -34,7 +34,7 @@ export function DetailsSection({ settings, run, busy, refresh }: { settings: Set
       <SectionLabel>On your PDFs</SectionLabel>
       <Field label="Business name" value={businessName} onChangeText={setBusinessName} placeholder="Shown at the top of each PDF" maxLength={80} />
       <Field label="Contact details" value={contact} onChangeText={setContact} placeholder="Phone, email, licence number if you wish" multiline maxLength={1000} />
-      <Field label="Default tax rate (%)" value={tax} onChangeText={setTax} keyboardType="decimal-pad" placeholder="Optional, e.g. 8.25"
+      <Field label="Default tax rate (%)" value={tax} onChangeText={setTax} keyboardType="decimal-pad" placeholder={localizeNumberText('Optional, e.g. 8.25', deviceDecimalSeparator())}
         help="Offered on new change orders. You can change it on each one." maxLength={6} />
       <Button label="Save details" onPress={save} disabled={busy} />
     </>

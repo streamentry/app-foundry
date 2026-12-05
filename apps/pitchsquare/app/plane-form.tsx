@@ -3,7 +3,7 @@ import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { deletePlane, savePlane } from '../src/data/repository';
 import { makePlane, nextPosition, newId, MAX_RISE } from '../src/domain/model';
-import { pitchLabel, slopeFactor, slopedAreaCs } from '../src/domain/roof';
+import { formatFactor, pitchLabel, slopedAreaCs } from '../src/domain/roof';
 import { formatCenti, lengthDraft, parseLengthDraft, type LengthDraft } from '../src/domain/units';
 import { useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, Field, Screen, SectionLabel } from '../src/ui/components';
@@ -11,12 +11,14 @@ import { hapticSelection, hapticSuccess } from '../src/ui/haptics';
 import { LengthField } from '../src/ui/LengthField';
 import { PlaneAudit, PitchGlyph } from '../src/ui/takeoff';
 import { MIN_TARGET, RADIUS, space, usePitchTheme } from '../src/ui/theme';
+import { deviceDecimalSeparator } from '../src/domain/decimalInput';
+const DEC = deviceDecimalSeparator();
 
 const QUICK_RISES: readonly number[] = [0, 3, 4, 5, 6, 7, 8, 9, 10, 12];
 
 function tryLength(units: 'imperial' | 'metric', draft: LengthDraft, label: string): { value: number | null; error: string | null } {
   try {
-    return { value: parseLengthDraft(units, 'plane', draft, label), error: null };
+    return { value: parseLengthDraft(units, 'plane', draft, label, DEC), error: null };
   } catch (e: unknown) {
     return { value: null, error: e instanceof Error ? e.message : 'Not a valid length' };
   }
@@ -38,8 +40,8 @@ export default function PlaneForm() {
   const units = job?.units ?? 'imperial';
 
   const [name, setName] = useState(existing?.name ?? `Plane ${siblings.length + 1}`);
-  const [length, setLength] = useState<LengthDraft>(lengthDraft(units, 'plane', existing?.lengthT ?? null));
-  const [width, setWidth] = useState<LengthDraft>(lengthDraft(units, 'plane', existing?.widthT ?? null));
+  const [length, setLength] = useState<LengthDraft>(lengthDraft(units, 'plane', existing?.lengthT ?? null, DEC));
+  const [width, setWidth] = useState<LengthDraft>(lengthDraft(units, 'plane', existing?.widthT ?? null, DEC));
   const [rise, setRise] = useState(existing ? String(existing.rise) : '');
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -118,7 +120,7 @@ export default function PlaneForm() {
         <View style={[styles.preview, { backgroundColor: p.panel, borderColor: p.rule }]}>
           <PitchGlyph rise={live.rise} />
           <View style={{ flex: 1 }}>
-            <Body>{`Pitch ${pitchLabel(live.rise)}, slope factor ${slopeFactor(live.rise).toFixed(4)}`}</Body>
+            <Body>{`Pitch ${pitchLabel(live.rise)}, slope factor ${formatFactor(live.rise)}`}</Body>
             <Body>{`Sloped area ${formatCenti(slopedAreaCs(live))} sq ft`}</Body>
             <PlaneAudit plane={live} job={{ units }} />
           </View>

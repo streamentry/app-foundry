@@ -7,6 +7,8 @@ import { useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, Screen } from '../src/ui/components';
 import { hapticSuccess } from '../src/ui/haptics';
 import { LengthField } from '../src/ui/LengthField';
+import { deviceDecimalSeparator } from '../src/domain/decimalInput';
+const DEC = deviceDecimalSeparator();
 
 type Drafts = Readonly<Record<LinearKey, LengthDraft>>;
 
@@ -16,9 +18,9 @@ export default function LinearForm() {
   const job = jobs.find((j) => j.id === jobId);
   const units = job?.units ?? 'imperial';
   const [drafts, setDrafts] = useState<Drafts>(() => ({
-    eavesT: lengthDraft(units, 'run', job?.eavesT || null), rakesT: lengthDraft(units, 'run', job?.rakesT || null),
-    ridgesT: lengthDraft(units, 'run', job?.ridgesT || null), hipsT: lengthDraft(units, 'run', job?.hipsT || null),
-    valleysT: lengthDraft(units, 'run', job?.valleysT || null),
+    eavesT: lengthDraft(units, 'run', job?.eavesT || null, DEC), rakesT: lengthDraft(units, 'run', job?.rakesT || null, DEC),
+    ridgesT: lengthDraft(units, 'run', job?.ridgesT || null, DEC), hipsT: lengthDraft(units, 'run', job?.hipsT || null, DEC),
+    valleysT: lengthDraft(units, 'run', job?.valleysT || null, DEC),
   }));
   const [errors, setErrors] = useState<Readonly<Partial<Record<LinearKey, string>>>>({});
   const [error, setError] = useState<string | null>(null);
@@ -30,7 +32,7 @@ export default function LinearForm() {
     const values: Record<LinearKey, number> = { eavesT: 0, rakesT: 0, ridgesT: 0, hipsT: 0, valleysT: 0 };
     for (const k of LINEAR_KEYS) {
       try {
-        values[k] = parseLengthDraft(units, 'run', drafts[k], LINEAR_LABELS[k]) ?? 0;
+        values[k] = parseLengthDraft(units, 'run', drafts[k], LINEAR_LABELS[k], DEC) ?? 0;
       } catch (e: unknown) {
         found[k] = e instanceof Error ? e.message : 'Not a valid length';
       }

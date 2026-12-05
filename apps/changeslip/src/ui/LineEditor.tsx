@@ -1,6 +1,9 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { Button, Field } from './components';
 import { fonts, space, useSlipTheme } from './theme';
+import { deviceDecimalSeparator, localizeNumberText } from '../domain/index.ts';
+
+const SEP = deviceDecimalSeparator();
 
 export interface LineDraft {
   readonly key: string;
@@ -31,7 +34,7 @@ export function LineEditor({ index, line, onChange, onRemove, total }: {
             onChangeText={(unit) => onChange({ ...line, unit })} />
         </View>
       </View>
-      <Field label={`Line ${n} unit price`} value={line.price} keyboardType="decimal-pad" maxLength={14} placeholder="0.00"
+      <Field label={`Line ${n} unit price`} value={line.price} keyboardType="decimal-pad" maxLength={14} placeholder={localizeNumberText('0.00', SEP)}
         help={total ? `Line total ${total}` : 'Quantity in hundredths, price in cents, rounded half up.'}
         onChangeText={(price) => onChange({ ...line, price })} />
       <Button kind="quiet" label={`Remove line ${n}`} onPress={onRemove} />

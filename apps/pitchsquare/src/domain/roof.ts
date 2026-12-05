@@ -83,8 +83,13 @@ export function roofTotals(job: Job, planes: readonly Plane[]): RoofTotals {
 /** Footprint-to-sloped audit text for one plane, e.g. "30 ft x 20 ft = 600.00 sq ft x 1.1180 = 670.82 sq ft". */
 export function planeFormula(plane: Pick<Plane, 'lengthT' | 'widthT' | 'rise'>, units: UnitSystem, locale?: string): string {
   const foot = footprintAreaCs(plane.lengthT, plane.widthT);
-  const factor = slopeFactor(plane.rise).toFixed(4);
+  const factor = formatFactor(plane.rise, locale);
   return `${formatLength(plane.lengthT, units, locale)} × ${formatLength(plane.widthT, units, locale)} = ${formatCenti(foot, locale)} sq ft × ${factor} = ${formatCenti(slopedAreaCs(plane), locale)} sq ft`;
+}
+
+/** Slope factor to 4 decimals in the locale's number format, matching the areas shown beside it. */
+export function formatFactor(rise: number, locale?: string): string {
+  return new Intl.NumberFormat(locale, { minimumFractionDigits: 4, maximumFractionDigits: 4, useGrouping: false }).format(slopeFactor(rise));
 }
 
 export function pitchLabel(rise: number): string {

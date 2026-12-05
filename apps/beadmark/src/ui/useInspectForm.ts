@@ -36,6 +36,12 @@ export function useInspectForm(params: InspectParams): InspectForm {
   const [error, setError] = useState<string | null>(null);
   const [stamped, setStamped] = useState<Result | null>(null);
 
+  // A project added from inside this flow (the "Add a project" step) arrives after the draft was made.
+  const firstProjectId = data.projects[0]?.id ?? null;
+  useEffect(() => {
+    if (firstProjectId) setDraft((d) => (d.projectId ? d : { ...d, projectId: firstProjectId }));
+  }, [firstProjectId]);
+
   useEffect(() => {
     if (!stamped) return undefined;
     AccessibilityInfo.announceForAccessibility(`Ticket stamped ${stamped}`);
@@ -61,7 +67,10 @@ export function useInspectForm(params: InspectParams): InspectForm {
 
   return {
     draft,
-    set: (key, value) => setDraft((d) => ({ ...d, [key]: value })),
+    set: (key, value) => {
+      setError(null);
+      setDraft((d) => ({ ...d, [key]: value }));
+    },
     chooseWelder: (id) => setDraft((d) => ({ ...d, welderId: id, process: defaultProcessFor(id, board) ?? d.process })),
     error, clearError: () => setError(null), stamped, stamp, original, blocked,
   };

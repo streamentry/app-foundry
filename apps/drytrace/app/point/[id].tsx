@@ -3,11 +3,12 @@ import { FlashList } from '@shopify/flash-list';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { aboveGoalFormula, describePoint, readingDays, sparkline, summarizePoint, TREND_WORD } from '../../src/domain/drying';
-import { formatTenths, type Reading } from '../../src/domain/model';
+import { type Reading } from '../../src/domain/model';
 import { useRecords } from '../../src/state/AppState';
 import { Body, Button, Column, FOOTER_SPACE, HeaderLink, Missing, ScreenFooter, SectionLabel, StatusTag, TitleBlock } from '../../src/ui/components';
 import { Sparkline } from '../../src/ui/Spark';
 import { fonts, MIN_TARGET, space, tabular, useDryTheme } from '../../src/ui/theme';
+import { displayTenths } from '../../src/ui/numbers';
 
 function HistoryRow({ reading, day, mode, goalTenths, onPress }: {
   reading: Reading; day: number; mode: string; goalTenths: number | null; onPress: () => void;
@@ -15,9 +16,9 @@ function HistoryRow({ reading, day, mode, goalTenths, onPress }: {
   const { p } = useDryTheme();
   const verdict = goalTenths === null ? '' : reading.tenths <= goalTenths ? 'At or below goal' : 'Above goal';
   const edit = reading.editedAt && reading.originalTenths !== null
-    ? `Edited ${reading.editedAt.slice(0, 16).replace('T', ' ')} UTC, first value ${formatTenths(reading.originalTenths)}`
+    ? `Edited ${reading.editedAt.slice(0, 16).replace('T', ' ')} UTC, first value ${displayTenths(reading.originalTenths)}`
     : null;
-  const label = `Day ${day}, ${reading.date}. ${formatTenths(reading.tenths)} ${mode}. ${verdict}.${edit ? ` ${edit}.` : ''}`;
+  const label = `Day ${day}, ${reading.date}. ${displayTenths(reading.tenths)} ${mode}. ${verdict}.${edit ? ` ${edit}.` : ''}`;
   return (
     <Pressable
       accessibilityRole="button"
@@ -31,7 +32,7 @@ function HistoryRow({ reading, day, mode, goalTenths, onPress }: {
         <Text style={[styles.meta, tabular, { color: p.muted }]}>{reading.date}</Text>
       </View>
       <View style={styles.flex} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
-        <Text style={[styles.value, tabular, { color: p.ink }]}>{formatTenths(reading.tenths)} {mode}</Text>
+        <Text style={[styles.value, tabular, { color: p.ink }]}>{displayTenths(reading.tenths)} {mode}</Text>
         {verdict ? <Text style={[styles.meta, { color: p.muted }]}>{verdict}</Text> : null}
         {edit ? <Text style={[styles.meta, { color: p.stale }]}>{edit}</Text> : null}
       </View>
@@ -65,7 +66,7 @@ export default function PointScreen() {
         <Sparkline spark={sparkline(summary.readings, point.goalTenths)} goalTenths={point.goalTenths} />
       </View>
       <Body>
-        {point.goalTenths === null ? `No dry goal set yet. Mode ${point.mode}.` : `Dry goal ${formatTenths(point.goalTenths)} ${point.mode}, from your own reference reading.`}
+        {point.goalTenths === null ? `No dry goal set yet. Mode ${point.mode}.` : `Dry goal ${displayTenths(point.goalTenths)} ${point.mode}, from your own reference reading.`}
       </Body>
       <Body muted>{`Trend: ${TREND_WORD[summary.trend]}.${formula ? ` ${formula}.` : ''}`}</Body>
       <SectionLabel>Reading history</SectionLabel>

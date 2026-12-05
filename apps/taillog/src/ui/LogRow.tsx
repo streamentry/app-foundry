@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { formatTenths, type LogEntry, type MaintItem } from '../domain';
+import { type LogEntry, type MaintItem } from '../domain';
 import { MIN_TARGET, space, tabular, useTailTheme } from './theme';
+import { displayTenths } from './numbers';
 
 export const LOG_ROW_FONT = 14;
 
@@ -10,7 +11,7 @@ export function LogRow({ entry, items, onPress }: { entry: LogEntry; items: read
   const names = entry.itemIds.map((id) => items.find((i) => i.id === id)?.name).filter((n): n is string => Boolean(n));
   const by = [entry.performedBy, entry.certNumber ? `cert ${entry.certNumber}` : ''].filter(Boolean).join(' · ');
   const spoken = [
-    `${entry.date}, tach ${formatTenths(entry.tachTenths)} hours`, entry.description,
+    `${entry.date}, tach ${displayTenths(entry.tachTenths)} hours`, entry.description,
     names.length ? `Items satisfied: ${names.join(', ')}` : '', by ? `Signed off by ${by}` : '',
   ].filter(Boolean).join('. ');
   return (
@@ -25,7 +26,7 @@ export function LogRow({ entry, items, onPress }: { entry: LogEntry; items: read
         <Text style={[styles.mono, tabular, { color: p.muted }]}>{entry.date}</Text>
       </View>
       <View style={[styles.cell, styles.tach, { borderEndColor: p.rule }]}>
-        <Text style={[styles.mono, tabular, { color: p.ink }]}>{formatTenths(entry.tachTenths)}</Text>
+        <Text style={[styles.mono, tabular, { color: p.ink }]}>{displayTenths(entry.tachTenths)}</Text>
       </View>
       <View style={[styles.cell, styles.entry]}>
         <Text style={[styles.desc, { color: p.ink }]}>{entry.description}</Text>

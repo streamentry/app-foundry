@@ -4,10 +4,14 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { deletePoint, savePoint } from '../src/data/repository';
 import { newId } from '../src/domain/dates';
 import { DEFAULT_MODE, formatTenths, makePoint, MODE_PRESETS, nextPosition, parseTenths } from '../src/domain/model';
+import { deviceDecimalSeparator, localizeNumberText } from '../src/domain/decimalInput';
+
 import { useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, Choice, Field, Missing, Screen, Suggestions } from '../src/ui/components';
 import { hapticSuccess } from '../src/ui/haptics';
 import { useAction } from '../src/ui/useAction';
+
+const SEP = deviceDecimalSeparator();
 
 export default function PointForm() {
   const { roomId, id } = useLocalSearchParams<{ roomId?: string; id?: string }>();
@@ -18,7 +22,7 @@ export default function PointForm() {
   const [material, setMaterial] = useState(existing?.material ?? '');
   const [location, setLocation] = useState(existing?.location ?? '');
   const [mode, setMode] = useState(existing?.mode ?? DEFAULT_MODE);
-  const [goal, setGoal] = useState(existing?.goalTenths == null ? '' : formatTenths(existing.goalTenths));
+  const [goal, setGoal] = useState(existing?.goalTenths == null ? '' : formatTenths(existing.goalTenths, SEP));
   const { error, setError, busy, run } = useAction();
 
   const current = rooms.find((r) => r.id === room);
@@ -28,7 +32,7 @@ export default function PointForm() {
 
   const save = async () => {
     const ok = await run(async () => {
-      const goalTenths = parseTenths(goal);
+      const goalTenths = parseTenths(goal, SEP);
       const sameRoom = existing && existing.roomId === current.id;
       const position = sameRoom ? existing.position : nextPosition(points.filter((p) => p.roomId === current.id));
       await savePoint(makePoint({
@@ -70,7 +74,7 @@ export default function PointForm() {
       <Field label="Meter mode" value={mode} onChangeText={setMode} maxLength={12} autoCapitalize="characters"
         help={existing ? 'Changing the label does not convert earlier readings. Modes are never compared between points.' : 'The mode your meter shows for this point. Modes are never compared between points.'} />
       <Suggestions label="Meter mode" options={MODE_PRESETS} onPick={setMode} />
-      <Field label="Dry goal" value={goal} onChangeText={setGoal} keyboardType="decimal-pad" placeholder="e.g. 12.0" maxLength={7}
+      <Field label="Dry goal" value={goal} onChangeText={setGoal} keyboardType="decimal-pad" placeholder={localizeNumberText('e.g. 12.0', SEP)} maxLength={7}
         help="A reading taken from an unaffected reference of the same material, in this point's mode. Leave empty if not taken yet." />
       {existing ? <Button kind="danger" label="Delete this point" onPress={remove} disabled={busy} /> : null}
     </Screen>

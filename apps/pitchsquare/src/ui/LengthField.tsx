@@ -2,6 +2,8 @@ import { StyleSheet, Text, TextInput, View } from 'react-native';
 import type { LengthDraft, LengthMode } from '../domain/units';
 import type { UnitSystem } from '../domain/units';
 import { MIN_TARGET, RADIUS, space, tabular, usePitchTheme } from './theme';
+import { deviceDecimalSeparator, withDecimalSep } from '../domain/decimalInput';
+const DEC = deviceDecimalSeparator();
 
 /** Length entry that matches the job's units: feet and inches, decimal feet, or metres. */
 export function LengthField({ label, units, mode, value, onChange, error, help }: {
@@ -20,7 +22,7 @@ export function LengthField({ label, units, mode, value, onChange, error, help }
           <TextInput
             accessibilityLabel={`${label}, ${unitA}`}
             keyboardType={compound ? 'number-pad' : 'decimal-pad'}
-            placeholder={compound ? '0' : '0.00'}
+            placeholder={compound ? '0' : withDecimalSep('0.00', DEC)}
             placeholderTextColor={p.muted}
             value={value.a}
             onChangeText={(a) => onChange({ ...value, a })}

@@ -9,6 +9,8 @@ import { moneyBox, parseMoney } from '../src/domain/units';
 import { useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, Choice, Field, Screen } from '../src/ui/components';
 import { hapticSuccess } from '../src/ui/haptics';
+import { deviceDecimalSeparator } from '../src/domain/decimalInput';
+const DEC = deviceDecimalSeparator();
 
 export default function PriceForm() {
   const { id } = useLocalSearchParams<{ id?: string }>();
@@ -18,7 +20,7 @@ export default function PriceForm() {
   const [name, setName] = useState(existing?.name ?? '');
   const [unit, setUnit] = useState<PriceUnit>(existing?.unit ?? 'square');
   const [measure, setMeasure] = useState<Measure>(existing?.measure ?? 'squaresWaste');
-  const [price, setPrice] = useState(moneyBox(existing?.priceCents ?? null));
+  const [price, setPrice] = useState(moneyBox(existing?.priceCents ?? null, DEC));
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
@@ -32,7 +34,7 @@ export default function PriceForm() {
     try {
       setSaving(true);
       await savePriceItems([makePriceItem({
-        id: existing?.id ?? newId('pi'), name, unit, measure, priceCents: parseMoney(price), position: existing?.position ?? nextPosition(priceItems),
+        id: existing?.id ?? newId('pi'), name, unit, measure, priceCents: parseMoney(price, DEC), position: existing?.position ?? nextPosition(priceItems),
       })]);
       hapticSuccess();
       await refresh();

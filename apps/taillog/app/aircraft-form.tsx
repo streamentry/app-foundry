@@ -5,11 +5,14 @@ import { createAircraft, deleteAircraft, saveAircraft } from '../src/data/reposi
 import {
   dateKey, DEFAULT_LEAD_DAYS, DEFAULT_LEAD_TENTHS, makeAircraft, makeItem, newId, parseTenths, STARTER_CAPTION, STARTER_ITEMS,
   tenthsInput, type Aircraft, type MaintItem,
+  deviceDecimalSeparator, localizeNumberText,
 } from '../src/domain';
 import { useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, Field, Missing, Screen, SectionLabel } from '../src/ui/components';
 import { CheckRow } from '../src/ui/controls';
 import { hapticSuccess } from '../src/ui/haptics';
+
+const SEP = deviceDecimalSeparator();
 
 function parseDays(text: string): number {
   if (!/^\d{1,3}$/.test(text.trim())) throw new RangeError('Enter the days warning as a whole number, such as 30');
@@ -20,7 +23,7 @@ function starterSummary(key: string): string {
   const s = STARTER_ITEMS.find((x) => x.key === key);
   if (!s) return '';
   const parts = [
-    s.intervalTenths !== null ? `${tenthsInput(s.intervalTenths)} hr` : '',
+    s.intervalTenths !== null ? `${tenthsInput(s.intervalTenths, SEP)} hr` : '',
     s.intervalMonths !== null ? `${s.intervalMonths} months${s.endOfMonth ? ', end of month' : ''}` : '',
   ].filter(Boolean);
   return parts.length ? `${parts.join(' · ')} — ${STARTER_CAPTION}` : `You set the interval — ${STARTER_CAPTION}`;
@@ -37,7 +40,7 @@ export default function AircraftForm() {
   const [serial, setSerial] = useState(existing?.serial ?? '');
   const [engineNote, setEngineNote] = useState(existing?.engineNote ?? '');
   const [tach, setTach] = useState('');
-  const [leadHours, setLeadHours] = useState(tenthsInput(existing?.leadTenths ?? DEFAULT_LEAD_TENTHS));
+  const [leadHours, setLeadHours] = useState(tenthsInput(existing?.leadTenths ?? DEFAULT_LEAD_TENTHS, SEP));
   const [leadDays, setLeadDays] = useState(String(existing?.leadDays ?? DEFAULT_LEAD_DAYS));
   const [chosen, setChosen] = useState<readonly string[]>(STARTER_ITEMS.map((s) => s.key));
   const [error, setError] = useState<string | null>(null);
@@ -49,7 +52,7 @@ export default function AircraftForm() {
 
   const build = (planeId: string, tachTenths: number, tachDate: string): Aircraft => makeAircraft({
     id: planeId, tail, makeModel, serial, engineNote, tachTenths, tachDate,
-    leadTenths: parseTenths(leadHours) ?? DEFAULT_LEAD_TENTHS, leadDays: parseDays(leadDays),
+    leadTenths: parseTenths(leadHours, SEP) ?? DEFAULT_LEAD_TENTHS, leadDays: parseDays(leadDays),
   });
 
   const starters = (planeId: string): MaintItem[] => STARTER_ITEMS.filter((s) => chosen.includes(s.key)).map((s) => makeItem({
@@ -70,7 +73,7 @@ export default function AircraftForm() {
         router.back();
         return;
       }
-      const startTach = parseTenths(tach);
+      const startTach = parseTenths(tach, SEP);
       if (startTach === null) throw new RangeError('Enter the current tach reading, such as 1234.5');
       const planeId = newId('ac');
       const plane = build(planeId, startTach, today);
@@ -117,7 +120,7 @@ export default function AircraftForm() {
       <Field label="Engine note" value={engineNote} onChangeText={setEngineNote} placeholder="Optional: engine type, overhaul notes" multiline maxLength={500} />
       {!existing ? (
         <Field
-          label="Current tach (hours)" value={tach} onChangeText={setTach} keyboardType="decimal-pad" placeholder="e.g. 1234.5"
+          label="Current tach (hours)" value={tach} onChangeText={setTach} keyboardType="decimal-pad" placeholder={localizeNumberText('e.g. 1234.5', SEP)}
           help="Read it off the tach or Hobbs. One decimal place; TailLog stores exact tenths." maxLength={10}
         />
       ) : null}

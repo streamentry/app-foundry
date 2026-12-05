@@ -1,3 +1,5 @@
+import { normalizeDecimalInput, withDecimalSep, type DecimalSep } from './decimalInput.ts';
+
 /** Text cleaning and strict decimal parsing shared by the domain modules. */
 
 export function cleanText(value: string, max: number, label: string, required = false): string {
@@ -22,8 +24,8 @@ export function ceilDiv(numerator: number, denominator: number): number {
  * Parses a plain decimal such as "12", "12.5" or "1,250.25" into an integer scaled by 10^decimals.
  * Rejects negatives, exponents, more fraction digits than allowed and anything else. Empty text gives null.
  */
-export function parseScaled(text: string, decimals: number, label: string): number | null {
-  const raw = text.trim();
+export function parseScaled(text: string, decimals: number, label: string, decimalSep: DecimalSep = '.'): number | null {
+  const raw = normalizeDecimalInput(text, decimalSep).trim();
   if (!raw) return null;
   if (!/^(\d{1,3}(,\d{3})+|\d+)(\.\d+)?$/.test(raw)) throw new RangeError(`${label}: enter a number such as 12 or 12.5`);
   const [whole, frac = ''] = raw.replace(/,/g, '').split('.') as [string, string?];
@@ -36,12 +38,12 @@ export function parseScaled(text: string, decimals: number, label: string): numb
 }
 
 /** Plain decimal text for an integer scaled by 10^decimals, with no digit grouping (safe to edit and re-parse). */
-export function plainScaled(value: number, decimals: number): string {
+export function plainScaled(value: number, decimals: number, decimalSep: DecimalSep = '.'): string {
   if (decimals === 0) return String(value);
   const sign = value < 0 ? '-' : '';
   const abs = Math.abs(value);
   const factor = 10 ** decimals;
-  return `${sign}${Math.floor(abs / factor)}.${String(abs % factor).padStart(decimals, '0')}`;
+  return withDecimalSep(`${sign}${Math.floor(abs / factor)}.${String(abs % factor).padStart(decimals, '0')}`, decimalSep);
 }
 
 /** Locale-grouped text with a fixed number of decimals for an integer scaled by 10^decimals. */

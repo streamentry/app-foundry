@@ -7,6 +7,7 @@ import { parseConductorSize, SIZE_ERROR, sizeOutputs, type ConductorSize } from 
 import {
   incomplete, invalid, makeOutput, type CalcResult, type InputLine, type OutputLine, type Verdict,
 } from './calc.ts';
+import type { DecimalSeparator } from './decimalInput.ts';
 import { plain, readPositive } from './numbers.ts';
 
 export type VDropSystem = 'single' | 'three';
@@ -43,9 +44,9 @@ interface Conductor {
   readonly input: InputLine;
 }
 
-function readConductor(raw: VDropInput, errors: Record<string, string>): Conductor | null {
+function readConductor(raw: VDropInput, errors: Record<string, string>, decimalSep: DecimalSeparator): Conductor | null {
   if (raw.sizeMode === 'cm') {
-    const r = readPositive(raw.cm);
+    const r = readPositive(raw.cm, decimalSep);
     if (r.error) errors.cm = r.error;
     if (r.value === null) return null;
     return { cm: r.value, outputs: [], input: { label: 'Conductor circular mils', entered: raw.cm.trim(), value: r.value, unit: 'cmil' } };
@@ -62,8 +63,8 @@ function readConductor(raw: VDropInput, errors: Record<string, string>): Conduct
   return { cm, outputs, input: { label: 'Conductor size', entered: raw.size.trim(), value, unit } };
 }
 
-function readLimit(text: string, errors: Record<string, string>): number | null {
-  const r = readPositive(text);
+function readLimit(text: string, errors: Record<string, string>, decimalSep: DecimalSeparator): number | null {
+  const r = readPositive(text, decimalSep);
   if (r.error) errors.limit = r.error;
   else if (r.value !== null && r.value > 100) errors.limit = 'A limit above 100 % is not meaningful.';
   return r.value;
@@ -118,18 +119,18 @@ const MISSING_LABELS: readonly (readonly [keyof VDropInput, string])[] = [
   ['k', 'K constant'], ['length', 'length'], ['current', 'current'], ['voltage', 'source voltage'],
 ];
 
-export function solveVDrop(raw: VDropInput): CalcResult {
+export function solveVDrop(raw: VDropInput, decimalSep: DecimalSeparator = '.'): CalcResult {
   const errors: Record<string, string> = {};
-  const k = readPositive(raw.k);
-  const length = readPositive(raw.length);
-  const current = readPositive(raw.current);
-  const voltage = readPositive(raw.voltage);
+  const k = readPositive(raw.k, decimalSep);
+  const length = readPositive(raw.length, decimalSep);
+  const current = readPositive(raw.current, decimalSep);
+  const voltage = readPositive(raw.voltage, decimalSep);
   if (k.error) errors.k = k.error;
   if (length.error) errors.length = length.error;
   if (current.error) errors.current = current.error;
   if (voltage.error) errors.voltage = voltage.error;
-  const limit = readLimit(raw.limit, errors);
-  const conductor = readConductor(raw, errors);
+  const limit = readLimit(raw.limit, errors, decimalSep);
+  const conductor = readConductor(raw, errors, decimalSep);
   if (Object.keys(errors).length > 0) return invalid('Fix the highlighted entries.', errors);
 
   const readings = { k: k.value, length: length.value, current: current.value, voltage: voltage.value };

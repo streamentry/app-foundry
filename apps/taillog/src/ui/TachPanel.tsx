@@ -1,12 +1,13 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { formatTenths, type Aircraft } from '../domain';
+import { type Aircraft } from '../domain';
 import { Button } from './components';
 import { radius, space, tabular, useTailTheme } from './theme';
+import { displayTenths } from './numbers';
 
 /** The current tach as the largest figure on the home screen, with the update action beside the date it was read. */
 export function TachPanel({ aircraft, onUpdate }: { aircraft: Aircraft; onUpdate: () => void }) {
   const { p } = useTailTheme();
-  const text = formatTenths(aircraft.tachTenths);
+  const text = displayTenths(aircraft.tachTenths);
   return (
     <View style={[styles.panel, { backgroundColor: p.panel, borderColor: p.rule }]}>
       <View accessible accessibilityLabel={`Current tach ${text} hours, read ${aircraft.tachDate}`}>

@@ -46,11 +46,18 @@ export function Screen({ children, footer, overlay }: { children: ReactNode; foo
   );
 }
 
-/** Content padding for a list screen: keeps a 720pt column on tablets and leaves room for the pinned footer. */
-export function useListStyle(hasFooter: boolean): { paddingHorizontal: number; paddingTop: number; paddingBottom: number } {
+/**
+ * Content padding for a list screen: keeps a 720pt column on tablets and leaves room for the pinned footer.
+ * Pass headerless for a screen without a navigation bar, so the first row clears the status bar.
+ */
+export function useListStyle(hasFooter: boolean, headerless = false): { paddingHorizontal: number; paddingTop: number; paddingBottom: number } {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
-  return { paddingHorizontal: Math.max(20, (width - 720) / 2), paddingTop: space.l, paddingBottom: (hasFooter ? 140 : 40) + insets.bottom };
+  return {
+    paddingHorizontal: Math.max(20, (width - 720) / 2),
+    paddingTop: (headerless ? insets.top : 0) + space.l,
+    paddingBottom: (hasFooter ? 140 : 40) + insets.bottom,
+  };
 }
 
 /** Panel heading: condensed reference line, heavy title and a steel rule. */

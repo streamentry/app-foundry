@@ -12,13 +12,15 @@ export const MAX_QTY_HUNDREDTHS = 99_999_999;
 /** 100.00 percent. */
 export const MAX_BPS = 10_000;
 
+import { normalizeDecimalInput, toEditText, type DecimalSep } from './decimalInput.ts';
+
 const MONEY_RE = /^\d{1,3}(,\d{3})*(\.\d{1,2})?$|^\d+(\.\d{1,2})?$/;
 const QTY_RE = /^\d{1,6}(\.\d{1,2})?$/;
 const RATE_RE = /^\d{1,3}(\.\d{1,2})?$/;
 
 /** Strict money parsing into integer minor units: no sign, at most 2 decimals. Empty text gives null. */
-export function parseMoney(text: string): number | null {
-  const raw = text.trim();
+export function parseMoney(text: string, decimalSep: DecimalSep = '.'): number | null {
+  const raw = normalizeDecimalInput(text, decimalSep).trim();
   if (!raw) return null;
   if (!MONEY_RE.test(raw)) throw new RangeError('Enter an amount like 125 or 1,250.00 (no negatives, at most 2 decimals)');
   const [whole, frac = ''] = raw.replace(/,/g, '').split('.') as [string, string?];
@@ -56,8 +58,8 @@ export function formatCurrency(minor: number, currency: string, locale?: string)
 }
 
 /** Strict quantity parsing into hundredths: "2" gives 200, "1.5" gives 150. Zero is rejected. */
-export function parseQuantity(text: string): number {
-  const raw = text.trim();
+export function parseQuantity(text: string, decimalSep: DecimalSep = '.'): number {
+  const raw = normalizeDecimalInput(text, decimalSep).trim();
   if (!QTY_RE.test(raw)) throw new RangeError('Enter a quantity like 1, 2.5 or 0.25');
   const [whole, frac = ''] = raw.split('.') as [string, string?];
   const hundredths = Number(whole) * 100 + Number((frac + '00').slice(0, 2));
@@ -67,16 +69,16 @@ export function parseQuantity(text: string): number {
 }
 
 /** Shortest exact text: 200 gives "2", 150 gives "1.5", 25 gives "0.25". */
-export function formatQuantity(hundredths: number): string {
+export function formatQuantity(hundredths: number, decimalSep: DecimalSep = '.'): string {
   const whole = Math.floor(hundredths / 100);
   const rest = hundredths % 100;
   if (rest === 0) return String(whole);
-  return `${whole}.${String(rest).padStart(2, '0').replace(/0$/, '')}`;
+  return toEditText(`${whole}.${String(rest).padStart(2, '0').replace(/0$/, '')}`, decimalSep);
 }
 
 /** Tax rate text such as "8.25" into basis points (825). Empty text gives 0. */
-export function parseRatePercent(text: string): number {
-  const raw = text.trim();
+export function parseRatePercent(text: string, decimalSep: DecimalSep = '.'): number {
+  const raw = normalizeDecimalInput(text, decimalSep).trim();
   if (!raw) return 0;
   if (!RATE_RE.test(raw)) throw new RangeError('Enter a rate like 8 or 8.25 (percent)');
   const [whole, frac = ''] = raw.split('.') as [string, string?];
@@ -86,8 +88,13 @@ export function parseRatePercent(text: string): number {
 }
 
 /** 825 gives "8.25", 800 gives "8", 0 gives "0". */
-export function formatRatePercent(bps: number): string {
-  return formatQuantity(bps);
+export function formatRatePercent(bps: number, decimalSep: DecimalSep = '.'): string {
+  return formatQuantity(bps, decimalSep);
+}
+
+/** Edit-box text for a money TextInput: no grouping, device separator. 125000 gives "1250.00" or "1250,00". */
+export function formatMinorForEdit(minor: number, decimalSep: DecimalSep = '.'): string {
+  return toEditText(plainMinor(minor), decimalSep);
 }
 
 /** round-half-up(a * b / divisor) for non-negative integers, exact through BigInt. */

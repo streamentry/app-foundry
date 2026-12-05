@@ -1,4 +1,5 @@
 export * from './dates.ts';
+export * from './decimalInput.ts';
 export * from './hours.ts';
 export * from './text.ts';
 export * from './types.ts';

@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { Job, Plane } from '../domain/model';
 import { LINEAR_KEYS, LINEAR_LABELS } from '../domain/model';
-import { pitchLabel, planeFormula, slopeFactor, slopedAreaCs, totalsFormulas, type RoofTotals } from '../domain/roof';
+import { formatFactor, pitchLabel, planeFormula, slopedAreaCs, totalsFormulas, type RoofTotals } from '../domain/roof';
 import { formatCenti, formatLength, formatPercent, formatRun } from '../domain/units';
 import { DoubleRule } from './components';
 import { fonts, MIN_TARGET, RADIUS, space, tabular, usePitchTheme } from './theme';
@@ -34,7 +34,7 @@ export function PlaneRow({ plane, job, onPress }: { plane: Plane; job: Job; onPr
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${plane.name}. ${size}. Pitch ${pitchLabel(plane.rise)}, slope factor ${slopeFactor(plane.rise).toFixed(4)}. Sloped area ${area} square feet.`}
+      accessibilityLabel={`${plane.name}. ${size}. Pitch ${pitchLabel(plane.rise)}, slope factor ${formatFactor(plane.rise)}. Sloped area ${area} square feet.`}
       accessibilityHint="Edit this plane"
       onPress={onPress}
       style={({ pressed }) => [styles.row, { borderBottomColor: p.rule, backgroundColor: pressed ? p.well : p.panel }]}
@@ -43,7 +43,7 @@ export function PlaneRow({ plane, job, onPress }: { plane: Plane; job: Job; onPr
       <View style={styles.rowMain}>
         <Text style={[styles.rowName, { color: p.ink }]}>{plane.name}</Text>
         <Text style={[styles.rowMeta, tabular, { color: p.muted }]}>{size}</Text>
-        <Text style={[styles.rowMeta, tabular, { color: p.muted }]}>{`Pitch ${pitchLabel(plane.rise)} · factor ${slopeFactor(plane.rise).toFixed(4)}`}</Text>
+        <Text style={[styles.rowMeta, tabular, { color: p.muted }]}>{`Pitch ${pitchLabel(plane.rise)} · factor ${formatFactor(plane.rise)}`}</Text>
       </View>
       <View style={styles.rowEnd}>
         <Text style={[styles.rowArea, tabular, { color: p.ink }]}>{area}</Text>

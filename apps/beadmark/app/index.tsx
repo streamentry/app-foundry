@@ -35,7 +35,7 @@ function BoardHeader({ board, count }: { board: readonly WelderContinuity[]; cou
 
 export default function Board() {
   const { loading, error, data, board } = useRecords();
-  const listStyle = useListStyle(true);
+  const listStyle = useListStyle(true, true);
   const hasWelders = data.welders.length > 0;
   return (
     <ScreenFrame

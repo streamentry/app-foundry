@@ -4,7 +4,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { createChangeOrder, saveChangeOrder } from '../src/data/repository';
 import {
   editDraft, formatCoNumber, formatQuantity, formatRatePercent, newId, parseChangeOrderFields, previewLineTotal, previewTotals,
-  REASON_LABELS, REASONS, formatMinor, type ChangeOrder, type ChangeOrderFields, type LineFields, type Project,
+  REASON_LABELS, REASONS, deviceDecimalSeparator, formatMinorForEdit, type ChangeOrder, type ChangeOrderFields, type LineFields, type Project,
 } from '../src/domain/index.ts';
 import { useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, Choice, Field, Screen, SectionLabel } from '../src/ui/components';
@@ -13,22 +13,24 @@ import { hapticSelection, hapticSuccess } from '../src/ui/haptics';
 import { LineEditor } from '../src/ui/LineEditor';
 import { fonts, MIN_TARGET, space, useSlipTheme } from '../src/ui/theme';
 
+const SEP = deviceDecimalSeparator();
+
 const blankLine = (): LineFields => ({ key: newId('ln'), description: '', qty: '1', unit: '', price: '' });
 
 function fieldsFrom(co: ChangeOrder | undefined, defaultTaxBps: number): ChangeOrderFields {
   if (!co) {
-    return { title: '', description: '', reason: 'clientRequest', isCredit: false, timeDays: '0', taxPercent: defaultTaxBps ? formatRatePercent(defaultTaxBps) : '', lines: [blankLine()] };
+    return { title: '', description: '', reason: 'clientRequest', isCredit: false, timeDays: '0', taxPercent: defaultTaxBps ? formatRatePercent(defaultTaxBps, SEP) : '', lines: [blankLine()] };
   }
   return {
     title: co.title, description: co.description, reason: co.reason, isCredit: co.isCredit, timeDays: String(co.timeImpactDays),
-    taxPercent: co.taxBps ? formatRatePercent(co.taxBps) : '',
-    lines: co.lines.map((l) => ({ key: l.id, description: l.description, qty: formatQuantity(l.qtyHundredths), unit: l.unit, price: formatMinor(l.unitPriceMinor).replace(/,/g, '') })),
+    taxPercent: co.taxBps ? formatRatePercent(co.taxBps, SEP) : '',
+    lines: co.lines.map((l) => ({ key: l.id, description: l.description, qty: formatQuantity(l.qtyHundredths, SEP), unit: l.unit, price: formatMinorForEdit(l.unitPriceMinor, SEP) })),
   };
 }
 
 function Totals({ fields, project, revisedMinor }: { fields: ChangeOrderFields; project: Project; revisedMinor: number }) {
   const { p } = useSlipTheme();
-  const t = previewTotals(fields);
+  const t = previewTotals(fields, SEP);
   const c = project.currency;
   return (
     <View style={[styles.totals, { borderColor: p.ink, backgroundColor: p.panel }]} accessible accessibilityLabel={t ? `Change order total ${money(t.signed, c)}` : 'Total appears once every line is complete'}>
@@ -64,7 +66,7 @@ function LinesSection({ fields, set, currency }: { fields: ChangeOrderFields; se
   return (
     <>
       {fields.lines.map((l, i) => {
-        const total = previewLineTotal(l);
+        const total = previewLineTotal(l, SEP);
         return (
           <LineEditor
             key={l.key}
@@ -82,7 +84,7 @@ function LinesSection({ fields, set, currency }: { fields: ChangeOrderFields; se
 }
 
 async function persist(existing: ChangeOrder | undefined, projectId: string, fields: ChangeOrderFields, today: string): Promise<void> {
-  const input = parseChangeOrderFields(fields);
+  const input = parseChangeOrderFields(fields, SEP);
   if (existing) await saveChangeOrder(editDraft(existing, input));
   else await createChangeOrder(projectId, { id: newId('co'), ...input }, today);
 }

@@ -5,6 +5,8 @@
  *  - squares and quantities in hundredths,
  *  - money in cents, rates in basis points (1 bp = 0.01 %).
  */
+import type { DecimalSep } from './decimalInput.ts';
+import { withDecimalSep } from './decimalInput.ts';
 import { groupedScaled, parseScaled, plainScaled, roundDiv } from './text.ts';
 
 export type UnitSystem = 'imperial' | 'metric';
@@ -22,23 +24,23 @@ export const MAX_BASIS_POINTS = 10_000;
 // ───────────────────────── Lengths ─────────────────────────
 
 /** Feet (whole) and inches (one decimal, 0 to under 12) into tenths of an inch. Both empty gives null. */
-export function parseFeetInches(feetText: string, inchText: string): number | null {
-  const feet = parseScaled(feetText, 0, 'Feet');
-  const inches = parseScaled(inchText, 1, 'Inches');
+export function parseFeetInches(feetText: string, inchText: string, decimalSep: DecimalSep = '.'): number | null {
+  const feet = parseScaled(feetText, 0, 'Feet', decimalSep);
+  const inches = parseScaled(inchText, 1, 'Inches', decimalSep);
   if (feet === null && inches === null) return null;
   if ((inches ?? 0) >= 120) throw new RangeError('Inches must be under 12; use the feet box for more');
   return (feet ?? 0) * TENTHS_PER_FOOT + (inches ?? 0);
 }
 
 /** Decimal feet (two places) into tenths of an inch, rounded half up. */
-export function parseDecimalFeet(text: string, label = 'Length'): number | null {
-  const hundredths = parseScaled(text, 2, label);
+export function parseDecimalFeet(text: string, label = 'Length', decimalSep: DecimalSep = '.'): number | null {
+  const hundredths = parseScaled(text, 2, label, decimalSep);
   return hundredths === null ? null : roundDiv(hundredths * TENTHS_PER_FOOT, 100);
 }
 
 /** Metres (two places) into tenths of an inch, rounded half up. 1 in = 2.54 cm. */
-export function parseMetres(text: string, label = 'Length'): number | null {
-  const cm = parseScaled(text, 2, label);
+export function parseMetres(text: string, label = 'Length', decimalSep: DecimalSep = '.'): number | null {
+  const cm = parseScaled(text, 2, label, decimalSep);
   return cm === null ? null : roundDiv(cm * 1000, 254);
 }
 
@@ -55,17 +57,17 @@ export function feetBox(tenths: number): string {
   return String(splitFeetInches(tenths).feet);
 }
 
-export function inchBox(tenths: number): string {
+export function inchBox(tenths: number, decimalSep: DecimalSep = '.'): string {
   const { inchTenths } = splitFeetInches(tenths);
-  return inchTenths === 0 ? '' : plainScaled(inchTenths, 1);
+  return inchTenths === 0 ? '' : plainScaled(inchTenths, 1, decimalSep);
 }
 
-export function decimalFeetBox(tenths: number): string {
-  return plainScaled(roundDiv(tenths * 100, TENTHS_PER_FOOT), 2);
+export function decimalFeetBox(tenths: number, decimalSep: DecimalSep = '.'): string {
+  return plainScaled(roundDiv(tenths * 100, TENTHS_PER_FOOT), 2, decimalSep);
 }
 
-export function metresBox(tenths: number): string {
-  return plainScaled(tenthsToCentimetres(tenths), 2);
+export function metresBox(tenths: number, decimalSep: DecimalSep = '.'): string {
+  return plainScaled(tenthsToCentimetres(tenths), 2, decimalSep);
 }
 
 /** Display text, for example "24 ft 6.5 in" or "7.47 m". */
@@ -84,14 +86,14 @@ export function formatRun(tenths: number, units: UnitSystem, locale?: string): s
 
 // ───────────────────────── Money, rates, quantities ─────────────────────────
 
-export function parseMoney(text: string): number | null {
-  const cents = parseScaled(text, 2, 'Price');
+export function parseMoney(text: string, decimalSep: DecimalSep = '.'): number | null {
+  const cents = parseScaled(text, 2, 'Price', decimalSep);
   if (cents !== null && cents > MAX_MONEY_CENTS) throw new RangeError('Price: that amount is too large');
   return cents;
 }
 
-export function moneyBox(cents: number | null): string {
-  return cents === null ? '' : plainScaled(cents, 2);
+export function moneyBox(cents: number | null, decimalSep: DecimalSep = '.'): string {
+  return cents === null ? '' : plainScaled(cents, 2, decimalSep);
 }
 
 /** Money with a symbol, e.g. "$1,234.50". The symbol is the owner's own setting. */
@@ -100,28 +102,28 @@ export function formatMoney(cents: number, symbol: string, locale?: string): str
 }
 
 /** Percentage with up to two decimals into basis points: "7.25" gives 725. */
-export function parsePercent(text: string, label: string, maxBp = MAX_BASIS_POINTS): number | null {
-  const bp = parseScaled(text, 2, label);
+export function parsePercent(text: string, label: string, maxBp = MAX_BASIS_POINTS, decimalSep: DecimalSep = '.'): number | null {
+  const bp = parseScaled(text, 2, label, decimalSep);
   if (bp !== null && bp > maxBp) throw new RangeError(`${label}: must be ${plainScaled(maxBp, 2).replace(/\.00$/, '')} % or less`);
   return bp;
 }
 
-export function percentBox(bp: number): string {
-  return plainScaled(bp, 2).replace(/\.?0+$/, '') || '0';
+export function percentBox(bp: number, decimalSep: DecimalSep = '.'): string {
+  return withDecimalSep(plainScaled(bp, 2).replace(/\.?0+$/, '') || '0', decimalSep);
 }
 
 export function formatPercent(bp: number, locale?: string): string {
   return `${new Intl.NumberFormat(locale, { minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(bp / 100)} %`;
 }
 
-export function parseQuantity(text: string): number | null {
-  const centi = parseScaled(text, 2, 'Quantity');
+export function parseQuantity(text: string, decimalSep: DecimalSep = '.'): number | null {
+  const centi = parseScaled(text, 2, 'Quantity', decimalSep);
   if (centi !== null && centi > MAX_QTY_CENTI) throw new RangeError('Quantity: that number is too large');
   return centi;
 }
 
-export function quantityBox(centi: number): string {
-  return plainScaled(centi, 2).replace(/\.?0+$/, '') || '0';
+export function quantityBox(centi: number, decimalSep: DecimalSep = '.'): string {
+  return withDecimalSep(plainScaled(centi, 2).replace(/\.?0+$/, '') || '0', decimalSep);
 }
 
 export function formatCenti(centi: number, locale?: string): string {
@@ -129,14 +131,14 @@ export function formatCenti(centi: number, locale?: string): string {
 }
 
 /** Bundles per square in tenths ("3" gives 30, "3.3" gives 33). */
-export function parseBundlesPerSquare(text: string): number | null {
-  const tenths = parseScaled(text, 1, 'Bundles per square');
+export function parseBundlesPerSquare(text: string, decimalSep: DecimalSep = '.'): number | null {
+  const tenths = parseScaled(text, 1, 'Bundles per square', decimalSep);
   if (tenths !== null && (tenths < 10 || tenths > 100)) throw new RangeError('Bundles per square: enter 1 to 10');
   return tenths;
 }
 
-export function bundlesBox(tenths: number): string {
-  return plainScaled(tenths, 1).replace(/\.0$/, '');
+export function bundlesBox(tenths: number, decimalSep: DecimalSep = '.'): string {
+  return withDecimalSep(plainScaled(tenths, 1).replace(/\.0$/, ''), decimalSep);
 }
 
 // ───────────────────────── Length entry boxes ─────────────────────────
@@ -145,13 +147,13 @@ export function bundlesBox(tenths: number): string {
 export type LengthMode = 'plane' | 'run';
 export interface LengthDraft { readonly a: string; readonly b: string }
 
-export function parseLengthDraft(units: UnitSystem, mode: LengthMode, draft: LengthDraft, label: string): number | null {
-  if (units === 'metric') return parseMetres(draft.a, label);
-  return mode === 'plane' ? parseFeetInches(draft.a, draft.b) : parseDecimalFeet(draft.a, label);
+export function parseLengthDraft(units: UnitSystem, mode: LengthMode, draft: LengthDraft, label: string, decimalSep: DecimalSep = '.'): number | null {
+  if (units === 'metric') return parseMetres(draft.a, label, decimalSep);
+  return mode === 'plane' ? parseFeetInches(draft.a, draft.b, decimalSep) : parseDecimalFeet(draft.a, label, decimalSep);
 }
 
-export function lengthDraft(units: UnitSystem, mode: LengthMode, tenths: number | null): LengthDraft {
+export function lengthDraft(units: UnitSystem, mode: LengthMode, tenths: number | null, decimalSep: DecimalSep = '.'): LengthDraft {
   if (tenths === null) return { a: '', b: '' };
-  if (units === 'metric') return { a: metresBox(tenths), b: '' };
-  return mode === 'plane' ? { a: feetBox(tenths), b: inchBox(tenths) } : { a: decimalFeetBox(tenths), b: '' };
+  if (units === 'metric') return { a: metresBox(tenths, decimalSep), b: '' };
+  return mode === 'plane' ? { a: feetBox(tenths), b: inchBox(tenths, decimalSep) } : { a: decimalFeetBox(tenths, decimalSep), b: '' };
 }

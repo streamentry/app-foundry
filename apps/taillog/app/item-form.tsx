@@ -2,11 +2,13 @@ import { useState } from 'react';
 import { Alert } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { deleteItem, saveItem } from '../src/data/repository';
-import { makeItem, newId, parseTenths, STARTER_CAPTION, tenthsInput } from '../src/domain';
+import { deviceDecimalSeparator, makeItem, newId, parseTenths, STARTER_CAPTION, tenthsInput } from '../src/domain';
 import { useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, DateField, Field, Missing, Screen } from '../src/ui/components';
 import { ToggleRow } from '../src/ui/controls';
 import { hapticSuccess } from '../src/ui/haptics';
+
+const SEP = deviceDecimalSeparator();
 
 function parseMonths(text: string): number | null {
   const raw = text.trim();
@@ -22,11 +24,11 @@ export default function ItemForm() {
   const existing = id ? items.find((i) => i.id === id) : undefined;
 
   const [name, setName] = useState(existing?.name ?? '');
-  const [hours, setHours] = useState(existing?.intervalTenths != null ? tenthsInput(existing.intervalTenths) : '');
+  const [hours, setHours] = useState(existing?.intervalTenths != null ? tenthsInput(existing.intervalTenths, SEP) : '');
   const [months, setMonths] = useState(existing?.intervalMonths != null ? String(existing.intervalMonths) : '');
   const [eom, setEom] = useState(existing?.endOfMonth ?? false);
   const [doneDate, setDoneDate] = useState<string | null>(existing?.lastDoneDate ?? null);
-  const [doneTach, setDoneTach] = useState(existing?.lastDoneTenths != null ? tenthsInput(existing.lastDoneTenths) : '');
+  const [doneTach, setDoneTach] = useState(existing?.lastDoneTenths != null ? tenthsInput(existing.lastDoneTenths, SEP) : '');
   const [notes, setNotes] = useState(existing?.notes ?? '');
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -38,8 +40,8 @@ export default function ItemForm() {
     try {
       const intervalMonths = parseMonths(months);
       const item = makeItem({
-        id: existing?.id ?? newId('it'), aircraftId: plane.id, name, intervalTenths: parseTenths(hours), intervalMonths,
-        endOfMonth: intervalMonths !== null && eom, lastDoneDate: doneDate, lastDoneTenths: parseTenths(doneTach),
+        id: existing?.id ?? newId('it'), aircraftId: plane.id, name, intervalTenths: parseTenths(hours, SEP), intervalMonths,
+        endOfMonth: intervalMonths !== null && eom, lastDoneDate: doneDate, lastDoneTenths: parseTenths(doneTach, SEP),
         starter: false, notes,
       });
       setSaving(true);

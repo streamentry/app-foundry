@@ -2,6 +2,7 @@
  * Ohm's law and power: enter any two of V, I, R, P and the other two are worked out with the formula shown.
  */
 import { incomplete, invalid, makeOutput, type CalcResult, type InputLine, type OutputLine } from './calc.ts';
+import type { DecimalSeparator } from './decimalInput.ts';
 import { plain, readPositive } from './numbers.ts';
 
 export type OhmSymbol = 'V' | 'I' | 'R' | 'P';
@@ -70,8 +71,8 @@ function solveOutputs(pair: readonly OhmSymbol[], given: Given): OutputLine[] {
 
 export const OHM_BASIS = "Ohm's law (V = I × R) and the power relation (P = V × I), combined as needed. Resistive, steady values.";
 
-export function solveOhm(raw: OhmInput): CalcResult {
-  const readings = OHM_SYMBOLS.map((s) => ({ s, text: raw[FIELD_KEYS[s]].trim(), reading: readPositive(raw[FIELD_KEYS[s]]) }));
+export function solveOhm(raw: OhmInput, decimalSep: DecimalSeparator = '.'): CalcResult {
+  const readings = OHM_SYMBOLS.map((s) => ({ s, text: raw[FIELD_KEYS[s]].trim(), reading: readPositive(raw[FIELD_KEYS[s]], decimalSep) }));
   const errors = Object.fromEntries(
     readings.filter((r) => r.reading.error).map((r) => [FIELD_KEYS[r.s], r.reading.error ?? '']),
   );

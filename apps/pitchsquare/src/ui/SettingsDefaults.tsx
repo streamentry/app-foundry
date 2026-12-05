@@ -7,14 +7,16 @@ import {
 import { useRecords } from '../state/AppState';
 import { Banner, Body, Button, Choice, Field, SectionLabel } from './components';
 import { hapticSuccess } from './haptics';
+import { deviceDecimalSeparator } from '../domain/decimalInput';
+const DEC = deviceDecimalSeparator();
 
 /** Defaults for new jobs and the business details printed on the estimate PDF. */
 export function SettingsDefaults() {
   const { settings, refresh } = useRecords();
   const [units, setUnits] = useState<UnitSystem>(settings.units);
-  const [waste, setWaste] = useState(percentBox(settings.wasteBp));
-  const [bundles, setBundles] = useState(bundlesBox(settings.bundlesTenths));
-  const [tax, setTax] = useState(percentBox(settings.taxBp));
+  const [waste, setWaste] = useState(percentBox(settings.wasteBp, DEC));
+  const [bundles, setBundles] = useState(bundlesBox(settings.bundlesTenths, DEC));
+  const [tax, setTax] = useState(percentBox(settings.taxBp, DEC));
   const [valid, setValid] = useState(String(settings.validDays));
   const [currency, setCurrency] = useState(settings.currency);
   const [business, setBusiness] = useState(settings.businessName);
@@ -25,9 +27,9 @@ export function SettingsDefaults() {
     try {
       if (!/^\d{1,3}$/.test(valid.trim())) throw new RangeError('Validity: enter a whole number of days');
       await saveSettings(makeSettings({
-        units, wasteBp: parsePercent(waste, 'Waste', 5000) ?? settings.wasteBp,
-        bundlesTenths: parseBundlesPerSquare(bundles) ?? settings.bundlesTenths,
-        taxBp: parsePercent(tax, 'Tax') ?? 0, validDays: Number(valid.trim()), currency, businessName: business, businessContact: contact,
+        units, wasteBp: parsePercent(waste, 'Waste', 5000, DEC) ?? settings.wasteBp,
+        bundlesTenths: parseBundlesPerSquare(bundles, DEC) ?? settings.bundlesTenths,
+        taxBp: parsePercent(tax, 'Tax', undefined, DEC) ?? 0, validDays: Number(valid.trim()), currency, businessName: business, businessContact: contact,
       }));
       hapticSuccess();
       await refresh();

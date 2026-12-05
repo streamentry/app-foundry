@@ -1,13 +1,14 @@
 import { useMemo, useState } from 'react';
-import { solveOhm, type OhmInput } from '../src/domain/index.ts';
+import { deviceDecimalSeparator, solveOhm, type OhmInput } from '../src/domain/index.ts';
 import { Body, Field, Screen } from '../src/ui/components';
 import { ResultPanel, SavedNotice, SaveButton } from '../src/ui/ResultPanel';
 
+const DECIMAL_SEP = deviceDecimalSeparator();
 const EMPTY: OhmInput = { v: '', i: '', r: '', p: '' };
 
 export default function OhmScreen() {
   const [form, setForm] = useState<OhmInput>(EMPTY);
-  const result = useMemo(() => solveOhm(form), [form]);
+  const result = useMemo(() => solveOhm(form, DECIMAL_SEP), [form]);
   const errors = result.status === 'invalid' ? result.fieldErrors : {};
   const set = (key: keyof OhmInput) => (value: string) => setForm((f) => ({ ...f, [key]: value }));
   return (

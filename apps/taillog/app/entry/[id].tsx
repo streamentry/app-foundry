@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { Alert, StyleSheet, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { deleteEntry } from '../../src/data/repository';
-import { formatTenths } from '../../src/domain';
 import { useRecords } from '../../src/state/AppState';
 import { Banner, Body, Button, Missing, PageHeader, Screen } from '../../src/ui/components';
 import { space, tabular, useTailTheme } from '../../src/ui/theme';
+import { displayTenths } from '../../src/ui/numbers';
 
 function Line({ label, value }: { label: string; value: string }) {
   const { p } = useTailTheme();
@@ -52,7 +52,7 @@ export default function EntryScreen() {
     <Screen>
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
       <PageHeader reference={`${tail} · ${entry.date}`} title={entry.description} />
-      <Line label="Tach" value={`${formatTenths(entry.tachTenths)} hr`} />
+      <Line label="Tach" value={`${displayTenths(entry.tachTenths)} hr`} />
       <Line label="Performed by" value={entry.performedBy} />
       <Line label="Certificate number" value={entry.certNumber} />
       <Line label="Items satisfied" value={names.join(', ')} />

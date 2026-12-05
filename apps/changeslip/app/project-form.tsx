@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Alert } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { deleteProject, saveProject } from '../src/data/repository';
-import { formatMinor, makeProject, newId, parseMoney, type Project } from '../src/domain/index.ts';
+import { deviceDecimalSeparator, formatMinorForEdit, localizeNumberText, makeProject, newId, parseMoney, type Project } from '../src/domain/index.ts';
 import { useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, Field, Screen } from '../src/ui/components';
 import { hapticSuccess } from '../src/ui/haptics';
@@ -20,7 +20,7 @@ function ProjectFields({ form, set, locked, isNew }: { form: Form; set: (patch: 
         value={form.original}
         onChangeText={(original) => set({ original })}
         keyboardType="decimal-pad"
-        placeholder="e.g. 250,000.00"
+        placeholder={localizeNumberText('e.g. 250,000.00', SEP)}
         help="The contract sum before any change orders, with up to 2 decimals."
         maxLength={16}
       />
@@ -60,10 +60,12 @@ function confirmDelete(id: string, name: string, coCount: number, refresh: () =>
   );
 }
 
+const SEP = deviceDecimalSeparator();
+
 function initialForm(p: Project | undefined): Form {
   return {
     name: p?.name ?? '', client: p?.client ?? '', address: p?.address ?? '', currency: p?.currency ?? 'USD',
-    original: p ? formatMinor(p.originalMinor).replace(/,/g, '') : '', notes: p?.notes ?? '',
+    original: p ? formatMinorForEdit(p.originalMinor, SEP) : '', notes: p?.notes ?? '',
   };
 }
 
@@ -81,7 +83,7 @@ export default function ProjectForm() {
     setError(null);
     try {
       setSaving(true);
-      const originalMinor = parseMoney(form.original);
+      const originalMinor = parseMoney(form.original, SEP);
       if (originalMinor === null) throw new RangeError('Enter the original contract amount');
       const project = makeProject({
         id: existing?.id ?? newId('prj'), name: form.name, client: form.client, address: form.address,

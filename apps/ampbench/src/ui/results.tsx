@@ -1,8 +1,13 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { VERDICT_TEXT, type Calculation, type OutputLine, type Verdict } from '../domain/index.ts';
+import {
+  deviceDecimalSeparator, localizeDecimals, VERDICT_TEXT, type Calculation, type OutputLine, type Verdict,
+} from '../domain/index.ts';
 import { SectionLabel } from './components';
 import { fonts, smallCaps, space, tabular, useBenchTheme, useRuleHeight } from './theme';
+
+const SEP = deviceDecimalSeparator();
+const local = (text: string): string => localizeDecimals(text, SEP);
 
 /** One result: label, the figure at 3 significant figures, and the exact value on tap. */
 export function ResultBlock({ output }: { output: OutputLine }) {
@@ -12,17 +17,17 @@ export function ResultBlock({ output }: { output: OutputLine }) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${output.label}: ${output.shown}${unit}`}
+      accessibilityLabel={`${output.label}: ${local(output.shown)}${unit}`}
       accessibilityHint={exact ? 'Hides the unrounded value' : 'Shows the unrounded value'}
       onPress={() => setExact((v) => !v)}
       style={[styles.result, { backgroundColor: p.panel, borderColor: p.rule }]}
     >
       <Text style={[styles.resultLabel, { color: p.muted }]}>{output.label}</Text>
       <Text style={[output.primary ? styles.heroValue : styles.value, tabular, { color: p.ink }]}>
-        {output.shown}
+        {local(output.shown)}
         <Text style={[styles.unitText, smallCaps, { color: p.muted }]}>{unit}</Text>
       </Text>
-      {exact ? <Text style={[styles.exact, { color: p.muted }]}>{`Exact: ${output.exact}${unit}`}</Text> : null}
+      {exact ? <Text style={[styles.exact, { color: p.muted }]}>{`Exact: ${local(output.exact)}${unit}`}</Text> : null}
     </Pressable>
   );
 }
@@ -47,7 +52,7 @@ export function WorkingPaper({ lines }: { lines: readonly string[] }) {
     <View style={[styles.paper, { backgroundColor: p.well, borderColor: p.rule }]}>
       {lines.map((line, i) => (
         <View key={`${i}-${line}`} style={[styles.ruled, { minHeight: ruleHeight, borderBottomColor: p.rule }]}>
-          <Text style={[styles.line, { color: i % 3 === 2 ? p.ink : p.muted, lineHeight: ruleHeight - 2 }]}>{line}</Text>
+          <Text style={[styles.line, { color: i % 3 === 2 ? p.ink : p.muted, lineHeight: ruleHeight - 2 }]}>{local(line)}</Text>
         </View>
       ))}
     </View>

@@ -1,7 +1,7 @@
 import { addDays } from './dates.ts';
 import { lineFormula } from './estimate.ts';
 import { UNIT_NAMES, type Settings } from './model.ts';
-import { pitchLabel, slopeFactor, slopedAreaCs } from './roof.ts';
+import { formatFactor, pitchLabel, slopedAreaCs } from './roof.ts';
 import type { JobSummary } from './summary.ts';
 import { formatCenti, formatLength, formatMoney, formatPercent, formatRun } from './units.ts';
 
@@ -37,7 +37,7 @@ function measurements(s: JobSummary, locale?: string): string {
   const planes = s.planes.length
     ? s.planes.map((p) => row([
       escapeHtml(p.name), `${escapeHtml(formatLength(p.lengthT, job.units, locale))} × ${escapeHtml(formatLength(p.widthT, job.units, locale))}`,
-      escapeHtml(pitchLabel(p.rise)), slopeFactor(p.rise).toFixed(4), `${formatCenti(slopedAreaCs(p), locale)} sq ft`,
+      escapeHtml(pitchLabel(p.rise)), formatFactor(p.rise, locale), `${formatCenti(slopedAreaCs(p), locale)} sq ft`,
     ], 3)).join('')
     : row(['No roof planes entered', '', '', '', ''], 3);
   const facts: readonly (readonly [string, string])[] = [

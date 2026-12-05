@@ -1,5 +1,6 @@
 export * from './backup.ts';
 export * from './csv.ts';
+export * from './decimalInput.ts';
 export * from './dates.ts';
 export * from './ledger.ts';
 export * from './money.ts';

@@ -1,12 +1,13 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 import {
-  dueFormulas, dueLines, dueWhen, formatTenths, sortLog, STARTER_CAPTION, STATUS_WORD, unsetText,
+  dueFormulas, dueLines, dueWhen, sortLog, STARTER_CAPTION, STATUS_WORD, unsetText,
 } from '../../src/domain';
 import { useRecords } from '../../src/state/AppState';
 import { Body, Button, HeaderLink, Missing, PageHeader, Screen, SectionLabel, StatusTag } from '../../src/ui/components';
 import { LogHeader, LogRow } from '../../src/ui/LogRow';
 import { radius, space, statusColor, tabular, useTailTheme } from '../../src/ui/theme';
+import { displayTenths } from '../../src/ui/numbers';
 
 function Fact({ label, value }: { label: string; value: string }) {
   const { p } = useTailTheme();
@@ -30,7 +31,7 @@ export default function ItemScreen() {
   const lines = dueLines(due);
   const history = sortLog(entries.filter((e) => e.itemIds.includes(item.id)));
   const interval = [
-    item.intervalTenths !== null ? `${formatTenths(item.intervalTenths)} hr` : '',
+    item.intervalTenths !== null ? `${displayTenths(item.intervalTenths)} hr` : '',
     item.intervalMonths !== null ? `${item.intervalMonths} mo${item.endOfMonth ? ', end of month' : ''}` : '',
   ].filter(Boolean).join(' / ');
 
@@ -66,7 +67,7 @@ export default function ItemScreen() {
       <View style={styles.facts}>
         <Fact label="Interval" value={interval || 'Not set'} />
         <Fact label="Last done" value={item.lastDoneDate ?? 'Not set'} />
-        <Fact label="Tach at last done" value={item.lastDoneTenths === null ? 'Not set' : `${formatTenths(item.lastDoneTenths)} hr`} />
+        <Fact label="Tach at last done" value={item.lastDoneTenths === null ? 'Not set' : `${displayTenths(item.lastDoneTenths)} hr`} />
       </View>
 
       <SectionLabel right={<Text style={[styles.count, tabular, { color: p.muted }]}>{history.length === 1 ? '1 entry' : `${history.length} entries`}</Text>}>

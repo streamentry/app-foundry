@@ -8,6 +8,8 @@ import { UNIT_LABELS, UNIT_SYSTEMS, bundlesBox, formatPercent, parseBundlesPerSq
 import { useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, Choice, DateField, Field, Screen, SectionLabel } from '../src/ui/components';
 import { hapticSuccess } from '../src/ui/haptics';
+import { deviceDecimalSeparator } from '../src/domain/decimalInput';
+const DEC = deviceDecimalSeparator();
 
 function toInt(text: string, label: string): number {
   if (!/^\d{1,3}$/.test(text.trim())) throw new RangeError(`${label}: enter a whole number of days`);
@@ -23,9 +25,9 @@ export default function JobForm() {
   const [address, setAddress] = useState(existing?.address ?? '');
   const [date, setDate] = useState(existing?.date ?? dateKey(new Date()));
   const [units, setUnits] = useState<UnitSystem>(existing?.units ?? settings.units);
-  const [waste, setWaste] = useState(percentBox(existing?.wasteBp ?? settings.wasteBp));
-  const [bundles, setBundles] = useState(bundlesBox(existing?.bundlesTenths ?? settings.bundlesTenths));
-  const [tax, setTax] = useState(percentBox(existing?.taxBp ?? settings.taxBp));
+  const [waste, setWaste] = useState(percentBox(existing?.wasteBp ?? settings.wasteBp, DEC));
+  const [bundles, setBundles] = useState(bundlesBox(existing?.bundlesTenths ?? settings.bundlesTenths, DEC));
+  const [tax, setTax] = useState(percentBox(existing?.taxBp ?? settings.taxBp, DEC));
   const [valid, setValid] = useState(String(existing?.validDays ?? settings.validDays));
   const [notes, setNotes] = useState(existing?.notes ?? '');
   const [error, setError] = useState<string | null>(null);
@@ -37,9 +39,9 @@ export default function JobForm() {
       setSaving(true);
       const job: Job = makeJob({
         id: existing?.id ?? newId('job'), client, address, date, units,
-        wasteBp: parsePercent(waste, 'Waste', 5000) ?? settings.wasteBp,
-        bundlesTenths: parseBundlesPerSquare(bundles) ?? settings.bundlesTenths,
-        taxBp: parsePercent(tax, 'Tax') ?? 0,
+        wasteBp: parsePercent(waste, 'Waste', 5000, DEC) ?? settings.wasteBp,
+        bundlesTenths: parseBundlesPerSquare(bundles, DEC) ?? settings.bundlesTenths,
+        taxBp: parsePercent(tax, 'Tax', undefined, DEC) ?? 0,
         validDays: toInt(valid, 'Validity'),
         notes,
         eavesT: existing?.eavesT ?? 0, rakesT: existing?.rakesT ?? 0, ridgesT: existing?.ridgesT ?? 0,

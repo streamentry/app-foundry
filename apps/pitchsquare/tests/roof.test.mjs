@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { makeJob, makePlane, makePriceItem, makeLine, makeSettings, DEFAULT_SETTINGS, STARTER_ITEMS, nextPosition, sortByPosition, newId } from '../src/domain/model.ts';
 import {
-  bundleCount, footprintAreaCs, linearTotals, pitchLabel, planeFormula, roofTotals, slopeFactor, slopedAreaCs,
+  bundleCount, footprintAreaCs, formatFactor, linearTotals, pitchLabel, planeFormula, roofTotals, slopeFactor, slopedAreaCs,
   squaresWithWasteCenti, totalsFormulas,
 } from '../src/domain/roof.ts';
 import { summarizeJob, summarizeJobs } from '../src/domain/summary.ts';
@@ -60,6 +60,13 @@ test('linear totals add eaves + rakes and ridges + hips', () => {
   assert.equal(l.eavesRakesT, 9600);
   assert.equal(l.ridgeCapT, 3600);
   assert.equal(l.valleysT, 600);
+});
+
+test('slope factor text follows the locale decimal separator', () => {
+  assert.equal(formatFactor(6, 'en-US'), '1.1180');
+  assert.equal(formatFactor(6, 'de-DE'), '1,1180');
+  assert.equal(formatFactor(0, 'de-DE'), '1,0000');
+  assert.match(planeFormula(planes[0], 'imperial', 'de-DE'), /× 1,1180 = /);
 });
 
 test('audit text shows the formula with substituted values', () => {
