@@ -5,7 +5,7 @@ Record only what was actually run. Screenshots go in `qa/`.
 ## Automated (run before every build)
 
 - `npm test -w @foundry/ampbench`: number parsing and rounding, Ohm's law (all six pairs), AWG size parsing,
-  circular mils (12 AWG about 6530, 2 AWG about 66,360), voltage drop (100 A, 200 ft, #2 Cu, 240 V = about 7.78 V,
+  circular mils (12 AWG about 6530, 2 AWG about 66,360), voltage drop (100 A, 200 ft, #2 Cu, 240 V = about 7.77 V,
   3.24 %), limit verdicts, sheets, text and CSV export, backup validation, palette contrast.
 - `npm run typecheck -w @foundry/ampbench`, ESLint on `apps/ampbench`.
 

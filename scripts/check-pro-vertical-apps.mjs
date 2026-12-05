@@ -54,7 +54,7 @@ for (const id of targets) {
   for (const icon of [expo.icon, expo.android.adaptiveIcon.foregroundImage]) {
     assert.ok(exists(`${dir}/${icon.replace('./', '')}`), `${id}: ${icon} exists`);
   }
-  for (const doc of ['DESIGN.md', 'README.md', 'QA.md', 'STORE-LISTING-DRAFT.md', 'store.config.js', 'eas.json']) {
+  for (const doc of ['DESIGN.md', 'README.md', 'QA.md', 'QA-checklist.md', 'STORE-LISTING-DRAFT.md', 'store.config.js', 'eas.json']) {
     assert.ok(exists(`${dir}/${doc}`), `${id}: ${doc}`);
   }
   assert.match(read(`${dir}/DESIGN.md`), /## Performance budgets[\s\S]*```json/, `${id}: DESIGN.md performance budgets`);
