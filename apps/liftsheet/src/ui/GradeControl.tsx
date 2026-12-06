@@ -82,10 +82,10 @@ export function GradeControl({ value, onChange, label }: { value: Grade; onChang
 }
 
 const styles = StyleSheet.create({
-  track: { flexDirection: 'row', width: 3 * 62, borderRadius: 10, padding: 2, minHeight: PILL_HEIGHT + 4 },
+  track: { flexDirection: 'row', width: 3 * 68, borderRadius: 10, padding: 2, minHeight: PILL_HEIGHT + 4 },
   indicator: { position: 'absolute', top: 2, bottom: 2, start: 2, borderRadius: 8 },
   pill: { flex: 1, minHeight: Math.max(PILL_HEIGHT, MIN_TARGET), alignItems: 'center', justifyContent: 'center', gap: 1 },
-  word: { ...STATE_WORD, letterSpacing: 0.6 },
+  word: { ...STATE_WORD, letterSpacing: 0.3 },
   list: { gap: space.s, alignSelf: 'stretch' },
   rowPill: { minHeight: PILL_HEIGHT, borderRadius: 10, flexDirection: 'row', alignItems: 'center', gap: space.m, paddingHorizontal: space.m },
 });
