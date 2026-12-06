@@ -1,0 +1,57 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="SweepProof — Cleaning Visit Log"
+  description="A free, offline visit log for small commercial cleaning businesses: site checklists, timed visits and a monthly report."
+  path="/sweepproof/"
+>
+  <article class="page-width document-page product-page">
+    <p class="eyebrow">Tini Apps product</p>
+    <h1>SweepProof</h1>
+    <p class="page-intro">
+      A visit log for small commercial cleaning businesses. Each site says which days it should
+      be cleaned, you log each visit against a checklist, and you share a monthly report with the
+      property manager. It works on your phone with no account.
+    </p>
+
+    <div class="product-facts">
+      <section>
+        <h2>Expected versus done</h2>
+        <p>Today shows each site as expected, in progress, done, done with issues or missed, with a ring for sites done out of sites expected.</p>
+      </section>
+      <section>
+        <h2>Log a visit in minutes</h2>
+        <p>A timer starts when you start. Mark each task done, skipped with a reason, or an issue with a note, then finish the visit.</p>
+      </section>
+      <section>
+        <h2>Records that stay as written</h2>
+        <p>A finished visit is not edited. A correction is a dated addendum. Missed days are worked out from the schedule and shown, not hidden.</p>
+      </section>
+    </div>
+
+    <section class="prose-block">
+      <h2>Free</h2>
+      <p>
+        SweepProof is free, with no account, subscription or in-app purchase. Reports can be shared
+        as a PDF, a text message summary or an email summary, and records can be exported as CSV or
+        backed up to a file you choose.
+      </p>
+      <h2>What it does not do</h2>
+      <p>
+        SweepProof is a record keeper. It stores what you enter and the times your phone records.
+        It does not verify that cleaning took place, track your location or give health, safety or
+        compliance advice. It does not sync between devices. Photos, location check-ins and NFC
+        check-ins are not part of this version.
+      </p>
+    </section>
+
+    <div class="page-links">
+      <a class="button button-primary" href="/sweepproof/privacy/">Privacy and data</a>
+      <a class="text-link" href="/sweepproof/support/">Get help</a>
+    </div>
+  </article>
+</SiteLayout>
