@@ -234,9 +234,16 @@ async function plan(app) {
   const { ascAppId, version, build } = appConfig(app);
   const versions = (await asc('GET', `/v1/apps/${ascAppId}/appStoreVersions?filter[platform]=IOS`))
     .data;
-  const ver = versions.find(
-    (v) => OPEN_STATES.has(v.attributes.appStoreState) && v.attributes.versionString === version,
-  );
+  const open = versions.filter((v) => OPEN_STATES.has(v.attributes.appStoreState));
+  // A first version that App Store Connect created as "1.0" while the build says "1.0.0": when it is the only
+  // open version and still a draft, --submit renames it to the build's version instead of skipping the app.
+  const draft =
+    open.length === 1 && open[0].attributes.appStoreState === 'PREPARE_FOR_SUBMISSION'
+      ? open[0]
+      : undefined;
+  const ver = open.find((v) => v.attributes.versionString === version) ?? draft;
+  const rename =
+    ver && ver.attributes.versionString !== version ? ver.attributes.versionString : '';
   if (!ver) {
     const states = versions
       .map((v) => `${v.attributes.versionString}:${v.attributes.appStoreState}`)
@@ -252,10 +259,25 @@ async function plan(app) {
   }
   const age = await ageDeclaration(ascAppId);
   const todo = await declarations(ascAppId);
-  return { ok: true, ascAppId, version, build, versionId: ver.id, buildId: valid.id, age, todo };
+  return {
+    ok: true,
+    ascAppId,
+    version,
+    build,
+    rename,
+    versionId: ver.id,
+    buildId: valid.id,
+    age,
+    todo,
+  };
 }
 
 async function submit(p) {
+  if (p.rename) {
+    await asc('PATCH', `/v1/appStoreVersions/${p.versionId}`, {
+      data: { type: 'appStoreVersions', id: p.versionId, attributes: { versionString: p.version } },
+    });
+  }
   await setDeclarations(p.ascAppId, p.todo);
   await setAgeRating(p.age);
   await asc('PATCH', `/v1/appStoreVersions/${p.versionId}`, {
@@ -319,6 +341,7 @@ async function main(argv) {
         continue;
       }
       const sets = [
+        ...(p.rename ? [`version ${p.rename} -> ${p.version}`] : []),
         ...p.todo,
         ...(p.age.missing.length
           ? [`${p.age.missing.length} age-rating answers (NONE/false)`]

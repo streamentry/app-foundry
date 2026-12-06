@@ -126,7 +126,9 @@ node scripts/store/asc-submit-review.mjs --submit <app> [<app> ...]   # sets wha
 
 For each app the script reads the ASC id from `apps/<app>/eas.json`, and the version and build number from
 `apps/<app>/app.json`. It refuses (`SKIP`) when there is no open version with that version string, or no build with
-exactly that number in processing state `VALID`. Otherwise the dry run prints what `--submit` would do, for example:
+exactly that number in processing state `VALID`. One exception: when the only open version is a draft
+(`PREPARE_FOR_SUBMISSION`) with another string, such as the `1.0` that App Store Connect creates with the record,
+`--submit` renames it to `expo.version` first. Otherwise the dry run prints what `--submit` would do, for example:
 
 ```
 cabquote: DRY RUN would set content rights, free price, availability, 26 age-rating answers (NONE/false), then attach 1.0.0 (2) and submit for review
@@ -136,6 +138,7 @@ With `--submit`, in this order and each only when it is still unset:
 
 | Step           | Value set                                                | Why the script sets it                             |
 | -------------- | -------------------------------------------------------- | -------------------------------------------------- |
+| Version string | `expo.version` (for example `1.0` becomes `1.0.0`)       | ASC creates the first version as `1.0`.            |
 | Content rights | `DOES_NOT_USE_THIRD_PARTY_CONTENT`                       | Required; Foundry apps ship only original content. |
 | Price          | Free (USA base, price point 0)                           | New apps launch free (`AGENTS.md`, monetization).  |
 | Availability   | Every territory except China (`CHN`), new territories on | China needs an ICP filing first.                   |
@@ -163,7 +166,7 @@ printed in full:
 | `APP_DATA_USAGES_REQUIRED`                          | Publish App Privacy answers (4.2).                                  |
 | `contentRightsDeclaration` / `APP_PRICING_REQUIRED` | Should be set by the script; rerun and check its output.            |
 | `SKIP … not VALID yet`                              | Apple is still processing the build; wait and rerun.                |
-| `SKIP no open … version`                            | Create the version in App Store Connect or fix `expo.version`.      |
+| `SKIP no open … version`                            | Several open versions or none: fix them in App Store Connect.       |
 
 ## 5. After submission
 
