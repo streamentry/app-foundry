@@ -1,3 +1,5 @@
+key-backups
+keys-backup
 # ─── Secrets and credentials (never commit) ─────────────────────────────────
 # Environment files. Only the documented example template is tracked.
 .env

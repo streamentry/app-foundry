@@ -6,16 +6,23 @@
 set -u
 root=${0:A:h:h:h}
 if (( $# == 0 )); then echo "usage: $0 <app-id> [app-id ...]" >&2; exit 2; fi
-for v in ASC_REVIEW_FIRST_NAME ASC_REVIEW_LAST_NAME ASC_REVIEW_PHONE; do
-  if [[ -z "${(P)v:-}" ]]; then echo "$v is not set" >&2; exit 2; fi
+# Ask for any review contact value that is missing (or a phone in the wrong format) when run in a terminal.
+prompts=(ASC_REVIEW_FIRST_NAME "Review contact first name: " ASC_REVIEW_LAST_NAME "Review contact last name: "
+  ASC_REVIEW_PHONE "Review contact phone (+ country code, digits only, e.g. +84901234567): ")
+for v q in "${prompts[@]}"; do
+  while [[ -z "${(P)v:-}" || ( $v == ASC_REVIEW_PHONE && ! "${(P)v}" =~ '^\+[0-9]{8,15}$' ) ]]; do
+    if [[ ! -t 0 ]]; then echo "$v is missing or invalid (phone: + then digits only)" >&2; exit 2; fi
+    [[ -n "${(P)v:-}" ]] && echo "Phone must be + then digits only, no spaces or dashes." >&2
+    read -r "?$q" val; typeset -gx $v="${val//[[:space:]-]/}"
+    [[ $v != ASC_REVIEW_PHONE ]] && typeset -gx $v="$val"
+  done
 done
-if [[ ! "$ASC_REVIEW_PHONE" =~ '^\+[0-9]{8,15}$' ]]; then
-  echo "ASC_REVIEW_PHONE must be + then the country code and number, digits only (e.g. +84901234567)" >&2; exit 2
-fi
+# eas-cli is not a repo dependency, so `npx --no-install eas` cannot resolve it: use the eas on PATH.
+if ! command -v eas >/dev/null; then echo "eas not found on PATH (npm install -g eas-cli)" >&2; exit 2; fi
 failed=()
 for app in "$@"; do
   echo "== $app"
-  if ! (cd "$root/apps/$app" && npx --no-install eas metadata:push --profile production); then failed+=("$app"); fi
+  if ! (cd "$root/apps/$app" && eas metadata:push --profile production); then failed+=("$app"); fi
 done
 if (( ${#failed} )); then echo "FAILED: ${failed[*]}" >&2; exit 1; fi
 echo "Listings pushed: $*"
