@@ -13,7 +13,7 @@ Ten independent Expo app packages coexist under apps/*. The earlier Shift Calend
 
 ## Privacy, safety and constraints
 
-Each app's OS sandbox and bundle ID are separate; no backend or account. Data cannot automatically follow users to other devices, and recordkeeping-sensitive apps require a documented recovery and privacy policy before publication. Medical, pet and elderly apps make no diagnostic or clinical claims; do not market local reminders as guaranteed safety alarms. No production signing, payment or GPS configured.
+Each app's OS sandbox and bundle ID are separate; no account, and no backend by default. A feature that cannot run on the device (such as AI inference) uses a Cloudflare Worker under [ADR 0003](docs/adrs/0003-cloudflare-workers-backend-and-ai-inference.md). Data cannot automatically follow users to other devices, and recordkeeping-sensitive apps require a documented recovery and privacy policy before publication. Medical, pet and elderly apps make no diagnostic or clinical claims; do not market local reminders as guaranteed safety alarms. No production signing, payment or GPS configured.
 
 Only create more shared abstraction when repeated real product needs justify it. See docs/PORTFOLIO.md and docs/RELEASE.md.
 
