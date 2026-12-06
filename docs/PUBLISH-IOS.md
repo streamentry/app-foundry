@@ -74,31 +74,88 @@ The phone must be `+`, the country code and the number, digits only. ASC rejects
 store review details". The script checks the format before it calls EAS.
 
 **Age rating:** `eas metadata:push` prints "Skipped age rating update, no advisory configured" because eas-cli
-27.11 cannot send the newer required answers. `asc-submit-review.mjs --submit` sets it instead (step 4): every content
+27.11 cannot send the newer required answers. `asc-submit-review.mjs --submit` sets it instead (step 4.3): every content
 item `NONE` and every capability `false`, which rates the app 4+. That fits an offline record keeper. An app with web
 access, chat, user content, ads or health topics needs its own answers set in App Store Connect before submitting.
 
 ## 4. Submit for App Review (ASC API)
 
-Only after the human authorization named above. With `--submit` the script first sets the age rating (step 3), then
-attaches the build whose number matches
-`expo.ios.buildNumber` and whose processing state is `VALID` to the open version that matches `expo.version`, then
-creates and submits a review submission.
+Only after the human authorization named above: a person names the apps and exact builds ("submit CabQuote,
+LiftSheet and BidWalk 1.0.0 (2)"). Approval of an earlier build does not carry over.
 
-Credentials: an ASC API key with the App Manager role, from the environment only. Create one in App Store Connect
-under Users and Access → Integrations → App Store Connect API, and download the `.p8` file (Apple allows one download).
-Keep it outside the repository, for example in `~/.appstoreconnect/private_keys/AuthKey_<KEYID>.p8`; the Key ID is the
-part of the file name after `AuthKey_`, and the Issuer ID is shown at the top of the keys page. One team key covers
-every app in that team.
+### 4.1 Credentials
+
+The script needs an ASC API key with the App Manager role, from the environment only. Create one in App Store Connect
+under Users and Access → Integrations → App Store Connect API and download the `.p8` file (Apple allows one download).
+The Key ID is the part of the file name after `AuthKey_`; the Issuer ID is shown at the top of the keys page. One team
+key covers every app in that team.
+
+Keep the key outside git. The repository ignores `key-backups/`, so a local copy can live there with a `README.md`
+that records the Key ID and Issuer ID (folder mode `700`, files `600`). Load it from the repository root:
 
 ```bash
-export ASC_KEY_ID=... ASC_ISSUER_ID=... ASC_KEY_PATH=/path/outside/the/repo/AuthKey_XXXX.p8
-node scripts/store/asc-submit-review.mjs <app> [<app> ...]            # dry run: checks, changes nothing
-node scripts/store/asc-submit-review.mjs --submit <app> [<app> ...]   # submits for review
+export ASC_KEY_ID=<KEYID> ASC_KEY_PATH=$PWD/key-backups/AuthKey_<KEYID>.p8
+export ASC_ISSUER_ID=$(sed -nE 's/.*Issuer ID:[[:space:]]*([0-9a-f-]{36}).*/\1/p' key-backups/README.md | head -1)
 ```
 
-A dry run reports `SKIP` when the build is still processing or no open version exists. Run it again after Apple
-finishes processing. Never commit the `.p8` file or paste key values into issues, logs or chat.
+Never commit the `.p8` file or paste key values into issues, logs or chat. Do not export placeholder text: the script
+then fails reading the key file. Node must reach `api.appstoreconnect.apple.com`; inside an agent sandbox that blocks
+it, every app reports `FAIL fetch failed`.
+
+### 4.2 One-time App Privacy answers (manual)
+
+Apple has no public API for App Privacy. Before the first submission of each app, open App Store Connect → the app →
+App Privacy, answer the data-collection questions truthfully and press **Publish**. For a Foundry app that keeps
+everything on the device with no analytics, account or network calls, the answer is **Data Not Collected**. Without
+it, submission fails with `STATE_ERROR.APP_DATA_USAGES_REQUIRED`.
+
+### 4.3 Dry run, then submit
+
+```bash
+node scripts/store/asc-submit-review.mjs <app> [<app> ...]            # dry run: reads only, changes nothing
+node scripts/store/asc-submit-review.mjs --submit <app> [<app> ...]   # sets what is missing, then submits
+```
+
+For each app the script reads the ASC id from `apps/<app>/eas.json`, and the version and build number from
+`apps/<app>/app.json`. It refuses (`SKIP`) when there is no open version with that version string, or no build with
+exactly that number in processing state `VALID`. Otherwise the dry run prints what `--submit` would do, for example:
+
+```
+cabquote: DRY RUN would set content rights, free price, availability, 26 age-rating answers (NONE/false), then attach 1.0.0 (2) and submit for review
+```
+
+With `--submit`, in this order and each only when it is still unset:
+
+| Step           | Value set                                                | Why the script sets it                             |
+| -------------- | -------------------------------------------------------- | -------------------------------------------------- |
+| Content rights | `DOES_NOT_USE_THIRD_PARTY_CONTENT`                       | Required; Foundry apps ship only original content. |
+| Price          | Free (USA base, price point 0)                           | New apps launch free (`AGENTS.md`, monetization).  |
+| Availability   | Every territory except China (`CHN`), new territories on | China needs an ICP filing first.                   |
+| Age rating     | Every content item `NONE`, every capability `false` (4+) | `eas metadata:push` cannot send the newer answers. |
+
+Then it attaches the build to the version, reuses an open (`READY_FOR_REVIEW`) review submission or creates one, adds
+the version to it and submits. Success prints `submitted 1.0.0 (2), state WAITING_FOR_REVIEW`.
+
+An app that differs from these defaults (paid, web access, chat, user content, ads, health topics, third-party
+content, a narrower territory list) must have those settings made in App Store Connect first. The script never
+overwrites a value that is already set, except age-rating answers that are not yet `NONE`/`false`: do not run it on
+such an app.
+
+### 4.4 Errors and retries
+
+A failed run leaves whatever it already set (declarations, age rating, build attachment, an empty review
+submission). Running it again is safe: it skips what is set and reuses the open submission. Apple's reasons are
+printed in full:
+
+| Message                                             | Fix                                                                 |
+| --------------------------------------------------- | ------------------------------------------------------------------- |
+| `ASC_KEY_ID is not set`                             | Export the three key variables in the same shell (4.1).             |
+| `fetch failed`                                      | No network to Apple from this process (sandbox or offline).         |
+| `401`                                               | Wrong Key ID or Issuer ID, revoked key, or a key from another team. |
+| `APP_DATA_USAGES_REQUIRED`                          | Publish App Privacy answers (4.2).                                  |
+| `contentRightsDeclaration` / `APP_PRICING_REQUIRED` | Should be set by the script; rerun and check its output.            |
+| `SKIP … not VALID yet`                              | Apple is still processing the build; wait and rerun.                |
+| `SKIP no open … version`                            | Create the version in App Store Connect or fix `expo.version`.      |
 
 ## 5. After submission
 
