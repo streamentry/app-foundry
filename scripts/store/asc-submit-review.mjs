@@ -10,6 +10,7 @@
 //
 // Credentials come from the environment, never the repo: ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY_PATH (the .p8 file
 // of an App Store Connect API key with the App Manager role). See docs/PUBLISH-IOS.md.
+// With --submit it first sets the age rating (all NONE/false, 4+), which eas metadata:push cannot send.
 // Adapted from game-foundry tools/store_catalog/asc_submit.py. No dependencies: the ES256 JWT uses node:crypto.
 import { createPrivateKey, sign } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -49,6 +50,34 @@ async function asc(method, path, body) {
 
 const rel = (type, id) => ({ data: { type, id } });
 
+// Age rating for an offline record keeper: every content item NONE and every capability false (4+). These match
+// ADVISORY_NONE in scripts/apple-store-metadata.cjs plus the newer answers eas-cli does not send. Only keys that
+// App Store Connect returns are written, so a renamed or retired question cannot break the PATCH.
+const AGE_ENUMS = ['alcoholTobaccoOrDrugUseOrReferences', 'contests', 'gamblingSimulated', 'gunsOrOtherWeapons',
+  'horrorOrFearThemes', 'matureOrSuggestiveThemes', 'medicalOrTreatmentInformation', 'profanityOrCrudeHumor',
+  'sexualContentGraphicAndNudity', 'sexualContentOrNudity', 'violenceCartoonOrFantasy', 'violenceRealistic',
+  'violenceRealisticProlongedGraphicOrSadistic'];
+const AGE_BOOLS = ['advertising', 'ageAssurance', 'gambling', 'healthOrWellnessTopics', 'lootBox', 'messagingAndChat',
+  'parentalControls', 'unrestrictedWebAccess', 'userGeneratedContent', 'datingAndRelationships', 'sharedLocation',
+  'socialMedia', 'socialMediaAgeRestricted'];
+
+async function ageDeclaration(ascAppId) {
+  const infos = (await asc('GET', `/v1/apps/${ascAppId}/appInfos`)).data;
+  const info = infos.find((i) => (i.attributes.state ?? i.attributes.appStoreState) !== 'READY_FOR_DISTRIBUTION') ?? infos[0];
+  if (!info) throw new Error('no appInfo record');
+  const age = (await asc('GET', `/v1/appInfos/${info.id}/ageRatingDeclaration`)).data;
+  const want = {};
+  for (const k of AGE_ENUMS) if (k in age.attributes) want[k] = 'NONE';
+  for (const k of AGE_BOOLS) if (k in age.attributes) want[k] = false;
+  const missing = Object.keys(want).filter((k) => age.attributes[k] !== want[k]);
+  return { id: age.id, want, missing };
+}
+
+async function setAgeRating(age) {
+  if (age.missing.length === 0) return;
+  await asc('PATCH', `/v1/ageRatingDeclarations/${age.id}`, { data: { type: 'ageRatingDeclarations', id: age.id, attributes: age.want } });
+}
+
 function appConfig(app) {
   const dir = join(ROOT, 'apps', app);
   const expo = JSON.parse(readFileSync(join(dir, 'app.json'), 'utf8')).expo;
@@ -72,10 +101,12 @@ async function plan(app) {
     const states = builds.map((b) => b.attributes.processingState).join(', ') || 'not uploaded';
     return { ok: false, msg: `build ${version} (${build}) not VALID yet (${states})` };
   }
-  return { ok: true, ascAppId, version, build, versionId: ver.id, buildId: valid.id };
+  const age = await ageDeclaration(ascAppId);
+  return { ok: true, ascAppId, version, build, versionId: ver.id, buildId: valid.id, age };
 }
 
 async function submit(p) {
+  await setAgeRating(p.age);
   await asc('PATCH', `/v1/appStoreVersions/${p.versionId}`, {
     data: { type: 'appStoreVersions', id: p.versionId, relationships: { build: rel('builds', p.buildId) } },
   });
@@ -108,7 +139,8 @@ async function main(argv) {
     try {
       const p = await plan(app);
       if (!p.ok) { console.log(`${app}: SKIP ${p.msg}`); failed += 1; continue; }
-      if (!go) { console.log(`${app}: DRY RUN would attach ${p.version} (${p.build}) and submit for review`); continue; }
+      const ageNote = p.age.missing.length ? `set ${p.age.missing.length} age-rating answers to NONE/false, ` : 'age rating already set, ';
+      if (!go) { console.log(`${app}: DRY RUN would ${ageNote}attach ${p.version} (${p.build}) and submit for review`); continue; }
       console.log(`${app}: submitted ${p.version} (${p.build}), state ${await submit(p)}`);
     } catch (err) {
       console.log(`${app}: FAIL ${err instanceof Error ? err.message : String(err)}`);

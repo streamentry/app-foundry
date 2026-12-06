@@ -73,17 +73,23 @@ scripts/store/push-listings.sh <app> [<app> ...]
 The phone must be `+`, the country code and the number, digits only. ASC rejects anything else with "Failed creating
 store review details". The script checks the format before it calls EAS.
 
-**Age rating:** `eas metadata:push` prints "Skipped age rating update, no advisory configured" because
-`appleMetadata()` does not set one. Set each new app's age rating once in App Store Connect (App Information → Age
-Rating) before the first submission. Review is blocked without it.
+**Age rating:** `eas metadata:push` prints "Skipped age rating update, no advisory configured" because eas-cli
+27.11 cannot send the newer required answers. `asc-submit-review.mjs --submit` sets it instead (step 4): every content
+item `NONE` and every capability `false`, which rates the app 4+. That fits an offline record keeper. An app with web
+access, chat, user content, ads or health topics needs its own answers set in App Store Connect before submitting.
 
 ## 4. Submit for App Review (ASC API)
 
-Only after the human authorization named above. The script attaches the build whose number matches
+Only after the human authorization named above. With `--submit` the script first sets the age rating (step 3), then
+attaches the build whose number matches
 `expo.ios.buildNumber` and whose processing state is `VALID` to the open version that matches `expo.version`, then
 creates and submits a review submission.
 
-Credentials: an ASC API key with the App Manager role, from the environment only:
+Credentials: an ASC API key with the App Manager role, from the environment only. Create one in App Store Connect
+under Users and Access → Integrations → App Store Connect API, and download the `.p8` file (Apple allows one download).
+Keep it outside the repository, for example in `~/.appstoreconnect/private_keys/AuthKey_<KEYID>.p8`; the Key ID is the
+part of the file name after `AuthKey_`, and the Issuer ID is shown at the top of the keys page. One team key covers
+every app in that team.
 
 ```bash
 export ASC_KEY_ID=... ASC_ISSUER_ID=... ASC_KEY_PATH=/path/outside/the/repo/AuthKey_XXXX.p8
