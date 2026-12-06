@@ -9,6 +9,7 @@ export default function RootLayout() {
     <AppStateProvider>
       <Stack
         screenOptions={{
+          statusBarStyle: dark ? 'light' : 'dark',
           headerShadowVisible: false,
           headerStyle: { backgroundColor: p.canvas },
           headerTintColor: p.accent,
