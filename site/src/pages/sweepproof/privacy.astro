@@ -1,0 +1,62 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="SweepProof privacy"
+  description="How SweepProof stores site, checklist and visit records."
+  path="/sweepproof/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Privacy · SweepProof</p>
+    <h1>Your visit records stay on your phone.</h1>
+    <p class="updated-line">Effective 6 December 2026</p>
+
+    {!supportEmail && (
+      <aside class="draft-notice" aria-label="Publication status">
+        <strong>Pre-release notice</strong>
+        <p>The privacy contact is not set yet. This page is not ready to serve as the store privacy policy.</p>
+      </aside>
+    )}
+
+    <div class="prose-block">
+      <h2>What the app stores</h2>
+      <p>
+        Your business name and contact; for each site, its name, address, a contact name, phone number
+        and email address that you enter, the days and time window it is expected, and its checklist;
+        and for each visit, the date, the start and end times your phone recorded, the cleaner name you
+        enter, each task result with any skip reason or issue note, visit notes and addenda. These are
+        kept in a local database on your device. SweepProof has no account, cloud sync, advertising,
+        analytics or tracking, makes no network requests of its own, and Tini Apps does not receive your
+        records. The app does not use your location or camera.
+      </p>
+
+      <h2>Free, with no purchases</h2>
+      <p>SweepProof is free. It has no subscription, in-app purchase or paywall.</p>
+
+      <h2>Calls, texts, email and sharing</h2>
+      <p>
+        When you tap call, text or email, the app opens your phone, messages or mail app with the number
+        or address already filled in. The message is sent only if you send it there. Reports, CSV files
+        and backups are created only when you ask and are passed to the system share sheet; the
+        destination you choose may keep its own copy.
+      </p>
+
+      <h2>Backup and deletion</h2>
+      <p>
+        Restoring a backup replaces your current records after you confirm. Settings → Delete all removes
+        every site and visit from the app after two confirmations. Deleting the app removes its data
+        unless your operating system keeps it in a device backup.
+      </p>
+
+      <h2>Children</h2>
+      <p>SweepProof is not directed to children and does not knowingly collect information from them.</p>
+
+      <h2>Contact</h2>
+      {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </div>
+  </article>
+</SiteLayout>

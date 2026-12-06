@@ -137,6 +137,8 @@ export const ICONS = {
   fridge: { ios: 'refrigerator', android: 'kitchen' },
   tree: { ios: 'tree', android: 'park' },
   stairs: { ios: 'stairs', android: 'stairs' },
+  // Cleaning (SweepProof)
+  broom: { ios: 'sparkles', android: 'cleaning_services' },
 } as const satisfies Record<string, PlatformSymbol>;
 
 export type IconName = keyof typeof ICONS;

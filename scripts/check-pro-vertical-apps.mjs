@@ -13,7 +13,7 @@ const exists = (path) => existsSync(join(rootDir, path));
 export const VERTICAL_APPS = [
   'flarecheck', 'coilnote', 'pitchsquare', 'drytrace', 'ampbench',
   'beadmark', 'taillog', 'changeslip', 'coldhold', 'hoistlog',
-  'cabquote', 'liftsheet', 'bidwalk',
+  'cabquote', 'liftsheet', 'bidwalk', 'paintbid', 'sweepproof',
   'careledger', 'unitminute', 'borderbook', 'labtrend', 'parentlog', 'iepbinder', 'sololedger',
 ];
 

@@ -1,0 +1,53 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="SweepProof support"
+  description="Answers about sites, visits, missed days, reports, export and backups in SweepProof."
+  path="/sweepproof/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Support · SweepProof</p>
+    <h1>Help with SweepProof</h1>
+
+    <div class="faq-list">
+      <section>
+        <h2>How does the app know a day was missed?</h2>
+        <p>Each site lists the weekdays it should be cleaned. A day counts as missed when it is over, the site was expected that day, and there is no visit that is not void. Today is never missed until the day ends. Days before the site was added are ignored.</p>
+      </section>
+      <section>
+        <h2>Why can I not edit a finished visit?</h2>
+        <p>A finished visit stays as recorded. To correct it, add an addendum, which is saved with the date and time. If a visit was logged by mistake, void it with a reason; it stays in history and is left out of counts.</p>
+      </section>
+      <section>
+        <h2>What does Unfinished mean?</h2>
+        <p>A visit that was started but not finished within 24 hours. Open it and choose Close visit to set the correct end time.</p>
+      </section>
+      <section>
+        <h2>Are times and reports verified?</h2>
+        <p>No. Times are as recorded by the phone, and reports are generated from your own records on this device. SweepProof does not check location or confirm that cleaning happened.</p>
+      </section>
+      <section>
+        <h2>How do I send a report?</h2>
+        <p>Open a site, choose Report, pick the period, then Share PDF. You can also text or email a short summary to the site contact if you entered their phone number or email address.</p>
+      </section>
+      <section>
+        <h2>How do I move to a new phone?</h2>
+        <p>Use Settings → Save backup, keep the file somewhere you trust, then Settings → Restore backup on the new phone. Restoring replaces the records already on that phone after you confirm.</p>
+      </section>
+      <section>
+        <h2>Can I add photos?</h2>
+        <p>Not in this version. Photos, location check-ins and NFC check-ins are not included.</p>
+      </section>
+    </div>
+
+    <section class="contact-block">
+      <h2>Need something else?</h2>
+      {supportEmail ? <p>Email <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </section>
+  </article>
+</SiteLayout>
