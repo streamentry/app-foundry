@@ -1,0 +1,59 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="IEPBinder privacy"
+  description="How IEPBinder stores a child's first name, meeting notes, incident notes and claim amounts on your device."
+  path="/iepbinder/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Privacy · IEPBinder</p>
+    <h1>Your child's binder stays on your phone.</h1>
+    <p class="updated-line">Effective 5 December 2026</p>
+
+    {!supportEmail && (
+      <aside class="draft-notice" aria-label="Publication status">
+        <strong>Pre-release notice</strong>
+        <p>The privacy contact is not set yet. This page is not ready to serve as the store privacy policy.</p>
+      </aside>
+    )}
+
+    <div class="prose-block">
+      <h2>What the app stores</h2>
+      <p>
+        A first name or initials for each child (the app asks for nothing more and has no field for a student ID, diagnosis
+        or insurance number); meetings with their date, type, the roles of the people who attended with optional names you
+        type, and your notes; action items with their text, owner role, due date, status and any reason you give for
+        dropping one; incidents with their date, time, what happened, where, who reported it, how you found out, your
+        follow-up note and status; therapy claims with the service date, the provider and service in your own words, the
+        amounts charged and reimbursed, the dates you paid, submitted and heard back, a follow-up date and any reason you
+        give for closing one; the currency you choose; and which child is shown. These are kept in a local database on
+        your device. IEPBinder makes no network requests and has no account, cloud sync, advertising, analytics or tracking,
+        and Tini Apps does not receive your records.
+      </p>
+
+      <h2>Purchases</h2>
+      <p>IEPBinder is free. It has no purchases. Claim amounts are figures you type in; the app never submits a claim or moves money.</p>
+
+      <h2>Sharing, export, backup and deletion</h2>
+      <p>
+        PDFs, CSV exports and backups are created only when you ask. Each is written to the app's temporary cache, handed to the
+        system share sheet, and deleted from the cache as soon as the share sheet closes; Settings → Delete all also clears any
+        left over. The destination you choose may keep its own copy. A backup is a plain JSON file that you control. Restoring a backup replaces your current
+        records after you confirm. Settings → Delete all removes everything from the app after two confirmations, and you can
+        delete a single child's binder from Settings → Children. Deleting the app removes its data unless your operating system
+        keeps it in a device backup.
+      </p>
+
+      <h2>Children</h2>
+      <p>IEPBinder is a tool for parents and guardians. It is not directed to children and does not knowingly collect information from them.</p>
+
+      <h2>Contact</h2>
+      {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </div>
+  </article>
+</SiteLayout>

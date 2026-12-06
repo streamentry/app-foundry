@@ -1,0 +1,57 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="ParentLog support"
+  description="Answers about handovers, lateness, expenses, revisions, reports and backups in ParentLog."
+  path="/parentlog/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Support · ParentLog</p>
+    <h1>Help with ParentLog</h1>
+
+    <div class="faq-list">
+      <section>
+        <h2>How is "late" worked out?</h2>
+        <p>Late minutes are the whole minutes between the scheduled time and the actual time, never below zero; seconds are ignored. A handover reads as late when that is more than the grace minutes you set in Settings. Grace is 0 until you set it, and each entry keeps the grace it was made with.</p>
+      </section>
+      <section>
+        <h2>How is an expense split?</h2>
+        <p>You enter the other parent's share as a percent for each expense (or save one in Settings to offer each time). Their share is the amount times that percent, rounded half up to the cent; your share is the rest. The app never assumes a split.</p>
+      </section>
+      <section>
+        <h2>What does the balance include?</h2>
+        <p>The shares owed to you minus the shares you owe, for expenses that are not settled, waived or withdrawn. Disputed expenses stay in the balance and are shown separately.</p>
+      </section>
+      <section>
+        <h2>Can I change or delete an entry?</h2>
+        <p>You can edit an entry. Each changed field is kept as a revision with what it was and what it became. You cannot delete a single entry; you can withdraw it with a reason, and it stays in the log marked withdrawn. Settings, Delete all removes everything after two confirmations.</p>
+      </section>
+      <section>
+        <h2>Is the log tamper-proof?</h2>
+        <p>No. It is a private log on your phone, and anyone with access to the phone or to a backup file could change it. The PDF says it was created by you and not verified by any third party.</p>
+      </section>
+      <section>
+        <h2>Why does an old entry show a different time?</h2>
+        <p>Each entry keeps the time zone offset of your phone when it happened, so a report made later still shows the original local time.</p>
+      </section>
+      <section>
+        <h2>How do I move to a new phone?</h2>
+        <p>Use Settings, Save backup, keep the file somewhere you trust, then Settings, Restore backup on the new phone. Restoring replaces the records already on that phone after you confirm.</p>
+      </section>
+      <section>
+        <h2>Why is there no app lock yet?</h2>
+        <p>It is not part of this version. Use your phone's own lock, and keep exported files somewhere private.</p>
+      </section>
+    </div>
+
+    <section class="contact-block">
+      <h2>Need something else?</h2>
+      {supportEmail ? <p>Email <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </section>
+  </article>
+</SiteLayout>
