@@ -104,6 +104,14 @@ it, every app reports `FAIL fetch failed`.
 
 ### 4.2 One-time App Privacy answers (manual)
 
+The listing's privacy policy URL is `https://tiniapps.runlumi.app/<app>/privacy/`, from
+`site/src/pages/<app>/privacy.astro`. It must load before App Privacy can be published, so deploy the site first
+(`site/README.md`, "Deploy") and check it:
+
+```bash
+curl -s -o /dev/null -w '%{http_code}\n' https://tiniapps.runlumi.app/<app>/privacy/   # expect 200
+```
+
 Apple has no public API for App Privacy. Before the first submission of each app, open App Store Connect → the app →
 App Privacy, answer the data-collection questions truthfully and press **Publish**. For a Foundry app that keeps
 everything on the device with no analytics, account or network calls, the answer is **Data Not Collected**. Without
