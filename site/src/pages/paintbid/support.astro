@@ -1,0 +1,57 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="PaintBid support"
+  description="Answers about room areas, prices, paint, quote numbers, statuses, PDFs and backups in PaintBid."
+  path="/paintbid/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Support · PaintBid</p>
+    <h1>Help with PaintBid</h1>
+
+    <div class="faq-list">
+      <section>
+        <h2>How is the paintable area worked out?</h2>
+        <p>Walls are twice (length plus width) times height, minus the openings you list, never below zero. The ceiling is length times width. Each area is rounded once to one hundredth.</p>
+      </section>
+      <section>
+        <h2>How is a price worked out?</h2>
+        <p>Area times coats times your rate for that surface, rounded half up to the cent once per line. Trim is priced by length, doors and windows each. Or switch on labor hours and price each room by time. Tap any figure for its formula.</p>
+      </section>
+      <section>
+        <h2>How many containers of paint?</h2>
+        <p>The coat area of your walls and ceilings divided by the coverage you typed for one container, rounded up. PaintBid has no built-in coverage figure, so type the one on your product. An optional markup is added to the materials line.</p>
+      </section>
+      <section>
+        <h2>Why is a number missing from the list?</h2>
+        <p>A deleted draft keeps its number as a "deleted draft" line. Numbers are assigned in order and never reused.</p>
+      </section>
+      <section>
+        <h2>What do the statuses mean?</h2>
+        <p>Draft is still being written. Sent means the customer has the quote. Accepted and declined record the answer. Void means the quote no longer stands, and it needs a reason. Anything but a draft is locked; to change it, duplicate it into a new draft.</p>
+      </section>
+      <section>
+        <h2>Is an acceptance record a signature?</h2>
+        <p>No. It notes who agreed, when and how, as you enter it. It is not an electronic signature and has no legal effect of its own.</p>
+      </section>
+      <section>
+        <h2>Can I switch between feet and metres or change the currency?</h2>
+        <p>Pick them in Settings for new quotes. A quote keeps its own unit and currency once it has rooms, so totals never mix.</p>
+      </section>
+      <section>
+        <h2>How do I move to a new phone?</h2>
+        <p>Use Settings → Save backup, keep the file somewhere you trust, then Settings → Restore backup on the new phone. Restoring replaces the records already on that phone after you confirm.</p>
+      </section>
+    </div>
+
+    <section class="contact-block">
+      <h2>Need something else?</h2>
+      {supportEmail ? <p>Email <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </section>
+  </article>
+</SiteLayout>

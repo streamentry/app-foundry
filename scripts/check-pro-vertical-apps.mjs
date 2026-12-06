@@ -13,7 +13,7 @@ const exists = (path) => existsSync(join(rootDir, path));
 export const VERTICAL_APPS = [
   'flarecheck', 'coilnote', 'pitchsquare', 'drytrace', 'ampbench',
   'beadmark', 'taillog', 'changeslip', 'coldhold', 'hoistlog',
-  'cabquote', 'liftsheet', 'bidwalk',
+  'cabquote', 'liftsheet', 'bidwalk', 'paintbid', 'sweepproof',
 ];
 
 const BILLING = /expo-iap|@foundry\/pro-access|react-native-iap|revenuecat|paywall|subscribe|subscription|\bPro plan\b/i;
