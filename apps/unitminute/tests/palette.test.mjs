@@ -1,0 +1,56 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { DARK, LIGHT, TINT_KEYS } from '../src/ui/palette.ts';
+
+const channel = (v) => {
+  const s = v / 255;
+  return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+};
+function luminance(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  return 0.2126 * channel((n >> 16) & 255) + 0.7152 * channel((n >> 8) & 255) + 0.0722 * channel(n & 255);
+}
+export function contrast(a, b) {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+const TEXT_ON_SURFACES = ['ink', 'muted', 'accent', 'counted', 'belowThreshold', 'denied', 'closed'];
+const SURFACES = ['canvas', 'panel', 'well'];
+
+for (const [name, p] of [['light', LIGHT], ['dark', DARK]]) {
+  test(`${name}: every text colour reaches 4.5:1 on every surface`, () => {
+    for (const text of TEXT_ON_SURFACES) {
+      for (const surface of SURFACES) {
+        const ratio = contrast(p[text], p[surface]);
+        assert.ok(ratio >= 4.5, `${name} ${text} on ${surface} is ${ratio.toFixed(2)}:1`);
+      }
+    }
+  });
+
+  test(`${name}: text on the accent button reaches 4.5:1`, () => {
+    const ratio = contrast(p.onAccent, p.accent);
+    assert.ok(ratio >= 4.5, `${name} onAccent on accent is ${ratio.toFixed(2)}:1`);
+  });
+
+  test(`${name}: the dial centre ink reaches 7:1 on its panel`, () => {
+    assert.ok(contrast(p.ink, p.panel) >= 7);
+  });
+
+  test(`${name}: every dial tint reaches 3:1 against the panel and the empty ring`, () => {
+    for (const key of TINT_KEYS) {
+      for (const surface of ['panel', 'well']) {
+        const ratio = contrast(p[key], p[surface]);
+        assert.ok(ratio >= 3, `${name} ${key} on ${surface} is ${ratio.toFixed(2)}:1`);
+      }
+    }
+  });
+
+  test(`${name}: the six tints are all different`, () => {
+    assert.equal(new Set(TINT_KEYS.map((k) => p[k])).size, 6);
+  });
+}
+
+test('both palettes define the same roles', () => {
+  assert.deepEqual(Object.keys(LIGHT).sort(), Object.keys(DARK).sort());
+});

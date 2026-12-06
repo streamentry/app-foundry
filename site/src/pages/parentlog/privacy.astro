@@ -1,0 +1,57 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="ParentLog privacy"
+  description="How ParentLog stores handover, incident and expense records on your phone."
+  path="/parentlog/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Privacy · ParentLog</p>
+    <h1>Your log stays on your phone.</h1>
+    <p class="updated-line">Effective 5 December 2026</p>
+
+    {!supportEmail && (
+      <aside class="draft-notice" aria-label="Publication status">
+        <strong>Pre-release notice</strong>
+        <p>The privacy contact is not set yet. This page is not ready to serve as the store privacy policy.</p>
+      </aside>
+    )}
+
+    <div class="prose-block">
+      <h2>What the app stores</h2>
+      <p>
+        A label you choose for the other parent, children's first names or initials that you type, a grace
+        setting, a saved split percentage and a currency; and your entries. An entry holds its type, its
+        time and the time zone offset at that moment, the text you type (a place, a note, what happened, a
+        follow-up, a description), any children you pick, a handover outcome, or an expense amount, payer,
+        share and reimbursement status, plus any revisions and a withdrawal reason. These are kept in a
+        local database on your device. ParentLog does not ask for addresses, schools, photos, birth dates
+        or contact details. It has no account, cloud sync, advertising, analytics or tracking, and Tini Apps
+        does not receive your records.
+      </p>
+
+      <h2>Purchases</h2>
+      <p>ParentLog is free. It has no in-app purchases or subscriptions.</p>
+
+      <h2>Export, backup and deletion</h2>
+      <p>
+        PDF reports, CSV exports and backup files are created only when you ask, and passed to the system
+        share sheet; the destination you choose may keep its own copy, and a PDF or CSV contains the text of
+        the entries in the range or log you chose. The app writes each file to its temporary cache only to open the share sheet, deletes it when the sheet closes, and Delete all also clears any such file left behind. Backup files are plain JSON that you control. Restoring a
+        backup replaces your current records after you confirm. Settings, Delete all removes every record and setting from
+        the app. Deleting the app removes its data unless your operating system keeps it in a device backup.
+      </p>
+
+      <h2>Children</h2>
+      <p>ParentLog is for parents and is not directed to children. It does not knowingly collect information from children.</p>
+
+      <h2>Contact</h2>
+      {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </div>
+  </article>
+</SiteLayout>

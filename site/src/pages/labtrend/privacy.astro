@@ -1,0 +1,62 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="LabTrend privacy"
+  description="How LabTrend stores the results, medications and names you type."
+  path="/labtrend/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Privacy · LabTrend</p>
+    <h1>Your results stay on your phone.</h1>
+    <p class="updated-line">Effective 5 December 2026</p>
+
+    {!supportEmail && (
+      <aside class="draft-notice" aria-label="Publication status">
+        <strong>Pre-release notice</strong>
+        <p>The privacy contact is not set yet. This page is not ready to serve as the store privacy policy.</p>
+      </aside>
+    )}
+
+    <div class="prose-block">
+      <h2>What the app stores</h2>
+      <p>
+        On your device only: an optional first name for each person you follow; tests with their name,
+        unit, the optional low and high range you copy from your report, and the number of decimals;
+        results with their date, value, unit, lab name and note; medications with their name, dose
+        steps, unit, schedule text and dates; and your chart preference. The app does not ask for dates
+        of birth, record numbers or diagnoses, and we suggest first names or initials only. LabTrend has
+        no account, no network connection for your records, no cloud sync, no advertising, no analytics
+        and no tracking, and Tini Apps does not receive your records.
+      </p>
+
+      <h2>Purchases</h2>
+      <p>LabTrend is free. It has no purchases and no subscription.</p>
+
+      <h2>Sharing, export, backup and deletion</h2>
+      <p>
+        The PDF summary, CSV export and backup file are created only when you ask, and are passed to the
+        system share sheet; the destination you choose may keep its own copy, and a backup file is plain
+        text that anyone who has it can read. Restoring a backup replaces your current records after
+        you confirm. Settings → Delete all removes everything from the app after two confirmations.
+        Deleting the app removes its data unless your operating system keeps it in a device backup.
+      </p>
+
+      <h2>Not medical advice</h2>
+      <p>
+        LabTrend shows the numbers you type and is not a medical record. It does not interpret results
+        or give advice.
+      </p>
+
+      <h2>Children</h2>
+      <p>LabTrend is not directed to children and does not knowingly collect information from them.</p>
+
+      <h2>Contact</h2>
+      {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </div>
+  </article>
+</SiteLayout>

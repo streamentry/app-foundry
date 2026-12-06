@@ -1,0 +1,53 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="UnitMinute — Therapy Session Timer"
+  description="Time each service in a session and see the 8-minute rule arithmetic worked out step by step, plus a denial and appeal tracker. Offline."
+  path="/unitminute/"
+>
+  <article class="page-width document-page product-page">
+    <p class="eyebrow">Tini Apps product</p>
+    <h1>UnitMinute</h1>
+    <p class="page-intro">
+      A session timer for therapists in small or solo practices. Tap a service to time it, finish the
+      session, and read the unit total with every step of the arithmetic — on your phone, with no account.
+    </p>
+
+    <div class="product-facts">
+      <section>
+        <h2>One dial</h2>
+        <p>The ring fills in 15-minute laps with a tick at the 8-minute mark, and the centre shows timed minutes over units. The start time is saved, so the timer survives a restart.</p>
+      </section>
+      <section>
+        <h2>The working, shown</h2>
+        <p>The Medicare 8-minute rule arithmetic as published in the CMS Medicare Claims Processing Manual, Pub. 100-04, Ch. 5, section 20.2. Each step is a line of arithmetic. When remainders tie, you choose. Your payer may differ.</p>
+      </section>
+      <section>
+        <h2>Denials and appeal dates</h2>
+        <p>Track a claim from submitted to paid, denied, appealed, upheld or written off. The appeal-by date is the one you set, with the days left.</p>
+      </section>
+    </div>
+
+    <section class="prose-block">
+      <h2>Free</h2>
+      <p>
+        UnitMinute is free, with no purchases and no account. Your service codes are your own; the app ships no code list.
+        Only a short client code is stored, never a name, date of birth or diagnosis.
+      </p>
+      <h2>What it does not do</h2>
+      <p>
+        UnitMinute is arithmetic and records only. It is not billing, coding, clinical or legal advice, and it does not
+        check claims against any payer's rules or tell you what a payer will accept.
+      </p>
+    </section>
+
+    <div class="page-links">
+      <a class="button button-primary" href="/unitminute/privacy/">Privacy and data</a>
+      <a class="text-link" href="/unitminute/support/">Get help</a>
+    </div>
+  </article>
+</SiteLayout>

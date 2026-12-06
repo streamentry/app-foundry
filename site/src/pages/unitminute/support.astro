@@ -1,0 +1,57 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="UnitMinute support"
+  description="Answers about timing, units, ties, logging, claims, export and backups in UnitMinute."
+  path="/unitminute/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Support · UnitMinute</p>
+    <h1>Help with UnitMinute</h1>
+
+    <div class="faq-list">
+      <section>
+        <h2>How are units worked out?</h2>
+        <p>Timed minutes are added up (T). Total units are the whole number of 15s in T + 7, so under 8 minutes is 0 units, 8 to 22 is 1 and 23 to 37 is 2. Each timed code first gets one unit per whole 15 minutes. Leftover units go one each to the codes with the largest remainder. The session screen shows every step, with the source of the rule. Your payer may differ.</p>
+      </section>
+      <section>
+        <h2>What does "Tie — you choose" mean?</h2>
+        <p>Two or more codes have the same remainder at the point where leftover units run out, so the rule alone cannot pick. Choose which code gets the unit. A session with an open tie cannot be logged.</p>
+      </section>
+      <section>
+        <h2>How are untimed services counted?</h2>
+        <p>An untimed service counts one unit per session, listed separately from the timed minutes, however often it is tapped.</p>
+      </section>
+      <section>
+        <h2>Where do the service codes come from?</h2>
+        <p>From you. Add them in Settings. The app ships no code list and does not look anything up.</p>
+      </section>
+      <section>
+        <h2>What if I forgot to stop the timer?</h2>
+        <p>The start time is saved, so the timer keeps the right time through a restart. If a segment runs over 12 hours it is not counted until you edit its minutes. Minutes can be edited on a finished session before you log it.</p>
+      </section>
+      <section>
+        <h2>How do I correct a logged session?</h2>
+        <p>A logged session is read-only. Choose Amend, give a reason, and edit the copy. The original stays as it was, and the copy points to it.</p>
+      </section>
+      <section>
+        <h2>Where does the appeal-by date come from?</h2>
+        <p>From you. Enter the date from your own paperwork. Days left are counted in local calendar days from today. The app does not know any payer's deadlines.</p>
+      </section>
+      <section>
+        <h2>How do I move to a new phone?</h2>
+        <p>Use Settings → Save backup, keep the file somewhere you trust, then Settings → Restore backup on the new phone. Restoring replaces the records already on that phone after you confirm.</p>
+      </section>
+    </div>
+
+    <section class="contact-block">
+      <h2>Need something else?</h2>
+      {supportEmail ? <p>Email <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </section>
+  </article>
+</SiteLayout>

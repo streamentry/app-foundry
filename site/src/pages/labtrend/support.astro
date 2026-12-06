@@ -1,0 +1,57 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="LabTrend support"
+  description="Answers about results, ranges, units, medications, the summary PDF, export and backups in LabTrend."
+  path="/labtrend/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Support · LabTrend</p>
+    <h1>Help with LabTrend</h1>
+
+    <div class="faq-list">
+      <section>
+        <h2>Where do the ranges come from?</h2>
+        <p>From you. Copy the low and high values printed on your report into the test. LabTrend sets no ranges and does not say whether a value is good or bad. It only says whether a result is within, above or below the range you entered.</p>
+      </section>
+      <section>
+        <h2>Why was my value rejected?</h2>
+        <p>Each test has a number of decimals, and a value with more is rejected rather than rounded. Edit the test to allow more decimals before you add results. Once a test has results its decimals are locked, so stored values never change meaning.</p>
+      </section>
+      <section>
+        <h2>Why does the line break?</h2>
+        <p>The unit changed between two results. LabTrend never converts units, so the line is broken and the change is labelled, and results in another unit are not compared with the range.</p>
+      </section>
+      <section>
+        <h2>How is the change worked out?</h2>
+        <p>The change is the new value minus the previous one, at the same decimals. The percent change is that difference divided by the previous value, rounded once to two decimals, and is not shown when the previous value is zero.</p>
+      </section>
+      <section>
+        <h2>What do the medication markers mean?</h2>
+        <p>Each start, dose change and stop you enter is drawn as a dashed line on the chart on its date. They show timing only; LabTrend does not say that one caused the other.</p>
+      </section>
+      <section>
+        <h2>Can I follow more than one person?</h2>
+        <p>Yes. Add a person under Settings → People. Each person's tests, results and medications are kept separate. Use first names or initials only.</p>
+      </section>
+      <section>
+        <h2>How do I move to a new phone?</h2>
+        <p>Use Settings → Save backup, keep the file somewhere you trust, then Settings → Restore backup on the new phone. Restoring replaces the records already on that phone after you confirm.</p>
+      </section>
+      <section>
+        <h2>Can LabTrend read my printout or connect to my portal?</h2>
+        <p>No. You type the values. There is no scanning, portal link or sharing with a provider. You can share the one-page PDF yourself from the share sheet.</p>
+      </section>
+    </div>
+
+    <section class="contact-block">
+      <h2>Need something else?</h2>
+      {supportEmail ? <p>Email <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </section>
+  </article>
+</SiteLayout>

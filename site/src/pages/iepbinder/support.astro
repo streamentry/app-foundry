@@ -1,0 +1,59 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="IEPBinder support"
+  description="Answers about meetings, action items, incidents, therapy claims, export and backups in IEPBinder."
+  path="/iepbinder/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Support · IEPBinder</p>
+    <h1>Help with IEPBinder</h1>
+
+    <div class="faq-list">
+      <section>
+        <h2>What counts as an action due?</h2>
+        <p>On the Overview, an open action item due within the next 7 days or already late. An item is overdue when it is open and its due date is before today.</p>
+      </section>
+      <section>
+        <h2>Can I reopen a finished or dropped action?</h2>
+        <p>No. An item goes from open to done, or from open to dropped with a reason, and stays that way. Add a new action item if something comes back.</p>
+      </section>
+      <section>
+        <h2>How is a claim's status decided?</h2>
+        <p>Mark a claim submitted, then record the total reimbursed so far. At or above the charge it is reimbursed. More than before but below the charge it is part paid. No more than before it is denied. A denied or part-paid claim can be resubmitted.</p>
+      </section>
+      <section>
+        <h2>How is the outstanding amount worked out?</h2>
+        <p>Charged minus reimbursed, never below zero, in whole cents. If an insurer pays more than you charged, the claim shows a note and the outstanding amount stays at zero. Closed claims are left out of the open total.</p>
+      </section>
+      <section>
+        <h2>Does IEPBinder submit claims?</h2>
+        <p>No. Mark submitted only records the date you tell it. IEPBinder does not contact insurers, include claim codes or know any plan rules.</p>
+      </section>
+      <section>
+        <h2>Why can I not change the currency or the charge?</h2>
+        <p>The currency is locked once you have a claim, so totals never mix currencies. A claim's charge is locked once a reimbursement is recorded, so the recorded amounts always agree with it.</p>
+      </section>
+      <section>
+        <h2>What should I put in the child's name field?</h2>
+        <p>A first name or initials is enough. IEPBinder has no field for a student ID, diagnosis or insurance number, and it is best not to type them into notes.</p>
+      </section>
+      <section>
+        <h2>How do I move to a new phone?</h2>
+        <p>Use Settings → Save backup, keep the file somewhere you trust, then Settings → Restore backup on the new phone. Restoring replaces the records already on that phone after you confirm.</p>
+      </section>
+    </div>
+
+    <p>Your notes. Not legal, educational or insurance advice.</p>
+
+    <section class="contact-block">
+      <h2>Need something else?</h2>
+      {supportEmail ? <p>Email <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </section>
+  </article>
+</SiteLayout>

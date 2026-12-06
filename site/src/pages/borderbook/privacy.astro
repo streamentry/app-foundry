@@ -1,0 +1,57 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="BorderBook privacy"
+  description="How BorderBook stores trips, rules, account nicknames and balances."
+  path="/borderbook/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Privacy · BorderBook</p>
+    <h1>Your trips and balances stay on your phone.</h1>
+    <p class="updated-line">Effective 5 December 2026</p>
+
+    {!supportEmail && (
+      <aside class="draft-notice" aria-label="Publication status">
+        <strong>Pre-release notice</strong>
+        <p>The privacy contact is not set yet. This page is not ready to serve as the store privacy policy.</p>
+      </aside>
+    )}
+
+    <div class="prose-block">
+      <h2>What the app stores</h2>
+      <p>
+        Trips (a place code, entry and exit dates, and an optional note you type); rules you create (a name, the places,
+        a limit in days, a window and a travel-day setting); account nicknames and currencies, and the balance entries
+        you type with their dates; exchange rates and one threshold amount you enter; and two settings (the near-limit
+        setting and your home currency). These are kept in a local database on your device. BorderBook does not ask for
+        account numbers, passport numbers or any other identifier, and does not accept a nickname or note that contains
+        eight or more digits. It does not request location access and never records where you are.
+      </p>
+
+      <h2>What the app does not do</h2>
+      <p>
+        BorderBook has no account, cloud sync, advertising, analytics or tracking, makes no network requests, and Tini
+        Apps does not receive your records. It does not connect to any bank. There are no purchases.
+      </p>
+
+      <h2>Export, backup and deletion</h2>
+      <p>
+        PDF summaries, CSV exports and backup files are created only when you ask, and passed to the system share sheet;
+        the destination you choose may keep its own copy. Backup files are plain JSON that you control. Restoring a backup
+        replaces your current records after you confirm. Settings → Delete all removes everything from the app after two
+        confirmations. Deleting the app removes its data unless your operating system keeps it in a device backup.
+      </p>
+
+      <h2>Children</h2>
+      <p>BorderBook is not directed to children and does not knowingly collect information from them.</p>
+
+      <h2>Contact</h2>
+      {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </div>
+  </article>
+</SiteLayout>

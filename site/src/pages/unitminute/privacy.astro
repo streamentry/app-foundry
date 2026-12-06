@@ -1,0 +1,55 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="UnitMinute privacy"
+  description="How UnitMinute stores session timings, client codes and claim records."
+  path="/unitminute/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Privacy · UnitMinute</p>
+    <h1>Your session and claim records stay on your phone.</h1>
+    <p class="updated-line">Effective 5 December 2026</p>
+
+    {!supportEmail && (
+      <aside class="draft-notice" aria-label="Publication status">
+        <strong>Pre-release notice</strong>
+        <p>The privacy contact is not set yet. This page is not ready to serve as the store privacy policy.</p>
+      </aside>
+    )}
+
+    <div class="prose-block">
+      <h2>What the app stores</h2>
+      <p>
+        The service codes you type; for each session, a client code you choose, the date, the start and stop time of each
+        service, the minutes, any tie choice and, for an amended copy, the reason you type; for each claim, the client code,
+        a payer label you type, the amount, the date of service, the submitted date, the status, a denial reason or
+        write-off reason you type, and the appeal-by date you set; and your currency setting. These are kept in a local
+        database on your device. The app asks for a short client code and does not ask for a name, date of birth or
+        diagnosis. UnitMinute has no account, cloud sync, advertising, analytics or tracking, and Tini Apps does not
+        receive your records. The app makes no network requests.
+      </p>
+
+      <h2>Purchases</h2>
+      <p>UnitMinute is free. It has no purchases, subscriptions or advertising.</p>
+
+      <h2>Export, backup and deletion</h2>
+      <p>
+        The PDF day sheet, CSV export and backup files are created only when you ask, and passed to the system share sheet;
+        the destination you choose may keep its own copy. Backup files are plain JSON that you control. Restoring a backup
+        replaces your current records after you confirm. Settings → Delete all removes everything from the app. Deleting the
+        app removes its data unless your operating system keeps it in a device backup.
+      </p>
+
+      <h2>Children</h2>
+      <p>UnitMinute is not directed to children and does not knowingly collect information from them.</p>
+
+      <h2>Contact</h2>
+      {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </div>
+  </article>
+</SiteLayout>

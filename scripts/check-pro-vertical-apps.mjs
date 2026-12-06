@@ -14,6 +14,7 @@ export const VERTICAL_APPS = [
   'flarecheck', 'coilnote', 'pitchsquare', 'drytrace', 'ampbench',
   'beadmark', 'taillog', 'changeslip', 'coldhold', 'hoistlog',
   'cabquote', 'liftsheet', 'bidwalk', 'paintbid', 'sweepproof',
+  'careledger', 'unitminute', 'borderbook', 'labtrend', 'parentlog', 'iepbinder', 'sololedger',
 ];
 
 const BILLING = /expo-iap|@foundry\/pro-access|react-native-iap|revenuecat|paywall|subscribe|subscription|\bPro plan\b/i;
