@@ -2,6 +2,8 @@
 
 Use this gate for each first release and update. Each rubric in the app's QA checklist must score strictly above 9/10. A score of 9 fails. Any known defect blocks release, including a visual, copy, or interaction defect. Failed checks, unexplained warnings in the candidate, untested supported paths, and missing evidence also block release. Fix the issue or remove the affected feature and update the store claims, then verify the new candidate. Record which conditional checks genuinely do not apply and why.
 
+For the build, upload, listing and App Review commands, see [Publish an iOS app from the command line](PUBLISH-IOS.md).
+
 ## Set up the app checklist
 
 Before building the app, copy [the QA checklist master](../QA-checklist-master.md) into the app as `QA-checklist.md`. For an existing app, refresh the copy against the master and keep its app-specific checks. Commit the checklist with the source. Keep `QA.md` or test reports as supporting evidence where applicable.
