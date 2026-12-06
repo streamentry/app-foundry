@@ -14,7 +14,7 @@ Read `README.md`, `ARCHITECTURE.md`, `DESIGN.md`, and `docs/SDLC.md`. For app wo
 
 1. State the target user, primary task, current alternative, measurable UX and performance targets, scope, and stop condition.
 2. Inspect the smallest relevant scope. Plan risks and tests in the PR for nontrivial changes.
-3. Implement narrow, reversible changes. Avoid speculative packages, backend dependencies and automatic tracking.
+3. Implement narrow, reversible changes. Avoid speculative packages, backend dependencies and automatic tracking. When a feature truly needs a backend or AI inference, follow ADR 0003 (Cloudflare Workers).
 4. Review the implementation in a separate pass against the app brief. Try to break the main task, data lifecycle, accessibility, and recovery flows. Inspect real screens for layout, copy, motion, polish, originality, and platform fit.
 5. Run `npm run check`, `npm run lint`, and `npm run doctor`. Run `npm run format:check` once sources are formatted. For UI, exercise interactive flows and inspect captured screenshots on iOS and Android. Before release, run the physical device and performance checks on the exact signed candidates.
 6. Record commands and results, observed defects, device and build details, performance measurements, and recovery steps. Keep work with missing evidence in draft.
@@ -101,6 +101,15 @@ The internal disk is small, and a full set of iOS builds fills it. Keep all loca
 - Default offline-first, no mandatory account, no undisclosed telemetry; `EXPO_PUBLIC_*` variables are public.
 - Request permissions at point of need. Never put keys, signing assets, credentials or personal data into repo or logs.
 - Keep `package-lock.json` committed and synchronized with workspace manifests. Use `npm ci` in CI; update the lockfile intentionally with `npm install` and review dependency diffs. Never bypass CI or force-push to solve warnings.
+
+## Backend and AI inference (only when needed)
+
+Follow [ADR 0003](docs/adrs/0003-cloudflare-workers-backend-and-ai-inference.md). Offline-first stays the default; add a backend only for a feature that cannot run on the device, and record why in the app's brief.
+
+- **Backend:** Cloudflare Workers in TypeScript, deployed with Wrangler, one Worker per need in `workers/<name>/`. Use KV, D1, R2 or Durable Objects only when the feature needs storage. The app's core task still works offline.
+- **AI inference:** always from the Worker, never from the app. Prefer Cloudflare Workers AI for small, cheap tasks; OpenRouter when a task needs a specific frontier model or cross-provider fallback; Google Cloud Vertex AI (Gemini) for Gemini capabilities or Google Cloud data terms. Route calls through Cloudflare AI Gateway with prompt logging off. Choose the model per task with a small eval set and record provider, model, cost and fallback.
+- **Guardrails:** keys only as Worker secrets; no mandatory account (App Attest / Play Integrity plus a per-install token); per-install rate limits and daily quotas; schema-validated, size-capped requests; model output treated as untrusted text and labeled as generated. Send user content only after the user opts into the feature, never send sensitive records, and update privacy labels before release.
+- Creating Cloudflare, OpenRouter or Google Cloud accounts, keys, budgets or deployments needs explicit human authorization (see the authority boundary).
 
 ## Monetization: launch free, add subscriptions later
 

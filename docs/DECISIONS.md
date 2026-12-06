@@ -13,3 +13,7 @@ Small distinct apps need efficient maintenance, reliable updates and low operati
 **Alternative:** One universal brand theme with selectable accent colors. Rejected: inadequate differentiation. Full bespoke components in every app remain an option when justified by real use.
 
 **Revisit:** If maintaining the design package costs more than sharing it saves, if visual directions converge, or platform-specific native UI materially improves the product.
+
+## Later decisions
+
+New records live in [docs/adrs](adrs/README.md), starting with [0003 — Cloudflare Workers backend and AI inference, only when needed](adrs/0003-cloudflare-workers-backend-and-ai-inference.md).
