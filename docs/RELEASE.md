@@ -4,6 +4,10 @@ Use this gate for each first release and update. Each rubric in the app's QA che
 
 For the build, upload, listing and App Review commands, see [Publish an iOS app from the command line](PUBLISH-IOS.md).
 
+## Discovery preflight (required)
+
+Run `npm run discovery:check -- --release apps/<slug>` and follow [the discovery standard](discovery/STRATEGY.md). Normal `npm run release:check` checks the committed discovery manifest against supported platforms. Verify the reviewed listing snapshot matches the actual upload, and confirm the live public page, claim tests and real demand evidence. Existing QA and exact-build authorization are unchanged. No release on draft/unknown evidence; urgent maintenance exceptions require separate owner approval.
+
 ## Set up the app checklist
 
 Before building the app, copy [the QA checklist master](../QA-checklist-master.md) into the app as `QA-checklist.md`. For an existing app, refresh the copy against the master and keep its app-specific checks. Commit the checklist with the source. Keep `QA.md` or test reports as supporting evidence where applicable.

@@ -8,7 +8,7 @@ interface Props {
   path?: string;
 }
 
-const { title, description, path = '/' } = Astro.props;
+const { title, description, path = Astro.url.pathname } = Astro.props;
 const canonical = new URL(path, siteOrigin).toString();
 ---
 
@@ -20,6 +20,10 @@ const canonical = new URL(path, siteOrigin).toString();
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={`${title} | ${siteName}`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
     <link rel="icon" href="data:," />
     <meta name="theme-color" content="#f4f6f9" />
     <title>{title} | {siteName}</title>

@@ -4,6 +4,10 @@
 
 Expo SDK 58 + React Native + TypeScript with app-specific branding and screens. The internal design gallery remains in apps/starter.
 
+## Organic distribution strategy
+
+[The Long Tail of Useful Software](docs/discovery/STRATEGY.md) connects offline-first product decisions with SEO, GEO and ASO. [Inventory and research seeds](docs/discovery/portfolio.json) are not launch approvals. Run `npm run discovery:check` and `npm run discovery:test`; normal release preflight checks the reviewed discovery record.
+
 ## Run
 
 Requirements: Node 22+, npm 10+, iOS Xcode/Simulator or Android Studio for native runtime.

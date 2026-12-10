@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "app": "apps/mileage-log",
+  "stage": "draft",
+  "job": "offline mileage log",
+  "alternative": "",
+  "difference": "",
+  "stop_test": "",
+  "intents": [
+    {
+      "channel": "apple",
+      "country": "US",
+      "locale": "en-US",
+      "query": "offline mileage log",
+      "evidence": {
+        "status": "unknown",
+        "source": "",
+        "date": "",
+        "method": "",
+        "observation": "",
+        "value": null,
+        "coverage": "",
+        "competitors": "",
+        "gap": ""
+      },
+      "listing": {
+        "source": "",
+        "reviewer": "",
+        "date": "",
+        "evidence": "",
+        "name": "",
+        "subtitle": "",
+        "keywords": "",
+        "description": "",
+        "promotional_text": ""
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim": "",
+      "test": ""
+    }
+  ],
+  "offline": {
+    "core_task": "",
+    "exceptions": "",
+    "test": ""
+  },
+  "web": {
+    "canonical_url": "",
+    "reviewer": "",
+    "date": "",
+    "evidence": ""
+  },
+  "measurement": {
+    "metric": "",
+    "threshold": null,
+    "min_sample": null,
+    "window_days": null,
+    "source": "",
+    "attribution_limits": ""
+  }
+}

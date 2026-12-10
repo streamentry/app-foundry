@@ -1,0 +1,29 @@
+# The Long Tail of Useful Software
+
+Founder direction, 2026-12-10. Evergreen, accessible, private, offline-first mobile utilities for specific everyday and professional jobs. Capture diversified long-tail demand across languages and channels. This is a product/distribution doctrine, not launch approval or evidence of demand.
+
+## Product and business
+Default to complete core tasks without network, account or proprietary backend. Test exact signed builds in airplane mode, including persistence, recovery, import/export and deletion. Disclose exceptions (purchase/restore, OS backups, optional sync, downloads); local storage does not imply encryption or regulatory compliance. Avoid ads, attention extraction and unnecessary permissions. Preserve existing free-first policy: new apps launch free; existing subscriptions stay unchanged. One-time purchase, lifetime entitlement or genuinely recurring service are future owner-approved experiments, not automatic price changes. No new billing or telemetry without authorization.
+
+Diversify by household/asset records, transport/travel, care logs, planning, learning, private documents and field/professional workflows. Start with existing apps; generic notes, PDF, transcription and translation must beat free/built-in substitutes on a specific job. Do not revive parked projects, duplicate promoted research apps, clone variants or equate low competition with demand. Prefer one app serving related intents. One primary query owner per channel/country/locale. Seed terms are hypotheses.
+
+## Research and build cycle
+1. Register project in portfolio.json; create app-owned discovery.json from template.json before new scope. Record exact search intent, audience/job, current alternative, difference, market/language/channel and cheapest falsification test. Screen 100 query-market hypotheses across 5+ families and 5 markets, shortlist 20, examine 5, run 1–3 bounded experiments under existing gates.
+2. Apple Ads relative popularity is not volume; missing limited-coverage terms are unknown. Separate web search data, autocomplete, app catalogs and actual organic store results. Record source/date/method/coverage/observation, actual top organic competitors, review sample and concrete gap. Do not invent scores, user counts, prices or reviews.
+3. Map promises to the first completed task, DESIGN.md, offline/recovery/accessibility tests and real screenshots. Research native search language; listing translations, actual UI/content/model language and website localization are separate. Review native terms and copy; machine drafts are not approved. 
+4. Run discovery preflight before normal release; all existing device, quality, security and human approvals remain. Backfill legacy apps at material upgrade; no mass submission. Urgent maintenance requires separately documented owner-approved exception, not a safety or release-authority bypass.
+5. Measure store search impressions/install/conversion, web clicks, returning users in a job-appropriate window, task success where observable, net contribution and support hours. Predeclare numeric threshold, sample, window and stop/continue rule. Store analytics first; no unauthorized SDK. Nonbranded attribution may be unknown. GEO mentions/citations/referrals are distinct noisy observations; never treat them as demand.
+
+## ASO
+Apple: unique name and subtitle ≤30 characters, description ≤4,000, promotional text ≤170, keyword field ≤100 UTF-8 bytes; relevant terms, no duplicate or competitor brands. Google Play: title ≤30, short description ≤80, description ≤4,000; natural copy, no keyword stuffing. Recheck console rules. Use real task screenshots and truthful offline, account, price, ads and backup claims; custom product pages/listings for genuine alternate needs, not additional bundle IDs. Current listing sources remain authoritative; manifest stores a reviewed snapshot tied to the actual upload source. No health/legal/financial safety claims without evidence. Store review policies remain hard constraints.
+
+## SEO and GEO
+Use the existing Tini Apps website. One stable canonical HTTPS product page per distinct app and actual web language. Descriptive title/H1, readable job and workflow example, real features and limitations, price/availability, privacy/recovery/support and verified store links. Drafts say preview; no invented IDs, reviews, schema or prices. Use static/server-rendered text, internal links, accessible images, sitemap and robots.txt, true hreflang only for real language variants, responsive performance and working 200/404. Verify public response/crawl/indexing after authorized deployment. Add useful original guides/comparisons, not doorway pages per synonym. Natural questions and concise attributable facts serve AI search; no special GEO schema or llms.txt needed for Google. Permit search crawlers on public content; search and model-training crawler permissions are separate owner choices. Never guarantee AI citations or rankings.
+
+## Checks
+- npm run discovery:check — inventory and present manifests; missing legacy manifests reported as backlog.
+- npm run discovery:test — validator unit tests.
+- npm run discovery:check -- --release apps/<slug> — reviewed evidence, supported-platform listing snapshots and release gates.
+- npm run release:check also checks the committed manifest. A structural pass does not authenticate evidence or authorize publication.
+
+Sources: Apple https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/ and https://developer.apple.com/app-store/review/guidelines/ ; Play https://support.google.com/googleplay/android-developer/answer/9898842 ; Google https://developers.google.com/search/docs/fundamentals/ai-optimization-guide ; OpenAI https://developers.openai.com/api/docs/bots/ .

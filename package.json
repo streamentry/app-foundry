@@ -22,7 +22,7 @@
     "site:build": "astro build --root site",
     "site:preview": "npm run site:build && wrangler dev --config site/dist/server/wrangler.json",
     "site:deploy": "node site/scripts/check-deploy.mjs && npm run site:build && wrangler deploy --config site/dist/server/wrangler.json",
-    "check": "npm run typecheck && npm run test && npm run architecture:check && npm run idea:verify && npm run retainer:pilot:test && npm run subscription:verify && npm run store:check && npm run vertical:check && npm run release:test && npm run ui:copy",
+    "check": "npm run typecheck && npm run test && npm run architecture:check && npm run idea:verify && npm run retainer:pilot:test && npm run subscription:verify && npm run store:check && npm run vertical:check && npm run release:test && npm run ui:copy && npm run discovery:check && npm run discovery:test",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "lint": "eslint .",
@@ -77,7 +77,9 @@
     "certoak:ios": "npm run ios -w @foundry/certoak",
     "certoak:android": "npm run android -w @foundry/certoak",
     "scalerota:ios": "npm run ios -w @foundry/scalerota",
-    "scalerota:android": "npm run android -w @foundry/scalerota"
+    "scalerota:android": "npm run android -w @foundry/scalerota",
+    "discovery:check": "node scripts/check-discovery.mjs",
+    "discovery:test": "node --test scripts/tests/check-discovery.test.mjs"
   },
   "devDependencies": {
     "@astrojs/cloudflare": "14.4.10",

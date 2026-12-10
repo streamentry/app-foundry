@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { manifestFailures } from './check-discovery.mjs';
 import { qaChecklistFailures } from './check-qa-checklist.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -143,6 +144,13 @@ function main([app, evidencePath, ...extra]) {
       completed,
     },
   });
+  let discovery;
+  try {
+    discovery = JSON.parse(committedFile(app + '/discovery.json'));
+  } catch {
+    discovery = null;
+  }
+  failures.push(...manifestFailures(discovery, app, true, expo?.platforms ?? ['ios', 'android']));
   if (failures.length) throw new Error(failures.map((failure) => `- ${failure}`).join('\n'));
   console.log(
     `Release evidence passes preflight for ${app}. Review the linked results before submitting.`,

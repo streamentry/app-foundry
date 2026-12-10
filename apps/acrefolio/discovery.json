@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "app": "apps/acrefolio",
+  "stage": "draft",
+  "job": "septic tank maintenance log",
+  "alternative": "",
+  "difference": "",
+  "stop_test": "",
+  "intents": [
+    {
+      "channel": "apple",
+      "country": "US",
+      "locale": "en-US",
+      "query": "septic tank maintenance log",
+      "evidence": {
+        "status": "unknown",
+        "source": "",
+        "date": "",
+        "method": "",
+        "observation": "",
+        "value": null,
+        "coverage": "",
+        "competitors": "",
+        "gap": ""
+      },
+      "listing": {
+        "source": "apps/acrefolio/store.config.js",
+        "reviewer": "",
+        "date": "",
+        "evidence": "",
+        "name": "",
+        "subtitle": "",
+        "keywords": "",
+        "description": "",
+        "promotional_text": ""
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim": "",
+      "test": ""
+    }
+  ],
+  "offline": {
+    "core_task": "",
+    "exceptions": "",
+    "test": ""
+  },
+  "web": {
+    "canonical_url": "https://tiniapps.runlumi.app/acrefolio/",
+    "reviewer": "",
+    "date": "",
+    "evidence": ""
+  },
+  "measurement": {
+    "metric": "",
+    "threshold": null,
+    "min_sample": null,
+    "window_days": null,
+    "source": "",
+    "attribution_limits": ""
+  }
+}

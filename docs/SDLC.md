@@ -4,6 +4,8 @@
 
 Identify the user, their job, demand, current alternative, switching reason, distribution, and a cheap test that could rule out the idea. Use `docs/templates/EXPERIMENT.md` to define what success looks like and when to stop before building.
 
+Before new scope, use [the offline-first discovery standard](discovery/STRATEGY.md) and app-owned discovery.json. Link exact market/channel/locale query, evidence, competitor gap, actual offline behavior and a falsifiable distribution test to the experiment. Native language review and real task tests precede claims.
+
 ## 1. Independent product and design brief
 
 Use `docs/templates/APP-DESIGN-BRIEF.md` to write the app's own `DESIGN.md`. Set design principles, the main task and recovery paths, UX acceptance criteria, and numeric performance budgets. Observe people doing the job and look for a measurable advantage over their current workflow.

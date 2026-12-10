@@ -1,0 +1,1283 @@
+{
+  "schema_version": 1,
+  "note": "Inventory at base commit; no production, demand or ranking inferred. Prototype aliases are not independent intent owners.",
+  "apps": [
+    {
+      "app": "apps/acrefolio",
+      "kind": "existing",
+      "query": "septic tank maintenance log",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "apps/ampbench",
+      "kind": "existing",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/baby-feeding-log",
+      "kind": "existing",
+      "query": "offline baby feeding tracker",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "apps/beadmark",
+      "kind": "existing",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/bidwalk",
+      "kind": "existing",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/borderbook",
+      "kind": "existing",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/cabquote",
+      "kind": "existing",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/careledger",
+      "kind": "existing",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/certoak",
+      "kind": "existing",
+      "query": "certificate expiry tracker",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "apps/changeslip",
+      "kind": "existing",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/cleaning-schedule",
+      "kind": "existing",
+      "query": "house cleaning schedule",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "apps/coilnote",
+      "kind": "existing",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/coldhold",
+      "kind": "existing",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/countdown-widget",
+      "kind": "existing",
+      "query": "countdown widget",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "apps/drytrace",
+      "kind": "existing",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/elderly-routine",
+      "kind": "existing",
+      "query": "caregiver routine log",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "apps/flarecheck",
+      "kind": "existing",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/hoistlog",
+      "kind": "existing",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/hullledger",
+      "kind": "existing",
+      "query": "boat maintenance log",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "apps/idea-lab",
+      "kind": "internal",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/acre-folio",
+      "kind": "alias",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned",
+      "alias_of": "apps/acrefolio"
+    },
+    {
+      "app": "apps/ideas/appliance-maintenance",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/aquarium-water-parameters",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/bell-inbox",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/bike-tyre-pressure",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/bill-proof-record",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/bird-molt-diary",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/boardgame-scorepad",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/booth-sales-tally",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/camp-window",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/campground-gear-list",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/car-park-spot-note",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/caregiver-handoff",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/cash-float-count",
+      "kind": "prototype",
+      "query": "cash drawer counting app",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "apps/ideas/cash-savings-goals",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/ceramic-kiln-notes",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/cert-oak",
+      "kind": "alias",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned",
+      "alias_of": "apps/certoak"
+    },
+    {
+      "app": "apps/ideas/charity-donation-ledger",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/chicken-egg-tally",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/child-book-reading",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/classroom-materials-checkout",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/coffee-roast-journal",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/commission-split",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/craft-supply-reorder",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/cred-rota",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/day-tally",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/dog-walking-rounds",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/elderly-visit-journal",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/equipment-checkout",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/exam-topic-checklist",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/fabric-stash",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/family-budget-envelopes",
+      "kind": "prototype",
+      "query": "offline envelope budget tracker",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "apps/ideas/family-emergency-contacts",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/family-heirloom-catalog",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/feather-log",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/field-visit-log",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/film-roll-notes",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/fix-folio",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/freelance-retainer-hours",
+      "kind": "prototype",
+      "query": "freelance retainer hours tracker",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "apps/ideas/freelancer-deposit",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/gift-history",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/guitar-practice-repertoire",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/hen-tally",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/home-dimensions",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/home-filter-replacement",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/home-plant-cuttings",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/home-renovation-punchlist",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/hoof-day",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/horse-farrier-log",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/household-meter-readings",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/hull-ledger",
+      "kind": "alias",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned",
+      "alias_of": "apps/hullledger"
+    },
+    {
+      "app": "apps/ideas/hutch-diary",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/inventory-insurance",
+      "kind": "prototype",
+      "query": "home inventory for insurance",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "apps/ideas/invoice-number-ledger",
+      "kind": "prototype",
+      "query": "invoice number ledger",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "apps/ideas/job-application-followup",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/key-handover",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/kids-chore-allowance",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/kit-cycle",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/knitting-row-counter",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/lab-notebook-dates",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/luggage-weight-check",
+      "kind": "prototype",
+      "query": "luggage weight checklist",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "apps/ideas/market-stall-stock",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/math-error-notebook",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/motorbike-maintenance",
+      "kind": "prototype",
+      "query": "motorbike service log",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "apps/ideas/moving-box-inventory",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/music-scale-practice",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/oncall-handoff",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/overtime-shift-notes",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/packing-by-climate",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/paint-color-archive",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/paint-mixing-swatches",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/parent-teacher-meeting",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/passport-expiry-family",
+      "kind": "prototype",
+      "query": "passport expiry reminder",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "apps/ideas/pet-grooming-history",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/pet-sitting-handoff",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/pet-vaccination-record",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/pet-weight-record",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/phonics-practice-log",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/price-quote-history",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/purchase-order-receipt",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/reading-minute-journal",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/reef-journal",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/rental-deposit-ledger",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/reptile-feeding-log",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/rig-atlas",
+      "kind": "alias",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned",
+      "alias_of": "apps/rigatlas"
+    },
+    {
+      "app": "apps/ideas/roadtrip-fuel-cost",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/scale-rota",
+      "kind": "alias",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned",
+      "alias_of": "apps/scalerota"
+    },
+    {
+      "app": "apps/ideas/school-paperwork",
+      "kind": "prototype",
+      "query": "school paperwork organizer",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "apps/ideas/school-supply-inventory",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/school-uniform-labels",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/security-deposit-evidence",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/seed-germination-journal",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/septic-maintenance",
+      "kind": "prototype",
+      "query": "septic maintenance record",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "apps/ideas/service-contract-renewal",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/service-warranty-jobs",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/sewing-measurements",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/shared-cost-split-offline",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/simple-reorder-points",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/site-photo-log",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/ski-gear-service",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/small-event-rsvp",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/smoke-alarm-test-log",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/spelling-test-maker",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/spool-tally",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/study-room-seat-timer",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/subscription-renewal-offline",
+      "kind": "prototype",
+      "query": "subscription renewal reminder offline",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "apps/ideas/tax-document-inbox",
+      "kind": "prototype",
+      "query": "tax document organizer",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "apps/ideas/timesheet-rounding",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/toll-expense-journal",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/travel-medical-documents",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/trip-docket",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/truck-pretrip",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/tutor-lesson-notes",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/vehicle-service-history",
+      "kind": "prototype",
+      "query": "vehicle service history offline",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "apps/ideas/visa-document-checklist",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/vocabulary-context-notes",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/volt-care",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/watt-rota",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/wedding-vendor-deposits",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/ideas/woodworking-cutlist",
+      "kind": "prototype",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/iepbinder",
+      "kind": "existing",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/labtrend",
+      "kind": "existing",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/liftsheet",
+      "kind": "existing",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/medication-checklist",
+      "kind": "existing",
+      "query": "offline medication log",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "apps/mileage-log",
+      "kind": "existing",
+      "query": "offline mileage log",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "apps/paintbid",
+      "kind": "existing",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/parentlog",
+      "kind": "existing",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/pet-medication",
+      "kind": "existing",
+      "query": "pet medication tracker",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "apps/pitchsquare",
+      "kind": "existing",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/plant-watering",
+      "kind": "existing",
+      "query": "plant watering reminder",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "apps/rigatlas",
+      "kind": "existing",
+      "query": "equipment service log",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "apps/scalerota",
+      "kind": "existing",
+      "query": "weighing scale calibration log",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "apps/shift-calendar",
+      "kind": "existing",
+      "query": "offline shift calendar",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    },
+    {
+      "app": "apps/sololedger",
+      "kind": "existing",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/starter",
+      "kind": "internal",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/sweepproof",
+      "kind": "existing",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/taillog",
+      "kind": "existing",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/unitminute",
+      "kind": "existing",
+      "query": null,
+      "country": null,
+      "locale": null,
+      "status": "unassigned"
+    },
+    {
+      "app": "apps/warranty-tracker",
+      "kind": "existing",
+      "query": "offline warranty tracker",
+      "country": "US",
+      "locale": "en-US",
+      "status": "hypothesis"
+    }
+  ]
+}
