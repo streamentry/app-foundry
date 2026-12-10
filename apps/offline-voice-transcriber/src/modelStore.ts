@@ -21,7 +21,7 @@ export async function modelPath(m:Model):Promise<string>{
     if(!asset.localUri && !asset.uri.startsWith('file:')) {
       // Asset.downloadAsync copies the embedded native resource to cache on release.
       // Development Metro URLs are intentionally rejected for transcription.
-      if(__DEV__ && /^https?:/.test(asset.uri)) throw new Error('Use a release build with embedded weights, not Metro.');
+      if(/^https?:/i.test(asset.uri)) throw new Error('Embedded model unavailable. Install a build containing the weights.');
       await asset.downloadAsync();
     }
     const uri=asset.localUri??asset.uri;
@@ -52,7 +52,7 @@ export function downloadModel(m:Model, progress:(n:number)=>void, signal:AbortSi
       if(f.exists) f.delete();
       await part.move(f);
       progress(100);
-    } finally {if(part.exists) part.delete();}
+    } finally {const staged=new File(dir,m.file+'.part');if(staged.exists) staged.delete();}
   })();
 }
 export function removeModel(m:Model){if(!m.bundled){const f=target(m);if(f.exists)f.delete();}}
