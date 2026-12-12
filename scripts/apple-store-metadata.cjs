@@ -74,16 +74,30 @@ function subscriptionTerms(app) {
   ].join('\n');
 }
 
+/**
+ * Free apps answer the numbered Guideline 2.1 "Information Needed" questions (2–7) directly, so the same text
+ * can go in the App Review notes and the Resolution Center reply. Item 1, the screen recording from a
+ * physical device, is attached by a person in App Store Connect.
+ */
+function freeReviewNotes(app) {
+  if (!app.purpose || !app.audience) throw new Error(`${app.name}: set purpose and audience for the App Review notes.`);
+  const services = [
+    'None. There is no account, login, server, analytics, advertising, AI service or payment processor, and the app makes no network requests.',
+    'Records are stored only on the device. Sharing a PDF, CSV or backup file goes through the iOS share sheet, chosen by the user. The Privacy and Support links in Settings open in Safari.',
+    app.reminders ? 'Reminders are local notifications, requested only when the user turns a reminder on.' : 'The app uses no notifications.',
+  ].join(' ');
+  return [
+    `2. Purpose and audience: ${app.purpose} Audience: ${app.audience}`,
+    `3. How to use it: no login, account or sample data is needed. ${app.tryIt.charAt(0).toUpperCase()}${app.tryIt.slice(1)}`,
+    `4. External services: ${services}`,
+    '5. Regional differences: none. The app works the same in every region where it is available (English only).',
+    `6. Regulated industry or third-party material: ${app.regulated ?? `not applicable. ${app.name} is a record keeper for the user's own entries; it does not provide a regulated service, certify anything, or include third-party protected material.`}`,
+    `7. In-App Purchase: none. ${app.name} is free with no in-app purchases, subscriptions or ads.`,
+  ].join('\n\n');
+}
+
 function reviewNotes(app) {
-  if (app.free) {
-    return [
-      `${app.name} is a free offline record keeper. There is no account, login, server or in-app purchase: records are stored only on the device, so no demo account is needed.`,
-      `To try it: ${app.tryIt}`,
-      app.reminders
-        ? 'Reminders are local notifications, requested only when the user turns a reminder on. The app makes no network requests.'
-        : 'The app makes no network requests and uses no notifications.',
-    ].join('\n\n');
-  }
+  if (app.free) return freeReviewNotes(app);
   return [
     `${app.name} is an offline record keeper. There is no account, login or server: records are stored only on the device, so no demo account is needed.`,
     `To try it: ${app.tryIt}`,
@@ -107,6 +121,9 @@ function reviewNotes(app) {
  * @param {boolean} [app.free]       free app: no subscription terms or paywall review notes
  * @param {boolean} [app.reminders]  free app uses local notifications
  * @param {string} app.tryIt         one sentence for the reviewer
+ * @param {string} [app.purpose]     free apps: what the app does, the problem it solves and its value
+ * @param {string} [app.audience]    free apps: who it is for
+ * @param {string} [app.regulated]   free apps: answer for regulated industries, when the generic one does not fit
  */
 function appleMetadata(app) {
   const keywords = app.keywords.join(',');
