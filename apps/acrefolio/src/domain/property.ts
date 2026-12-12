@@ -37,7 +37,7 @@ export interface PropertySystem {
   readonly kind: SystemKind;
   /** Owner-chosen repeat interval in whole months, or null when not repeating. */
   readonly intervalMonths: number | null;
-  /** Owner-entered next due date; wins over the interval when set. */
+  /** Owner-entered next due date; wins over the interval until a service is logged on or after it. */
   readonly dueOverride: DateKey | null;
   readonly notes: string;
 }
@@ -179,10 +179,17 @@ export function lastService(systemId: string, entries: readonly ServiceEntry[]):
   return sortEntries(entries.filter((e) => e.systemId === systemId))[0] ?? null;
 }
 
-export function nextDue(system: PropertySystem, entries: readonly ServiceEntry[]): DateKey | null {
-  if (system.dueOverride) return system.dueOverride;
-  if (system.intervalMonths === null) return null;
+/** True when a set due date has been satisfied by a service logged on or after it. */
+export function isDueOverrideSatisfied(system: PropertySystem, entries: readonly ServiceEntry[]): boolean {
+  if (!system.dueOverride) return false;
   const last = lastService(system.id, entries);
+  return last !== null && last.date >= system.dueOverride;
+}
+
+export function nextDue(system: PropertySystem, entries: readonly ServiceEntry[]): DateKey | null {
+  const last = lastService(system.id, entries);
+  if (system.dueOverride && !isDueOverrideSatisfied(system, entries)) return system.dueOverride;
+  if (system.intervalMonths === null) return null;
   return last ? addMonths(last.date, system.intervalMonths) : null;
 }
 
@@ -224,6 +231,14 @@ export function summarize(systems: readonly PropertySystem[], entries: readonly 
     .sort((a, b) => STATUS_ORDER[a.status] - STATUS_ORDER[b.status]
       || (a.due ?? '9999').localeCompare(b.due ?? '9999')
       || a.system.name.localeCompare(b.system.name));
+}
+
+/** One-line summary of what a backup holds, for the restore confirmation. */
+export function describeBackup(backup: Pick<Backup, 'systems' | 'entries' | 'exportedAt'>): string {
+  const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
+  const base = `${plural(backup.systems.length, 'system')} and ${plural(backup.entries.length, 'service')}`;
+  const day = backup.exportedAt.slice(0, 10);
+  return DATE_RE.test(day) ? `${base}, saved ${day}` : base;
 }
 
 export function describeDue(summary: Pick<SystemSummary, 'status' | 'daysUntilDue'>): string {
