@@ -5,6 +5,7 @@ import { FlashList } from '@shopify/flash-list';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon, type IconName } from '@foundry/icons';
 import { dateKey, fromDateKey, type DueStatus } from '../domain/property';
+import { spokenDate } from '../domain/display';
 import { hapticSelection } from './haptics';
 import { fonts, MIN_TARGET, STATUS_ICON, space, STATUS_WORD, statusColor, useAcreTheme } from './theme';
 
@@ -133,7 +134,7 @@ export function ServiceCard({ title, kicker, kindIcon, status, dueLine, dueDate,
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${title}, ${kicker}. ${dueLine}. ${detail}`}
+      accessibilityLabel={`${title}, ${kicker}. ${dueLine}${dueDate ? `, ${spokenDate(dueDate)}` : ''}. ${detail}`}
       accessibilityHint="Opens the service history"
       onPress={onPress}
       style={({ pressed }) => [styles.card, { backgroundColor: p.paper, borderColor: p.rule, transform: [{ scale: pressed ? 0.985 : 1 }] }]}
@@ -283,7 +284,7 @@ export function DateField({ label, value, onChange, optional = false }: {
       <View style={styles.dateRow}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`${label}: ${value ?? 'not set'}`}
+          accessibilityLabel={`${label}: ${value ? spokenDate(value) : 'not set'}`}
           accessibilityHint="Opens a date picker"
           onPress={() => setOpen((v) => !v)}
           style={[styles.input, styles.dateButton, { backgroundColor: p.paper, borderColor: p.rule }]}

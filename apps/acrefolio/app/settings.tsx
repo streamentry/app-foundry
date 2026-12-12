@@ -3,6 +3,7 @@ import { Alert, Linking, StyleSheet, Switch, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import Constants from 'expo-constants';
 import { deleteAllRecords } from '../src/data/repository';
+import { describeBackup } from '../src/domain/property';
 import { pickBackup, restoreBackup, shareBackup, shareServiceCSV } from '../src/services/files';
 import { disableReminders, enableReminders, remindersEnabled } from '../src/services/reminders';
 import { usePro, useRecords } from '../src/state/AppState';
@@ -54,13 +55,21 @@ export default function Settings() {
     void run(async () => {
       const backup = await pickBackup();
       if (!backup) return null;
-      const confirmed = await new Promise<boolean>((resolve) => Alert.alert(
+      const choice = await new Promise<'cancel' | 'backup' | 'replace'>((resolve) => Alert.alert(
         'Replace all records?',
-        `This backup has ${backup.systems.length} system${backup.systems.length === 1 ? '' : 's'} and ${backup.entries.length} service${backup.entries.length === 1 ? '' : 's'}. Everything currently in Acrefolio will be replaced. This cannot be undone.`,
-        [{ text: 'Cancel', style: 'cancel', onPress: () => resolve(false) }, { text: 'Replace', style: 'destructive', onPress: () => resolve(true) }],
-        { cancelable: true, onDismiss: () => resolve(false) },
+        `${describeBackup(backup)}. Everything currently in Acrefolio will be replaced. This cannot be undone.`,
+        [
+          { text: 'Cancel', style: 'cancel', onPress: () => resolve('cancel') },
+          { text: 'Back up first', onPress: () => resolve('backup') },
+          { text: 'Replace', style: 'destructive', onPress: () => resolve('replace') },
+        ],
+        { cancelable: true, onDismiss: () => resolve('cancel') },
       ));
-      if (!confirmed) return 'Restore cancelled. Nothing was changed.';
+      if (choice === 'cancel') return 'Restore cancelled. Nothing was changed.';
+      if (choice === 'backup') {
+        await shareBackup();
+        return 'Nothing was replaced. Restore again once your backup is saved.';
+      }
       await restoreBackup(backup);
       await refresh();
       return 'Backup restored.';

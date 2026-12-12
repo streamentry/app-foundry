@@ -12,10 +12,10 @@ function lastLine(s: SystemSummary): string {
   return `Last: ${WORK_LABELS[s.last.work].toLowerCase()} ${s.last.date}${who}`;
 }
 
-function Tally({ value, label, color }: { value: number; label: string; color: string }) {
+function Tally({ value, label, color, spoken }: { value: number; label: string; color: string; spoken?: string }) {
   const { p } = useAcreTheme();
   return (
-    <View style={styles.tally} accessible accessibilityLabel={`${value} ${label}`}>
+    <View style={styles.tally} accessible accessibilityLabel={spoken ?? `${value} ${label}`}>
       <Text style={[styles.tallyValue, { color }]}>{String(value).padStart(2, '0')}</Text>
       <Text style={[styles.tallyLabel, { color: p.muted }]}>{label.toUpperCase()}</Text>
     </View>
@@ -58,7 +58,7 @@ export default function Passport() {
         <View style={[styles.tallies, { borderColor: p.rule, backgroundColor: p.paper }]}>
           <Tally value={summaries.length} label="systems" color={p.ink} />
           <Tally value={overdue} label="overdue" color={overdue ? p.overdue : p.muted} />
-          <Tally value={soon} label="due ≤30 days" color={soon ? p.soon : p.muted} />
+          <Tally value={soon} label="due ≤30 days" color={soon ? p.soon : p.muted} spoken={`${soon} due within 30 days`} />
         </View>
       ) : null}
 

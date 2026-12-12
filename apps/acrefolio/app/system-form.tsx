@@ -85,7 +85,7 @@ export default function SystemForm() {
         maxLength={3}
       />
       <DateField label="Next due date (optional)" value={due} onChange={setDue} optional />
-      <Body muted>A date set here wins over the repeat interval.</Body>
+      <Body muted>A set date applies until you log a service on or after it.</Body>
       <Field label="Notes" value={notes} onChangeText={setNotes} placeholder="Tank size, lid location, permit number…" multiline maxLength={500} />
       {existing ? <Button kind="danger" icon="delete" label="Delete system" accessibilityLabel="Delete system and its history" onPress={remove} /> : null}
     </Screen>

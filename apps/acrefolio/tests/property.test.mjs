@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  addMonths, assertDateKey, daysBetween, describeDue, dueStatus, formatMoney, makeBackup, makeEntry, makeSystem,
-  newId, nextDue, parseBackup, parseMoney, summarize, toCSV,
+  addMonths, assertDateKey, daysBetween, describeBackup, describeDue, dueStatus, formatMoney, isDueOverrideSatisfied,
+  makeBackup, makeEntry, makeSystem, newId, nextDue, parseBackup, parseMoney, summarize, toCSV,
 } from '../src/domain/property.ts';
 
 const septic = makeSystem({ id: 's1', name: 'Back field tank', kind: 'septic', intervalMonths: 36, dueOverride: null, notes: '' });
@@ -26,6 +26,35 @@ test('next due: override beats interval; no history means unscheduled', () => {
   assert.equal(nextDue({ ...septic, dueOverride: '2026-12-20' }, entries), '2026-12-20');
   assert.equal(nextDue(well, entries), null);
   assert.equal(nextDue({ ...septic, intervalMonths: null }, entries), null);
+});
+
+test('a set date is satisfied by a service on or after it', () => {
+  const dated = { ...septic, dueOverride: '2026-06-01' };
+  const onDate = [entry('e1', 's1', '2026-06-01')];
+  const after = [entry('e1', 's1', '2026-07-15')];
+  const day = [entry('e1', 's1', '2026-06-02')];
+  const before = [entry('e1', 's1', '2026-05-31')];
+  assert.equal(nextDue(dated, onDate), '2029-06-01');
+  assert.equal(nextDue(dated, after), '2029-07-15');
+  assert.equal(nextDue({ ...dated, intervalMonths: null }, day), null);
+  assert.equal(nextDue(dated, before), '2026-06-01');
+  assert.equal(isDueOverrideSatisfied(dated, onDate), true);
+  assert.equal(isDueOverrideSatisfied(dated, after), true);
+  assert.equal(isDueOverrideSatisfied({ ...dated, intervalMonths: null }, day), true);
+  assert.equal(isDueOverrideSatisfied(dated, before), false);
+  assert.equal(isDueOverrideSatisfied(dated, []), false);
+  assert.equal(isDueOverrideSatisfied(septic, onDate), false);
+});
+
+test('describeBackup counts and dates a backup', () => {
+  const sys = [septic, well, { ...septic, id: 's3' }];
+  const ents = Array.from({ length: 12 }, (_, i) => entry(`e${i}`, 's1', '2026-01-01'));
+  assert.equal(describeBackup({ systems: sys, entries: ents, exportedAt: '2026-12-01T09:30:00.000Z' }),
+    '3 systems and 12 services, saved 2026-12-01');
+  assert.equal(describeBackup({ systems: [septic], entries: [entry('e1', 's1', '2026-01-01')], exportedAt: '2026-12-01T00:00:00.000Z' }),
+    '1 system and 1 service, saved 2026-12-01');
+  assert.equal(describeBackup({ systems: [], entries: [], exportedAt: '' }), '0 systems and 0 services');
+  assert.equal(describeBackup({ systems: [septic], entries: [], exportedAt: 'yesterday' }), '1 system and 0 services');
 });
 
 test('due status boundaries and wording', () => {
