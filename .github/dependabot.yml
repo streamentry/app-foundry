@@ -15,6 +15,8 @@ updates:
       - dependency-name: expo
         update-types: ["version-update:semver-major"]
       - dependency-name: "@types/react"
+      # Expo SDK pins this native module (expo install --check fails otherwise).
+      - dependency-name: "@react-native-community/datetimepicker"
       - dependency-name: eslint
         update-types: ["version-update:semver-major"]
       - dependency-name: "@eslint/js"
