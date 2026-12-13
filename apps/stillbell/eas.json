@@ -14,5 +14,13 @@
     "production": {
       "autoIncrement": false
     }
+  },
+  "submit": {
+    "production": {
+      "ios": {
+        "ascAppId": "6846739128",
+        "metadataPath": "./store.config.js"
+      }
+    }
   }
 }
