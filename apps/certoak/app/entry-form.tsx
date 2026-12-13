@@ -4,28 +4,30 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { deleteEntry, saveEntry } from '../src/data/repository';
 import {
   CATEGORIES, CATEGORY_LABELS, creditsText, dateKey, daysBetween, ENTRY_STATUS_LABELS, ENTRY_STATUSES, inCycle, makeEntry, newId,
-  openCycle, parseCredits, type Category, type EntryStatus,
+  openCycle, parseCredits, repeatDraft, type Category, type EntryStatus,
 } from '../src/domain/certs';
 import { useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, Choice, DateField, Field, Screen } from '../src/ui/components';
 import { hapticSuccess } from '../src/ui/haptics';
 
 export default function EntryForm() {
-  const { certId, id } = useLocalSearchParams<{ certId: string; id?: string }>();
+  const { certId, id, from } = useLocalSearchParams<{ certId: string; id?: string; from?: string }>();
   const { certs, cycles, entries, refresh } = useRecords();
   const cert = certs.find((c) => c.id === certId);
   const existing = id ? entries.find((e) => e.id === id) : undefined;
   const cycle = existing ? cycles.find((c) => c.id === existing.cycleId) : cert ? openCycle(cert.id, cycles) : null;
   const today = dateKey(new Date());
+  const source = !existing && from ? entries.find((e) => e.id === from) : undefined;
+  const draft = source ? repeatDraft(source, today) : null;
 
-  const [date, setDate] = useState<string | null>(existing?.date ?? today);
-  const [title, setTitle] = useState(existing?.title ?? '');
-  const [provider, setProvider] = useState(existing?.provider ?? '');
-  const [category, setCategory] = useState<Category>(existing?.category ?? 'training');
-  const [credits, setCredits] = useState(existing ? creditsText(existing.quarters) : '');
-  const [evidence, setEvidence] = useState(existing?.evidence ?? '');
-  const [note, setNote] = useState(existing?.note ?? '');
-  const [status, setStatus] = useState<EntryStatus>(existing?.status ?? 'logged');
+  const [date, setDate] = useState<string | null>(existing?.date ?? draft?.date ?? today);
+  const [title, setTitle] = useState(existing?.title ?? draft?.title ?? '');
+  const [provider, setProvider] = useState(existing?.provider ?? draft?.provider ?? '');
+  const [category, setCategory] = useState<Category>(existing?.category ?? draft?.category ?? 'training');
+  const [credits, setCredits] = useState(existing ? creditsText(existing.quarters) : draft ? creditsText(draft.quarters) : '');
+  const [evidence, setEvidence] = useState(existing?.evidence ?? draft?.evidence ?? '');
+  const [note, setNote] = useState(existing?.note ?? draft?.note ?? '');
+  const [status, setStatus] = useState<EntryStatus>(existing?.status ?? draft?.status ?? 'logged');
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
@@ -104,6 +106,11 @@ export default function EntryForm() {
       <Choice label="Status (your own note)" options={ENTRY_STATUSES} labels={ENTRY_STATUS_LABELS} value={status} onChange={setStatus}
         help="Only the issuer can accept credits." />
       <Field label="Note" value={note} onChangeText={setNote} placeholder="Topics covered, domain, audit notes…" multiline maxLength={500} />
+      {existing && openCycle(cert.id, cycles) ? (
+        <Button kind="quiet" icon="history" label="Log again" accessibilityLabel="Log this activity again today"
+          hint="Opens a new entry with the same title, provider, category and credits"
+          onPress={() => router.replace({ pathname: '/entry-form', params: { certId: cert.id, from: existing.id } })} />
+      ) : null}
       {existing ? <Button kind="danger" icon="delete" label="Delete entry" accessibilityLabel="Delete this entry" onPress={remove} /> : null}
     </Screen>
   );

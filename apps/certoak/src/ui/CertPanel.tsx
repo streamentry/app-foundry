@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@foundry/icons';
 import { creditsText, describeDaysLeft, describeFee, describeGauge, describePace, formatCredits, type CertSummary } from '../domain/certs';
+import { spokenDate } from '../domain/display';
 import { CycleGauge, StatusTag } from './components';
 import { fonts, MIN_TARGET, space, STATUS_WORD, statusColor, tabular, useOakTheme } from './theme';
 
@@ -25,7 +26,7 @@ export function CertPanel({ summary, onPress }: { summary: CertSummary; onPress:
   const label = [
     `${cert.name}, ${cert.issuer}`, STATUS_WORD[progress.status].toLowerCase(),
     req === null ? `${creditsText(progress.loggedQuarters)} credits logged` : `${creditsText(progress.loggedQuarters)} of ${creditsText(req)} credits logged`,
-    `${days}, cycle ends ${progress.cycle.end}`, pace, fee ?? '',
+    `${days}, cycle ends ${spokenDate(progress.cycle.end)}`, pace, fee ?? '',
   ].filter(Boolean).join('. ');
 
   return (
