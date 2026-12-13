@@ -1,8 +1,28 @@
 import { generatePuzzle, newGame, placeDigit, toggleNote, addElapsed, type Game, type SolveRecord } from './domain';
 
 /** Store-screenshot states. Only reachable in builds made with EXPO_PUBLIC_DEMO_SEED=1. */
+import { Platform, Settings } from 'react-native';
+
 export const DEMO_ENABLED = process.env.EXPO_PUBLIC_DEMO_SEED === '1';
 export type DemoShot = 'mid' | 'notes' | 'solved' | 'hard';
+const SHOTS: readonly DemoShot[] = ['mid', 'notes', 'solved', 'hard'];
+
+/**
+ * The screenshot state, from `?demo=<shot>` or (iOS) the launch argument `-GridwellDemo <shot>`, which needs no
+ * "Open in" prompt. Always null outside demo builds.
+ */
+export function demoShot(param: string | undefined): DemoShot | null {
+  if (!DEMO_ENABLED) return null;
+  const arg: unknown = Platform.OS === 'ios' ? Settings.get('GridwellDemo') : undefined;
+  return SHOTS.find((s) => s === param || s === arg) ?? null;
+}
+
+/** Demo builds only: `-GridwellDemoRoute settings` opens Settings for its screenshot. */
+export function demoRoute(): string | null {
+  if (!DEMO_ENABLED || Platform.OS !== 'ios') return null;
+  const route: unknown = Settings.get('GridwellDemoRoute');
+  return route === 'settings' ? '/settings' : null;
+}
 
 export function demoGame(shot: DemoShot): Game {
   const difficulty = shot === 'hard' ? 'hard' : 'medium';

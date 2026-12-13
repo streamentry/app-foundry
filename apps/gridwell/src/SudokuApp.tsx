@@ -5,7 +5,7 @@ import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { Icon, type IconName } from '@foundry/icons';
 import { Board } from './Board';
 import { dayKey } from './dates';
-import { DEMO_ENABLED, DEMO_RECORDS, demoGame, type DemoShot } from './demo';
+import { DEMO_RECORDS, demoGame, demoRoute, demoShot } from './demo';
 import {
   DIFFICULTIES, DIFFICULTY_LABEL, addElapsed, bestTime, dailySeed, digitCounts, erase, formatTime, generatePuzzle,
   newGame, placeDigit, recordFor, toggleNote, undo, wrongCells, type Difficulty,
@@ -67,7 +67,7 @@ export default function SudokuApp() {
   useEffect(() => { void load(); }, []);
 
   // First launch (or an unreadable save): open today's puzzle.
-  const shot: DemoShot | null = DEMO_ENABLED ? ((['mid', 'notes', 'solved', 'hard'] as const).find((s) => s === demo) ?? null) : null;
+  const shot = demoShot(demo);
 
   useEffect(() => {
     if (ready && !game && !shot) start(dailySeed(dayKey(new Date())), 'medium');
@@ -79,7 +79,9 @@ export default function SudokuApp() {
     setDemo(demoGame(shot), DEMO_RECORDS);
     setSelected(shot === 'solved' ? null : 40);
     setNotesMode(shot === 'notes');
-  }, [shot, ready]);
+    const route = demoRoute();
+    if (route) router.push(route);
+  }, [shot, ready, router]);
 
   // The clock runs only while this screen is in front, the app is active and the puzzle is unsolved.
   useFocusEffect(useCallback(() => {
