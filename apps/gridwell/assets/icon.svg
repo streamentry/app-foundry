@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Gridwell icon</title>
+  <rect width="1024" height="1024" fill="#F4F0E6"/>
+  <rect x="152" y="152" width="720" height="720" rx="40" fill="#FFFDF7"/>
+  <line x1="232.0" y1="152" x2="232.0" y2="872" stroke="#CFC8B8" stroke-width="6"/>
+  <line x1="152" y1="232.0" x2="872" y2="232.0" stroke="#CFC8B8" stroke-width="6"/>
+  <line x1="312.0" y1="152" x2="312.0" y2="872" stroke="#CFC8B8" stroke-width="6"/>
+  <line x1="152" y1="312.0" x2="872" y2="312.0" stroke="#CFC8B8" stroke-width="6"/>
+  <line x1="472.0" y1="152" x2="472.0" y2="872" stroke="#CFC8B8" stroke-width="6"/>
+  <line x1="152" y1="472.0" x2="872" y2="472.0" stroke="#CFC8B8" stroke-width="6"/>
+  <line x1="552.0" y1="152" x2="552.0" y2="872" stroke="#CFC8B8" stroke-width="6"/>
+  <line x1="152" y1="552.0" x2="872" y2="552.0" stroke="#CFC8B8" stroke-width="6"/>
+  <line x1="712.0" y1="152" x2="712.0" y2="872" stroke="#CFC8B8" stroke-width="6"/>
+  <line x1="152" y1="712.0" x2="872" y2="712.0" stroke="#CFC8B8" stroke-width="6"/>
+  <line x1="792.0" y1="152" x2="792.0" y2="872" stroke="#CFC8B8" stroke-width="6"/>
+  <line x1="152" y1="792.0" x2="872" y2="792.0" stroke="#CFC8B8" stroke-width="6"/>
+  <rect x="392.0" y="392.0" width="240.0" height="240.0" fill="#1F4E8C"/>
+  <line x1="392.0" y1="152" x2="392.0" y2="872" stroke="#2B2823" stroke-width="22" stroke-linecap="round"/>
+  <line x1="152" y1="392.0" x2="872" y2="392.0" stroke="#2B2823" stroke-width="22" stroke-linecap="round"/>
+  <line x1="632.0" y1="152" x2="632.0" y2="872" stroke="#2B2823" stroke-width="22" stroke-linecap="round"/>
+  <line x1="152" y1="632.0" x2="872" y2="632.0" stroke="#2B2823" stroke-width="22" stroke-linecap="round"/>
+  <rect x="152" y="152" width="720" height="720" rx="18" fill="none" stroke="#2B2823" stroke-width="22"/>
+  <path d="M449.6 516.8 L495.2 560.0 L579.2 464.0" fill="none" stroke="#FFFDF7" stroke-width="44.0" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

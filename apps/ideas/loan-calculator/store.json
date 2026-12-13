@@ -1,0 +1,24 @@
+{
+  "status": "draft-unverified-do-not-publish",
+  "locale": "en-US",
+  "title": "Loan Calculator: Payline",
+  "subtitle": "Payments & amortization",
+  "primaryQuery": "loan calculator",
+  "keywordHypotheses": [
+    "loan calculator",
+    "mortgage calculator",
+    "amortization"
+  ],
+  "googlePlayShortDescription": "See the monthly payment and total interest for a loan",
+  "seoTitle": "Loan Calculator: Payline | Payments & amortization",
+  "seoSlug": "loan-calculator",
+  "seoDescription": "See the monthly payment and total interest for a loan",
+  "descriptionDraft": "See the monthly payment and total interest for a loan. Works offline. Private, local records. No account required. Research prototype.",
+  "priceHypothesis": {
+    "monthlyUSD": 0,
+    "annualUSD": 0,
+    "implemented": false,
+    "note": "Launches free (AGENTS.md monetization)."
+  },
+  "releaseGate": "Live keyword popularity check, naming and trademark audit; bespoke native UI, original screenshots, accurate claims, privacy labels, device QA and human approval."
+}

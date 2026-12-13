@@ -1,0 +1,98 @@
+#!/usr/bin/env node
+/**
+ * Upload an Android App Bundle to Google Play and update the en-US listing text, through the Play Developer API.
+ *
+ * Usage: node scripts/store/play-upload.mjs <app-id> <path.aab> [--track internal|production] [--commit]
+ *
+ * - The app must already exist in Play Console (created in the web UI) with its package name.
+ * - Credentials: GOOGLE_PLAY_SA = path to a service-account JSON with release rights for the app. Never commit it.
+ * - Listing text comes from apps/<app-id>/store/play.json: { title ≤30, shortDescription ≤80, fullDescription ≤4000 }.
+ * - Without --commit the edit is validated and discarded (dry run). Production releases roll out at 100%.
+ * - Run outside an agent sandbox: Node must reach oauth2.googleapis.com and androidpublisher.googleapis.com.
+ */
+import { createSign } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const API = 'https://androidpublisher.googleapis.com/androidpublisher/v3/applications';
+const UPLOAD = 'https://androidpublisher.googleapis.com/upload/androidpublisher/v3/applications';
+
+function fail(message) {
+  console.error(`play-upload: ${message}`);
+  process.exit(1);
+}
+
+const [appId, aabPath, ...rest] = process.argv.slice(2);
+if (!appId || !aabPath) fail('usage: play-upload.mjs <app-id> <path.aab> [--track internal|production] [--commit]');
+const trackIndex = rest.indexOf('--track');
+const track = trackIndex >= 0 ? rest[trackIndex + 1] : 'internal';
+if (!['internal', 'alpha', 'beta', 'production'].includes(track)) fail(`unknown track ${track}`);
+const commit = rest.includes('--commit');
+
+const root = new URL('../..', import.meta.url).pathname;
+const appJson = JSON.parse(readFileSync(join(root, 'apps', appId, 'app.json'), 'utf8')).expo;
+const pkg = appJson?.android?.package;
+if (!pkg) fail(`apps/${appId}/app.json has no android.package`);
+const listing = JSON.parse(readFileSync(join(root, 'apps', appId, 'store', 'play.json'), 'utf8'));
+for (const [field, max] of [['title', 30], ['shortDescription', 80], ['fullDescription', 4000]]) {
+  if (typeof listing[field] !== 'string' || !listing[field].trim()) fail(`store/play.json: ${field} is missing`);
+  if (listing[field].length > max) fail(`store/play.json: ${field} is ${listing[field].length} characters (max ${max})`);
+}
+
+const saPath = process.env.GOOGLE_PLAY_SA;
+if (!saPath) fail('set GOOGLE_PLAY_SA to the service-account JSON path');
+const sa = JSON.parse(readFileSync(saPath, 'utf8'));
+
+async function accessToken() {
+  const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+  const now = Math.floor(Date.now() / 1000);
+  const unsigned = `${b64({ alg: 'RS256', typ: 'JWT' })}.${b64({
+    iss: sa.client_email, scope: 'https://www.googleapis.com/auth/androidpublisher',
+    aud: 'https://oauth2.googleapis.com/token', iat: now, exp: now + 3600,
+  })}`;
+  const signature = createSign('RSA-SHA256').update(unsigned).sign(sa.private_key, 'base64url');
+  const res = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: `${unsigned}.${signature}` }),
+  });
+  if (!res.ok) fail(`token request failed: ${res.status} ${await res.text()}`);
+  return (await res.json()).access_token;
+}
+
+const token = await accessToken();
+async function call(method, url, body, contentType = 'application/json') {
+  const res = await fetch(url, {
+    method,
+    headers: { authorization: `Bearer ${token}`, ...(body ? { 'content-type': contentType } : {}) },
+    body: body && contentType === 'application/json' ? JSON.stringify(body) : body,
+  });
+  const text = await res.text();
+  if (!res.ok) fail(`${method} ${url.replace(API, '').replace(UPLOAD, '')} → ${res.status} ${text}`);
+  return text ? JSON.parse(text) : {};
+}
+
+const edit = await call('POST', `${API}/${pkg}/edits`, {});
+const base = `${API}/${pkg}/edits/${edit.id}`;
+console.log(`edit ${edit.id} for ${pkg}`);
+
+const bundle = await call('POST', `${UPLOAD}/${pkg}/edits/${edit.id}/bundles?uploadType=media`, readFileSync(aabPath), 'application/octet-stream');
+console.log(`uploaded bundle versionCode ${bundle.versionCode}`);
+
+await call('PUT', `${base}/tracks/${track}`, {
+  track,
+  releases: [{ name: `${appJson.version} (${bundle.versionCode})`, versionCodes: [String(bundle.versionCode)], status: 'completed' }],
+});
+console.log(`track ${track}: ${appJson.version} (${bundle.versionCode}) completed`);
+
+await call('PUT', `${base}/listings/en-US`, { language: 'en-US', ...listing });
+console.log('listing en-US updated');
+
+if (commit) {
+  await call('POST', `${base}:commit`);
+  console.log('committed');
+} else {
+  await call('POST', `${base}:validate`);
+  await call('DELETE', base);
+  console.log('validated and discarded (dry run; pass --commit to publish)');
+}

@@ -1,0 +1,54 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Gridwell privacy"
+  description="How Gridwell stores your sudoku games and times."
+  path="/gridwell/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Privacy · Gridwell</p>
+    <h1>Your games stay on your phone.</h1>
+    <p class="updated-line">Effective 14 December 2026</p>
+
+    {!supportEmail && (
+      <aside class="draft-notice" aria-label="Publication status">
+        <strong>Pre-release notice</strong>
+        <p>The privacy contact is not set yet. This page is not ready to serve as the store privacy policy.</p>
+      </aside>
+    )}
+
+    <div class="prose-block">
+      <h2>What the app stores</h2>
+      <p>
+        The puzzle you are playing (its numbers, your notes, moves and time), the times and mistake counts
+        of puzzles you have solved, and your Show mistakes setting. These are kept in local storage on
+        your device. Gridwell has no account, cloud sync, advertising, analytics or tracking, makes no
+        network requests, and Tini Apps does not receive any of your data.
+      </p>
+
+      <h2>Purchases</h2>
+      <p>Gridwell is free. It has no purchases, and it does not use your store account.</p>
+
+      <h2>Deletion</h2>
+      <p>
+        Settings → Reset statistics deletes your solve history after you confirm. Starting a new puzzle
+        replaces the saved game. Deleting the app removes all of its data unless your operating system
+        keeps it in a device backup.
+      </p>
+
+      <h2>Permissions</h2>
+      <p>Gridwell does not ask for notifications, location, contacts, camera, microphone or any other permission.</p>
+
+      <h2>Children</h2>
+      <p>Gridwell is a general-audience puzzle game. It collects no information from anyone, including children.</p>
+
+      <h2>Contact</h2>
+      {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </div>
+  </article>
+</SiteLayout>

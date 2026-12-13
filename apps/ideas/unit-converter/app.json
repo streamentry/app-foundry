@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Unit Converter: Swapscale",
+    "slug": "foundry-idea-125",
+    "scheme": "foundry-idea-125",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.streamentry.foundry.idea.i125"
+    },
+    "android": {
+      "edgeToEdgeEnabled": true,
+      "package": "com.streamentry.foundry.idea.i125"
+    },
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}

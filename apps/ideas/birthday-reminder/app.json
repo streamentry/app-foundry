@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Birthday Reminder: Candleday",
+    "slug": "foundry-idea-135",
+    "scheme": "foundry-idea-135",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.streamentry.foundry.idea.i135"
+    },
+    "android": {
+      "edgeToEdgeEnabled": true,
+      "package": "com.streamentry.foundry.idea.i135"
+    },
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}

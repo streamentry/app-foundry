@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Meditation Timer: Stillbell",
+    "slug": "foundry-idea-123",
+    "scheme": "foundry-idea-123",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.streamentry.foundry.idea.i123"
+    },
+    "android": {
+      "edgeToEdgeEnabled": true,
+      "package": "com.streamentry.foundry.idea.i123"
+    },
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}

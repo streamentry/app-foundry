@@ -1,0 +1,62 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Stillbell privacy"
+  description="How Stillbell stores your settings and session history."
+  path="/stillbell/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Privacy · Stillbell</p>
+    <h1>Your sits stay on your phone.</h1>
+    <p class="updated-line">Effective 14 December 2026</p>
+
+    {!supportEmail && (
+      <aside class="draft-notice" aria-label="Publication status">
+        <strong>Pre-release notice</strong>
+        <p>The privacy contact is not set yet. This page is not ready to serve as the store privacy policy.</p>
+      </aside>
+    )}
+
+    <div class="prose-block">
+      <h2>What the app stores</h2>
+      <p>
+        Your settings (length, bells, settle-in time) and a list of your completed sits (date and length).
+        These are kept in local storage on your device. Stillbell has no account, cloud sync, advertising,
+        analytics or tracking, makes no network requests, and Tini Apps does not receive any of your data.
+      </p>
+
+      <h2>Chime when locked</h2>
+      <p>
+        If you turn this on, Stillbell asks your operating system for permission to show notifications and
+        schedules one local notification for the end of a sit. It is scheduled on your device, not sent from a
+        server, and Stillbell has no push token. Turn it off in Settings, or in your phone's notification settings.
+      </p>
+
+      <h2>Purchases</h2>
+      <p>Stillbell is free. It has no purchases, and it does not use your store account.</p>
+
+      <h2>Deletion</h2>
+      <p>
+        Use Settings → Delete history, after you confirm. Deleting the app removes all of its data unless your
+        operating system keeps it in a device backup.
+      </p>
+
+      <h2>Permissions</h2>
+      <p>
+        Stillbell asks only for notifications, and only if you turn on Chime when locked. It does not ask for
+        location, contacts, camera, photos or microphone.
+      </p>
+
+      <h2>Children</h2>
+      <p>Stillbell is a general-audience tool. It collects no information from anyone, including children.</p>
+
+      <h2>Contact</h2>
+      {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </div>
+  </article>
+</SiteLayout>

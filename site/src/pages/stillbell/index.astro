@@ -1,0 +1,54 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Stillbell — A Quiet Meditation Timer That Works Offline"
+  description="A meditation timer for iPhone and Android: choose the minutes, hear a singing-bowl bell at the start and end, optional interval bells. No ads, no account, no internet needed."
+  path="/stillbell/"
+>
+  <article class="page-width document-page product-page">
+    <p class="eyebrow">Tini Apps product</p>
+    <h1>Stillbell</h1>
+    <p class="page-intro">
+      A quiet timer for sitting. Pick the minutes, press Begin, and put the phone down. A singing-bowl bell
+      opens and closes the session. Free, offline, with no ads or account.
+    </p>
+
+    <div class="product-facts">
+      <section>
+        <h2>Set once, begin</h2>
+        <p>Presets from 5 to 45 minutes, or any length from 1 minute to 3 hours. Stillbell remembers your last choice.</p>
+      </section>
+      <section>
+        <h2>Bells you choose</h2>
+        <p>A start bell, an end bell, and an optional interval bell every 5, 10 or 15 minutes. All play even when the ring switch is on silent.</p>
+      </section>
+      <section>
+        <h2>Accurate time</h2>
+        <p>The clock follows the real time, so pausing, resuming or leaving the app briefly never drifts. The screen stays on while you sit.</p>
+      </section>
+      <section>
+        <h2>A private history</h2>
+        <p>Minutes today, this week and your streak, stored only on your phone. Delete them any time.</p>
+      </section>
+    </div>
+
+    <section class="prose-block">
+      <h2>Free</h2>
+      <p>Stillbell is free. It has no purchases, no ads and no account.</p>
+      <h2>What it does not do</h2>
+      <p>
+        Stillbell is a timer. It has no guided meditations, and it makes no medical or mental-health claims.
+        Your history stays on the device you use.
+      </p>
+    </section>
+
+    <div class="page-links">
+      <a class="button button-primary" href="/stillbell/privacy/">Privacy and data</a>
+      <a class="text-link" href="/stillbell/support/">Get help</a>
+    </div>
+  </article>
+</SiteLayout>

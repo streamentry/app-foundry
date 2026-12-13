@@ -74,7 +74,28 @@ function subscriptionTerms(app) {
   ].join('\n');
 }
 
+/**
+ * Free apps that set `purpose` answer the numbered Guideline 2.1 "Information Needed" questions (2–7) up front.
+ * Item 1, the screen recording from a physical device, is attached by a person in App Store Connect.
+ */
+function freeReviewNotes(app) {
+  if (!app.audience) throw new Error(`${app.name}: set audience with purpose for the App Review notes.`);
+  const services = app.services ?? [
+    'None. There is no account, login, server, analytics, advertising, AI service or payment processor, and the app makes no network requests.',
+    app.reminders ? 'Reminders are local notifications, requested only when the user turns a reminder on.' : 'The app uses no notifications.',
+  ].join(' ');
+  return [
+    `2. Purpose and audience: ${app.purpose} Audience: ${app.audience}`,
+    `3. How to use it: no login, account or sample data is needed. ${app.tryIt.charAt(0).toUpperCase()}${app.tryIt.slice(1)}`,
+    `4. External services: ${services}`,
+    '5. Regional differences: none. The app works the same in every region where it is available (English only).',
+    `6. Regulated industry or third-party material: ${app.regulated ?? 'not applicable. The app does not provide a regulated service, certify anything, or include third-party protected material.'}`,
+    `7. In-App Purchase: none. ${app.name} is free with no in-app purchases, subscriptions or ads.`,
+  ].join('\n\n');
+}
+
 function reviewNotes(app) {
+  if (app.free && app.purpose) return freeReviewNotes(app);
   if (app.free) {
     return [
       `${app.name} is a free offline record keeper. There is no account, login, server or in-app purchase: records are stored only on the device, so no demo account is needed.`,
@@ -108,6 +129,10 @@ function reviewNotes(app) {
  * @param {boolean} [app.reminders]  free app uses local notifications
  * @param {string} app.tryIt         one sentence for the reviewer
  * @param {string} [app.releaseNotes] "What's New" text; sent only for versions after 1.0.0
+ * @param {string} [app.purpose]     free apps: what it does and why; turns on the numbered 2.1 answers
+ * @param {string} [app.audience]    free apps with purpose: who it is for
+ * @param {string} [app.services]    free apps with purpose: answer 4 (external services) when the default does not fit
+ * @param {string} [app.regulated]   free apps with purpose: answer 6 when the generic one does not fit
  */
 /** The App Store version string comes from the app's own app.json (expo.version), so a listing never targets a live version. */
 function appVersion(dir) {

@@ -4,9 +4,9 @@ import { join } from 'node:path';
 
 const load = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const data = load('docs/ideas/ideas.json');
-assert.equal(data.ideas.length, 120);
-assert.equal(new Set(data.ideas.map(x => x.slug)).size, 120);
-assert.equal(new Set(data.ideas.map(x => x.id)).size, 120);
+assert.equal(data.ideas.length, 135);
+assert.equal(new Set(data.ideas.map(x => x.slug)).size, 135);
+assert.equal(new Set(data.ideas.map(x => x.id)).size, 135);
 
 const ios = new Set();
 const android = new Set();
@@ -47,9 +47,9 @@ for (const idea of data.ideas) {
   ios.add(config.expo.ios.bundleIdentifier);
   android.add(config.expo.android.package);
 }
-assert.equal(ios.size, 120);
-assert.equal(android.size, 120);
+assert.equal(ios.size, 135);
+assert.equal(android.size, 135);
 const root = load('package.json');
 assert.deepEqual(root.workspaces, ['apps/*', 'apps/ideas/*', 'packages/*']);
 assert.equal(load('apps/idea-lab/package.json').name, '@foundry/idea-lab');
-console.log('Verified 120 unique offline Expo projects with valid identifiers and entrypoints.');
+console.log('Verified 135 unique offline Expo projects with valid identifiers and entrypoints.');

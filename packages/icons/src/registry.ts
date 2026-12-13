@@ -129,6 +129,10 @@ export const ICONS = {
   refuse: { ios: 'hand.raised', android: 'block' },
   void: { ios: 'circle.slash', android: 'do_not_disturb_on' },
   coins: { ios: 'centsign.circle', android: 'toll' },
+  // Puzzles (Gridwell)
+  erase: { ios: 'delete.left', android: 'backspace' },
+  pencil: { ios: 'pencil.and.scribble', android: 'stylus_note' },
+  puzzle: { ios: 'square.grid.3x3', android: 'grid_on' },
   // Rooms (BidWalk pictograms)
   door: { ios: 'door.left.hand.closed', android: 'door_front' },
   bed: { ios: 'bed.double', android: 'bed' },
@@ -136,6 +140,7 @@ export const ICONS = {
   sofa: { ios: 'sofa', android: 'weekend' },
   fridge: { ios: 'refrigerator', android: 'kitchen' },
   tree: { ios: 'tree', android: 'park' },
+  pause: { ios: 'pause.fill', android: 'pause' },
   stairs: { ios: 'stairs', android: 'stairs' },
   // Cleaning (SweepProof)
   broom: { ios: 'sparkles', android: 'cleaning_services' },
