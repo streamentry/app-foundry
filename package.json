@@ -77,7 +77,8 @@
     "certoak:ios": "npm run ios -w @foundry/certoak",
     "certoak:android": "npm run android -w @foundry/certoak",
     "scalerota:ios": "npm run ios -w @foundry/scalerota",
-    "scalerota:android": "npm run android -w @foundry/scalerota"
+    "scalerota:android": "npm run android -w @foundry/scalerota",
+    "aso:scan": "node scripts/aso-keyword-scan.mjs"
   },
   "devDependencies": {
     "@astrojs/cloudflare": "14.4.10",
