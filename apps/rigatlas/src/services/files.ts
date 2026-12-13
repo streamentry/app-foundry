@@ -1,7 +1,9 @@
 import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
-import { loadAll, replaceAll } from '../data/repository';
+import { loadAll, replaceAll, setPreference } from '../data/repository';
 import { makeBackup, parseBackup, toCSV, type Backup } from '../domain/records';
+import { dateKey } from '../domain/rig';
+import { LAST_BACKUP_KEY } from '../domain/backup-age';
 
 const MAX_BACKUP_BYTES = 10 * 1024 * 1024;
 
@@ -20,10 +22,14 @@ export async function shareServiceCSV(): Promise<number> {
   return all.entries.length;
 }
 
-export async function shareBackup(): Promise<void> {
+/** Returns the local date stamp of the backup once the share sheet closes without an error. */
+export async function shareBackup(): Promise<string> {
   const all = await loadAll();
-  const stamp = new Date().toISOString().slice(0, 10);
-  await shareFile(`rigatlas-backup-${stamp}.json`, 'application/json', JSON.stringify(makeBackup(all, new Date()), null, 2), 'Save RigAtlas backup');
+  const now = new Date();
+  const stamp = dateKey(now);
+  await shareFile(`rigatlas-backup-${stamp}.json`, 'application/json', JSON.stringify(makeBackup(all, now), null, 2), 'Save RigAtlas backup');
+  await setPreference(LAST_BACKUP_KEY, stamp);
+  return stamp;
 }
 
 /** Opens the system picker and validates the whole file. Returns null if the owner cancels. */
