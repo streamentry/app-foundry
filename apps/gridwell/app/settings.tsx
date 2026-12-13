@@ -5,7 +5,7 @@ import { DIFFICULTIES, DIFFICULTY_LABEL, bestTime, formatTime } from '../src/dom
 import { hapticSelection } from '../src/haptics';
 import { LINKS } from '../src/links';
 import { clearRecords, updateSettings, useStore } from '../src/store';
-import { dark, digitFont, light, type Ink } from '../src/theme';
+import { dark, digitText, light, type Ink } from '../src/theme';
 
 function Section({ ink, title, children }: { ink: Ink; title: string; children: React.ReactNode }) {
   return (
@@ -50,7 +50,7 @@ export default function SettingsScreen() {
               style={{ minHeight: 52, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', borderTopWidth: i ? 1 : 0, borderColor: ink.rule }}>
               <Text style={{ flex: 1, color: ink.graphite, fontSize: 17 }}>{DIFFICULTY_LABEL[d]}</Text>
               <Text style={{ width: 90, color: ink.faint, fontSize: 15 }}>{solved} solved</Text>
-              <Text style={{ width: 72, textAlign: 'right', color: best !== null ? ink.pencil : ink.faint, fontFamily: digitFont, fontSize: 18 }}>
+              <Text style={{ width: 72, textAlign: 'right', color: best !== null ? ink.pencil : ink.faint, ...digitText, fontSize: 18 }}>
                 {best !== null ? formatTime(best) : '—'}
               </Text>
             </View>

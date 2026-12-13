@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { box, col, noteDigits, row, type Game } from './domain';
-import { digitFont, type Ink } from './theme';
+import { digitText, type Ink } from './theme';
 
 interface BoardProps {
   game: Game;
@@ -38,7 +38,7 @@ const Cell = memo(function Cell({ index, value, given, notes, isWrong, tone, cel
         <Text
           allowFontScaling={false}
           style={{
-            fontFamily: digitFont, fontSize: cellSize * 0.58, fontWeight: given ? '700' : '400',
+            ...digitText, fontSize: cellSize * 0.58, fontWeight: given ? '700' : '400',
             color: isWrong ? ink.wrong : given ? ink.graphite : ink.pencil,
             textDecorationLine: isWrong ? 'underline' : 'none',
           }}

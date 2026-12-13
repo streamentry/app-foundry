@@ -12,7 +12,7 @@ import {
 } from './domain';
 import { hapticSelection, hapticSuccess } from './haptics';
 import { addRecord, flushGame, getGame, load, saveGame, setDemo, useStore } from './store';
-import { dark, digitFont, light, type Ink } from './theme';
+import { dark, digitText, light, type Ink } from './theme';
 
 interface ToolProps { ink: Ink; icon: IconName; label: string; spoken: string; active?: boolean; disabled?: boolean; onPress: () => void }
 
@@ -124,13 +124,13 @@ export default function SudokuApp() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: ink.paper }}>
-      <ScrollView contentContainerStyle={{ alignItems: 'center', paddingHorizontal: 12, paddingBottom: 24, gap: 14 }}>
+      <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 12, paddingBottom: 24, gap: 14 }}>
         <View style={{ width: boardSize, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', paddingTop: 8 }}>
           <View>
             <Text style={{ color: ink.faint, fontSize: 13, fontWeight: '600', letterSpacing: 1 }}>
               {(isDaily ? 'DAILY · ' : '') + DIFFICULTY_LABEL[game.difficulty].toUpperCase()}
             </Text>
-            <Text accessibilityLabel={'Time ' + formatTime(game.elapsedMs)} style={{ color: ink.graphite, fontFamily: digitFont, fontSize: 34 }}>
+            <Text accessibilityLabel={'Time ' + formatTime(game.elapsedMs)} style={{ color: ink.graphite, ...digitText, fontSize: 34 }}>
               {formatTime(game.elapsedMs)}
             </Text>
           </View>
@@ -202,7 +202,7 @@ export default function SudokuApp() {
                       backgroundColor: pressed ? ink.same : ink.sheet, borderWidth: 1, borderColor: ink.rule, opacity: finished ? 0.35 : 1,
                     })}
                   >
-                    <Text allowFontScaling={false} style={{ color: notesMode ? ink.faint : ink.pencil, fontFamily: digitFont, fontSize: notesMode ? 24 : 30 }}>{d}</Text>
+                    <Text allowFontScaling={false} style={{ color: notesMode ? ink.faint : ink.pencil, ...digitText, fontSize: notesMode ? 24 : 30 }}>{d}</Text>
                     <Text allowFontScaling={false} style={{ color: ink.faint, fontSize: 11 }}>{finished ? ' ' : left}</Text>
                   </Pressable>
                 );
