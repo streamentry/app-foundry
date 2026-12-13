@@ -11,7 +11,7 @@ module.exports = appleMetadata({
   subtitle: 'Study with spaced repetition',
   categories: ['EDUCATION', 'PRODUCTIVITY'],
   promoText: 'Make decks, paste a list, and study the cards that are due. Spaced repetition decides when you see each card again. No ads, no account, no internet needed.',
-  keywords: ['flashcards', 'flash', 'cards', 'study', 'spaced', 'repetition', 'memorize', 'vocabulary', 'quiz', 'learn', 'deck', 'language', 'exam', 'notes'],
+  keywords: ['flashcards', 'flash', 'cards', 'study', 'spaced', 'repetition', 'memorize', 'vocabulary', 'learn', 'deck', 'language', 'exam', 'notes'],
   tryIt: 'tap + to create a deck, then Add card (or Paste to add several lines like "hola - hello"). On the home screen tap Study, tap the card to show the answer, then choose Again, Good or Easy. Settings sets new cards per day.',
   purpose:
     'Flipdeck is a flashcard app. The user makes decks of cards (a front and a back), and the app schedules reviews with spaced repetition: each time the user grades a card Again, Good or Easy, it sets the next day that card is due. Everything is stored on the device.',
