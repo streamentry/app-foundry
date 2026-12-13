@@ -33,5 +33,18 @@
   "devDependencies": {
     "@types/react": "~19.3.0",
     "typescript": "~6.0.3"
+  },
+  "expo": {
+    "install": {
+      "exclude": [
+        "expo",
+        "expo-file-system",
+        "expo-router",
+        "expo-sqlite",
+        "expo-status-bar",
+        "react-native",
+        "react-native-screens"
+      ]
+    }
   }
 }
