@@ -52,7 +52,7 @@ export default function DeckScreen() {
         headerRight: () => (
           <View style={{ flexDirection: 'row' }}>
             <RoundButton t={t} icon="edit" label="Rename deck" onPress={() => router.push({ pathname: '/new-deck', params: { id: deck.id } })} />
-            <RoundButton t={t} icon="share" label="Share deck as text" onPress={() => { void Share.share({ message: deckToText(deck) }); }} disabled={deck.cards.length === 0} />
+            <RoundButton t={t} icon="share" label="Share deck" onPress={() => { void Share.share({ message: deckToText(deck) }); }} disabled={deck.cards.length === 0} />
             <RoundButton t={t} icon="delete" label="Delete deck" onPress={confirmDelete} />
           </View>
         ),
