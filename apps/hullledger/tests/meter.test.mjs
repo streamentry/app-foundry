@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { checkMeter, cumulate, findViolation, formatHours, meterPoints, meterState, parseHours } from '../src/domain/meter.ts';
+import { checkMeter, cumulate, findViolation, formatHours, meterHint, meterHintFor, meterHintIsWarning, meterHintText, meterPoints, meterState, parseHours } from '../src/domain/meter.ts';
 import { makeReading } from '../src/domain/vessel.ts';
 import { entry, oil, reading } from './fixtures.mjs';
 
@@ -52,4 +52,67 @@ test('cumulative hours continue across a confirmed meter reset', () => {
   assert.equal(state.display, 200);
   assert.equal(state.cumulative, 9700);
   assert.equal(findViolation(meterPoints('v1', [reading('a', '2026-01-01', 10), reading('b', '2026-02-01', 5)], [], [])).point.id, 'b');
+});
+
+test('live hint places a typed value against its neighbours', () => {
+  const points = meterPoints('v1', [reading('r1', '2026-05-01', 120), reading('r2', '2026-07-01', 150)], [], []);
+  assert.deepEqual(meterHint([], { id: 'new', date: '2026-05-01', tenths: 500 }), { kind: 'first' });
+  const since = meterHint(points, { id: 'new', date: '2026-08-01', tenths: 1600 });
+  assert.equal(since.kind, 'since');
+  assert.equal(since.kind === 'since' ? since.deltaTenths : -1, 100);
+  assert.equal(since.other.id, 'r2');
+  const same = meterHint(points, { id: 'new', date: '2026-08-01', tenths: 1500 });
+  assert.equal(same.kind, 'same');
+  assert.equal(same.other.id, 'r2');
+  const below = meterHint(points, { id: 'new', date: '2026-08-01', tenths: 50 });
+  assert.equal(below.kind, 'below-earlier');
+  assert.equal(below.other.id, 'r2');
+  const above = meterHint(points, { id: 'new', date: '2026-06-01', tenths: 1700 });
+  assert.equal(above.kind, 'above-later');
+  assert.equal(above.other.id, 'r2');
+});
+
+test('live hint ignores the reading being edited', () => {
+  const points = meterPoints('v1', [reading('r1', '2026-05-01', 120), reading('r2', '2026-07-01', 150)], [], []);
+  const edited = meterHint(points, { id: 'r2', date: '2026-07-01', tenths: 1500 });
+  assert.equal(edited.kind, 'since');
+  assert.equal(edited.kind === 'since' ? edited.deltaTenths : -1, 300);
+  assert.equal(edited.other.id, 'r1');
+});
+
+test('live hint text and warning flag for each kind', () => {
+  const other = { id: 'r2', date: '2026-07-01', tenths: 1500, reset: false, source: 'reading' };
+  assert.equal(meterHintText({ kind: 'first' }), 'First reading for this meter.');
+  assert.equal(meterHintText({ kind: 'same', other }), 'Same as 150.0 h on 2026-07-01.');
+  assert.equal(meterHintText({ kind: 'since', deltaTenths: 100, other }), '+10.0 h since 150.0 h on 2026-07-01.');
+  assert.equal(meterHintText({ kind: 'below-earlier', other }), 'Lower than 150.0 h on 2026-07-01. Saving asks if the meter was reset.');
+  assert.equal(meterHintText({ kind: 'above-later', other }), 'Higher than 150.0 h on 2026-07-01, a later reading.');
+  assert.equal(meterHintIsWarning({ kind: 'below-earlier', other }), true);
+  assert.equal(meterHintIsWarning({ kind: 'above-later', other }), true);
+  assert.equal(meterHintIsWarning({ kind: 'since', deltaTenths: 1, other }), false);
+  assert.equal(meterHintIsWarning({ kind: 'first' }), false);
+});
+
+test('live hint agrees with the save check, including same-day values and resets', () => {
+  const points = meterPoints('v1', [reading('r1', '2026-05-01', 120), reading('r2', '2026-07-01', 150), reading('r3', '2026-09-01', 180)], [], []);
+  for (const date of ['2026-04-01', '2026-05-01', '2026-06-15', '2026-07-01', '2026-08-01', '2026-09-01', '2026-10-01']) {
+    for (const hours of [100, 120, 135, 150, 165, 180, 200]) {
+      const tenths = hours * 10;
+      const hint = meterHint(points, { id: 'new', date, tenths });
+      const check = checkMeter(points, { id: 'new', date, tenths, reset: false }, 'reading');
+      const expected = check.ok ? null : check.kind;
+      const got = hint.kind === 'below-earlier' || hint.kind === 'above-later' ? hint.kind : null;
+      assert.equal(got, expected, `${date} ${hours}`);
+    }
+  }
+  // A confirmed reset is never "lower than before".
+  assert.notEqual(meterHint(points, { id: 'new', date: '2026-10-01', tenths: 5, reset: true }).kind, 'below-earlier');
+});
+
+test('form hint stays quiet until the date and hours are valid', () => {
+  const points = meterPoints('v1', [reading('r1', '2026-05-01', 120)], [], []);
+  assert.equal(meterHintFor(points, 'new', null, '130'), null);
+  assert.equal(meterHintFor(points, 'new', '2026-06-01', ''), null);
+  assert.equal(meterHintFor(points, 'new', '2026-06-01', '12.34'), null);
+  assert.equal(meterHintFor(points, 'new', '2026-06-01', '130')?.kind, 'since');
 });

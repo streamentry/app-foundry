@@ -4,8 +4,8 @@ import { router } from 'expo-router';
 import { Icon } from '@foundry/icons';
 import Constants from 'expo-constants';
 import { deleteAllRecords } from '../src/data/repository';
-import { plural } from '../src/domain';
-import { pickBackup, restoreBackup, shareBackup, shareLedgerCSV } from '../src/services/files';
+import { backupAgeText, plural } from '../src/domain';
+import { lastBackupStamp, pickBackup, restoreBackup, shareBackup, shareLedgerCSV } from '../src/services/files';
 import { disableReminders, enableReminders, remindersEnabled } from '../src/services/reminders';
 import { errorText, usePro, useRecords } from '../src/state/AppState';
 import { LINKS } from '../src/links';
@@ -16,12 +16,14 @@ import { MIN_TARGET, space, useChartTheme } from '../src/ui/theme';
 export default function Settings() {
   const { p } = useChartTheme();
   const pro = usePro();
-  const { refresh } = useRecords();
+  const { refresh, today } = useRecords();
   const [reminders, setReminders] = useState(false);
+  const [lastBackup, setLastBackup] = useState<string | null>(null);
   const [message, setMessage] = useState<{ text: string; tone: 'info' | 'error' } | null>(null);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => { remindersEnabled().then(setReminders).catch(() => setReminders(false)); }, []);
+  useEffect(() => { lastBackupStamp().then(setLastBackup).catch(() => setLastBackup(null)); }, []);
 
   const needPro = (): boolean => {
     if (pro.isPro) return false;
@@ -114,10 +116,14 @@ export default function Settings() {
 
       <SectionLabel icon="offline">Your records</SectionLabel>
       <Body muted>Stays on this device. Nothing uploads unless you share a file.</Body>
+      <View style={styles.stamp} accessible accessibilityLabel={backupAgeText(lastBackup, today)}>
+        <Icon name="backup" size={16} color={p.muted} />
+        <Text style={[styles.stampText, { color: p.muted }]}>{backupAgeText(lastBackup, today)}</Text>
+      </View>
       <Button kind="quiet" icon="exportTable" label={`Export CSV${proSuffix}`} disabled={busy}
         onPress={() => { if (!needPro()) void run(async () => `Exported ${plural(await shareLedgerCSV(), 'row')}.`); }} />
       <Button kind="quiet" icon="backup" label={`Save backup${proSuffix}`} accessibilityLabel={`Save a backup${proSuffix}`} disabled={busy}
-        onPress={() => { if (!needPro()) void run(async () => { await shareBackup(); return null; }); }} />
+        onPress={() => { if (!needPro()) void run(async () => { await shareBackup(); setLastBackup(await lastBackupStamp()); return null; }); }} />
       <Button kind="quiet" icon="history" label={`Restore backup${proSuffix}`} accessibilityLabel={`Restore from backup${proSuffix}`} disabled={busy} onPress={restore} />
       <Button kind="danger" icon="delete" label="Delete all" accessibilityLabel="Delete all records" disabled={busy} onPress={deleteAll} />
 
@@ -140,5 +146,7 @@ const styles = StyleSheet.create({
     borderTopWidth: StyleSheet.hairlineWidth, borderBottomWidth: StyleSheet.hairlineWidth, gap: space.m, marginBottom: space.s,
   },
   rowText: { flex: 1, fontSize: 17 },
+  stamp: { flexDirection: 'row', alignItems: 'center', gap: space.xs, marginBottom: space.s },
+  stampText: { fontSize: 14, lineHeight: 19, flexShrink: 1 },
   version: { fontSize: 13, marginTop: space.xl, textAlign: 'center' },
 });

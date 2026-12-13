@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@foundry/icons';
 import { canAddAsset } from '@foundry/pro-access';
-import { formatHours, plural, VESSEL_LABELS, type VesselSummary } from '../src/domain';
+import { formatHours, plural, spokenText, VESSEL_LABELS, type VesselSummary } from '../src/domain';
 import { PRO_PLAN, usePro, useRecords } from '../src/state/AppState';
 import { ChartHeader, CompassMark, StatusTag } from '../src/ui/chart';
 import { Banner, Body, Button, EmptyState, IconButton, Screen } from '../src/ui/components';
@@ -26,7 +26,7 @@ function VesselPanel({ v }: { v: VesselSummary }) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${v.vessel.name}, ${subtitle}. ${tag.word.toLowerCase()}. Engine hours ${meter}, ${meterNote}. ${tracked}. ${prep}.`}
+      accessibilityLabel={spokenText(`${v.vessel.name}, ${subtitle}. ${tag.word.toLowerCase()}. Meter ${meter}, ${meterNote}. ${tracked}. ${prep}.`)}
       accessibilityHint="Opens this vessel's ledger"
       onPress={() => router.push({ pathname: '/vessel/[id]', params: { id: v.vessel.id } })}
       style={({ pressed }) => [styles.panel, { borderColor: p.ink, backgroundColor: pressed ? p.depth : p.paper }]}
