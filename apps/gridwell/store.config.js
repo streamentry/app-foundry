@@ -11,7 +11,10 @@ module.exports = appleMetadata({
   subtitle: 'Daily puzzle, no ads, no Wi-Fi',
   categories: [['GAMES', 'GAMES_PUZZLE', 'GAMES_BOARD'], 'ENTERTAINMENT'],
   promoText: 'A calm sudoku that works anywhere: a new daily puzzle, four levels, pencil notes and undo. No ads, no account, no internet needed.',
-  keywords: ['sudoku', 'puzzle', 'logic', 'number', 'brain', 'daily', 'classic', 'pencil', 'mind', 'no', 'wifi', 'game', 'offline', 'grid'],
+  // Apple already indexes the title and subtitle (sudoku, offline, daily, puzzle, ads, Wi-Fi): keywords add only new words.
+  keywords: ['notes', 'expert', 'easy', 'hard', 'numbers', 'logic', 'brain', 'classic', 'pencil', 'mind', 'calm', 'relax', 'airplane', 'game', 'grid', 'board'],
+  releaseNotes:
+    "• A new day opens the new daily puzzle when yesterday's is finished\n• With Show mistakes off, numbers that repeat in a row, column or box are still marked\n• A New best mark when you beat your fastest time for a level\n• The header stays tidy at large text sizes, and VoiceOver reads times in words",
   tryIt: "the daily puzzle opens on launch. Tap an empty square, then a number at the bottom. Tap Notes to pencil in candidates, Undo to step back, and + to start an Easy, Medium, Hard or Expert puzzle. Settings shows statistics and the Show mistakes switch.",
   purpose:
     'Gridwell is a classic 9×9 sudoku puzzle game that works fully offline. Every puzzle is generated on the device and checked to have exactly one solution, with a new daily puzzle each day, four difficulty levels, pencil notes, undo and personal best times.',
