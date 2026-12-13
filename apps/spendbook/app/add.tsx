@@ -6,6 +6,7 @@ import { addDays, dayKey, daysBetween } from '../src/dates.ts';
 import { amountText, CATEGORIES, CATEGORY_LABEL, currencyOf, makeExpense, MAX_NOTE, parseAmount, type Category } from '../src/domain';
 import { CATEGORY_ICON, dayLabel } from '../src/format';
 import { hapticSuccess } from '../src/haptics';
+import { demoOn } from '../src/demo';
 import { addExpense, getExpenses, removeExpense, updateExpense, useStore } from '../src/store';
 import { display, numeric, useTone } from '../src/theme';
 import { Button, Chip, COLUMN, Section, Stepper } from '../src/ui';
@@ -20,10 +21,10 @@ export default function AddExpense() {
   const { id: editId } = useLocalSearchParams<{ id?: string }>();
   const existing = editId ? getExpenses().find((e) => e.id === editId) : undefined;
   const today = dayKey(new Date());
-  const [amount, setAmount] = useState(existing ? amountText(existing.minor, cur) : '');
+  const [amount, setAmount] = useState(existing ? amountText(existing.minor, cur) : demoOn() ? '12.50' : '');
   const [category, setCategory] = useState<Category>(existing?.category ?? 'food');
   const [back, setBack] = useState(existing ? Math.max(0, daysBetween(existing.day, today)) : 0);
-  const [note, setNote] = useState(existing?.note ?? '');
+  const [note, setNote] = useState(existing?.note ?? (demoOn() ? 'Lunch with Sam' : ''));
   const [error, setError] = useState<string | null>(null);
 
   const minor = parseAmount(amount, cur);
@@ -56,6 +57,13 @@ export default function AddExpense() {
           keyboardType={cur.decimals ? 'decimal-pad' : 'number-pad'} autoFocus={!existing} maxLength={14} returnKeyType="done" accessibilityLabel={`Amount in ${cur.name}`}
           style={{ flex: 1, minHeight: 60, color: t.ink, fontSize: 44, fontWeight: '700', ...numeric }} />
       </View>
+      {error ? (
+        <View accessibilityLiveRegion="polite" style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
+          <Icon name="warning" size={18} color={t.warn} />
+          <Text style={{ color: t.warn, fontSize: 15, fontWeight: '600', flex: 1 }}>{error}</Text>
+        </View>
+      ) : null}
+      <Button t={t} icon="save" label="Save" onPress={save} disabled={minor === null} />
       <Section t={t} title="Category">
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
           {CATEGORIES.map((c) => <Chip key={c} t={t} label={CATEGORY_LABEL[c]} icon={CATEGORY_ICON[c]} selected={category === c} onPress={() => setCategory(c)} />)}
@@ -72,13 +80,6 @@ export default function AddExpense() {
             style={{ minHeight: 52, color: t.ink, fontSize: 18, fontFamily: display }} />
         </View>
       </Section>
-      {error ? (
-        <View accessibilityLiveRegion="polite" style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
-          <Icon name="warning" size={18} color={t.warn} />
-          <Text style={{ color: t.warn, fontSize: 15, fontWeight: '600', flex: 1 }}>{error}</Text>
-        </View>
-      ) : null}
-      <Button t={t} icon="save" label="Save" onPress={save} disabled={minor === null} />
       {existing ? <Button t={t} icon="delete" label="Delete" quiet onPress={confirmDelete} /> : null}
     </ScrollView>
   );
