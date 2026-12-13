@@ -26,7 +26,8 @@ export function demoRoute(): string | null {
 
 export function demoGame(shot: DemoShot): Game {
   const difficulty = shot === 'hard' ? 'hard' : 'medium';
-  let g = newGame(generatePuzzle('daily-2026-12-14', difficulty));
+  // Time first: once the last digit is placed the game is complete and the clock no longer counts.
+  let g = addElapsed(newGame(generatePuzzle('daily-2026-12-14', difficulty)), shot === 'solved' ? 512_000 : shot === 'hard' ? 734_000 : 268_000);
   const empty = g.givens.flatMap((v, i) => (v === 0 ? [i] : []));
   const fill = shot === 'solved' ? empty.length : shot === 'hard' ? 9 : Math.floor(empty.length * 0.45);
   for (const i of empty.slice(0, fill)) g = placeDigit(g, i, g.solution[i]!, '2026-12-14T08:12:00.000Z');
@@ -37,7 +38,7 @@ export function demoGame(shot: DemoShot): Game {
       g = toggleNote(g, i, right === 9 ? 1 : right + 1);
     }
   }
-  return addElapsed(g, shot === 'solved' ? 512_000 : shot === 'hard' ? 734_000 : 268_000);
+  return g;
 }
 
 export const DEMO_RECORDS: SolveRecord[] = [

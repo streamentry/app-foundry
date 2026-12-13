@@ -41,7 +41,7 @@ export default function SudokuApp() {
   const router = useRouter();
   const { demo } = useLocalSearchParams<{ demo?: string }>();
   const { width, height } = useWindowDimensions();
-  const boardSize = Math.min(width - 24, height * 0.56, 600);
+  const boardSize = Math.min(width - 24, height * 0.58, 720);
   const { ready, game, records, settings } = useStore();
   const [selected, setSelected] = useState<number | null>(null);
   const [notesMode, setNotesMode] = useState(false);

@@ -28,7 +28,7 @@ Interaction: tap a square, then a number. Notes mode turns the pad into pencil m
 
 ## Composition, typography, colour, shape
 
-- Board width = screen width − 24 pt (max 600 pt on iPad). Pad keys share the board's column grid.
+- Board width = screen width − 24 pt, at most 58% of the height and 720 pt (iPad). Pad keys share the board's column grid.
 - Digits: Georgia (iOS) / serif (Android); givens bold, entries regular. UI text: system font.
 - Light: paper #F4F0E6, sheet #FFFDF7, graphite #22201C, pencil #1F4E8C, mistake #B3261E. Dark: paper #151412,
   sheet #1E1D1A, graphite #F1EDE4, pencil #9CC2FF, mistake #FFB4AB. All text pairs ≥ 4.5:1.
