@@ -1,16 +1,21 @@
 import { useState } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
+import { StyleSheet, Text, View } from 'react-native';
+import { Icon } from '@foundry/icons';
 import { deleteEntry, saveEntry } from '../src/data/repository';
 import {
-  DONE_BY, DONE_BY_LABELS, formatHours, formatMoney, isAfter, makeEntry, MAX_TEXT, meterPoints, newId, parseHours, parseMoney,
-  serviceName, type DoneBy,
+  DONE_BY, DONE_BY_LABELS, formatHours, formatMoney, isAfter, makeEntry, MAX_TEXT, meterHintFor, meterHintIsWarning, meterHintText,
+  meterPoints, newId, parseHours, parseMoney, serviceName, spokenText, type DoneBy,
 } from '../src/domain';
 import { errorText, useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, Choice, DateField, Field, Screen } from '../src/ui/components';
 import { hapticSuccess } from '../src/ui/haptics';
 import { confirmDestructive, decideMeter } from '../src/ui/prompts';
+import { space, toneColor, useChartTheme } from '../src/ui/theme';
+
 
 export default function EntryForm() {
+  const { p } = useChartTheme();
   const { itemId, id } = useLocalSearchParams<{ itemId: string; id?: string }>();
   const { records, fleet, refresh, today } = useRecords();
   const item = records.items.find((i) => i.id === itemId);
@@ -74,6 +79,10 @@ export default function EntryForm() {
     }
   };
 
+  const hint = meterHintFor(meterPoints(item.vesselId, records.readings, records.entries, records.items), existing?.id ?? '__new__', date, hours, existing?.meterReset ?? false);
+  const hintText = hint ? meterHintText(hint) : '';
+  const warn = hint ? meterHintIsWarning(hint) : false;
+
   const meterHelp = meter?.display !== null && meter?.display !== undefined
     ? `Optional. Last meter: ${formatHours(meter.display)} h on ${meter.date}.`
     : 'Optional. Needed for engine-hour intervals.';
@@ -84,6 +93,12 @@ export default function EntryForm() {
       <Body muted>{serviceName(item)}</Body>
       <DateField label="Date of work" value={date} onChange={setDate} maximumDate={new Date()} />
       <Field label="Engine hours at service" value={hours} onChangeText={setHours} keyboardType="decimal-pad" placeholder="e.g. 1,234.5" help={meterHelp} maxLength={9} />
+      {hint ? (
+        <View style={styles.hint} accessible accessibilityLiveRegion="polite" accessibilityLabel={spokenText(hintText)}>
+          <Icon name={warn ? 'warning' : 'gauge'} size={16} color={warn ? toneColor(p, 'soon') : p.muted} />
+          <Text style={[styles.hintText, { color: warn ? toneColor(p, 'soon') : p.muted }]}>{hintText}</Text>
+        </View>
+      ) : null}
       <Choice label="Done by" options={DONE_BY} labels={DONE_BY_LABELS} value={doneBy} onChange={setDoneBy} />
       <Field label="Cost" value={cost} onChangeText={setCost} placeholder="Optional, e.g. 185.00" keyboardType="decimal-pad" help="In your own currency. Stored exactly, to the cent." maxLength={14} />
       <Field label="Note" value={note} onChangeText={setNote} placeholder="Yard, parts, oil grade, findings…" multiline maxLength={MAX_TEXT} />
@@ -91,3 +106,8 @@ export default function EntryForm() {
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  hint: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
+  hintText: { flexShrink: 1, fontSize: 14, lineHeight: 19 },
+});

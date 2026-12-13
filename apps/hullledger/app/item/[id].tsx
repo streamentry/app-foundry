@@ -2,7 +2,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@foundry/icons';
 import {
-  describeDate, describeHours, DONE_BY_LABELS, formatHours, formatMoney, plural, serviceName, SERVICE_LABELS, sortEntries,
+  describeDate, describeHours, DONE_BY_LABELS, formatHours, formatMoney, plural, serviceName, SERVICE_LABELS, sortEntries, spokenText,
   type ServiceSummary,
 } from '../../src/domain';
 import { useRecords } from '../../src/state/AppState';
@@ -13,7 +13,7 @@ import { MIN_TARGET, SERVICE_WORD, soundingText, space, toneColor, useChartTheme
 function LimitLine({ label, value, note }: { label: string; value: string; note: string | null }) {
   const { p } = useChartTheme();
   return (
-    <View style={styles.limit} accessible accessibilityLabel={`${label}: ${value}${note ? `. ${note}` : ''}`}>
+    <View style={styles.limit} accessible accessibilityLabel={spokenText(`${label}: ${value}${note ? `. ${note}` : ''}`)}>
       <Text style={[styles.limitLabel, { color: p.muted }]}>{label}</Text>
       <Text style={[styles.limitValue, { color: p.ink }]}>{value}</Text>
       {note ? <Text style={[styles.limitNote, { color: p.muted }]}>{note}</Text> : null}
@@ -109,7 +109,7 @@ export default function ServiceItemDetail() {
         return (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={`${e.date}, ${DONE_BY_LABELS[e.doneBy]}, ${hours}${cost ? `, cost ${cost}` : ''}${e.note ? `. ${e.note}` : ''}`}
+            accessibilityLabel={spokenText(`${e.date}, ${DONE_BY_LABELS[e.doneBy]}, ${hours}${cost ? `, cost ${cost}` : ''}${e.note ? `. ${e.note}` : ''}`)}
             accessibilityHint="Edit this log entry"
             onPress={() => router.push({ pathname: '/entry-form', params: { itemId: item.id, id: e.id } })}
             style={({ pressed }) => [styles.entry, { borderBottomColor: p.rule, backgroundColor: pressed ? p.depth : 'transparent' }]}

@@ -162,3 +162,69 @@ export function meterState(points: readonly MeterPoint[]): MeterState {
     ? { display: last.tenths, date: last.date, cumulative: last.cumulative, count: cum.length }
     : { display: null, date: null, cumulative: null, count: 0 };
 }
+
+/** Live feedback for a value being typed: how it sits against the rest of the timeline. */
+export type MeterHint =
+  | { readonly kind: 'first' }
+  | { readonly kind: 'same'; readonly other: MeterPoint }
+  | { readonly kind: 'since'; readonly deltaTenths: number; readonly other: MeterPoint }
+  | { readonly kind: 'below-earlier'; readonly other: MeterPoint }
+  | { readonly kind: 'above-later'; readonly other: MeterPoint };
+
+/**
+ * Compares a candidate value with its neighbours in the same order `checkMeter` uses (`comparePoints`), so the
+ * hint always agrees with what saving will do. Does not block saving.
+ */
+export function meterHint(
+  points: readonly MeterPoint[],
+  candidate: { readonly id: string; readonly date: DateKey; readonly tenths: number; readonly reset?: boolean },
+): MeterHint {
+  const reset = candidate.reset ?? false;
+  const point: MeterPoint = { id: candidate.id, date: candidate.date, tenths: candidate.tenths, reset, source: 'reading' };
+  const sorted = [...points.filter((p) => p.id !== candidate.id), point].sort(comparePoints);
+  const at = sorted.indexOf(point);
+  const previous = sorted[at - 1];
+  const next = sorted[at + 1];
+  if (next && !next.reset && candidate.tenths > next.tenths) return { kind: 'above-later', other: next };
+  if (previous === undefined) return { kind: 'first' };
+  if (!reset && candidate.tenths < previous.tenths) return { kind: 'below-earlier', other: previous };
+  if (candidate.tenths === previous.tenths) return { kind: 'same', other: previous };
+  return { kind: 'since', deltaTenths: candidate.tenths - previous.tenths, other: previous };
+}
+
+/** The hint for form input: null while the date is missing or the hours text is empty or not a valid value. */
+export function meterHintFor(
+  points: readonly MeterPoint[],
+  id: string,
+  date: DateKey | null,
+  hoursText: string,
+  reset = false,
+): MeterHint | null {
+  if (!date) return null;
+  let tenths: number | null;
+  try {
+    tenths = parseHours(hoursText);
+  } catch {
+    return null;
+  }
+  return tenths === null ? null : meterHint(points, { id, date, tenths, reset });
+}
+
+export function meterHintText(hint: MeterHint): string {
+  switch (hint.kind) {
+    case 'first':
+      return 'First reading for this meter.';
+    case 'same':
+      return `Same as ${formatHours(hint.other.tenths)} h on ${hint.other.date}.`;
+    case 'since':
+      return `+${formatHours(hint.deltaTenths)} h since ${formatHours(hint.other.tenths)} h on ${hint.other.date}.`;
+    case 'below-earlier':
+      return `Lower than ${formatHours(hint.other.tenths)} h on ${hint.other.date}. Saving asks if the meter was reset.`;
+    case 'above-later':
+      return `Higher than ${formatHours(hint.other.tenths)} h on ${hint.other.date}, a later reading.`;
+  }
+}
+
+export function meterHintIsWarning(hint: MeterHint): boolean {
+  return hint.kind === 'below-earlier' || hint.kind === 'above-later';
+}

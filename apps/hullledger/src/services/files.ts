@@ -1,7 +1,7 @@
 import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
-import { loadAll, replaceAll } from '../data/repository';
-import { makeBackup, parseBackup, toCSV, type Backup } from '../domain';
+import { getPreference, loadAll, replaceAll, setPreference } from '../data/repository';
+import { LAST_BACKUP_KEY, dateKey, makeBackup, parseBackup, toCSV, type Backup } from '../domain';
 
 const MAX_BACKUP_BYTES = 20 * 1024 * 1024;
 
@@ -23,8 +23,15 @@ export async function shareLedgerCSV(): Promise<number> {
 
 export async function shareBackup(): Promise<void> {
   const records = await loadAll();
-  const stamp = new Date().toISOString().slice(0, 10);
-  await shareFile(`hullledger-backup-${stamp}.json`, 'application/json', JSON.stringify(makeBackup(records, new Date()), null, 2), 'Save HullLedger backup');
+  const now = new Date();
+  const stamp = dateKey(now);
+  await shareFile(`hullledger-backup-${stamp}.json`, 'application/json', JSON.stringify(makeBackup(records, now), null, 2), 'Save HullLedger backup');
+  await setPreference(LAST_BACKUP_KEY, stamp);
+}
+
+/** Local date of the last backup file this device shared, or null if none. */
+export async function lastBackupStamp(): Promise<string | null> {
+  return getPreference(LAST_BACKUP_KEY);
 }
 
 /** Opens the system picker and validates the whole file. Returns null if the owner cancels. */

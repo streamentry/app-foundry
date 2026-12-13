@@ -4,5 +4,7 @@ export * from './text.ts';
 export * from './vessel.ts';
 export * from './meter.ts';
 export * from './due.ts';
+export * from './spoken.ts';
 export * from './checklist.ts';
 export * from './exporting.ts';
+export * from './backup-age.ts';

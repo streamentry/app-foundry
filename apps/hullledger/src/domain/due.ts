@@ -260,3 +260,49 @@ export function describeExpiry(s: Pick<EquipmentSummary, 'daysLeft'>): string {
   if (s.daysLeft === 1) return 'Expires tomorrow';
   return `Expires in ${dayWords(s.daysLeft)}`;
 }
+
+export type NextUp =
+  | { readonly kind: 'service'; readonly service: ServiceSummary; readonly others: number }
+  | { readonly kind: 'equipment'; readonly equipment: EquipmentSummary; readonly others: number };
+
+type Ranked =
+  | { readonly kind: 'service'; readonly tier: number; readonly days: number; readonly name: string; readonly service: ServiceSummary }
+  | { readonly kind: 'equipment'; readonly tier: number; readonly days: number; readonly name: string; readonly equipment: EquipmentSummary };
+
+function serviceDays(s: ServiceSummary): number {
+  if (s.daysLeft !== null) return s.daysLeft;
+  return s.hoursLeft !== null && s.hoursLeft < 0 ? -1 : Number.MAX_SAFE_INTEGER;
+}
+
+/** The single most urgent overdue, due-soon, expired or expiring item for a vessel, or null. */
+export function nextUp(v: Pick<VesselSummary, 'services' | 'equipment'>): NextUp | null {
+  const ranked: Ranked[] = [
+    ...v.services
+      .filter((s) => s.status === 'overdue' || s.status === 'soon')
+      .map((s): Ranked => ({
+        kind: 'service',
+        tier: s.status === 'overdue' ? 0 : 1,
+        days: serviceDays(s),
+        name: serviceName(s.item),
+        service: s,
+      })),
+    ...v.equipment
+      .filter((e) => e.status === 'expired' || e.status === 'expiring')
+      .map((e): Ranked => ({
+        kind: 'equipment',
+        tier: e.status === 'expired' ? 0 : 1,
+        days: e.daysLeft,
+        name: equipmentName(e.item),
+        equipment: e,
+      })),
+  ];
+  if (ranked.length === 0) return null;
+  const [top] = [...ranked].sort(
+    (a, b) => a.tier - b.tier || a.days - b.days || a.name.localeCompare(b.name),
+  );
+  if (!top) return null;
+  const others = ranked.length - 1;
+  return top.kind === 'service'
+    ? { kind: 'service', service: top.service, others }
+    : { kind: 'equipment', equipment: top.equipment, others };
+}

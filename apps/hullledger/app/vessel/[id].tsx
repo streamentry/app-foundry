@@ -1,11 +1,12 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
-import { formatHours, plural, VESSEL_LABELS } from '../../src/domain';
+import { formatHours, nextUp, plural, VESSEL_LABELS } from '../../src/domain';
 import { useRecords } from '../../src/state/AppState';
 import { EquipmentLedger } from '../../src/screens/EquipmentLedger';
 import { LaunchPrep } from '../../src/screens/LaunchPrep';
 import { ServiceLedger } from '../../src/screens/ServiceLedger';
 import { ChartHeader, Neatline, Sounding, Tabs } from '../../src/ui/chart';
+import { NextUpPanel } from '../../src/ui/NextUp';
 import { Body, Button, IconButton, Screen } from '../../src/ui/components';
 import { space } from '../../src/ui/theme';
 
@@ -29,6 +30,7 @@ export default function VesselLedger() {
   }
 
   const { vessel, meter } = summary;
+  const next = nextUp(summary);
   const kicker = [VESSEL_LABELS[vessel.type], vessel.registration].filter(Boolean).join(' · ').toUpperCase();
 
   return (
@@ -59,6 +61,8 @@ export default function VesselLedger() {
           />
         </View>
       </Neatline>
+
+      {next ? <NextUpPanel vesselId={vessel.id} next={next} /> : null}
 
       <Tabs<Tab>
         value={tab}
