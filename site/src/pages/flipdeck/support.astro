@@ -1,0 +1,45 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Flipdeck support"
+  description="Answers about decks, cards, study sessions and spaced repetition in Flipdeck."
+  path="/flipdeck/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Support · Flipdeck</p>
+    <h1>Help with Flipdeck</h1>
+
+    <div class="faq-list">
+      <section>
+        <h2>How do I make a deck?</h2>
+        <p>Tap + on the home screen and name the deck. Then tap Add card, or Paste to add several lines at once.</p>
+      </section>
+      <section>
+        <h2>What format does Paste use?</h2>
+        <p>One card per line: the front, then a dash, semicolon or tab, then the back. For example "hola - hello". Lines that do not fit are skipped and counted.</p>
+      </section>
+      <section>
+        <h2>What do Again, Good and Easy do?</h2>
+        <p>Again brings the card back in this session and shortens its next interval. Good and Easy push it further out each time you remember it, Easy by more. The number under each button is the days until you see it again.</p>
+      </section>
+      <section>
+        <h2>Why do I see only some of my new cards?</h2>
+        <p>Flipdeck shows a limited number of new cards each day, 15 by default. Change it in Settings → New cards per day.</p>
+      </section>
+      <section>
+        <h2>Can I move my decks to a new phone?</h2>
+        <p>Share deck sends a deck as plain text that you can paste into Flipdeck on another device. Study progress does not move, because Flipdeck has no account or sync.</p>
+      </section>
+    </div>
+
+    <section class="contact-block">
+      <h2>Need something else?</h2>
+      {supportEmail ? <p>Email <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </section>
+  </article>
+</SiteLayout>
