@@ -1,0 +1,24 @@
+{
+  "status": "draft-unverified-do-not-publish",
+  "locale": "en-US",
+  "title": "Expense Tracker: Pennyline",
+  "subtitle": "Offline spending, no account",
+  "primaryQuery": "expense tracker offline",
+  "keywordHypotheses": [
+    "expense tracker offline",
+    "money manager",
+    "spending tracker"
+  ],
+  "googlePlayShortDescription": "Log each expense in seconds and see the month at a glance",
+  "seoTitle": "Expense Tracker: Pennyline | Offline spending, no account",
+  "seoSlug": "offline-expense-tracker",
+  "seoDescription": "Log each expense in seconds and see the month at a glance",
+  "descriptionDraft": "Log each expense in seconds and see the month at a glance. Works offline. Private, local records. No account required. Research prototype.",
+  "priceHypothesis": {
+    "monthlyUSD": 0,
+    "annualUSD": 0,
+    "implemented": false,
+    "note": "Launches free (AGENTS.md monetization)."
+  },
+  "releaseGate": "Live keyword popularity check, naming and trademark audit; bespoke native UI, original screenshots, accurate claims, privacy labels, device QA and human approval."
+}

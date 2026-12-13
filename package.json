@@ -63,7 +63,7 @@
     "invoice:android": "npm run android -w @foundry/idea-invoice-number-ledger",
     "invoice:test": "npm run test -w @foundry/idea-invoice-number-ledger",
     "invoice:bundle": "npm run bundle -w @foundry/idea-invoice-number-ledger",
-    "subscription:verify": "node --test scripts/tests/subscription-cohort.test.mjs",
+    "subscription:verify": "node --test scripts/tests/subscription-cohort.test.mjs scripts/tests/aso-cohort.test.mjs",
     "store:check": "node scripts/check-store-apps.mjs",
     "release:check": "node scripts/check-release.mjs",
     "release:test": "node --test scripts/tests/check-release.test.mjs",

@@ -1,4 +1,4 @@
-/** 120 explicit job-specific prototypes, derived from docs/ideas/ideas.json (2026-11-14).
+/** 135 explicit job-specific prototypes, derived from docs/ideas/ideas.json (2026-11-14).
  *  Not verified demand, not a license to mass-publish. */
 import type { IdeaSpec } from './types';
 export const ideaSpecs: readonly IdeaSpec[] = [
@@ -5753,6 +5753,791 @@ export const ideaSpecs: readonly IdeaSpec[] = [
     "rule": "none",
     "cta": "Add generator service",
     "layout": "ledger"
+  },
+  {
+    "id": "121",
+    "slug": "offline-sudoku",
+    "name": "Sudoku Offline: Gridwell",
+    "category": "Hobbies & crafts",
+    "icp": "Puzzle players who want sudoku without Wi-Fi or ads",
+    "job": "Play original sudoku offline and keep a solve history",
+    "query": "sudoku offline",
+    "ratings": {
+      "intent": 5,
+      "pay": 2,
+      "repeat": 5,
+      "fast": 4,
+      "safe": 5
+    },
+    "score": 81,
+    "flow": "session",
+    "fields": [
+      {
+        "key": "puzzle",
+        "type": "text",
+        "label": "Puzzle or level",
+        "required": true
+      },
+      {
+        "key": "minutes",
+        "type": "number",
+        "label": "Minutes to solve",
+        "required": true
+      },
+      {
+        "key": "difficulty",
+        "type": "choice",
+        "label": "Difficulty",
+        "required": true,
+        "options": [
+          "Easy",
+          "Medium",
+          "Hard",
+          "Expert"
+        ]
+      },
+      {
+        "key": "date",
+        "type": "date",
+        "label": "Solve date",
+        "required": true
+      },
+      {
+        "key": "notes",
+        "type": "notes",
+        "label": "Notes",
+        "required": false
+      }
+    ],
+    "rule": "sum",
+    "cta": "Log solve",
+    "layout": "paper"
+  },
+  {
+    "id": "122",
+    "slug": "offline-flashcards",
+    "name": "Flashcards Offline: Cardwise",
+    "category": "Learning & education",
+    "icp": "Students and language learners studying without a signal",
+    "job": "Make decks and review due cards on a spaced schedule",
+    "query": "flashcards",
+    "ratings": {
+      "intent": 5,
+      "pay": 3,
+      "repeat": 5,
+      "fast": 4,
+      "safe": 5
+    },
+    "score": 86,
+    "flow": "flashcard",
+    "fields": [
+      {
+        "key": "front",
+        "type": "text",
+        "label": "Front",
+        "required": true
+      },
+      {
+        "key": "back",
+        "type": "notes",
+        "label": "Back",
+        "required": true
+      },
+      {
+        "key": "deck",
+        "type": "text",
+        "label": "Deck",
+        "required": false
+      }
+    ],
+    "rule": "none",
+    "cta": "Add card",
+    "layout": "atelier"
+  },
+  {
+    "id": "123",
+    "slug": "meditation-timer",
+    "name": "Meditation Timer: Stillbell",
+    "category": "Additional specialist wedges",
+    "icp": "People who sit unguided and want a plain bell timer",
+    "job": "Time a sit with bells and keep a practice log",
+    "query": "meditation timer",
+    "ratings": {
+      "intent": 5,
+      "pay": 3,
+      "repeat": 5,
+      "fast": 5,
+      "safe": 4
+    },
+    "score": 87,
+    "flow": "session",
+    "fields": [
+      {
+        "key": "practice",
+        "type": "choice",
+        "label": "Practice",
+        "required": true,
+        "options": [
+          "Sitting",
+          "Walking",
+          "Breath",
+          "Body scan",
+          "Other"
+        ]
+      },
+      {
+        "key": "minutes",
+        "type": "number",
+        "label": "Minutes",
+        "required": true
+      },
+      {
+        "key": "date",
+        "type": "date",
+        "label": "Date",
+        "required": true
+      },
+      {
+        "key": "notes",
+        "type": "notes",
+        "label": "Reflection",
+        "required": false
+      }
+    ],
+    "rule": "sum",
+    "cta": "Log sit",
+    "layout": "hero"
+  },
+  {
+    "id": "124",
+    "slug": "offline-expense-tracker",
+    "name": "Expense Tracker: Pennyline",
+    "category": "Personal admin & money",
+    "icp": "People who want to log spending without a bank login",
+    "job": "Log each expense in seconds and see the month at a glance",
+    "query": "expense tracker offline",
+    "ratings": {
+      "intent": 5,
+      "pay": 3,
+      "repeat": 5,
+      "fast": 4,
+      "safe": 4
+    },
+    "score": 83,
+    "flow": "ledger",
+    "fields": [
+      {
+        "key": "item",
+        "type": "text",
+        "label": "What for",
+        "required": true
+      },
+      {
+        "key": "amount",
+        "type": "number",
+        "label": "Amount",
+        "required": true
+      },
+      {
+        "key": "category",
+        "type": "choice",
+        "label": "Category",
+        "required": true,
+        "options": [
+          "Food",
+          "Transport",
+          "Home",
+          "Bills",
+          "Shopping",
+          "Fun",
+          "Other"
+        ]
+      },
+      {
+        "key": "date",
+        "type": "date",
+        "label": "Date",
+        "required": true
+      },
+      {
+        "key": "notes",
+        "type": "notes",
+        "label": "Note",
+        "required": false
+      }
+    ],
+    "rule": "sum",
+    "cta": "Add expense",
+    "layout": "ledger"
+  },
+  {
+    "id": "125",
+    "slug": "unit-converter",
+    "name": "Unit Converter: Swapscale",
+    "category": "Additional specialist wedges",
+    "icp": "Cooks, travellers and DIYers converting units on the spot",
+    "job": "Convert common units instantly and keep frequent conversions",
+    "query": "unit converter",
+    "ratings": {
+      "intent": 5,
+      "pay": 2,
+      "repeat": 4,
+      "fast": 5,
+      "safe": 5
+    },
+    "score": 82,
+    "flow": "calculator",
+    "fields": [
+      {
+        "key": "label",
+        "type": "text",
+        "label": "Label",
+        "required": true
+      },
+      {
+        "key": "value",
+        "type": "number",
+        "label": "Value",
+        "required": true
+      },
+      {
+        "key": "conversion",
+        "type": "choice",
+        "label": "Conversion",
+        "required": true,
+        "options": [
+          "cm to in",
+          "in to cm",
+          "m to ft",
+          "ft to m",
+          "km to mi",
+          "mi to km",
+          "kg to lb",
+          "lb to kg",
+          "C to F",
+          "F to C",
+          "L to US gal",
+          "US gal to L"
+        ]
+      }
+    ],
+    "rule": "convert",
+    "cta": "Convert",
+    "layout": "tiles"
+  },
+  {
+    "id": "126",
+    "slug": "tape-measure",
+    "name": "Ruler & Tape Measure: Inchly",
+    "category": "Home & property",
+    "icp": "DIYers and shoppers who need quick sizes and want to keep them",
+    "job": "Measure things and keep a named list of sizes",
+    "query": "tape measure",
+    "ratings": {
+      "intent": 5,
+      "pay": 2,
+      "repeat": 3,
+      "fast": 4,
+      "safe": 4
+    },
+    "score": 72,
+    "flow": "measure",
+    "fields": [
+      {
+        "key": "item",
+        "type": "text",
+        "label": "Object or room",
+        "required": true
+      },
+      {
+        "key": "length",
+        "type": "number",
+        "label": "Length (cm)",
+        "required": true
+      },
+      {
+        "key": "width",
+        "type": "number",
+        "label": "Width (cm)",
+        "required": false
+      },
+      {
+        "key": "date",
+        "type": "date",
+        "label": "Measured on",
+        "required": true
+      },
+      {
+        "key": "notes",
+        "type": "notes",
+        "label": "Note",
+        "required": false
+      }
+    ],
+    "rule": "sum",
+    "cta": "Save size",
+    "layout": "ledger"
+  },
+  {
+    "id": "127",
+    "slug": "tally-counter",
+    "name": "Tally Counter: Clicktick",
+    "category": "Additional specialist wedges",
+    "icp": "Anyone counting people, laps, reps or stock by hand",
+    "job": "Count several things at once with one tap each",
+    "query": "tally counter",
+    "ratings": {
+      "intent": 5,
+      "pay": 2,
+      "repeat": 5,
+      "fast": 5,
+      "safe": 5
+    },
+    "score": 85,
+    "flow": "counter",
+    "fields": [
+      {
+        "key": "name",
+        "type": "text",
+        "label": "Counter name",
+        "required": true
+      },
+      {
+        "key": "goal",
+        "type": "number",
+        "label": "Goal",
+        "required": false
+      },
+      {
+        "key": "note",
+        "type": "notes",
+        "label": "Note",
+        "required": false
+      }
+    ],
+    "rule": "counterValue",
+    "cta": "Add counter",
+    "layout": "tiles"
+  },
+  {
+    "id": "128",
+    "slug": "dice-roller",
+    "name": "Dice Roller: Rollstone",
+    "category": "Hobbies & crafts",
+    "icp": "Tabletop and board gamers who lost the dice or need RPG notation",
+    "job": "Roll any dice notation and keep the last results",
+    "query": "dice roller",
+    "ratings": {
+      "intent": 5,
+      "pay": 2,
+      "repeat": 4,
+      "fast": 5,
+      "safe": 5
+    },
+    "score": 82,
+    "flow": "ledger",
+    "fields": [
+      {
+        "key": "notation",
+        "type": "text",
+        "label": "Dice (e.g. 2d6+3)",
+        "required": true
+      },
+      {
+        "key": "result",
+        "type": "number",
+        "label": "Result",
+        "required": true
+      },
+      {
+        "key": "game",
+        "type": "text",
+        "label": "Game",
+        "required": false
+      },
+      {
+        "key": "notes",
+        "type": "notes",
+        "label": "Note",
+        "required": false
+      }
+    ],
+    "rule": "sum",
+    "cta": "Log roll",
+    "layout": "board"
+  },
+  {
+    "id": "129",
+    "slug": "sound-meter",
+    "name": "Sound Meter: Hushgauge",
+    "category": "Home & property",
+    "icp": "Neighbours, parents and workers checking how loud a place is",
+    "job": "Read approximate loudness and keep dated readings",
+    "query": "sound meter",
+    "ratings": {
+      "intent": 5,
+      "pay": 2,
+      "repeat": 3,
+      "fast": 5,
+      "safe": 3
+    },
+    "score": 73,
+    "flow": "measure",
+    "fields": [
+      {
+        "key": "place",
+        "type": "text",
+        "label": "Place",
+        "required": true
+      },
+      {
+        "key": "reading",
+        "type": "number",
+        "label": "Reading (dB, uncalibrated)",
+        "required": true
+      },
+      {
+        "key": "date",
+        "type": "date",
+        "label": "Date",
+        "required": true
+      },
+      {
+        "key": "notes",
+        "type": "notes",
+        "label": "Note",
+        "required": false
+      }
+    ],
+    "rule": "change",
+    "cta": "Save reading",
+    "layout": "ledger"
+  },
+  {
+    "id": "130",
+    "slug": "loan-calculator",
+    "name": "Loan Calculator: Payline",
+    "category": "Personal admin & money",
+    "icp": "Borrowers comparing a car, personal or home loan",
+    "job": "See the monthly payment and total interest for a loan",
+    "query": "loan calculator",
+    "ratings": {
+      "intent": 5,
+      "pay": 2,
+      "repeat": 3,
+      "fast": 5,
+      "safe": 3
+    },
+    "score": 73,
+    "flow": "calculator",
+    "fields": [
+      {
+        "key": "label",
+        "type": "text",
+        "label": "Loan name",
+        "required": true
+      },
+      {
+        "key": "principal",
+        "type": "number",
+        "label": "Amount borrowed",
+        "required": true
+      },
+      {
+        "key": "rate",
+        "type": "number",
+        "label": "Annual rate %",
+        "required": true
+      },
+      {
+        "key": "months",
+        "type": "number",
+        "label": "Term in months",
+        "required": true
+      }
+    ],
+    "rule": "loanPayment",
+    "cta": "Calculate",
+    "layout": "ledger"
+  },
+  {
+    "id": "131",
+    "slug": "game-clock",
+    "name": "Chess Clock: Duelclock",
+    "category": "Hobbies & crafts",
+    "icp": "Chess and board-game players who need a fair turn clock",
+    "job": "Run a two-player clock with increments and keep results",
+    "query": "chess clock",
+    "ratings": {
+      "intent": 5,
+      "pay": 2,
+      "repeat": 4,
+      "fast": 5,
+      "safe": 5
+    },
+    "score": 82,
+    "flow": "session",
+    "fields": [
+      {
+        "key": "game",
+        "type": "text",
+        "label": "Game",
+        "required": true
+      },
+      {
+        "key": "minutes",
+        "type": "number",
+        "label": "Minutes played",
+        "required": true
+      },
+      {
+        "key": "result",
+        "type": "choice",
+        "label": "Result",
+        "required": true,
+        "options": [
+          "Player 1",
+          "Player 2",
+          "Draw"
+        ]
+      },
+      {
+        "key": "date",
+        "type": "date",
+        "label": "Date",
+        "required": true
+      },
+      {
+        "key": "notes",
+        "type": "notes",
+        "label": "Note",
+        "required": false
+      }
+    ],
+    "rule": "sum",
+    "cta": "Log game",
+    "layout": "hero"
+  },
+  {
+    "id": "132",
+    "slug": "minesweeper",
+    "name": "Minesweeper: Quietfield",
+    "category": "Hobbies & crafts",
+    "icp": "Logic-puzzle players who hate forced 50/50 guesses",
+    "job": "Play fair minesweeper boards offline and track best times",
+    "query": "minesweeper",
+    "ratings": {
+      "intent": 5,
+      "pay": 2,
+      "repeat": 5,
+      "fast": 4,
+      "safe": 5
+    },
+    "score": 81,
+    "flow": "session",
+    "fields": [
+      {
+        "key": "board",
+        "type": "choice",
+        "label": "Board",
+        "required": true,
+        "options": [
+          "Beginner",
+          "Intermediate",
+          "Expert"
+        ]
+      },
+      {
+        "key": "seconds",
+        "type": "number",
+        "label": "Seconds to clear",
+        "required": true
+      },
+      {
+        "key": "date",
+        "type": "date",
+        "label": "Date",
+        "required": true
+      },
+      {
+        "key": "notes",
+        "type": "notes",
+        "label": "Note",
+        "required": false
+      }
+    ],
+    "rule": "sum",
+    "cta": "Log board",
+    "layout": "board"
+  },
+  {
+    "id": "133",
+    "slug": "golf-scorecard",
+    "name": "Golf Scorecard: Parline",
+    "category": "Hobbies & crafts",
+    "icp": "Casual golfers who want a scorecard without GPS paywalls",
+    "job": "Keep hole-by-hole scores for a round and see past rounds",
+    "query": "golf scorecard",
+    "ratings": {
+      "intent": 5,
+      "pay": 3,
+      "repeat": 4,
+      "fast": 4,
+      "safe": 5
+    },
+    "score": 83,
+    "flow": "ledger",
+    "fields": [
+      {
+        "key": "course",
+        "type": "text",
+        "label": "Course",
+        "required": true
+      },
+      {
+        "key": "strokes",
+        "type": "number",
+        "label": "Total strokes",
+        "required": true
+      },
+      {
+        "key": "holes",
+        "type": "choice",
+        "label": "Holes",
+        "required": true,
+        "options": [
+          "9",
+          "18"
+        ]
+      },
+      {
+        "key": "par",
+        "type": "number",
+        "label": "Course par",
+        "required": false
+      },
+      {
+        "key": "date",
+        "type": "date",
+        "label": "Date",
+        "required": true
+      },
+      {
+        "key": "notes",
+        "type": "notes",
+        "label": "Note",
+        "required": false
+      }
+    ],
+    "rule": "sum",
+    "cta": "Add round",
+    "layout": "ledger"
+  },
+  {
+    "id": "134",
+    "slug": "gym-workout-log",
+    "name": "Workout Log: Setbook",
+    "category": "Hobbies & crafts",
+    "icp": "Lifters who want fast set logging without an account",
+    "job": "Log sets, reps and weight in the gym and see progress",
+    "query": "gym workout log",
+    "ratings": {
+      "intent": 5,
+      "pay": 3,
+      "repeat": 5,
+      "fast": 4,
+      "safe": 4
+    },
+    "score": 83,
+    "flow": "ledger",
+    "fields": [
+      {
+        "key": "exercise",
+        "type": "text",
+        "label": "Exercise",
+        "required": true
+      },
+      {
+        "key": "weight",
+        "type": "number",
+        "label": "Weight",
+        "required": true
+      },
+      {
+        "key": "reps",
+        "type": "number",
+        "label": "Reps",
+        "required": true
+      },
+      {
+        "key": "sets",
+        "type": "number",
+        "label": "Sets",
+        "required": false
+      },
+      {
+        "key": "date",
+        "type": "date",
+        "label": "Date",
+        "required": true
+      }
+    ],
+    "rule": "sum",
+    "cta": "Log set",
+    "layout": "board"
+  },
+  {
+    "id": "135",
+    "slug": "birthday-reminder",
+    "name": "Birthday Reminder: Candleday",
+    "category": "Personal admin & money",
+    "icp": "People who forget friends' and family birthdays",
+    "job": "Keep birthdays with ages and see who is next",
+    "query": "birthday reminder",
+    "ratings": {
+      "intent": 5,
+      "pay": 2,
+      "repeat": 4,
+      "fast": 5,
+      "safe": 4
+    },
+    "score": 79,
+    "flow": "timeline",
+    "fields": [
+      {
+        "key": "name",
+        "type": "text",
+        "label": "Name",
+        "required": true
+      },
+      {
+        "key": "birthday",
+        "type": "date",
+        "label": "Birthday",
+        "required": true
+      },
+      {
+        "key": "relation",
+        "type": "choice",
+        "label": "Relation",
+        "required": true,
+        "options": [
+          "Family",
+          "Friend",
+          "Work",
+          "Other"
+        ]
+      },
+      {
+        "key": "gift",
+        "type": "notes",
+        "label": "Gift ideas",
+        "required": false
+      }
+    ],
+    "rule": "none",
+    "cta": "Add birthday",
+    "layout": "timeline"
   }
 ];
 export function findIdea(slug:string): IdeaSpec | undefined {return ideaSpecs.find((idea)=>idea.slug===slug);}
