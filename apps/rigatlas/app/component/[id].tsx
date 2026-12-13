@@ -3,6 +3,7 @@ import { Icon } from '@foundry/icons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { COMPONENT_CODES, COMPONENT_LABELS, formatMoney, formatWhole, gridRef, PERFORMER_LABELS, type ServiceEntry } from '../../src/domain/rig';
 import { currentMeters, describePlan, DIMENSION_LABELS, sortEntries, summarizeComponent, type ComponentSummary } from '../../src/domain/due';
+import { spokenText } from '../../src/domain/spoken';
 import { useRecords } from '../../src/state/AppState';
 import { AtlasHeader, Body, Button, EmptyState, IconButton, ListScreen, RouteShield, Screen, SectionLabel, StatusSign } from '../../src/ui/components';
 import { COMPONENT_ICON, fonts, MIN_TARGET, space, statusColor, useAtlasTheme } from '../../src/ui/theme';
@@ -80,7 +81,7 @@ export default function ComponentDetail() {
       renderItem={(e) => (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={entryLabel(e, rig.distanceUnit)}
+          accessibilityLabel={spokenText(entryLabel(e, rig.distanceUnit))}
           accessibilityHint="Edit this service"
           onPress={() => router.push({ pathname: '/service-form', params: { componentId: component.id, id: e.id } })}
           style={({ pressed }) => [styles.entry, { borderColor: p.rule, backgroundColor: pressed ? p.statusTint : p.paper }]}
@@ -119,7 +120,7 @@ function DuePanel({ summary, hasReadings }: { summary: ComponentSummary; hasRead
       {summary.lines.length === 0 ? <Body muted>No interval set.</Body> : null}
       {summary.lines.map((l) => (
         <View key={l.dimension} style={[styles.dueLine, { borderTopColor: p.grid }]} accessible
-          accessibilityLabel={`${DIMENSION_LABELS[l.dimension]}: ${l.text}${summary.trigger === l ? '. Comes due first.' : ''}`}>
+          accessibilityLabel={spokenText(`${DIMENSION_LABELS[l.dimension]}: ${l.text}${summary.trigger === l ? '. Comes due first.' : ''}`)}>
           <View style={styles.inline}>
             <Text style={[styles.dim, { color: p.muted }]}>{DIMENSION_LABELS[l.dimension].toUpperCase()}</Text>
             {summary.trigger === l ? <Icon name="pin" size={13} color={p.muted} weight="bold" /> : null}

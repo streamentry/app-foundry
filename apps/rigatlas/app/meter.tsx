@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Alert, StyleSheet, Text, View } from 'react-native';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { deleteReading, saveReading } from '../src/data/repository';
+import { meterHint } from '../src/domain/meter-hint';
+import { spokenText } from '../src/domain/spoken';
 import {
   checkMeterOrder, currentMeter, dateKey, describeMeterConflict, formatWhole, makeReading, MAX_HOURS, MAX_ODOMETER,
   METER_LABELS, meterObservations, meterUnit, METERS, newId, parseWhole, type Meter,
@@ -38,6 +40,7 @@ export default function MeterLog() {
   const observations = meterObservations(rig.id, meter, readings, components, entries);
   const current = currentMeter(observations);
   const recent = [...observations].reverse().slice(0, HISTORY_LIMIT);
+  const hint = meterHint({ text: value, date, observations, meter, unit: rig.distanceUnit });
 
   const save = async () => {
     setError(null);
@@ -91,7 +94,9 @@ export default function MeterLog() {
       <Body muted>{`${rig.name} · now ${current ? `${formatWhole(current.value)} ${unit} (${current.date})` : 'no reading yet'}`}</Body>
       <DateField label="Date of reading" value={date} onChange={setDate} />
       <Field label={`Reading (${unit})`} value={value} onChangeText={setValue} keyboardType="number-pad" placeholder={current ? formatWhole(current.value) : 'e.g. 42,180'}
-        maxLength={11} autoFocus help="Whole numbers. RigAtlas asks before saving a lower value." />
+        maxLength={11} autoFocus
+        error={hint?.tone === 'warn' ? hint.text : null}
+        help={hint?.tone === 'warn' ? undefined : (hint?.text ?? 'Whole numbers. RigAtlas asks before saving a lower value.')} />
 
       <SectionLabel>{`Recent · ${observations.length}`}</SectionLabel>
       {recent.length === 0 ? <EmptyState icon={METER_ICON[meter]} title="No readings yet." /> : null}
@@ -104,7 +109,7 @@ export default function MeterLog() {
               <Text style={[styles.meta, { color: p.muted }]}>{o.source === 'service' ? `${o.date} · from a service entry` : o.date}</Text>
             </View>
             {o.source === 'reading' ? (
-              <IconButton icon="delete" tone="danger" label={`Delete reading ${label}`} onPress={() => remove(o.id, label)} />
+              <IconButton icon="delete" tone="danger" label={spokenText(`Delete reading ${label}`)} onPress={() => remove(o.id, label)} />
             ) : null}
           </View>
         );

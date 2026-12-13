@@ -26,6 +26,6 @@ module.exports = appleMetadata({
     "tracker",
     "repair"
   ],
-  "tryIt": "tap Add your rig, enter a name and current odometer reading, then use + Component to add an item such as Engine oil with an interval in months and miles. Log a service from the component screen.",
+  "tryIt": "tap Add rig, enter a name and pick a rig type, then tap the + button beside Index to add a component such as Chassis oil with an interval in months and miles. Tap Log service, enter the odometer reading and save; tap a meter card to update the odometer.",
   "description": "RigAtlas keeps the service record for your motorhome, travel trailer, fifth wheel or camper van — on your phone, with no account.\n\n• Set your own intervals for each component in months, miles or kilometres, and generator or engine hours — RigAtlas shows whichever comes due first\n• Log every service with the date, odometer and hour readings, shop or DIY, cost and the manual page you followed\n• Keep odometer and generator-hour readings in one place; RigAtlas checks before a meter goes backwards\n• Write your own de-winterize and winterize checklists, with optional starter items you can edit\n\nRigAtlas Pro adds more rigs, date reminders, CSV export and backup & restore.\n\nRigAtlas is a record keeper. Intervals come from you and your manuals; it does not provide manufacturer schedules, read manuals, or certify that a rig is roadworthy or safe."
 });
