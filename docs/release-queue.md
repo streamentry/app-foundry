@@ -16,3 +16,4 @@ read this before choosing an app and update the rows they touch.
 | App | Version | iOS build / review state | Android versionCode / track | PRs | release:check | Blocker |
 | --- | ------- | ------------------------ | --------------------------- | --- | ------------- | ------- |
 | acrefolio | 1.0.1 (planned) | not built; 1.0.0 live | not built | app-improve PR (20261213-0013) | not run | `npm run doctor` fails on `main` (Expo patch bump above). Merge the PR once CI is green, then bump to 1.0.1 and release. |
+| certoak | 1.0.x patch (planned) | not built; live version not re-read this run | not built | app-improve PR (20261213-0844) | not run | `npm run doctor` fails on `main` (Expo patch bump above). Merge the PR once CI is green, then bump and release. |

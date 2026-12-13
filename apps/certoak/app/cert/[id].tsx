@@ -3,9 +3,10 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@foundry/icons';
 import {
-  CATEGORY_CODES, creditsText, cycleProgress, daysBetween, cycleYears, cyclesFor, describeDaysLeft, describeFee, describeGauge,
-  describePace, ENTRY_STATUS_LABELS, formatCredits, formatMoney, inCycle, sortEntries, type CreditEntry, type Cycle,
+  CATEGORY_CODES, CATEGORY_LABELS, categoryTotals, creditsText, cycleProgress, daysBetween, cycleYears, cyclesFor, describeDaysLeft, describeFee,
+  describeGauge, describePace, ENTRY_STATUS_LABELS, evidenceGaps, formatCredits, formatMoney, inCycle, sortEntries, type CreditEntry, type Cycle,
 } from '../../src/domain/certs';
+import { spokenDate, spokenRange } from '../../src/domain/display';
 import { useRecords } from '../../src/state/AppState';
 import { Banner, Body, Button, CycleGauge, EmptyState, IconButton, PanelHeader, Readout, Screen, SectionLabel, StatusTag } from '../../src/ui/components';
 import { fonts, MIN_TARGET, space, statusColor, tabular, useOakTheme } from '../../src/ui/theme';
@@ -18,7 +19,7 @@ function LedgerRow({ entry, cycle, onPress }: { entry: CreditEntry; cycle: Cycle
   const { p } = useOakTheme();
   const outside = !inCycle(cycle, entry.date);
   const meta = [CATEGORY_CODES[entry.category], ENTRY_STATUS_LABELS[entry.status], entry.evidence ? 'Evidence noted' : 'No evidence noted'];
-  const spoken = `${entry.date}. ${entry.title}${entry.provider ? `, ${entry.provider}` : ''}. ${creditsText(entry.quarters)} credits. ${ENTRY_STATUS_LABELS[entry.status]}. ${entry.evidence ? `Evidence: ${entry.evidence}` : 'No evidence noted'}.${outside ? ' Outside cycle dates, not counted.' : ''}`;
+  const spoken = `${spokenDate(entry.date)}. ${entry.title}${entry.provider ? `, ${entry.provider}` : ''}. ${creditsText(entry.quarters)} credits. ${ENTRY_STATUS_LABELS[entry.status]}. ${entry.evidence ? `Evidence: ${entry.evidence}` : 'No evidence noted'}.${outside ? ' Outside cycle dates, not counted.' : ''}`;
   return (
     <Pressable
       accessibilityRole="button"
@@ -65,6 +66,8 @@ export default function CertDetail() {
 
   const progress = cycleProgress(cycle, entries, today);
   const ledger = sortEntries(entries.filter((e) => e.cycleId === cycle.id));
+  const mix = categoryTotals(cycle, entries);
+  const gaps = evidenceGaps(cycle, entries);
   const years = cert.annualMinQuarters !== null ? cycleYears(cycle, entries, cert.annualMinQuarters, today) : [];
   const archived = cycle.closedOn !== null;
   const c = statusColor(p, progress.status);
@@ -92,6 +95,7 @@ export default function CertDetail() {
             const on = y.id === cycle.id;
             return (
               <Pressable key={y.id} accessibilityRole="radio" accessibilityState={{ checked: on }} onPress={() => setSelectedId(y.id)}
+                accessibilityLabel={`${spokenRange(y.start, y.end)}, ${y.closedOn ? 'archived' : 'current'}`}
                 style={[styles.cycleChip, { borderColor: on ? p.ink : p.rule, backgroundColor: on ? p.ink : p.panel }]}>
                 <Text style={[styles.cycleChipText, tabular, { color: on ? p.canvas : p.ink }]}>{cycleLabel(y)}</Text>
               </Pressable>
@@ -104,7 +108,7 @@ export default function CertDetail() {
 
       <View style={[styles.instrument, { backgroundColor: p.panel, borderColor: p.rule }]}>
         <View style={styles.instrumentTop}>
-          <Text style={[styles.cycleDates, tabular, { color: p.muted }]}>{cycle.start} – {cycle.end}</Text>
+          <Text accessibilityLabel={`Cycle ${spokenRange(cycle.start, cycle.end)}`} style={[styles.cycleDates, tabular, { color: p.muted }]}>{cycle.start} – {cycle.end}</Text>
           <StatusTag status={progress.status} />
         </View>
         <View style={styles.gaugeWrap}>
@@ -139,12 +143,32 @@ export default function CertDetail() {
           onPress={() => router.push({ pathname: '/cycle-form', params: { certId: cert.id } })} />
       ) : null}
 
+      {mix.length > 1 ? (
+        <>
+          <SectionLabel icon="tag">By category</SectionLabel>
+          {mix.map(({ category, quarters }) => {
+            const pct = Math.round(quarters / progress.loggedQuarters * 100);
+            return (
+              <View key={category} accessible accessibilityLabel={`${CATEGORY_LABELS[category]}: ${creditsText(quarters)} credits, ${pct} percent of logged`}
+                style={[styles.catRow, { borderBottomColor: p.rule }]}>
+                <Text style={[styles.catCode, { color: p.muted }]}>{CATEGORY_CODES[category]}</Text>
+                <Text style={[styles.catLabel, { color: p.ink }]}>{CATEGORY_LABELS[category]}</Text>
+                <View style={[styles.catTrack, { backgroundColor: p.well }]}>
+                  <View style={[styles.catFill, { width: `${pct}%`, backgroundColor: p.signal }]} />
+                </View>
+                <Text style={[styles.catFigure, tabular, { color: p.ink }]}>{formatCredits(quarters)}</Text>
+              </View>
+            );
+          })}
+        </>
+      ) : null}
+
       {years.length > 0 && cert.annualMinQuarters !== null ? (
         <>
           <SectionLabel icon="gauge">{`Annual minimum · ${formatCredits(cert.annualMinQuarters)}`}</SectionLabel>
           {years.map((y) => (
             <View key={y.index} style={[styles.yearRow, { borderBottomColor: p.rule }]} accessible
-              accessibilityLabel={`Cycle year ${y.index}, ${y.start} to ${y.end}: ${creditsText(y.loggedQuarters)} credits logged. ${y.met ? 'Minimum met in your log' : 'Below minimum in your log'}${y.current ? ', current year' : ''}.`}>
+              accessibilityLabel={`Cycle year ${y.index}, ${spokenRange(y.start, y.end)}: ${creditsText(y.loggedQuarters)} credits logged. ${y.met ? 'Minimum met in your log' : 'Below minimum in your log'}${y.current ? ', current year' : ''}.`}>
               <Text style={[styles.yearIdx, tabular, { color: p.muted }]}>Y{y.index}</Text>
               <Text style={[styles.yearDates, tabular, { color: p.ink }]}>{y.start} – {y.end}{y.current ? ' · now' : ''}</Text>
               <Text style={[styles.yearVal, tabular, { color: y.met ? p.complete : p.ink }]}>{formatCredits(y.loggedQuarters)}</Text>
@@ -180,6 +204,22 @@ export default function CertDetail() {
           <View style={[styles.tfoot, { backgroundColor: p.well }]}>
             <Text style={[styles.th, { color: p.muted, flex: 1 }]}>COUNTED IN CYCLE</Text>
             <Text style={[styles.total, tabular, { color: p.ink }]}>{formatCredits(progress.loggedQuarters)}</Text>
+          </View>
+          <View style={[styles.gapRow, { backgroundColor: p.panel }]} accessible
+            accessibilityLabel={gaps.count > 0
+              ? `${gaps.count} counted ${gaps.count === 1 ? 'entry has' : 'entries have'} no evidence noted, ${creditsText(gaps.quarters)} credits`
+              : 'Evidence noted for all counted entries'}>
+            {gaps.count > 0 ? (
+              <>
+                <Icon name="warning" size={14} color={p.muted} />
+                <Text style={[styles.gapText, { color: p.muted }]}>{`${gaps.count} without evidence · ${formatCredits(gaps.quarters)} credits`}</Text>
+              </>
+            ) : (
+              <>
+                <Icon name="attach" size={14} color={p.muted} />
+                <Text style={[styles.gapText, { color: p.muted }]}>Evidence noted for all counted entries</Text>
+              </>
+            )}
           </View>
         </View>
       )}
@@ -222,4 +262,12 @@ const styles = StyleSheet.create({
   meta: { fontFamily: fonts.display, fontSize: 13, fontWeight: '600', letterSpacing: 0.4, flexShrink: 1 },
   tfoot: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: space.m, paddingVertical: space.m },
   total: { fontFamily: fonts.figure, fontSize: 18, fontWeight: '800' },
+  gapRow: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: space.m, paddingVertical: space.m },
+  gapText: { fontFamily: fonts.display, fontSize: 13, fontWeight: '600' },
+  catRow: { flexDirection: 'row', alignItems: 'center', gap: space.s, minHeight: MIN_TARGET, borderBottomWidth: StyleSheet.hairlineWidth },
+  catCode: { fontFamily: fonts.display, fontSize: 14, fontWeight: '700', width: 40 },
+  catLabel: { fontFamily: fonts.body, fontSize: 15, flex: 1 },
+  catTrack: { width: 96, height: 6, borderRadius: 3, overflow: 'hidden' },
+  catFill: { height: 6, borderRadius: 3 },
+  catFigure: { fontFamily: fonts.figure, fontSize: 15, fontWeight: '700', minWidth: 56, textAlign: 'right' },
 });
