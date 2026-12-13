@@ -1,0 +1,35 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { catalog } from '../data/catalog';
+import { basePath, supportEmail } from '../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Privacy across Tini Apps"
+  description="Tini Apps collect no personal data: no accounts, ads, analytics or tracking. Each app stores what you enter on your own device. Find every app's privacy page here."
+  path="/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Privacy</p>
+    <h1>Your data stays on your phone.</h1>
+    <p class="page-intro">
+      Tini Apps are built offline first. They have no accounts, advertising, analytics or tracking, and what you
+      enter is stored on your device. Each app has its own privacy page with the specifics.
+    </p>
+    <div class="prose-block">
+      <h2>What every Tini App promises</h2>
+      <p>No sign-up. No ads. No analytics or third-party trackers. No upload of your entries to Tini Apps or anyone else.</p>
+      <h2>Per-app privacy pages</h2>
+    </div>
+    <ul class="link-list">
+      {catalog.map((a) => <li><a href={`${basePath}/${a.id}/privacy/`}>{a.name} privacy</a></li>)}
+      <li><a href={`${basePath}/shift-calendar/privacy/`}>Shift Calendar privacy</a></li>
+    </ul>
+    <div class="prose-block">
+      <h2>Contact</h2>
+      {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </div>
+  </article>
+</SiteLayout>

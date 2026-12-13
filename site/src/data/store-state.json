@@ -1,0 +1,94 @@
+{
+  "stillbell": {
+    "id": "6846739128",
+    "state": "READY_FOR_SALE"
+  },
+  "flipdeck": {
+    "id": "6846722976",
+    "state": "READY_FOR_SALE"
+  },
+  "spendbook": {
+    "id": "6846874417",
+    "state": "PREPARE_FOR_SUBMISSION"
+  },
+  "leafcue": {
+    "id": "6846710496",
+    "state": "READY_FOR_SALE"
+  },
+  "hullledger": {
+    "id": "6843022064",
+    "state": "READY_FOR_SALE"
+  },
+  "gridwell": {
+    "id": "6846694038",
+    "state": "READY_FOR_SALE"
+  },
+  "flarecheck": {
+    "id": "6843296289",
+    "state": "READY_FOR_SALE"
+  },
+  "coldhold": {
+    "id": "6843360735",
+    "state": "READY_FOR_SALE"
+  },
+  "certoak": {
+    "id": "6843022222",
+    "state": "READY_FOR_SALE"
+  },
+  "pitchsquare": {
+    "id": "6843358841",
+    "state": "WAITING_FOR_REVIEW"
+  },
+  "liftsheet": {
+    "id": "6843527369",
+    "state": "WAITING_FOR_REVIEW"
+  },
+  "bidwalk": {
+    "id": "6843527524",
+    "state": "DEVELOPER_REJECTED"
+  },
+  "coilnote": {
+    "id": "6843296352",
+    "state": "DEVELOPER_REJECTED"
+  },
+  "beadmark": {
+    "id": "6843360142",
+    "state": "READY_FOR_SALE"
+  },
+  "ampbench": {
+    "id": "6843359726",
+    "state": "READY_FOR_SALE"
+  },
+  "taillog": {
+    "id": "6843360098",
+    "state": "REJECTED"
+  },
+  "hoistlog": {
+    "id": "6843361133",
+    "state": "REJECTED"
+  },
+  "drytrace": {
+    "id": "6843359197",
+    "state": "REJECTED"
+  },
+  "changeslip": {
+    "id": "6843360536",
+    "state": "REJECTED"
+  },
+  "cabquote": {
+    "id": "6843527166",
+    "state": "REJECTED"
+  },
+  "scalerota": {
+    "id": "6843022451",
+    "state": "READY_FOR_SALE"
+  },
+  "rigatlas": {
+    "id": "6843021907",
+    "state": "READY_FOR_SALE"
+  },
+  "acrefolio": {
+    "id": "6843021694",
+    "state": "READY_FOR_SALE"
+  }
+}

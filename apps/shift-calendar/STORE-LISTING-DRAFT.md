@@ -9,8 +9,8 @@
 - Approved bundle/package ID: `app.runlumi.tiniapps.shiftcalendar` (availability not checked)
 - Approved icon: [`assets/icon.png`](assets/icon.png); Android uses a derived adaptive foreground.
 - Support: `app@cjs.vn`
-- Privacy: <https://tiniapps.runlumi.app/privacy/>
-- Support page: <https://tiniapps.runlumi.app/support/>
+- Privacy: <https://runlumi.app/apps/privacy/>
+- Support page: <https://runlumi.app/apps/support/>
 - Category: Productivity (candidate)
 
 The stores already contain several products called “Shift Calendar,” including
@@ -26,8 +26,8 @@ are available in the developer accounts.
 - Subtitle: Rotating schedules, made clear (30 characters)
 - Promotional text: Leave blank for first release.
 - Category: Productivity (candidate)
-- Privacy policy URL: <https://tiniapps.runlumi.app/privacy/>
-- Support URL: <https://tiniapps.runlumi.app/support/>
+- Privacy policy URL: <https://runlumi.app/apps/privacy/>
+- Support URL: <https://runlumi.app/apps/support/>
 - Screenshots: capture from the approved production build after iOS device QA.
 - Age rating: answer the current App Store Connect questionnaire.
 
@@ -49,9 +49,9 @@ are available in the developer accounts.
   advertising, or analytics. It is not a time clock, payroll calculator,
   employer roster, or cloud backup.
 
-- Privacy policy: <https://tiniapps.runlumi.app/privacy/>
+- Privacy policy: <https://runlumi.app/apps/privacy/>
 - Support email: `app@cjs.vn`
-- Support website: <https://tiniapps.runlumi.app/support/>
+- Support website: <https://runlumi.app/apps/support/>
 - Screenshots: capture from the approved production build after Android device QA.
 - Data safety and content rating: complete in Play Console from the final binary and SDK inventory.
 

@@ -11,8 +11,8 @@
 - Bundle / package ID: `app.runlumi.tiniapps.acrefolio` (availability not checked)
 - Category: Productivity (candidate; alternative Lifestyle)
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content)
-- Privacy policy: <https://tiniapps.runlumi.app/acrefolio/privacy/>
-- Support: <https://tiniapps.runlumi.app/acrefolio/support/>
+- Privacy policy: <https://runlumi.app/apps/acrefolio/privacy/>
+- Support: <https://runlumi.app/apps/acrefolio/support/>
 - Keyword hypotheses (unverified volume): septic tank maintenance log, well maintenance, propane, generator service, home maintenance
 
 ## Description draft

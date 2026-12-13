@@ -12,8 +12,8 @@
 - Category: Productivity (candidate; alternative Lifestyle). Not listed as a medical app.
 - Price: Free. No in-app purchases, no advertising.
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content)
-- Privacy policy: <https://tiniapps.runlumi.app/careledger/privacy/>
-- Support: <https://tiniapps.runlumi.app/careledger/support/>
+- Privacy policy: <https://runlumi.app/apps/careledger/privacy/>
+- Support: <https://runlumi.app/apps/careledger/support/>
 - Keyword hypotheses (unverified volume): medical bills, eob, caregiver, appeal, care expenses, parent care
 - Google Play short description: Keep each medical bill next to the plan's statement and see the difference.
 

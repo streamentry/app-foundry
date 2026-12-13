@@ -13,8 +13,8 @@ candidate only; see `docs/RELEASE.md` for the gates before any submission.
 - Price: **Free**. No purchases, no account.
 - Category: Business (candidate; alternative Productivity)
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content)
-- Privacy policy: <https://tiniapps.runlumi.app/drytrace/privacy/>
-- Support: <https://tiniapps.runlumi.app/drytrace/support/>
+- Privacy policy: <https://runlumi.app/apps/drytrace/privacy/>
+- Support: <https://runlumi.app/apps/drytrace/support/>
 - Keyword hypotheses (unverified volume): moisture, water damage, drying log, restoration, dehumidifier,
   equipment days, readings, job log
 - Google Play short description: Moisture points, daily readings and a drying log on your phone.

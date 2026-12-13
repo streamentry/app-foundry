@@ -12,8 +12,8 @@
 - Category: Business (candidate; alternative Productivity)
 - Price: Free. No in-app purchases, no subscriptions, no advertising.
 - Age rating: 4+ / Everyone
-- Privacy policy: <https://tiniapps.runlumi.app/paintbid/privacy/>
-- Support: <https://tiniapps.runlumi.app/paintbid/support/>
+- Privacy policy: <https://runlumi.app/apps/paintbid/privacy/>
+- Support: <https://runlumi.app/apps/paintbid/support/>
 - Keyword hypotheses (unverified volume): painter, painting, quote, estimate, paint calculator, room area, bid
 - Google Play short description: Room areas to a priced painting quote, on your phone.
 

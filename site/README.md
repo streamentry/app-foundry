@@ -1,6 +1,6 @@
 # Tini Apps website
 
-Astro site for `https://tiniapps.runlumi.app`, deployed as a Cloudflare Worker. The
+Astro site for `https://runlumi.app/apps`, deployed as a Cloudflare Worker. The
 site has product information, a factual privacy and data page, and a support FAQ
 for Shift Calendar. It adds no analytics, forms, accounts, or advertising.
 
@@ -16,7 +16,7 @@ npm run site:preview
 
 ## Deploy
 
-The Worker binds the custom domain `tiniapps.runlumi.app`. The public privacy and
+The Worker binds the custom domain `runlumi.app/apps`. The public privacy and
 support contact is committed in `src/data/contact.json`; set `PUBLIC_SUPPORT_EMAIL`
 only to override it for a build. The privacy page displays a pre-release notice if
 neither is set, and `site:deploy` refuses to run without a valid address. The compatibility date is pinned to the newest date supported by the

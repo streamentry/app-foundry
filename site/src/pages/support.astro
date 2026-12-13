@@ -1,0 +1,27 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { catalog } from '../data/catalog';
+import { basePath, supportEmail } from '../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Tini Apps support"
+  description="Get help with a Tini App: find the support page for your app, or contact the team. Answers about offline use, data and deleting your information."
+  path="/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Support</p>
+    <h1>Help with Tini Apps</h1>
+    <p class="page-intro">Pick your app for its questions and answers, or write to us below.</p>
+    <ul class="link-list">
+      {catalog.map((a) => <li><a href={`${basePath}/${a.id}/support/`}>{a.name} support</a></li>)}
+      <li><a href={`${basePath}/shift-calendar/support/`}>Shift Calendar support</a></li>
+    </ul>
+    <section class="contact-block">
+      <h2>Need something else?</h2>
+      {supportEmail ? <p>Email <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </section>
+  </article>
+</SiteLayout>

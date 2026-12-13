@@ -1,6 +1,6 @@
 ---
-import SiteLayout from '../layouts/SiteLayout.astro';
-import { supportEmail } from '../data/site';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
 
 export const prerender = true;
 const updatedAt = new Intl.DateTimeFormat('en', {
@@ -12,7 +12,7 @@ const updatedAt = new Intl.DateTimeFormat('en', {
 <SiteLayout
   title="Privacy and data"
   description="How Shift Calendar stores shift schedules and how the Tini Apps website is delivered."
-  path="/privacy/"
+  path="/shift-calendar/privacy/"
 >
   <article class="page-width document-page">
     <p class="eyebrow">Privacy</p>
