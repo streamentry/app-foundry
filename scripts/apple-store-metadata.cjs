@@ -107,17 +107,29 @@ function reviewNotes(app) {
  * @param {boolean} [app.free]       free app: no subscription terms or paywall review notes
  * @param {boolean} [app.reminders]  free app uses local notifications
  * @param {string} app.tryIt         one sentence for the reviewer
+ * @param {string} [app.releaseNotes] "What's New" text; sent only for versions after 1.0.0
  */
+/** The App Store version string comes from the app's own app.json (expo.version), so a listing never targets a live version. */
+function appVersion(dir) {
+  const version = JSON.parse(fs.readFileSync(path.join(dir, 'app.json'), 'utf8')).expo?.version;
+  if (typeof version !== 'string' || !/^\d+\.\d+\.\d+$/.test(version)) throw new Error(`${dir}: app.json expo.version is missing or not x.y.z.`);
+  return version;
+}
+
 function appleMetadata(app) {
   const keywords = app.keywords.join(',');
   if (keywords.length > 100) throw new Error(`${app.name}: keywords are ${keywords.length} characters (max 100).`);
   for (const [field, max] of [['title', 30], ['subtitle', 30], ['promoText', 170]]) {
     if (app[field].length > max) throw new Error(`${app.name}: ${field} is longer than ${max} characters.`);
   }
+  const version = appVersion(app.dir);
+  const update = version !== '1.0.0';
+  if (update && !app.releaseNotes) throw new Error(`${app.name}: version ${version} needs releaseNotes (What's New).`);
+  if (app.releaseNotes && app.releaseNotes.length > 4000) throw new Error(`${app.name}: releaseNotes is longer than 4000 characters.`);
   return {
     configVersion: 0,
     apple: {
-      version: '1.0.0',
+      version,
       copyright: `${new Date().getFullYear()} Cloudjet Solutions Pte. Ltd.`,
       categories: app.categories,
       release: { automaticRelease: true, phasedRelease: false },
@@ -129,6 +141,7 @@ function appleMetadata(app) {
           description: app.free ? app.description : `${app.description}\n\n${subscriptionTerms(app)}`,
           keywords: app.keywords,
           promoText: app.promoText,
+          ...(update ? { releaseNotes: app.releaseNotes } : {}),
           marketingUrl: `${SITE}/${app.slug}/`,
           supportUrl: `${SITE}/${app.slug}/support/`,
           privacyPolicyUrl: `${SITE}/${app.slug}/privacy/`,
