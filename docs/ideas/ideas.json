@@ -2457,10 +2457,10 @@
       {
         "rank": 2,
         "keyword": "plant watering reminder",
-        "target": "apps/plant-watering",
-        "name": "Canopy Plant Care",
+        "target": "apps/leafcue",
+        "name": "Leafcue",
         "scanScore": 7.83,
-        "action": "Retitle and keyword the existing app for \"plant watering reminder\"; add widgets."
+        "action": "Built as a new store app (apps/leafcue) replacing the Canopy prototype: Today screen, one-tap watering with undo, local reminders. Widgets not yet built."
       },
       {
         "rank": 7,
