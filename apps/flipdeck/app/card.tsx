@@ -7,7 +7,7 @@ import { MAX_CARDS, editCard, makeCard } from '../src/domain';
 import { hapticSuccess } from '../src/haptics';
 import { addCards, getDecks, removeCard, totalCards, updateCard } from '../src/store';
 import { cardFont, useTone } from '../src/theme';
-import { Button, Section } from '../src/ui';
+import { Button, COLUMN, Section } from '../src/ui';
 
 const newId = () => 'c-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
@@ -52,7 +52,7 @@ export default function CardScreen() {
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Stack.Screen options={{ title: existing ? 'Edit card' : 'New card' }} />
-      <ScrollView contentContainerStyle={{ padding: 20, gap: 20 }} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={{ ...COLUMN, padding: 20, gap: 20 }} keyboardShouldPersistTaps="handled">
         {field('Front', front, setFront, !existing)}
         {field('Back', back, setBack, false)}
         {added > 0 && !existing ? (

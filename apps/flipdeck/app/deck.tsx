@@ -7,7 +7,7 @@ import { dayKey, daysBetween } from '../src/dates';
 import { MAX_CARDS, deckToText, dueCount, isDue, type Card } from '../src/domain';
 import { removeDeck, totalCards, useStore } from '../src/store';
 import { cardFont, display, useTone, type Tone } from '../src/theme';
-import { Button, RoundButton } from '../src/ui';
+import { Button, COLUMN, RoundButton } from '../src/ui';
 
 function CardRow({ t, card, today, onOpen }: { t: Tone; card: Card; today: string; onOpen: () => void }) {
   const due = isDue(card, today);
@@ -60,7 +60,7 @@ export default function DeckScreen() {
       <FlashList
         data={deck.cards}
         keyExtractor={(x) => x.id}
-        contentContainerStyle={{ padding: 16, paddingBottom: 40 }}
+        contentContainerStyle={{ ...COLUMN, padding: 16, paddingBottom: 40 }}
         ListHeaderComponent={(
           <View style={{ gap: 12, paddingBottom: 14 }}>
             <View accessible accessibilityLabel={`${due} due, ${deck.cards.length} cards`} style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8 }}>

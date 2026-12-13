@@ -6,7 +6,7 @@ import { cleanDeckName, MAX_DECKS } from '../src/domain';
 import { hapticSuccess } from '../src/haptics';
 import { addDeck, getDecks, renameDeck } from '../src/store';
 import { display, useTone } from '../src/theme';
-import { Button, Section } from '../src/ui';
+import { Button, COLUMN, Section } from '../src/ui';
 
 const newId = () => 'd-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
@@ -31,7 +31,7 @@ export default function NewDeck() {
   };
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 20, gap: 24 }} keyboardShouldPersistTaps="handled">
+    <ScrollView contentContainerStyle={{ ...COLUMN, padding: 20, gap: 24 }} keyboardShouldPersistTaps="handled">
       <Stack.Screen options={{ title: existing ? 'Rename deck' : 'New deck' }} />
       <Section t={t} title="Deck name">
         <View style={{ backgroundColor: t.card, borderRadius: 16, borderWidth: 1, borderColor: t.line, paddingHorizontal: 16 }}>

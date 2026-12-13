@@ -9,7 +9,7 @@ import { demoDecks, demoOn, demoRoute } from './demo';
 import { buildQueue, dueCount, streak, type Deck } from './domain';
 import { load, setDemo, useStore } from './store';
 import { display, numeric, useTone, type Tone } from './theme';
-import { Button, RoundButton } from './ui';
+import { Button, COLUMN, RoundButton } from './ui';
 import { useCallback } from 'react';
 
 function Hero({ t, due, days, today, onStudy }: { t: Tone; due: number; days: string[]; today: string; onStudy: () => void }) {
@@ -82,7 +82,7 @@ export default function HomeScreen() {
 
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={{ flex: 1, backgroundColor: t.bg }}>
-      <View style={{ paddingHorizontal: 20, paddingTop: 8, paddingBottom: 4, flexDirection: 'row', alignItems: 'center' }}>
+      <View style={{ ...COLUMN, paddingHorizontal: 20, paddingTop: 8, paddingBottom: 4, flexDirection: 'row', alignItems: 'center' }}>
         <Text accessibilityRole="header" style={{ flex: 1, color: t.ink, fontSize: 30, fontWeight: '800', fontFamily: display }}>Flipdeck</Text>
         <RoundButton t={t} icon="add" label="New deck" onPress={addDeck} />
         <RoundButton t={t} icon="settings" label="Settings" onPress={() => router.push('/settings')} />
@@ -101,7 +101,7 @@ export default function HomeScreen() {
           data={[{ k: 'hero' as const }, ...decks.map((deck) => ({ k: 'deck' as const, deck }))]}
           keyExtractor={(i) => (i.k === 'hero' ? 'hero' : i.deck.id)}
           getItemType={(i) => i.k}
-          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 40 }}
+          contentContainerStyle={{ ...COLUMN, paddingHorizontal: 16, paddingBottom: 40 }}
           renderItem={({ item }) => item.k === 'hero'
             ? <View style={{ paddingBottom: 14 }}><Hero t={t} due={due} days={days} today={today} onStudy={() => router.push('/study')} /></View>
             : <View style={{ paddingBottom: 10 }}><DeckRow t={t} deck={item.deck} today={today} onOpen={() => router.push({ pathname: '/deck', params: { id: item.deck.id } })} /></View>}

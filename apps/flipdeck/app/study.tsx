@@ -7,7 +7,7 @@ import { buildQueue, grade, streak, type Card, type Grade } from '../src/domain'
 import { hapticSuccess } from '../src/haptics';
 import { getDecks, markStudied, updateCard, useStore } from '../src/store';
 import { cardFont, display, gradeLook, numeric, useTone } from '../src/theme';
-import { Button } from '../src/ui';
+import { Button, COLUMN } from '../src/ui';
 
 const GRADES: Grade[] = ['again', 'good', 'easy'];
 const MAX_REQUEUES = 2;
@@ -50,7 +50,7 @@ export default function StudyScreen() {
     const studied = counts.again + counts.good + counts.easy;
     const run = streak(days, today);
     return (
-      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 14, padding: 28 }}>
+      <View style={{ ...COLUMN, flex: 1, alignItems: 'center', justifyContent: 'center', gap: 14, padding: 28 }}>
         <View style={{ width: 112, height: 112, borderRadius: 56, backgroundColor: t.goodTint, alignItems: 'center', justifyContent: 'center' }}>
           <Icon name="done" size={60} color={t.good} />
         </View>
@@ -71,7 +71,7 @@ export default function StudyScreen() {
   }
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 16, gap: 16, flexGrow: 1 }}>
+    <ScrollView contentContainerStyle={{ ...COLUMN, padding: 16, gap: 16, flexGrow: 1 }}>
       <View accessible accessibilityLabel={`Card ${pos + 1} of ${total}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
         <View style={{ flex: 1, height: 8, borderRadius: 4, backgroundColor: t.okTint, overflow: 'hidden' }}>
           <View style={{ height: 8, width: `${Math.round((pos / Math.max(1, total)) * 100)}%`, backgroundColor: t.accent, borderRadius: 4 }} />

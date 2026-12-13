@@ -4,7 +4,7 @@ import { Icon, type IconName } from '@foundry/icons';
 import { LINKS } from '../src/links';
 import { clearAll, setNewPerDay, totalCards, useStore } from '../src/store';
 import { useTone, type Tone } from '../src/theme';
-import { Section, Stepper } from '../src/ui';
+import { COLUMN, Section, Stepper } from '../src/ui';
 
 function Row({ t, icon, label, onPress, tone }: { t: Tone; icon: IconName; label: string; onPress: () => void; tone?: string }) {
   return (
@@ -29,7 +29,7 @@ export default function SettingsScreen() {
     ]);
   };
   return (
-    <ScrollView contentContainerStyle={{ padding: 16, gap: 24 }}>
+    <ScrollView contentContainerStyle={{ ...COLUMN, padding: 16, gap: 24 }}>
       <Section t={t} title="Study">
         <View style={{ ...box, padding: 16, gap: 10, alignItems: 'flex-start' }}>
           <Text style={{ color: t.ink, fontSize: 17 }}>New cards per day</Text>

@@ -7,7 +7,7 @@ import { makeCard, parseBulk } from '../src/domain';
 import { hapticSuccess } from '../src/haptics';
 import { addCards } from '../src/store';
 import { useTone } from '../src/theme';
-import { Button, Section } from '../src/ui';
+import { Button, COLUMN, Section } from '../src/ui';
 
 const newId = (i: number) => 'c-' + Date.now().toString(36) + i.toString(36) + Math.random().toString(36).slice(2, 6);
 
@@ -28,7 +28,7 @@ export default function BulkScreen() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <ScrollView contentContainerStyle={{ padding: 20, gap: 20 }} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={{ ...COLUMN, padding: 20, gap: 20 }} keyboardShouldPersistTaps="handled">
         <Section t={t} title="One card per line: front - back">
           <View style={{ backgroundColor: t.card, borderRadius: 16, borderWidth: 1, borderColor: t.line, paddingHorizontal: 16, paddingVertical: 8 }}>
             <TextInput value={text} onChangeText={setText} multiline autoFocus accessibilityLabel="Cards, one per line"

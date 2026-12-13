@@ -85,3 +85,6 @@ export function RoundButton({ t, icon, label, onPress, fill = false, disabled = 
     </Pressable>
   );
 }
+
+/** Keeps content in a readable column on tablets. */
+export const COLUMN = { width: '100%', maxWidth: 640, alignSelf: 'center' } as const;

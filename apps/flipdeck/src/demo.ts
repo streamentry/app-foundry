@@ -44,7 +44,7 @@ function deck(id: string, name: string, rows: readonly [string, string][], today
 export function demoDecks(now = new Date()): { decks: Deck[]; days: string[] } {
   const today = dayKey(now);
   return {
-    decks: [deck('demo-es', 'Spanish: around town', ES, today, 5, 4), deck('demo-caps', 'Capital cities', CAPS, today, 4, 2), deck('demo-bio', 'Biology terms', BIO, today, 6, 5)],
+    decks: [deck('demo-es', 'Spanish travel', ES, today, 5, 4), deck('demo-caps', 'Capital cities', CAPS, today, 4, 2), deck('demo-bio', 'Biology terms', BIO, today, 6, 5)],
     days: [-4, -3, -2, -1].map((n) => addDays(today, n)),
   };
 }
