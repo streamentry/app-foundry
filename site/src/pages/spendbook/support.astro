@@ -1,0 +1,49 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Spendbook support"
+  description="Answers about expenses, budgets, currencies and CSV export in Spendbook."
+  path="/spendbook/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Support · Spendbook</p>
+    <h1>Help with Spendbook</h1>
+
+    <div class="faq-list">
+      <section>
+        <h2>How do I add an expense?</h2>
+        <p>Tap Add expense, type the amount, choose a category and tap Save. To change the day, use the plus and minus buttons under Date.</p>
+      </section>
+      <section>
+        <h2>How do I edit or delete one?</h2>
+        <p>Tap the expense in the list. Change it and tap Save, or tap Delete and confirm.</p>
+      </section>
+      <section>
+        <h2>Why can I not change the currency?</h2>
+        <p>Amounts are saved in the currency you chose, so switching would change what they mean. Export your expenses, choose Delete all expenses in Settings, then pick the new currency.</p>
+      </section>
+      <section>
+        <h2>Why was my amount rejected?</h2>
+        <p>Spendbook never rounds for you. Use at most two decimals (none for yen, won and dong) and an amount above zero.</p>
+      </section>
+      <section>
+        <h2>How do I get my data out?</h2>
+        <p>Settings → Export CSV opens the share sheet with a CSV you can send to a spreadsheet app or save to Files.</p>
+      </section>
+      <section>
+        <h2>Can I move my expenses to a new phone?</h2>
+        <p>Not yet. Spendbook has no account or sync, so expenses stay on the device you use. Export a CSV to keep a copy.</p>
+      </section>
+    </div>
+
+    <section class="contact-block">
+      <h2>Need something else?</h2>
+      {supportEmail ? <p>Email <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </section>
+  </article>
+</SiteLayout>

@@ -1,0 +1,54 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Spendbook — A Private Expense Tracker That Works Offline"
+  description="An expense tracker for iPhone and Android: log spending in a few taps, see the month by category, set a budget and export CSV. No ads, no account, no bank login."
+  path="/spendbook/"
+>
+  <article class="page-width document-page product-page">
+    <p class="eyebrow">Tini Apps product</p>
+    <h1>Spendbook</h1>
+    <p class="page-intro">
+      A simple ledger for your spending. Add an expense in a few taps and see where the month is going.
+      Free, offline, with no ads, no account and no bank login.
+    </p>
+
+    <div class="product-facts">
+      <section>
+        <h2>Fast to add</h2>
+        <p>Amount, category, date and an optional note. The keypad opens straight away, and you can edit or delete any expense later.</p>
+      </section>
+      <section>
+        <h2>The month at a glance</h2>
+        <p>A big total, a breakdown by category and a daily average. Step back through earlier months.</p>
+      </section>
+      <section>
+        <h2>A budget that speaks plainly</h2>
+        <p>Set a monthly budget and see what is left, whether you are close, or by how much you are over, in words and not only colour.</p>
+      </section>
+      <section>
+        <h2>Exact money</h2>
+        <p>Amounts are kept as whole cents with no rounding surprises. Nine currencies, and an export to CSV for your spreadsheet.</p>
+      </section>
+    </div>
+
+    <section class="prose-block">
+      <h2>Free</h2>
+      <p>Spendbook is free. It has no purchases, no ads and no account.</p>
+      <h2>What it does not do</h2>
+      <p>
+        Spendbook is a record-keeping tool. It does not link to your bank, convert currencies or give financial,
+        tax or legal advice. Your expenses stay on the device you use.
+      </p>
+    </section>
+
+    <div class="page-links">
+      <a class="button button-primary" href="/spendbook/privacy/">Privacy and data</a>
+      <a class="text-link" href="/spendbook/support/">Get help</a>
+    </div>
+  </article>
+</SiteLayout>
