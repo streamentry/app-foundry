@@ -99,3 +99,12 @@ test('timer formatting and best times', () => {
   assert.equal(bestTime(records, 'easy'), 200_000);
   assert.equal(bestTime(records, 'hard'), null);
 });
+
+test('digitCounts can include wrong entries so hidden mistakes stay hidden', async () => {
+  const { digitCounts, generatePuzzle, newGame, placeDigit } = await import('../src/domain.ts');
+  let g = newGame(generatePuzzle('counts', 'easy'));
+  const i = g.givens.findIndex((v) => v === 0);
+  const wrongDigit = g.solution[i] === 9 ? 1 : g.solution[i] + 1;
+  g = placeDigit(g, i, wrongDigit, '2026-12-13T00:00:00.000Z');
+  assert.equal(digitCounts(g, false)[wrongDigit], digitCounts(g)[wrongDigit] + 1);
+});

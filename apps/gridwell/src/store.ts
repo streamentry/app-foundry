@@ -64,9 +64,15 @@ export function getGame(): Game | null {
   return state.game;
 }
 
-export function saveGame(game: Game): void {
+/** Updates the game; `persist: false` keeps a change in memory only (the clock tick, flushed by flushGame). */
+export function saveGame(game: Game, persist = true): void {
   set({ game });
-  void Storage.setItem(GAME_KEY, JSON.stringify(game));
+  if (persist) void Storage.setItem(GAME_KEY, JSON.stringify(game));
+}
+
+/** Writes the in-memory game (after clock ticks) to storage. */
+export function flushGame(): void {
+  if (state.game) void Storage.setItem(GAME_KEY, JSON.stringify(state.game));
 }
 
 export function addRecord(record: SolveRecord): void {

@@ -218,9 +218,10 @@ export function wrongCells(g: Game): Set<number> {
 }
 
 /** How many of each digit are placed correctly; 9 means that digit is finished. */
-export function digitCounts(g: Game): number[] {
+/** How many of each digit are on the board; with `onlyCorrect` false, wrong entries count too (mistakes hidden). */
+export function digitCounts(g: Game, onlyCorrect = true): number[] {
   const counts = new Array<number>(10).fill(0);
-  g.values.forEach((v, i) => { if (v !== 0 && v === g.solution[i]) counts[v]!++; });
+  g.values.forEach((v, i) => { if (v !== 0 && (!onlyCorrect || v === g.solution[i])) counts[v]!++; });
   return counts;
 }
 

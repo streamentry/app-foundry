@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { AppState, Pressable, ScrollView, Text, View, useColorScheme, useWindowDimensions } from 'react-native';
+import { Alert, AppState, Pressable, ScrollView, Text, View, useColorScheme, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { Icon, type IconName } from '@foundry/icons';
@@ -11,7 +11,7 @@ import {
   newGame, placeDigit, recordFor, toggleNote, undo, wrongCells, type Difficulty,
 } from './domain';
 import { hapticSelection, hapticSuccess } from './haptics';
-import { addRecord, getGame, load, saveGame, setDemo, useStore } from './store';
+import { addRecord, flushGame, getGame, load, saveGame, setDemo, useStore } from './store';
 import { dark, digitFont, light, type Ink } from './theme';
 
 interface ToolProps { ink: Ink; icon: IconName; label: string; spoken: string; active?: boolean; disabled?: boolean; onPress: () => void }
@@ -54,6 +54,16 @@ export default function SudokuApp() {
     setPicking(false);
   }, []);
 
+  /** Starting over discards an unfinished puzzle, so ask first when there is progress to lose. */
+  const confirmStart = (seed: string, difficulty: Difficulty) => {
+    const current = getGame();
+    if (!current || current.completedAt || current.history.length === 0) { start(seed, difficulty); return; }
+    Alert.alert('Start a new puzzle?', 'Your current puzzle and its time will be lost.', [
+      { text: 'Keep playing', style: 'cancel' },
+      { text: 'New puzzle', style: 'destructive', onPress: () => start(seed, difficulty) },
+    ]);
+  };
+
   useEffect(() => { void load(); }, []);
 
   // First launch (or an unreadable save): open today's puzzle.
@@ -75,20 +85,22 @@ export default function SudokuApp() {
   useFocusEffect(useCallback(() => {
     if (shot) return undefined;
     let last = Date.now();
+    let ticks = 0;
     const tick = setInterval(() => {
       const now = Date.now();
       const current = getGame();
       if (AppState.currentState === 'active' && current) {
         const next = addElapsed(current, now - last);
-        if (next !== current) saveGame(next);
+        if (next !== current) saveGame(next, ++ticks % 15 === 0);
       }
       last = now;
     }, 1000);
-    return () => clearInterval(tick);
+    const sub = AppState.addEventListener('change', (s) => { if (s !== 'active') flushGame(); });
+    return () => { clearInterval(tick); sub.remove(); flushGame(); };
   }, [shot]));
 
   const wrong = useMemo(() => (game && settings.showMistakes ? wrongCells(game) : new Set<number>()), [game, settings.showMistakes]);
-  const counts = useMemo(() => (game ? digitCounts(game) : []), [game]);
+  const counts = useMemo(() => (game ? digitCounts(game, settings.showMistakes) : []), [game, settings.showMistakes]);
   if (!game) return <SafeAreaView style={{ flex: 1, backgroundColor: ink.paper }} />;
 
   const press = (digit: number) => {
@@ -142,10 +154,10 @@ export default function SudokuApp() {
 
         {picking ? (
           <View style={{ width: boardSize, flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-            <Tool ink={ink} icon="calendar" label="Daily" spoken="Play today's daily puzzle" onPress={() => start(today, 'medium')} />
+            <Tool ink={ink} icon="calendar" label="Daily" spoken="Play today's daily puzzle" onPress={() => confirmStart(today, 'medium')} />
             {DIFFICULTIES.map((d) => (
               <Tool key={d} ink={ink} icon="puzzle" label={DIFFICULTY_LABEL[d]} spoken={'New ' + DIFFICULTY_LABEL[d] + ' puzzle'}
-                onPress={() => start(randomSeed(), d)} />
+                onPress={() => confirmStart(randomSeed(), d)} />
             ))}
           </View>
         ) : null}
@@ -196,7 +208,9 @@ export default function SudokuApp() {
                 );
               })}
             </View>
-            {selected === null ? <Text style={{ color: ink.faint, fontSize: 15 }}>Tap a square, then a number.</Text> : null}
+            {game.values.every((v) => v !== 0) ? (
+              <Text accessibilityLiveRegion="polite" style={{ color: ink.wrong, fontSize: 15 }}>The grid is full but something repeats. Check rows, columns and boxes.</Text>
+            ) : selected === null ? <Text style={{ color: ink.faint, fontSize: 15 }}>Tap a square, then a number.</Text> : null}
           </>
         )}
       </ScrollView>
