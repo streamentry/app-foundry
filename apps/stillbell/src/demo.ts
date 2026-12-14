@@ -9,11 +9,11 @@ export function demoOn(): boolean {
   return DEMO_ENABLED && Platform.OS === 'ios' && RNSettings.get('StillbellDemo') === 'on';
 }
 
-/** `-StillbellDemoRoute session|settings` opens that screen. */
+/** `-StillbellDemoRoute session|settings|history` opens that screen. */
 export function demoRoute(): string | null {
   if (!demoOn()) return null;
   const r: unknown = RNSettings.get('StillbellDemoRoute');
-  return r === 'session' ? '/session?demo=1' : r === 'settings' ? '/settings' : null;
+  return r === 'session' ? '/session?demo=1' : r === 'settings' ? '/settings' : r === 'history' ? '/history' : null;
 }
 
 export function demoData(now = new Date()): { settings: Settings; log: LogEntry[] } {

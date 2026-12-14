@@ -26,6 +26,7 @@ export default function RootLayout() {
         <Stack.Screen name="index" options={{ headerShown: false, title: 'Stillbell' }} />
         <Stack.Screen name="session" options={{ headerShown: false, gestureEnabled: false, animation: 'fade' }} />
         <Stack.Screen name="settings" options={{ title: 'Settings' }} />
+        <Stack.Screen name="history" options={{ title: 'History' }} />
       </Stack>
       <StatusBar style={isDark ? 'light' : 'dark'} />
     </>

@@ -1,4 +1,4 @@
-# QA checklist — Gridwell (Sudoku Offline)
+# QA checklist — Stillbell (Meditation Timer)
 
 Copy this file to the app root as `QA-checklist.md` when starting an app, including research prototypes. Add cases for the app's risks and features before implementation. Keep the rubric IDs and numbered master checks when updating the copy. Put new checks under their rubric with unused IDs such as `DATA-90`.
 
@@ -141,4 +141,8 @@ Record one row per observed result or link to a report that lists the check IDs 
 
 | Check ID | Scenario and device | Expected outcome | Observed outcome | Evidence |
 | -------- | ------------------- | ---------------- | ---------------- | -------- |
-|          |                     |                  |                  |          |
+| DATA-01, DATA-06, PRIV-04 | Unit tests, `tests/safety.test.mjs` (run 2026-12-15 00:12, no device) | Damaged or partly invalid history text is classified before any write; copies aside are never overwritten | Safety cases pass; store wiring reviewed in code only | `npm test -w @foundry/stillbell` 24/24 |
+| UX-02, FUNC-06 | Unit tests, `tests/history.test.mjs` | Seven columns oldest first; recent sits newest day first, capped at 30; input not mutated | Pass; History rendered in light and dark on the iOS simulator | `npm test -w @foundry/stillbell` |
+| DSN-05, FUNC-03 | Unit tests, `tests/dial.test.mjs` | Beads floor and clamp to 0..60; end bell quiet when more than 10 s late | Pass; late-bell path not exercised on a device | `npm test -w @foundry/stillbell` |
+| A11Y-01, A11Y-05 | Code review only | Phase changes announced once each; ring numerals capped and fit; stats wrap | Not run with VoiceOver or TalkBack, not run at the largest text size | run log 20261215-0012 |
+| STORE-02 | Listing text review | Description and What's New describe only 1.0.1 features | History added to both stores' descriptions; keywords drop words already in the title | `store.config.js`, `store/play.json` |
