@@ -36,6 +36,9 @@ export function demoPlants(shot: DemoShot, now = new Date()): Plant[] {
   const today = dayKey(now);
   return ROWS.map(([id, name, spot, intervalDays, agoDays]) => {
     const last = shot === 'calm' ? addDays(today, -Math.min(agoDays, intervalDays - 3)) : addDays(today, -agoDays);
-    return { ...makePlant(id, { name, spot, intervalDays, lastWatered: last }, today), history: [addDays(last, -intervalDays), last] };
+    // Five earlier waterings with a slightly uneven rhythm, so the plant sheet shows its recent waterings.
+    const gaps = [intervalDays, intervalDays + 1, intervalDays - 1, intervalDays].map((g) => Math.max(1, g));
+    const history = gaps.reduce<string[]>((days, g) => [addDays(days[0]!, -g), ...days], [last]);
+    return { ...makePlant(id, { name, spot, intervalDays, lastWatered: last }, today), history };
   });
 }
