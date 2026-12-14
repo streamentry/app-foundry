@@ -4,8 +4,9 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Icon } from '@foundry/icons';
 import { dayKey } from '../src/dates';
 import { makeCard, parseBulk } from '../src/domain';
+import { dropExisting } from '../src/paste';
 import { hapticSuccess } from '../src/haptics';
-import { addCards } from '../src/store';
+import { addCards, getDecks } from '../src/store';
 import { useTone } from '../src/theme';
 import { Button, COLUMN, Section } from '../src/ui';
 
@@ -17,11 +18,12 @@ export default function BulkScreen() {
   const { deck } = useLocalSearchParams<{ deck?: string }>();
   const [text, setText] = useState('');
   const parsed = useMemo(() => parseBulk(text), [text]);
+  const fresh = useMemo(() => dropExisting(parsed.pairs, getDecks().find((d) => d.id === deck)), [parsed, deck]);
 
   const add = () => {
-    if (!deck || parsed.pairs.length === 0) return;
+    if (!deck || fresh.pairs.length === 0) return;
     const today = dayKey(new Date());
-    addCards(deck, parsed.pairs.map(([f, b], i) => makeCard(newId(i), f, b, today)));
+    addCards(deck, fresh.pairs.map(([f, b], i) => makeCard(newId(i), f, b, today)));
     hapticSuccess();
     router.back();
   };
@@ -37,12 +39,12 @@ export default function BulkScreen() {
           </View>
         </Section>
         <View accessibilityLiveRegion="polite" style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-          <Icon name={parsed.pairs.length ? 'done' : 'info'} size={18} color={parsed.pairs.length ? t.good : t.muted} />
+          <Icon name={fresh.pairs.length ? 'done' : 'info'} size={18} color={fresh.pairs.length ? t.good : t.muted} />
           <Text style={{ color: t.muted, fontSize: 15, flex: 1 }}>
-            {parsed.pairs.length} {parsed.pairs.length === 1 ? 'card' : 'cards'} ready{parsed.skipped ? ` · ${parsed.skipped} ${parsed.skipped === 1 ? 'line' : 'lines'} skipped` : ''}
+            {fresh.pairs.length} {fresh.pairs.length === 1 ? 'card' : 'cards'} ready{fresh.duplicates ? ` · ${fresh.duplicates} already in deck` : ''}{parsed.skipped ? ` · ${parsed.skipped} ${parsed.skipped === 1 ? 'line' : 'lines'} skipped` : ''}
           </Text>
         </View>
-        <Button t={t} icon="add" label={`Add ${parsed.pairs.length || ''}`.trim()} disabled={parsed.pairs.length === 0} onPress={add} />
+        <Button t={t} icon="add" label={`Add ${fresh.pairs.length || ''}`.trim()} disabled={fresh.pairs.length === 0} onPress={add} />
       </ScrollView>
     </KeyboardAvoidingView>
   );

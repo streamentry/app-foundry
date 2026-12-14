@@ -24,6 +24,8 @@ export interface Card {
   lapses: number;
   /** True once the card has been graded at least once. */
   seen: boolean;
+  /** Day the card was first graded, YYYY-MM-DD. Absent on cards first graded before version 1.0.1. */
+  introduced?: string;
 }
 
 export interface Deck { id: string; name: string; cards: Card[] }
@@ -55,7 +57,7 @@ export function editCard(card: Card, front: string, back: string): Card {
 export function grade(card: Card, g: Grade, today: string): Card {
   if (!isDayKey(today)) throw new RangeError('Invalid day');
   if (g === 'again') {
-    return { ...card, seen: true, reps: 0, interval: 0, lapses: card.lapses + 1, ease: Math.max(MIN_EASE, card.ease - 0.2), due: today };
+    return { ...card, ...(card.seen ? {} : { introduced: today }), seen: true, reps: 0, interval: 0, lapses: card.lapses + 1, ease: Math.max(MIN_EASE, card.ease - 0.2), due: today };
   }
   const ease = g === 'easy' ? card.ease + 0.15 : card.ease;
   let interval: number;
@@ -63,7 +65,7 @@ export function grade(card: Card, g: Grade, today: string): Card {
   else if (card.reps === 1) interval = g === 'easy' ? 6 : 3;
   else interval = Math.round(card.interval * ease * (g === 'easy' ? 1.3 : 1));
   interval = Math.min(MAX_INTERVAL, Math.max(card.interval + 1, interval));
-  return { ...card, seen: true, reps: card.reps + 1, interval, ease, due: addDays(today, interval) };
+  return { ...card, ...(card.seen ? {} : { introduced: today }), seen: true, reps: card.reps + 1, interval, ease, due: addDays(today, interval) };
 }
 
 export function isDue(card: Card, today: string): boolean {
@@ -79,11 +81,24 @@ export function dueCount(deck: Deck, today: string): DueCount {
   return { review, fresh };
 }
 
-/** Today's study queue: every due review, then up to `newPerDay` new cards. Oldest-due first, stable. */
-export function buildQueue(decks: readonly Deck[], today: string, newPerDay = DEFAULT_NEW_PER_DAY): Card[] {
+/** What Study would serve from one deck today: every due review plus new cards up to `newLeft`. */
+export function deckDue(deck: Deck, today: string, newLeft: number): number {
+  const c = dueCount(deck, today);
+  return c.review + Math.min(c.fresh, Math.max(0, newLeft));
+}
+
+/** New cards still allowed today: the daily limit minus cards first graded today (in any deck). */
+export function newLeftToday(decks: readonly Deck[], today: string, newPerDay: number): number {
+  let introduced = 0;
+  for (const d of decks) for (const c of d.cards) if (c.introduced === today) introduced++;
+  return Math.max(0, newPerDay - introduced);
+}
+
+/** Today's study queue: every due review, then up to `newLimit` new cards (pass newLeftToday(...)). Oldest-due first, stable. */
+export function buildQueue(decks: readonly Deck[], today: string, newLimit = DEFAULT_NEW_PER_DAY): Card[] {
   const due = decks.flatMap((d) => d.cards).filter((c) => isDue(c, today));
   const reviews = due.filter((c) => c.seen).sort((a, b) => a.due.localeCompare(b.due));
-  const fresh = due.filter((c) => !c.seen).slice(0, Math.max(0, newPerDay));
+  const fresh = due.filter((c) => !c.seen).slice(0, Math.max(0, newLimit));
   return [...reviews, ...fresh];
 }
 
@@ -133,7 +148,8 @@ function parseCard(r: unknown): Card | null {
   const interval = int(x.interval, 0, MAX_INTERVAL), reps = int(x.reps, 0, 10_000), lapses = int(x.lapses, 0, 10_000);
   if (interval === null || reps === null || lapses === null) return null;
   const ease = typeof x.ease === 'number' && x.ease >= MIN_EASE && x.ease <= 5 ? x.ease : 2.5;
-  return { id: x.id, front: x.front, back: x.back, due: x.due, interval, ease, reps, lapses, seen: x.seen === true };
+  const base: Card = { id: x.id, front: x.front, back: x.back, due: x.due, interval, ease, reps, lapses, seen: x.seen === true };
+  return typeof x.introduced === 'string' && isDayKey(x.introduced) ? { ...base, introduced: x.introduced } : base;
 }
 
 /** Validates saved decks; malformed decks or cards are dropped, duplicates removed. */
