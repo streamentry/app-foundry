@@ -6,6 +6,7 @@ import { canAddAsset } from '@foundry/pro-access';
 import {
   describeNextFeed, describeSinceMeal, formatGrams, SEX_LABELS, type AnimalSummary, type QuickAction,
 } from '../src/domain/roster';
+import { formatDayRelative } from '../src/domain/dates';
 import { PRO_PLAN, usePro, useRecords } from '../src/state/AppState';
 import {
   AnimalTile, Banner, Body, Button, EmptyState, IconButton, LampHeader, Screen, SectionLabel, UndoSnackbar, type QuickActionSpec,
@@ -22,10 +23,10 @@ function subtitle(s: AnimalSummary): string {
   return [a.species, a.morph, a.sex === 'unknown' ? '' : SEX_LABELS[a.sex]].filter(Boolean).join(' · ');
 }
 
-function extraLine(s: AnimalSummary): string | null {
+function extraLine(s: AnimalSummary, today: string): string | null {
   const parts: string[] = [];
   if (s.refusals > 0) parts.push(`Refused the last ${s.refusals === 1 ? 'offer' : `${s.refusals} offers`}`);
-  if (s.lastShed) parts.push(`Last shed ${s.lastShed.date}`);
+  if (s.lastShed) parts.push(`Last shed ${formatDayRelative(s.lastShed.date, today)}`);
   if (s.trend) parts.push(`Last weight ${formatGrams(s.trend.latest.grams)}`);
   return parts.length ? parts.join(' · ') : null;
 }
@@ -128,7 +129,7 @@ export default function Roster() {
             mealCaption={d === null ? 'no meal logged' : 'since last meal'}
             mealA11y={describeSinceMeal(s)}
             feedLine={describeNextFeed(s)}
-            extra={extraLine(s)}
+            extra={extraLine(s, today)}
             actions={actionsFor(s)}
             disabled={busy}
             onOpen={() => router.push({ pathname: '/animal/[id]', params: { id: s.animal.id } })}
