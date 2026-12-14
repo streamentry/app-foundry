@@ -79,7 +79,9 @@ buttons, bulk paste. Versus Anki/Quizlet/Brainscape: no accounts, sync or store 
 due count, composition is a single large card, typography is serif card text on sans UI, colour is an indigo index
 card, interaction is flip-and-grade.
 
-## Numeric budgets (signed release builds)
+## Performance budgets
+
+Targets for signed release builds.
 
 ```json
 { "coldLaunchToFirstUsableActionMs": 1500, "inputFeedbackMs": 100, "slowFramesPct": 2, "peakMemoryMB": 220, "downloadSizeMB": 25 }
