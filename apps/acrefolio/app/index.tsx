@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { canAddAsset } from '@foundry/pro-access';
+import { dueProgress } from '../src/domain/display';
 import { describeDue, SYSTEM_LABELS, WORK_LABELS, type SystemSummary } from '../src/domain/property';
 import { PRO_PLAN, usePro, useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, EmptyState, IconButton, Screen, SectionLabel, ServiceCard, SurveyHeader } from '../src/ui/components';
@@ -73,6 +74,7 @@ export default function Passport() {
           dueDate={s.due}
           dueLine={describeDue(s)}
           detail={lastLine(s)}
+          progress={dueProgress(s.last?.date ?? null, s.due, today)}
           onPress={() => router.push({ pathname: '/system/[id]', params: { id: s.system.id } })}
         />
       ))}

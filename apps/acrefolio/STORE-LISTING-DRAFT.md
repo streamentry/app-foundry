@@ -13,7 +13,7 @@
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content)
 - Privacy policy: <https://tiniapps.runlumi.app/acrefolio/privacy/>
 - Support: <https://tiniapps.runlumi.app/acrefolio/support/>
-- Keyword hypotheses (unverified volume): septic tank maintenance log, well maintenance, propane, generator service, home maintenance
+- Keyword hypotheses (unverified volume; 1.0.1 drops title words): tank, pump out, propane, generator, sump pump, water softener, maintenance, reminder, rural, inspection
 
 ## Description draft
 

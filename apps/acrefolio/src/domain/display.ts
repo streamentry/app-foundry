@@ -6,7 +6,7 @@
  * this file as-is (no extensionless import resolution), and property.ts is only type-imported.
  */
 
-import type { DateKey } from './property';
+import type { DateKey, ServiceEntry } from './property';
 
 const MONTH_NAMES = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -58,4 +58,43 @@ export function dueProgress(lastDate: DateKey | null, due: DateKey | null, today
   if (span <= 0) return null;
   const elapsed = daysBetween(lastDate, today) / span;
   return Math.min(1, Math.max(0, elapsed));
+}
+
+/**
+ * Up to `limit` distinct contractor names, most relevant first: this system's services (newest
+ * first), then other systems' services (newest first). Names are compared case-insensitively and
+ * the spelling from the highest-priority entry is kept.
+ */
+export function recentContractors(
+  entries: readonly Pick<ServiceEntry, 'systemId' | 'date' | 'contractor' | 'id'>[],
+  systemId: string,
+  limit = 4,
+): string[] {
+  const ranked = entries
+    .filter((e) => e.contractor.trim() !== '')
+    .sort((a, b) => Number(b.systemId === systemId) - Number(a.systemId === systemId)
+      || b.date.localeCompare(a.date)
+      || b.id.localeCompare(a.id));
+  const seen = new Set<string>();
+  const names: string[] = [];
+  for (const entry of ranked) {
+    if (names.length >= limit) break;
+    const name = entry.contractor.trim();
+    const key = name.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    names.push(name);
+  }
+  return names;
+}
+
+/** Spoken confirmation after a service is saved or deleted, including the next due date. */
+export function savedAnnouncement(kind: 'saved' | 'deleted', due: DateKey | null): string {
+  const head = kind === 'saved' ? 'Service saved.' : 'Service deleted.';
+  return due ? `${head} Next due ${spokenDate(due)}.` : `${head} No next due date set.`;
+}
+
+/** Blocks a work date after today. Date keys compare correctly as YYYY-MM-DD strings. */
+export function workDateError(date: DateKey, today: DateKey): string | null {
+  return date > today ? "The work date can't be in the future." : null;
 }

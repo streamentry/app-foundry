@@ -27,6 +27,8 @@ history that is never rewritten. Colours and platform materials may evolve.
 2. System detail: kind tile and name, a NEXT DUE box (date, stamp, "Due in N days", a progress line from the last
    service to the due date, and how the date is set), then the service history timeline. Footer: Log service.
 3. Service form and system form: native pickers and chips; free text only for name, contractor, cost and notes.
+   Under Contractor, up to four outlined chips reuse earlier contractors (this system's first, newest first). The
+   work date cannot be after today (picker and save both refuse it).
 4. Settings: plan, reminders (Pro), CSV export, backup and restore (Pro), delete all, privacy and support.
 5. Pro: perks and the two store subscriptions (top-5 cohort; keeps billing).
 
@@ -55,17 +57,20 @@ light for large empty-state symbols. Kind symbols: septic `home`, well/sump/soft
 generator `bolt`, other `wrench`. Status: overdue `overdue`, soon `soon`, on track `ok`, no date `calendar`. The app
 icon is an original in-repo SVG (`assets/icon.svg`). No stock photos or illustration.
 
-**Motion and reduced motion:** Cards scale to 0.985 on press; native stack transitions; success haptic on save.
-No decorative animation; the due progress line is static. Reduced motion changes nothing essential.
+**Motion and reduced motion:** Cards scale to 0.985 on press; native stack transitions; success haptic on save,
+selection haptic on a contractor chip. No decorative animation; the due progress lines (4pt on home cards, 6pt in
+the NEXT DUE box) are static. Reduced motion changes nothing essential.
 
 **States:** First run shows a drop symbol, "Start with one system." and the Add system action. A system without
 services shows "No services yet." with a wrench. Loading shows a labelled spinner. A database error shows a banner
-with the reason. Restore shows what the backup holds, offers "Back up first", and replaces only after confirmation.
+with the reason. Restore shows what the backup holds, offers "Back up first", and replaces only after confirmation. Leaving a form
+with unsaved edits asks "Discard changes?" (Keep editing / Discard); a successful save or delete never asks.
 Pro without store products shows a "not available" notice, never a broken button.
 
 **Accessibility:** Each card is one button whose label reads name, kind, due wording and the spoken due date
 ("4 December 2029"). The NEXT DUE box is one element with the full sentence. History rows read work, spoken date,
-contractor, cost and note. Tallies read "N due within 30 days" rather than the ≤ glyph.
+contractor, cost and note. After a service is saved or deleted, screen readers hear "Service saved. Next due
+4 December 2029." (or "No next due date set."). Progress lines are hidden from screen readers. Tallies read "N due within 30 days" rather than the ≤ glyph.
 
 **Platform differences:** Native stack with swipe-back, `Alert` confirmations, OS date picker (inline on iOS,
 dialog on Android), system share sheet, 44pt iOS / 48dp Android targets, Android hardware back.

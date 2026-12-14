@@ -150,4 +150,8 @@ Record one row per observed result or link to a report that lists the check IDs 
 
 | Check ID | Scenario and device | Expected outcome | Observed outcome | Evidence |
 | -------- | ------------------- | ---------------- | ---------------- | -------- |
-|          |                     |                  |                  |          |
+| FUNC-05 / DATA-01 (run 20261215-0513) | Unit tests, Node 22 | Work dates after today rejected; old records and backups unchanged | `workDateError` tests pass (20/20 suite); `makeEntry`/restore untouched | `tests/display.test.mjs` |
+| UX-02 (run 20261215-0513) | Unit tests | Contractor chips: this system first, newest first, case-insensitive de-dup, max 4 | Tests pass | `tests/display.test.mjs` |
+| A11Y-01 (run 20261215-0513) | Unit tests; code review | Save/delete announces the new due date; progress lines hidden from screen readers | Wording tests pass; VoiceOver/TalkBack not run | `tests/display.test.mjs` |
+| UX-06 (run 20261215-0513) | Code review only | Dirty form asks before discarding; save, delete and Pro redirect never ask | Not exercised on a simulator or device | `app/service-form.tsx`, `app/system-form.tsx` |
+| STORE-02 (run 20261215-0513) | Listing text review | What's New lists only 1.0.1 build features; keywords drop title words | 94-character keywords | `store.config.js` |
