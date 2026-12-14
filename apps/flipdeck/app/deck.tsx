@@ -4,7 +4,7 @@ import { FlashList } from '@shopify/flash-list';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { Icon } from '@foundry/icons';
 import { dayKey, daysBetween } from '../src/dates';
-import { MAX_CARDS, deckToText, dueCount, isDue, type Card } from '../src/domain';
+import { MAX_CARDS, deckDue, deckToText, isDue, newLeftToday, type Card } from '../src/domain';
 import { removeDeck, totalCards, useStore } from '../src/store';
 import { cardFont, display, useTone, type Tone } from '../src/theme';
 import { Button, COLUMN, RoundButton } from '../src/ui';
@@ -30,12 +30,11 @@ export default function DeckScreen() {
   const t = useTone();
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { decks } = useStore();
+  const { decks, settings } = useStore();
   const [today] = useState(() => dayKey(new Date()));
   const deck = decks.find((d) => d.id === id);
   if (!deck) return <View style={{ flex: 1 }} />;
-  const c = dueCount(deck, today);
-  const due = c.review + c.fresh;
+  const due = deckDue(deck, today, newLeftToday(decks, today, settings.newPerDay));
 
   const confirmDelete = () => {
     Alert.alert(`Delete ${deck.name}?`, `${deck.cards.length} ${deck.cards.length === 1 ? 'card' : 'cards'} and their review history are deleted. This cannot be undone.`, [

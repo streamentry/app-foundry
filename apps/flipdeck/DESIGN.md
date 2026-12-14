@@ -8,7 +8,8 @@ Replaces the prototype `apps/ideas/offline-flashcards` as the store product.
 
 Students and language learners, teenagers to adults, studying in short bursts (commute, queue, before bed), often
 offline. Large type for the card, 48 pt grade buttons, Dynamic Type everywhere, VoiceOver reads the front and, once
-shown, the answer. Every grade is colour plus symbol plus word. No motion to reduce.
+shown, the answer. Every grade is colour plus symbol plus word. No motion to reduce. Above 1.3× font scale the grade buttons stack
+full-width; card text caps at 2×, captions at 1.5×, the hero count at 1.2×. Revealing the answer announces it.
 
 ## Job and success
 
@@ -26,7 +27,7 @@ schedule.
 
 Home: Flipdeck title, New deck and Settings icons, hero (cards due, streak, Study), deck list. Deck: due count,
 Study, Add card, Paste, card list; header icons rename, share, delete. Study: progress bar, the card, Show answer,
-then Again / Good / Easy with the next interval under each. Card and Paste are modal sheets. Interaction: tap the
+then Again / Good / Easy with the next interval under each. An Undo icon in the Study header (and an Undo button on the done screen) reverses the last grade. Card and Paste are modal sheets. Interaction: tap the
 card (or Show answer) to flip, tap a grade to move on.
 
 ## Composition, typography, colour, shape
@@ -52,7 +53,11 @@ when a session finishes; none per grade tap (too frequent) and none on errors.
 
 - First launch: a card icon in a tinted circle, "No decks yet", New deck.
 - Empty deck: "No cards yet", Add a card or paste a list.
-- Nothing due: the hero says so and hides Study; the deck rows show a check.
+- Nothing due: the hero hides Study and shows a calendar symbol with "Next: N cards tomorrow / in N days"; the deck rows
+  show a check. Study's "Nothing due" screen shows the same line.
+- New-card limit: counted per calendar day (cards first graded today), not per session. Every count on Home, deck rows
+  and the deck header equals what Study serves.
+- Paste: cards whose front already exists in the deck (or earlier in the paste) are skipped and counted.
 - Session done: check, review count, remembered count, streak, Back.
 - Saved data unreadable: ignored (not overwritten until the user changes something); the app starts empty.
 - Limits: 100 decks and 2000 cards, with a clear message.
