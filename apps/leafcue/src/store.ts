@@ -69,6 +69,11 @@ export function addPlant(plant: Plant): boolean {
   return true;
 }
 
+/** Call only after the user confirmed the replacement. */
+export function replacePlants(plants: Plant[]): void {
+  persistPlants([...plants]);
+}
+
 export function updatePlant(id: string, change: (p: Plant) => Plant): void {
   persistPlants(state.plants.map((p) => (p.id === id ? change(p) : p)));
 }

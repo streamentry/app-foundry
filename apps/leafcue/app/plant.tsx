@@ -3,9 +3,9 @@ import { Alert, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, Vie
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { Icon } from '@foundry/icons';
 import { addDays, dayKey, daysBetween } from '../src/dates';
-import { MAX_INTERVAL, MAX_PLANTS, SPOTS, cleanInput, editPlant, makePlant, nextDue, type Plant, type Spot } from '../src/domain';
-import { agoLabel, niceDay } from '../src/format';
-import { hapticSuccess } from '../src/haptics';
+import { MAX_INTERVAL, MAX_PLANTS, SPOTS, cleanInput, editPlant, makePlant, needsWater, nextDue, rhythm, snoozePlant, type Plant, type Spot } from '../src/domain';
+import { agoLabel, niceDay, shortDay } from '../src/format';
+import { hapticSelection, hapticSuccess } from '../src/haptics';
 import { addPlant, getPlants, removePlant, updatePlant } from '../src/store';
 import { SPOT_ICON, SPOT_LABEL, display, useTone } from '../src/theme';
 import { Button, Chip, Section, Stepper } from '../src/ui';
@@ -25,6 +25,8 @@ export default function PlantScreen() {
   const [ago, setAgo] = useState(existing ? Math.max(0, daysBetween(existing.lastWatered, today)) : 0);
   const [error, setError] = useState<string | null>(null);
 
+  const recent = existing ? existing.history.slice(-8) : [];
+  const habit = existing ? rhythm(existing.history) : null;
   const lastWatered = addDays(today, -ago);
   const preview = nextDue({ lastWatered, intervalDays: every } as Plant);
 
@@ -39,6 +41,12 @@ export default function PlantScreen() {
     } catch (e) {
       setError(e instanceof RangeError ? e.message : 'Could not save this plant.');
     }
+  };
+  const snooze = () => {
+    if (!existing) return;
+    hapticSelection();
+    updatePlant(existing.id, (p) => snoozePlant(p, today));
+    router.back();
   };
   const remove = () => {
     if (!existing) return;
@@ -79,6 +87,32 @@ export default function PlantScreen() {
           <Stepper t={t} value={ago} min={0} max={MAX_INTERVAL} text={agoLabel(ago)} spoken="Days since last watering" onChange={setAgo} />
         </Section>
 
+        {existing ? (
+          <Section t={t} title="Recent waterings">
+            <View accessible accessibilityLabel={`Watered on ${recent.map(shortDay).join(', ')}`} style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+              {recent.map((day, i) => (
+                <View key={day} style={{ alignItems: 'center', gap: 4 }}>
+                  <Icon name="drop" size={18} color={i === recent.length - 1 ? t.accent : t.muted} />
+                  <Text style={{ fontSize: 12, color: t.muted }}>{shortDay(day)}</Text>
+                </View>
+              ))}
+            </View>
+            {habit !== null ? (
+              <View style={{ gap: 10 }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                  <Icon name="history" size={18} color={t.accent} />
+                  <Text style={{ fontSize: 15, color: t.ink, flex: 1 }}>{`You water about every ${habit === 1 ? 'day' : habit + ' days'}`}</Text>
+                </View>
+                {habit !== every ? (
+                  <View style={{ flexDirection: 'row' }}>
+                    <Chip t={t} icon="history" label={`Use ${habit === 1 ? '1 day' : habit + ' days'}`} selected={false} onPress={() => setEvery(habit)} />
+                  </View>
+                ) : null}
+              </View>
+            ) : null}
+          </Section>
+        ) : null}
+
         <View accessible style={{ flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: t.okTint, borderRadius: 16, padding: 14 }}>
           <Icon name="calendar" size={20} color={t.accent} />
           <Text style={{ color: t.ink, fontSize: 16, flex: 1 }}>Next watering <Text style={{ fontWeight: '800' }}>{niceDay(preview)}</Text></Text>
@@ -92,6 +126,7 @@ export default function PlantScreen() {
         ) : null}
 
         <Button t={t} icon="save" label="Save" onPress={save} />
+        {existing && needsWater(existing, today) ? <Button t={t} icon="clock" label="Snooze a day" quiet onPress={snooze} /> : null}
         {existing ? <Button t={t} icon="delete" label="Remove plant" quiet onPress={remove} /> : null}
       </ScrollView>
     </KeyboardAvoidingView>

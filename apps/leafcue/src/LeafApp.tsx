@@ -6,8 +6,8 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { Icon } from '@foundry/icons';
 import { dayKey } from './dates.ts';
 import { demoPlants, demoRoute, demoShot } from './demo';
-import { bySchedule, daysUntil, dueLabel, needsWater, statusOf, thirst, waterPlant, type Plant } from './domain';
-import { hapticSuccess } from './haptics';
+import { bySchedule, daysUntil, dueLabel, needsWater, snoozePlant, statusOf, thirst, waterPlant, type Plant } from './domain';
+import { hapticSelection, hapticSuccess } from './haptics';
 import { niceDay } from './format';
 import { syncReminders } from './reminders';
 import { load, setDemo, updatePlant, useStore } from './store';
@@ -15,7 +15,7 @@ import { SPOT_ICON, display, numeric, statusLook, useTone, type Tone } from './t
 import { Button, RoundButton } from './ui';
 
 type Item = { kind: 'hero' } | { kind: 'section'; title: string } | { kind: 'plant'; plant: Plant };
-interface Undo { name: string; before: Plant[] }
+interface Undo { name: string; before: Plant[]; verb: 'Watered' | 'Snoozed' }
 
 function Hero({ t, plants, today, onWaterAll }: { t: Tone; plants: Plant[]; today: string; onWaterAll: () => void }) {
   const due = plants.filter((p) => needsWater(p, today));
@@ -36,15 +36,15 @@ function Hero({ t, plants, today, onWaterAll }: { t: Tone; plants: Plant[]; toda
   return (
     <View style={{ backgroundColor: t.accent, borderRadius: 28, padding: 22, gap: 14 }}>
       <View accessible accessibilityLabel={`${due.length} ${due.length === 1 ? 'plant needs' : 'plants need'} water today`} style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 12 }}>
-        <Text style={{ color: t.onAccent, fontSize: 76, lineHeight: 80, fontWeight: '800', ...numeric }}>{due.length}</Text>
-        <Text style={{ color: t.onAccent, fontSize: 18, fontWeight: '600', paddingBottom: 12, flex: 1 }}>
+        <Text maxFontSizeMultiplier={1.3} style={{ color: t.onAccent, fontSize: 76, lineHeight: 80, fontWeight: '800', ...numeric }}>{due.length}</Text>
+        <Text maxFontSizeMultiplier={1.6} style={{ color: t.onAccent, fontSize: 18, fontWeight: '600', paddingBottom: 12, flex: 1 }}>
           {due.length === 1 ? 'plant needs' : 'plants need'} water
         </Text>
       </View>
       <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
         {due.slice(0, 12).map((p) => <Icon key={p.id} name="drop" size={20} color={t.onAccent} />)}
       </View>
-      <Pressable onPress={onWaterAll} accessibilityRole="button" accessibilityLabel={`Water all ${due.length}`}
+      <Pressable onPress={onWaterAll} accessibilityRole="button" accessibilityLabel={due.length === 1 ? `Water ${due[0]!.name}` : `Water all ${due.length} plants`}
         style={({ pressed }) => ({ minHeight: 52, borderRadius: 26, backgroundColor: t.card, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, opacity: pressed ? 0.9 : 1 })}>
         <Icon name="drop" size={20} color={t.accent} />
         <Text style={{ color: t.accent, fontSize: 17, fontWeight: '800', fontFamily: display }}>Water all</Text>
@@ -53,14 +53,28 @@ function Hero({ t, plants, today, onWaterAll }: { t: Tone; plants: Plant[]; toda
   );
 }
 
-function PlantRow({ t, plant, today, onWater, onOpen }: { t: Tone; plant: Plant; today: string; onWater: (p: Plant) => void; onOpen: (p: Plant) => void }) {
+function PlantRow({ t, plant, today, onWater, onSnooze, onOpen }: { t: Tone; plant: Plant; today: string; onWater: (p: Plant) => void; onSnooze: (p: Plant) => void; onOpen: (p: Plant) => void }) {
   const status = statusOf(plant, today);
   const look = statusLook(status, t);
   const done = plant.history.includes(today);
   const fill = Math.min(1, thirst(plant, today));
   const label = `${plant.name}, ${dueLabel(plant, today)}, every ${plant.intervalDays} days`;
+  const actions: { name: string; label?: string }[] = [
+    ...(done ? [] : [{ name: 'water', label: 'Water' }]),
+    ...(needsWater(plant, today) && !done ? [{ name: 'snooze', label: 'Snooze a day' }] : []),
+    { name: 'activate' },
+  ];
+  const extra = actions.filter((a) => a.name !== 'activate').map((a) => a.name);
+  const hint = extra.length ? `Opens the plant. Actions: ${extra.join(', ')}.` : 'Edit plant';
   return (
-    <Pressable onPress={() => onOpen(plant)} accessibilityRole="button" accessibilityLabel={label} accessibilityHint="Edit plant"
+    <Pressable onPress={() => onOpen(plant)} accessibilityRole="button" accessibilityLabel={label} accessibilityHint={hint}
+      accessibilityActions={actions}
+      onAccessibilityAction={(e) => {
+        const a = e.nativeEvent.actionName;
+        if (a === 'water') onWater(plant);
+        else if (a === 'snooze') onSnooze(plant);
+        else if (a === 'activate') onOpen(plant);
+      }}
       style={({ pressed }) => ({ backgroundColor: t.card, borderRadius: 22, padding: 14, flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1, borderColor: t.line, opacity: pressed ? 0.92 : 1 })}>
       <View style={{ width: 52, height: 52, borderRadius: 16, backgroundColor: look.bg, alignItems: 'center', justifyContent: 'center' }}>
         <Icon name={SPOT_ICON[plant.spot]} size={26} color={look.fg} />
@@ -131,14 +145,19 @@ export default function LeafApp() {
   const water = (p: Plant) => {
     hapticSuccess();
     updatePlant(p.id, (cur) => waterPlant(cur, today));
-    showUndo({ name: p.name, before: [p] });
+    showUndo({ name: p.name, before: [p], verb: 'Watered' });
   };
   const waterAll = () => {
     const due = plants.filter((p) => needsWater(p, today) && !p.history.includes(today));
     if (!due.length) return;
     hapticSuccess();
     for (const p of due) updatePlant(p.id, (cur) => waterPlant(cur, today));
-    showUndo({ name: `${due.length} plants`, before: due });
+    showUndo({ name: due.length === 1 ? due[0]!.name : `${due.length} plants`, before: due, verb: 'Watered' });
+  };
+  const snooze = (p: Plant) => {
+    hapticSelection();
+    updatePlant(p.id, (cur) => snoozePlant(cur, today));
+    showUndo({ name: p.name, before: [p], verb: 'Snoozed' });
   };
   const takeBack = () => {
     if (!undo) return;
@@ -167,16 +186,16 @@ export default function LeafApp() {
           maxItemsInRecyclePool={20}
           renderItem={({ item }) => {
             if (item.kind === 'hero') return <View style={{ paddingBottom: 12 }}><Hero t={t} plants={plants} today={today} onWaterAll={waterAll} /></View>;
-            if (item.kind === 'section') return <Text accessibilityRole="header" style={{ color: t.muted, fontSize: 13, fontWeight: '700', letterSpacing: 1, paddingTop: 8, paddingBottom: 8, paddingLeft: 4 }}>{item.title.toUpperCase()}</Text>;
-            return <View style={{ paddingBottom: 10 }}><PlantRow t={t} plant={item.plant} today={today} onWater={water} onOpen={open} /></View>;
+            if (item.kind === 'section') return <Text accessibilityRole="header" style={{ color: t.muted, fontSize: 13, fontWeight: '700', letterSpacing: 1, paddingTop: 8, paddingBottom: 8, paddingStart: 4 }}>{item.title.toUpperCase()}</Text>;
+            return <View style={{ paddingBottom: 10 }}><PlantRow t={t} plant={item.plant} today={today} onWater={water} onSnooze={snooze} onOpen={open} /></View>;
           }}
         />
       )}
       {undo ? (
         <View accessibilityLiveRegion="polite" style={{ position: 'absolute', left: 16, right: 16, bottom: 28, backgroundColor: t.ink, borderRadius: 18, paddingLeft: 18, paddingRight: 6, minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-          <Icon name="drop" size={18} color={t.bg} />
-          <Text numberOfLines={1} style={{ flex: 1, color: t.bg, fontSize: 16, fontWeight: '600' }}>Watered {undo.name}</Text>
-          <Pressable onPress={takeBack} accessibilityRole="button" accessibilityLabel="Undo watering" style={{ minHeight: 48, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+          <Icon name={undo.verb === 'Snoozed' ? 'clock' : 'drop'} size={18} color={t.bg} />
+          <Text numberOfLines={1} style={{ flex: 1, color: t.bg, fontSize: 16, fontWeight: '600' }}>{undo.verb} {undo.name}</Text>
+          <Pressable onPress={takeBack} accessibilityRole="button" accessibilityLabel={undo.verb === 'Snoozed' ? 'Undo snooze' : 'Undo watering'} style={{ minHeight: 48, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
             <Icon name="undo" size={18} color={t.bg} />
             <Text style={{ color: t.bg, fontSize: 16, fontWeight: '800' }}>Undo</Text>
           </Pressable>

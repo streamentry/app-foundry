@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { addDays, daysBetween, isDayKey } from '../src/dates.ts';
 import {
   bySchedule, cleanInput, daysUntil, dueLabel, editPlant, makePlant, nextDue, parsePlants, planReminders,
-  statusOf, thirst, undoWater, waterPlant,
+  rhythm, snoozePlant, statusOf, thirst, undoWater, waterPlant,
 } from '../src/domain.ts';
 
 const TODAY = '2026-12-14';
@@ -92,6 +92,50 @@ test('reminders: due day, one nudge for plants already due, capped', () => {
   assert.equal(planReminders(many, TODAY, 5).length, 5);
 });
 
+test('snoozing a due plant moves its due day to tomorrow without a watering', () => {
+  const due = fern({ lastWatered: '2026-12-10' });
+  assert.equal(statusOf(due, TODAY), 'today');
+  const s = snoozePlant(due, TODAY);
+  assert.equal(s.snoozedUntil, '2026-12-15');
+  assert.equal(s.lastWatered, '2026-12-10');
+  assert.deepEqual(s.history, due.history);
+  assert.equal(nextDue(s), '2026-12-15');
+  assert.equal(statusOf(s, TODAY), 'soon');
+  assert.equal(dueLabel(s, TODAY), 'Tomorrow');
+  assert.deepEqual(planReminders([s], TODAY).map((r) => [r.on, r.body]), [['2026-12-15', 'Due today · every 4 days']]);
+  assert.throws(() => snoozePlant(due, 'x'), RangeError);
+});
+
+test('watering clears a snooze, watering an older day keeps it', () => {
+  const s = snoozePlant(fern({ lastWatered: '2026-12-10' }), TODAY);
+  assert.equal(waterPlant(s, '2026-12-01').snoozedUntil, '2026-12-15');
+  const w = waterPlant(s, TODAY);
+  assert.equal('snoozedUntil' in w, false);
+  assert.equal(w.lastWatered, TODAY);
+});
+
+test('editing clears a snooze only when the schedule changes', () => {
+  const s = snoozePlant(fern({ lastWatered: '2026-12-10' }), TODAY);
+  const same = editPlant(s, { name: 'Boston fern', spot: 'bath', intervalDays: 4, lastWatered: '2026-12-10' }, TODAY);
+  assert.equal(same.snoozedUntil, '2026-12-15');
+  const interval = editPlant(s, { name: 'Fern', spot: 'bath', intervalDays: 5, lastWatered: '2026-12-10' }, TODAY);
+  assert.equal('snoozedUntil' in interval, false);
+});
+
+test('saved snoozes are kept only when valid and later than the last watering', () => {
+  const base = fern({ lastWatered: '2026-12-10' });
+  const parsed = parsePlants([
+    { ...base, id: 'm', snoozedUntil: '2026-13-01' },
+    { ...base, id: 'n', snoozedUntil: 42 },
+    { ...base, id: 'o', snoozedUntil: '2026-12-10' },
+    { ...base, id: 'k', snoozedUntil: '2026-12-15' },
+  ]);
+  assert.deepEqual(parsed.map((p) => p.id), ['m', 'n', 'o', 'k']);
+  for (const p of parsed.slice(0, 3)) assert.equal('snoozedUntil' in p, false);
+  assert.equal(parsed[3].snoozedUntil, '2026-12-15');
+  assert.equal('snoozedUntil' in parsePlants([base])[0], false);
+});
+
 test('saved data is validated, deduplicated and repaired', () => {
   const good = fern();
   const parsed = parsePlants([
@@ -102,4 +146,23 @@ test('saved data is validated, deduplicated and repaired', () => {
   assert.deepEqual(parsed.map((p) => p.id), ['a', 'h']);
   assert.deepEqual(parsed[1].history, ['2026-12-01', '2026-12-12']);
   assert.deepEqual(parsePlants('nope'), []);
+});
+
+test('rhythm needs three distinct valid watering days', () => {
+  assert.equal(rhythm([]), null);
+  assert.equal(rhythm(['2026-12-01', '2026-12-05']), null);
+  assert.equal(rhythm(['2026-12-01', '2026-12-01', '2026-12-05']), null);
+  assert.equal(rhythm(['2026-12-01', 'nope', '2026-12-05', '2026-13-01']), null);
+});
+
+test('rhythm is the median gap between waterings', () => {
+  assert.equal(rhythm(['2026-12-01', '2026-12-04', '2026-12-11', '2026-12-14']), 3);
+  assert.equal(rhythm(['2026-12-01', '2026-12-03', '2026-12-08']), 4);
+  assert.equal(rhythm(['2026-12-14', '2026-12-01', '2026-12-11', '2026-12-04']), 3);
+});
+
+test('rhythm clamps to the interval range and ignores invalid keys', () => {
+  assert.equal(rhythm(['2026-01-01', '2026-06-01', '2026-12-01']), 90);
+  assert.equal(rhythm(['2026-12-01', '2026-12-02', '2026-12-03']), 1);
+  assert.equal(rhythm(['2026-12-01', 'bad', '2026-12-04', '2026-12-11', '2026-12-14']), 3);
 });

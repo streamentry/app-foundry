@@ -2,10 +2,12 @@ import { Alert, Linking, Pressable, ScrollView, Switch, Text, View } from 'react
 import Constants from 'expo-constants';
 import { Icon, type IconName } from '@foundry/icons';
 import { hourLabel } from '../src/format';
-import { hapticSelection } from '../src/haptics';
+import { hapticSelection, hapticSuccess } from '../src/haptics';
+import { pickBackup, shareBackup } from '../src/files';
 import { LINKS } from '../src/links';
 import { requestReminderPermission } from '../src/reminders';
-import { clearPlants, updateSettings, useStore } from '../src/store';
+import { clearPlants, replacePlants, updateSettings, useStore } from '../src/store';
+import type { Plant } from '../src/domain';
 import { useTone, type Tone } from '../src/theme';
 import { Section, Stepper } from '../src/ui';
 
@@ -43,6 +45,30 @@ export default function SettingsScreen() {
     ]);
   };
 
+  const saveBackup = async () => {
+    if (plants.length === 0) { Alert.alert('Nothing to back up', 'Add a plant first.'); return; }
+    try { await shareBackup(plants); } catch { Alert.alert('Could not save backup', 'Try again.'); }
+  };
+  const restoreBackup = async () => {
+    let picked: Plant[] | null;
+    try { picked = await pickBackup(); } catch (e) {
+      if (e instanceof RangeError) { Alert.alert('Could not restore', e.message); return; }
+      Alert.alert('Could not restore', 'Could not read that file.');
+      return;
+    }
+    if (picked === null) return;
+    if (picked.length === 0) { Alert.alert('Nothing to restore', 'This backup has no plants.'); return; }
+    const restored = picked;
+    const count = restored.length;
+    const message = plants.length === 0
+      ? 'Plants from the backup are added to Leafcue.'
+      : `Your current ${plants.length} ${plants.length === 1 ? 'plant is' : 'plants are'} replaced. This cannot be undone.`;
+    Alert.alert(`Restore ${count} ${count === 1 ? 'plant' : 'plants'}?`, message, [
+      { text: 'Cancel', style: 'cancel' },
+      { text: 'Restore', style: 'destructive', onPress: () => { replacePlants(restored); hapticSuccess(); } },
+    ]);
+  };
+
   return (
     <ScrollView contentContainerStyle={{ padding: 16, gap: 24 }}>
       <Section t={t} title="Reminders">
@@ -61,6 +87,14 @@ export default function SettingsScreen() {
               <Stepper t={t} value={settings.hour} min={5} max={22} text={hourLabel(settings.hour)} spoken="Reminder time" onChange={(h) => updateSettings({ hour: h })} />
             </View>
           ) : null}
+        </View>
+      </Section>
+
+      <Section t={t} title="Data">
+        <View style={box}>
+          <Row t={t} icon="backup" label="Save backup" onPress={() => void saveBackup()} />
+          <View style={{ height: 1, backgroundColor: t.line }} />
+          <Row t={t} icon="restore" label="Restore backup" onPress={() => void restoreBackup()} />
         </View>
       </Section>
 
