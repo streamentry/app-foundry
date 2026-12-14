@@ -141,4 +141,7 @@ Record one row per observed result or link to a report that lists the check IDs 
 
 | Check ID | Scenario and device | Expected outcome | Observed outcome | Evidence |
 | -------- | ------------------- | ---------------- | ---------------- | -------- |
-|          |                     |                  |                  |          |
+| FUNC-01, FUNC-05 | Snooze a day: domain unit tests (headless Node, no device), 2026-12-14 | Due plant moves to tomorrow without a watering; reminder planned for tomorrow; watering or a schedule edit clears it; malformed saved snooze dropped | Pass in `tests/domain.test.mjs` (30/30 app tests) | run log `docs/app-improve-runs/20261214-1512-leafcue.md` |
+| UX-02 | Watering rhythm: median gap of the user's own waterings, unit tests only | Null under 3 waterings; median of gaps; clamp 1–90; invalid days ignored | Pass in `tests/domain.test.mjs`; strip and "Use N days" chip **not seen on a device** | same run log |
+| DATA-03, DATA-05, PRIV-04 | Backup and restore: `parseBackup` unit tests only | Round trip; non-JSON, other app, newer version, damaged plant, duplicate id, over 200 plants and oversize text all rejected before any replacement; empty backup refused in the UI | Pass in `tests/backup.test.mjs`; share sheet and file picker **not exercised** on iOS or Android | same run log |
+| A11Y-01, A11Y-05 | Today row custom actions (Water, Snooze a day, open), hero count text-size cap | Screen-reader users can water without the nested button | Code review only; **VoiceOver and TalkBack not run** | same run log |
