@@ -34,7 +34,14 @@ Interaction: tap a square, then a number. Notes mode turns the pad into pencil m
   sheet #1E1D1A, graphite #F1EDE4, pencil #9CC2FF, mistake #FFB4AB. All text pairs ≥ 4.5:1.
 - Heavy 2 pt box rules, 0.5 pt cell rules. 12–16 pt corner radius on controls; the grid itself is square.
 - Selected square, its row/column/box and matching digits are tinted (select, peer, same). Mistakes are red
-  **and** underlined, never colour alone.
+  **and** underlined, never colour alone. With Show mistakes off, only entered digits that repeat a digit in
+  their row, column or box are marked the same way (rule feedback; the solution is never used).
+
+## Large text
+
+UI text follows Dynamic Type. The timer and level label cap at 1.5× so the header stays within the board width;
+at large sizes the mistakes counter becomes symbol + number and the header wraps rather than overflowing. Times are
+spoken in words ("4 minutes 28 seconds").
 
 ## Imagery and icons
 
@@ -51,8 +58,11 @@ No haptic per digit (too frequent) and none on errors. Reduced motion: nothing t
 
 - First launch: today's daily puzzle opens immediately, nothing selected, one hint line ("Tap a square, then a
   number.").
+- New day: if the saved puzzle is finished and today's daily is not yet solved, launch opens today's daily
+  (Medium). An unfinished puzzle is always resumed. Decided once, when saved data loads.
 - In progress: saved after every move; timer runs only while the board is on screen and the app is active.
-- Solved: a card replaces the tools with time, mistakes, best time and New puzzle.
+- Solved: a card replaces the tools with time, mistakes, best time and New puzzle. When the solve beats every
+  earlier solve of that level, a "New best" mark (symbol + word, no animation) sits under the time.
 - Saved game unreadable: ignored (not overwritten until a new move), today's puzzle opens.
 - Statistics empty: em dash for best time, "0 solved".
 

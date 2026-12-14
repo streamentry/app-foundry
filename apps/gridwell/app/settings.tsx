@@ -4,6 +4,7 @@ import { Icon, type IconName } from '@foundry/icons';
 import { DIFFICULTIES, DIFFICULTY_LABEL, bestTime, formatTime } from '../src/domain';
 import { hapticSelection } from '../src/haptics';
 import { LINKS } from '../src/links';
+import { spokenTime } from '../src/spoken';
 import { clearRecords, updateSettings, useStore } from '../src/store';
 import { dark, digitText, light, type Ink } from '../src/theme';
 
@@ -46,7 +47,7 @@ export default function SettingsScreen() {
           const solved = records.filter((r) => r.difficulty === d).length;
           const best = bestTime(records, d);
           return (
-            <View key={d} accessible accessibilityLabel={`${DIFFICULTY_LABEL[d]}: ${solved} solved${best !== null ? ', best time ' + formatTime(best) : ''}`}
+            <View key={d} accessible accessibilityLabel={`${DIFFICULTY_LABEL[d]}: ${solved} solved${best !== null ? ', best time ' + spokenTime(best) : ''}`}
               style={{ minHeight: 52, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', borderTopWidth: i ? 1 : 0, borderColor: ink.rule }}>
               <Text style={{ flex: 1, color: ink.graphite, fontSize: 17 }}>{DIFFICULTY_LABEL[d]}</Text>
               <Text style={{ width: 90, color: ink.faint, fontSize: 15 }}>{solved} solved</Text>
@@ -63,7 +64,7 @@ export default function SettingsScreen() {
           <Icon name="warning" size={20} color={ink.accent} />
           <View style={{ flex: 1 }}>
             <Text style={{ color: ink.graphite, fontSize: 17 }}>Show mistakes</Text>
-            <Text style={{ color: ink.faint, fontSize: 13 }}>Mark wrong numbers as you place them.</Text>
+            <Text style={{ color: ink.faint, fontSize: 13 }}>{settings.showMistakes ? 'Mark wrong numbers as you place them.' : 'Only numbers that repeat are marked.'}</Text>
           </View>
           <Switch value={settings.showMistakes} accessibilityLabel="Show mistakes"
             onValueChange={(v) => { hapticSelection(); updateSettings({ showMistakes: v }); }} />

@@ -46,6 +46,7 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] UX-04 (If this is the first release or a major workflow redesign) Observe at least five target users performing the primary task without coaching. Record actual outcomes and retest changes that affect the findings.
 - [ ] UX-05 First run, empty, loading, offline, success, and error states give a clear next action. Pending operations show progress and failures explain recovery.
 - [ ] UX-06 Back, cancel, dismiss, undo, and confirmation behave predictably. A person can recover from an accidental action without losing unrelated work.
+- [ ] UX-90 Gridwell: on a new local day, a launch with yesterday's solved puzzle opens today's daily; an unfinished puzzle of any day is resumed, never replaced.
 
 ## DSN — Design and visual craft
 
@@ -67,6 +68,7 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] A11Y-05 Large system text, reduced motion, and system accessibility settings preserve access to every core action and result.
 - [ ] A11Y-06 Test each shipping locale for missing strings, long text, pluralization, formats, and keyboard behavior. Test right-to-left layout wherever supported.
 - [ ] A11Y-07 (If the app supports keyboard, pointer, or switch navigation) Complete the key workflows with the supported input methods and verify focus and activation.
+- [ ] A11Y-90 Gridwell: at the largest text size the header (level, timer, mistakes, New, Settings) stays within the board width and every control is reachable; VoiceOver/TalkBack read the timer and best times in words.
 
 ## FUNC — Function and reliability
 
@@ -77,6 +79,9 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] FUNC-05 (If the app uses dates, reminders, or schedules) Exercise boundary dates, locale/calendar formatting, timezone changes, daylight saving, and schedule edits and cancellation where supported.
 - [ ] FUNC-06 Exercise minimum, typical, and demanding amounts of data. Check empty, single-record, and populated behavior. Record crashes, hangs, and unhandled errors as defects.
 - [ ] FUNC-07 Test every fixed defect with its reproduction steps and run the adjacent regression flows. Verify the result after relaunch when the fix affects persisted state.
+- [ ] FUNC-90 Gridwell: every generated puzzle (all four levels and the daily) has exactly one solution; the same seed always builds the same puzzle.
+- [ ] FUNC-91 Gridwell: with Show mistakes off, only entered digits that repeat in a row, column or box are marked (red and underlined); givens are never marked and the solution is never revealed.
+- [ ] FUNC-92 Gridwell: "New best" appears only when a solve beats every earlier solve of the same level (not on a first solve or a tie) and still shows after relaunch.
 
 ## NAT — Native and device behavior
 
@@ -96,6 +101,7 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] DATA-05 (If users can delete or overwrite records) Verify confirmation, cancellation, scope of the change, and recovery where offered. Confirm unrelated data and settings survive.
 - [ ] DATA-06 Check resource and write failures relevant to the app, including low storage or interruption during a save. Preserve the last valid state and communicate the failure clearly.
 - [ ] DATA-07 (If the app makes domain-sensitive calculations) Verify precision, units, rounding, boundary values, and the app's documented business invariants against independent expected values.
+- [ ] DATA-90 Gridwell: force quit mid-puzzle and relaunch restores digits, notes, mistakes and time (within the 15 s clock flush); an unreadable saved game is left in storage and today's daily opens.
 
 ## PERF — Performance and resources
 

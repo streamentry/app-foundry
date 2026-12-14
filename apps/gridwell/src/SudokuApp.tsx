@@ -1,9 +1,13 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, AppState, Pressable, ScrollView, Text, View, useColorScheme, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { Icon, type IconName } from '@foundry/icons';
 import { Board } from './Board';
+import { repeatCells } from './conflicts';
+import { isNewBest } from './best';
+import { launchPlan } from './launch';
+import { spokenTime, mistakesLabel } from './spoken';
 import { dayKey } from './dates';
 import { DEMO_RECORDS, demoGame, demoRoute, demoShot } from './demo';
 import {
@@ -40,7 +44,8 @@ export default function SudokuApp() {
   const ink = useColorScheme() === 'dark' ? dark : light;
   const router = useRouter();
   const { demo } = useLocalSearchParams<{ demo?: string }>();
-  const { width, height } = useWindowDimensions();
+  const { width, height, fontScale } = useWindowDimensions();
+  const compact = fontScale > 1.3;
   const boardSize = Math.min(width - 24, height * 0.58, 720);
   const { ready, game, records, settings } = useStore();
   const [selected, setSelected] = useState<number | null>(null);
@@ -66,12 +71,16 @@ export default function SudokuApp() {
 
   useEffect(() => { void load(); }, []);
 
-  // First launch (or an unreadable save): open today's puzzle.
+  // Launch routing runs once, the first time saved data is ready: resume the saved game or open today's daily.
   const shot = demoShot(demo);
+  const launched = useRef(false);
 
   useEffect(() => {
-    if (ready && !game && !shot) start(dailySeed(dayKey(new Date())), 'medium');
-  }, [ready, game, start, shot]);
+    if (!ready || shot || launched.current) return;
+    launched.current = true;
+    const todaySeed = dailySeed(dayKey(new Date()));
+    if (launchPlan(game, todaySeed, records) === 'startDaily') start(todaySeed, 'medium');
+  }, [ready, game, records, start, shot]);
 
   // Screenshot states, only in builds made with EXPO_PUBLIC_DEMO_SEED=1 and opened with ?demo=<shot>.
   useEffect(() => {
@@ -101,7 +110,10 @@ export default function SudokuApp() {
     return () => { clearInterval(tick); sub.remove(); flushGame(); };
   }, [shot]));
 
-  const wrong = useMemo(() => (game && settings.showMistakes ? wrongCells(game) : new Set<number>()), [game, settings.showMistakes]);
+  const wrong = useMemo(() => {
+    if (!game) return new Set<number>();
+    return settings.showMistakes ? wrongCells(game) : repeatCells(game.givens, game.values);
+  }, [game, settings.showMistakes]);
   const counts = useMemo(() => (game ? digitCounts(game, settings.showMistakes) : []), [game, settings.showMistakes]);
   if (!game) return <SafeAreaView style={{ flex: 1, backgroundColor: ink.paper }} />;
 
@@ -122,25 +134,28 @@ export default function SudokuApp() {
   const isDaily = game.seed.startsWith('daily-');
   const best = bestTime(records, game.difficulty);
   const done = game.completedAt !== null;
+  const newBest = done && isNewBest(records, recordFor(game));
   const cellSize = Math.floor((boardSize - 4) / 9);
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: ink.paper }}>
       <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 12, paddingBottom: 24, gap: 14 }}>
-        <View style={{ width: boardSize, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', paddingTop: 8 }}>
+        <View style={{ width: boardSize, flexDirection: 'row', flexWrap: 'wrap', rowGap: 4, alignItems: 'flex-end', justifyContent: 'space-between', paddingTop: 8 }}>
           <View>
-            <Text style={{ color: ink.faint, fontSize: 13, fontWeight: '600', letterSpacing: 1 }}>
+            <Text maxFontSizeMultiplier={1.5} style={{ color: ink.faint, fontSize: 13, fontWeight: '600', letterSpacing: 1 }}>
               {(isDaily ? 'DAILY · ' : '') + DIFFICULTY_LABEL[game.difficulty].toUpperCase()}
             </Text>
-            <Text accessibilityLabel={'Time ' + formatTime(game.elapsedMs)} style={{ color: ink.graphite, ...digitText, fontSize: 34 }}>
+            <Text maxFontSizeMultiplier={1.5} accessibilityLabel={'Time ' + spokenTime(game.elapsedMs)} style={{ color: ink.graphite, ...digitText, fontSize: 34 }}>
               {formatTime(game.elapsedMs)}
             </Text>
           </View>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 2 }}>
             {settings.showMistakes ? (
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginRight: 4 }}>
+              <View accessible accessibilityLabel={mistakesLabel(game.mistakes)} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginRight: 4 }}>
                 <Icon name="warning" size={16} color={game.mistakes ? ink.wrong : ink.faint} />
-                <Text style={{ color: game.mistakes ? ink.wrong : ink.faint, fontSize: 15 }}>{mistakesText(game.mistakes)}</Text>
+                <Text maxFontSizeMultiplier={1.5} style={{ color: game.mistakes ? ink.wrong : ink.faint, fontSize: 15 }}>
+                  {compact ? String(game.mistakes) : mistakesText(game.mistakes)}
+                </Text>
               </View>
             ) : null}
             <Pressable onPress={() => setPicking((v) => !v)} accessibilityRole="button" accessibilityLabel={picking ? 'Close new puzzle options' : 'Start a new puzzle'}
@@ -170,12 +185,19 @@ export default function SudokuApp() {
           <View accessibilityLiveRegion="polite" style={{ width: boardSize, backgroundColor: ink.sheet, borderRadius: 16, padding: 16, gap: 6, borderWidth: 1, borderColor: ink.rule }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
               <Icon name="done" size={26} color={ink.accent} />
-              <Text style={{ color: ink.graphite, fontSize: 22, fontWeight: '700' }}>Solved in {formatTime(game.elapsedMs)}</Text>
+              <Text accessibilityLabel={'Solved in ' + spokenTime(game.elapsedMs)} style={{ color: ink.graphite, fontSize: 22, fontWeight: '700' }}>Solved in {formatTime(game.elapsedMs)}</Text>
             </View>
-            <Text style={{ color: ink.faint, fontSize: 15 }}>
+            <Text accessibilityLabel={mistakesLabel(game.mistakes) + (best !== null ? ', best ' + DIFFICULTY_LABEL[game.difficulty].toLowerCase() + ' ' + spokenTime(best) : '')}
+              style={{ color: ink.faint, fontSize: 15 }}>
               {mistakesText(game.mistakes)}
               {best !== null ? ' · best ' + DIFFICULTY_LABEL[game.difficulty].toLowerCase() + ' ' + formatTime(best) : ''}
             </Text>
+            {newBest ? (
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                <Icon name="done" size={16} color={ink.pencil} />
+                <Text style={{ color: ink.pencil, fontSize: 15, fontWeight: '700' }}>New best</Text>
+              </View>
+            ) : null}
             <View style={{ flexDirection: 'row', marginTop: 4 }}>
               <Tool ink={ink} icon="add" label="New puzzle" spoken="Start a new puzzle" active onPress={() => setPicking(true)} />
             </View>
