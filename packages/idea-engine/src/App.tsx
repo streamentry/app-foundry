@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Alert, Text, TextInput, View, useColorScheme } from 'react-native';
 import { Icon } from '@foundry/icons';
 import { ErrorLine, Field, IconButton, Screen, Tap, uniqueId, useLocalRecords } from '@foundry/mobile-kit';
+import { TelemetryConsentToggle, TelemetryProvider, useTelemetryConsent } from '@foundry/telemetry';
 import {
   calculate, cleanValues, ensureUnique, findSpec, makeEntry, recordLabel, sortedEntries,
   toBackup, toCSV, todayKey, validateBackup,
@@ -27,11 +28,12 @@ function makeDefaults(spec: IdeaSpec): Record<string, string> {
   return result;
 }
 
-const privacyMessage = (spec: IdeaSpec): string => {
+const privacyMessage = (spec: IdeaSpec, telemetryConfigured: boolean): string => {
   if (/medic|health|vaccin|emergency|smoke|pretrip/.test(spec.slug)) return 'Recordkeeping only. Not medical, regulatory, inspection or emergency certification. Check important details with a qualified professional.';
   if (spec.category === 'Family & caregiving' || spec.category === 'Pets & animals') return 'Not a medical, veterinary, child-safety or caregiver monitoring service.';
   if (spec.category === 'Personal admin & money' || spec.category === 'Small-business admin') return 'Figures are your own estimates, not payroll, accounting, tax or legal advice.';
-  return 'No cloud backup, account, location tracking or analytics.';
+  // Optional usage counts exist only in builds that carry telemetry configuration. See docs/TELEMETRY.md.
+  return telemetryConfigured ? 'No cloud backup, account or location tracking.' : 'No cloud backup, account, location tracking or analytics.';
 };
 
 const calculatorNote = (spec: IdeaSpec): string =>
@@ -45,7 +47,7 @@ export function IdeaApp({ slug }: { slug: string }) {
   if (!spec) return <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', padding: 24 }}>
     <Text accessibilityRole="alert">Unknown prototype: {slug}</Text>
   </View>;
-  return <LoadedIdeaApp key={spec.slug} spec={spec} />;
+  return <TelemetryProvider><LoadedIdeaApp key={spec.slug} spec={spec} /></TelemetryProvider>;
 }
 
 function SectionHeading({ p, icon, title, count }: { p: Palette; icon: Parameters<typeof Icon>[0]['name']; title: string; count?: number }) {
@@ -62,6 +64,7 @@ function LoadedIdeaApp({ spec }: { spec: IdeaSpec }) {
   const dark = useColorScheme() === 'dark';
   const p = dark ? visual.dark : visual.light;
   const store = useLocalRecords<Entry>('idea.' + spec.slug);
+  const telemetry = useTelemetryConsent();
   const [values, setValues] = useState<Record<string, string>>(() => makeDefaults(spec));
   const [editing, setEditing] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -205,7 +208,10 @@ function LoadedIdeaApp({ spec }: { spec: IdeaSpec }) {
 
     <View style={{ borderTopWidth: 1, borderColor: p.border, paddingTop: 20, gap: 14 }}>
       <SectionHeading p={p} icon="privacy" title="Your data" />
-      <Text style={{ fontSize: 14, lineHeight: 21, color: p.muted }}>Saved on this device only. No account, server or tracking.</Text>
+      <Text style={{ fontSize: 14, lineHeight: 21, color: p.muted }}>{telemetry.available
+        ? 'Saved on this device only. No account. Usage counts are off unless you turn them on.'
+        : 'Saved on this device only. No account, server or tracking.'}</Text>
+      <TelemetryConsentToggle p={p} />
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
         <View style={{ flexGrow: 1, flexBasis: 96 }}>
           <Tap p={p} kind="quiet" icon="exportTable" label="CSV" accessibilityLabel="Export records as CSV" disabled={locked} onPress={() => { void share('csv'); }} />
@@ -230,7 +236,7 @@ function LoadedIdeaApp({ spec }: { spec: IdeaSpec }) {
         disabled={locked || store.records.length === 0} onPress={clear} />
     </View>
     <View style={{ gap: 6 }}>
-      <Text style={{ fontSize: 13, lineHeight: 19, color: p.muted }}>{privacyMessage(spec)}</Text>
+      <Text style={{ fontSize: 13, lineHeight: 19, color: p.muted }}>{privacyMessage(spec, telemetry.available)}</Text>
       <Text style={{ fontSize: 12, lineHeight: 18, color: p.muted }}>Research prototype. Not a published app.</Text>
     </View>
   </Screen>;
