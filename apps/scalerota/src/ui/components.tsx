@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
-  AccessibilityInfo, Animated, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextInputProps,
+  AccessibilityInfo, Animated, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type AccessibilityActionEvent, type TextInputProps,
 } from 'react-native';
 import DateTimePicker, { type DateTimePickerEvent } from '@react-native-community/datetimepicker';
 import { FlashList } from '@shopify/flash-list';
@@ -176,7 +176,17 @@ export function AnimalTile(props: AnimalTileProps) {
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`${props.name}${props.subtitle ? `, ${props.subtitle}` : ''}. ${FEED_WORD[props.status].toLowerCase()}. ${props.mealA11y}. ${props.feedLine}.${props.extra ? ` ${props.extra}.` : ''}`}
-        accessibilityHint="Opens the care log"
+        accessibilityHint="Opens the care log. Actions log fed, refused, shed or weight."
+        accessibilityActions={[{ name: 'activate' }, ...props.actions.map((a) => ({ name: a.key, label: a.a11y }))]}
+        onAccessibilityAction={(e: AccessibilityActionEvent) => {
+          const name = e.nativeEvent.actionName;
+          if (name === 'activate') {
+            props.onOpen();
+            return;
+          }
+          if (props.disabled) return;
+          props.actions.find((a) => a.key === name)?.onPress();
+        }}
         onPress={props.onOpen}
         style={({ pressed }) => ({ opacity: pressed ? 0.82 : 1 })}
       >
