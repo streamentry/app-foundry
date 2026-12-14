@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { Alert, AppState, Pressable, Text, View } from 'react-native';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Alert, AccessibilityInfo, AppState, Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useKeepAwake } from 'expo-keep-awake';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -8,12 +8,14 @@ import { cancelEndAlert, scheduleEndAlert } from '../src/alerts';
 import { releaseBell, ring } from '../src/bell';
 import { COLUMN } from '../src/ui';
 import { formatClock, formatMinutes, intervalMarks, makeEntry, pause, progress, resume, sat, secondsLeft, startTimer, tick, todayKey, type Timer } from '../src/domain';
+import { BEADS, beadPositions, bellIsLate, litBeads } from '../src/dial';
 import { hapticSuccess } from '../src/haptics';
 import { addEntry, getSettings } from '../src/store';
 import { display, numeric, ui, useTone } from '../src/theme';
 
 const newId = () => 's-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const SIZE = 280;
+const POS = beadPositions(SIZE, 6);
 
 export default function SessionScreen() {
   useKeepAwake();
@@ -31,6 +33,7 @@ export default function SessionScreen() {
   const marks = useRef(intervalMarks(timer.totalSeconds, settings.intervalMinutes));
   const nextMark = useRef(0);
   const startedBell = useRef(false);
+  const announced = useRef<string>('');
 
   const scheduleAlert = async (t0: Timer, at: number) => {
     await cancelEndAlert(alertId.current);
@@ -64,7 +67,7 @@ export default function SessionScreen() {
     }
     if (timer.phase === 'done' && !saved.current) {
       saved.current = true;
-      if (settings.endBell) { hapticSuccess(); void ring(); }
+      if (settings.endBell && !bellIsLate(timer.endAt, Date.now())) { hapticSuccess(); void ring(); }
       const e = makeEntry(newId(), todayKey(), timer.totalSeconds, true);
       if (e) addEntry(e);
     }
@@ -99,24 +102,37 @@ export default function SessionScreen() {
   const done = timer.phase === 'done';
   const p = progress(timer, now);
   const label = done ? 'Complete' : prep ? 'Settle in' : timer.phase === 'paused' ? 'Paused' : 'Sitting';
+  const lit = done ? BEADS : prep ? 0 : litBeads(p);
+
+  // Spoken phase changes only (no ticks); "Settle in" stays silent.
+  useEffect(() => {
+    const message = done ? `Complete. ${formatMinutes(timer.totalSeconds / 60)} sat` : label === 'Sitting' ? 'Sitting' : label === 'Paused' ? 'Paused' : '';
+    if (message && message !== announced.current) {
+      announced.current = message;
+      AccessibilityInfo.announceForAccessibility(message);
+    }
+  }, [label, done, timer.totalSeconds]);
+
+  const beads = useMemo(() => POS.map((pt, i) => (
+    <View key={i} style={{ position: 'absolute', left: pt.x - 3, top: pt.y - 3, width: 6, height: 6, borderRadius: 3, backgroundColor: i < lit ? t.ring : t.card }} />
+  )), [lit, t.ring, t.card]);
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: t.bg }}>
       <View style={{ ...COLUMN, flex: 1, alignItems: 'center', justifyContent: 'center', gap: 28, padding: 24 }}>
-        <Text accessibilityRole="header" style={{ color: t.muted, fontSize: 18, fontFamily: display, letterSpacing: 1 }}>{label}</Text>
+        <Text accessibilityRole="header" maxFontSizeMultiplier={1.6} style={{ color: t.muted, fontSize: 18, fontFamily: display, letterSpacing: 1 }}>{label}</Text>
 
         <View accessible accessibilityRole="timer" accessibilityLabel={`${label}. ${formatClock(left)} ${prep ? 'before the sit starts' : 'left'}`} style={{ width: SIZE, height: SIZE, alignItems: 'center', justifyContent: 'center' }}>
           <View style={{ position: 'absolute', width: SIZE, height: SIZE, borderRadius: SIZE / 2, borderWidth: 12, borderColor: t.ringTrack, backgroundColor: t.card }} />
+          <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ position: 'absolute', width: SIZE, height: SIZE }}>
+            {beads}
+          </View>
           {done ? <Icon name="done" size={88} color={t.accent} /> : (
-            <Text style={{ color: t.ink, fontSize: 64, fontWeight: '300', ...numeric }}>{formatClock(left)}</Text>
+            <Text maxFontSizeMultiplier={1.3} adjustsFontSizeToFit numberOfLines={1} style={{ color: t.ink, fontSize: 64, fontWeight: '300', ...numeric }}>{formatClock(left)}</Text>
           )}
         </View>
 
-        <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ width: SIZE, height: 8, borderRadius: 4, backgroundColor: t.ringTrack, overflow: 'hidden' }}>
-          <View style={{ height: 8, borderRadius: 4, width: `${Math.round((done ? 1 : prep ? 0 : p) * 100)}%`, backgroundColor: t.ring }} />
-        </View>
-
-        <Text style={{ color: t.muted, fontSize: 16, fontFamily: ui }}>{done ? `${formatMinutes(timer.totalSeconds / 60)} sat` : prep ? `Then ${formatMinutes(timer.totalSeconds / 60)}` : `of ${formatMinutes(timer.totalSeconds / 60)}`}</Text>
+        <Text maxFontSizeMultiplier={1.6} style={{ color: t.muted, fontSize: 16, fontFamily: ui }}>{done ? `${formatMinutes(timer.totalSeconds / 60)} sat` : prep ? `Then ${formatMinutes(timer.totalSeconds / 60)}` : `of ${formatMinutes(timer.totalSeconds / 60)}`}</Text>
 
         <View style={{ flexDirection: 'row', gap: 16, alignItems: 'center', minHeight: 72 }}>
           {done ? (
