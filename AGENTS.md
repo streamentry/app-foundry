@@ -82,7 +82,14 @@ Screens must not be walls of text and bare text boxes. Show the user's data and 
 - Use the Codex `imagegen` skill when original raster assets or visual studies serve the app's design direction. Review selected assets in the actual app at their intended size and in both themes. Record sources, optimize the files within the app's budgets, and use captures of the actual build for QA and store screenshots. Keep controls, labels, and accessible content native.
 - **Block every submission for public release and every public rollout with a known defect, even a minor one.** Fix visual, copy, interaction, accessibility, performance, and functional defects. If removing a feature resolves the defect, update the UI and store claims to match and verify the new candidate. Failed checks, missing evidence, and unexplained warnings in the candidate also block release.
 - **Every QA rubric must score strictly above 9/10 to publish.** Evaluate each check on the exact signed candidates, record evidence for every rubric, and have a separate reviewer verify the completed checklist. A score of 9 fails. Missing scores or incomplete checks also fail. Correct and retest the affected cases on the new candidate.
-- Follow [the release checklist](docs/RELEASE.md) for first releases and updates. Require independent QA, an app-owned design brief, passing checks on the exact source revision and signed builds, and explicit human authorization. Run `npm run release:check -- <app-path> <evidence.json>` before submission. Any change to the candidate invalidates the evidence for the previous candidate.
+- Follow [the release checklist](docs/RELEASE.md) for first releases and updates. Require independent QA, an app-owned design brief, passing checks on the exact source revision and signed builds, and a passing review. Run `npm run release:check -- <app-path> <evidence.json>` before submission. Any change to the candidate invalidates the evidence for the previous candidate.
+- **Automatic release after review:** Once a release candidate passes the full review and release gate (checks, independent QA, physical-device QA, performance budgets, clean release preflight, zero open defects), automatically build, upload, submit, and roll out the approved candidate without waiting for additional human sign-off. Record the release evidence and outcome.
+
+## Localization and store metadata
+
+- Every game must support **more than 30 languages** for both in-game experience and store listing metadata (title, subtitle, description, keywords, and release notes). Aim to support every language the target platforms accept, not just the minimum.
+- Localize real UI strings, game content, accessibility labels, and store metadata; do not ship untranslated or placeholder text. Keywords must be researched and localized per locale within store character limits, not mechanically translated or keyword-stuffed.
+- Verify layout with text expansion, RTL languages, plurals, dates/numbers/currency, font fallback, and locale-specific screenshots/store copy. Store metadata must match the shipped build and avoid unverified brand, legal, medical, or tax claims.
 
 ## Build output location
 
@@ -122,18 +129,18 @@ From 2026-12-05, new apps ship **free first, with no subscriptions, in-app purch
 
 ## Authority boundary
 
-Agents may propose/edit code, docs and tests. **Obtain explicit human authorization** before publishing, spending money, configuring external services, issuing credentials, deleting personal data, enabling telemetry, changing permissions or merging protected branches. Use draft PRs for unverified changes.
+Agents may propose/edit code, docs and tests. **Obtain explicit human authorization** before spending money, configuring external services, issuing credentials, deleting personal data, enabling telemetry, changing permissions or merging protected branches. **Publishing app releases is autonomous after review:** once the release review and `release:check` gate pass with zero open defects, automatically build, upload, submit, and roll out the candidate without waiting for separate human authorization (see "Automatic release after review"). Use draft PRs for unverified changes.
 
 ## Completion
 
-Release candidates are complete only when the documented acceptance criteria, automated checks, independent review, physical device QA, performance budgets, and store checks pass. Record the evidence and close every observed defect before requesting publication. Label incomplete work clearly.
+Release candidates are complete only when the documented acceptance criteria, automated checks, independent review, physical device QA, performance budgets, and store checks pass. Record the evidence and close every observed defect, then automatically publish and roll out the candidate. Label incomplete work clearly.
 
 
 ## Guardrails for the 100-idea research laboratory
 
 - `apps/ideas/*` are **prototypes**, never automatic publish targets. Do not mass-submit or advertise them as original finished apps.
 - Each app must correspond exactly to a catalog entry in `docs/ideas/ideas.json` and a validated schema in `packages/idea-engine/src/specs.ts`.
-- The research renderer is for workflow testing. Before release, a human approves a genuinely distinct design, store claims, privacy disclosures, native features and purchase behavior.
+- The research renderer is for workflow testing. Before release, the independent review verifies a genuinely distinct design, store claims, privacy disclosures, native features and purchase behavior; once that review passes, release proceeds automatically under the release policy above.
 - When editing form schemas, preserve the user's data; document migrations before any incompatible persistence change. Do not silently overwrite or auto-upload local records.
 - Preserve strict validation of imported JSON, CSV formula injection protection, user-confirmed destructive actions, and accessibility semantics.
 - Verify with `npm run idea:verify`, `npm run check`, `npm run lint` and `npm run idea:smoke` and report actual results, not assumptions.
@@ -153,4 +160,4 @@ For [Folio / Invoice Number Ledger](apps/ideas/invoice-number-ledger/README.md),
 
 ## Subscription cohort (101–120)
 
-Preserve the first 100 schemas and bundle IDs. New ranks live in docs/ideas/subscription-cohort.json and docs/research/2026-12-04-subscription-opportunities.md. Verify all 120 apps. Draft names/keywords are hypotheses, not cleared brands or measured keyword volume. DayTally counts single-trip inclusive days, not visa eligibility; CampWindow is a manual watchlist; BellInbox has no mailbox extraction. Avoid passport numbers and sensitive child data. Resolve overlaps (Acrefolio/WattRota, CertOak/CredRota, FixFolio/Warranty Tracker and previous ideas) before release. Require retention evidence, distinct native design, and human authorization before store submission. Ranks not yet released launch free (see "Monetization: launch free, add subscriptions later"); "subscription" in this cohort's name is a hypothesis to test later, not a launch requirement.
+Preserve the first 100 schemas and bundle IDs. New ranks live in docs/ideas/subscription-cohort.json and docs/research/2026-12-04-subscription-opportunities.md. Verify all 120 apps. Draft names/keywords are hypotheses, not cleared brands or measured keyword volume. DayTally counts single-trip inclusive days, not visa eligibility; CampWindow is a manual watchlist; BellInbox has no mailbox extraction. Avoid passport numbers and sensitive child data. Resolve overlaps (Acrefolio/WattRota, CertOak/CredRota, FixFolio/Warranty Tracker and previous ideas) before release. Require retention evidence, distinct native design, and a passing release review before store submission; once passed, submit automatically under the release policy above. Ranks not yet released launch free (see "Monetization: launch free, add subscriptions later"); "subscription" in this cohort's name is a hypothesis to test later, not a launch requirement.
