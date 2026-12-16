@@ -10,6 +10,8 @@ export * from './money.ts';
 export * from './places.ts';
 export * from './plan.ts';
 export * from './report.ts';
+export * from './room.ts';
+export * from './announce.ts';
 export * from './trips.ts';
 export * from './types.ts';
 export * from './validate.ts';

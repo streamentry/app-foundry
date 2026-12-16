@@ -141,6 +141,37 @@ function appVersion(dir) {
   return version;
 }
 
+/**
+ * Optional translated listings: `app.locales` maps an App Store Connect locale (for example `de-DE`) to its own
+ * title, subtitle, promoText, description, keywords and, for updates, releaseNotes. URLs and screenshots are shared
+ * with en-US. Lengths are checked like en-US. Paid apps are refused because their subscription terms are English-only.
+ */
+function localizedInfo(app, base, update) {
+  const out = {};
+  for (const [locale, l] of Object.entries(app.locales ?? {})) {
+    if (!app.free) throw new Error(`${app.name}: translated listings are only supported for free apps (subscription terms are English).`);
+    for (const field of ['title', 'subtitle', 'promoText', 'description']) {
+      if (typeof l[field] !== 'string' || !l[field].trim()) throw new Error(`${app.name} ${locale}: ${field} is missing.`);
+    }
+    for (const [field, max] of [['title', 30], ['subtitle', 30], ['promoText', 170], ['description', 4000]]) {
+      if (l[field].length > max) throw new Error(`${app.name} ${locale}: ${field} is longer than ${max} characters.`);
+    }
+    if (!Array.isArray(l.keywords) || l.keywords.join(',').length > 100) throw new Error(`${app.name} ${locale}: keywords are missing or longer than 100 characters.`);
+    if (update && !l.releaseNotes) throw new Error(`${app.name} ${locale}: version needs releaseNotes (What's New).`);
+    if (l.releaseNotes && l.releaseNotes.length > 4000) throw new Error(`${app.name} ${locale}: releaseNotes is longer than 4000 characters.`);
+    out[locale] = {
+      ...base,
+      title: l.title,
+      subtitle: l.subtitle,
+      description: l.description,
+      keywords: l.keywords,
+      promoText: l.promoText,
+      ...(update ? { releaseNotes: l.releaseNotes } : {}),
+    };
+  }
+  return out;
+}
+
 function appleMetadata(app) {
   const keywords = app.keywords.join(',');
   if (keywords.length > 100) throw new Error(`${app.name}: keywords are ${keywords.length} characters (max 100).`);
@@ -151,6 +182,12 @@ function appleMetadata(app) {
   const update = version !== '1.0.0';
   if (update && !app.releaseNotes) throw new Error(`${app.name}: version ${version} needs releaseNotes (What's New).`);
   if (app.releaseNotes && app.releaseNotes.length > 4000) throw new Error(`${app.name}: releaseNotes is longer than 4000 characters.`);
+  const shared = {
+    marketingUrl: `${SITE}/${app.slug}/`,
+    supportUrl: `${SITE}/${app.slug}/support/`,
+    privacyPolicyUrl: `${SITE}/${app.slug}/privacy/`,
+    screenshots: screenshots(app.dir),
+  };
   return {
     configVersion: 0,
     apple: {
@@ -167,11 +204,9 @@ function appleMetadata(app) {
           keywords: app.keywords,
           promoText: app.promoText,
           ...(update ? { releaseNotes: app.releaseNotes } : {}),
-          marketingUrl: `${SITE}/${app.slug}/`,
-          supportUrl: `${SITE}/${app.slug}/support/`,
-          privacyPolicyUrl: `${SITE}/${app.slug}/privacy/`,
-          screenshots: screenshots(app.dir),
+          ...shared,
         },
+        ...localizedInfo(app, shared, update),
       },
     },
   };
