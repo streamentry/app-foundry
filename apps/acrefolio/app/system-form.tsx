@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Alert } from 'react-native';
-import { router, useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams, usePreventRemove } from 'expo-router';
 import { canAddAsset } from '@foundry/pro-access';
 import { deleteSystem, saveSystem } from '../src/data/repository';
 import { makeSystem, MAX_INTERVAL_MONTHS, newId, SYSTEM_KINDS, SYSTEM_LABELS, type SystemKind } from '../src/domain/property';
@@ -21,6 +21,22 @@ export default function SystemForm() {
   const [notes, setNotes] = useState(existing?.notes ?? '');
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [initial] = useState(() => ({ name, kind, interval, due, notes }));
+
+  const dirty = name !== initial.name || kind !== initial.kind || interval !== initial.interval
+    || due !== initial.due || notes !== initial.notes;
+  // Set right before a successful save or delete leaves the screen, so the guard lets it through.
+  const doneRef = useRef(false);
+  usePreventRemove(dirty && !saving, ({ repeat }) => {
+    if (doneRef.current) {
+      repeat();
+      return;
+    }
+    Alert.alert('Discard changes?', 'Your edits on this screen have not been saved.', [
+      { text: 'Keep editing', style: 'cancel' },
+      { text: 'Discard', style: 'destructive', onPress: () => repeat() },
+    ]);
+  });
 
   const save = async () => {
     setError(null);
@@ -30,6 +46,7 @@ export default function SystemForm() {
       return;
     }
     if (!existing && !canAddAsset(PRO_PLAN, systems.length, pro.isPro).allowed) {
+      doneRef.current = true;
       router.replace({ pathname: '/pro', params: { reason: 'systems' } });
       return;
     }
@@ -39,6 +56,7 @@ export default function SystemForm() {
       await saveSystem(system);
       hapticSuccess();
       await refresh();
+      doneRef.current = true;
       router.back();
     } catch (e: unknown) {
       setError(e instanceof Error ? e.message : 'This system could not be saved.');
@@ -60,6 +78,7 @@ export default function SystemForm() {
             try {
               await deleteSystem(existing.id);
               await refresh();
+              doneRef.current = true;
               router.dismissTo('/');
             } catch (e: unknown) {
               setError(e instanceof Error ? e.message : 'This system could not be deleted.');
