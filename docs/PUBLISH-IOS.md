@@ -73,6 +73,18 @@ scripts/store/push-listings.sh <app> [<app> ...]
 The phone must be `+`, the country code and the number, digits only. ASC rejects anything else with "Failed creating
 store review details". The script checks the format before it calls EAS.
 
+**Without an EAS project:** `eas metadata:push` needs the app linked to an EAS project, and the Expo account has a
+project limit (25 on the current plan). When `eas init` fails with "reached its limit", push the same listing straight to
+the ASC API instead. It needs the ASC key from step 4.1 as well as the review contact above:
+
+```bash
+node scripts/store/asc-push-listing.mjs <app>          # dry run: reads only, prints what it would set
+node scripts/store/asc-push-listing.mjs --push <app>   # sets en-US text, categories, review details, screenshots
+```
+
+It reads the same `store.config.js` and screenshot folders, works on the open `PREPARE_FOR_SUBMISSION` version and
+replaces each screenshot set it uploads. Then continue with step 4.
+
 **Age rating:** `eas metadata:push` prints "Skipped age rating update, no advisory configured" because eas-cli
 27.11 cannot send the newer required answers. `asc-submit-review.mjs --submit` sets it instead (step 4.3): every content
 item `NONE` and every capability `false`, which rates the app 4+. That fits an offline record keeper. An app with web
