@@ -11,8 +11,8 @@
 - Bundle / package ID: `app.runlumi.tiniapps.rigatlas` (availability not checked)
 - Category: Travel (candidate; alternative Productivity)
 - Age rating: 4+ / Everyone
-- Privacy policy: <https://tiniapps.runlumi.app/rigatlas/privacy/>
-- Support: <https://tiniapps.runlumi.app/rigatlas/support/>
+- Privacy policy: <https://runlumi.app/apps/rigatlas/privacy/>
+- Support: <https://runlumi.app/apps/rigatlas/support/>
 - Keyword hypotheses (unverified volume): RV maintenance schedule, motorhome service log, travel trailer maintenance,
   generator hours, winterize checklist
 

@@ -12,8 +12,8 @@
 - Category: Productivity (candidate; alternative Business)
 - Price: **Free**, no in-app purchases, no ads
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content)
-- Privacy policy: <https://tiniapps.runlumi.app/coldhold/privacy/>
-- Support: <https://tiniapps.runlumi.app/coldhold/support/>
+- Privacy policy: <https://runlumi.app/apps/coldhold/privacy/>
+- Support: <https://runlumi.app/apps/coldhold/support/>
 - Keyword hypotheses (unverified volume): temperature log, fridge, freezer, kitchen, restaurant, hot holding, walk-in,
   checklist, corrective action
 - Google Play short description: Log fridge, freezer and hot-holding temperatures, with required corrective actions.

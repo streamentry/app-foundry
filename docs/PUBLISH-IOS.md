@@ -104,12 +104,12 @@ it, every app reports `FAIL fetch failed`.
 
 ### 4.2 One-time App Privacy answers (manual)
 
-The listing's privacy policy URL is `https://tiniapps.runlumi.app/<app>/privacy/`, from
+The listing's privacy policy URL is `https://runlumi.app/apps/<app>/privacy/`, from
 `site/src/pages/<app>/privacy.astro`. It must load before App Privacy can be published, so deploy the site first
 (`site/README.md`, "Deploy") and check it:
 
 ```bash
-curl -s -o /dev/null -w '%{http_code}\n' https://tiniapps.runlumi.app/<app>/privacy/   # expect 200
+curl -s -o /dev/null -w '%{http_code}\n' https://runlumi.app/apps/<app>/privacy/   # expect 200
 ```
 
 Apple has no public API for App Privacy. Before the first submission of each app, open App Store Connect → the app →

@@ -12,8 +12,8 @@
 - Category: Health & Fitness (candidate; alternative Productivity)
 - Price: Free. No in-app purchases, no advertising.
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content)
-- Privacy policy: <https://tiniapps.runlumi.app/labtrend/privacy/>
-- Support: <https://tiniapps.runlumi.app/labtrend/support/>
+- Privacy policy: <https://runlumi.app/apps/labtrend/privacy/>
+- Support: <https://runlumi.app/apps/labtrend/support/>
 - Keyword hypotheses (unverified volume): lab results, blood test, hba1c, cholesterol, trend, chart, medication, carer
 - Google Play short description: Chart the lab results you type, with your medication changes marked on the same dates.
 

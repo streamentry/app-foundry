@@ -36,7 +36,7 @@ for (const id of present) {
   assert.ok(state.includes(`'${bundle}.pro.monthly'`) && state.includes(`'${bundle}.pro.annual'`), `${id}: product ids match bundle`);
   assert.match(state, /freeAssetLimit:\s*1\b/, `${id}: free tier is one asset`);
   const links = read(`apps/${id}/src/links.ts`);
-  assert.ok(links.includes(`tiniapps.runlumi.app/${id}/privacy/`), `${id}: privacy link`);
+  assert.ok(links.includes(`runlumi.app/apps/${id}/privacy/`), `${id}: privacy link`);
   for (const page of ['index', 'privacy', 'support']) {
     assert.ok(existsSync(new URL(`site/src/pages/${id}/${page}.astro`, root)), `${id}: site ${page} page`);
   }

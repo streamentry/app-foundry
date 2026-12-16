@@ -12,8 +12,8 @@
 - Category: Productivity (candidate; alternative Business)
 - Price: Free. No in-app purchases.
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content)
-- Privacy policy: <https://tiniapps.runlumi.app/beadmark/privacy/>
-- Support: <https://tiniapps.runlumi.app/beadmark/support/>
+- Privacy policy: <https://runlumi.app/apps/beadmark/privacy/>
+- Support: <https://runlumi.app/apps/beadmark/support/>
 - Keyword hypotheses (unverified volume): weld inspection log, welder continuity, visual inspection, weld QC,
   weld defect log
 - Google Play short description: Log weld inspection tickets and track welder process continuity offline.

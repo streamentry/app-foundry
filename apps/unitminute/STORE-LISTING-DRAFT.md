@@ -12,8 +12,8 @@
 - Category: Productivity (candidate; alternative Business). Not Medical: the app keeps timings and records only.
 - Price: Free. No in-app purchases, no advertising.
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content)
-- Privacy policy: <https://tiniapps.runlumi.app/unitminute/privacy/>
-- Support: <https://tiniapps.runlumi.app/unitminute/support/>
+- Privacy policy: <https://runlumi.app/apps/unitminute/privacy/>
+- Support: <https://runlumi.app/apps/unitminute/support/>
 - Keyword hypotheses (unverified volume): therapy, timer, units, 8 minute rule, physical therapy, occupational, speech, denial, appeal, session
 - Google Play short description: Time each service and see the 8-minute rule arithmetic worked out step by step.
 

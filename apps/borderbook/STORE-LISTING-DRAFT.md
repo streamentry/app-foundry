@@ -12,8 +12,8 @@
 - Category: Travel (candidate; alternative Productivity)
 - Price: Free. No in-app purchases, no advertising.
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content)
-- Privacy policy: <https://tiniapps.runlumi.app/borderbook/privacy/>
-- Support: <https://tiniapps.runlumi.app/borderbook/support/>
+- Privacy policy: <https://runlumi.app/apps/borderbook/privacy/>
+- Support: <https://runlumi.app/apps/borderbook/support/>
 - Keyword hypotheses (unverified volume): day counter, travel days, trip log, days abroad, nomad, expat, rolling window
 - Google Play short description: Count days per place against limits you set. Plan a trip first.
 

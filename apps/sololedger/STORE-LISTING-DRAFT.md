@@ -12,8 +12,8 @@
 - Category: Business (candidate; alternative Finance)
 - Price: Free. No in-app purchases, no advertising.
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content)
-- Privacy policy: <https://tiniapps.runlumi.app/sololedger/privacy/>
-- Support: <https://tiniapps.runlumi.app/sololedger/support/>
+- Privacy policy: <https://runlumi.app/apps/sololedger/privacy/>
+- Support: <https://runlumi.app/apps/sololedger/support/>
 - Keyword hypotheses (unverified volume): cash book, sole trader, freelancer, income, expenses, vat, gst, quarter, bookkeeping, self employed
 - Google Play short description: A cash book on one tape, with the tax rates you set and quarter totals.
 

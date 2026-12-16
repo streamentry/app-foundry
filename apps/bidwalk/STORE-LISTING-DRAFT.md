@@ -12,8 +12,8 @@
 - Category: Business (candidate; alternative Productivity)
 - Price: Free. No in-app purchases, no subscriptions, no advertising.
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content)
-- Privacy policy: <https://tiniapps.runlumi.app/bidwalk/privacy/>
-- Support: <https://tiniapps.runlumi.app/bidwalk/support/>
+- Privacy policy: <https://runlumi.app/apps/bidwalk/privacy/>
+- Support: <https://runlumi.app/apps/bidwalk/support/>
 - Keyword hypotheses (unverified volume): remodel, estimate, bid, contractor, allowance, selections
 - Google Play short description: Room-by-room remodel bids with client allowances, on your phone.
 

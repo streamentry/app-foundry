@@ -75,7 +75,7 @@ for (const id of targets) {
   }
 
   const links = read(`${dir}/src/links.ts`);
-  assert.ok(links.includes(`tiniapps.runlumi.app/${id}/privacy/`), `${id}: privacy link`);
+  assert.ok(links.includes(`runlumi.app/apps/${id}/privacy/`), `${id}: privacy link`);
   for (const page of ['index', 'privacy', 'support']) {
     assert.ok(exists(`site/src/pages/${id}/${page}.astro`), `${id}: site ${page} page`);
   }

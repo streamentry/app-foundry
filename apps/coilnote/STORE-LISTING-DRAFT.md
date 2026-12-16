@@ -11,8 +11,8 @@
 - Bundle / package ID: `app.runlumi.tiniapps.coilnote` (availability not checked)
 - Category: Utilities (candidate; alternative Productivity)
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content)
-- Privacy policy: <https://tiniapps.runlumi.app/coilnote/privacy/>
-- Support: <https://tiniapps.runlumi.app/coilnote/support/>
+- Privacy policy: <https://runlumi.app/apps/coilnote/privacy/>
+- Support: <https://runlumi.app/apps/coilnote/support/>
 - Keyword hypotheses (unverified volume): hvac, superheat, subcooling, refrigeration, technician, service, readings,
   delta t, temperature split, log
 - Google Play short description: HVAC service readings with superheat, subcooling and split, kept per unit.

@@ -12,8 +12,8 @@
 - Category: Business (candidate; alternative Productivity)
 - Age rating: 4+ / Everyone
 - Price: Free. No in-app purchases and no ads.
-- Privacy policy: <https://tiniapps.runlumi.app/flarecheck/privacy/>
-- Support: <https://tiniapps.runlumi.app/flarecheck/support/>
+- Privacy policy: <https://runlumi.app/apps/flarecheck/privacy/>
+- Support: <https://runlumi.app/apps/flarecheck/support/>
 - Keyword hypotheses (unverified volume): inspection checklist, deficiency report, site visit log,
   walkthrough report, inspection PDF
 - Google Play short description: Walk a site, record deficiencies and share a PDF report from your phone.
