@@ -61,7 +61,6 @@
       "disposition": "overlap-review",
       "evidence_status": "unvalidated-hypothesis",
       "related_work": [
-        "docs/ideas/ideas.json (id 010, service-warranty-jobs)",
         "docs/ideas/ideas.json (id 010, service-warranty-jobs)"
       ],
       "next_test": "Map one trade's arrival-to-invoice workflow and test a prototype with operators using their current paper or app process.",
