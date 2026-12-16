@@ -132,6 +132,18 @@ Pure logic unit tested; not yet checked on a device.
 - Spoken dates and engine hours in screen-reader labels.
 - Last backup stamp in Settings (records when a backup file was made; the share sheet cannot confirm where it went).
 
+## Added in run 20261217-0014
+
+Pure logic unit tested; not yet checked on a device.
+- Log service: a square, accent-ruled **Use meter** chip (`gauge`, italic tabular figure) under the hours field while
+  it is empty; it copies the latest meter value on or before the chosen date.
+- Service log rows carry a muted running column: `history` symbol, "+N days" / "+N months" and "+X h" since the
+  previous service (spoken with "since the previous service").
+- Restore confirmation names the backup date and age and how many more records this device holds.
+- Screen readers hear a meter warning once when it appears (iOS ignores live regions) and a one-line confirmation
+  after every save. No visible change.
+- Store: translated App Store listings for 12 locales; the app UI stays English until `@foundry/i18n` lands.
+
 ## Performance budgets (targets, not yet measured)
 
 Devices (assumed): iPhone SE (3rd gen) on iOS 26 and Pixel 6a on Android 16. Dataset: normal is 1 vessel with 12

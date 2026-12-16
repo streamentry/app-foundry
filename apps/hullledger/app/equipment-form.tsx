@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
 import { deleteEquipment, saveEquipment } from '../src/data/repository';
-import { equipmentName, EQUIPMENT_KINDS, EQUIPMENT_LABELS, makeEquipment, MAX_NAME, MAX_TEXT, newId, type EquipmentKind } from '../src/domain';
+import { equipmentName, EQUIPMENT_KINDS, EQUIPMENT_LABELS, makeEquipment, MAX_NAME, MAX_TEXT, newId, savedAnnouncement, type EquipmentKind } from '../src/domain';
 import { errorText, useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, Choice, DateField, Field, Screen } from '../src/ui/components';
-import { hapticSuccess } from '../src/ui/haptics';
+import { announce, hapticSuccess } from '../src/ui/haptics';
 import { confirmDestructive } from '../src/ui/prompts';
 
 export default function EquipmentForm() {
@@ -36,6 +36,7 @@ export default function EquipmentForm() {
       setSaving(true);
       await saveEquipment(makeEquipment({ id: existing?.id ?? newId('eqp'), vesselId: vessel.id, kind, label, expires, notes }));
       hapticSuccess();
+      announce(savedAnnouncement('equipment', Boolean(existing)));
       await refresh();
       router.back();
     } catch (e: unknown) {

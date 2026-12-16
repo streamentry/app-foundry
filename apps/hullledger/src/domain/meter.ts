@@ -147,6 +147,20 @@ export function checkMeter(
   return { ok: false, kind: 'above-later', other: violation.point };
 }
 
+/**
+ * The meter value to offer when logging service: the last point in `comparePoints` order dated on or before
+ * `date`, ignoring the entry being edited (`excludeId`). A reset point counts: it is the meter value at that time.
+ */
+export function meterSuggestion(
+  points: readonly MeterPoint[],
+  date: DateKey | null,
+  excludeId: string,
+): MeterPoint | null {
+  if (date === null) return null;
+  const eligible = points.filter((p) => p.id !== excludeId && p.date <= date).sort(comparePoints);
+  return eligible[eligible.length - 1] ?? null;
+}
+
 export interface MeterState {
   /** Latest value shown on the meter, or null when nothing is recorded. */
   readonly display: number | null;

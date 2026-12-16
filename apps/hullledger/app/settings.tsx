@@ -4,7 +4,7 @@ import { router } from 'expo-router';
 import { Icon } from '@foundry/icons';
 import Constants from 'expo-constants';
 import { deleteAllRecords } from '../src/data/repository';
-import { backupAgeText, plural } from '../src/domain';
+import { backupAgeText, plural, restoreMessage, restorePreview } from '../src/domain';
 import { lastBackupStamp, pickBackup, restoreBackup, shareBackup, shareLedgerCSV } from '../src/services/files';
 import { disableReminders, enableReminders, remindersEnabled } from '../src/services/reminders';
 import { errorText, usePro, useRecords } from '../src/state/AppState';
@@ -16,7 +16,7 @@ import { MIN_TARGET, space, useChartTheme } from '../src/ui/theme';
 export default function Settings() {
   const { p } = useChartTheme();
   const pro = usePro();
-  const { refresh, today } = useRecords();
+  const { records, refresh, today } = useRecords();
   const [reminders, setReminders] = useState(false);
   const [lastBackup, setLastBackup] = useState<string | null>(null);
   const [message, setMessage] = useState<{ text: string; tone: 'info' | 'error' } | null>(null);
@@ -63,7 +63,7 @@ export default function Settings() {
       if (!backup) return null;
       const ok = await confirmDestructive(
         'Replace all records?',
-        `This backup has ${plural(backup.vessels.length, 'vessel')}, ${plural(backup.entries.length, 'logged service')}, ${plural(backup.readings.length, 'meter reading')} and ${plural(backup.equipment.length, 'equipment date')}. Everything currently in HullLedger will be replaced. This cannot be undone.`,
+        restoreMessage(backup, restorePreview(backup, records, today)),
         'Replace',
       );
       if (!ok) return 'Restore cancelled. Nothing was changed.';

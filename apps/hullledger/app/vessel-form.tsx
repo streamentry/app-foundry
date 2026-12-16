@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
 import { canAddAsset } from '@foundry/pro-access';
 import { deleteVessel, saveVessel } from '../src/data/repository';
-import { makeVessel, MAX_NAME, MAX_TEXT, newId, plural, VESSEL_LABELS, VESSEL_TYPES, type VesselType } from '../src/domain';
+import { makeVessel, MAX_NAME, MAX_TEXT, newId, plural, savedAnnouncement, VESSEL_LABELS, VESSEL_TYPES, type VesselType } from '../src/domain';
 import { errorText, PRO_PLAN, usePro, useRecords } from '../src/state/AppState';
 import { Banner, Button, Choice, Field, Screen } from '../src/ui/components';
-import { hapticSuccess } from '../src/ui/haptics';
+import { announce, hapticSuccess } from '../src/ui/haptics';
 import { confirmDestructive } from '../src/ui/prompts';
 
 export default function VesselForm() {
@@ -34,6 +34,7 @@ export default function VesselForm() {
       });
       await saveVessel(vessel);
       hapticSuccess();
+      announce(savedAnnouncement('vessel', Boolean(existing)));
       await refresh();
       if (existing) router.back();
       else router.replace({ pathname: '/vessel/[id]', params: { id: vessel.id } });
