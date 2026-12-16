@@ -3,13 +3,14 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@foundry/icons';
 import { tripLength, type Trip } from '../domain/index.ts';
 import { Row } from './components';
+import { PlaceBadge } from './PlaceBadge';
 import { dateText, placeName, plural } from './format';
 import { useBorderTheme } from './theme';
 
-interface Props { readonly trip: Trip; readonly today: string; readonly onPress: () => void }
+interface Props { readonly trip: Trip; readonly today: string; readonly order: readonly string[]; readonly onPress: () => void }
 
 /** One trip: place name and code, the dates typed, inclusive days, and a Planned or Still there tag with a symbol. */
-export const TripRow = memo(function TripRow({ trip, today, onPress }: Props) {
+export const TripRow = memo(function TripRow({ trip, today, order, onPress }: Props) {
   const { p } = useBorderTheme();
   const span = trip.exit === null ? `${dateText(trip.entry)}, still there` : `${dateText(trip.entry)} to ${dateText(trip.exit)}`;
   const days = tripLength(trip, today);
@@ -17,7 +18,7 @@ export const TripRow = memo(function TripRow({ trip, today, onPress }: Props) {
   const subtitle = `${span} · ${plural(days, 'day', 'days')}${trip.note ? ` · ${trip.note}` : ''}`;
   return (
     <Row
-      icon="travel"
+      leading={<PlaceBadge code={trip.place} order={order} planned={trip.planned} />}
       title={`${placeName(trip.place)} (${trip.place})`}
       subtitle={subtitle}
       accessibilityLabel={`${placeName(trip.place)}, ${span}, ${plural(days, 'day', 'days')}${tag ? `, ${tag}` : ''}${trip.note ? `. ${trip.note}` : ''}`}

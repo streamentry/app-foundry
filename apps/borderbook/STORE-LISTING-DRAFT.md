@@ -56,3 +56,10 @@ device. The share sheet and file picker are user-initiated.
 
 TODO: captures of the real build on iPhone and iPad, light and dark: home with two gauges and the year band, a planned
 trip preview, balances with the threshold line, the month list at large text.
+
+## Translated App Store listings (2026-12-16)
+
+`store-locales.cjs` holds title, subtitle, promo text, description and keywords for de-DE, fr-FR, es-ES, pt-BR, it and
+nl-NL, written natively rather than word for word. Each says the app is in English and keeps the scope note ("not tax,
+residency or immigration advice"); none adds a claim the English listing does not make. `scripts/apple-store-metadata.cjs`
+checks each locale's lengths. A native speaker has not reviewed them yet. Google Play translations are not done.

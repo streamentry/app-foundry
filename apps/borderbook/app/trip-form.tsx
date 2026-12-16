@@ -1,10 +1,12 @@
 import { useMemo, useState } from 'react';
+import { AccessibilityInfo } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { Banner, Button, Screen } from '../src/ui/components';
 import { saveTrip, deleteTrip } from '../src/data/repository';
-import { describeTrip, findTripConflict, makeTrip, newId, type Trip } from '../src/domain/index.ts';
+import { defaultExit, describeTrip, endTripOn, findTripConflict, makeTrip, newId, summarizeRules, tripSavedMessage, type Trip } from '../src/domain/index.ts';
 import { useApp } from '../src/state/AppState';
 import { confirm } from '../src/ui/confirm';
+import { dateText } from '../src/ui/format';
 import { DateField, Field, Toggle } from '../src/ui/fields';
 import { PlaceField } from '../src/ui/PlaceFields';
 import { PlanPreview } from '../src/ui/PlanPreview';
@@ -23,12 +25,12 @@ function check(draft: Trip, others: readonly Trip[], today: string): { trip: Tri
 
 export default function TripForm() {
   const { id, planned } = useLocalSearchParams<{ id?: string; planned?: string }>();
-  const { records, today } = useApp();
+  const { records, summaries, today } = useApp();
   const existing = id ? records.trips.find((t) => t.id === id) : undefined;
   const isPlanned = existing ? existing.planned : planned === '1';
   const [place, setPlace] = useState<string | null>(existing?.place ?? null);
   const [entry, setEntry] = useState<string>(existing?.entry ?? today);
-  const [exit, setExit] = useState<string | null>(existing ? existing.exit : isPlanned ? null : today);
+  const [exit, setExit] = useState<string | null>(existing ? (existing.exit ?? defaultExit(existing.entry, today)) : isPlanned ? null : today);
   const [still, setStill] = useState(existing ? existing.exit === null : false);
   const [note, setNote] = useState(existing?.note ?? '');
   const [touched, setTouched] = useState(false);
@@ -40,11 +42,45 @@ export default function TripForm() {
   const checked = place ? check(draft, others, today) : { trip: null, error: 'Choose a place' };
   const shown = error ?? (touched ? checked.error : null);
 
+  /** Saves, then speaks the rule changes. The announcement runs only after the save succeeds. */
+  const persist = (trip: Trip) => save(async () => {
+    await saveTrip(trip, today);
+    const after = summarizeRules(records.rules, [...others, trip], today, records.settings.nearDays);
+    AccessibilityInfo.announceForAccessibility(tripSavedMessage(summaries, after, trip.planned));
+  }, 'This trip could not be saved.');
+
   const submit = () => {
     setTouched(true);
     if (!checked.trip) return;
-    void save(async () => { await saveTrip(checked.trip as Trip, today); }, 'This trip could not be saved.');
+    void persist(checked.trip);
   };
+
+  /** Closes an open trip on today's date, through the same conflict check and save as Save trip. */
+  const endToday = () => {
+    if (!existing) return;
+    setTouched(true);
+    if (!place) return;
+    let ended: Trip;
+    try {
+      ended = endTripOn({ ...existing, place, entry, note }, today);
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : 'This trip cannot be ended.');
+      return;
+    }
+    const result = check(ended, others, today);
+    if (!result.trip) {
+      setError(result.error ?? 'This trip cannot be ended.');
+      return;
+    }
+    void persist(result.trip);
+  };
+
+  const changeStill = (value: boolean) => {
+    setStill(value);
+    if (!value && exit === null) setExit(defaultExit(entry, today));
+  };
+
+  const openTrip = existing !== undefined && existing.exit === null && !existing.planned;
 
   const remove = async () => {
     if (!existing) return;
@@ -56,7 +92,8 @@ export default function TripForm() {
       {shown ? <Banner tone="error" text={shown} onDismiss={() => { setError(null); setTouched(false); }} /> : null}
       <PlaceField label="Place" value={place} onChange={setPlace} />
       <DateField label="Entry date" value={entry} onChange={(v) => { if (v) setEntry(v); }} />
-      {isPlanned ? null : <Toggle label="Still there" value={still} onChange={setStill} help="An open trip counts through today." />}
+      {isPlanned ? null : <Toggle label="Still there" value={still} onChange={changeStill} help="An open trip counts through today." />}
+      {openTrip ? <Button kind="quiet" icon="ok" label="End today" accessibilityLabel={`End this trip today, ${dateText(today)}`} onPress={endToday} disabled={busy} /> : null}
       {still && !isPlanned ? null : <DateField label="Exit date" value={exit ?? entry} onChange={setExit} />}
       <Field label="Note" icon="note" value={note} onChangeText={setNote} maxLength={200} help="Optional. No passport or account numbers." />
       {isPlanned && checked.trip ? <PlanPreview candidate={checked.trip} records={records} today={today} /> : null}
