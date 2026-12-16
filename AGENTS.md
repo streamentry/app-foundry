@@ -20,6 +20,7 @@ Read `README.md`, `ARCHITECTURE.md`, `DESIGN.md`, and `docs/SDLC.md`. For app wo
 4. Review the implementation in a separate pass against the app brief. Try to break the main task, data lifecycle, accessibility, and recovery flows. Inspect real screens for layout, copy, motion, polish, originality, and platform fit.
 5. Run `npm run check`, `npm run lint`, and `npm run doctor`. Run `npm run format:check` once sources are formatted. For UI, exercise interactive flows and inspect captured screenshots on iOS and Android. Before release, run the physical device and performance checks on the exact signed candidates.
 6. Record commands and results, observed defects, device and build details, performance measurements, and recovery steps. Keep work with missing evidence in draft.
+7. Do not wait for CI. After the local checks in step 5 pass, commit, push and open the PR. Record the PR and its head commit, then go straight on to the next task. Check that PR's CI later, at the next step or on a later pass, and fix any failure on its branch. Merge only once the final head's checks are green. CI that is slow, queued or blocked (for example by billing) never holds up other work.
 
 ## Subagents and model cost
 
