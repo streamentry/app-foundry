@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "registry_name": "offline-first-product-ideas",
+  "registry_owner": "app-foundry",
+  "updated_at": "2026-12-17",
+  "source": {
+    "type": "user-submitted",
+    "captured_at": "2026-12-17",
+    "description": "Twenty offline-first product ideas supplied by the founder, grouped into desktop software, field and trade workflows, and high-value mobile apps."
+  },
+  "evidence_note": "These are unvalidated product hypotheses. The submitted price points are hypotheses, not tested willingness to pay. The submitted claims about indie-app monthly revenue, the share of builders focused on browser SaaS, and App Store critical-review percentages arrived without supporting sources. They are retained as unverified context and must not be used as market facts, scores, forecasts or release claims.",
+  "ideas": [
+    {
+      "id": "OFL-11",
+      "source_order": 11,
+      "slug": "offline-property-inspection",
+      "title": "Offline Home & Property Inspection Report Builder",
+      "category": "field-trade",
+      "platforms": [
+        "iOS",
+        "Android"
+      ],
+      "target_foundries": [
+        "app-foundry"
+      ],
+      "primary_buyer": "Independent home and property inspectors",
+      "job_to_be_done": "Capture room-by-room defects, photos and dictated notes offline, then create a client-ready report PDF.",
+      "offline_value": "On-site inspection and report assembly continue in basements, attics and other low-signal areas.",
+      "price_hypothesis": "$39–$79/month",
+      "disposition": "overlap-review",
+      "evidence_status": "unvalidated-hypothesis",
+      "related_work": [
+        "docs/ideas/ideas.json (id 008, site-photo-log)",
+        "docs/ideas/ideas.json (id 024, home-renovation-punchlist)",
+        "docs/ideas/ideas.json (id 084, security-deposit-evidence)"
+      ],
+      "next_test": "Observe inspectors completing a report with their current tool; validate report quality, repeat frequency and paid intent.",
+      "stop_condition": "Stop if current inspection software already completes the same report reliably or the workflow is too infrequent.",
+      "risks": [
+        "Photo storage and export reliability matter more than novelty.",
+        "Voice capture permissions and local transcription need device validation."
+      ]
+    },
+    {
+      "id": "OFL-12",
+      "source_order": 12,
+      "slug": "solo-trade-job-sheet",
+      "title": "One-Screen Solo Trade Job Sheet",
+      "category": "field-trade",
+      "platforms": [
+        "iOS",
+        "Android"
+      ],
+      "target_foundries": [
+        "app-foundry"
+      ],
+      "primary_buyer": "Solo detailers, HVAC technicians and pest-control operators",
+      "job_to_be_done": "Create a job card with before-and-after photos, customer approval and a simple invoice PDF without waiting for a cloud CRM.",
+      "offline_value": "The job workflow and draft remain available on weak LTE or with no signal.",
+      "price_hypothesis": "$19–$39/month",
+      "disposition": "overlap-review",
+      "evidence_status": "unvalidated-hypothesis",
+      "related_work": [
+        "docs/ideas/ideas.json (id 010, service-warranty-jobs)",
+        "docs/ideas/ideas.json (id 010, service-warranty-jobs)"
+      ],
+      "next_test": "Map one trade's arrival-to-invoice workflow and test a prototype with operators using their current paper or app process.",
+      "stop_condition": "Stop if the target trade's current tool already solves job cards, customer approval and invoicing.",
+      "risks": [
+        "Signature expectations and invoice rules vary by jurisdiction.",
+        "Customer names, photos and payment details need careful local handling."
+      ]
+    },
+    {
+      "id": "OFL-13",
+      "source_order": 13,
+      "slug": "offline-agricultural-land-plot-log",
+      "title": "Offline Agricultural & Land-Plot Field Log",
+      "category": "field-trade",
+      "platforms": [
+        "iOS",
+        "Android"
+      ],
+      "target_foundries": [
+        "app-foundry"
+      ],
+      "primary_buyer": "Small farmers and rural land managers",
+      "job_to_be_done": "Record plots, irrigation, inputs and pest observations against GPS pins and review the log without a data connection.",
+      "offline_value": "Field observations continue in no-signal areas; maps can be prepared for offline use.",
+      "price_hypothesis": "$15–$49 seasonal or annual",
+      "disposition": "new-candidate",
+      "evidence_status": "unvalidated-hypothesis",
+      "related_work": [],
+      "next_test": "Talk with farmers or land managers and compare one recurring field log with their paper, spreadsheet or local app.",
+      "stop_condition": "Stop if logs are infrequent, map expectations exceed available data or farmers will not pay for the workflow.",
+      "risks": [
+        "Offline map licensing, size and freshness can be difficult.",
+        "Agronomic recommendations create yield-claim risk."
+      ]
+    },
+    {
+      "id": "OFL-14",
+      "source_order": 14,
+      "slug": "offline-fleet-pretrip-checklist",
+      "title": "Offline Fleet & Heavy-Equipment Pre-Trip Safety Checklist",
+      "category": "field-trade",
+      "platforms": [
+        "iOS",
+        "Android"
+      ],
+      "target_foundries": [
+        "app-foundry"
+      ],
+      "primary_buyer": "Fleet supervisors and operators in trucking, warehouses and construction",
+      "job_to_be_done": "Complete daily vehicle or equipment checks with timestamped photo evidence and a reviewable compliance packet.",
+      "offline_value": "Checklist capture works in yards, warehouses and jobsites without cellular coverage, then syncs when approved.",
+      "price_hypothesis": "$10–$20/vehicle/month",
+      "disposition": "overlap-review",
+      "evidence_status": "unvalidated-hypothesis",
+      "related_work": [
+        "docs/ideas/ideas.json (id 003, truck-pretrip)"
+      ],
+      "next_test": "Choose one equipment class and jurisdiction; compare the inspection sequence, records and supervisor review with current practice.",
+      "stop_condition": "Stop if a current fleet system covers the workflow or the applicable inspection rule cannot be verified.",
+      "risks": [
+        "Inspection requirements vary by jurisdiction and equipment.",
+        "Sync conflicts and audit history need careful design."
+      ]
+    },
+    {
+      "id": "OFL-15",
+      "source_order": 15,
+      "slug": "offline-marine-aviation-logbook",
+      "title": "Offline Marine & Aviation Maintenance Logbook",
+      "category": "mobile-vertical",
+      "platforms": [
+        "iOS",
+        "Android"
+      ],
+      "target_foundries": [
+        "app-foundry"
+      ],
+      "primary_buyer": "Private boat owners and pilots maintaining their equipment",
+      "job_to_be_done": "Track maintenance intervals, checklists, weight-and-balance inputs and searchable manuals while away from reliable connectivity.",
+      "offline_value": "Records, prepared manuals and checklists stay available in remote areas and during travel.",
+      "price_hypothesis": "$49–$149/year",
+      "disposition": "new-candidate",
+      "evidence_status": "unvalidated-hypothesis",
+      "related_work": [],
+      "next_test": "Choose one segment first, validate its logbook rules and interview owners about existing paper or digital records.",
+      "stop_condition": "Stop if the app cannot distinguish personal reminders from approved operational or regulatory records.",
+      "risks": [
+        "Aviation and marine safety claims require expert review.",
+        "Incorrect weight-and-balance or maintenance information can cause serious harm.",
+        "The combined audience may be too broad for one product."
+      ]
+    },
+    {
+      "id": "OFL-16",
+      "source_order": 16,
+      "slug": "contractor-receipt-mileage-tax-vault",
+      "title": "Offline Contractor Receipt-to-Mileage Tax Vault",
+      "category": "mobile-vertical",
+      "platforms": [
+        "iOS",
+        "Android"
+      ],
+      "target_foundries": [
+        "app-foundry"
+      ],
+      "primary_buyer": "Independent contractors and freelancers",
+      "job_to_be_done": "Capture receipts, record trips and export a reviewed expense bundle for an accountant without bank linking.",
+      "offline_value": "Capture, categorization and export remain local and usable offline.",
+      "price_hypothesis": "$49–$79/year",
+      "disposition": "existing-work-extension",
+      "evidence_status": "unvalidated-hypothesis",
+      "related_work": [
+        "apps/mileage-log",
+        "docs/ideas/ideas.json (id 083, tax-document-inbox)"
+      ],
+      "next_test": "Test receipt capture and export with contractors and accountants; compare bookkeeping time and paid intent.",
+      "stop_condition": "Do not launch separately if Ledger Mileage can support the workflow without overloading its core job.",
+      "risks": [
+        "OCR categorization needs human review.",
+        "Do not imply tax advice or compliance.",
+        "Location tracking should remain optional and explicit."
+      ]
+    },
+    {
+      "id": "OFL-17",
+      "source_order": 17,
+      "slug": "private-multicurrency-asset-ledger",
+      "title": "Privacy-First Multi-Currency Net Worth & Asset Ledger",
+      "category": "mobile-vertical",
+      "platforms": [
+        "iOS",
+        "Android"
+      ],
+      "target_foundries": [
+        "app-foundry"
+      ],
+      "primary_buyer": "Privacy-conscious households and independent professionals with assets across currencies",
+      "job_to_be_done": "Import user-controlled CSV data and track balances, RSUs, exchange rates and savings goals in one private ledger.",
+      "offline_value": "Balances and source files stay on device without bank credentials or a required data aggregator.",
+      "price_hypothesis": "$39–$69/year",
+      "disposition": "new-candidate",
+      "evidence_status": "unvalidated-hypothesis",
+      "related_work": [],
+      "next_test": "Prototype CSV import for a narrow asset mix and compare it with users' spreadsheets and a paid offer.",
+      "stop_condition": "Stop if target users require automatic bank sync or will not maintain imported values.",
+      "risks": [
+        "Exchange rates need an optional online source or dated manual entry.",
+        "Financial mistakes or privacy breaches can quickly erode trust."
+      ]
+    },
+    {
+      "id": "OFL-18",
+      "source_order": 18,
+      "slug": "offline-high-stakes-exam-drills",
+      "title": "Offline High-Stakes Exam Drill Engine with FSRS",
+      "category": "mobile-vertical",
+      "platforms": [
+        "iOS",
+        "Android"
+      ],
+      "target_foundries": [
+        "app-foundry"
+      ],
+      "primary_buyer": "Candidates preparing for one time-bounded professional certification",
+      "job_to_be_done": "Practice a licensed, verified question bank offline with spaced repetition and explanations tied to their sources.",
+      "offline_value": "Study sessions and progress work during flights, commutes and poor connectivity.",
+      "price_hypothesis": "$29–$79 per exam pack or $19.99/month",
+      "disposition": "overlap-review",
+      "evidence_status": "unvalidated-hypothesis",
+      "related_work": [
+        "docs/ideas/ideas.json (id 074, exam-topic-checklist)"
+      ],
+      "next_test": "Choose one exam, verify question-bank rights and accuracy, then test a study flow and paid offer with candidates.",
+      "stop_condition": "Stop if sourcing and maintaining trustworthy exam content cannot support the margin.",
+      "risks": [
+        "Question-bank licensing and updates are central costs.",
+        "Incorrect explanations can harm exam outcomes.",
+        "Adaptive scheduling needs clear controls and data portability."
+      ]
+    },
+    {
+      "id": "OFL-19",
+      "source_order": 19,
+      "slug": "caregiver-senior-health-log",
+      "title": "Zero-Friction Caregiver & Senior Health Log",
+      "category": "mobile-vertical",
+      "platforms": [
+        "iOS",
+        "Android"
+      ],
+      "target_foundries": [
+        "app-foundry"
+      ],
+      "primary_buyer": "Families coordinating elder care or chronic rehabilitation",
+      "job_to_be_done": "Record medication events, vitals and symptom notes locally and export a concise handoff for a clinician or family member.",
+      "offline_value": "Entries and summaries remain available in clinics or homes with unreliable reception.",
+      "price_hypothesis": "$4.99–$9.99/month or $49/year",
+      "disposition": "existing-work-extension",
+      "evidence_status": "unvalidated-hypothesis",
+      "related_work": [
+        "apps/elderly-routine",
+        "docs/ideas/ideas.json (id 039, caregiver-handoff)"
+      ],
+      "next_test": "Test a one-page handoff with caregivers and clinicians; verify entry burden, export clarity and fit with Elderly Routine.",
+      "stop_condition": "Do not create a parallel app if Elderly Routine can meet the need with a narrow validated extension.",
+      "risks": [
+        "Record-keeping only, not diagnosis or treatment advice.",
+        "Medication and vital entry mistakes need correction history and clear units."
+      ]
+    },
+    {
+      "id": "OFL-20",
+      "source_order": 20,
+      "slug": "local-voice-markdown-capture",
+      "title": "One-Tap Local Voice-to-Markdown Capture",
+      "category": "mobile-vertical",
+      "platforms": [
+        "iOS",
+        "Android",
+        "macOS"
+      ],
+      "target_foundries": [
+        "app-foundry",
+        "mac-foundry"
+      ],
+      "primary_buyer": "Founders, writers and researchers who capture ideas while walking or commuting",
+      "job_to_be_done": "Record a thought, transcribe it locally and save structured Markdown to a user-selected folder or vault.",
+      "offline_value": "Recording and local transcription work offline; files remain portable and user-owned.",
+      "price_hypothesis": "$29–$49 one-time or $4.99/month",
+      "disposition": "existing-work-extension",
+      "evidence_status": "unvalidated-hypothesis",
+      "related_work": [
+        "Cross-foundry Offline Voice Transcriber initiative discussed for App Foundry and Mac Foundry; confirm scope before opening a separate app."
+      ],
+      "next_test": "Test capture-to-searchable-file completion on a walk and compare it with device dictation and existing voice apps.",
+      "stop_condition": "Do not build a second transcriber if Offline Voice Transcriber already serves this workflow.",
+      "risks": [
+        "Mobile file-system access and sync-folder behavior vary by OS.",
+        "Local transcription quality, battery, heat and model size require device tests."
+      ]
+    }
+  ]
+}

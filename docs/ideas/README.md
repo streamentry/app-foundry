@@ -21,3 +21,7 @@ No more than 1–2 new discovery experiments at a time. Don't treat coding speed
 ## December 2026 subscription cohort
 
 [20 additional opportunities](SUBSCRIPTION-COHORT.md) · [Research archive](../research/2026-12-04-subscription-opportunities.md). The original 100-item inventory above is historical; combined catalog and Idea Lab now contain 120 prototypes.
+
+## Cross-foundry intake registry
+
+New user-submitted offline-first concepts use the shared [idea registry](../../ideas/README.md). This intake is separate from the scored hypothesis inventory above. It records source numbers, price hypotheses, product overlap and proposed validation without changing scores or authorizing builds.
