@@ -7,7 +7,7 @@ import { pickBackup, restoreBackup, shareBackup, shareServiceCSV } from '../src/
 import { disableReminders, enableReminders, remindersEnabled } from '../src/services/reminders';
 import { usePro, useRecords } from '../src/state/AppState';
 import { LINKS } from '../src/links';
-import { describeBackup } from '../src/domain/records';
+import { restorePreview } from '../src/domain/restore';
 import { backupAgeText, LAST_BACKUP_KEY } from '../src/domain/backup-age';
 import { Banner, Body, Button, Screen, SectionLabel } from '../src/ui/components';
 import { fonts, MIN_TARGET, space, useAtlasTheme } from '../src/ui/theme';
@@ -15,7 +15,7 @@ import { fonts, MIN_TARGET, space, useAtlasTheme } from '../src/ui/theme';
 export default function Settings() {
   const { p } = useAtlasTheme();
   const pro = usePro();
-  const { refresh, today } = useRecords();
+  const { refresh, today, rigs, components, entries, readings, checklist } = useRecords();
   const [reminders, setReminders] = useState(false);
   const [lastBackup, setLastBackup] = useState<string | null>(null);
   const [message, setMessage] = useState<{ text: string; tone: 'info' | 'error' } | null>(null);
@@ -60,7 +60,7 @@ export default function Settings() {
       if (!backup) return null;
       const confirmed = await new Promise<boolean>((resolve) => Alert.alert(
         'Replace all records?',
-        `This backup has ${describeBackup(backup)}. Everything currently in RigAtlas will be replaced. This cannot be undone.`,
+        restorePreview(backup, { rigs, components, entries, readings, checklist }, today),
         [{ text: 'Cancel', style: 'cancel', onPress: () => resolve(false) }, { text: 'Replace', style: 'destructive', onPress: () => resolve(true) }],
         { cancelable: true, onDismiss: () => resolve(false) },
       ));
