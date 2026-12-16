@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { checkMeter, cumulate, findViolation, formatHours, meterHint, meterHintFor, meterHintIsWarning, meterHintText, meterPoints, meterState, parseHours } from '../src/domain/meter.ts';
+import { checkMeter, cumulate, findViolation, formatHours, meterHint, meterHintFor, meterHintIsWarning, meterHintText, meterPoints, meterState, meterSuggestion, parseHours } from '../src/domain/meter.ts';
 import { makeReading } from '../src/domain/vessel.ts';
 import { entry, oil, reading } from './fixtures.mjs';
 
@@ -115,4 +115,26 @@ test('form hint stays quiet until the date and hours are valid', () => {
   assert.equal(meterHintFor(points, 'new', '2026-06-01', ''), null);
   assert.equal(meterHintFor(points, 'new', '2026-06-01', '12.34'), null);
   assert.equal(meterHintFor(points, 'new', '2026-06-01', '130')?.kind, 'since');
+});
+
+test('meter suggestion offers the latest value on or before the service date', () => {
+  const points = meterPoints('v1', [reading('r1', '2026-05-01', 120), reading('r2', '2026-07-01', 150), reading('r3', '2026-05-01', 125)], [], [oil]);
+  assert.equal(meterSuggestion([], '2026-06-01', 'new'), null);
+  assert.equal(meterSuggestion(points, null, 'new'), null);
+  assert.equal(meterSuggestion(meterPoints('v1', [reading('r2', '2026-07-01', 150)], [], [oil]), '2026-06-30', 'new'), null);
+  const sameDay = meterSuggestion(points, '2026-05-01', 'new');
+  assert.equal(sameDay?.id, 'r3');
+  assert.equal(sameDay?.tenths, 1250);
+  assert.equal(meterSuggestion(points, '2026-08-01', 'new')?.id, 'r2');
+  assert.equal(meterSuggestion(points, '2026-08-01', 'r2')?.id, 'r3');
+  const before = meterSuggestion(points, '2026-08-01', 'r2');
+  assert.equal(before?.date, '2026-05-01');
+  // A reset point is still the meter value at that time.
+  const withReset = meterPoints('v1', [reading('r1', '2026-05-01', 120), reading('r2', '2026-06-01', 0, { meterReset: true })], [], [oil]);
+  assert.equal(meterSuggestion(withReset, '2026-07-01', 'new')?.id, 'r2');
+  // The input array is not reordered.
+  const unsorted = [points[2], points[0], points[1]].filter(Boolean);
+  const snapshot = unsorted.map((p) => p.id).join(',');
+  meterSuggestion(unsorted, '2026-08-01', 'new');
+  assert.equal(unsorted.map((p) => p.id).join(','), snapshot);
 });
