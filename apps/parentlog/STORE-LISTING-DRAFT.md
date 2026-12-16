@@ -12,8 +12,8 @@
 - Category: Lifestyle (candidate; alternative Productivity)
 - Price: Free. No in-app purchases, no advertising.
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content). Re-check the questionnaire for family content.
-- Privacy policy: <https://tiniapps.runlumi.app/parentlog/privacy/>
-- Support: <https://tiniapps.runlumi.app/parentlog/support/>
+- Privacy policy: <https://runlumi.app/apps/parentlog/privacy/>
+- Support: <https://runlumi.app/apps/parentlog/support/>
 - Keyword hypotheses (unverified volume): co-parenting, handover, parenting, child expenses, shared care, parent log, journal
 - Google Play short description: A calm private log of handovers, incidents and shared costs, kept on your phone.
 

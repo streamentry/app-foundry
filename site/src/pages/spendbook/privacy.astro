@@ -1,0 +1,58 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Spendbook privacy"
+  description="How Spendbook stores your expenses and settings."
+  path="/spendbook/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Privacy · Spendbook</p>
+    <h1>Your expenses stay on your phone.</h1>
+    <p class="updated-line">Effective 14 December 2026</p>
+
+    {!supportEmail && (
+      <aside class="draft-notice" aria-label="Publication status">
+        <strong>Pre-release notice</strong>
+        <p>The privacy contact is not set yet. This page is not ready to serve as the store privacy policy.</p>
+      </aside>
+    )}
+
+    <div class="prose-block">
+      <h2>What the app stores</h2>
+      <p>
+        The expenses you enter (amount, category, date and note) and your settings (currency and monthly budget).
+        These are kept in local storage on your device. Spendbook has no account, bank connection, cloud sync,
+        advertising, analytics or tracking, makes no network requests, and Tini Apps does not receive any of your data.
+      </p>
+
+      <h2>Export</h2>
+      <p>
+        Export CSV opens your phone's share sheet with your expenses as text, only when you tap it. Where it goes is
+        your choice; Spendbook does not send it anywhere itself.
+      </p>
+
+      <h2>Purchases</h2>
+      <p>Spendbook is free. It has no purchases, and it does not use your store account.</p>
+
+      <h2>Deletion</h2>
+      <p>
+        Use Settings → Delete all expenses, after you confirm. Deleting the app removes all of its data unless your
+        operating system keeps it in a device backup.
+      </p>
+
+      <h2>Permissions</h2>
+      <p>Spendbook asks for no permissions. It does not use location, contacts, camera, photos, microphone or notifications.</p>
+
+      <h2>Children</h2>
+      <p>Spendbook is a general-audience tool. It collects no information from anyone, including children.</p>
+
+      <h2>Contact</h2>
+      {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </div>
+  </article>
+</SiteLayout>

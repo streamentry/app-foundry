@@ -12,8 +12,8 @@
 - Category: Business (candidate; alternative Productivity)
 - Price: Free. No in-app purchases, no subscriptions, no advertising.
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content)
-- Privacy policy: <https://tiniapps.runlumi.app/liftsheet/privacy/>
-- Support: <https://tiniapps.runlumi.app/liftsheet/support/>
+- Privacy policy: <https://runlumi.app/apps/liftsheet/privacy/>
+- Support: <https://runlumi.app/apps/liftsheet/support/>
 - Keyword hypotheses (unverified volume): inspection, mechanic, estimate, vehicle, auto repair, checklist
 - Google Play short description: Grade a car OK, Watch or Fix and price the work on one sheet.
 

@@ -12,8 +12,8 @@
 - Category: Utilities (candidate; alternative Productivity)
 - Price: **Free**. No in-app purchases, subscriptions or ads.
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content)
-- Privacy policy: <https://tiniapps.runlumi.app/ampbench/privacy/>
-- Support: <https://tiniapps.runlumi.app/ampbench/support/>
+- Privacy policy: <https://runlumi.app/apps/ampbench/privacy/>
+- Support: <https://runlumi.app/apps/ampbench/support/>
 - Keyword hypotheses (unverified volume): electrician calculator, voltage drop calculator, ohms law, AWG circular mils,
   wire size
 - Google Play short description: Electrical calculators that show their formula and working. Free and offline.

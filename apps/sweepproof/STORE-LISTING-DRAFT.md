@@ -12,8 +12,8 @@
 - Price: free, no in-app purchases, no subscription
 - Category: Business (candidate; alternative Productivity)
 - Age rating: 4+ / Everyone
-- Privacy policy: <https://tiniapps.runlumi.app/sweepproof/privacy/>
-- Support: <https://tiniapps.runlumi.app/sweepproof/support/>
+- Privacy policy: <https://runlumi.app/apps/sweepproof/privacy/>
+- Support: <https://runlumi.app/apps/sweepproof/support/>
 - Keyword hypotheses (unverified volume): cleaning, janitorial, checklist, visit log, timesheet, report, site, schedule, cleaner
 - Google Play short description: Log cleaning visits against a checklist and share a monthly report.
 

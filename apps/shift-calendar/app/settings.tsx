@@ -20,9 +20,9 @@ export default function SettingsScreen() {
 
   async function openPrivacyPolicy(): Promise<void> {
     try {
-      await Linking.openURL('https://tiniapps.runlumi.app/privacy/');
+      await Linking.openURL('https://runlumi.app/apps/privacy/');
     } catch {
-      Alert.alert('Unable to open privacy page', 'Try again later or visit https://tiniapps.runlumi.app/privacy/.');
+      Alert.alert('Unable to open privacy page', 'Try again later or visit https://runlumi.app/apps/privacy/.');
     }
   }
 

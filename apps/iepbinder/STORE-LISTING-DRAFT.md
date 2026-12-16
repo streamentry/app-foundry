@@ -12,8 +12,8 @@
 - Category: Productivity (candidate; alternative Education)
 - Price: Free. No in-app purchases, no advertising.
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content)
-- Privacy policy: <https://tiniapps.runlumi.app/iepbinder/privacy/>
-- Support: <https://tiniapps.runlumi.app/iepbinder/support/>
+- Privacy policy: <https://runlumi.app/apps/iepbinder/privacy/>
+- Support: <https://runlumi.app/apps/iepbinder/support/>
 - Keyword hypotheses (unverified volume): iep, 504 plan, special education, school meeting, therapy, superbill, reimbursement, incident log, parent
 
 ## Description draft

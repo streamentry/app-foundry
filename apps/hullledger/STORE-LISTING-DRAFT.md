@@ -12,8 +12,8 @@
 - Bundle / package ID: `app.runlumi.tiniapps.hullledger` (availability not checked)
 - Category: Productivity (candidate; alternative Sports)
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content)
-- Privacy policy: <https://tiniapps.runlumi.app/hullledger/privacy/>
-- Support: <https://tiniapps.runlumi.app/hullledger/support/>
+- Privacy policy: <https://runlumi.app/apps/hullledger/privacy/>
+- Support: <https://runlumi.app/apps/hullledger/support/>
 - Keyword hypotheses (unverified volume): boat maintenance log, engine hours, marine service, flare expiry, boat log
 
 Note: "safety log" in the subtitle means a log of safety-equipment dates. The description keeps the

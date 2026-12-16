@@ -12,8 +12,8 @@
 - Category: Business (candidate; alternative Productivity)
 - Price: Free. No in-app purchases, no subscriptions, no advertising.
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content)
-- Privacy policy: <https://tiniapps.runlumi.app/changeslip/privacy/>
-- Support: <https://tiniapps.runlumi.app/changeslip/support/>
+- Privacy policy: <https://runlumi.app/apps/changeslip/privacy/>
+- Support: <https://runlumi.app/apps/changeslip/support/>
 - Keyword hypotheses (unverified volume): change order, contractor, contract, construction, approval, ledger
 - Google Play short description: Numbered change orders and the revised contract sum, on your phone.
 

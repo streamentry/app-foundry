@@ -4,7 +4,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const SITE = 'https://tiniapps.runlumi.app';
+const SITE = 'https://runlumi.app/apps';
 const REVIEW_EMAIL = 'hi@cjs.vn';
 
 /**

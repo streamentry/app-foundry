@@ -11,8 +11,8 @@
 - Bundle / package ID: `app.runlumi.tiniapps.taillog` (availability not checked)
 - Category: Productivity (candidate; alternative Utilities)
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content)
-- Privacy policy: <https://tiniapps.runlumi.app/taillog/privacy/>
-- Support: <https://tiniapps.runlumi.app/taillog/support/>
+- Privacy policy: <https://runlumi.app/apps/taillog/privacy/>
+- Support: <https://runlumi.app/apps/taillog/support/>
 - Price: free, no in-app purchases. A human may consider a subscription later, after store analytics.
 - Keyword hypotheses (unverified volume): aircraft maintenance tracker, tach hours, hobbs, logbook, annual
   inspection reminder
