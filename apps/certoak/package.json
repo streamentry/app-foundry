@@ -48,7 +48,8 @@
         "expo-sqlite",
         "expo-status-bar",
         "react-native",
-        "react-native-screens"
+        "react-native-screens",
+        "expo-notifications"
       ]
     }
   }
