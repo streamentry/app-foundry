@@ -1,13 +1,15 @@
 import { useState } from 'react';
-import { Alert, Linking, Pressable, ScrollView, Share, Text, TextInput, View } from 'react-native';
+import { AccessibilityInfo, Alert, Linking, Platform, Pressable, ScrollView, Share, Text, TextInput, View } from 'react-native';
 import Constants from 'expo-constants';
 import { Icon, type IconName } from '@foundry/icons';
+import { deletedMessage } from '../src/announce';
 import { amountText, CURRENCIES, currencyOf, parseAmount, toCsv } from '../src/domain';
 import { hapticSelection } from '../src/haptics';
 import { LINKS } from '../src/links';
 import { clearAll, updateSettings, useStore } from '../src/store';
 import { useTone, type Tone } from '../src/theme';
 import { Chip, COLUMN, Section } from '../src/ui';
+import { UndoBar } from '../src/UndoBar';
 
 function Row({ t, icon, label, onPress, tone }: { t: Tone; icon: IconName; label: string; onPress: () => void; tone?: string }) {
   return (
@@ -41,14 +43,19 @@ export default function SettingsScreen() {
   };
   const share = () => { void Share.share({ message: toCsv(expenses, cur) }); };
   const confirmClear = () => {
-    Alert.alert('Delete all expenses?', `${expenses.length} ${expenses.length === 1 ? 'expense is' : 'expenses are'} deleted. This cannot be undone.`, [
+    Alert.alert('Delete all expenses?', `${expenses.length} ${expenses.length === 1 ? 'expense is' : 'expenses are'} deleted. You can undo it for 10 seconds.`, [
       { text: 'Cancel', style: 'cancel' },
-      { text: 'Delete all', style: 'destructive', onPress: clearAll },
+      { text: 'Delete all', style: 'destructive', onPress: () => {
+        const n = expenses.length;
+        clearAll();
+        if (Platform.OS === 'ios') AccessibilityInfo.announceForAccessibility(deletedMessage(n));
+      } },
     ]);
   };
 
   return (
-    <ScrollView contentContainerStyle={{ ...COLUMN, padding: 16, gap: 24 }} keyboardShouldPersistTaps="handled">
+    <View style={{ flex: 1 }}>
+    <ScrollView contentContainerStyle={{ ...COLUMN, padding: 16, paddingBottom: 96, gap: 24 }} keyboardShouldPersistTaps="handled">
       <Section t={t} title="Monthly budget">
         <View style={{ ...box, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 8 }}>
           <Text style={{ color: t.muted, fontSize: 20 }}>{cur.symbol}</Text>
@@ -83,5 +90,9 @@ export default function SettingsScreen() {
       </Section>
       <Text style={{ color: t.muted, fontSize: 13, textAlign: 'center' }}>Spendbook {version} · No ads, no account. Expenses stay on this device.</Text>
     </ScrollView>
+    <View pointerEvents="box-none" style={{ position: 'absolute', left: 16, right: 16, bottom: 24 }}>
+      <View style={{ ...COLUMN }}><UndoBar t={t} /></View>
+    </View>
+    </View>
   );
 }

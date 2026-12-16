@@ -1,12 +1,15 @@
-import { useState } from 'react';
-import { Alert, ScrollView, Text, TextInput, View } from 'react-native';
+import { useMemo, useState } from 'react';
+import { AccessibilityInfo, Alert, Platform, ScrollView, Text, TextInput, View } from 'react-native';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { Icon } from '@foundry/icons';
 import { addDays, dayKey, daysBetween } from '../src/dates.ts';
 import { amountText, CATEGORIES, CATEGORY_LABEL, currencyOf, makeExpense, MAX_NOTE, parseAmount, type Category } from '../src/domain';
+import { deletedMessage, savedMessage } from '../src/announce';
 import { CATEGORY_ICON, dayLabel } from '../src/format';
 import { hapticSuccess } from '../src/haptics';
 import { demoOn } from '../src/demo';
+import { recentPicks, type Pick } from '../src/recent';
+import { RecentPicks } from '../src/RecentPicks';
 import { addExpense, getExpenses, removeExpense, updateExpense, useStore } from '../src/store';
 import { display, numeric, useTone } from '../src/theme';
 import { Button, Chip, COLUMN, Section, Stepper } from '../src/ui';
@@ -16,7 +19,7 @@ const newId = () => 'e-' + Date.now().toString(36) + Math.random().toString(36).
 export default function AddExpense() {
   const t = useTone();
   const router = useRouter();
-  const { settings } = useStore();
+  const { expenses, settings } = useStore();
   const cur = currencyOf(settings.currency);
   const { id: editId } = useLocalSearchParams<{ id?: string }>();
   const existing = editId ? getExpenses().find((e) => e.id === editId) : undefined;
@@ -27,6 +30,9 @@ export default function AddExpense() {
   const [note, setNote] = useState(existing?.note ?? (demoOn() ? 'Lunch with Sam' : ''));
   const [error, setError] = useState<string | null>(null);
 
+  const picks = useMemo(() => (editId ? [] : recentPicks(expenses)), [editId, expenses]);
+  const applyPick = (p: Pick) => { setAmount(amountText(p.minor, cur)); setCategory(p.category); setNote(p.note); setError(null); };
+
   const minor = parseAmount(amount, cur);
   const save = () => {
     if (minor === null) { setError(`Enter an amount like ${cur.decimals ? '12.50' : '1200'}.`); return; }
@@ -35,6 +41,7 @@ export default function AddExpense() {
       if (existing) updateExpense(e);
       else if (!addExpense(e)) { setError('Spendbook holds up to 20,000 expenses. Export and delete old ones first.'); return; }
       hapticSuccess();
+      AccessibilityInfo.announceForAccessibility(savedMessage(e, cur, today, Boolean(existing)));
       router.back();
     } catch (err) {
       setError(err instanceof RangeError ? err.message : 'Could not save this expense.');
@@ -42,9 +49,14 @@ export default function AddExpense() {
   };
   const confirmDelete = () => {
     if (!existing) return;
-    Alert.alert('Delete this expense?', 'This cannot be undone.', [
+    Alert.alert('Delete this expense?', 'You can undo it for 10 seconds.', [
       { text: 'Cancel', style: 'cancel' },
-      { text: 'Delete', style: 'destructive', onPress: () => { removeExpense(existing.id); router.back(); } },
+      { text: 'Delete', style: 'destructive', onPress: () => {
+        removeExpense(existing.id);
+        // Android reads the undo bar's live region; iOS needs the announcement.
+        if (Platform.OS === 'ios') AccessibilityInfo.announceForAccessibility(deletedMessage(1));
+        router.back();
+      } },
     ]);
   };
 
@@ -62,6 +74,11 @@ export default function AddExpense() {
           <Icon name="warning" size={18} color={t.warn} />
           <Text style={{ color: t.warn, fontSize: 15, fontWeight: '600', flex: 1 }}>{error}</Text>
         </View>
+      ) : null}
+      {picks.length ? (
+        <Section t={t} title="Recent">
+          <RecentPicks t={t} cur={cur} picks={picks} onPick={applyPick} />
+        </Section>
       ) : null}
       <Button t={t} icon="save" label="Save" onPress={save} disabled={minor === null} />
       <Section t={t} title="Category">
