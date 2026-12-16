@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { FlashList } from '@shopify/flash-list';
@@ -10,11 +10,14 @@ import {
   breakdown, budgetOf, CATEGORY_LABEL, currencyOf, dailyAverage, formatMoney, groupByDay, inMonth, monthLabel, monthOf, shiftMonth, total,
   type Currency, type Expense,
 } from './domain';
+import { compareMonths, type MonthCompare } from './compare';
 import { CATEGORY_ICON, dayLabel } from './format';
 import { hapticSelection } from './haptics';
+import { MonthCompareLine } from './MonthCompare';
 import { load, setDemo, useStore } from './store';
 import { display, numeric, useTone, type Tone } from './theme';
 import { Button, COLUMN, RoundButton } from './ui';
+import { UndoBar } from './UndoBar';
 
 type Row = { k: 'hero' } | { k: 'day'; day: string; minor: number } | { k: 'exp'; e: Expense } | { k: 'empty' };
 
@@ -36,7 +39,7 @@ function MonthBar({ t, month, atNow, onShift }: { t: Tone; month: string; atNow:
   );
 }
 
-function Hero({ t, cur, spent, limit, avg }: { t: Tone; cur: Currency; spent: number; limit: number; avg: number }) {
+function Hero({ t, cur, spent, limit, avg, compare }: { t: Tone; cur: Currency; spent: number; limit: number; avg: number; compare: MonthCompare | null }) {
   const b = budgetOf(spent, limit);
   const over = b.state === 'over';
   const fill = b.state === 'none' ? 0 : Math.min(1, b.used);
@@ -64,26 +67,48 @@ function Hero({ t, cur, spent, limit, avg }: { t: Tone; cur: Currency; spent: nu
           </View>
         </View>
       )}
+      <MonthCompareLine t={t} cur={cur} compare={compare} />
     </View>
   );
 }
 
 function Breakdown({ t, cur, list, month }: { t: Tone; cur: Currency; list: readonly Expense[]; month: string }) {
+  const { fontScale } = useWindowDimensions();
+  const stacked = fontScale >= 1.35;
   const slices = breakdown(list, month);
   if (!slices.length) return null;
   const top = slices[0]?.minor ?? 1;
   return (
     <View style={{ backgroundColor: t.card, borderRadius: 20, borderWidth: 1, borderColor: t.line, padding: 16, gap: 12 }}>
-      {slices.slice(0, 5).map((s) => (
-        <View key={s.category} accessible accessibilityLabel={`${CATEGORY_LABEL[s.category]}, ${formatMoney(s.minor, cur)}, ${Math.round(s.share * 100)} percent`} style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-          <Icon name={CATEGORY_ICON[s.category]} size={18} color={t.accent} />
-          <Text style={{ width: 76, color: t.ink, fontSize: 15 }}>{CATEGORY_LABEL[s.category]}</Text>
-          <View style={{ flex: 1, height: 8, borderRadius: 4, backgroundColor: t.track, overflow: 'hidden' }}>
+      {slices.slice(0, 5).map((s) => {
+        const icon = <Icon name={CATEGORY_ICON[s.category]} size={18} color={t.accent} />;
+        const bar = (
+          <View style={[{ height: 8, borderRadius: 4, backgroundColor: t.track, overflow: 'hidden' }, stacked ? null : { flex: 1 }]}>
             <View style={{ width: `${Math.max(4, Math.round((s.minor / top) * 100))}%`, height: 8, borderRadius: 4, backgroundColor: t.accent }} />
           </View>
-          <Text style={{ minWidth: 70, textAlign: 'right', color: t.ink, fontSize: 15, fontWeight: '600', ...numeric }}>{formatMoney(s.minor, cur)}</Text>
-        </View>
-      ))}
+        );
+        return (
+          <View key={s.category} accessible accessibilityLabel={`${CATEGORY_LABEL[s.category]}, ${formatMoney(s.minor, cur)}, ${Math.round(s.share * 100)} percent`} style={stacked ? { gap: 6 } : { flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+            {stacked ? (
+              <>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                  {icon}
+                  <Text style={{ flex: 1, color: t.ink, fontSize: 15 }}>{CATEGORY_LABEL[s.category]}</Text>
+                  <Text style={{ textAlign: 'right', color: t.ink, fontSize: 15, fontWeight: '600', ...numeric }}>{formatMoney(s.minor, cur)}</Text>
+                </View>
+                {bar}
+              </>
+            ) : (
+              <>
+                {icon}
+                <Text style={{ width: 76, color: t.ink, fontSize: 15 }}>{CATEGORY_LABEL[s.category]}</Text>
+                {bar}
+                <Text style={{ minWidth: 70, textAlign: 'right', color: t.ink, fontSize: 15, fontWeight: '600', ...numeric }}>{formatMoney(s.minor, cur)}</Text>
+              </>
+            )}
+          </View>
+        );
+      })}
     </View>
   );
 }
@@ -123,6 +148,7 @@ export default function HomeScreen() {
 
   const atNow = month >= monthOf(today);
   const spent = useMemo(() => total(inMonth(expenses, month)), [expenses, month]);
+  const compare = useMemo(() => compareMonths(expenses, month, today), [expenses, month, today]);
   const rows = useMemo<Row[]>(() => {
     const groups = groupByDay(expenses, month);
     const out: Row[] = [{ k: 'hero' }];
@@ -151,7 +177,7 @@ export default function HomeScreen() {
               return (
                 <View style={{ gap: 12, paddingBottom: 8 }}>
                   <MonthBar t={t} month={month} atNow={atNow} onShift={shift} />
-                  <Hero t={t} cur={cur} spent={spent} limit={settings.budget} avg={dailyAverage(spent, month, today)} />
+                  <Hero t={t} cur={cur} spent={spent} limit={settings.budget} avg={dailyAverage(spent, month, today)} compare={compare} />
                   <Breakdown t={t} cur={cur} list={expenses} month={month} />
                 </View>
               );
@@ -178,7 +204,8 @@ export default function HomeScreen() {
         />
       )}
       <View pointerEvents="box-none" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, alignItems: 'center', paddingBottom: 24 }}>
-        <SafeAreaView edges={['bottom']} style={{ alignItems: 'center' }}>
+        <SafeAreaView edges={['bottom']} style={{ alignItems: 'center', alignSelf: 'stretch', gap: 12, paddingHorizontal: 16 }}>
+          <View style={{ ...COLUMN }}><UndoBar t={t} /></View>
           <Button t={t} icon="add" label="Add expense" onPress={add} />
         </SafeAreaView>
       </View>

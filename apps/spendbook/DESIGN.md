@@ -24,9 +24,11 @@ a fintech dashboard. Competitors lead with bank links, ads, subscriptions and up
 
 ## Information architecture and primary interaction
 
-Home: title and Settings icon, a month switcher, a hero card (spent, budget bar with status), a category breakdown
-(top five bars), then expenses grouped by day, with a floating Add expense button. Add: a large amount field,
-category chips, a day stepper, an optional note, Save (and Delete when editing). Settings: monthly budget,
+Home: title and Settings icon, a month switcher, a hero card (spent, budget bar with status, one muted line comparing
+with last month through the same day), a category breakdown (top five bars), then expenses grouped by day, with a
+floating Add expense button. Add: a large amount field, a Recent row (up to four one-tap repeats of recent
+category/note/amount combinations, new expenses only; a pick fills the form, nothing saves until Save), category chips,
+a day stepper, an optional note, Save (and Delete when editing). Settings: monthly budget,
 currency, export CSV, delete all, About. Interaction: tap Add, type, pick, Save.
 
 ## Composition, typography, colour, shape
@@ -53,6 +55,14 @@ nothing to reduce.
 - Budget: none shows the daily average; under 85% "left"; 85% to 100% "left" with a clock symbol; over shows "Over by" with a warning symbol and red.
 - Bad amount: Save is disabled and a message shows the expected shape. Too many decimals is rejected, never rounded.
 - Currency locked once any expense exists (an alert explains); export, delete all, then switch.
+- Undo: deleting one expense or all of them shows an ink bar (delete symbol, "Expense deleted" / "N expenses deleted",
+  Undo) above the Add button or at the foot of Settings for 10 s. Undo is in memory only and is dropped when the
+  currency changes, so restored amounts never change meaning. Alerts say "You can undo it for 10 seconds".
+- Month comparison: hidden when last month has no expenses; chevron up/down or ok symbol plus "more than" / "less
+  than" / "Same as" in muted ink, never warning red (it is information, not judgement).
+- Large text: at font scale ≥ 1.35 breakdown rows stack (name and amount, bar below) with no fixed widths.
+- Screen readers: after Save, "Saved: Food, Lunch, $12.50, today" (or "Updated: …") is announced; after a delete,
+  iOS announces "Expense deleted" and Android reads the undo bar's live region.
 - Saved data unreadable: ignored, defaults load, the stored value is not overwritten until the user saves something.
 
 ## Platform differences

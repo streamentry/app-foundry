@@ -1,4 +1,4 @@
-# QA checklist — Gridwell (Sudoku Offline)
+# QA checklist — Spendbook (Expense Tracker)
 
 Copy this file to the app root as `QA-checklist.md` when starting an app, including research prototypes. Add cases for the app's risks and features before implementation. Keep the rubric IDs and numbered master checks when updating the copy. Put new checks under their rubric with unused IDs such as `DATA-90`.
 
@@ -141,4 +141,8 @@ Record one row per observed result or link to a report that lists the check IDs 
 
 | Check ID | Scenario and device | Expected outcome | Observed outcome | Evidence |
 | -------- | ------------------- | ---------------- | ---------------- | -------- |
-|          |                     |                  |                  |          |
+| UX-90 | Recent repeats on New expense (2026-12-16 run) | Up to four distinct recent category/note/amount picks, newest first; tap fills the form only | Unit tests pass (`tests/recent.test.mjs`); not yet seen on a device | not run on device |
+| UX-91 | Month comparison in the hero | Current month compared through today's day; past months whole; hidden with no previous data | Unit tests pass (`tests/compare.test.mjs`) | not run on device |
+| DATA-90 | Undo a delete (one or all) for 10 s | Restores at original positions, keeps later edits, no duplicate ids, dropped on currency change | Unit tests pass (`tests/undo.test.mjs`); currency guard reviewed in `src/store.ts`, not unit-tested (needs expo-sqlite) | not run on device |
+| A11Y-90 | Spoken save/delete and large-text breakdown | "Saved: Food, $12.50, today" announced; rows stack at font scale ≥ 1.35 | Message unit tests pass (`tests/announce.test.mjs`); VoiceOver/TalkBack and large text not run | not run on device |
+| STORE-90 | Seven translated App Store listings | Each within limits and states the app is in English | `store.config.js` loads; lengths checked by `scripts/apple-store-metadata.cjs`; native-speaker review not run | not run |

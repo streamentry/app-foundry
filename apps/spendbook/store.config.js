@@ -1,12 +1,16 @@
 /* eslint-disable @typescript-eslint/no-require-imports -- EAS Metadata loads this file with require() (CommonJS). */
 // App Store listing for EAS Metadata (`eas metadata:push`). Review contact name and phone come from env vars.
 const { appleMetadata } = require('../../scripts/apple-store-metadata.cjs');
+const locales = require('./store-locales.cjs');
 
 module.exports = appleMetadata({
   dir: __dirname,
   slug: 'spendbook',
   name: 'Spendbook',
   free: true,
+  locales,
+  releaseNotes:
+    '• Repeat a recent expense with one tap on New expense\n• See this month against last month, through the same day\n• Undo deleting an expense, or all expenses, for 10 seconds\n• The category breakdown reflows for large text, and VoiceOver confirms each save',
   title: 'Expense Tracker: Spendbook',
   subtitle: 'Budget log that works offline',
   categories: ['FINANCE', 'PRODUCTIVITY'],
@@ -20,5 +24,5 @@ module.exports = appleMetadata({
     'None. There is no account, login, server, analytics, advertising, bank connection or payment processor, and the app makes no network requests or notifications. Export CSV sends text through the system share sheet only when the user taps it. The Privacy and Support links in Settings open in Safari.',
   regulated: 'not applicable. Spendbook is a record-keeping tool. It gives no financial, tax, investment or legal advice and does not move or hold money.',
   description:
-    "Spendbook is a simple, private expense tracker.\n\nTap Add expense, type the amount, pick a category and save. The home screen shows how much you have spent this month, how it splits across categories, and every expense by day. Set a monthly budget and see at a glance how much is left.\n\n• Add an expense in a few taps: amount, category, date, optional note\n• This month's total, a category breakdown and a daily average\n• An optional monthly budget with a clear status: left, close or over\n• Go back through earlier months\n• Nine currencies, with amounts kept as exact whole cents\n• Export everything as CSV, to share or open in a spreadsheet\n• Edit or delete any expense\n• Light and dark appearance, large tap targets and VoiceOver labels\n• No ads, no account, no bank login, no tracking and no internet needed\n\nYour expenses stay on your phone. Spendbook is a record-keeping tool, not financial advice. It is free.",
+    "Spendbook is a simple, private expense tracker.\n\nTap Add expense, type the amount, pick a category and save. The home screen shows how much you have spent this month, how it splits across categories, and every expense by day. Set a monthly budget and see at a glance how much is left.\n\n• Add an expense in a few taps: amount, category, date, optional note\n• Repeat a recent expense with one tap\n• This month's total, a category breakdown and a daily average\n• This month against last month, through the same day\n• An optional monthly budget with a clear status: left, close or over\n• Go back through earlier months\n• Nine currencies, with amounts kept as exact whole cents\n• Export everything as CSV, to share or open in a spreadsheet\n• Edit or delete any expense, and undo a delete for 10 seconds\n• Light and dark appearance, large tap targets and VoiceOver labels\n• No ads, no account, no bank login, no tracking and no internet needed\n\nYour expenses stay on your phone. Spendbook is a record-keeping tool, not financial advice. The app is in English. It is free.",
 });
