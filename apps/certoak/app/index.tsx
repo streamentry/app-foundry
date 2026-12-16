@@ -3,14 +3,15 @@ import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { Icon, type IconName } from '@foundry/icons';
 import { canAddAsset } from '@foundry/pro-access';
 import { PRO_PLAN, usePro, useRecords } from '../src/state/AppState';
+import { counterSpoken } from '../src/domain/dashboard';
 import { CertPanel } from '../src/ui/CertPanel';
 import { Banner, Body, Button, EmptyState, IconButton, PanelHeader, Screen, SectionLabel } from '../src/ui/components';
 import { fonts, space, tabular, useOakTheme } from '../src/ui/theme';
 
-function Counter({ value, label, color, icon }: { value: number; label: string; color: string; icon: IconName }) {
+function Counter({ value, label, spoken, color, icon }: { value: number; label: string; spoken: string; color: string; icon: IconName }) {
   const { p } = useOakTheme();
   return (
-    <View style={styles.counter} accessible accessibilityLabel={`${value} ${label}`}>
+    <View style={styles.counter} accessible accessibilityLabel={spoken}>
       <Icon name={icon} size={20} color={color} weight="semibold" />
       <Text style={[styles.counterValue, tabular, { color }]}>{String(value).padStart(2, '0')}</Text>
       <Text style={[styles.counterLabel, { color: p.muted }]}>{label.toUpperCase()}</Text>
@@ -51,9 +52,9 @@ export default function Dashboard() {
 
       {summaries.length > 0 ? (
         <View style={[styles.counters, { borderColor: p.rule, backgroundColor: p.panel }]}>
-          <Counter icon="certificate" value={summaries.length} label="tracked" color={p.ink} />
-          <Counter icon="soon" value={needsAttention} label="behind or short" color={needsAttention ? p.behind : p.muted} />
-          <Counter icon="calendar" value={endingSoon} label="end ≤ 90 days" color={endingSoon ? p.signal : p.muted} />
+          <Counter icon="certificate" value={summaries.length} label="tracked" spoken={counterSpoken('tracked', summaries.length)} color={p.ink} />
+          <Counter icon="soon" value={needsAttention} label="behind or short" spoken={counterSpoken('attention', needsAttention)} color={needsAttention ? p.behind : p.muted} />
+          <Counter icon="calendar" value={endingSoon} label="within 90 days" spoken={counterSpoken('endingSoon', endingSoon)} color={endingSoon ? p.signal : p.muted} />
         </View>
       ) : null}
 

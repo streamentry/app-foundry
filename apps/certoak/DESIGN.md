@@ -147,6 +147,19 @@ Built in this branch and covered by unit tests for the pure logic; not yet check
 - An evidence-gaps row under the ledger total: the count of counted entries with no evidence reference, shown in the
   neutral muted colour with a warning symbol and the words, never colour alone.
 
+## Added in run 20261216-2012
+
+- Entry form credit stepper: 48pt −/+ keys move credits by 0.25 (clamped to 0.25 … 9,999.75); preset chips 0.5, 1, 2,
+  4 and 8 in the squared cycle-chip style, selected chip inverted (ink fill). The text field stays for any other value.
+- Recent activities: on a new, empty entry (no Log-again draft) up to four chips under Activity offer the newest
+  distinct activities for this certification. A tap fills title, provider and category only, never credits,
+  evidence, note or status.
+- Restore confirmation names the backup date and its counts, the counts on the device now, and warns when the backup
+  holds fewer credit entries. Cancel stays first.
+- Dashboard counters speak full sentences ("1 cycle ending within 90 days"); the visible label is "within 90 days".
+- App Store listing translated into de-DE, fr-FR, es-ES, pt-BR, it, nl-NL and ja with translated subscription terms.
+  The app UI stays English and each listing says so.
+
 ## Performance budgets (targets, not yet measured)
 
 Devices (assumed): iPhone SE (3rd gen) on iOS 26 and Pixel 6a on Android 16. Dataset: normal is 3 certifications

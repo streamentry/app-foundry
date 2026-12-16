@@ -67,7 +67,7 @@
     "subscription:verify": "node --test scripts/tests/subscription-cohort.test.mjs scripts/tests/aso-cohort.test.mjs",
     "store:check": "node scripts/check-store-apps.mjs",
     "release:check": "node scripts/check-release.mjs",
-    "release:test": "node --test scripts/tests/check-release.test.mjs",
+    "release:test": "node --test scripts/tests/check-release.test.mjs scripts/tests/apple-store-metadata.test.mjs",
     "ui:copy": "node --test scripts/tests/check-ui-copy.test.mjs && node scripts/check-ui-copy.mjs",
     "acrefolio:ios": "npm run ios -w @foundry/acrefolio",
     "acrefolio:android": "npm run android -w @foundry/acrefolio",
