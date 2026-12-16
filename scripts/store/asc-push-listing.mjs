@@ -1,0 +1,266 @@
+#!/usr/bin/env node
+// Push an app's App Store listing straight to the App Store Connect API, without an EAS project.
+// Use it when `eas metadata:push` cannot run, for example when the Expo account has no free project slot.
+//
+// Usage: node scripts/store/asc-push-listing.mjs [--push] <app-id>
+//   Without --push it is a dry run: it reads App Store Connect and prints what it would change.
+//
+// Reads the same source as push-listings.sh: apps/<id>/store.config.js (apple.*) and
+// apps/<id>/store/screenshots/<displayType>/*.png. Sets, for en-US: name, subtitle, privacy URL, description,
+// keywords, promotional text, marketing and support URLs, categories, copyright, release type, the App Review
+// details and the screenshots (each set is replaced). The ASC key and the review contact come from the
+// environment (ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_PATH, ASC_REVIEW_*), never the repo. See docs/PUBLISH-IOS.md.
+import { createHash, createPrivateKey, sign } from 'node:crypto';
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const API = 'https://api.appstoreconnect.apple.com';
+const LOCALE = 'en-US';
+const b64url = (buf) => Buffer.from(buf).toString('base64url');
+
+function token() {
+  for (const v of ['ASC_KEY_ID', 'ASC_ISSUER_ID', 'ASC_KEY_PATH']) {
+    if (!process.env[v]) throw new Error(`${v} is not set`);
+  }
+  const now = Math.floor(Date.now() / 1000);
+  const head = b64url(JSON.stringify({ alg: 'ES256', kid: process.env.ASC_KEY_ID, typ: 'JWT' }));
+  const body = b64url(
+    JSON.stringify({
+      iss: process.env.ASC_ISSUER_ID,
+      iat: now,
+      exp: now + 1100,
+      aud: 'appstoreconnect-v1',
+    }),
+  );
+  const key = createPrivateKey(readFileSync(process.env.ASC_KEY_PATH, 'utf8'));
+  const sig = sign('sha256', Buffer.from(`${head}.${body}`), { key, dsaEncoding: 'ieee-p1363' });
+  return `${head}.${body}.${b64url(sig)}`;
+}
+
+let cachedToken = '';
+async function asc(method, path, body) {
+  cachedToken ||= token();
+  const res = await fetch(API + path, {
+    method,
+    headers: { Authorization: `Bearer ${cachedToken}`, 'Content-Type': 'application/json' },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const text = await res.text();
+  if (!res.ok) throw new Error(`${method} ${path} -> ${res.status}: ${text.slice(0, 600)}`);
+  return text ? JSON.parse(text) : {};
+}
+
+const patch = (type, id, attributes, relationships) =>
+  asc('PATCH', `/v1/${type}/${id}`, {
+    data: { type, id, attributes, ...(relationships && { relationships }) },
+  });
+
+function loadListing(app) {
+  const dir = join(ROOT, 'apps', app);
+  const req = createRequire(join(dir, 'package.json'));
+  const raw = req(join(dir, 'store.config.js'));
+  const apple = (typeof raw === 'function' ? raw() : raw).apple;
+  const info = apple.info[LOCALE];
+  const ascAppId = JSON.parse(readFileSync(join(dir, 'eas.json'), 'utf8')).submit.production.ios
+    .ascAppId;
+  const shotsDir = join(dir, 'store', 'screenshots');
+  const shots = existsSync(shotsDir)
+    ? readdirSync(shotsDir)
+        .sort()
+        .map((type) => ({
+          type,
+          files: readdirSync(join(shotsDir, type))
+            .filter((f) => f.endsWith('.png'))
+            .sort()
+            .map((f) => join(shotsDir, type, f)),
+        }))
+    : [];
+  return { dir, ascAppId: String(ascAppId), apple, info, shots };
+}
+
+async function openVersion(ascAppId) {
+  const vers = (
+    await asc('GET', `/v1/apps/${ascAppId}/appStoreVersions?filter[platform]=IOS&limit=10`)
+  ).data;
+  const ver = vers.find((v) => v.attributes.appStoreState === 'PREPARE_FOR_SUBMISSION');
+  if (!ver)
+    throw new Error(
+      `no PREPARE_FOR_SUBMISSION version (${vers.map((v) => v.attributes.appStoreState)})`,
+    );
+  return ver;
+}
+
+async function editableAppInfo(ascAppId) {
+  const infos = (await asc('GET', `/v1/apps/${ascAppId}/appInfos`)).data;
+  return (
+    infos.find((i) => !['READY_FOR_DISTRIBUTION', 'READY_FOR_SALE'].includes(i.attributes.state)) ??
+    infos[0]
+  );
+}
+
+async function localization(listPath, createType, parentRel, parentType, parentId) {
+  const found = (await asc('GET', listPath)).data.find((l) => l.attributes.locale === LOCALE);
+  if (found) return found.id;
+  const made = await asc('POST', `/v1/${createType}`, {
+    data: {
+      type: createType,
+      attributes: { locale: LOCALE },
+      relationships: { [parentRel]: { data: { type: parentType, id: parentId } } },
+    },
+  });
+  return made.data.id;
+}
+
+async function pushInfo(info, appInfo, l) {
+  const locId = await localization(
+    `/v1/appInfos/${appInfo.id}/appInfoLocalizations`,
+    'appInfoLocalizations',
+    'appInfo',
+    'appInfos',
+    appInfo.id,
+  );
+  await patch('appInfoLocalizations', locId, {
+    name: l.info.title,
+    subtitle: l.info.subtitle,
+    privacyPolicyUrl: l.info.privacyPolicyUrl,
+  });
+  const [primary, secondary] = l.apple.categories ?? [];
+  const cat = (id) => (id ? { data: { type: 'appCategories', id } } : { data: null });
+  await patch('appInfos', appInfo.id, undefined, {
+    primaryCategory: cat(primary),
+    secondaryCategory: cat(secondary),
+  });
+}
+
+async function pushVersion(ver, l) {
+  const rel = l.apple.release ?? {};
+  await patch('appStoreVersions', ver.id, {
+    copyright: l.apple.copyright,
+    releaseType: rel.automaticRelease === false ? 'MANUAL' : 'AFTER_APPROVAL',
+  });
+  const locId = await localization(
+    `/v1/appStoreVersions/${ver.id}/appStoreVersionLocalizations`,
+    'appStoreVersionLocalizations',
+    'appStoreVersion',
+    'appStoreVersions',
+    ver.id,
+  );
+  await patch('appStoreVersionLocalizations', locId, {
+    description: l.info.description,
+    keywords: l.info.keywords.join(','),
+    promotionalText: l.info.promoText,
+    marketingUrl: l.info.marketingUrl,
+    supportUrl: l.info.supportUrl,
+  });
+  return locId;
+}
+
+async function pushReview(ver, review) {
+  const attributes = {
+    contactFirstName: review.firstName,
+    contactLastName: review.lastName,
+    contactPhone: review.phone,
+    contactEmail: review.email,
+    demoAccountRequired: Boolean(review.demoRequired),
+    notes: review.notes,
+  };
+  let existing = null;
+  try {
+    existing = (await asc('GET', `/v1/appStoreVersions/${ver.id}/appStoreReviewDetail`)).data;
+  } catch {
+    existing = null;
+  }
+  if (existing) return patch('appStoreReviewDetails', existing.id, attributes);
+  return asc('POST', '/v1/appStoreReviewDetails', {
+    data: {
+      type: 'appStoreReviewDetails',
+      attributes,
+      relationships: { appStoreVersion: { data: { type: 'appStoreVersions', id: ver.id } } },
+    },
+  });
+}
+
+async function uploadShot(setId, file) {
+  const bytes = readFileSync(file);
+  const name = file.split('/').pop();
+  const made = await asc('POST', '/v1/appScreenshots', {
+    data: {
+      type: 'appScreenshots',
+      attributes: { fileName: name, fileSize: bytes.length },
+      relationships: { appScreenshotSet: { data: { type: 'appScreenshotSets', id: setId } } },
+    },
+  });
+  for (const op of made.data.attributes.uploadOperations) {
+    const headers = Object.fromEntries(op.requestHeaders.map((h) => [h.name, h.value]));
+    const res = await fetch(op.url, {
+      method: op.method,
+      headers,
+      body: bytes.subarray(op.offset, op.offset + op.length),
+    });
+    if (!res.ok) throw new Error(`upload ${name} -> ${res.status}`);
+  }
+  const md5 = createHash('md5').update(bytes).digest('hex');
+  await patch('appScreenshots', made.data.id, { uploaded: true, sourceFileChecksum: md5 });
+}
+
+async function pushShots(locId, shots) {
+  const sets = (await asc('GET', `/v1/appStoreVersionLocalizations/${locId}/appScreenshotSets`))
+    .data;
+  for (const { type, files } of shots) {
+    let set = sets.find((s) => s.attributes.screenshotDisplayType === type);
+    if (set) {
+      const old = (await asc('GET', `/v1/appScreenshotSets/${set.id}/appScreenshots`)).data;
+      for (const s of old) await asc('DELETE', `/v1/appScreenshots/${s.id}`);
+    } else {
+      set = (
+        await asc('POST', '/v1/appScreenshotSets', {
+          data: {
+            type: 'appScreenshotSets',
+            attributes: { screenshotDisplayType: type },
+            relationships: {
+              appStoreVersionLocalization: {
+                data: { type: 'appStoreVersionLocalizations', id: locId },
+              },
+            },
+          },
+        })
+      ).data;
+    }
+    for (const f of files) await uploadShot(set.id, f);
+    console.log(`  ${type}: ${files.length} screenshots`);
+  }
+}
+
+async function main(argv) {
+  const push = argv.includes('--push');
+  const [app] = argv.filter((a) => !a.startsWith('--'));
+  if (!app) throw new Error('usage: asc-push-listing.mjs [--push] <app-id>');
+  const l = loadListing(app);
+  const ver = await openVersion(l.ascAppId);
+  const appInfo = await editableAppInfo(l.ascAppId);
+  const shotCount = l.shots.map((s) => `${s.type}×${s.files.length}`).join(', ');
+  const what = `"${l.info.title}" on ${ver.attributes.versionString}, categories ${l.apple.categories}, review details, ${shotCount}`;
+  if (!push) {
+    console.log(`${app}: DRY RUN would set ${what}`);
+    return;
+  }
+  for (const s of l.shots) {
+    for (const f of s.files) if (!statSync(f).size) throw new Error(`empty screenshot ${f}`);
+  }
+  await pushInfo(l.info, appInfo, l);
+  console.log(`${app}: name, subtitle, privacy URL, categories set`);
+  const locId = await pushVersion(ver, l);
+  console.log(`${app}: description, keywords, promo text, URLs, copyright, release type set`);
+  await pushReview(ver, l.apple.review);
+  console.log(`${app}: App Review details set`);
+  await pushShots(locId, l.shots);
+  console.log(`${app}: listing pushed`);
+}
+
+main(process.argv.slice(2)).catch((err) => {
+  console.error(`FAIL ${err.message}`);
+  process.exit(1);
+});
