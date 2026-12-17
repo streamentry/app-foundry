@@ -58,6 +58,8 @@ domain. `app/` holds the expo-router screens.
 
 ## Run and test
 
+Screenshots: build with `EXPO_PUBLIC_DEMO_SEED=1`; launch with `-LabtrendDemo on`, optionally `-LabtrendDemoTest hba1c|ldl|egfr|vitd` and `-LabtrendDemoRoute medications|summary`. Never active in store builds.
+
 ```sh
 npm run ios -w @foundry/labtrend
 npm test -w @foundry/labtrend
