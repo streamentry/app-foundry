@@ -1,6 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { AppState as RNAppState } from 'react-native';
 import { listQuotes, listTombstones, loadSettings } from '../data/repository';
+import { demoOn } from '../demo';
+import { demoRecords } from '../demoData.ts';
 import { DEFAULT_SETTINGS, dateKey, deviceDecimalSeparator, type DecimalSep, type Quote, type Settings, type Tombstone } from '../domain/index.ts';
 
 interface Records {
@@ -26,6 +28,16 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const [today, setToday] = useState(() => dateKey(new Date()));
 
   const refresh = useCallback(async () => {
+    if (demoOn()) {
+      const demo = demoRecords(dateKey(new Date()));
+      setQuotes(demo.quotes);
+      setTombstones(demo.tombstones);
+      setSettings(demo.settings);
+      setError(null);
+      setLoading(false);
+      setToday(dateKey(new Date()));
+      return;
+    }
     try {
       const [q, t, s] = await Promise.all([listQuotes(), listTombstones(), loadSettings()]);
       setQuotes(q);

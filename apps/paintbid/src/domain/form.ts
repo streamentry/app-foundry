@@ -6,7 +6,7 @@ import {
 } from './money.ts';
 import { formatMinutes, parseCount, parseDimension, parseHundredths, parseMinutes } from './numbers.ts';
 import {
-  MAX_AREA_H, type Opening, type Paint, type Quote, type Rates, type Room, type Settings, type SurfaceSettings, type UnitSystem,
+  MAX_AREA_H, SURFACES, type Opening, type Paint, type Quote, type Rates, type Room, type Settings, type SurfaceSettings, type UnitSystem,
 } from './types.ts';
 import { makeOpening, makePaint, makeRates, makeRoom } from './validate.ts';
 
@@ -49,6 +49,21 @@ export function roomToFields(room: Room, sep: DecimalSep): RoomFields {
     openings: room.openings.map((o) => ({ key: o.id, label: o.label, count: String(o.count), area: num(o.areaHundredths) })),
     labor: room.laborMinutes ? formatMinutes(room.laborMinutes) : '',
   };
+}
+
+/** True when any field differs from the starting fields (opening order and content included). */
+export function roomFieldsChanged(initial: RoomFields, current: RoomFields): boolean {
+  const same = (a: string, b: string): boolean => a.trim() === b.trim();
+  const surfacesChanged = SURFACES.some((s) => initial.surfaces[s].on !== current.surfaces[s].on
+    || initial.surfaces[s].coats !== current.surfaces[s].coats);
+  const openingsChanged = initial.openings.length !== current.openings.length || initial.openings.some((o, i) => {
+    const c = current.openings[i];
+    return !c || !same(o.label, c.label) || !same(o.count, c.count) || !same(o.area, c.area);
+  });
+  return !same(initial.name, current.name) || !same(initial.length, current.length) || !same(initial.width, current.width)
+    || !same(initial.height, current.height) || initial.usePerimeter !== current.usePerimeter || !same(initial.trimLength, current.trimLength)
+    || !same(initial.doors, current.doors) || !same(initial.windows, current.windows) || !same(initial.labor, current.labor)
+    || surfacesChanged || openingsChanged;
 }
 
 const blankOpening = (o: OpeningFields): boolean => !o.label.trim() && !o.count.trim() && !o.area.trim();

@@ -39,6 +39,10 @@ Record only what was actually run. Screenshots go in `qa/`. All steps on iOS and
 - [ ] Labor mode: Price by labor hours, hourly 55, room labor 1:30 gives 82.50.
 - [ ] Paint: coverage 350, container 38.50, markup 10: three containers and a 127.05 materials line. Clear the coverage: the line disappears.
 - [ ] A discount larger than the subtotal: the total never goes below zero and Send quote refuses.
+- [ ] Room checks: add openings totalling the gross wall area (12 x 10 x 8 ft, one opening of 352): a warning symbol and "Openings cover all the wall area. Walls price at zero." appear under the live area while typing, before a name is entered. Switch every surface off in area mode: "No surfaces are on. This room prices at zero." Neither blocks Save room; neither shows in labor mode for the surfaces check.
+- [ ] Copy room: open a saved Bedroom in a draft and tap Copy room. The quote shows "Bedroom 2" right after it with the same area and price; copy again from Bedroom: "Bedroom 3". With unsaved edits, Copy room first asks "Copy saved room?". At 40 rooms it shows the room limit and copies nothing.
+- [ ] Unsaved changes: type a length, then swipe the room sheet down or tap back: "Discard changes?" with Cancel and Discard. Cancel keeps the typed values; Discard closes. Opening a room and leaving without changes closes with no question. Save room and Delete room close with no question.
+- [ ] VoiceOver: after Save room or Copy room, VoiceOver says "<room> saved. <area> paintable. Quote total <total>."
 
 ### Status machine
 

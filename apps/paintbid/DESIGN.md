@@ -37,6 +37,12 @@ acceptance as an honest record.
    - Openings (doors, windows) are lines with a count and an area per opening the user types; their total is deducted
      from wall area, floored at zero, shown as a deduction.
    - Trim is a linear length (user types it, or "use room perimeter"). Doors are a count.
+   - Room checks (advisory, never block Save): a warning symbol in the `sent` ink plus one sentence under the live area
+     when openings cover the whole wall, or when no surface is on in area mode.
+   - Copy room (quiet button on a saved draft room): saves a copy of the saved room right after it, named "Bedroom 2",
+     "Bedroom 3", and so on. Unsaved edits are never copied; the painter is asked first.
+   - Leaving the room sheet with unsaved changes asks "Discard changes?"; leaving unchanged, saving or deleting does not.
+   - After a save or copy, screen readers hear the room, its paintable area and the new quote total.
 4. Rates: per surface kind the user sets a price per unit² per coat (walls, ceiling), per linear unit (trim), per door
    (each). Stored as integer cents. Optional labor-hours mode: minutes × hourly rate instead. No default rates.
 5. Paint needed: each room's coat-area ÷ the painter's coverage (unit² per container, typed once per product) rounded
@@ -99,7 +105,9 @@ _composition_ (room cards from measurements vs price-book chips), _interaction_ 
 chips), _imagery_ (room pictogram vs domain symbol). vs BidWalk: area-driven painting vs allowance-driven remodel.
 
 **Date, owner and design-review evidence:** 2026-12-06, App Foundry agent draft. 2026-12-16: home search/filter
-added with a pure `filterQuotes` domain test; screenshot and five-user review still pending.
+added with a pure `filterQuotes` domain test; screenshot and five-user review still pending. 2026-12-18: room checks,
+Copy room, unsaved-changes guard and spoken save confirmation (pure tests for each); store screenshots from a demo-seed
+simulator build.
 
 ## Performance budgets
 
