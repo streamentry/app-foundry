@@ -1,4 +1,8 @@
-/** Calendar dates as `YYYY-MM-DD` keys. Pure helpers, no device or locale dependencies. */
+/**
+ * Calendar dates as `YYYY-MM-DD` keys. Pure helpers for storage and arithmetic, with no device or locale dependencies.
+ * The display helpers `dateLabel` and `monthLabel` are the only exceptions: they accept a locale for formatting
+ * and must be used for text shown to people, never for stored or exported values.
+ */
 
 export type DateKey = string;
 
@@ -86,6 +90,29 @@ export function shiftMonth(month: string, delta: number): string {
   const [y, m] = month.split('-').map(Number) as [number, number];
   const index = y * 12 + (m - 1) + delta;
   return `${String(Math.floor(index / 12)).padStart(4, '0')}-${String((index % 12) + 1).padStart(2, '0')}`;
+}
+
+/** "Dec 5, 2026" in the given locale (device locale when undefined). Formats in UTC so a date never shifts by timezone. Returns the key unchanged if it is not a valid date or Intl fails. */
+export function dateLabel(key: string, locale?: string): string {
+  try {
+    const [y, m, d] = parts(assertDateKey(key));
+    return new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, d)));
+  } catch {
+    return key;
+  }
+}
+
+/** "December 2026" for `2026-12`. Same fallbacks. */
+export function monthLabel(month: string, locale?: string): string {
+  try {
+    assertMonthKey(month);
+    const [y, m] = month.split('-').map(Number) as [number, number];
+    const first = new Date(0);
+    first.setUTCFullYear(y, m - 1, 1);
+    return new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'long', timeZone: 'UTC' }).format(first);
+  } catch {
+    return month;
+  }
 }
 
 export function newId(prefix: string, now = Date.now(), random = Math.random): string {

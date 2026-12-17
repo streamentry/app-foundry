@@ -40,6 +40,8 @@ been run on a device yet.
 - [ ] Set an appeal-by date 7 days away: the chip reads "Soon: 7 days left" with the soon symbol; 8 days reads "8 days left";
       yesterday reads "Passed: 1 day past". The page says "You set this".
 - [ ] Mark sent, Record outcome (Overturned, Partly, Upheld), Close bill. Closed is read-only.
+- [ ] Start appeal, Mark sent and Close bill each ask once in a native dialog; Cancel changes nothing. Plan to pay and
+      Ask why move at once without a dialog.
 - [ ] Void asks for a reason and a confirmation; a void bill shows its reason and takes notes only.
 - [ ] Paid, closed and void bills show no edit icons; Add note still works and appears on top of the history.
 - [ ] The current dot slides along the track in about 180 ms with a success haptic; with Reduce Motion it jumps; the haptic stays.
@@ -49,6 +51,10 @@ been run on a device yet.
 - [ ] The strip shows counts per station; tapping a station lists its bills. The first station with open bills is selected at launch.
 - [ ] Bills sort by nearest user-set date, then oldest received; the one-line "Appeal by" or "Due" on Home opens that bill.
 - [ ] At the largest text size the strip becomes a vertical labelled list and nothing truncates.
+- [ ] A bill with a statement shows a difference chip on its row: "$150.50 more" (warning), "$89.50 less" (info) or
+      "Matches" (tick); none on bills without a statement or on void bills. Rows do not truncate at the largest text size.
+- [ ] Dates read in the device's format ("Dec 5, 2026" in US English, "5 Dec 2026" in UK English) on rows, the bill,
+      history, checklist, tasks and expenses; the expenses header reads "December 2026". CSV, PDF and backups keep 2026-12-05.
 - [ ] In a right-to-left language the track and strip start at the leading edge with Received.
 
 ### Expenses and tasks
@@ -72,6 +78,8 @@ been run on a device yet.
 - [ ] VoiceOver and TalkBack read every control with a role and label; status is spoken as words; icon-only buttons are labelled.
 - [ ] Every target is at least 44pt on iOS and 48dp on Android. Text scales with the system. Contrast holds in both themes.
 - [ ] Footers stay above the keyboard on every form.
+- [ ] With VoiceOver/TalkBack on, Plan to pay speaks "Marked to pay"; saving a statement speaks "Statement saved." and the
+      difference sentence; Record payment, outcome and void each speak their result. Nothing is spoken when a save fails.
 
 ## Performance (per DESIGN.md budgets)
 

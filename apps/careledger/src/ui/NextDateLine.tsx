@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@foundry/icons';
-import type { Bill, NearestDate } from '../domain/index.ts';
+import { dateLabel, type Bill, type NearestDate } from '../domain/index.ts';
 import { DeadlineChip } from './status';
 import { RADIUS, space, useLedgerTheme } from './theme';
 
@@ -9,17 +9,18 @@ import { RADIUS, space, useLedgerTheme } from './theme';
 export function NextDateLine({ nearest, bill }: { nearest: NearestDate; bill: Bill }) {
   const { p } = useLedgerTheme();
   const what = nearest.kind === 'appeal' ? 'Appeal by' : 'Due';
+  const when = dateLabel(nearest.date);
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`Next date: ${what} ${nearest.date}, ${nearest.info.label}, ${bill.provider}`}
+      accessibilityLabel={`Next date: ${what} ${when}, ${nearest.info.label}, ${bill.provider}`}
       accessibilityHint="Opens that bill"
       onPress={() => router.push(`/bill/${bill.id}`)}
       style={({ pressed }) => [styles.line, { backgroundColor: pressed ? p.well : p.panel, borderColor: p.rule }]}
     >
       <Icon name="calendar" size={22} color={p.accent} />
       <View style={styles.text}>
-        <Text style={[styles.title, { color: p.ink }]} numberOfLines={1}>{`${what} ${nearest.date}`}</Text>
+        <Text style={[styles.title, { color: p.ink }]} numberOfLines={1}>{`${what} ${when}`}</Text>
         <Text style={[styles.sub, { color: p.muted }]} numberOfLines={1}>{bill.provider}</Text>
       </View>
       <DeadlineChip info={nearest.info} what={what} />

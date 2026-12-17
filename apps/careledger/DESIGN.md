@@ -26,10 +26,13 @@ should endure: typed values only, integer cents, the user's own deadlines, and n
 2. Bill: recipient (first name/initials), provider label, service date, received date, billed amount, amount the bill
    asks for (cents), due date (optional). Statement panel (EOB, typed): billed, plan allowed, plan paid, your share
    (cents). Mismatch = bill asks for − EOB your share. If > 0: "Bill asks $X more than the statement shows" with a
-   warning symbol; if < 0 "Bill asks $X less"; 0 shows "Matches". The app never says the bill is wrong.
+   warning symbol; if < 0 "Bill asks $X less"; 0 shows "Matches". The app never says the bill is wrong. Home rows carry
+   the same result as a short chip ("$X more", "$X less", "Matches") with its symbol, so the bills to question stand out
+   without opening them (2026-12-17).
 3. Bill state machine: RECEIVED → MATCHED (statement entered) → PAY or QUESTION. PAY → PAID (payment record: date,
    amount, method; the app moves no money). QUESTION → APPEAL_PREP → APPEAL_SENT → DECIDED (OVERTURNED, PARTLY,
-   UPHELD) → CLOSED. Any open state → VOID with a reason. Paid, closed and void bills are read-only; corrections are a
+   UPHELD) → CLOSED. Any open state → VOID with a reason. The one-tap moves that cannot be taken back (Start appeal, Mark
+   sent, Close bill) ask once in a native dialog; Plan to pay and Ask why stay one tap (2026-12-17). Paid, closed and void bills are read-only; corrections are a
    new note on the bill's history, never an edit.
 4. Appeal checklist: editable starter steps with no legal content (Call and note reference number, Ask for itemized
    bill, Gather statement, Write letter, Send, Follow up). Appeal-by date is **entered by the user** ("you set this");
@@ -43,7 +46,9 @@ should endure: typed values only, integer cents, the user's own deadlines, and n
    twice), privacy and support links, one-line scope note: "Your records only. Not medical, billing or legal advice."
 
 **Typography / type scales / number treatment:** System sans; station labels 13pt semibold; bill amount 28pt with
-tabular figures; mismatch sentence 17pt in ink with its status symbol. No all-caps for body copy.
+tabular figures; mismatch sentence 17pt in ink with its status symbol. No all-caps for body copy. Dates on screen use the
+device's medium format ("Dec 5, 2026") and months its long format ("December 2026"); stored values, CSV, PDF and backups
+keep `YYYY-MM-DD` (2026-12-17).
 
 **Semantic light + dark palettes:** Lilac-grey paper and plum (workers verify every pair at ≥ 4.5:1 and adjust
 minimally).
@@ -60,7 +65,8 @@ stamped return. Icons: `receipt`, `document`, `checklist`, `calendar`, `money`, 
 App icon concept: a folded sheet whose fold line continues as a dotted track ending in a filled circle (no letters).
 
 **Motion and reduced-motion equivalent:** Advancing a state slides the filled dot along the track over 180ms and fires
-a success haptic. With reduced motion the dot jumps; the haptic stays.
+a success haptic. With reduced motion the dot jumps; the haptic stays. Screen readers hear the result once the move or
+statement is saved ("Marked to pay", "Statement saved. Bill asks $X more than the statement shows").
 
 **First run, empty, loading, success, offline, error and recovery states:** First run: add one recipient by first name
 (skippable) and currency. Empty home: envelope symbol, "No bills yet", Add bill. Empty expenses and tasks follow the

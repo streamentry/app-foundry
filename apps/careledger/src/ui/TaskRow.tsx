@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@foundry/icons';
-import type { Task } from '../domain/index.ts';
+import { dateLabel, type Task } from '../domain/index.ts';
 import { MIN_TARGET, space, tabular, useLedgerTheme } from './theme';
 
 /** A task: a tick target on the leading edge, the title and due date, and the overdue word with its symbol. */
@@ -8,7 +8,7 @@ export function TaskRow({ task, overdue, repeatLabel, busy, onToggle, onOpen }: 
   task: Task; overdue: boolean; repeatLabel: string | null; busy: boolean; onToggle: () => void; onOpen: () => void;
 }) {
   const { p } = useLedgerTheme();
-  const sub = [task.done ? `Done ${task.doneOn ?? ''}` : `Due ${task.dueDate}`, repeatLabel].filter(Boolean).join(' - ');
+  const sub = [task.done ? `Done ${task.doneOn ? dateLabel(task.doneOn) : ''}` : `Due ${dateLabel(task.dueDate)}`, repeatLabel].filter(Boolean).join(' - ');
   return (
     <View style={[styles.row, { borderBottomColor: p.rule }]}>
       <Pressable

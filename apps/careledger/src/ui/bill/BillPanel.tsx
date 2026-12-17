@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@foundry/icons';
-import { canEditDetails, type Bill } from '../../domain/index.ts';
+import { canEditDetails, dateLabel, type Bill } from '../../domain/index.ts';
 import { IconButton } from '../components';
 import { money } from '../format';
 import { StateChip } from '../status';
@@ -11,8 +11,8 @@ import { RADIUS, space, tabular, useLedgerTheme } from '../theme';
 export function BillPanel({ bill, person, currency }: { bill: Bill; person: string; currency: string }) {
   const { p } = useLedgerTheme();
   const facts: readonly (readonly [string, string])[] = [
-    ['Billed', money(bill.billedMinor, currency)], ['Service date', bill.serviceDate], ['Arrived', bill.receivedDate],
-    ...(bill.dueDate ? [['Due', bill.dueDate] as const] : []),
+    ['Billed', money(bill.billedMinor, currency)], ['Service date', dateLabel(bill.serviceDate)], ['Arrived', dateLabel(bill.receivedDate)],
+    ...(bill.dueDate ? [['Due', dateLabel(bill.dueDate)] as const] : []),
   ];
   return (
     <View style={[styles.panel, { backgroundColor: p.panel, borderColor: p.rule }]}>

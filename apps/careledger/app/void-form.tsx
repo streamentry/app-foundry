@@ -1,7 +1,8 @@
 import { useState } from 'react';
+import { AccessibilityInfo } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { advanceBill } from '../src/data/repository';
-import { canTransition } from '../src/domain/index.ts';
+import { canTransition, moveMessage } from '../src/domain/index.ts';
 import { useApp } from '../src/state/AppState';
 import { Banner, Body, Button, Screen } from '../src/ui/components';
 import { confirm } from '../src/ui/confirm';
@@ -21,7 +22,10 @@ export default function VoidForm() {
   const submit = async () => {
     if (!reason.trim()) { setError('Enter a reason'); return; }
     if (!(await confirm(`Void ${bill.provider}?`, 'The bill stays on record as void and cannot be edited. This cannot be undone.', 'Void'))) return;
-    await save(() => advanceBill(bill.id, 'void', { reason }, today));
+    await save(async () => {
+      await advanceBill(bill.id, 'void', { reason }, today);
+      AccessibilityInfo.announceForAccessibility(moveMessage('void'));
+    });
   };
 
   return (

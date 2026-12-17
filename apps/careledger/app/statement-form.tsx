@@ -1,7 +1,8 @@
 import { useState } from 'react';
+import { AccessibilityInfo } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { saveStatement } from '../src/data/repository';
-import { canEditStatement, parseStatementForm } from '../src/domain/index.ts';
+import { canEditStatement, parseStatementForm, statementSavedMessage } from '../src/domain/index.ts';
 import { useApp } from '../src/state/AppState';
 import { amountText } from '../src/ui/amountText';
 import { Banner, Body, Button, Screen } from '../src/ui/components';
@@ -23,7 +24,9 @@ export default function StatementForm() {
   if (!bill || !canEditStatement(bill.state)) return <Screen><Body>The statement for this bill can no longer be changed. Add a note on the bill instead.</Body></Screen>;
 
   const submit = () => void save(async () => {
-    await saveStatement(bill.id, parseStatementForm({ billed, allowed, planPaid, share }, sep), today);
+    const statement = parseStatementForm({ billed, allowed, planPaid, share }, sep);
+    await saveStatement(bill.id, statement, today);
+    AccessibilityInfo.announceForAccessibility(statementSavedMessage(bill.askedMinor, statement, records.settings.currency));
   });
 
   return (

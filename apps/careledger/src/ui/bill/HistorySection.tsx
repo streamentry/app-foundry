@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 import { Icon, type IconName } from '@foundry/icons';
-import type { Bill, EventKind } from '../../domain/index.ts';
+import { dateLabel, type Bill, type EventKind } from '../../domain/index.ts';
 import { IconButton, SectionLabel } from '../components';
 import { space, tabular, useLedgerTheme } from '../theme';
 
@@ -22,9 +22,9 @@ export function HistorySection({ bill }: { bill: Bill }) {
         History
       </SectionLabel>
       {events.map((e) => (
-        <View key={e.id} accessible accessibilityLabel={`${e.on}: ${e.text}`} style={styles.row}>
+        <View key={e.id} accessible accessibilityLabel={`${dateLabel(e.on)}: ${e.text}`} style={styles.row}>
           <Icon name={ICON[e.kind]} size={18} color={p.accent} />
-          <Text style={[tabular, styles.date, { color: p.muted }]}>{e.on}</Text>
+          <Text style={[tabular, styles.date, { color: p.muted }]}>{dateLabel(e.on)}</Text>
           <Text style={[styles.text, { color: p.ink }]}>{e.text}</Text>
         </View>
       ))}
