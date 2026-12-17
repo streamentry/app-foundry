@@ -7,7 +7,7 @@ import {
 } from '../domain/index.ts';
 
 const EMPTY: Records = { settings: DEFAULT_SETTINGS, children: [], meetings: [], incidents: [], claims: [] };
-const EMPTY_OVERVIEW: Overview = { actionsDue: 0, overdue: 0, claimsOpenMinor: 0, claimsOpenCount: 0, incidentsThisMonth: 0, dueNext: [] };
+const EMPTY_OVERVIEW: Overview = { actionsDue: 0, overdue: 0, claimsOpenMinor: 0, claimsOpenCount: 0, incidentsThisMonth: 0, claimsToFollowUp: 0, incidentsFollowUp: 0, dueNext: [] };
 const ACTIVE_KEY = 'active-child';
 
 /** One child's binder: their meetings, incidents and claims, newest first, and the cover-sheet figures. */

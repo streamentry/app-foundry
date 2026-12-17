@@ -135,6 +135,12 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] REL-05 Verify the rollout and incident response plan, who owns support, and how to pause, recover, or issue a fix without invalidating user data.
 - [ ] REL-06 Have the reviewer sign off on each score with the evidence in the scorecard. Confirm the publication approval covers the exact artifacts.
 
+- [ ] UX-90 Action form "Quick dates" chips (Tomorrow, 1 week, 2 weeks, 30 days) set the due date in one tap and the matching chip shows as selected; the date picker still sets any other date. Unit evidence: `tests/due.test.mjs` (2026-12-17); device not run.
+- [ ] DSN-90 Open action rows read "N days late", "Due today", "Due tomorrow" or "Due in N days" next to the date; done and dropped rows keep the date. Unit evidence: `tests/due.test.mjs`; device not run.
+- [ ] UX-91 A claim with a follow-up date today or earlier shows a bell "Follow up" chip; the Overview says "N to follow up" (claims) and "N need(s) follow-up" (incidents) with the bell. Unit evidence: `tests/follow-up.test.mjs`; device not run.
+- [ ] A11Y-90 VoiceOver/TalkBack hear "Done: <action>" after checking an item, "Claim marked submitted/resubmitted" and the outcome sentence after saving, and nothing after a failed save. Unit evidence: `tests/announce.test.mjs`; screen reader not run.
+- [ ] STORE-90 Ten translated App Store listings (`store-locales.cjs`: es-MX, es-ES, zh-Hans, zh-Hant, vi, ko, ar-SA, ru, pt-BR, fr-FR) each say the app is in English and for US IEP/504 meetings, keep the scope note, and pass the length checks. Native-speaker review not run.
+
 ## App-specific evidence and notes
 
 Record one row per observed result or link to a report that lists the check IDs and devices. Record each defect, fix, and retest on its actual build.
