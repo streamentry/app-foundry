@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { router } from 'expo-router';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { demoRoute, demoTestId } from '../src/demo';
 import { defaultTestId, recentResults, type Test } from '../src/domain/index.ts';
 import { useApp } from '../src/state/AppState';
 import { Button, EmptyState, IconButton, Screen, SectionLabel } from '../src/ui/components';
@@ -20,12 +21,20 @@ export default function Home() {
   const app = useApp();
   const { p } = useLabTheme();
   const insets = useSafeAreaInsets();
-  const [chosen, setChosen] = useState<string | null>(null);
+  const [chosen, setChosen] = useState<string | null>(() => demoTestId());
+  const routed = useRef(false);
   const { tests, results, events, records, person, sep } = app;
   const selectedId = tests.some((t) => t.id === chosen) ? chosen : defaultTestId(tests, results);
   const test: Test | undefined = tests.find((t) => t.id === selectedId);
   const recent = useMemo(() => recentResults(tests, results, RECENT_LIMIT), [tests, results]);
   const testResults = useMemo(() => results.filter((r) => r.testId === selectedId), [results, selectedId]);
+
+  useEffect(() => {
+    if (routed.current || app.loading) return;
+    routed.current = true;
+    const route = demoRoute();
+    if (route) router.push(route);
+  }, [app.loading]);
 
   if (app.loading) {
     return <View style={[styles.center, { backgroundColor: p.canvas }]}><ActivityIndicator accessibilityLabel="Opening your records" color={p.accent} /></View>;
