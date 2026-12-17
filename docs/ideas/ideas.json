@@ -2,7 +2,7 @@
   "schema": 1,
   "generated": "2026-11-14",
   "status": "unvalidated hypotheses",
-  "count": 120,
+  "count": 135,
   "scoring": {
     "intent": 5,
     "pay": 5,
@@ -2050,11 +2050,450 @@
         "safe": 3
       },
       "score": 67
+    },
+    {
+      "id": "121",
+      "slug": "offline-sudoku",
+      "name": "Sudoku Offline: Gridwell",
+      "category": "Hobbies & crafts",
+      "icp": "Puzzle players who want sudoku without Wi-Fi or ads",
+      "job": "Play original sudoku offline and keep a solve history",
+      "query": "sudoku offline",
+      "ratings": {
+        "intent": 5,
+        "pay": 2,
+        "repeat": 5,
+        "fast": 4,
+        "safe": 5
+      },
+      "score": 81,
+      "aso": {
+        "rank": 1,
+        "keywords": [
+          "sudoku offline",
+          "sudoku no wifi",
+          "daily sudoku"
+        ],
+        "scanScore": 6.65
+      }
+    },
+    {
+      "id": "122",
+      "slug": "offline-flashcards",
+      "name": "Flashcards Offline: Cardwise",
+      "category": "Learning & education",
+      "icp": "Students and language learners studying without a signal",
+      "job": "Make decks and review due cards on a spaced schedule",
+      "query": "flashcards",
+      "ratings": {
+        "intent": 5,
+        "pay": 3,
+        "repeat": 5,
+        "fast": 4,
+        "safe": 5
+      },
+      "score": 86,
+      "aso": {
+        "rank": 3,
+        "keywords": [
+          "flashcards",
+          "flashcard maker",
+          "spaced repetition"
+        ],
+        "scanScore": 7.03
+      }
+    },
+    {
+      "id": "123",
+      "slug": "meditation-timer",
+      "name": "Meditation Timer: Stillbell",
+      "category": "Additional specialist wedges",
+      "icp": "People who sit unguided and want a plain bell timer",
+      "job": "Time a sit with bells and keep a practice log",
+      "query": "meditation timer",
+      "ratings": {
+        "intent": 5,
+        "pay": 3,
+        "repeat": 5,
+        "fast": 5,
+        "safe": 4
+      },
+      "score": 87,
+      "aso": {
+        "rank": 4,
+        "keywords": [
+          "meditation timer",
+          "zazen timer",
+          "mindfulness bell"
+        ],
+        "scanScore": 6.99
+      }
+    },
+    {
+      "id": "124",
+      "slug": "offline-expense-tracker",
+      "name": "Expense Tracker: Pennyline",
+      "category": "Personal admin & money",
+      "icp": "People who want to log spending without a bank login",
+      "job": "Log each expense in seconds and see the month at a glance",
+      "query": "expense tracker offline",
+      "ratings": {
+        "intent": 5,
+        "pay": 3,
+        "repeat": 5,
+        "fast": 4,
+        "safe": 4
+      },
+      "score": 83,
+      "aso": {
+        "rank": 5,
+        "keywords": [
+          "expense tracker offline",
+          "money manager",
+          "spending tracker"
+        ],
+        "scanScore": 6.58
+      }
+    },
+    {
+      "id": "125",
+      "slug": "unit-converter",
+      "name": "Unit Converter: Swapscale",
+      "category": "Additional specialist wedges",
+      "icp": "Cooks, travellers and DIYers converting units on the spot",
+      "job": "Convert common units instantly and keep frequent conversions",
+      "query": "unit converter",
+      "ratings": {
+        "intent": 5,
+        "pay": 2,
+        "repeat": 4,
+        "fast": 5,
+        "safe": 5
+      },
+      "score": 82,
+      "aso": {
+        "rank": 6,
+        "keywords": [
+          "unit converter",
+          "convert units",
+          "metric converter"
+        ],
+        "scanScore": 6.55
+      }
+    },
+    {
+      "id": "126",
+      "slug": "tape-measure",
+      "name": "Ruler & Tape Measure: Inchly",
+      "category": "Home & property",
+      "icp": "DIYers and shoppers who need quick sizes and want to keep them",
+      "job": "Measure things and keep a named list of sizes",
+      "query": "tape measure",
+      "ratings": {
+        "intent": 5,
+        "pay": 2,
+        "repeat": 3,
+        "fast": 4,
+        "safe": 4
+      },
+      "score": 72,
+      "aso": {
+        "rank": 8,
+        "keywords": [
+          "ruler",
+          "tape measure",
+          "measure"
+        ],
+        "scanScore": 7.29
+      }
+    },
+    {
+      "id": "127",
+      "slug": "tally-counter",
+      "name": "Tally Counter: Clicktick",
+      "category": "Additional specialist wedges",
+      "icp": "Anyone counting people, laps, reps or stock by hand",
+      "job": "Count several things at once with one tap each",
+      "query": "tally counter",
+      "ratings": {
+        "intent": 5,
+        "pay": 2,
+        "repeat": 5,
+        "fast": 5,
+        "safe": 5
+      },
+      "score": 85,
+      "aso": {
+        "rank": 10,
+        "keywords": [
+          "tally counter",
+          "counter",
+          "click counter"
+        ],
+        "scanScore": 6.02
+      }
+    },
+    {
+      "id": "128",
+      "slug": "dice-roller",
+      "name": "Dice Roller: Rollstone",
+      "category": "Hobbies & crafts",
+      "icp": "Tabletop and board gamers who lost the dice or need RPG notation",
+      "job": "Roll any dice notation and keep the last results",
+      "query": "dice roller",
+      "ratings": {
+        "intent": 5,
+        "pay": 2,
+        "repeat": 4,
+        "fast": 5,
+        "safe": 5
+      },
+      "score": 82,
+      "aso": {
+        "rank": 11,
+        "keywords": [
+          "dice roller",
+          "dnd dice",
+          "rpg dice"
+        ],
+        "scanScore": 6.79
+      }
+    },
+    {
+      "id": "129",
+      "slug": "sound-meter",
+      "name": "Sound Meter: Hushgauge",
+      "category": "Home & property",
+      "icp": "Neighbours, parents and workers checking how loud a place is",
+      "job": "Read approximate loudness and keep dated readings",
+      "query": "sound meter",
+      "ratings": {
+        "intent": 5,
+        "pay": 2,
+        "repeat": 3,
+        "fast": 5,
+        "safe": 3
+      },
+      "score": 73,
+      "aso": {
+        "rank": 12,
+        "keywords": [
+          "decibel meter",
+          "sound meter",
+          "noise meter"
+        ],
+        "scanScore": 6.32
+      }
+    },
+    {
+      "id": "130",
+      "slug": "loan-calculator",
+      "name": "Loan Calculator: Payline",
+      "category": "Personal admin & money",
+      "icp": "Borrowers comparing a car, personal or home loan",
+      "job": "See the monthly payment and total interest for a loan",
+      "query": "loan calculator",
+      "ratings": {
+        "intent": 5,
+        "pay": 2,
+        "repeat": 3,
+        "fast": 5,
+        "safe": 3
+      },
+      "score": 73,
+      "aso": {
+        "rank": 13,
+        "keywords": [
+          "loan calculator",
+          "mortgage calculator",
+          "amortization"
+        ],
+        "scanScore": 6.38
+      }
+    },
+    {
+      "id": "131",
+      "slug": "game-clock",
+      "name": "Chess Clock: Duelclock",
+      "category": "Hobbies & crafts",
+      "icp": "Chess and board-game players who need a fair turn clock",
+      "job": "Run a two-player clock with increments and keep results",
+      "query": "chess clock",
+      "ratings": {
+        "intent": 5,
+        "pay": 2,
+        "repeat": 4,
+        "fast": 5,
+        "safe": 5
+      },
+      "score": 82,
+      "aso": {
+        "rank": 15,
+        "keywords": [
+          "chess clock",
+          "game timer",
+          "board game timer"
+        ],
+        "scanScore": 9.52
+      }
+    },
+    {
+      "id": "132",
+      "slug": "minesweeper",
+      "name": "Minesweeper: Quietfield",
+      "category": "Hobbies & crafts",
+      "icp": "Logic-puzzle players who hate forced 50/50 guesses",
+      "job": "Play fair minesweeper boards offline and track best times",
+      "query": "minesweeper",
+      "ratings": {
+        "intent": 5,
+        "pay": 2,
+        "repeat": 5,
+        "fast": 4,
+        "safe": 5
+      },
+      "score": 81,
+      "aso": {
+        "rank": 17,
+        "keywords": [
+          "minesweeper",
+          "minesweeper offline",
+          "mines puzzle"
+        ],
+        "scanScore": 5.9
+      }
+    },
+    {
+      "id": "133",
+      "slug": "golf-scorecard",
+      "name": "Golf Scorecard: Parline",
+      "category": "Hobbies & crafts",
+      "icp": "Casual golfers who want a scorecard without GPS paywalls",
+      "job": "Keep hole-by-hole scores for a round and see past rounds",
+      "query": "golf scorecard",
+      "ratings": {
+        "intent": 5,
+        "pay": 3,
+        "repeat": 4,
+        "fast": 4,
+        "safe": 5
+      },
+      "score": 83,
+      "aso": {
+        "rank": 18,
+        "keywords": [
+          "golf scorecard",
+          "golf score",
+          "golf score tracker"
+        ],
+        "scanScore": 5.81
+      }
+    },
+    {
+      "id": "134",
+      "slug": "gym-workout-log",
+      "name": "Workout Log: Setbook",
+      "category": "Hobbies & crafts",
+      "icp": "Lifters who want fast set logging without an account",
+      "job": "Log sets, reps and weight in the gym and see progress",
+      "query": "gym workout log",
+      "ratings": {
+        "intent": 5,
+        "pay": 3,
+        "repeat": 5,
+        "fast": 4,
+        "safe": 4
+      },
+      "score": 83,
+      "aso": {
+        "rank": 19,
+        "keywords": [
+          "gym workout log",
+          "workout tracker",
+          "lifting log"
+        ],
+        "scanScore": 5.85
+      }
+    },
+    {
+      "id": "135",
+      "slug": "birthday-reminder",
+      "name": "Birthday Reminder: Candleday",
+      "category": "Personal admin & money",
+      "icp": "People who forget friends' and family birthdays",
+      "job": "Keep birthdays with ages and see who is next",
+      "query": "birthday reminder",
+      "ratings": {
+        "intent": 5,
+        "pay": 2,
+        "repeat": 4,
+        "fast": 5,
+        "safe": 4
+      },
+      "score": 79,
+      "aso": {
+        "rank": 20,
+        "keywords": [
+          "birthday reminder",
+          "birthday countdown",
+          "birthday calendar"
+        ],
+        "scanScore": 5.89
+      }
     }
   ],
   "subscriptionCohort": {
     "ids": "101–120",
     "research": "../research/2026-12-04-subscription-opportunities.md",
     "rankings": "subscription-cohort.json"
+  },
+  "asoCohort": {
+    "ids": "121–135",
+    "date": "2026-12-13",
+    "status": "unvalidated hypotheses: competition scanned, search popularity not yet measured",
+    "research": "../research/2026-12-13-offline-aso-top20.md",
+    "rankings": "ASO-COHORT.md",
+    "promotions": [
+      {
+        "rank": 2,
+        "keyword": "plant watering reminder",
+        "target": "apps/plant-watering",
+        "name": "Canopy Plant Care",
+        "scanScore": 7.83,
+        "action": "Retitle and keyword the existing app for \"plant watering reminder\"; add widgets."
+      },
+      {
+        "rank": 7,
+        "keyword": "tip calculator",
+        "target": "apps/ideas/shared-cost-split-offline",
+        "name": "Shared Cost Split (087)",
+        "scanScore": 6.27,
+        "action": "Add a tip step and target \"tip calculator\" + \"bill splitter\" in one listing."
+      },
+      {
+        "rank": 9,
+        "keyword": "subscription tracker",
+        "target": "apps/ideas/subscription-renewal-offline",
+        "name": "Subscription Renewal Notebook (081)",
+        "scanScore": 7.8,
+        "action": "Retitle for \"subscription tracker\"; lead with no bank login."
+      },
+      {
+        "rank": 14,
+        "keyword": "days until countdown",
+        "target": "apps/countdown-widget",
+        "name": "Orbit Countdown",
+        "scanScore": 6.1,
+        "action": "Retitle for \"days until\" / \"countdown\"; Lock Screen widgets first."
+      },
+      {
+        "rank": 16,
+        "keyword": "score keeper",
+        "target": "apps/ideas/boardgame-scorepad",
+        "name": "Board Game Score Sheets (069)",
+        "scanScore": 6.12,
+        "action": "Retitle for \"score keeper\" / \"scoreboard\"."
+      }
+    ]
   }
 }

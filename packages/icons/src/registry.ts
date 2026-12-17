@@ -129,6 +129,12 @@ export const ICONS = {
   refuse: { ios: 'hand.raised', android: 'block' },
   void: { ios: 'circle.slash', android: 'do_not_disturb_on' },
   coins: { ios: 'centsign.circle', android: 'toll' },
+  // Puzzles (Gridwell)
+  erase: { ios: 'delete.left', android: 'backspace' },
+  pencil: { ios: 'pencil.and.scribble', android: 'stylus_note' },
+  puzzle: { ios: 'square.grid.3x3', android: 'grid_on' },
+  hint: { ios: 'lightbulb', android: 'lightbulb' },
+  pause: { ios: 'pause.fill', android: 'pause' },
   // Rooms (BidWalk pictograms)
   door: { ios: 'door.left.hand.closed', android: 'door_front' },
   bed: { ios: 'bed.double', android: 'bed' },

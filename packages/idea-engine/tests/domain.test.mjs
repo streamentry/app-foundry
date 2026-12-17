@@ -17,10 +17,10 @@ const sample=(spec)=>{
   if(spec.rule==='cutlist'){v.board='100';v.cut='25';v.quantity='2';}
   return v;
 };
-test('all 120 specs have unique IDs and valid, distinct job-specific forms',()=>{
-  assert.equal(ideaSpecs.length,120);
-  assert.equal(new Set(ideaSpecs.map(s=>s.slug)).size,120);
-  assert.equal(new Set(ideaSpecs.map(s=>s.id)).size,120);
+test('all 135 specs have unique IDs and valid, distinct job-specific forms',()=>{
+  assert.equal(ideaSpecs.length,135);
+  assert.equal(new Set(ideaSpecs.map(s=>s.slug)).size,135);
+  assert.equal(new Set(ideaSpecs.map(s=>s.id)).size,135);
   assert.ok(new Set(ideaSpecs.map(s=>s.flow)).size>=10);
   for(const spec of ideaSpecs){
     assert.doesNotThrow(()=>validateSpec(spec));
@@ -94,4 +94,22 @@ test('DayTally inclusive trip days, never visa eligibility',()=>{
   assert.equal(calculate(spec,makeEntry(spec,'trip_1',values))?.value,3);
   assert.equal(calculate(spec,makeEntry(spec,'trip_2',{...values,end:values.start}))?.value,1);
   assert.throws(()=>makeEntry(spec,'trip_3',{...values,start:'2028-03-02'}),/Exit date/);
+});
+test('unit conversions use exact factors and reject unknown units',()=>{
+  const spec=by('unit-converter');
+  const run=(value,conversion)=>calculate(spec,makeEntry(spec,'u_1',{label:'x',value,conversion}))?.value;
+  assert.equal(run('2.54','cm to in'),1);
+  assert.equal(run('100','C to F'),212);
+  assert.equal(run('-40','F to C'),-40);
+  assert.ok(Math.abs(run('1','mi to km')-1.609344)<1e-12);
+  assert.throws(()=>makeEntry(spec,'u_2',{label:'x',value:'1',conversion:'furlongs'}));
+});
+test('loan payment matches the standard annuity formula and validates terms',()=>{
+  const spec=by('loan-calculator');
+  const pay=(principal,rate,months)=>calculate(spec,makeEntry(spec,'l_1',{label:'Car',principal,rate,months}))?.value;
+  assert.ok(Math.abs(pay('20000','6','60')-386.6560306)<1e-6);
+  assert.equal(pay('1200','0','12'),100);
+  assert.throws(()=>pay('1000','5','0.5'));
+  assert.throws(()=>pay('0','5','12'));
+  assert.throws(()=>pay('1000','150','12'));
 });

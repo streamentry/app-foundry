@@ -16,6 +16,7 @@ been run on a device yet.
 ## Device script
 
 ### First run, empty and error states
+
 - [ ] Clean install: Home shows "Who is the paperwork for?" with a first name and a currency. Start with an empty name works.
       A currency of "US" is rejected inline.
 - [ ] Empty Home shows the receipt symbol, "No bills yet" and one Add bill button (no second button, no strip hidden).
@@ -24,6 +25,7 @@ been run on a device yet.
 - [ ] The app works in airplane mode. No network or permission prompt appears at any point.
 
 ### Bill and statement
+
 - [ ] Add bill: provider required; amount "abc", "-5", "1.234" are rejected under the field; "Bill asks for" blank equals billed.
 - [ ] Billed 480.00, asks 210.50, then statement 480.00 / 300.00 / 240.00 / 60.00: the sentence reads "Bill asks $150.50
       more than the statement shows" with a warning symbol. Edit the share to 210.50: it reads "Matches". Share 300.00: it
@@ -33,6 +35,7 @@ been run on a device yet.
 - [ ] A bill with no recipient is accepted. Details can be edited while open and each edit adds a history line.
 
 ### State machine and records
+
 - [ ] RECEIVED shows Add statement only. After the statement the track moves to Matched and Plan to pay and Ask why appear.
 - [ ] Plan to pay then Record payment: an amount of 0 is rejected; a valid payment marks the bill Paid, read-only, with a
       payment panel that says it is a record and moves no money.
@@ -46,12 +49,15 @@ been run on a device yet.
 - [ ] Double-tapping any action button changes the bill once.
 
 ### Home
+
 - [ ] The strip shows counts per station; tapping a station lists its bills. The first station with open bills is selected at launch.
+- [ ] Home search finds a bill across all stations by provider, person first name, service/received/due/appeal date, billed/asked/share amount or state word; section reads "Search results: N"; X clears and returns to selected station; no matches shows No matching bills with Clear search; VoiceOver/TalkBack reads search and live result count.
 - [ ] Bills sort by nearest user-set date, then oldest received; the one-line "Appeal by" or "Due" on Home opens that bill.
 - [ ] At the largest text size the strip becomes a vertical labelled list and nothing truncates.
 - [ ] In a right-to-left language the track and strip start at the leading edge with Received.
 
 ### Expenses and tasks
+
 - [ ] Expense 12.99, 30.00 and 0.01 in one month total 43.00 (hand-check); the previous month is separate; per-payer bars
       list names and amounts; blank payer shows "Not set".
 - [ ] Amount 0 is rejected. Editing and deleting an expense (asks first) updates the total.
@@ -60,6 +66,7 @@ been run on a device yet.
 - [ ] Overdue tasks show the symbol and the word "Overdue".
 
 ### Share, backup and delete
+
 - [ ] Share PDF from a bill opens the share sheet; the PDF lists the bill, statement, checklist and history.
 - [ ] Export CSV: amounts read as 150.50, text starting with "=" is prefixed with an apostrophe.
 - [ ] Save backup, change data, Restore backup: asks first, then replaces everything. A file with a bad bill, a missing
@@ -69,6 +76,7 @@ been run on a device yet.
 - [ ] Privacy and Support links open. Settings shows "Your records only. Not medical, billing or legal advice."
 
 ### Accessibility
+
 - [ ] VoiceOver and TalkBack read every control with a role and label; status is spoken as words; icon-only buttons are labelled.
 - [ ] Every target is at least 44pt on iOS and 48dp on Android. Text scales with the system. Contrast holds in both themes.
 - [ ] Footers stay above the keyboard on every form.
@@ -77,3 +85,7 @@ been run on a device yet.
 
 - [ ] Cold start to first usable action, input feedback, slow frames, peak memory and download size on iPhone SE (3rd gen)
       and Pixel 6a with 3 recipients, 1,200 bills, 2,000 expenses and 400 tasks. Record the numbers.
+
+## Simulator evidence (2026-12-16)
+
+Fresh Release simulator build after `expo prebuild` + `xcodebuild` (`BUILD SUCCEEDED`), installed on iPhone 17 Pro simulator iOS 26.5 with 2 recipients and 4 bills (Received, To pay, Question with appeal-by date, Paid). Captured `home-light.png`, `home-dark.png`, `filtered-search-light.png` and `filtered-search-dark.png` in `/Volumes/SANDISK-Data/app-foundry-builds/careledger/qa/`; filtered state uses query "city" showing City Lab across stations with "Search results: 1" (temporary initial query; source restored and final build rebuilt). No physical device, Android emulator, VoiceOver/TalkBack, large-text or 1,200-bill performance run yet.

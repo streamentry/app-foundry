@@ -30,6 +30,16 @@ months of store analytics.
 - Price book with five editable starter names (names only, no prices), Settings (business details, prefix, terms,
   currency, CSV, JSON backup and restore, delete all with two confirmations, privacy and support links).
 
+## Recent UX improvement (2026-12-16)
+
+- Home now has a **Search and filter** control: search quote number, customer, title, job address, phone digits or
+  email; filter by any derived job status (All, Draft, Sent, Accepted, Invoiced, Part paid, Paid, Declined, Void).
+  The panel shows a live "Showing X of Y jobs" count, an active key state, Clear and a defined No matching jobs
+  empty state. Pure `filterJobs` in `src/domain/summary.ts` is covered by tests.
+- Market comparison (from `DESIGN.md`): field-service suites let a dispatcher search customers/jobs and filter unpaid
+  or unsent work; paper pads and spreadsheets have no job index. CabQuote stays offline and single-operator-friendly
+  while matching that quick lookup with quote/customer/address/phone search and invoice-state filters.
+
 ## Money rules
 
 Integer cents, quantities in integer hundredths, tax in basis points, minutes as integers. A line is

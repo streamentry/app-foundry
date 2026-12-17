@@ -7,11 +7,20 @@ import { KeyboardFill } from './KeyboardFill';
 import { space, useLiftTheme } from './theme';
 
 /** A virtualised screen for lists that grow with use. Content stays in a centred column of at most 720pt. */
-export function ListScreen<T>({ data, renderItem, keyExtractor, header, listFooter, footer }: {
+export function ListScreen<T>({
+  data,
+  renderItem,
+  keyExtractor,
+  header,
+  empty,
+  listFooter,
+  footer,
+}: {
   data: readonly T[];
   renderItem: (item: T) => ReactElement;
   keyExtractor: (item: T) => string;
   header?: ReactElement;
+  empty?: ReactElement;
   listFooter?: ReactElement;
   footer?: ReactNode;
 }) {
@@ -27,11 +36,16 @@ export function ListScreen<T>({ data, renderItem, keyExtractor, header, listFoot
           renderItem={({ item }) => renderItem(item)}
           keyExtractor={keyExtractor}
           ListHeaderComponent={header}
+          ListEmptyComponent={empty}
           ListFooterComponent={listFooter}
           contentInsetAdjustmentBehavior="automatic"
           keyboardDismissMode="interactive"
           keyboardShouldPersistTaps="handled"
-          contentContainerStyle={{ paddingHorizontal: pad, paddingTop: space.l, paddingBottom: footer ? space.l : 40 + insets.bottom }}
+          contentContainerStyle={{
+            paddingHorizontal: pad,
+            paddingTop: space.l,
+            paddingBottom: footer ? space.l : 40 + insets.bottom,
+          }}
         />
       </View>
       {footer ? <ScreenFooter footer={footer} inFlow /> : null}

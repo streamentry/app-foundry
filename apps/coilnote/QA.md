@@ -5,6 +5,7 @@ run on a device yet.
 
 ## Automated (run before every build)
 
+- Home unit search: `npm test -w @foundry/coilnote` covers `matchesQuery` and grouped filtered results by label, site, make, model and serial.
 - `npm test -w @foundry/coilnote`: unit conversion and rounding, strict number entry, formulas against hand-computed
   values, status boundaries, partial input, summaries and grouping, CSV escaping, backup round trip and rejection,
   palette contrast in both themes.
@@ -13,11 +14,13 @@ run on a device yet.
 ## Device script (iOS and Android; light, dark and iPad)
 
 ### First run and empty state
+
 - [ ] Clean install: home shows "Add the first unit you service", no list, one primary button "Add your first unit".
 - [ ] The copy "Use your gauge's saturation reading and the equipment manufacturer's targets." is visible.
 - [ ] No network prompt, no notification prompt, no permission prompt at any point.
 
 ### Unit form
+
 - [ ] Add a unit with only a label: saves; with an empty label: shows "Unit label is required".
 - [ ] Kind and metering choices are announced as radio buttons; selecting gives one light haptic.
 - [ ] Targets: superheat target without tolerance shows "Enter the tolerance too, or clear the target" and Save refuses.
@@ -26,6 +29,7 @@ run on a device yet.
 - [ ] Delete unit: confirmation states how many visits go with it; Cancel changes nothing.
 
 ### Check (the core flow)
+
 - [ ] Open a unit, New check. Enter suction sat 41, suction line 52: superheat reads 11.0 with
       "52.0 − 41.0 = 11.0 °F" and its formula underneath; the result crossfades (instant with Reduce Motion on).
 - [ ] Enter liquid sat 105, liquid line 96: subcooling 9.0. Return 78, supply 60: split 18.0.
@@ -42,7 +46,9 @@ run on a device yet.
 - [ ] Future dates cannot be picked.
 
 ### Home, history and visit detail
+
 - [ ] Units are grouped by site; units without a site fall under "No site" last; each row shows last visit date, SH and SC with status words.
+- [ ] Home Find a unit searches label, site, make, model and serial, keeps only matching site groups, shows "Showing X of Y units", Clear resets, and no matches shows No matching units with Clear search; VoiceOver/TalkBack reads search and live count.
 - [ ] New check from home opens the unit picker; search filters by label, site, make, model and serial; choosing a unit opens the check.
 - [ ] Unit screen: details, your targets, visit list (FlashList) newest first.
 - [ ] Visit detail is read-only: every figure with formula and working, notes, target snapshot note, Share as text opens the share sheet with the text.
@@ -51,6 +57,7 @@ run on a device yet.
 - [ ] 300 units and 3,000 visits (import a generated backup): home scrolls without visible dropped frames; record times against `DESIGN.md` budgets.
 
 ### Settings, units, export, backup, restore, delete
+
 - [ ] Switch °F to °C: every screen converts; "52.0 °F" becomes "11.1 °C"; working still adds up by hand.
 - [ ] Export readings (CSV) opens the share sheet; open the file in a spreadsheet: header row, one row per visit, a note starting with `=1+1` is shown as text, a negative number stays numeric.
 - [ ] Save a backup, Delete all records (two separate confirmations, second can be declined), Restore from backup: units, visits and target snapshots return exactly.
@@ -59,6 +66,7 @@ run on a device yet.
 - [ ] Privacy and Support links open the site pages. There is no purchase, upgrade or paid-plan wording anywhere.
 
 ### Accessibility and layout
+
 - [ ] VoiceOver and TalkBack: each result panel reads as one sentence (figure, status word, formula, working); unit rows and visit rows read fully; fields announce label and unit; errors are announced.
 - [ ] Largest Dynamic Type and Android font scale: panels stack, nothing clipped, readouts shrink to fit, buttons stay 44pt/48dp or larger.
 - [ ] Dark mode: both panels, rules and status words legible; light mode outdoors in bright sun is readable.
@@ -74,6 +82,10 @@ run on a device yet.
 
 ## Results
 
-| Date | Build | Device | Result |
-| --- | --- | --- | --- |
-| _none yet_ | | | |
+| Date       | Build | Device | Result |
+| ---------- | ----- | ------ | ------ |
+| _none yet_ |       |        |        |
+
+## Simulator evidence (2026-12-16)
+
+Fresh Release simulator build after `pod update --no-repo-update` + `xcodebuild` (`BUILD SUCCEEDED`), installed on iPhone 17 Pro simulator iOS 26.5 with 5 units across Alder Farm, Maple Street and No site plus 2 visits. Captured `home-light.png`, `home-dark.png`, `filtered-search-light.png` and `filtered-search-dark.png` in `/Volumes/SANDISK-Data/app-foundry-builds/coilnote/qa/`; search state uses query "garage" showing Garage Mini with "Showing 1 of 5 units" (temporary initial query; source restored and final build rebuilt). No physical device, Android emulator, VoiceOver/TalkBack, large-text or 300-unit/3,000-visit performance run yet.

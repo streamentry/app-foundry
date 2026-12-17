@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Expense Tracker: Pennyline",
+    "slug": "foundry-idea-124",
+    "scheme": "foundry-idea-124",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.streamentry.foundry.idea.i124"
+    },
+    "android": {
+      "edgeToEdgeEnabled": true,
+      "package": "com.streamentry.foundry.idea.i124"
+    },
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}

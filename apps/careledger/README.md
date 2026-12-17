@@ -47,6 +47,16 @@ and PDF keep "."). Mismatch = amount the bill asks for minus your share. Days le
 days; 7 or fewer is shown as Soon. Month total = sum of that calendar month's amounts. There are no document numbers, so
 there is no number counter to keep; record ids are random and never reused.
 
+## Recent UX improvement (2026-12-16)
+
+- Home now has a **bill search** over every station: provider, recipient first name, service/received/due/appeal
+  date, billed/asked/share amount text or state word. Results sort by Next up, show "Search results: N", and a
+  no-match state offers Clear search; clearing returns to the selected station. Pure `searchBills` in
+  `src/domain/home.ts` is covered by tests.
+- Market comparison (from `DESIGN.md`): a shoebox or spreadsheet has no index, while patient-billing portals search
+  across their own statements. CareLedger stays offline and private but lets a caregiver find a bill across all four
+  stations without remembering where it sits in the 1,200-bill dataset.
+
 ## Structure
 
 `src/domain` is pure, immutable and importable by Node tests (no React Native or Expo). `src/data` is expo-sqlite (WAL,

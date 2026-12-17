@@ -1,5 +1,14 @@
-import { isLocked, nextDateOf, stationOf, deadlineInfo, type DeadlineInfo, type NextDate, type Station } from './bill.ts';
-import type { Bill } from './types.ts';
+import {
+  isLocked,
+  nextDateOf,
+  stationOf,
+  deadlineInfo,
+  type DeadlineInfo,
+  type NextDate,
+  type Station,
+} from './bill.ts';
+import { formatMinor, plainMinor } from './money.ts';
+import { STATE_LABELS, type Bill, type Recipient } from './types.ts';
 
 export type StationCounts = readonly [number, number, number, number];
 
@@ -24,7 +33,9 @@ const FAR = '9999-12-31';
 export function compareNextUp(a: Bill, b: Bill): number {
   const da = nextDateOf(a)?.date ?? FAR;
   const db = nextDateOf(b)?.date ?? FAR;
-  return da.localeCompare(db) || a.receivedDate.localeCompare(b.receivedDate) || a.id.localeCompare(b.id);
+  return (
+    da.localeCompare(db) || a.receivedDate.localeCompare(b.receivedDate) || a.id.localeCompare(b.id)
+  );
 }
 
 export function billsAtStation(bills: readonly Bill[], station: Station): readonly Bill[] {
@@ -41,7 +52,43 @@ export function nearestDate(bills: readonly Bill[], today: string): NearestDate 
   let best: NearestDate | null = null;
   for (const bill of bills) {
     const next = nextDateOf(bill);
-    if (next && (!best || next.date < best.date)) best = { ...next, billId: bill.id, info: deadlineInfo(next.date, today) };
+    if (next && (!best || next.date < best.date))
+      best = { ...next, billId: bill.id, info: deadlineInfo(next.date, today) };
   }
   return best;
+}
+
+/**
+ * Searches every bill (not just the selected station) by provider, recipient first name, service/received/due/
+ * appeal dates, billed or asked or statement amounts, or state word. Empty query returns no results. Sorted by Next up.
+ */
+export function searchBills(
+  bills: readonly Bill[],
+  recipients: readonly Recipient[],
+  query: string,
+): Bill[] {
+  const needle = query.trim().toLocaleLowerCase();
+  if (!needle) return [];
+  const names = new Map(recipients.map((r) => [r.id, r.name] as const));
+  return bills
+    .filter((b) => {
+      const s = b.statement;
+      const fields = [
+        b.provider,
+        b.recipientId ? (names.get(b.recipientId) ?? '') : '',
+        b.serviceDate,
+        b.receivedDate,
+        b.dueDate ?? '',
+        b.appealBy ?? '',
+        STATE_LABELS[b.state],
+        formatMinor(b.billedMinor),
+        plainMinor(b.billedMinor),
+        formatMinor(b.askedMinor),
+        plainMinor(b.askedMinor),
+        s ? formatMinor(s.shareMinor) : '',
+        s ? plainMinor(s.shareMinor) : '',
+      ];
+      return fields.some((field) => field.toLocaleLowerCase().includes(needle));
+    })
+    .sort(compareNextUp);
 }

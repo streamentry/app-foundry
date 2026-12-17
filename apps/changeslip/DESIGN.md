@@ -13,14 +13,17 @@ offer to write a new change order.
 pad. Construction management suites are overkill. ChangeSlip numbers changes sequentially per project, never reuses a
 number, tracks status, and keeps the revised contract sum current. Competitor captures: TODO (human).
 
-**Design thesis and enduring principles:** *The carbon-copy slip.* Each change order is a numbered slip, stamped
+**Design thesis and enduring principles:** _The carbon-copy slip._ Each change order is a numbered slip, stamped
 CO-007, on warm yellow paper, with line items and a total. The project page is a running ledger: original contract,
 plus or minus each approved CO, then the revised sum. What should endure is numbers that are never reused, integer
-cents, the approval *record*, and void slips that stay visible.
+cents, the approval _record_, and void slips that stay visible.
 
 **Distinct content hierarchy / primary action flow:**
+
 1. Home: projects with the revised contract sum (large) and the count and total of pending COs. Action: New change
-   order (pick a project).
+   order (pick a project). The header Search / Filtered key opens search over project name, client, address or notes
+   and chips All, Pending COs (draft/sent exposure) or Changed (approved COs). A live Showing X of Y projects count,
+   Clear action and No matching projects state keep the 150-project dataset reachable without scrolling.
 2. Project: client and address, the original contract (integer cents), then the ledger. Approved COs add or subtract,
    and pending ones are shown greyed below. The revised sum = original + Σ approved. Pending exposure = Σ sent +
    draft.
@@ -40,6 +43,7 @@ cents, the approval *record*, and void slips that stay visible.
 New` on iOS, `monospace` on Android) and a system sans body. The revised sum is 34pt.
 
 **Semantic light + dark palettes:** Carbon-copy yellow and graphite.
+
 - Light: canvas `#F7F3E3`, panel `#FFFBEA`, well `#EDE6CC`, ink `#24211A`, muted `#5A5446`, rule `#D3CAA8`,
   accent `#6B4E16`, approved `#1E6B3A`, pending `#5A5446`, rejected `#AE2328`, void `#6A5F55`, onAccent `#FFFFFF`.
 - Dark: canvas `#15130D`, panel `#1F1C14`, well `#2A261B`, ink `#F3EDD8`, muted `#BCB49C`, rule `#3E3827`,
@@ -65,13 +69,16 @@ void/approve confirmations and the share sheet.
 code (default USD). Amounts never truncate.
 
 **Usability targets:** A contractor writes a two-line CO and records the client's in-person approval in under 60
-seconds. The revised sum matches a hand total to the cent.
+seconds. The revised sum matches a hand total to the cent. With 150 projects, a project is found by client, name,
+address, note or Pending COs in under 2 seconds.
 
 **Three design anti-patterns / explicit do-not-copy list:** (1) No "legally binding" or e-signature claims. (2) No
 reusing or renumbering CO numbers, even after deletion of a draft. A deleted draft's number is skipped, and the gap
 is explained in the ledger as "CO-004 deleted draft". (3) No floating-point money.
 
-**Date, owner and design-review evidence:** 2026-12-05, App Foundry agent draft. Human review pending.
+**Date, owner and design-review evidence:** 2026-12-05, App Foundry agent draft. 2026-12-16: home project search
+and Pending COs / Changed filters added with pure `filterProjects` tests; simulator captures recorded in QA.md.
+Human review and five-user timing remain pending.
 
 ## Performance budgets
 
@@ -80,7 +87,19 @@ Flow: open the app, open a project, create a CO, approve it, make the PDF.
 
 ```json
 {
-  "ios": { "coldStartP90Ms": 1500, "feedbackP95Ms": 100, "slowFramesPercent": 2, "peakMemoryMiB": 230, "downloadMiB": 40 },
-  "android": { "coldStartP90Ms": 2200, "feedbackP95Ms": 150, "slowFramesPercent": 4, "peakMemoryMiB": 280, "downloadMiB": 45 }
+  "ios": {
+    "coldStartP90Ms": 1500,
+    "feedbackP95Ms": 100,
+    "slowFramesPercent": 2,
+    "peakMemoryMiB": 230,
+    "downloadMiB": 40
+  },
+  "android": {
+    "coldStartP90Ms": 2200,
+    "feedbackP95Ms": 150,
+    "slowFramesPercent": 4,
+    "peakMemoryMiB": 280,
+    "downloadMiB": 45
+  }
 }
 ```

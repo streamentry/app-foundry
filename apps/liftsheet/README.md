@@ -48,6 +48,18 @@ and gives no legal, tax or accounting advice.
   rules) with a 10 MB size cap before anything is written; restore is one transaction after confirmation.
 - CSV cells starting with `= + - @ tab CR` get a leading apostrophe; amounts are unsigned. PDF HTML escapes every string.
 
+## Recent UX improvement (2026-12-16)
+
+- Home **Open** and **Awaiting decision** board counters now toggle filters (selected counter shows a checkmark and
+  spoken selected state; tap again to show all). A header search opens a field matching number, vehicle label, plate,
+  VIN, customer or phone digits ignoring formatting. The section header reports "X of Y" in a live region, and an
+  empty result shows No matching vehicles with Clear filters.
+- Market comparison (from `DESIGN.md`): shop-management suites let advisors search a customer or plate and queue jobs
+  awaiting authorization; paper checklists have no index at all. LiftSheet keeps its inspection-first, offline model
+  but now matches that quick queue lookup with one-tap Awaiting decision and plate/VIN/customer search.
+- Pure `filterSummaries` in `src/domain/inspection.ts` covers the query and filter combinations. Simulator light/dark
+  captures and a native build are recorded in `QA.md`; physical-device timing and Android QA remain open.
+
 ## Differences from existing apps
 
 Closest Foundry app: CabQuote (the same cohort). Differences, matching `DESIGN.md`:
