@@ -67,6 +67,13 @@ unit) or skip. Empty home: chart symbol, "No results yet", Add result. One resul
 "Add another result to see a trend". No network states. A value with too many decimals is rejected inline. An
 unreadable database offers backup export before reset.
 
+**Entry checks and feedback (2026-12-17):** Under the value field the result form shows the test's last value and
+date. A value ten times or a tenth of the last one (same unit) adds one warning line, "Check the decimal point": it is
+about typing, never about health, and never blocks Save. After a save, screen readers hear "<test> <value> <unit> saved
+for <date>". Test chips carry a neutral chevron up / chevron down / minus for each test's latest change (no colour
+coding; the spoken label says "latest up"). Settings shows how old the last backup file is (warning symbol and words
+when there is none or it is over 90 days old); no notifications.
+
 **Platform differences and native components:** Native stack, modal sheets, OS date picker, `Alert` for delete, share
 sheet for PDF/CSV. Chart is drawn with `react-native-svg`; every chart has an accessible "View as table" toggle and
 an accessibility summary ("6 results, latest 5.7 %, down 0.3 since March"). Android uses Material Symbols.

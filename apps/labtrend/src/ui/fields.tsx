@@ -31,10 +31,18 @@ export function Field({ label, help, error, icon, style, ...input }: FieldProps)
   );
 }
 
-interface ChipProps { readonly label: string; readonly on: boolean; readonly onPress: () => void; readonly icon?: IconName; readonly hint?: string }
+interface ChipProps {
+  readonly label: string;
+  readonly on: boolean;
+  readonly onPress: () => void;
+  readonly icon?: IconName;
+  readonly hint?: string;
+  /** Spoken label only; defaults to `label`. The visible text is always `label`. */
+  readonly accessibilityLabel?: string;
+}
 
 /** A selectable chip that gives a 120 ms spring on selection, run on the UI thread. */
-export function Chip({ label, on, onPress, icon, hint }: ChipProps) {
+export function Chip({ label, on, onPress, icon, hint, accessibilityLabel }: ChipProps) {
   const { p } = useLabTheme();
   const reduce = useReduceMotion();
   const scale = useRef(new Animated.Value(1)).current;
@@ -53,7 +61,7 @@ export function Chip({ label, on, onPress, icon, hint }: ChipProps) {
     <Animated.View style={{ transform: [{ scale }] }}>
       <Pressable
         accessibilityRole="radio"
-        accessibilityLabel={label}
+        accessibilityLabel={accessibilityLabel ?? label}
         accessibilityHint={hint}
         accessibilityState={{ checked: on }}
         onPress={press}
