@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { demoTab } from '../src/demo';
 import { useApp } from '../src/state/AppState';
 import { Screen } from '../src/ui/components';
 import { ErrorRecovery } from '../src/ui/ErrorRecovery';
@@ -28,7 +29,7 @@ export default function Binder() {
   const { p } = useBinderTheme();
   const insets = useSafeAreaInsets();
   const compact = useCompactTabs();
-  const [tab, setTab] = useState<TabId>('overview');
+  const [tab, setTab] = useState<TabId>(() => demoTab() ?? 'overview');
 
   if (app.loading) {
     return <View style={[styles.center, { backgroundColor: p.canvas }]}><ActivityIndicator accessibilityLabel="Opening your binder" color={p.accent} /></View>;
