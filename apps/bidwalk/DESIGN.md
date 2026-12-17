@@ -14,14 +14,19 @@ construction suite that costs several hundred a month. BidWalk keeps a bid as ro
 selections against allowances, and ends at an accepted estimate. Change orders after acceptance belong to ChangeSlip.
 Competitor captures: TODO (human).
 
-**Design thesis and enduring principles:** *The walk-through.* A bid is a house you walk through: a list of room
+**Design thesis and enduring principles:** _The walk-through._ A bid is a house you walk through: a list of room
 cards, each with its own subtotal and a small gauge of how much of its allowances has been used. What should endure:
 integer cents, rounding once per line with the formula visible, selections that show the overage in plain numbers,
 and an accepted estimate that is frozen.
 
 **Distinct content hierarchy / primary action flow:**
+
 1. Home: bids as cards with the bid total (large), a progress ring of rooms priced out of rooms, and the status
-   (Draft, Presented, Accepted, Declined). Primary action: New bid.
+   (Draft, Presented, Accepted, Declined). Primary action: New bid. The header carries a Search and filter key
+   (selected while its panel or a filter is active): search bid number, title, client, address or room names; chips
+   filter All, Draft, Presented, Accepted, Declined, Void or **Over allowance** (bids with client selections above
+   their allowances). A live "Showing X of Y bids" count, Clear action and No matching bids empty state keep the
+   100-bid performance dataset reachable without scrolling; deleted-draft rows hide only while filtering.
 2. Bid: client, address, currency, markup and contingency (basis points each, user entered, optional), tax rate (basis
    points, optional, off by default). Room cards in walk order, reordered with move-up and move-down icon buttons. Primary action: Add room.
 3. Room: name from editable starters (Kitchen, Bath, Bedroom, Living, Exterior, Basement, Other) and line items:
@@ -46,6 +51,7 @@ titles, system sans for lines, tabular figures for money. Bid total is 36pt.
 
 **Semantic light + dark palettes:** Sage paper and forest green (workers verify every pair at ≥ 4.5:1 and adjust
 minimally).
+
 - Light: canvas `#EFF2EC`, panel `#FAFBF8`, well `#E0E6DA`, ink `#172018`, muted `#4A5648`, rule `#CBD3C4`,
   accent `#2D6A4F`, within `#1E6B3A`, over `#AE2328`, pending `#8A5A00`, void `#5E6670`, onAccent `#FFFFFF`.
 - Dark: canvas `#101511`, panel `#171D18`, well `#212A22`, ink `#EAF0E8`, muted `#A8B5A5`, rule `#303A31`,
@@ -71,18 +77,21 @@ void/decline/delete, share sheet. Android uses Material Symbols via `@foundry/ic
 card spine uses `start`. Gauge label wraps below the bar at large text.
 
 **Usability targets:** A user prices a four-room bid with twelve lines in under 6 minutes. A selection that exceeds
-its allowance shows the overage immediately and in words. Totals match a hand total to the cent.
+its allowance shows the overage immediately and in words. Totals match a hand total to the cent. With 100 bids, a bid
+is found by client, number, address, room or Over allowance in under 2 seconds.
 
 **Three design anti-patterns / explicit do-not-copy list:** (1) No lien, licensing, permit, code or legal claims and
 no e-signature/"binding" claims. (2) No change orders or post-acceptance edits in this app. (3) No default markup,
 contingency or tax rates, and no copied cost-database data.
 
-**Differences from closest apps (four of six dimensions):** vs ChangeSlip: *hierarchy* (rooms and allowance gauges vs a
-contract ledger), *composition* (room cards in walk order vs a project page), *typography* (serif room titles vs
-typewriter mono), *imagery* (room pictograms vs a slip stamp). vs CabQuote: a multi-room bid with allowances, not a
+**Differences from closest apps (four of six dimensions):** vs ChangeSlip: _hierarchy_ (rooms and allowance gauges vs a
+contract ledger), _composition_ (room cards in walk order vs a project page), _typography_ (serif room titles vs
+typewriter mono), _imagery_ (room pictograms vs a slip stamp). vs CabQuote: a multi-room bid with allowances, not a
 single-job quote. Competitors (remodeling suites) lead with project management; BidWalk leads with the walk.
 
-**Date, owner and design-review evidence:** 2026-12-05, App Foundry agent draft. Human review pending.
+**Date, owner and design-review evidence:** 2026-12-05, App Foundry agent draft. 2026-12-16: home bid search/status/
+over-allowance filters added with pure `filterBidEntries` tests; simulator light/dark captures recorded in QA.md.
+Human review and five-user timing remain pending.
 
 ## Performance budgets
 
@@ -91,7 +100,19 @@ lines. Flow: open the app, open a bid, add a room with five lines, record a sele
 
 ```json
 {
-  "ios": { "coldStartP90Ms": 1500, "feedbackP95Ms": 100, "slowFramesPercent": 2, "peakMemoryMiB": 230, "downloadMiB": 40 },
-  "android": { "coldStartP90Ms": 2200, "feedbackP95Ms": 150, "slowFramesPercent": 4, "peakMemoryMiB": 280, "downloadMiB": 45 }
+  "ios": {
+    "coldStartP90Ms": 1500,
+    "feedbackP95Ms": 100,
+    "slowFramesPercent": 2,
+    "peakMemoryMiB": 230,
+    "downloadMiB": 40
+  },
+  "android": {
+    "coldStartP90Ms": 2200,
+    "feedbackP95Ms": 150,
+    "slowFramesPercent": 4,
+    "peakMemoryMiB": 280,
+    "downloadMiB": 45
+  }
 }
 ```

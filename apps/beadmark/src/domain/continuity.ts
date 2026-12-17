@@ -1,6 +1,13 @@
 import { addDays, daysBetween, type DateKey } from './dates.ts';
 import { supersededIds } from './records.ts';
-import { PROCESS_LABELS, type Process, type Qualification, type Settings, type Ticket, type Welder } from './types.ts';
+import {
+  PROCESS_LABELS,
+  type Process,
+  type Qualification,
+  type Settings,
+  type Ticket,
+  type Welder,
+} from './types.ts';
 
 /**
  * Continuity is derived from the inspection log, never typed.
@@ -11,7 +18,11 @@ import { PROCESS_LABELS, type Process, type Qualification, type Settings, type T
  */
 export type ContinuityStatus = 'ok' | 'dueSoon' | 'lapsed';
 
-export const STATUS_WORDS: Readonly<Record<ContinuityStatus, string>> = { ok: 'OK', dueSoon: 'DUE SOON', lapsed: 'LAPSED' };
+export const STATUS_WORDS: Readonly<Record<ContinuityStatus, string>> = {
+  ok: 'OK',
+  dueSoon: 'DUE SOON',
+  lapsed: 'LAPSED',
+};
 
 export interface ProcessContinuity {
   readonly qualification: Qualification;
@@ -53,7 +64,12 @@ export function buildLastUse(tickets: readonly Ticket[]): Map<string, DateKey> {
   return out;
 }
 
-export function processContinuity(q: Qualification, lastUse: ReadonlyMap<string, DateKey>, settings: Settings, today: DateKey): ProcessContinuity {
+export function processContinuity(
+  q: Qualification,
+  lastUse: ReadonlyMap<string, DateKey>,
+  settings: Settings,
+  today: DateKey,
+): ProcessContinuity {
   const ticketDate = lastUse.get(useKey(q.welderId, q.process));
   const last = ticketDate ?? q.qualifiedOn;
   const lapseDate = addDays(last, settings.windowDays);
@@ -70,24 +86,69 @@ export function processContinuity(q: Qualification, lastUse: ReadonlyMap<string,
 }
 
 export function welderContinuity(
-  welder: Welder, quals: readonly Qualification[], lastUse: ReadonlyMap<string, DateKey>, settings: Settings, today: DateKey,
+  welder: Welder,
+  quals: readonly Qualification[],
+  lastUse: ReadonlyMap<string, DateKey>,
+  settings: Settings,
+  today: DateKey,
 ): WelderContinuity {
   const processes = quals
     .filter((q) => q.welderId === welder.id)
     .map((q) => processContinuity(q, lastUse, settings, today))
-    .sort((a, b) => a.daysLeft - b.daysLeft || a.qualification.process.localeCompare(b.qualification.process));
+    .sort(
+      (a, b) =>
+        a.daysLeft - b.daysLeft || a.qualification.process.localeCompare(b.qualification.process),
+    );
   const worst = processes[0];
-  return { welder, processes, worstDaysLeft: worst ? worst.daysLeft : null, worstStatus: worst ? worst.status : null };
+  return {
+    welder,
+    processes,
+    worstDaysLeft: worst ? worst.daysLeft : null,
+    worstStatus: worst ? worst.status : null,
+  };
 }
 
 /** The home board: welders with the soonest lapse first; welders with no qualified process last. */
 export function continuityBoard(
-  welders: readonly Welder[], quals: readonly Qualification[], tickets: readonly Ticket[], settings: Settings, today: DateKey,
+  welders: readonly Welder[],
+  quals: readonly Qualification[],
+  tickets: readonly Ticket[],
+  settings: Settings,
+  today: DateKey,
 ): WelderContinuity[] {
   const lastUse = buildLastUse(tickets);
   return welders
     .map((w) => welderContinuity(w, quals, lastUse, settings, today))
-    .sort((a, b) => (a.worstDaysLeft ?? Infinity) - (b.worstDaysLeft ?? Infinity) || a.welder.stamp.localeCompare(b.welder.stamp));
+    .sort(
+      (a, b) =>
+        (a.worstDaysLeft ?? Infinity) - (b.worstDaysLeft ?? Infinity) ||
+        a.welder.stamp.localeCompare(b.welder.stamp),
+    );
+}
+
+export type ContinuityFilter = 'all' | ContinuityStatus;
+
+/**
+ * Narrows the home board to processes with one status. Rows keep only matching processes, welders with no match are
+ * dropped, and each kept row's worst status/days are recomputed from its remaining processes. Order is preserved.
+ */
+export function filterContinuityBoard(
+  board: readonly WelderContinuity[],
+  filter: ContinuityFilter = 'all',
+): WelderContinuity[] {
+  if (filter === 'all') return [...board];
+  return board
+    .map((w) => {
+      const processes = w.processes.filter((p) => p.status === filter);
+      const worst = processes[0];
+      return {
+        ...w,
+        processes,
+        worstDaysLeft: worst ? worst.daysLeft : null,
+        worstStatus: worst ? worst.status : null,
+      };
+    })
+    .filter((w) => w.processes.length > 0);
 }
 
 export interface BoardCounts {
@@ -116,7 +177,8 @@ export function describeContinuity(p: ProcessContinuity): string {
   const name = PROCESS_LABELS[p.qualification.process];
   const from = p.lastUseFrom === 'ticket' ? 'last logged use' : 'qualified on';
   const base = `${name}: ${STATUS_WORDS[p.status]}. ${from} ${p.lastUse}, window ends ${p.lapseDate}`;
-  if (p.daysLeft < 0) return `${base}, lapsed ${-p.daysLeft} day${p.daysLeft === -1 ? '' : 's'} ago.`;
+  if (p.daysLeft < 0)
+    return `${base}, lapsed ${-p.daysLeft} day${p.daysLeft === -1 ? '' : 's'} ago.`;
   return `${base}, ${p.daysLeft} day${p.daysLeft === 1 ? '' : 's'} left.`;
 }
 
@@ -146,5 +208,10 @@ export function ticketStats(tickets: readonly Ticket[]): TicketStats {
 }
 
 export function sortTickets(tickets: readonly Ticket[]): Ticket[] {
-  return [...tickets].sort((a, b) => b.date.localeCompare(a.date) || b.loggedAt.localeCompare(a.loggedAt) || b.id.localeCompare(a.id));
+  return [...tickets].sort(
+    (a, b) =>
+      b.date.localeCompare(a.date) ||
+      b.loggedAt.localeCompare(a.loggedAt) ||
+      b.id.localeCompare(a.id),
+  );
 }

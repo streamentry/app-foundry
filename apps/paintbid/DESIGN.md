@@ -14,14 +14,19 @@ bright driveways. Large numeric entry, answers readable at arm's length, no colo
 general invoicing app that knows nothing about walls, coats or coverage. PaintBid turns room dimensions into paintable
 area, paint needed and a priced quote in about a minute. Competitor captures: TODO (human).
 
-**Design thesis and enduring principles:** *Measure it, then price it.* A quote is a list of rooms. Each room card leads
+**Design thesis and enduring principles:** _Measure it, then price it._ A quote is a list of rooms. Each room card leads
 with one big figure, its paintable area, computed from length, width and height with openings deducted. Everything
 priced flows from area × coats × the painter's own rate, with the formula one tap away. What should endure:
 integer arithmetic, area as the unit of work, the painter's own numbers (no default rates, no coverage tables), and
 acceptance as an honest record.
 
 **Distinct content hierarchy / primary action flow:**
-1. Home: quotes as cards: customer, address, total (large), status chip with icon and word. Primary action: New quote.
+
+1. Home: quotes as cards: customer, address, total (large), status chip with icon and word. The header carries a
+   Search and filter control: search matches quote number, customer, phone, address or room names; status chips filter
+   All, Draft, Sent, Accepted, Declined or Void with a spoken selected state and a "Showing X of Y quotes" live count.
+   Deleted-draft rows stay visible when unfiltered; an unmatched search shows an EmptyState with Clear filters. The
+   New quote action stays available when the only rows are deleted drafts. Primary action: New quote.
 2. Quote: customer name, phone, job address, currency, unit system (imperial ft or metric m, set once in Settings and
    shown per quote), optional discount (cents), optional tax rate (basis points, off by default). Room cards.
    Primary action: Add room. Total bar pinned to the bottom.
@@ -53,6 +58,7 @@ semibold. Room paintable area 28pt. Micro labels 12pt uppercase with letter spac
 
 **Semantic light + dark palettes:** Drop-cloth canvas and deep teal ink (workers verify every pair at ≥ 4.5:1 and
 adjust minimally).
+
 - Light: canvas `#F4F1EA`, panel `#FFFFFF`, well `#E8E4DA`, ink `#1B1A17`, muted `#57534A`, rule `#D8D3C6`,
   accent `#1F5F7A`, accepted `#1E6B3A`, sent `#8A5A00`, declined `#AE2328`, void `#5E6670`, onAccent `#FFFFFF`.
 - Dark: canvas `#12110F`, panel `#1B1A17`, well `#26241F`, ink `#F1EEE6`, muted `#B3AE9F`, rule `#38352D`,
@@ -81,17 +87,19 @@ accepted (display follows device separator; storage/CSV use "."). Areas and mone
 at large text sizes. Use `start`/`end`.
 
 **Usability targets:** A four-room quote is measured, priced and shared as PDF in under 3 minutes. Every total matches
-a hand total to the cent. A change of one dimension updates area and total with visible feedback in under 100ms.
+a hand total to the cent. A change of one dimension updates area and total with visible feedback in under 100ms. A
+quote among 300 is found by customer, number, address or room name in under 2 seconds.
 
 **Three design anti-patterns / explicit do-not-copy list:** (1) No coverage tables, labor rates, regional price data or
 default tax. (2) No AI estimating, photo-measuring or LiDAR claims. (3) No e-signature, "binding" or licensing claims; no
 payment collection.
 
-**Differences from closest apps (four of six dimensions):** vs CabQuote: *hierarchy* (room area figure vs money owed),
-*composition* (room cards from measurements vs price-book chips), *interaction* (dimension steppers and surface toggles vs
-chips), *imagery* (room pictogram vs domain symbol). vs BidWalk: area-driven painting vs allowance-driven remodel.
+**Differences from closest apps (four of six dimensions):** vs CabQuote: _hierarchy_ (room area figure vs money owed),
+_composition_ (room cards from measurements vs price-book chips), _interaction_ (dimension steppers and surface toggles vs
+chips), _imagery_ (room pictogram vs domain symbol). vs BidWalk: area-driven painting vs allowance-driven remodel.
 
-**Date, owner and design-review evidence:** 2026-12-06, App Foundry agent draft. Human review pending.
+**Date, owner and design-review evidence:** 2026-12-06, App Foundry agent draft. 2026-12-16: home search/filter
+added with a pure `filterQuotes` domain test; screenshot and five-user review still pending.
 
 ## Performance budgets
 
@@ -100,7 +108,19 @@ the app, start a quote, add four rooms, share the PDF.
 
 ```json
 {
-  "ios": { "coldStartP90Ms": 1500, "feedbackP95Ms": 100, "slowFramesPercent": 2, "peakMemoryMiB": 230, "downloadMiB": 40 },
-  "android": { "coldStartP90Ms": 2200, "feedbackP95Ms": 150, "slowFramesPercent": 4, "peakMemoryMiB": 280, "downloadMiB": 45 }
+  "ios": {
+    "coldStartP90Ms": 1500,
+    "feedbackP95Ms": 100,
+    "slowFramesPercent": 2,
+    "peakMemoryMiB": 230,
+    "downloadMiB": 40
+  },
+  "android": {
+    "coldStartP90Ms": 2200,
+    "feedbackP95Ms": 150,
+    "slowFramesPercent": 4,
+    "peakMemoryMiB": 280,
+    "downloadMiB": 45
+  }
 }
 ```

@@ -12,6 +12,16 @@ sheet and share it as text or CSV.
 - **Job sheets:** saved calculations keep their inputs, results and formula text. CSV export is formula-injection safe.
   Backup and restore validate the whole file before any write.
 
+## Recent UX improvement (2026-12-16)
+
+- **Job sheets** now has search across sheet name, note and saved calculation title or calculator type, a live
+  "Showing X of Y sheets" count, Recent / Name A–Z sort toggle, a No matching sheets state with Clear search, and
+  icon-marked actions. The **Save to a job sheet** modal reuses the same search over existing target sheets.
+- Pure `filterSheets` in `src/domain/sheets.ts` covers search and sorting with Node tests.
+- Market comparison (from `DESIGN.md`): ad-filled calculator apps stop at the answer and code-book apps offer no job
+  context; AmpBench keeps the worked calculation with the job. Search and sorting makes those records useful at the
+  200-sheet dataset without adding accounts or a backend.
+
 ## Scope
 
 AmpBench does arithmetic on the values the user enters. It is not a code reference or a compliance tool and does

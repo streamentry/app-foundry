@@ -133,6 +133,7 @@ export const ICONS = {
   erase: { ios: 'delete.left', android: 'backspace' },
   pencil: { ios: 'pencil.and.scribble', android: 'stylus_note' },
   puzzle: { ios: 'square.grid.3x3', android: 'grid_on' },
+  hint: { ios: 'lightbulb', android: 'lightbulb' },
   // Rooms (BidWalk pictograms)
   door: { ios: 'door.left.hand.closed', android: 'door_front' },
   bed: { ios: 'bed.double', android: 'bed' },
