@@ -115,7 +115,7 @@ module.exports = {
     ].join('\n'),
   },
   it: {
-    title: 'PaintBid: preventivi pittura',
+    title: 'PaintBid: preventivi pittore',
     subtitle: 'Dalle misure al preventivo',
     promoText: 'Misura ogni stanza, sottrai le aperture, calcola con le tue tariffe e condividi un preventivo PDF numerato. Ogni cifra mostra la sua formula.',
     keywords: ['imbianchino', 'pittura', 'preventivo', 'preventivo imbianchino', 'calcolo vernice', 'metri quadri', 'artigiano'],
