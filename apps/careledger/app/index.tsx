@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react';
-import { router } from 'expo-router';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { router, type Href } from 'expo-router';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { billsAtStation, earliestUnfinished, nearestDate, STATION_LABELS, stationCounts, type Station } from '../src/domain/index.ts';
+import { demoRoute, demoStation } from '../src/demo';
 import { useApp } from '../src/state/AppState';
 import { BillRow } from '../src/ui/BillRow';
 import { Button, EmptyState, IconButton, Screen, SectionLabel } from '../src/ui/components';
@@ -18,12 +19,21 @@ export default function Home() {
   const { p } = useLedgerTheme();
   const insets = useSafeAreaInsets();
   const { records, today } = app;
-  const [picked, setPicked] = useState<Station | null>(null);
+  const [picked, setPicked] = useState<Station | null>(demoStation);
+  const demoOpened = useRef(false);
   const counts = useMemo(() => stationCounts(records.bills), [records.bills]);
   const station = picked ?? earliestUnfinished(records.bills);
   const shown = useMemo(() => billsAtStation(records.bills, station), [records.bills, station]);
   const nearest = useMemo(() => nearestDate(records.bills, today), [records.bills, today]);
   const people = useMemo(() => new Map(records.recipients.map((r) => [r.id, r.name] as const)), [records.recipients]);
+
+  const ready = !app.loading && !app.error && records.settings.setupDone;
+  useEffect(() => {
+    const route = demoRoute();
+    if (!ready || !route || demoOpened.current) return;
+    demoOpened.current = true;
+    router.push(route as Href);
+  }, [ready]);
 
   if (app.loading) {
     return <View style={[styles.center, { backgroundColor: p.canvas }]}><ActivityIndicator accessibilityLabel="Opening your records" color={p.accent} /></View>;
@@ -39,7 +49,7 @@ export default function Home() {
       <View style={styles.titleRow}>
         <Text accessibilityRole="header" style={[styles.title, { color: p.ink }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>CareLedger</Text>
         <IconButton icon="money" label="Care expenses" onPress={() => router.push('/expenses')} />
-        <IconButton icon="todo" label="Tasks" onPress={() => router.push('/tasks')} />
+        <IconButton icon="done" label="Tasks" onPress={() => router.push('/tasks')} />
         <IconButton icon="settings" label="Settings" onPress={() => router.push('/settings')} />
       </View>
       <StageStrip counts={counts} selected={station} onSelect={setPicked} />

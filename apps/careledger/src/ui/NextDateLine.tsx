@@ -20,7 +20,7 @@ export function NextDateLine({ nearest, bill }: { nearest: NearestDate; bill: Bi
     >
       <Icon name="calendar" size={22} color={p.accent} />
       <View style={styles.text}>
-        <Text style={[styles.title, { color: p.ink }]} numberOfLines={1}>{`${what} ${when}`}</Text>
+        <Text style={[styles.title, { color: p.ink }]} numberOfLines={2}>{`${what} ${when}`}</Text>
         <Text style={[styles.sub, { color: p.muted }]} numberOfLines={1}>{bill.provider}</Text>
       </View>
       <DeadlineChip info={nearest.info} what={what} />

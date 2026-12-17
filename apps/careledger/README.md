@@ -77,3 +77,10 @@ node scripts/check-pro-vertical-apps.mjs careledger
 Engineering candidate, not a release candidate. `docs/RELEASE.md` still requires signed builds, physical-device QA,
 measured performance budgets, independent review, store records and explicit human authorization. A human must also
 review every health-related claim and privacy statement before any submission.
+
+## Store screenshots
+
+Build a Release simulator app with `EXPO_PUBLIC_DEMO_SEED=1`, load `store/demo-seed.sql` (fictional names) into the
+app's `Documents/SQLite/careledger.db`, then launch with `-AppleLocale en_US -CareLedgerDemoStation 0..3` and optionally
+`-CareLedgerDemoRoute bill/<id>|expenses|tasks`. Store builds (`scripts/store/local-build.sh`) unset the flag, so these
+hooks do nothing there.
