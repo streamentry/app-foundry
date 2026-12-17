@@ -8,6 +8,15 @@ Build original, accessible mobile utilities that make a specific job easier than
 
 **Market superiority is a key criterion:** when we develop and ship an app, it must be better than similar apps in the market. Before release, identify the closest competing apps in the app stores, compare them against our candidate on the core task, design and speed, and record concrete evidence that our app is better. Do not ship an app that is only equal to or worse than its market alternatives.
 
+## Long-tail publishing and offline ASO
+
+Plan toward **500 distinct, maintained products across all four Foundries**. App Foundry has a provisional share of 150. Follow the [portfolio roadmap](docs/ROADMAP.md#long-tail-portfolio-plan) before selecting work, changing a title or preparing a store update. Existing approval and release requirements apply.
+
+- For each listing, record market, locale, one primary search phrase, buyer or player, competing alternative and the specific job or mechanic that earns a separate product. Check existing listings for overlap. Consolidate variants that serve the same intent.
+- Use the app brief and ideas registry. Lead with the task for trades and professional tools. For consumer utilities, compare the job alone with the job plus “offline”. Keep the free-first policy.
+- For every title review, record the current name, a natural localized challenger, why offline use matters and where the term belongs. Use the title only when it improves clarity. Otherwise use a supported secondary field, screenshot or description, or omit it. Avoid repeated keywords, cloned listings and literal translations. Check each store’s current metadata rules.
+- Demonstrate the advertised task disconnected on the release build, including restart and recovery. State any required initial download or activation. Preserve product identity and IDs. Record proposed edits and evidence before publishing through the normal release process.
+
 ## Offline-first product strategy
 
 Choose recurring jobs where working locally removes a real obstacle such as an upload restriction, poor connectivity, latency or loss of access. In the app brief, name the user, current workaround, local input, expected result and measurable advantage over the best alternative. Reject a proposal whose only advantage is an offline badge.
