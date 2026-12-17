@@ -16,15 +16,20 @@ start a visit in one tap.
 sheet, or a workforce suite built for large janitorial firms. SweepProof gives each site a checklist, a timed visit
 record and a monthly report the manager can read. Competitor captures: TODO (human).
 
-**Design thesis and enduring principles:** *Expected versus done.* Each site declares which weekdays it should be
+**Design thesis and enduring principles:** _Expected versus done._ Each site declares which weekdays it should be
 cleaned. Home is a short list of today's sites, each with a clear state: Expected, In progress, Done, Done with
 issues, Missed. Missed is visible, not hidden, which is the accountability the property manager buys. What should
 endure: a closed visit is an immutable record, the report shows skips and issues in words, and nothing is claimed
 that the record cannot support.
 
 **Distinct content hierarchy / primary action flow:**
+
 1. Home: today's sites as cards with a state chip (symbol + word), expected-time window (optional), and the last visit
    date. A progress ring of sites done out of sites expected today. Primary action: Start visit (picks the site).
+   The site picker is a virtualised list (FlashList) so the 60-site budget stays fast. It opens on **Expected today**
+   (count in the chip label), switches to **All sites**, searches by name, address, contact name or phone digits
+   (spaces and punctuation ignored), and sorts expected sites first then by time window and name. No matches shows an
+   EmptyState with Clear search; a day with nothing expected shows an EmptyState with Show all sites.
 2. Site: name, address, contact name and phone (the property manager), expected weekdays (seven toggles), optional
    expected window start/end (minutes since midnight, time pickers), and the checklist. Checklist areas are editable
    (Entry, Restrooms, Kitchen, Floors, Trash, Windows, Other; starter names only). Each area has tasks. Primary action:
@@ -51,6 +56,7 @@ that the record cannot support.
 counts in tabular figures; the site name 20pt semibold. The progress ring figure 32pt.
 
 **Semantic light + dark palettes:** Clean teal and slate (workers verify every pair at ≥ 4.5:1 and adjust minimally).
+
 - Light: canvas `#EEF3F2`, panel `#FFFFFF`, well `#DDE7E5`, ink `#13201F`, muted `#465857`, rule `#C9D6D4`,
   accent `#0F6B63`, done `#1E6B3A`, issue `#8A5A00`, missed `#AE2328`, expected `#2F3E9E`, void `#5E6670`,
   onAccent `#FFFFFF`.
@@ -81,19 +87,22 @@ names follow the locale and the user's week start. State words never truncate at
 control wraps to a labelled list.
 
 **Usability targets:** A crew lead logs a ten-task visit in under 90 seconds. Starting a visit takes two taps from a cold
-launch. A monthly report for one site is shared in under 30 seconds.
+launch; with 60 sites, the target site is found by typing the first letters of its name or address or filtering
+Expected today without scrolling. A monthly report for one site is shared in under 30 seconds.
 
 **Three design anti-patterns / explicit do-not-copy list:** (1) No claim that a clean "is verified", GPS-proven or
 tamper-proof; no health, safety or compliance claims (no "disinfected", "OSHA", "audit-ready"). (2) No worker
 surveillance: no location, no background tracking, no per-person scoring. (3) No editing closed visits; no hiding
 missed days.
 
-**Differences from closest apps (four of six dimensions):** vs `cleaning-schedule` prototype (household chores): *hierarchy*
-(expected-versus-done per site vs a chore list), *composition* (today's sites plus a progress ring vs a calendar),
-*interaction* (timed visit with Done/Skip/Issue vs checkbox), *imagery* (site and area pictograms vs plain list). vs
+**Differences from closest apps (four of six dimensions):** vs `cleaning-schedule` prototype (household chores): _hierarchy_
+(expected-versus-done per site vs a chore list), _composition_ (today's sites plus a progress ring vs a calendar),
+_interaction_ (timed visit with Done/Skip/Issue vs checkbox), _imagery_ (site and area pictograms vs plain list). vs
 DryTrace/FlareCheck: a recurring service log, not an inspection with dry goals or deficiencies.
 
-**Date, owner and design-review evidence:** 2026-12-06, App Foundry agent draft. Human review pending.
+**Date, owner and design-review evidence:** 2026-12-06, App Foundry agent draft. 2026-12-16: picker moved to a
+virtualised list with search, Expected today/All scope, expected-first ordering and designed empty states; domain
+search test added. Device captures and five-user timing still pending.
 
 ## Performance budgets
 
@@ -102,7 +111,19 @@ task results. Flow: open the app, start a visit, mark ten tasks, finish, make th
 
 ```json
 {
-  "ios": { "coldStartP90Ms": 1500, "feedbackP95Ms": 100, "slowFramesPercent": 2, "peakMemoryMiB": 230, "downloadMiB": 40 },
-  "android": { "coldStartP90Ms": 2200, "feedbackP95Ms": 150, "slowFramesPercent": 4, "peakMemoryMiB": 280, "downloadMiB": 45 }
+  "ios": {
+    "coldStartP90Ms": 1500,
+    "feedbackP95Ms": 100,
+    "slowFramesPercent": 2,
+    "peakMemoryMiB": 230,
+    "downloadMiB": 40
+  },
+  "android": {
+    "coldStartP90Ms": 2200,
+    "feedbackP95Ms": 150,
+    "slowFramesPercent": 4,
+    "peakMemoryMiB": 280,
+    "downloadMiB": 45
+  }
 }
 ```

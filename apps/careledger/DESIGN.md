@@ -15,14 +15,19 @@ hold music. CareLedger puts each bill next to the plan's explanation of benefits
 difference in plain numbers, and walks an appeal as a checklist with a date the user sets. Competitor captures: TODO
 (human).
 
-**Design thesis and enduring principles:** *The paper trail.* Every bill is a horizontal track of stations: Received,
+**Design thesis and enduring principles:** _The paper trail._ Every bill is a horizontal track of stations: Received,
 Statement matched, Decided, Closed. The home screen is a stage strip (count per station, tappable) above the bills
 waiting at the earliest unfinished station. The user always sees where each piece of paper is in its journey. What
 should endure: typed values only, integer cents, the user's own deadlines, and no advice.
 
 **Distinct content hierarchy / primary action flow:**
+
 1. Home: stage strip (Received n, Matched n, Appeal n, Closed n) with a dot track; below it "Next up" sorted by the
-   nearest user-set date, then oldest received. Primary action: Add bill.
+   nearest user-set date, then oldest received. Primary action: Add bill. When bills exist, a search field under the
+   strip searches **every station** by provider, recipient first name, service/received/due/appeal date, billed/asked/
+   share amount or state word; results sort by Next up, the section label reads "Search results: N", and no matches
+   shows No matching bills with Clear search. Clearing returns to the selected station. This keeps the 1,200-bill
+   budget reachable when the user does not remember which station holds a bill.
 2. Bill: recipient (first name/initials), provider label, service date, received date, billed amount, amount the bill
    asks for (cents), due date (optional). Statement panel (EOB, typed): billed, plan allowed, plan paid, your share
    (cents). Mismatch = bill asks for − EOB your share. If > 0: "Bill asks $X more than the statement shows" with a
@@ -52,6 +57,7 @@ keep `YYYY-MM-DD` (2026-12-17).
 
 **Semantic light + dark palettes:** Lilac-grey paper and plum (workers verify every pair at ≥ 4.5:1 and adjust
 minimally).
+
 - Light: canvas `#F3F0F5`, panel `#FFFFFF`, well `#E7E1EC`, ink `#1C1620`, muted `#574D5F`, rule `#D8D0DE`,
   accent `#6B3A7D`, onAccent `#FFFFFF`, settled `#1E6B3A`, waiting `#8A5A00`, question `#AE2328`, void `#5E6670`.
 - Dark: canvas `#141016`, panel `#1D1820`, well `#28212C`, ink `#F1ECF4`, muted `#B6AABD`, rule `#3A3040`,
@@ -81,18 +87,21 @@ track mirrors in RTL (Received starts at the leading edge). At the largest text 
 labelled list.
 
 **Usability targets:** A first-time user enters a bill and its statement and reads the mismatch in under 2 minutes.
-Finding the next appeal date takes one glance at home. Totals match a hand total to the cent.
+Finding the next appeal date takes one glance at home. Totals match a hand total to the cent. With 1,200 bills, a
+bill is found by provider, person, date or amount across all stations in under 2 seconds.
 
 **Three design anti-patterns / explicit do-not-copy list:** (1) No medical, billing, insurance or legal advice, no
 "you are overcharged", no HIPAA or compliance claims. (2) No bank linking, OCR, AI letters or sibling sharing. (3) No
 member IDs, SSNs or diagnoses requested; no shipped appeal deadlines or payer rules.
 
-**Differences from closest apps (four of six dimensions):** vs medication-checklist / elderly-routine: *hierarchy*
-(paperwork stage strip vs daily checklist), *composition* (horizontal journey tracks vs time-of-day rows),
-*interaction* (state advance with records vs tick-off), *imagery* (envelope and statement vs pills and sun). vs
+**Differences from closest apps (four of six dimensions):** vs medication-checklist / elderly-routine: _hierarchy_
+(paperwork stage strip vs daily checklist), _composition_ (horizontal journey tracks vs time-of-day rows),
+_interaction_ (state advance with records vs tick-off), _imagery_ (envelope and statement vs pills and sun). vs
 ChangeSlip/CabQuote: no pinned total bar or numbered slips; the hero is position in a journey, not a sum.
 
-**Date, owner and design-review evidence:** 2026-12-05, App Foundry agent draft. Human review pending.
+**Date, owner and design-review evidence:** 2026-12-05, App Foundry agent draft. 2026-12-16: home cross-station bill
+search added with pure `searchBills` tests; simulator captures recorded in QA.md. Human review and five-user timing
+remain pending.
 
 ## Performance budgets
 
@@ -102,7 +111,19 @@ checklist, make the PDF.
 
 ```json
 {
-  "ios": { "coldStartP90Ms": 1500, "feedbackP95Ms": 100, "slowFramesPercent": 2, "peakMemoryMiB": 230, "downloadMiB": 40 },
-  "android": { "coldStartP90Ms": 2200, "feedbackP95Ms": 150, "slowFramesPercent": 4, "peakMemoryMiB": 280, "downloadMiB": 45 }
+  "ios": {
+    "coldStartP90Ms": 1500,
+    "feedbackP95Ms": 100,
+    "slowFramesPercent": 2,
+    "peakMemoryMiB": 230,
+    "downloadMiB": 40
+  },
+  "android": {
+    "coldStartP90Ms": 2200,
+    "feedbackP95Ms": 150,
+    "slowFramesPercent": 4,
+    "peakMemoryMiB": 280,
+    "downloadMiB": 45
+  }
 }
 ```

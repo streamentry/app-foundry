@@ -13,11 +13,22 @@ Record only what was actually run. Screenshots go in `qa/`. All steps on iOS and
 ## Device script
 
 ### First run and empty states
+
 - [ ] Clean install: home shows the setup card (business name, Feet or Metres, Start). After Start: roller symbol, "No quotes yet", New quote.
 - [ ] New quote with no customer name: refused with a message. With a name: opens the quote, "No rooms yet" with Add room.
 - [ ] A quote with no rooms cannot be sent ("Add at least one room").
 
+### Search, filter and numbering edge cases
+
+- [ ] With five quotes across statuses, open Search and filter from the header. Search by customer, address, quote number and a room name; results narrow as typed and case is ignored.
+- [ ] Filter Draft, then Sent, then Accepted, Declined, Void and All; the selected chip shows a check icon and accessible selected state, and the live count reads "Showing X of Y quotes".
+- [ ] Search with no matches: EmptyState "No matching quotes" with Clear filters; New quote is hidden until cleared.
+- [ ] Clear search with the X in the field and Clear in the panel; both reset query and status.
+- [ ] Delete every draft so only deleted-draft rows remain: New quote is still visible in the footer, and the next quote skips every already-issued or deleted number.
+- [ ] VoiceOver/TalkBack: search field, filter button active/selected state, status radios and the result count are announced; all targets are at least 44pt/48dp.
+
 ### Rooms and maths
+
 - [ ] Add a 12 x 10 x 8 ft room: live area reads 472 ft2 (walls 352 plus ceiling 120). Add a door (1 x 21) and two windows (2 x 15): 421 ft2.
 - [ ] With Rates and paint set (walls 0.55, ceiling 0.60, trim 1.25, door 45, window 30; 2 coats on walls and trim, 1 on the rest; trim and doors and windows on, 2 doors, 2 windows): room price 663.10.
 - [ ] Switch a surface off: the area figure, price and share bar update; the count-up runs (instant with Reduce Motion).
@@ -30,6 +41,7 @@ Record only what was actually run. Screenshots go in `qa/`. All steps on iOS and
 - [ ] A discount larger than the subtotal: the total never goes below zero and Send quote refuses.
 
 ### Status machine
+
 - [ ] Draft offers Send quote, Share PDF, Text summary, Duplicate, Void quote, Delete draft, and Add room as the bar action.
 - [ ] Sent: Record accepted (bar), Record declined, Void quote, Duplicate. Rooms and rates cannot be edited.
 - [ ] Record accepted: name required, date picker, method, note, banner "Acceptance record — not an electronic signature". After saving: success haptic, ACCEPTED chip, read-only, record card shown.
@@ -37,10 +49,12 @@ Record only what was actually run. Screenshots go in `qa/`. All steps on iOS and
 - [ ] Declined can be voided. Void needs a reason; void is terminal.
 
 ### Numbering
+
 - [ ] The first quote is PB-0001. Delete a draft (confirm): the list shows "PB-000N deleted draft" and the next quote skips it.
 - [ ] Change the prefix in Settings: new quotes use it, old ones keep theirs.
 
 ### Share, export, backup, restore, delete
+
 - [ ] Share PDF: rooms, areas, lines, totals, terms and status. Names with `<b>`, `&` and quotes appear literally.
 - [ ] Text summary opens Messages with the summary, addressed to the saved phone number.
 - [ ] Export CSV: a customer named `=1+1` opens as text; no cell starts with a minus.
@@ -48,12 +62,13 @@ Record only what was actually run. Screenshots go in `qa/`. All steps on iOS and
 - [ ] Unreadable database (simulate in a debug build): Try again, Save backup and Reset data (two confirmations) are offered.
 
 ### Accessibility and layout
+
 - [ ] VoiceOver and TalkBack: quote cards read number, customer, total, status and rooms; steppers adjust with swipe up and down; status is always a word with a symbol.
 - [ ] Largest text size: the 34pt total and 28pt area figures wrap instead of truncating; forms scroll; footers stay above the keyboard.
 - [ ] Dark mode, RTL and iPad landscape (content column at most 720pt). Targets are at least 44pt on iOS and 48dp on Android.
 
 ## Results
 
-| Date | Build | Device | Result |
-| --- | --- | --- | --- |
-| 2026-12-06 | Domain tests, typecheck, lint, JS bundle | none | No device or simulator run yet. |
+| Date       | Build                                    | Device | Result                          |
+| ---------- | ---------------------------------------- | ------ | ------------------------------- |
+| 2026-12-06 | Domain tests, typecheck, lint, JS bundle | none   | No device or simulator run yet. |

@@ -33,6 +33,10 @@ measuring or payment collection.
 - Paint: containers = round up(coat-area / coverage); materials = containers x price plus an optional markup in basis
   points. Walls and ceiling count as coat-area; trim, doors and windows do not.
 - Totals: rooms + materials, minus the discount (capped at the subtotal), plus tax on the remainder.
+- Home search and status filter (`filterQuotes`): matches quote number, customer, phone, address or room names
+  without changing stored order; selected chips carry a check icon and a live "Showing X of Y quotes" count. Deleted
+  draft numbers remain visible when unfiltered, and the New quote action remains reachable when only deleted rows
+  exist.
 - Status machine: draft -> sent -> accepted or declined; any non-accepted quote can be void with a reason. Only
   drafts are editable or deletable. Accepted quotes are read-only; change one by duplicating it.
 - Numbers (PB-0001) come from one counter that only rises. A deleted draft leaves a tombstone and the list shows

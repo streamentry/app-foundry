@@ -13,14 +13,21 @@ start an inspection.
 a price, or a shop system priced for bigger shops. LiftSheet turns one pass over the car into a graded inspection and
 an estimate in the same sheet, and records the customer's decision per item. Competitor captures: TODO (human).
 
-**Design thesis and enduring principles:** *The car, read top to bottom.* The inspection is a vertical rail of
+**Design thesis and enduring principles:** _The car, read top to bottom._ The inspection is a vertical rail of
 systems, each with a three-state control (OK, Watch, Fix) that can be set with one thumb tap. A Fix item opens its
 price in place, so the inspection and the estimate are one surface. What should endure: grading in words and symbols,
 integer cents, the customer decision as a record, and the user typing their own labor and parts numbers.
 
 **Distinct content hierarchy / primary action flow:**
+
 1. Home: vehicles in progress as cards (year make model, plate or VIN tail) with a three-segment bar showing counts of
    OK / Watch / Fix, and an "awaiting decision" badge. Primary action: New inspection.
+   The two headline counters on the board are filters: tapping **Open** narrows to open inspections, tapping
+   **Awaiting decision** narrows to vehicles with pending lines, and tapping the selected counter again shows all;
+   the selected cell carries a checkmark and spoken selected state. A header Search control opens a search field matching
+   number, vehicle label, plate, VIN, customer or phone digits (formatting ignored). The section label shows "X of Y"
+   with a live region; no matches shows an EmptyState with Clear filters. This keeps the 300-vehicle dataset reachable
+   in one or two taps without adding a second navigation layer.
 2. Vehicle: customer name and phone, year, make, model, plate, optional VIN, odometer (integer, unit km or mi),
    notes. A VIN is stored as typed text. If it has 17 characters and fails the published ISO 3779 check digit, show
    "Check digit does not match — verify the VIN" as a warning, never a block (the check is not valid outside North
@@ -46,6 +53,7 @@ bold caps with letter spacing). Odometer and money use tabular figures. Estimate
 
 **Semantic light + dark palettes:** Garage-wall indigo with traffic-state colours that always carry a symbol and a word
 (workers verify every pair at ≥ 4.5:1 and adjust minimally).
+
 - Light: canvas `#EDEFF2`, panel `#FFFFFF`, well `#DFE3E9`, ink `#12161C`, muted `#454D5A`, rule `#CDD2DA`,
   accent `#2F3E9E`, ok `#1E6B3A`, watch `#8A5A00`, fix `#AE2328`, declined `#5E6670`, onAccent `#FFFFFF`.
 - Dark: canvas `#0F1217`, panel `#171B22`, well `#212733`, ink `#EDEFF4`, muted `#A9B1C0`, rule `#2F3644`,
@@ -72,18 +80,21 @@ delete/decline, share sheet, `Linking` for `sms:` and `tel:`. Android uses Mater
 unit is a user setting. State words never truncate at large text; the three-state control wraps to a labelled list.
 
 **Usability targets:** A 10-system inspection with two Fix items priced is done in under 4 minutes. Customer decision
-on a line is recorded in under 15 seconds. Totals match a hand total to the cent.
+on a line is recorded in under 15 seconds. Totals match a hand total to the cent. With 300 open/historical vehicles, a
+vehicle is found by plate, VIN, customer, number or one tap on Awaiting decision in under 2 seconds.
 
 **Three design anti-patterns / explicit do-not-copy list:** (1) No repair-quality, safety or roadworthiness claims and
 no auto-grading. (2) No licensed labor times, part numbers or OEM data. (3) No colour-only state; no e-signature or
 "binding" claims.
 
-**Differences from closest apps (four of six dimensions):** vs CabQuote: *hierarchy* (state rail and awaiting-decision
-badge vs money-owed figures), *composition* (one vertical inspection surface vs a line builder), *typography* (heavy
-state words vs tabular totals), *interaction* (three-state thumb control vs price-book chips). Competitors (shop
+**Differences from closest apps (four of six dimensions):** vs CabQuote: _hierarchy_ (state rail and awaiting-decision
+badge vs money-owed figures), _composition_ (one vertical inspection surface vs a line builder), _typography_ (heavy
+state words vs tabular totals), _interaction_ (three-state thumb control vs price-book chips). Competitors (shop
 management suites) lead with scheduling and parts ordering; LiftSheet leads with the inspection.
 
-**Date, owner and design-review evidence:** 2026-12-05, App Foundry agent draft. Human review pending.
+**Date, owner and design-review evidence:** 2026-12-05, App Foundry agent draft. 2026-12-16: home board counters
+became filters, header search added and empty state designed; pure `filterSummaries` tested. Device review by five
+target users remains pending.
 
 ## Performance budgets
 
@@ -92,7 +103,19 @@ and 6,000 estimate lines. Flow: open the app, start an inspection, grade ten sys
 
 ```json
 {
-  "ios": { "coldStartP90Ms": 1500, "feedbackP95Ms": 100, "slowFramesPercent": 2, "peakMemoryMiB": 230, "downloadMiB": 40 },
-  "android": { "coldStartP90Ms": 2200, "feedbackP95Ms": 150, "slowFramesPercent": 4, "peakMemoryMiB": 280, "downloadMiB": 45 }
+  "ios": {
+    "coldStartP90Ms": 1500,
+    "feedbackP95Ms": 100,
+    "slowFramesPercent": 2,
+    "peakMemoryMiB": 230,
+    "downloadMiB": 40
+  },
+  "android": {
+    "coldStartP90Ms": 2200,
+    "feedbackP95Ms": 150,
+    "slowFramesPercent": 4,
+    "peakMemoryMiB": 280,
+    "downloadMiB": 45
+  }
 }
 ```

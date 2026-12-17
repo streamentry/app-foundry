@@ -38,6 +38,16 @@ Backups validate the **whole file** (shapes, bounds, duplicate ids, foreign keys
 deficiencies match deficient results of finished inspections) before a confirmed, transactional replace.
 CSV cells starting with `= + - @` tab or carriage return are prefixed with `'`. The PDF HTML escapes every string.
 
+## Recent UX improvement (2026-12-16)
+
+- **Open deficiencies triage:** the list from the home count now has All / Critical / Major / Minor filters with
+  global counts, a live "Showing X of Y open" line, selected state and a tap-again reset. Zero-count filters are
+  disabled, and empty states cover both no findings and a filtered severity with a short action. Pure
+  `countDeficiencies` and `filterDeficiencies` in `src/domain/inspection.ts` are covered by tests.
+- Market comparison (from `DESIGN.md`): paper forms and clipboard notes have no triage view, while per-seat
+  enterprise inspection suites bury findings in reports. FlareCheck derives one worst-first list from the walk,
+  and now isolates critical or major findings in one tap without losing the global count.
+
 ## Run
 
 ```sh

@@ -47,6 +47,16 @@ orders after acceptance are out of scope here (they belong to ChangeSlip, which 
 - **CSV:** one row per line; cells starting with `= + - @ tab CR` get a leading apostrophe; amounts are unsigned.
 - **PDF HTML** escapes every interpolated string.
 
+## Recent UX improvement (2026-12-16)
+
+- Home now has **Search and filter**: search bid number, title, client, address or room names; filter All, Draft,
+  Presented, Accepted, Declined, Void or **Over allowance** (selection overage > 0). Active key state, live
+  "Showing X of Y bids" count, Clear and a defined No matching bids empty state. Pure `filterBidEntries` in
+  `src/domain/workflow.ts` is covered by tests.
+- Market comparison (from `DESIGN.md`): remodeling suites lead with project management and can search job records,
+  while a notebook/spreadsheet has no index; BidWalk keeps its room-by-room walk but now surfaces over-allowance bids
+  and finds any bid by client, number, address or room without scrolling the 100-bid dataset.
+
 ## Interpretations of DESIGN.md (flagged for the human review)
 
 - A room's left spine is amber while it has no lines, red while an allowance is over, and the accent green otherwise.

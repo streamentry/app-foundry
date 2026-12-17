@@ -27,9 +27,11 @@ export function totalsOf(co: Pick<ChangeOrder, 'lines' | 'taxBps' | 'isCredit'>)
 export const signedTotal = (co: ChangeOrder): number => totalsOf(co).signed;
 
 /** Only approved change orders move the contract sum. */
-export const countsTowardSum = (co: Pick<ChangeOrder, 'status'>): boolean => co.status === 'approved';
+export const countsTowardSum = (co: Pick<ChangeOrder, 'status'>): boolean =>
+  co.status === 'approved';
 /** Draft and sent change orders are exposure: written or proposed but not agreed. */
-export const isPending = (co: Pick<ChangeOrder, 'status'>): boolean => co.status === 'draft' || co.status === 'sent';
+export const isPending = (co: Pick<ChangeOrder, 'status'>): boolean =>
+  co.status === 'draft' || co.status === 'sent';
 
 export interface ProjectSummary {
   readonly project: Project;
@@ -52,7 +54,8 @@ export interface ProjectSummary {
 
 export function summarizeProject(project: Project, cos: readonly ChangeOrder[]): ProjectSummary {
   const mine = cos.filter((c) => c.projectId === project.id);
-  const sum = (pick: (c: ChangeOrder) => boolean) => mine.filter(pick).reduce((s, c) => s + signedTotal(c), 0);
+  const sum = (pick: (c: ChangeOrder) => boolean) =>
+    mine.filter(pick).reduce((s, c) => s + signedTotal(c), 0);
   const approvedMinor = sum(countsTowardSum);
   const sentMinor = sum((c) => c.status === 'sent');
   const draftMinor = sum((c) => c.status === 'draft');
@@ -74,27 +77,51 @@ export function summarizeProject(project: Project, cos: readonly ChangeOrder[]):
 }
 
 export type LedgerRow =
-  | { readonly kind: 'co'; readonly number: number; readonly co: ChangeOrder; readonly signedMinor: number; readonly counted: boolean; readonly runningMinor: number }
+  | {
+      readonly kind: 'co';
+      readonly number: number;
+      readonly co: ChangeOrder;
+      readonly signedMinor: number;
+      readonly counted: boolean;
+      readonly runningMinor: number;
+    }
   | { readonly kind: 'deleted'; readonly number: number; readonly tombstone: Tombstone };
 
 /**
  * The project ledger in number order: every change order (with whether it counts and the revised sum
  * after it, by number) and a row for each deleted draft so a gap in the numbers is explained.
  */
-export function buildLedger(project: Project, cos: readonly ChangeOrder[], tombstones: readonly Tombstone[]): readonly LedgerRow[] {
+export function buildLedger(
+  project: Project,
+  cos: readonly ChangeOrder[],
+  tombstones: readonly Tombstone[],
+): readonly LedgerRow[] {
   const rows: LedgerRow[] = [];
   let running = project.originalMinor;
   const mine = cos.filter((c) => c.projectId === project.id);
   const entries = [
     ...mine.map((co) => ({ number: co.number, co, tombstone: null as Tombstone | null })),
-    ...tombstones.filter((t) => t.projectId === project.id).map((tombstone) => ({ number: tombstone.number, co: null as ChangeOrder | null, tombstone })),
+    ...tombstones
+      .filter((t) => t.projectId === project.id)
+      .map((tombstone) => ({
+        number: tombstone.number,
+        co: null as ChangeOrder | null,
+        tombstone,
+      })),
   ].sort((a, b) => a.number - b.number);
   for (const e of entries) {
     if (e.co) {
       const counted = countsTowardSum(e.co);
       const signedMinor = signedTotal(e.co);
       if (counted) running += signedMinor;
-      rows.push({ kind: 'co', number: e.number, co: e.co, signedMinor, counted, runningMinor: running });
+      rows.push({
+        kind: 'co',
+        number: e.number,
+        co: e.co,
+        signedMinor,
+        counted,
+        runningMinor: running,
+      });
     } else if (e.tombstone) {
       rows.push({ kind: 'deleted', number: e.number, tombstone: e.tombstone });
     }
@@ -106,11 +133,42 @@ export function buildLedger(project: Project, cos: readonly ChangeOrder[], tombs
 export const deletedLabel = (number: number): string => `${formatCoNumber(number)} deleted draft`;
 
 /** Checks the never-reuse invariant for one project: unique numbers, and a counter past all of them. */
-export function assertNumberIntegrity(project: Project, cos: readonly ChangeOrder[], tombstones: readonly Tombstone[]): void {
+export function assertNumberIntegrity(
+  project: Project,
+  cos: readonly ChangeOrder[],
+  tombstones: readonly Tombstone[],
+): void {
   const numbers = [
     ...cos.filter((c) => c.projectId === project.id).map((c) => c.number),
     ...tombstones.filter((t) => t.projectId === project.id).map((t) => t.number),
   ];
-  if (new Set(numbers).size !== numbers.length) throw new RangeError(`Project "${project.name}" reuses a change order number`);
-  if (numbers.some((n) => n >= project.nextNumber)) throw new RangeError(`Project "${project.name}" has a next number that would reuse an existing one`);
+  if (new Set(numbers).size !== numbers.length)
+    throw new RangeError(`Project "${project.name}" reuses a change order number`);
+  if (numbers.some((n) => n >= project.nextNumber))
+    throw new RangeError(
+      `Project "${project.name}" has a next number that would reuse an existing one`,
+    );
+}
+
+export type ProjectFilter = 'all' | 'pending' | 'changed';
+
+/**
+ * Narrows the home project list. Query matches project name, client, address or notes (ignoring case and surrounding
+ * spaces); `pending` keeps projects with draft or sent change orders, `changed` keeps projects with approved ones.
+ * Results keep their input order.
+ */
+export function filterProjects(
+  summaries: readonly ProjectSummary[],
+  query: string,
+  filter: ProjectFilter = 'all',
+): ProjectSummary[] {
+  const needle = query.trim().toLocaleLowerCase();
+  return summaries.filter((s) => {
+    if (filter === 'pending' && s.pendingCount === 0) return false;
+    if (filter === 'changed' && s.approvedCount === 0) return false;
+    if (!needle) return true;
+    return [s.project.name, s.project.client, s.project.address, s.project.notes].some((field) =>
+      field.toLocaleLowerCase().includes(needle),
+    );
+  });
 }

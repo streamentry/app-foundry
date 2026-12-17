@@ -12,10 +12,12 @@ been run on a device yet.
   escaping, backup round trip and rejection, report escaping, palette contrast.
 - `npm run typecheck -w @foundry/unitminute`, `./node_modules/.bin/eslint apps/unitminute`,
   `node scripts/check-pro-vertical-apps.mjs unitminute`, `node scripts/check-ui-copy.mjs`.
+- Claim search/status filters: `npm test -w @foundry/unitminute` covers `filterClaims` by client code, payer, dates, denial/write-off notes, amount and status word plus status filters.
 
 ## Device script
 
 ### First run, empty and error states
+
 - [ ] Clean install: Today shows "Set up your services", the rule line and its source, and one service field. Start with
       no code is rejected. Two equal codes are rejected. Add service stops at three.
 - [ ] After setup, the dial is empty, the caption reads "Tap a service to start", and the pills show the codes.
@@ -28,6 +30,7 @@ been run on a device yet.
 - [ ] Airplane mode: everything works, no network prompt appears.
 
 ### Timing
+
 - [ ] One tap from launch (with a remembered client code) starts a pill; the ring starts filling and the caption names it.
 - [ ] Tapping another pill switches; tapping the running pill does nothing. An untimed pill shows a check and is added once.
 - [ ] Pause stops the clock and shows Resume. Resume restarts the last timed code. Force-quit while running and reopen:
@@ -41,6 +44,7 @@ been run on a device yet.
       is flagged and cannot be logged until its minutes are edited.
 
 ### Units and logging
+
 - [ ] 23 min of A and 12 min of B: 2 units, A 1 and B 1, working lines read as in the README. 7 minutes alone gives 0
       units; 8 gives 1; 23 gives 2; 38 gives 3.
 - [ ] Three codes of 10 minutes: "Tie — you choose"; Log is disabled until two are chosen; the choice is saved; editing a
@@ -53,6 +57,7 @@ been run on a device yet.
 - [ ] Double-tapping any action (pill, Finish, Log, Save) does one thing.
 
 ### Claims
+
 - [ ] Add a claim with 1,250.50 (and 1.250,50 in a comma locale): the list shows the right amount. Zero, negative and three
       decimals are rejected. Submitted before the service date is rejected.
 - [ ] Submitted shows Mark paid and Mark denied only. Denied shows Appeal and Write off. Appealed shows Mark paid, Mark
@@ -64,6 +69,7 @@ been run on a device yet.
 - [ ] The currency cannot change once a claim exists.
 
 ### Share, data and accessibility
+
 - [ ] Day sheet for a date with sessions opens the share sheet with a PDF showing minutes, working and the rule source; a
       date with none says so.
 - [ ] CSV opens in a spreadsheet; a payer typed as `=1+1` shows as text. Backup then Restore on a second device restores
@@ -71,3 +77,5 @@ been run on a device yet.
 - [ ] Delete all asks twice and returns to first run.
 - [ ] VoiceOver and TalkBack read every control, the dial ("N timed minutes, N units, lap N"), each pill ("timed" or
       "untimed, counts once") and each chip's word. Targets are at least 44pt / 48dp. Light and dark contrast looks right.
+
+| 2026-12-16 | Release simulator build (`expo prebuild` + `xcodebuild`, JS entry-…) | iPhone 17 Pro simulator, iOS 26.5 | Fresh native build succeeded; seeded settings, 3 labels and 5 claims (submitted, denied with appeal date, appealed, paid, written off; outstanding $134.00). Captured claims light/dark and filtered-search light/dark with query "blue" + Denied showing "Showing 1 of 5 claims" to `/Volumes/SANDISK-Data/app-foundry-builds/unitminute/qa/`. Filtered state used temporary initial-state and `/claims` redirect; source restored and final build rebuilt. No physical device, Android emulator, VoiceOver/TalkBack, large-text or 6,000-session/1,500-claim performance run yet. |

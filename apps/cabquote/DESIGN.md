@@ -13,14 +13,20 @@ recorded) and start a new quote in one tap.
 or a field-service suite that is built for dispatchers. CabQuote builds a quote from the user's own price book in under
 a minute, records a deposit, and turns an accepted quote into one numbered invoice. Competitor captures: TODO (human).
 
-**Design thesis and enduring principles:** *The truck-door clipboard.* The total is the hero: a large figure pinned to
+**Design thesis and enduring principles:** _The truck-door clipboard._ The total is the hero: a large figure pinned to
 the bottom of the quote, always visible, always reconciled to the line items. Everything else is a chip, a stepper or
 a price-book tap. What should endure: integer cents, numbers that are never reused, an accepted quote that cannot
 change underneath an invoice, and approval/deposit as honest records.
 
 **Distinct content hierarchy / primary action flow:**
+
 1. Home: three figures (To collect, Deposits held, This month's invoiced) over a short job list with status chips
    (Draft, Sent, Accepted, Invoiced, Paid). Primary action: New quote (customer picker or quick-add).
+   With 1,500 quotes in the budget dataset, the title bar carries a Search and filter key (selected state while its
+   panel or a filter is active). The panel searches quote number, customer name, title, job address, phone digits or
+   email, and offers All plus every derived job status chip (including Part paid and Void) with a live
+   "Showing X of Y jobs" count. The key closes and clears the query; Clear filters resets status and search. No matches
+   shows an EmptyState with Clear filters while New quote stays available.
 2. Quote: customer, job address, and a line builder. Add a line from the **price book** (tap a chip) or free text.
    Each line has quantity (stepper, hundredths), unit, unit price (cents) and a Labor/Parts/Fee kind. Subtotal,
    optional discount (cents), optional tax rate (basis points, user entered, off by default), total. The total bar is
@@ -46,6 +52,7 @@ and the quote total are 34pt semibold; line amounts 17pt. Micro labels are 12pt 
 
 **Semantic light + dark palettes:** Warm graphite and safety orange (workers verify every pair at ≥ 4.5:1 and adjust
 minimally).
+
 - Light: canvas `#F1F2F0`, panel `#FFFFFF`, well `#E4E6E3`, ink `#14181C`, muted `#4C555D`, rule `#D5D9DC`,
   accent `#A83F00`, paid `#1E6B3A`, owed `#8A5A00`, declined `#AE2328`, void `#5E6670`, onAccent `#FFFFFF`.
 - Dark: canvas `#101417`, panel `#181D21`, well `#222A2F`, ink `#EEF1F2`, muted `#AAB3B9`, rule `#323B41`,
@@ -73,18 +80,21 @@ regions accept a comma on input (display follows the device separator; storage a
 truncate; the total bar grows at large text sizes.
 
 **Usability targets:** A user builds a four-line quote from the price book and shares the PDF in under 60 seconds. An
-accepted quote becomes an invoice in two taps. Every total matches a hand total to the cent.
+accepted quote becomes an invoice in two taps. Every total matches a hand total to the cent. With 1,500 quotes, a
+job is found by customer, quote number, title, address, phone or status in under 2 seconds.
 
 **Three design anti-patterns / explicit do-not-copy list:** (1) No payment collection, "pay now" buttons or
 e-signature/binding claims. (2) No reusing or editing an issued invoice number or its snapshot. (3) No AI, voice
 agent or missed-call claims; no default tax rates.
 
-**Differences from closest apps (four of six dimensions):** vs ChangeSlip: *hierarchy* (pinned total bar and money-owed
-home vs a contract ledger), *composition* (price-book chips vs typed line items), *typography* (tabular sans vs
-typewriter mono), *shape* (no slip metaphor, solid total bar). vs Folio prototype: it is a job tool, not a number log.
+**Differences from closest apps (four of six dimensions):** vs ChangeSlip: _hierarchy_ (pinned total bar and money-owed
+home vs a contract ledger), _composition_ (price-book chips vs typed line items), _typography_ (tabular sans vs
+typewriter mono), _shape_ (no slip metaphor, solid total bar). vs Folio prototype: it is a job tool, not a number log.
 Competitors (field-service suites) lead with dispatch and scheduling; CabQuote leads with the total.
 
-**Date, owner and design-review evidence:** 2026-12-05, App Foundry agent draft. Human review pending.
+**Date, owner and design-review evidence:** 2026-12-05, App Foundry agent draft. 2026-12-16: home job search and
+derived-status filters added with pure `filterJobs` tests; simulator captures recorded in QA.md. Human review and
+five-user timing remain pending.
 
 ## Performance budgets
 
@@ -93,7 +103,19 @@ Devices (assumed): iPhone SE (3rd gen) on iOS 26 and Pixel 6a on Android 16. Dat
 
 ```json
 {
-  "ios": { "coldStartP90Ms": 1500, "feedbackP95Ms": 100, "slowFramesPercent": 2, "peakMemoryMiB": 230, "downloadMiB": 40 },
-  "android": { "coldStartP90Ms": 2200, "feedbackP95Ms": 150, "slowFramesPercent": 4, "peakMemoryMiB": 280, "downloadMiB": 45 }
+  "ios": {
+    "coldStartP90Ms": 1500,
+    "feedbackP95Ms": 100,
+    "slowFramesPercent": 2,
+    "peakMemoryMiB": 230,
+    "downloadMiB": 40
+  },
+  "android": {
+    "coldStartP90Ms": 2200,
+    "feedbackP95Ms": 150,
+    "slowFramesPercent": 4,
+    "peakMemoryMiB": 280,
+    "downloadMiB": 45
+  }
 }
 ```
