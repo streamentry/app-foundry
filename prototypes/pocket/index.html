@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pocket Bench · RunLumi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.45 system-ui;--paper:#f6f3ea;--ink:#1d322e;--accent:#166655;--tile:#fffefa;--line:#c5c9bc}
+header,main{max-width:1040px;margin:auto;padding:20px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:10px}
+header strong{font:bold 22px Georgia}small,.tag{font: bold 12px/1.5 monospace;letter-spacing:1.1px;text-transform:uppercase}
+button,input,textarea,select{font:inherit;color:inherit;border:1px solid var(--line);background:var(--tile);border-radius:12px;padding:10px;min-width:0;min-height:46px}
+button{cursor:pointer;touch-action:manipulation;font-weight:600}button:hover{border-color:var(--accent)}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #de8222;outline-offset:2px}
+button.on,.primary{background:var(--accent);color:white;border-color:transparent}button:disabled{cursor:default;opacity:.8}
+h1{font:normal clamp(32px,6vw,56px)/1.05 Georgia;margin:12px 0 20px;letter-spacing:-1px}h2{font:normal 26px Georgia}
+nav,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px}
+.card{display:flex;flex-direction:column;text-align:left;padding:18px;min-height:132px;justify-content:space-between;gap:10px}
+.card b{font:normal 23px Georgia}.card small,.tag{color:var(--accent)}.card i{font-style:normal;font-size:15px;font-weight:400}
+#notice{max-width:1000px;margin:auto;padding:0 16px}p{max-width:64ch}main{padding-bottom:72px}
+@media(max-width:520px){header,main{padding:14px}.cards{grid-template-columns:1fr 1fr}.card{padding:12px}.card b{font-size:20px}button{font-size:16px}}
+@media print{header,button,nav,#notice{display:none!important}body{color:black!important;background:white!important}}
+</style>
+<header><strong>Pocket Bench</strong><button onclick="home()">All 25 ↗</button></header>
+<div id="notice" role="status"></div><main id="app"></main>
+<script>
+'use strict'
+const root=document.getElementById('app'), notice=document.getElementById('notice')
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+function save(key,value){
+ try{localStorage.setItem('runlumi-v1-'+key,JSON.stringify(value));return true}
+ catch{notice.textContent='Storage unavailable. Keep this tab open.';return false}
+}
+function read(key){
+ try{return JSON.parse(localStorage.getItem('runlumi-v1-'+key))}catch{return null}
+}
+let group='All'
+function home(){
+ clearInterval(window.tick)
+ notice.textContent=''
+ const groups=['All',...new Set(items.map(i=>i.group))]
+ root.innerHTML='<div class="tag">RunLumi &nbsp; / &nbsp; Offline edition</div><h1>'+heading+'</h1><nav>'+groups.map(g=>'<button class="'+(group===g?'on':'')+'" onclick="group=this.textContent;home()">'+g+'</button>').join('')+'</nav><div class="cards">'+items.filter(i=>group==='All'||i.group===group).map(i=>'<button class="card" onclick="openItem('+i.id+')"><small>'+i.group+' · '+i.id+'</small><b>'+esc(i.title)+'</b><i>'+esc(i.summary)+'</i></button>').join('')+'</div>'
+ window.scrollTo(0,0)
+}
+const heading='What are you working on?'
+const items=[]
+function tool(id,group,title,summary,fields,run){
+ items.push({id,group,title,summary,fields,run})
+}
+const pos=(x)=>{if(x<=0)throw Error('Use a positive value.');return x}
+const whole=x=>{if(!Number.isSafeInteger(x))throw Error('Use whole numbers.');return x}
+const check=(ok,msg)=>{if(!ok)throw Error(msg)}
+const fmt=x=>{check(Number.isFinite(x),'Outside numeric range.');return +x.toFixed(5)}
+const money=x=>{fmt(x);return x.toFixed(2)}
+const lines=s=>s.trim().split(/\r?\n/)
+const nums=s=>s.trim().split(/[ ,\n]+/).map(x=>{check(x!==''&&Number.isFinite(Number(x)),'Enter numbers separated by spaces.');return Number(x)})
+const sum=a=>a.reduce((n,x)=>n+x,0)
+const date=s=>{const t=Date.parse(s+'T00:00:00Z');check(Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===s,'Enter a date as YYYY-MM-DD.');return t}
+tool(85,'Money','Split the check','Divide tax and tips down to the last cent.',{'Subtotal':60,'Tax amount':5,'Tip % before tax':20,'People':3},(a,b,c,d)=>{
+ const total=Math.round((a+b+a*c/100)*100),n=pos(whole(d)),r=total%n,base=Math.floor(total/n)
+ return 'Total '+money(total/100)+'\n'+(n-r)+' × '+money(base/100)+(r?'\n'+r+' × '+money((base+1)/100):'')
+})
+tool(86,'Money','Count the till','Reconcile cash against the expected drawer.',{'Value and quantity per line':'20 4\n5 7\n0.25 12','Expected':115},(s,e)=>{
+ const t=sum(lines(s).map(l=>{const v=nums(l);check(v.length===2&&v[1]>=0,'Use value and count per row.');return Math.round(pos(v[0])*100)*whole(v[1])}))/100
+ return 'Counted '+money(t)+'\nDifference '+money(t-e)
+})
+tool(90,'Money','Shelf price','Compare two packs in the same units.',{'Price A':6,'Quantity A':300,'Price B':8,'Quantity B':500},(a,b,c,d)=>{
+ const x=a/pos(b),y=c/pos(d)
+ return 'Per 100 units\nA  '+money(100*x)+'\nB  '+money(100*y)+'\n'+(x===y?'Same price':(x<y?'A':'B')+' costs less per unit')
+})
+tool(97,'Money','Pocket exchange','Make a printable travel rate card.',{'From':'USD','To':'VND','Manual rate':25000,'Amounts':'1 5 10 20 50 100'},(a,b,r,s)=>nums(s).map(v=>v+' '+a+' → '+money(v*pos(r))+' '+b).join('\n'))
+tool(98,'Money','Tax in or out','Add VAT or extract included tax.',{'Amount':120,'Rate %':20},(a,b)=>'Add tax → '+money(a*(1+b/100))+'\nIf included → net '+money(a/(1+b/100))+'\nIncluded tax '+money(a-a/(1+b/100)))
+tool(381,'Money','Margin desk','Price one item after costs and selling fees.',{'Selling price':50,'Cost':25,'Fee %':10,'Fixed fee':1},(p,c,r,f)=>{
+ check(r<100,'Fee must be under 100%.')
+ const net=pos(p)*(1-r/100)-f-c
+ return 'Profit '+money(net)+'\nMargin '+fmt(100*net/p)+'%\nBreak-even price '+money((c+f)/(1-r/100))
+})
+tool(121,'Workshop','Load the bar','Find a pairwise plate load for each end.',{'Target kg':100,'Bar kg':20,'Available pairs, one weight per pair':'20 20 15 10 5 2.5 1.25'},(a,b,s)=>{
+ const pairs=nums(s);check(a>=b&&pairs.length<=32&&a<=1000,'Check bar and target. Limit 32 pairs and 1000 kg.')
+ const unit=x=>whole(x*100),target=unit(a)-unit(b),choices=new Map([[0,[]]])
+ for(const x of pairs.sort((x,y)=>y-x))for(const [k,v] of [...choices]){
+  const t=k+2*unit(pos(x))
+  if(t<=target&&(!choices.has(t)||choices.get(t).length>v.length+1))choices.set(t,[...v,x])
+ }
+ const best=[...choices.keys()].reduce((x,y)=>Math.max(x,y))
+ return 'Each side '+(choices.get(best).join(' + ')||'empty')+'\nTotal '+fmt(b+best/100)+' kg'+(best===target?'':' · closest below target')
+})
+tool(153,'Workshop','Tape measure','Add cuts and round to the nearest sixteenth.',{'Feet inches fraction per line':'3 7 1/2\n1 5 3/8'},s=>{
+ let n=Math.round(16*sum(lines(s).map(l=>{let m=l.trim().match(/^(\d+)\s+(\d+)(?:\s+(\d+)\/(\d+))?$/);check(m,'Use e.g. 2 6 1/4');return +m[1]*12+ +m[2]+ +(m[3]||0)/pos(+(m[4]||1))})))
+ let r=n%16,d=16;while(r&&r%2===0){r/=2;d/=2}
+ return Math.floor(n/192)+' ft '+Math.floor(n/16)%12+(r?' '+r+'/'+d:'')+' in\n'+fmt(n/16*25.4)+' mm'
+})
+tool(154,'Workshop','Slab volume','Include waste and round up to full bags.',{'Length m':4,'Width m':2,'Thickness mm':100,'Waste %':10,'Yield per bag L':20},(a,b,c,d,e)=>{
+ const v=a*b*c*(1+d/100);return fmt(v/1000)+' m³\n'+Math.ceil(v/pos(e)-1e-10)+' bags'
+})
+tool(217,'Workshop','Fence line','Plan one straight run with end posts.',{'Run m':23,'Max spacing m':2.5,'Wire strands':3,'Roll m':50},(a,b,c,d)=>{
+ const n=Math.ceil(pos(a)/pos(b));return (n+1)+' posts\n'+n+' spans of '+fmt(a/n)+' m\n'+Math.ceil(a*whole(c)/pos(d))+' rolls before waste'
+})
+tool(241,'Travel','Fuel journal','Compare full-tank intervals in km and liters.',{'Starting odometer km':1000,'Odometer and liters at each fill':'1450 36\n1950 38'},(a,s)=>{
+ let t=0,p=a
+ const log=lines(s).map(l=>{let v=nums(l);check(v.length===2&&v[0]>p,'Enter increasing odometers and liters.');t+=pos(v[1]);const r=100*v[1]/(v[0]-p);p=v[0];return p+' km · '+money(r)+' L/100 km'})
+ return log.join('\n')+'\nOverall '+money(100*t/(p-a))+' L/100 km · '+money(2.35214583*(p-a)/t)+' US mpg'
+})
+tool(265,'Camera','Focus range','Estimate near and far focus using a thin lens.',{'Focal length mm':50,'F-number':8,'Focus distance m':5,'Circle of confusion mm':0.03},(f,n,d,c)=>{
+ const k=pos(f)**2/pos(n)/pos(c),s=1000*d;pos(s-f)
+ return 'Hyperfocal '+fmt((k+f)/1000)+' m\nNear '+fmt(d*k/(k+s-f))+' m\nFar '+(s>=k+f?'∞':fmt(d*k/(k-s+f))+' m')
+})
+tool(270,'Camera','Time lapse','Plan interval, frames and card space.',{'Shoot minutes':60,'Final seconds':15,'Frames per second':24,'MB per image':8},(m,s,f,b)=>{
+ const frames=Math.ceil(pos(s)*pos(f));return frames+' frames\nEvery '+fmt(pos(m)*60/frames)+' seconds\n'+fmt(frames*b/1000)+' GB'
+})
+tool(275,'Camera','Contrast proof','Compare two sRGB colors for normal text.',{'Foreground hex':'#ffffff','Background hex':'#123456'},(a,b)=>{
+ function lum(h){check(/^#?[a-f0-9]{6}$/i.test(h),'Enter six hex digits per color.');return sum(h.replace('#','').match(/../g).map((p,i)=>{let x=parseInt(p,16)/255;return [0.2126,0.7152,0.0722][i]*(x<=0.04045?x/12.92:((x+0.055)/1.055)**2.4)}))}
+ const x=lum(a),y=lum(b),r=(Math.max(x,y)+0.05)/(Math.min(x,y)+0.05)
+ return money(r)+' to 1\nNormal text · '+(r>=7?'AAA':r>=4.5?'AA':'Below AA')
+})
+tool(292,'Desk','Weighted choice','Rank options using the same priorities.',{'Weights':'3 2 1','Name and scores separated by commas':'Train,8,9,5\nBus,9,5,7'},(w,s)=>{
+ const weights=nums(w);check(weights.every(n=>n>=0)&&sum(weights)>0,'Use nonnegative weights with a positive sum.')
+ return lines(s).map(l=>{const [name,...v]=l.split(',');check(v.length===weights.length&&v.every(x=>x.trim()&&Number.isFinite(+x)),'Match each score to a weight.');return [name,sum(v.map((x,i)=>x*weights[i]))/sum(weights)]}).sort((a,b)=>b[1]-a[1]).map(([n,x])=>n+' · '+money(x)).join('\n')
+})
+tool(295,'Desk','Working days','Exclude weekends and listed holidays.',{'Start excluded':'2026-12-18','Workdays to add':5,'Holidays YYYY-MM-DD, one per line':'2026-12-25'},(s,n,h)=>{
+ const holidays=new Set(lines(h).filter(Boolean).map(date));let t=date(s),a=t
+ check(whole(n)<=10000,'Limit 10,000 workdays.')
+ while(n){t+=86400000;if(new Date(t).getUTCDay()%6&&!holidays.has(t))n--}
+ return new Date(t).toISOString().slice(0,10)+'\n'+(t-a)/86400000+' calendar days'
+})
+tool(304,'Desk','Final grade','Find the exam mark needed for your target.',{'Average before exam %':82,'Final exam weight %':25,'Target %':85},(a,b,c)=>{
+ check(Math.max(a,b,c)<=100,'Percentages cannot exceed 100.')
+ const mark=(c*100-a*(100-b))/pos(b)
+ return 'Required '+money(Math.max(0,mark))+'%'+(mark>100?' · beyond full marks':'')+'\nMaximum final grade '+money(a*(1-b/100)+b)+'%'
+})
+tool(310,'Desk','Book citations','Format a single-author print book in three styles.',{'Surname':'Austen','Given name':'Jane','Title':'Emma','Publisher':'John Murray','Year':1816},(a,b,t,p,y)=>{
+ whole(y);return 'APA\n'+a+', '+b.split(/\s+/).map(x=>x[0]+'.').join(' ')+' ('+y+'). '+t+'. '+p+'.\n\nMLA\n'+a+', '+b+'. '+t+'. '+p+', '+y+'.\n\nChicago\n'+a+', '+b+'. '+t+'. '+p+', '+y+'.\n\nItalicize titles in your document.'
+})
+tool(401,'Code','JSON bench','Validate, indent and compact JSON locally.',{'JSON source':'{"tea":["green","black"],"cups":2}'},s=>{
+ const obj=JSON.parse(s);return JSON.stringify(obj,null,2)+'\n\nCompact\n'+JSON.stringify(obj)
+})
+tool(407,'Code','Epoch clock','Convert seconds or milliseconds to UTC and local time.',{'Unix value':'1700000000','Unit (s or ms)':'s'},(s,u)=>{
+ check(['s','ms'].includes(u),'Unit must be s or ms.');const d=new Date(whole(+s)*(u==='s'?1000:1));return d.toISOString()+'\n'+d.toString()
+})
+tool(408,'Code','Bit desk','Inspect unsigned 32-bit values and masks.',{'Integer decimal or 0x':'42','Mask':'0x0F','Left shift':1},(v,m,s)=>{
+ const x=whole(+v),y=whole(+m);check(Math.min(x,y)>=0&&Math.max(x,y)<2**32&&whole(s)<32,'Use unsigned 32-bit inputs and shift 0–31.')
+ return 'HEX  '+x.toString(16).toUpperCase()+'\nBIN  '+x.toString(2).padStart(32,'0')+'\nOCT  '+x.toString(8)+'\nAND  '+((x&y)>>>0)+'\nOR  '+((x|y)>>>0)+'\nXOR  '+((x^y)>>>0)+'\nShift  '+((x<<s)>>>0)
+})
+tool(422,'Code','Unicode lens','Reveal code points and UTF-8 bytes.',{'Text':'Việt ☕'},s=>Array.from(s,c=>JSON.stringify(c)+'  U+'+c.codePointAt(0).toString(16).padStart(4,'0').toUpperCase()+'  '+Array.from(new TextEncoder().encode(c),b=>b.toString(16).padStart(2,'0')).join(' ')).join('\n'))
+tool(425,'Code','Line sets','Compare unique lines and sort the combined set.',{'Original':'pear\napple\npear','Revision':'pear\nfig'},(s,t)=>{
+ const a=new Set(lines(s)),b=new Set(lines(t));return ['Removed',...[...a].filter(x=>!b.has(x)),'','Added',...[...b].filter(x=>!a.has(x)),'','Sorted union',...[...new Set([...a,...b])].sort()].join('\n')
+})
+tool(459,'Kitchen','Bread formula','Account for the flour and water in your starter.',{'Total flour g':500,'Hydration %':75,'Starter g at 100% hydration':100,'Salt %':2},(f,h,s,p)=>{
+ const w=pos(f)*h/100;check(s/2<=Math.min(w,f),'Reduce starter for this hydration.')
+ return 'Add flour '+fmt(f-s/2)+' g\nAdd water '+fmt(w-s/2)+' g\nStarter '+s+' g\nSalt '+fmt(f*p/100)+' g\nDough '+fmt(f+w+f*p/100)+' g'
+})
+tool(460,'Kitchen','Pan switch','Scale a round recipe into a rectangle at equal depth.',{'Round diameter':8,'New width':9,'New length':13,'Ingredient amounts, same order':'200 120 5'},(a,b,c,s)=>{
+ const k=pos(b)*pos(c)/(Math.PI*(pos(a)/2)**2);return 'Scale × '+fmt(k)+'\n'+nums(s).map(x=>x+' → '+money(k*x)).join('\n')
+})
+let current
+function openItem(id){
+ current=items.find(i=>i.id===id)
+ const saved=read('tool'+id)
+ root.innerHTML='<div class="tag">MOB-'+String(id).padStart(3,'0')+' / '+current.group+'</div><h1>'+current.title+'</h1><p>'+current.summary+'</p><div class="bench"><form onsubmit="event.preventDefault()">'+Object.entries(current.fields).map(([k,v],i)=>{
+ const initial=esc(saved?.[i]??v)
+ return '<label>'+esc(k)+(typeof v==='number'?'<input type="number" min="0" step="any" required value="'+initial+'">':String(v).includes('\n')||id===401||id===422||k.startsWith('Holidays')?'<textarea rows="4" maxlength="12000">'+initial+'</textarea>':'<input maxlength="500" value="'+initial+'">')+'</label>'
+ }).join('')+'</form><section><small>Live result</small><pre aria-live="polite"></pre><div class="row"><button class="primary" onclick="remember()">Save inputs</button><button onclick="window.print()">Print / PDF</button><button onclick="reset()">Reset</button></div><p>Starts with an example. Saving replaces this tool’s inputs in this browser only. Reset clears them.</p></section></div>'
+ root.querySelector('form').oninput=update
+ notice.textContent=saved?'Saved inputs loaded.':''
+ update();window.scrollTo(0,0)
+}
+const values=()=>Array.from(root.querySelectorAll('input,textarea'),x=>x.value)
+function compute(item,raw){
+ const args=Object.values(item.fields).map((v,i)=>{
+  let s=raw[i]
+  if(typeof v==='string'){check(s.trim()||Object.keys(item.fields)[i].startsWith('Holidays'),'Complete each field.');return item.id===422?s:s.trim()}
+  check(s.trim()&&Number.isFinite(+s)&&+s>=0&&+s<=1e12,'Enter a nonnegative number up to one trillion.');return +s
+ })
+ return item.run(...args)
+}
+function update(){
+ const out=root.querySelector('pre')
+ try{out.textContent=compute(current,values());return true}catch(e){out.textContent=e.message;return false}
+}
+function remember(){if(update()&&save('tool'+current.id,values()))notice.textContent='Saved on this device.'}
+function reset(){if(confirm('Clear saved inputs for this tool and load the example?')){try{localStorage.removeItem('runlumi-v1-tool'+current.id)}catch{}openItem(current.id)}}
+home()
+</script>
+<style>
+.bench{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+label{display:block;font-size:15px;font-weight:650;margin:0 0 14px}
+input,textarea{display:block;margin-top:6px;width:100%;font:18px/1.35 system-ui}
+textarea,pre{font:16px/1.6 monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+section{background:#123e36;color:#fffefa;border-radius:20px;padding:22px;align-self:start;min-width:0}
+section p{font-size:14px;color:#c6e5d6}section button{color:var(--ink)}section .primary{background:#efce82;color:#163e33}pre{font-size:19px}
+@media(max-width:680px){.bench{grid-template-columns:100%;gap:4px}}
+@media print{section,section p{color:black;background:white}}
+</style>
+</html>
