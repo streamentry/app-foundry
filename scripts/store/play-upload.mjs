@@ -2,12 +2,14 @@
 /**
  * Upload an Android App Bundle to Google Play and update the en-US listing text, through the Play Developer API.
  *
- * Usage: node scripts/store/play-upload.mjs <app-id> <path.aab> [--track internal|production] [--commit]
+ * Usage: node scripts/store/play-upload.mjs <app-id> <path.aab> [--track internal|production] [--draft] [--commit]
  *
  * - The app must already exist in Play Console (created in the web UI) with its package name.
  * - Credentials: GOOGLE_PLAY_SA = path to a service-account JSON with release rights for the app. Never commit it.
  * - Listing text comes from apps/<app-id>/store/play.json: { title ≤30, shortDescription ≤80, fullDescription ≤4000 }.
  * - Without --commit the edit is validated and discarded (dry run). Production releases roll out at 100%.
+ * - --draft creates the release as a draft. Play requires it while the app has never been published ("draft app");
+ *   the release is then rolled out from Play Console once the app's setup (content rating, data safety, etc.) is done.
  * - Run outside an agent sandbox: Node must reach oauth2.googleapis.com and androidpublisher.googleapis.com.
  */
 import { createSign } from 'node:crypto';
@@ -28,6 +30,7 @@ const trackIndex = rest.indexOf('--track');
 const track = trackIndex >= 0 ? rest[trackIndex + 1] : 'internal';
 if (!['internal', 'alpha', 'beta', 'production'].includes(track)) fail(`unknown track ${track}`);
 const commit = rest.includes('--commit');
+const status = rest.includes('--draft') ? 'draft' : 'completed';
 
 const root = new URL('../..', import.meta.url).pathname;
 const appJson = JSON.parse(readFileSync(join(root, 'apps', appId, 'app.json'), 'utf8')).expo;
@@ -81,9 +84,9 @@ console.log(`uploaded bundle versionCode ${bundle.versionCode}`);
 
 await call('PUT', `${base}/tracks/${track}`, {
   track,
-  releases: [{ name: `${appJson.version} (${bundle.versionCode})`, versionCodes: [String(bundle.versionCode)], status: 'completed' }],
+  releases: [{ name: `${appJson.version} (${bundle.versionCode})`, versionCodes: [String(bundle.versionCode)], status }],
 });
-console.log(`track ${track}: ${appJson.version} (${bundle.versionCode}) completed`);
+console.log(`track ${track}: ${appJson.version} (${bundle.versionCode}) ${status}`);
 
 await call('PUT', `${base}/listings/en-US`, { language: 'en-US', ...listing });
 console.log('listing en-US updated');
