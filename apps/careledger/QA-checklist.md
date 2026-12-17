@@ -141,4 +141,8 @@ Record one row per observed result or link to a report that lists the check IDs 
 
 | Check ID | Scenario and device | Expected outcome | Observed outcome | Evidence |
 | -------- | ------------------- | ---------------- | ---------------- | -------- |
-|          |                     |                  |                  |          |
+| UX-90 | Difference chip on home rows (2026-12-17 run) | Each bill with a statement shows a symbol, the difference and a word; never "wrong" | Unit tests only (`tests/difference-chip.test.mjs`); not seen on a device | not run on device |
+| UX-91 | Start appeal, Mark sent, Close bill ask once (2026-12-17 run) | Native dialog; Cancel changes nothing | Unit tests for the one-way set (`tests/announce.test.mjs`); dialogs not exercised on a device | not run on device |
+| A11Y-90 | Spoken result after moves and statement saves (2026-12-17 run) | VoiceOver/TalkBack speak the result after a successful save only | Message builders unit-tested; not heard on a device | not run on device |
+| DSN-90 | Readable dates (2026-12-17 run) | Device-format dates on screen; ISO keys in CSV, PDF and backups | `tests/date-labels.test.mjs` (en-US, en-GB, de-DE, invalid input); not seen on a device | not run on device |
+| STORE-90 | Translated App Store listings (2026-12-17 run) | 10 locales load and pass length checks; each says the app is in English | `store.config.js` loads with 11 locales; native-speaker review not done | not run |

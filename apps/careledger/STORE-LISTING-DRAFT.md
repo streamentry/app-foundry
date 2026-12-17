@@ -35,6 +35,12 @@ CareLedger is a private paper trail for the medical bills you manage for a paren
 
 CareLedger records what you type and does the arithmetic. It is not medical, billing or legal advice, and it moves no money.
 
+## Translations
+
+App Store listings in es-MX, es-ES, fr-FR, fr-CA, pt-BR, de-DE, zh-Hans, zh-Hant, ko and vi live in
+`store-locales.cjs` (2026-12-17). Each says the app is in English and keeps the scope note. Native-speaker review is
+pending. The app's own screens are English only until the shared i18n work lands.
+
 ## Claims to avoid
 
 No medical, clinical, billing, insurance, legal, tax or care advice. No "overcharged", "error found" or "you should

@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-require-imports -- EAS Metadata loads this file with require() (CommonJS). */
 // App Store listing for EAS Metadata (`eas metadata:push`). Review contact name and phone come from env vars.
 const { appleMetadata } = require('../../scripts/apple-store-metadata.cjs');
+const locales = require('./store-locales.cjs');
 
 module.exports = appleMetadata({
   "dir": __dirname,
@@ -9,6 +10,7 @@ module.exports = appleMetadata({
   "title": "CareLedger: Bills & Care Log",
   "subtitle": "Medical bills, EOBs, appeals",
   free: true,
+  locales,
   "categories": [
     "PRODUCTIVITY",
     "LIFESTYLE"

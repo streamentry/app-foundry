@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@foundry/icons';
-import { canEditAppealDate, canEditSteps, deadlineInfo, type Bill } from '../../domain/index.ts';
+import { canEditAppealDate, canEditSteps, dateLabel, deadlineInfo, type Bill } from '../../domain/index.ts';
 import { IconButton, SectionLabel } from '../components';
 import { DeadlineChip } from '../status';
 import { MIN_TARGET, space, useLedgerTheme } from '../theme';
@@ -32,7 +32,7 @@ export function AppealSection({ bill, today, busy, onToggle, onRemove }: Props) 
       <View style={styles.dateRow}>
         <Icon name="calendar" size={22} color={p.accent} />
         <View style={styles.flex}>
-          <Text style={[styles.title, { color: p.ink }]}>{bill.appealBy ? `Appeal by ${bill.appealBy}` : 'No appeal-by date'}</Text>
+          <Text style={[styles.title, { color: p.ink }]}>{bill.appealBy ? `Appeal by ${dateLabel(bill.appealBy)}` : 'No appeal-by date'}</Text>
           <Text style={[styles.sub, { color: p.muted }]}>You set this</Text>
         </View>
         {info ? <DeadlineChip info={info} what="Appeal by" /> : null}

@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { CATEGORY_LABELS, monthExpenses, monthOf, monthTotal, payerTotals, shiftMonth, type Category } from '../src/domain/index.ts';
+import { CATEGORY_LABELS, dateLabel, monthExpenses, monthLabel, monthOf, monthTotal, payerTotals, shiftMonth, type Category } from '../src/domain/index.ts';
 import { useApp } from '../src/state/AppState';
 import { Button, EmptyState, IconButton, Row, SectionLabel } from '../src/ui/components';
 import { money } from '../src/ui/format';
@@ -28,7 +28,7 @@ export default function Expenses() {
     <View>
       <View style={styles.monthRow}>
         <IconButton icon="chevronLeft" label="Previous month" onPress={() => setMonth(shiftMonth(month, -1))} />
-        <Text accessibilityRole="header" style={[styles.month, { color: p.ink }]}>{month}</Text>
+        <Text accessibilityRole="header" accessibilityLabel={monthLabel(month)} style={[styles.month, { color: p.ink }]}>{monthLabel(month)}</Text>
         <IconButton icon="chevronRight" label="Next month" onPress={() => setMonth(shiftMonth(month, 1))} />
       </View>
       <View accessible accessibilityLabel={`Month total: ${money(total, currency)}`} style={styles.totalBlock}>
@@ -51,7 +51,7 @@ export default function Expenses() {
           <Row
             icon={CATEGORY_ICON[item.category]}
             title={`${CATEGORY_LABELS[item.category]} - ${money(item.amountMinor, currency)}`}
-            subtitle={[item.date, item.paidBy ? `Paid by ${item.paidBy}` : '', item.note].filter(Boolean).join(' - ')}
+            subtitle={[dateLabel(item.date), item.paidBy ? `Paid by ${item.paidBy}` : '', item.note].filter(Boolean).join(' - ')}
             hint="Opens the expense"
             onPress={() => router.push({ pathname: '/expense-form', params: { id: item.id } })}
           />
