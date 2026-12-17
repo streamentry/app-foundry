@@ -4,7 +4,7 @@
 // affiliated with any issuer. CertOak is a paid-tier app, so each locale carries its own translation of the
 // subscription terms with the same prices and links (scripts/apple-store-metadata.cjs refuses a locale without them).
 
-const EULA = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
+const EULA = 'https://runlumi.app/apps/terms/';
 const PRIVACY = 'https://runlumi.app/apps/certoak/privacy/';
 
 module.exports = {

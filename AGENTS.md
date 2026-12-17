@@ -198,6 +198,12 @@ Every game (puzzle, card, board, arcade, idle or word game, in `apps/` or `apps/
 - Localize real UI strings, game content, accessibility labels, and store metadata; do not ship untranslated or placeholder text. Keywords must be researched and localized per locale within store character limits, not mechanically translated or keyword-stuffed.
 - Verify layout with text expansion, RTL languages, plurals, dates/numbers/currency, font fallback, and locale-specific screenshots/store copy. Store metadata must match the shipped build and avoid unverified brand, legal, medical, or tax claims.
 
+## Legal and support URLs
+
+- Every app, store listing and review note links the RunLumi pages under `https://runlumi.app/apps` (source in `site/`): Terms of Use `https://runlumi.app/apps/terms/`, the shared privacy page `https://runlumi.app/apps/privacy/`, and each app's own `https://runlumi.app/apps/<app-id>/privacy/` and `https://runlumi.app/apps/<app-id>/support/`.
+- Never use `cjs.vn` terms or privacy pages, the legacy `tiniapps.runlumi.app` host, or Apple's standard EULA URL as an app's Terms link. The Terms page incorporates Apple's standard EULA and the Google Play terms itself.
+- A new app needs its pages in `site/src/pages/<app-id>/` deployed (`npm run site:deploy`) and returning HTTP 200 before submission. If a page an app links to does not exist, create and deploy it first.
+
 ## Build output location
 
 The internal disk is small, and a full set of iOS builds fills it. Keep all local build output on the external SSD, outside the repository:

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- plain Node CommonJS test run with `node test.cjs`. */
 const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs')
 const html=fs.readFileSync(__dirname+'/index.html','utf8'),storage=new Map(),app={innerHTML:''}
 const context=vm.createContext({TextEncoder,document:{getElementById:()=>app},window:{scrollTo(){}},localStorage:{setItem:(k,v)=>storage.set(k,v),getItem:k=>storage.get(k)},clearInterval(){},setInterval(){return 1},confirm:()=>true})

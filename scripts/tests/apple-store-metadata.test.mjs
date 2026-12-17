@@ -19,8 +19,8 @@ function appDir(version) {
 }
 
 const PRIVACY = 'https://runlumi.app/apps/demo/privacy/';
-const EULA = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
-const TERMS = `Demo Pro: $1.99 pro Monat oder $19.99 pro Jahr. Nutzungsbedingungen: ${EULA}\nDatenschutz: ${PRIVACY}`;
+const TERMS_URL = 'https://runlumi.app/apps/terms/';
+const TERMS = `Demo Pro: $1.99 pro Monat oder $19.99 pro Jahr. Nutzungsbedingungen: ${TERMS_URL}\nDatenschutz: ${PRIVACY}`;
 
 function app(overrides) {
   return {
@@ -55,7 +55,7 @@ test('a paid app without translated subscription terms is refused', () => {
 });
 
 test('translated terms must keep both prices and both links', () => {
-  for (const missing of ['$1.99', '$19.99', EULA, PRIVACY]) {
+  for (const missing of ['$1.99', '$19.99', TERMS_URL, PRIVACY]) {
     const terms = TERMS.replace(missing, '');
     assert.throws(() => appleMetadata(app({ locales: { 'de-DE': locale({ subscriptionTerms: terms }) } })), /must include/);
   }

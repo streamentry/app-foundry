@@ -67,12 +67,13 @@ function screenshots(appDir) {
 
 /** Guideline 3.1.2: auto-renewing subscriptions need price, length and links to terms and privacy in the listing. */
 const SUBSCRIPTION_PRICES = ['$1.99', '$19.99'];
-const EULA_URL = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
+/** Terms of Use for every Tini App. It incorporates Apple's standard EULA for App Store licences. */
+const TERMS_URL = `${SITE}/terms/`;
 
 function subscriptionTerms(app) {
   return [
     `${app.name} Pro is an optional auto-renewable subscription: ${SUBSCRIPTION_PRICES[0]} per month or ${SUBSCRIPTION_PRICES[1]} per year (or the local equivalent shown in the app). Payment is charged to your Apple Account and renews automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel in your App Store account settings.`,
-    `Terms of Use: ${EULA_URL}`,
+    `Terms of Use: ${TERMS_URL}`,
     `Privacy: ${SITE}/${app.slug}/privacy/`,
   ].join('\n');
 }
@@ -148,7 +149,7 @@ function appVersion(dir) {
  * Optional translated listings: `app.locales` maps an App Store Connect locale (for example `de-DE`) to its own
  * title, subtitle, promoText, description, keywords and, for updates, releaseNotes. URLs and screenshots are shared
  * with en-US. Lengths are checked like en-US. A paid app's locale must also carry `subscriptionTerms`: its own
- * translation of the English terms, with the same two prices, the Apple EULA link and the app's privacy link. A paid
+ * translation of the English terms, with the same two prices, the Terms of Use link and the app's privacy link. A paid
  * app without them is refused, so a translated listing never drops the subscription disclosure.
  */
 function translatedTerms(app, locale, l) {
@@ -157,7 +158,7 @@ function translatedTerms(app, locale, l) {
   if (typeof terms !== 'string' || !terms.trim()) {
     throw new Error(`${app.name} ${locale}: paid apps need translated subscriptionTerms for each locale.`);
   }
-  for (const required of [...SUBSCRIPTION_PRICES, EULA_URL, `${SITE}/${app.slug}/privacy/`]) {
+  for (const required of [...SUBSCRIPTION_PRICES, TERMS_URL, `${SITE}/${app.slug}/privacy/`]) {
     if (!terms.includes(required)) throw new Error(`${app.name} ${locale}: subscriptionTerms must include ${required}.`);
   }
   return terms;
