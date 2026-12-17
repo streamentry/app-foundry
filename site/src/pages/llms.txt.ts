@@ -32,6 +32,7 @@ ${soon}
 
 - [All apps](${absolute('/')}): The full directory.
 - [Privacy across Tini Apps](${absolute('/privacy/')}): What every app stores and what it never does.
+- [Terms of Use](${absolute('/terms/')}): The licence, subscription and data terms for every app.
 - [Support](${absolute('/support/')}): Help pages for each app.
 - [Full text for language models](${absolute('/llms-full.txt')}): Every app's description in one file.
 `;
