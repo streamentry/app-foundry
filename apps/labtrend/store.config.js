@@ -9,6 +9,7 @@ module.exports = appleMetadata({
   "title": "LabTrend: Lab Result Tracker",
   "subtitle": "Chart the results you type",
   free: true,
+  locales: require('./store-locales.cjs'),
   "categories": [
     "HEALTH_AND_FITNESS",
     "PRODUCTIVITY"

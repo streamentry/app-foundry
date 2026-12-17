@@ -33,6 +33,12 @@ LabTrend draws the lab results you type as a chart over time, so you can see whe
 LabTrend is a record keeper for numbers you type. It does not read reports, set ranges, interpret results, diagnose or
 give medical advice, and it is not a medical record. Talk to your clinician about your results.
 
+## Translated listings
+
+`store-locales.cjs` (wired into `store.config.js`): de-DE, fr-FR, es-ES, es-MX, pt-BR, it, nl-NL, ja, ko, zh-Hans,
+zh-Hant. Written natively on 2026-12-17, native-speaker review pending. Each says the app is in English and repeats the
+scope note (no report reading, ranges, interpretation, diagnosis or advice; not a medical record).
+
 ## Claims to avoid
 
 No medical, clinical, diagnostic, treatment, billing, legal or care-advice claims. No "HIPAA", "certified", "compliant"

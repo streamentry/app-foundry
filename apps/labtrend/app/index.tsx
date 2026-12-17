@@ -47,7 +47,7 @@ export default function Home() {
           {records.persons.map((pr) => <Chip key={pr.id} icon="person" label={pr.name || 'Me'} on={pr.id === person?.id} onPress={() => void app.setActivePerson(pr.id)} />)}
         </View>
       ) : null}
-      <TestChips tests={tests} selectedId={selectedId} onSelect={(id) => setChosen(id)} onAdd={() => router.push('/test-form')} />
+      <TestChips tests={tests} results={results} selectedId={selectedId} onSelect={(id) => setChosen(id)} onAdd={() => router.push('/test-form')} />
       <View style={styles.gap} />
       {test && testResults.length > 0 ? <HomeTrend test={test} results={results} events={events} /> : null}
       {tests.length === 0 ? (
