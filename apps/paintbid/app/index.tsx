@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { demoRoute } from '../src/demo';
+import { DEMO_QUOTE_ID } from '../src/demoData.ts';
 import { router } from 'expo-router';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import {
@@ -43,6 +45,17 @@ export default function Home() {
   const { loading, error, quotes, tombstones, settings, sep, refresh } = useRecords();
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState<QuoteFilter>('all');
+  const routed = useRef(false);
+
+  useEffect(() => {
+    if (routed.current || loading) return;
+    routed.current = true;
+    const route = demoRoute();
+    if (!route) return;
+    router.push({ pathname: '/quote/[id]', params: { id: DEMO_QUOTE_ID } });
+    if (route === 'breakdown') router.push({ pathname: '/breakdown', params: { id: DEMO_QUOTE_ID } });
+    if (route === 'room') router.push({ pathname: '/room-form', params: { quoteId: DEMO_QUOTE_ID, roomId: 'demo-r-6' } });
+  }, [loading]);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const visibleQuotes = filterQuotes(quotes, query, status);
   const filtering = query.trim().length > 0 || status !== 'all';
