@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react';
+import { AccessibilityInfo } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { changeClaim } from '../src/data/repository';
-import { CLAIM_LABELS, outcomeFor, parseMoney, parseOutcomeForm, recordOutcome } from '../src/domain/index.ts';
+import { claimOutcomeMessage } from '../src/domain/announce.ts';
+import { CLAIM_LABELS, outcomeFor, outstandingMinor, parseMoney, parseOutcomeForm, recordOutcome, type ClaimStatus } from '../src/domain/index.ts';
 import { useApp } from '../src/state/AppState';
 import { Banner, Body, Button, Screen } from '../src/ui/components';
 import { DateField, Field } from '../src/ui/fields';
@@ -46,9 +48,18 @@ export default function ClaimOutcome() {
     }
     const paid = minor;
     const date = on;
-    await save(async () => {
-      await changeClaim(claim.id, (stored) => recordOutcome(stored, paid, date, today));
+    const result: { status: ClaimStatus | null; outstanding: number } = { status: null, outstanding: 0 };
+    const ok = await save(async () => {
+      await changeClaim(claim.id, (stored) => {
+        const updated = recordOutcome(stored, paid, date, today);
+        result.status = updated.status;
+        result.outstanding = outstandingMinor(updated);
+        return updated;
+      });
     });
+    if (ok && result.status) {
+      AccessibilityInfo.announceForAccessibility(claimOutcomeMessage(result.status, money(result.outstanding, currency)));
+    }
   };
 
   return (

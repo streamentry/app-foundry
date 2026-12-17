@@ -70,11 +70,15 @@ export function OverviewPage({ goTab }: { goTab: (id: TabId) => void }) {
         />
         <CountBlock
           icon="coins" tint={p.tabClaims} label="Claims open" value={money(f.claimsOpenMinor, records.settings.currency)} hint="Opens the Claims tab"
-          sub={`${f.claimsOpenCount} waiting`} subIcon="receipt" onPress={() => goTab('claims')}
+          sub={f.claimsToFollowUp > 0 ? `${f.claimsToFollowUp} to follow up` : `${f.claimsOpenCount} waiting`}
+          subIcon={f.claimsToFollowUp > 0 ? 'bell' : 'receipt'} subColor={f.claimsToFollowUp > 0 ? p.dueSoon : undefined}
+          onPress={() => goTab('claims')}
         />
         <CountBlock
           icon="warning" tint={p.tabIncidents} label="Incidents this month" value={String(f.incidentsThisMonth)} hint="Opens the Incidents tab"
-          sub="Logged" subIcon="note" onPress={() => goTab('incidents')}
+          sub={f.incidentsFollowUp > 0 ? `${f.incidentsFollowUp} need${f.incidentsFollowUp === 1 ? 's' : ''} follow-up` : 'Logged'}
+          subIcon={f.incidentsFollowUp > 0 ? 'bell' : 'note'} subColor={f.incidentsFollowUp > 0 ? p.dueSoon : undefined}
+          onPress={() => goTab('incidents')}
         />
       </View>
       <AddChooser />

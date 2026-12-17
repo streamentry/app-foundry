@@ -30,6 +30,12 @@ IEPBinder is a three-tab binder on your phone for a child with an IEP, a 504 pla
 
 IEPBinder keeps your own notes and does arithmetic on the amounts you enter. It does not submit claims, look up insurers, include codes or plan rules, or explain rights. Your notes. Not legal, educational or insurance advice.
 
+## Translated listings
+
+`store-locales.cjs` (2026-12-17): es-MX, es-ES, zh-Hans, zh-Hant, vi, ko, ar-SA, ru, pt-BR, fr-FR. Each says the app is
+in English and is for US school IEP and 504 meetings, keeps the scope note, and passes the shared length checks.
+Native-speaker review is pending.
+
 ## Claims to avoid
 
 No legal, educational, medical, insurance or advocacy claims. No statute citations or rights explanations. No

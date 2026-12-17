@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { AccessibilityInfo } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { changeClaim } from '../src/data/repository';
+import { claimSubmittedMessage } from '../src/domain/announce.ts';
 import { resubmitClaim, submitClaim } from '../src/domain/index.ts';
 import { useApp } from '../src/state/AppState';
 import { Banner, Body, Button, Screen } from '../src/ui/components';
@@ -18,13 +20,16 @@ export default function ClaimDate() {
 
   if (!claim) return <Screen><Body>This claim is no longer in your binder.</Body></Screen>;
 
-  const submit = () => void save(async () => {
-    if (!on) throw new RangeError('Choose the date');
-    await changeClaim(claim.id, (stored) => (again ? resubmitClaim(stored, on, today) : submitClaim(stored, on, today)));
-  });
+  const submit = async () => {
+    const ok = await save(async () => {
+      if (!on) throw new RangeError('Choose the date');
+      await changeClaim(claim.id, (stored) => (again ? resubmitClaim(stored, on, today) : submitClaim(stored, on, today)));
+    });
+    if (ok) AccessibilityInfo.announceForAccessibility(claimSubmittedMessage(again));
+  };
 
   return (
-    <Screen footer={<Button icon="save" label="Save" accessibilityLabel={again ? 'Save the resubmission date' : 'Save the submitted date'} onPress={submit} disabled={busy} />}>
+    <Screen footer={<Button icon="save" label="Save" accessibilityLabel={again ? 'Save the resubmission date' : 'Save the submitted date'} onPress={() => void submit()} disabled={busy} />}>
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
       <DateField label={again ? 'Resubmitted on' : 'Submitted on'} value={on} onChange={setOn} maximumDate={new Date()} />
       <Body muted>This only records the date. IEPBinder never sends a claim.</Body>
