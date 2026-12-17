@@ -70,6 +70,8 @@ npx --no-install eslint apps/iepbinder
 node scripts/check-pro-vertical-apps.mjs iepbinder
 ```
 
+Screenshots: build with `EXPO_PUBLIC_DEMO_SEED=1`; launch with `-IepbinderDemo on` and `-IepbinderDemoTab overview|meetings|incidents|claims`.
+
 ## Differences from existing apps
 
 - ParentLog: IEPBinder is composed as a binder with leading-edge section tabs and horizontal page turns, not one
