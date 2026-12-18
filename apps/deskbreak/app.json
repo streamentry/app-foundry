@@ -3,7 +3,7 @@
     "name": "DeskBreak",
     "slug": "deskbreak",
     "scheme": "deskbreak",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -11,7 +11,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "app.runlumi.tiniapps.deskbreak",
-      "buildNumber": "1",
+      "buildNumber": "2",
       "config": {
         "usesNonExemptEncryption": false
       },
@@ -41,8 +41,7 @@
     },
     "android": {
       "package": "app.runlumi.tiniapps.deskbreak",
-      "versionCode": 1,
-      "edgeToEdgeEnabled": true,
+      "versionCode": 2,
       "permissions": ["android.permission.POST_NOTIFICATIONS"],
       "blockedPermissions": [
         "android.permission.READ_EXTERNAL_STORAGE",

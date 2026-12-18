@@ -142,6 +142,7 @@ export const ICONS = {
   fridge: { ios: 'refrigerator', android: 'kitchen' },
   tree: { ios: 'tree', android: 'park' },
   pause: { ios: 'pause.fill', android: 'pause' },
+  haptics: { ios: 'iphone.radiowaves.left.and.right', android: 'vibration' },
   stairs: { ios: 'stairs', android: 'stairs' },
   // Cleaning (SweepProof)
   broom: { ios: 'sparkles', android: 'cleaning_services' },
