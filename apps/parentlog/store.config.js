@@ -9,6 +9,10 @@ module.exports = appleMetadata({
   "title": "ParentLog: Shared Care Log",
   "subtitle": "Handovers, incidents, expenses",
   free: true,
+  locales: require('./store-locales.cjs'),
+  purpose: "ParentLog is a private log kept on one phone by a parent who shares care of a child. It records handovers with the scheduled and the actual time (late minutes are counted), incidents written as short facts, and shared expenses with the other parent's share that the user enters and a running balance. Edits are kept as revisions instead of overwriting the entry. The user can share a dated PDF or a CSV through the share sheet. Everything is stored on the device: there is no account, no network use and no messaging of the other parent.",
+  audience: "separated or divorced parents who share care of a child.",
+  regulated: "not applicable. ParentLog is a personal record the user writes; it is not tamper-proof, verifies nothing, gives no legal advice, does no custody calculations and makes no claim about how a record may be used. Shares and amounts are the numbers the user enters. It includes no third-party protected material.",
   "categories": [
     "LIFESTYLE",
     "PRODUCTIVITY"
