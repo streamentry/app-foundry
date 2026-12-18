@@ -41,7 +41,7 @@
     },
     "android": {
       "package": "app.runlumi.tiniapps.deskbreak",
-      "versionCode": 3,
+      "versionCode": 4,
       "permissions": ["android.permission.POST_NOTIFICATIONS"],
       "blockedPermissions": [
         "android.permission.READ_EXTERNAL_STORAGE",

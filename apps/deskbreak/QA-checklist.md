@@ -150,3 +150,22 @@ Record one row per observed result or link to a report that lists the check IDs 
 - [ ] Try every guide with a qualified movement reviewer. Observe ease of following cues, ability to rest, and legibility with one hand.
 - [ ] Check larger text, Reduce Motion, VoiceOver, TalkBack and haptic opt-out. Ensure session pause on call interruption and no credit after early exit.
 - [ ] Verify CSV text and history reset on synthetic records. Check no real records leave the device without a share action.
+
+## Store submission · 2026-12-18
+
+Submitted for review while the gates above are still open. Both stores hold approval for a manual release (App Store manual release, Play managed publishing), so nothing goes live until a person releases it.
+
+| Store | Candidate | State |
+| --- | --- | --- |
+| App Store | 1.0.0 (3), `e4b4820` | Waiting for Review, manual release. App Privacy: Data Not Collected. Not a regulated medical device. Age rating declares health/wellness topics. |
+| Google Play | 1.0.0 (4), Android-only Back fix on top of build 3 | Production, 178 countries, sent for review with managed publishing on. Content rating: Everyone / PEGI 3. Data safety: no data collected. |
+
+Checked on the release builds: iPhone 16 Pro Max and iPad Pro 13" simulators (light and dark), Pixel 7 emulator (light and dark). Found and fixed: Android Back during a break closed the app; it now returns home (versionCode 4).
+
+Still open, required before anyone releases either build:
+
+- Every unchecked item above (physical devices, notifications, movement review, accessibility).
+- Performance budgets in `DESIGN.md`, measured on signed builds on physical devices.
+- Independent QA scoring above 9/10 on each rubric, and a separate reviewer.
+- Native in-app review request (AGENTS.md "Required review feature"): not implemented.
+- Native-speaker review of the 37 translated listings.
