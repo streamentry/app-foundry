@@ -9,6 +9,8 @@
  * - Listing text comes from apps/<app-id>/store/play.json: { title ≤30, shortDescription ≤80, fullDescription ≤4000 }.
  * - Translated listings come from apps/<app-id>/store-locales.cjs when its entries carry playTitle, playShort and
  *   playFull. App Store locale keys are mapped to Play language codes (PLAY_LANGUAGE below).
+ * - Graphics come from apps/<app-id>/store/play/ when present: icon-512.png, feature-1024x500.png and phone/*.png
+ *   (each image type is replaced as a whole on the en-US listing; translated listings fall back to it).
  * - Without --commit the edit is validated and discarded (dry run). Production releases roll out at 100%.
  * - --draft creates the release as a draft. Play requires it while the app has never been published ("draft app");
  *   the release is then rolled out from Play Console once the app's setup (content rating, data safety, etc.) is done.
@@ -16,7 +18,7 @@
  */
 import { createSign } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 
@@ -151,11 +153,20 @@ async function accessToken() {
 
 const token = await accessToken();
 async function call(method, url, body, contentType = 'application/json') {
-  const res = await fetch(url, {
-    method,
-    headers: { authorization: `Bearer ${token}`, ...(body ? { 'content-type': contentType } : {}) },
-    body: body && contentType === 'application/json' ? JSON.stringify(body) : body,
-  });
+  let res;
+  // Play's API returns occasional 5xx (UNAVAILABLE) under load: retry those with backoff.
+  for (let attempt = 1; ; attempt++) {
+    res = await fetch(url, {
+      method,
+      headers: {
+        authorization: `Bearer ${token}`,
+        ...(body ? { 'content-type': contentType } : {}),
+      },
+      body: body && contentType === 'application/json' ? JSON.stringify(body) : body,
+    });
+    if (res.status < 500 || attempt === 5) break;
+    await new Promise((r) => setTimeout(r, attempt * 2000));
+  }
   const text = await res.text();
   if (!res.ok)
     fail(`${method} ${url.replace(API, '').replace(UPLOAD, '')} → ${res.status} ${text}`);
@@ -191,6 +202,37 @@ console.log('listing en-US updated');
 for (const entry of translated) await call('PUT', `${base}/listings/${entry.language}`, entry);
 if (translated.length)
   console.log(`translated listings updated: ${translated.map((e) => e.language).join(' ')}`);
+
+const art = join(root, 'apps', appId, 'store', 'play');
+if (existsSync(art)) {
+  const phone = join(art, 'phone');
+  const images = [
+    ['icon', [join(art, 'icon-512.png')]],
+    ['featureGraphic', [join(art, 'feature-1024x500.png')]],
+    [
+      'phoneScreenshots',
+      existsSync(phone)
+        ? readdirSync(phone)
+            .filter((f) => f.endsWith('.png'))
+            .sort()
+            .map((f) => join(phone, f))
+        : [],
+    ],
+  ];
+  for (const [type, files] of images) {
+    const present = files.filter((f) => existsSync(f));
+    if (!present.length) continue;
+    await call('DELETE', `${base}/listings/en-US/${type}`);
+    for (const f of present)
+      await call(
+        'POST',
+        `${UPLOAD}/${pkg}/edits/${edit.id}/listings/en-US/${type}?uploadType=media`,
+        readFileSync(f),
+        'image/png',
+      );
+    console.log(`en-US ${type}: ${present.length} image(s)`);
+  }
+}
 
 if (commit) {
   await call('POST', `${base}:commit`);

@@ -3,6 +3,7 @@ import {
   useColorScheme,
   useWindowDimensions,
   AppState,
+  BackHandler,
   View,
   Text,
   Pressable,
@@ -248,6 +249,16 @@ function Desk() {
   const p = data.settings;
   const ms = session ? left(session, now) : 0;
   const step = session ? stage(session, ms) : 0;
+  // Android Back returns to home from any inner screen; during a break it ends the break like "End early".
+  useEffect(() => {
+    if (screen === 'home') return undefined;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (screen === 'session') setSession(null);
+      setScreen('home');
+      return true;
+    });
+    return () => sub.remove();
+  }, [screen]);
   const index = session?.steps[step] ?? 0;
   const move = moves[index]!;
   const next = schedule(p, now)[0];
