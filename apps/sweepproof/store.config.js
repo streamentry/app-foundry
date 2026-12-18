@@ -9,6 +9,10 @@ module.exports = appleMetadata({
   "title": "SweepProof: Cleaning Log",
   "subtitle": "Visit log & monthly report",
   free: true,
+  purpose: "SweepProof is a visit log kept on one phone by the owner or crew lead of a small commercial cleaning business. Each site has its expected weekdays and a checklist; the user starts a timed visit and marks every task Done, Skipped with a reason, or Issue with a note. Closed visits cannot be edited (corrections are dated addenda) and a visit can be voided with a reason; missed days are derived from the expected weekdays. The app makes a monthly PDF for each site, exports CSV and backs up and restores, all on the device.",
+  audience: "owners and crew leads of small commercial cleaning businesses (offices, clinics, shops) who need to show a property manager that contracted cleans happened.",
+  regulated: "not applicable. SweepProof records what the user enters and the times the phone records; it does not verify that cleaning took place, does not use location, gives no health, safety, hygiene or compliance advice, and includes no third-party protected material.",
+  locales: require('./store-locales.cjs'),
   "categories": [
     "BUSINESS",
     "PRODUCTIVITY"

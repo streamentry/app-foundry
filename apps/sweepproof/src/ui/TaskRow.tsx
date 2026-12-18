@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { Icon, type IconName } from '@foundry/icons';
 import { SKIP_REASON_LABEL, type ResultState, type TaskResult } from '../domain/index.ts';
+import { IconButton } from './controls';
 import { ResultControl } from './ResultControl';
 import { fonts, MIN_TARGET, space, tabular, useSweepTheme, type SweepPalette } from './theme';
 import { areaIcon, GlyphTile } from './visuals';
@@ -20,14 +21,19 @@ function detailLine(r: TaskResult): string | null {
   return null;
 }
 
-/** Sticky area header with a pictogram and done count. */
-export function AreaHeader({ name, done, total }: { name: string; done: number; total: number }) {
+/** Sticky area header with a pictogram, done count and an optional bulk "mark the rest done" control. */
+export function AreaHeader({ name, done, total, pending, onMarkRest }: {
+  name: string; done: number; total: number; pending: number; onMarkRest?: () => void;
+}) {
   const { p } = useSweepTheme();
   return (
     <View style={[styles.area, { backgroundColor: p.canvas, borderBottomColor: p.rule }]}>
       <GlyphTile icon={areaIcon(name)} size={36} />
       <Text accessibilityRole="header" style={[styles.areaName, { color: p.ink }]} numberOfLines={1}>{name}</Text>
       <Text accessibilityLabel={`${done} of ${total} done`} style={[styles.count, tabular, { color: p.muted }]}>{done}/{total}</Text>
+      {onMarkRest && pending > 0 ? (
+        <IconButton icon="done" label={`Mark the rest of ${name} done`} onPress={onMarkRest} well={false} />
+      ) : null}
     </View>
   );
 }

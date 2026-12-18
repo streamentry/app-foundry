@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  addAddendum, finishVisit, isOpen, minutesBetween, setTaskResult, startVisit, updateVisitText, visitCounts, visitStatus, voidVisit,
+  addAddendum, finishVisit, isOpen, markPendingDone, minutesBetween, setTaskResult, startVisit, updateVisitText, visitCounts, visitStatus,
+  voidVisit,
   UNFINISHED_AFTER_MS,
 } from '../src/domain/index.ts';
 import { at, sampleChecklist } from './helpers.mjs';
@@ -146,6 +147,39 @@ test('updateVisitText edits cleaner and notes while open', () => {
 });
 
 import { groupResultsByArea } from '../src/domain/index.ts';
+
+test('markPendingDone marks only pending results and reports what changed', () => {
+  let v = setTaskResult(fresh(), 't2', 'skipped', { skipReason: 'time' });
+  v = setTaskResult(v, 't3', 'issue', { note: 'Broken lock' });
+  const { visit, changed } = markPendingDone(v, ['t1', 't2', 't3']);
+  assert.deepEqual(changed, ['t1']);
+  assert.deepEqual(visit.results.map((r) => r.state), ['done', 'skipped', 'issue']);
+  assert.equal(visit.results[1].skipReason, 'time');
+  assert.equal(visit.results[2].note, 'Broken lock');
+  assert.equal(v.results[0].state, 'pending', 'input is not mutated');
+});
+
+test('markPendingDone skips tasks already done and reports only real changes', () => {
+  const v = setTaskResult(fresh(), 't1', 'done');
+  const { visit, changed } = markPendingDone(v, ['t1', 't2']);
+  assert.deepEqual(changed, ['t2']);
+  assert.equal(visitCounts(visit).done, 2);
+  const again = markPendingDone(visit, ['t1', 't2']);
+  assert.deepEqual(again.changed, []);
+});
+
+test('markPendingDone refuses a closed or voided visit', () => {
+  const closed = finishVisit(fresh(), NOW + 60_000, NOW + 60_000);
+  assert.throws(() => markPendingDone(closed, ['t1']), /closed/);
+  const voided = voidVisit(fresh(), 'Wrong site', NOW + 1000);
+  assert.throws(() => markPendingDone(voided, ['t1']), /voided/);
+});
+
+test('markPendingDone refuses an unknown task id and changes nothing', () => {
+  const v = fresh();
+  assert.throws(() => markPendingDone(v, ['t1', 'nope']), /not part/);
+  assert.equal(v.results[0].state, 'pending');
+});
 
 test('groupResultsByArea keeps checklist order and counts done per area', () => {
   const v = setTaskResult(setTaskResult(fresh(), 't1', 'done'), 't2', 'done');
