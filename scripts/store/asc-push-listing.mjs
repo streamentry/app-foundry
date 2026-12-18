@@ -8,7 +8,9 @@
 // Reads the same source as push-listings.sh: apps/<id>/store.config.js (apple.*) and
 // apps/<id>/store/screenshots/<displayType>/*.png. Sets, for en-US: name, subtitle, privacy URL, description,
 // keywords, promotional text, marketing and support URLs, categories, copyright, release type, the App Review
-// details and the screenshots (each set is replaced). The ASC key and the review contact come from the
+// details and the screenshots (each set is replaced). Every other locale in apple.info (from the app's
+// store-locales.cjs) gets its own name, subtitle, privacy URL, description, keywords, promotional text and URLs;
+// translated listings reuse the en-US screenshots. The ASC key and the review contact come from the
 // environment (ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_PATH, ASC_REVIEW_*), never the repo. See docs/PUBLISH-IOS.md.
 import { createHash, createPrivateKey, sign } from 'node:crypto';
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
@@ -101,13 +103,23 @@ async function editableAppInfo(ascAppId) {
   );
 }
 
-async function localization(listPath, createType, parentRel, parentType, parentId) {
-  const found = (await asc('GET', listPath)).data.find((l) => l.attributes.locale === LOCALE);
+async function localization(
+  listPath,
+  createType,
+  parentRel,
+  parentType,
+  parentId,
+  locale = LOCALE,
+  createAttributes = {},
+) {
+  const found = (await asc('GET', `${listPath}?limit=200`)).data.find(
+    (l) => l.attributes.locale === locale,
+  );
   if (found) return found.id;
   const made = await asc('POST', `/v1/${createType}`, {
     data: {
       type: createType,
-      attributes: { locale: LOCALE },
+      attributes: { locale, ...createAttributes },
       relationships: { [parentRel]: { data: { type: parentType, id: parentId } } },
     },
   });
@@ -156,6 +168,45 @@ async function pushVersion(ver, l) {
     supportUrl: l.info.supportUrl,
   });
   return locId;
+}
+
+/** Pushes every translated listing in apple.info: app-info name, subtitle and privacy URL plus version text. */
+async function pushLocales(ver, appInfo, l) {
+  const locales = Object.keys(l.apple.info).filter((locale) => locale !== LOCALE);
+  for (const locale of locales) {
+    const info = l.apple.info[locale];
+    const infoLoc = await localization(
+      `/v1/appInfos/${appInfo.id}/appInfoLocalizations`,
+      'appInfoLocalizations',
+      'appInfo',
+      'appInfos',
+      appInfo.id,
+      locale,
+      { name: info.title },
+    );
+    await patch('appInfoLocalizations', infoLoc, {
+      name: info.title,
+      subtitle: info.subtitle,
+      privacyPolicyUrl: info.privacyPolicyUrl,
+    });
+    const verLoc = await localization(
+      `/v1/appStoreVersions/${ver.id}/appStoreVersionLocalizations`,
+      'appStoreVersionLocalizations',
+      'appStoreVersion',
+      'appStoreVersions',
+      ver.id,
+      locale,
+    );
+    await patch('appStoreVersionLocalizations', verLoc, {
+      description: info.description,
+      keywords: info.keywords.join(','),
+      promotionalText: info.promoText,
+      marketingUrl: info.marketingUrl,
+      supportUrl: info.supportUrl,
+      ...(info.releaseNotes ? { whatsNew: info.releaseNotes } : {}),
+    });
+  }
+  return locales;
 }
 
 async function pushReview(ver, review) {
@@ -242,7 +293,8 @@ async function main(argv) {
   const ver = await openVersion(l.ascAppId);
   const appInfo = await editableAppInfo(l.ascAppId);
   const shotCount = l.shots.map((s) => `${s.type}×${s.files.length}`).join(', ');
-  const what = `"${l.info.title}" on ${ver.attributes.versionString}, categories ${l.apple.categories}, review details, ${shotCount}`;
+  const localeCount = Object.keys(l.apple.info).length - 1;
+  const what = `"${l.info.title}" on ${ver.attributes.versionString}, categories ${l.apple.categories}, ${localeCount} translated listings, review details, ${shotCount}`;
   if (!push) {
     console.log(`${app}: DRY RUN would set ${what}`);
     return;
@@ -254,6 +306,8 @@ async function main(argv) {
   console.log(`${app}: name, subtitle, privacy URL, categories set`);
   const locId = await pushVersion(ver, l);
   console.log(`${app}: description, keywords, promo text, URLs, copyright, release type set`);
+  const locales = await pushLocales(ver, appInfo, l);
+  if (locales.length) console.log(`${app}: ${locales.length} translated listings set`);
   await pushReview(ver, l.apple.review);
   console.log(`${app}: App Review details set`);
   await pushShots(locId, l.shots);

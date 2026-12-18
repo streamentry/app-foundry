@@ -1,5 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import {
+  useColorScheme,
   useWindowDimensions,
   AppState,
   View,
@@ -28,12 +29,43 @@ import {
   stage,
 } from './src/core.ts';
 import { Room } from './src/Room';
+import { Icon, type IconName } from '@foundry/icons';
+import { StatusBar } from 'expo-status-bar';
 import { read, write, webPreview, sync, permit, tap, useKeepAwake } from './src/device';
 
-const ink = '#133F34',
-  paper = '#F9F8F0',
-  sage = '#DFECDD',
-  muted = '#495F56';
+type Palette = {
+  ink: string;
+  paper: string;
+  sage: string;
+  muted: string;
+  panel: string;
+  card: string;
+  border: string;
+  accent: string;
+  bar: string;
+};
+const light: Palette = {
+  ink: '#133F34',
+  paper: '#F9F8F0',
+  sage: '#DFECDD',
+  muted: '#495F56',
+  panel: '#F0F1E7',
+  card: '#FFFDF7',
+  border: '#D7DDD0',
+  accent: '#CF5733',
+  bar: '#6A9479',
+};
+const dark: Palette = {
+  ink: '#E4EFE7',
+  paper: '#0F1A17',
+  sage: '#24362F',
+  muted: '#AFC2B8',
+  panel: '#18261F',
+  card: '#1C2B25',
+  border: '#3A5046',
+  accent: '#F08A64',
+  bar: '#82B492',
+};
 const serif = Platform.select({ ios: 'Georgia', android: 'serif', default: 'Georgia,serif' });
 const clock = (t: number) =>
   new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
@@ -41,23 +73,28 @@ const when = (t: number) =>
   dayKey(new Date()) === dayKey(new Date(t))
     ? clock(t)
     : new Date(t).toLocaleDateString([], { weekday: 'short' }) + ' ' + clock(t);
-const styles = StyleSheet.create({
-  title: { fontSize: 37, fontFamily: serif, color: ink, letterSpacing: -1.1 },
-  body: { color: muted, fontSize: 17, lineHeight: 25 },
-  strong: { color: ink, fontWeight: '600', fontSize: 17 },
-  micro: { fontWeight: '700', fontSize: 12, color: muted, letterSpacing: 1.5 },
-  row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
-  panel: { backgroundColor: '#F0F1E7', borderRadius: 23, padding: 16, gap: 12 },
-  shell: {
-    width: '100%',
-    maxWidth: 540,
-    alignSelf: 'center',
-    paddingHorizontal: 18,
-    paddingTop: 14,
-    paddingBottom: 44,
-    gap: 15,
-  },
-});
+const makeStyles = (c: Palette) =>
+  StyleSheet.create({
+    title: { fontSize: 37, fontFamily: serif, color: c.ink, letterSpacing: -1.1 },
+    body: { color: c.muted, fontSize: 17, lineHeight: 25 },
+    strong: { color: c.ink, fontWeight: '600', fontSize: 17 },
+    micro: { fontWeight: '700', fontSize: 12, color: c.muted, letterSpacing: 1.5 },
+    row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
+    panel: { backgroundColor: c.panel, borderRadius: 23, padding: 16, gap: 12 },
+    shell: {
+      width: '100%',
+      maxWidth: 540,
+      alignSelf: 'center',
+      paddingHorizontal: 18,
+      paddingTop: 14,
+      paddingBottom: 44,
+      gap: 15,
+    },
+  });
+const lightTheme = { c: light, styles: makeStyles(light) };
+const darkTheme = { c: dark, styles: makeStyles(dark) };
+const ThemeContext = createContext(lightTheme);
+const useTheme = () => useContext(ThemeContext);
 function Button({
   label,
   act,
@@ -65,14 +102,21 @@ function Button({
   main = false,
   wide = false,
   hint,
+  icon,
+  iconOnly = false,
 }: {
   label: string;
+  icon?: IconName;
+  iconOnly?: boolean;
   act: () => void;
   active?: boolean;
   main?: boolean;
   wide?: boolean;
   hint?: string;
 }) {
+  const { c } = useTheme();
+  const filled = active || main;
+  const color = filled ? c.paper : c.ink;
   return (
     <Pressable
       accessibilityRole="button"
@@ -88,26 +132,33 @@ function Button({
         flexGrow: wide ? 1 : 0,
         justifyContent: 'center',
         alignItems: 'center',
-        backgroundColor: main || active ? ink : '#FFFDF7',
+        backgroundColor: filled ? c.ink : c.card,
         borderWidth: 1,
-        borderColor: active || main ? ink : '#D7DDD0',
+        borderColor: filled ? c.ink : c.border,
         opacity: pressed ? 0.7 : 1,
+        flexDirection: 'row',
+        gap: 8,
       })}
     >
-      <Text
-        style={{
-          fontSize: main ? 19 : 16,
-          fontWeight: '600',
-          color: active || main ? paper : ink,
-          textAlign: 'center',
-        }}
-      >
-        {label}
-      </Text>
+      {icon && <Icon name={icon} size={main ? 22 : 19} color={color} weight="semibold" />}
+      {!iconOnly && (
+        <Text
+          style={{
+            fontSize: main ? 19 : 16,
+            fontWeight: '600',
+            color,
+            textAlign: 'center',
+            flexShrink: 1,
+          }}
+        >
+          {label}
+        </Text>
+      )}
     </Pressable>
   );
 }
 function Week({ history, now }: { history: number[]; now: number }) {
+  const { c, styles } = useTheme();
   const days = weekly(now, history),
     max = Math.max(3, ...days.map((d) => d.count));
   return (
@@ -127,12 +178,12 @@ function Week({ history, now }: { history: number[]; now: number }) {
                 style={{
                   width: 20,
                   height: 4 + (38 * d.count) / max,
-                  backgroundColor: i === 6 ? '#D95232' : '#6A9479',
+                  backgroundColor: i === 6 ? c.accent : c.bar,
                   borderRadius: 6,
                 }}
               />
             </View>
-            <Text style={{ color: ink }}>{d.day}</Text>
+            <Text style={{ color: c.ink }}>{d.day}</Text>
           </View>
         ))}
       </View>
@@ -163,15 +214,21 @@ function Awake() {
   return null;
 }
 export default function App() {
+  const scheme = useColorScheme();
+  const theme = scheme === 'dark' ? darkTheme : lightTheme;
   return (
-    <SafeAreaProvider>
-      <SafeAreaView style={{ flex: 1, backgroundColor: paper }}>
-        <Desk />
-      </SafeAreaView>
-    </SafeAreaProvider>
+    <ThemeContext.Provider value={theme}>
+      <SafeAreaProvider>
+        <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
+        <SafeAreaView style={{ flex: 1, backgroundColor: theme.c.paper }}>
+          <Desk />
+        </SafeAreaView>
+      </SafeAreaProvider>
+    </ThemeContext.Provider>
   );
 }
 function Desk() {
+  const { c, styles } = useTheme();
   const compact = useWindowDimensions().height < 680;
   const [stored] = useState(load);
   const [data, setData] = useState(stored ?? initial);
@@ -347,13 +404,14 @@ function Desk() {
               borderBottomRightRadius: 13,
             }}
           />
-          <Text style={{ fontFamily: serif, fontSize: 24, color: ink }}>DeskBreak</Text>
+          <Text style={{ fontFamily: serif, fontSize: 24, color: c.ink }}>DeskBreak</Text>
         </View>
         {screen === 'home' ? (
-          <Button label="Reminders" act={settings} />
+          <Button label="Reminders" icon="bell" act={settings} />
         ) : screen !== 'session' ? (
           <Button
             label={screen === 'settings' ? 'Cancel' : 'Home'}
+            icon={screen === 'settings' ? 'close' : 'home'}
             act={() => {
               setScreen('home');
             }}
@@ -369,7 +427,11 @@ function Desk() {
             {error}
           </Text>
           {!webPreview && (
-            <Button label="System settings" act={() => void Linking.openSettings()} />
+            <Button
+              label="System settings"
+              icon="settings"
+              act={() => void Linking.openSettings()}
+            />
           )}
         </View>
       )}
@@ -399,7 +461,13 @@ function Desk() {
             (d) => persist({ ...data, duration: d }),
             (d) => (d === 30 ? '30 sec' : d === 60 ? '1 min' : '3 min'),
           )}
-          <Button label="Start break" hint="Start a seated break" main act={begin} />
+          <Button
+            label="Start break"
+            hint="Starts a guided seated break"
+            icon="play"
+            main
+            act={begin}
+          />
           <Text style={styles.body}>
             Use a stable, non-rolling chair. Move gently and stop if you feel pain or dizziness.
           </Text>
@@ -423,18 +491,24 @@ function Desk() {
                 </Text>
                 <View style={styles.row}>
                   {quiet ? (
-                    <Button label="Resume schedule" act={() => change({ ...p, quietUntil: 0 })} />
+                    <Button
+                      label="Resume schedule"
+                      icon="bell"
+                      act={() => change({ ...p, quietUntil: 0 })}
+                    />
                   ) : (
                     <>
                       {[30, 60].map((m) => (
                         <Button
                           key={m}
                           label={'Pause ' + m + 'm'}
+                          icon="pause"
                           act={() => change({ ...p, quietUntil: Date.now() + m * 60000 })}
                         />
                       ))}
                       <Button
                         label="Done for today"
+                        icon="moon"
                         act={() => change({ ...p, quietUntil: untilTomorrow(Date.now()) })}
                       />
                     </>
@@ -442,10 +516,15 @@ function Desk() {
                 </View>
               </>
             ) : (
-              <Button label="Set work hours" act={settings} />
+              <Button label="Set work hours" icon="clock" act={settings} />
             )}
           </View>
-          <Button label="All guides" hint="Browse all six guides" act={() => setScreen('guide')} />
+          <Button
+            label="Browse guides"
+            hint="Shows all six movement guides"
+            icon="list"
+            act={() => setScreen('guide')}
+          />
           <Week history={data.history} now={now} />
           {webPreview && (
             <Text style={styles.body}>
@@ -468,6 +547,7 @@ function Desk() {
               <Text style={styles.body}>{detail}</Text>
               <Button
                 label={'Choose ' + area.toLowerCase()}
+                icon="chevronRight"
                 act={() => {
                   persist({ ...data, area: i + 1 });
                   setScreen('home');
@@ -493,7 +573,7 @@ function Desk() {
           <Text
             style={[
               styles.body,
-              { fontSize: compact ? 17 : 20, lineHeight: compact ? 23 : 29, color: ink },
+              { fontSize: compact ? 17 : 20, lineHeight: compact ? 23 : 29, color: c.ink },
             ]}
           >
             {move[2]}
@@ -510,12 +590,12 @@ function Desk() {
                   : 'Last movement'}
             </Text>
           </View>
-          <View style={{ height: 9, backgroundColor: sage, borderRadius: 6 }}>
+          <View style={{ height: 9, backgroundColor: c.sage, borderRadius: 6 }}>
             <View
               style={{
                 height: 9,
                 borderRadius: 6,
-                backgroundColor: '#CF5733',
+                backgroundColor: c.accent,
                 width: `${100 * (1 - ms / (30000 * session.steps.length))}%`,
               }}
             />
@@ -525,6 +605,7 @@ function Desk() {
               main
               wide
               label={session.anchor === null ? 'Resume' : 'Pause'}
+              icon={session.anchor === null ? 'play' : 'pause'}
               act={() => {
                 const t = Date.now();
                 setNow(t);
@@ -533,6 +614,7 @@ function Desk() {
             />
             <Button
               label="Swap move"
+              icon="swap"
               act={() => {
                 const steps = session.steps.slice();
                 steps[step] = (index + 1) % moves.length;
@@ -542,6 +624,7 @@ function Desk() {
           </View>
           <Button
             label="End early"
+            icon="stop"
             act={() => {
               setSession(null);
               setScreen('home');
@@ -557,7 +640,13 @@ function Desk() {
           <Text style={styles.body}>
             {today} {today === 1 ? 'break' : 'breaks'} today. {nextText}.
           </Text>
-          <Button label="Back home" hint="Back to my day" main act={() => setScreen('home')} />
+          <Button
+            label="Done"
+            hint="Returns to the home screen"
+            icon="done"
+            main
+            act={() => setScreen('home')}
+          />
           <Week history={data.history} now={now} />
         </>
       )}
@@ -609,8 +698,13 @@ function Desk() {
                     {[-1, 1].map((d) => (
                       <Button
                         key={d}
-                        label={d === 1 ? '+' : '−'}
-                        hint={key + (d === 1 ? ' later' : ' earlier')}
+                        label={d === 1 ? 'Later' : 'Earlier'}
+                        icon={d === 1 ? 'increment' : 'decrement'}
+                        iconOnly
+                        hint={
+                          (key === 'start' ? 'Start' : 'End') +
+                          (d === 1 ? ' one hour later' : ' one hour earlier')
+                        }
                         act={() => {
                           const n = draft[key] + d;
                           if (
@@ -634,6 +728,7 @@ function Desk() {
               )}
               <Button
                 label={draft.lunch ? 'Lunch muted · 12–13' : 'Mute lunch · 12–13'}
+                icon="feed"
                 active={draft.lunch}
                 act={() => setDraft({ ...draft, lunch: !draft.lunch })}
               />
@@ -652,23 +747,40 @@ function Desk() {
           )}
           {!webPreview && (
             <Button
-              label={draft.taps ? 'Gentle taps on' : 'Add taps between moves'}
+              label={draft.taps ? 'Gentle taps on' : 'Gentle taps off'}
+              hint={
+                draft.taps
+                  ? 'Gentle haptic taps between moves are on'
+                  : 'Gentle haptic taps between moves are off'
+              }
+              icon="haptics"
               active={draft.taps}
               act={() => setDraft({ ...draft, taps: !draft.taps })}
             />
           )}
           {stored && !busy && (!draft.enabled || schedule(draft, now).length > 0) && (
-            <Button main label="Save schedule" act={() => void apply()} />
+            <Button main label="Save schedule" icon="save" act={() => void apply()} />
           )}
           {busy && <Text style={styles.body}>Updating reminders…</Text>}
           <Text style={styles.micro}>ON THIS DEVICE</Text>
           <Text style={styles.body}>
             Only your settings and the last 500 completion times are saved. No account or analytics.
           </Text>
+          <Button
+            label="Privacy policy"
+            hint="Opens the DeskBreak privacy policy in your browser"
+            icon="privacy"
+            act={() =>
+              void Linking.openURL('https://runlumi.app/apps/deskbreak/privacy/').catch(() =>
+                setError('Could not open the privacy policy.'),
+              )
+            }
+          />
           {!webPreview && (
             <Button
               label="Share history"
-              hint="Share history as CSV text"
+              hint="Shares completion times as CSV text"
+              icon="share"
               act={() =>
                 void Share.share({
                   message: [
@@ -680,7 +792,8 @@ function Desk() {
             />
           )}
           <Button
-            label={reset ? 'Confirm clear history' : 'Clear history'}
+            label={reset ? 'Confirm clear' : 'Clear history'}
+            icon="delete"
             act={() => {
               if (reset) {
                 persist({ ...data, history: [], settings: { ...p, lastBreak: 0 } });
