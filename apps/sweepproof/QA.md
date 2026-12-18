@@ -23,6 +23,10 @@ Record only what was actually run. Screenshots go in `qa/`. Full release scoring
 - [ ] Pick site with TalkBack/VoiceOver: search field label and hint, radio chips with checked state, result count live region, each row reads "Start/Resume a visit at [site]".
 - [ ] Timer keeps counting after the app is killed and reopened (stored start time).
 - [ ] Done / Skip / Issue: pill slides in 140 ms with a selection haptic; Skip needs a reason chip; Issue needs a note; Clear result returns to not marked.
+- [ ] Area done-all: shown only while the visit is in progress and the area has not-marked tasks; marks only those Done (Skipped and Issue unchanged); the banner's Undo returns exactly those tasks to not marked; the banner clears when a single task changes.
+- [ ] Visit bar: segments match the counts; the legend pairs a symbol, word and count and wraps at the largest text size; VoiceOver/TalkBack reads the bar once as "n done, n skipped, n issues, n not marked".
+- [ ] Spoken confirmations: each Done/Skip/Issue/Clear, a done-all and Finish are announced once, only after the save succeeds.
+- [ ] Backup reminder: no banner with no visits or in the first 14 days; banner after 14 days without a backup file; Back up opens the share sheet and records the date shown in Settings; dismiss hides it until the next launch.
 - [ ] Finish visit asks for confirmation, mentions tasks not marked, success haptic, returns Today with the ring updated.
 - [ ] Closed visit: no task controls; Add addendum saves a dated entry; the original results are unchanged.
 - [ ] Void visit: reason required, confirmation shown; the visit stays in History marked Void and is excluded from report counts and does not cover a missed day.

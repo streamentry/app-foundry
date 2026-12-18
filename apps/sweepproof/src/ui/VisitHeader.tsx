@@ -6,7 +6,7 @@ import { formatDate, formatElapsed, formatMinutes, formatTime } from './format';
 import { Panel, ScreenTitle } from './layout';
 import { useNow } from './motion';
 import { fonts, space, tabular, useSweepTheme } from './theme';
-import { StateChip } from './visuals';
+import { StateChip, VisitBar } from './visuals';
 
 /** Site, status, timer (running or final) and counts. The timer comes from the stored start time. */
 export function VisitHeader({ visit, site }: { visit: Visit; site: Site | undefined }) {
@@ -32,7 +32,7 @@ export function VisitHeader({ visit, site }: { visit: Visit; site: Site | undefi
           {`${formatDate(visit.date)}, started ${formatTime(visit.startedAt)}${visit.endedAt === null ? '' : `, ended ${formatTime(visit.endedAt)}`}`}
         </Text>
         {visit.cleaner ? <Text style={[styles.meta, { color: p.muted }]}>{`Cleaner: ${visit.cleaner}`}</Text> : null}
-        <Text style={[styles.meta, tabular, { color: p.ink }]}>{`${c.done} done, ${c.skipped} skipped, ${c.issues} issues, ${c.pending} not marked`}</Text>
+        <VisitBar counts={c} />
         {visit.notes ? <Text style={[styles.notes, { color: p.ink }]}>{visit.notes}</Text> : null}
         {visit.voidReason ? <Text style={[styles.meta, { color: p.void }]}>{`Void: ${visit.voidReason}`}</Text> : null}
       </Panel>

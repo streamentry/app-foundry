@@ -38,6 +38,11 @@ that the record cannot support.
    Done, Skipped (requires a reason chip: no access, supplies, time, client request, other) or Issue (short note).
    Free-text notes. Cleaner name. "Finish visit" asks for confirmation and writes end time and duration in whole
    minutes. A visit not finished within 24 hours is shown as Unfinished and can be closed with an edited end time.
+   Each sticky area header carries a done-all symbol button ("Mark the rest of <area> done") while the visit is in
+   progress: it marks only that area's not-marked tasks Done, never touches Skipped or Issue, and a banner offers
+   Undo for exactly those tasks. The visit header shows a stacked bar (done, skipped, issue, not marked) with a
+   symbol-and-word legend instead of a sentence of counts; the bar is one spoken element. With VoiceOver or TalkBack
+   each saved result, bulk mark and finished visit is announced ("Mop floors done. 4 of 10 marked.").
 4. Closed visits are immutable. A correction is a new addendum entry on the visit (text + timestamp), never an edit.
    Void is allowed with a reason (stays in history, excluded from counts).
 5. History: per site, visits newest first with date, duration, counts of done/skipped/issues. Missed days are derived
@@ -47,7 +52,10 @@ that the record cannot support.
    device. Times are as recorded by the phone. Not independently verified." Share via share sheet; text summary via
    `sms:`; email via `mailto:`.
 7. Settings: business name and contact, week start, CSV export, JSON backup and restore, delete all data (confirmed
-   twice), privacy and support links, one-line scope note.
+   twice), privacy and support links, one-line scope note. Settings shows when a backup file was last made. Today shows a
+   dismissible banner with Back up when there are visits and no backup file has been made for 14 days (counted from
+   the oldest visit if there has never been one). The share sheet does not report whether the file was kept, so the
+   app says "made", never "saved" or "safe".
 8. Not in this version: photos, GPS or geofencing, and NFC check-ins. Photos need a camera/photo-library permission and a
    storage and backup budget; they are a measured follow-up. The report makes no claim of verification beyond the
    phone's recorded times.
@@ -102,7 +110,8 @@ DryTrace/FlareCheck: a recurring service log, not an inspection with dry goals o
 
 **Date, owner and design-review evidence:** 2026-12-06, App Foundry agent draft. 2026-12-16: picker moved to a
 virtualised list with search, Expected today/All scope, expected-first ordering and designed empty states; domain
-search test added. Device captures and five-user timing still pending.
+search test added. Device captures and five-user timing still pending. 2026-12-18: area done-all with Undo, visit result bar,
+spoken result confirmations and the backup reminder (cycle run 20261218-2012); device and user checks still pending.
 
 ## Performance budgets
 

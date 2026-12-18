@@ -72,6 +72,24 @@ export function setTaskResult(
   };
 }
 
+/**
+ * Marks the still-pending tasks among taskIds as done. Skipped, issue and done results are left as they are.
+ * Returns the new visit and the ids that actually changed, in checklist order.
+ */
+export function markPendingDone(visit: Visit, taskIds: readonly string[]): { visit: Visit; changed: string[] } {
+  requireOpen(visit);
+  const known = new Set(visit.results.map((r) => r.taskId));
+  if (taskIds.some((id) => !known.has(id))) throw new RangeError('That task is not part of this visit');
+  const wanted = new Set(taskIds);
+  const changed: string[] = [];
+  const results = visit.results.map((r): TaskResult => {
+    if (!wanted.has(r.taskId) || r.state !== 'pending') return r;
+    changed.push(r.taskId);
+    return { ...r, state: 'done', skipReason: null, note: '' };
+  });
+  return { visit: { ...visit, results }, changed };
+}
+
 export function updateVisitText(visit: Visit, patch: { cleaner?: string; notes?: string }): Visit {
   requireOpen(visit);
   return {
