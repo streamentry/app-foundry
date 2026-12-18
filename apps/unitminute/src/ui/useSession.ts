@@ -1,7 +1,9 @@
 import { useCallback, useState } from 'react';
 import { useFocusEffect } from 'expo-router';
 import { getSession } from '../data/repository';
-import type { Session } from '../domain/index.ts';
+import { demoOn } from '../demo';
+import { demoRecords } from '../demoData.ts';
+import { dateKey, type Session } from '../domain/index.ts';
 
 /** Loads one session from storage whenever its screen is focused, and again on demand. */
 export function useSession(id: string | undefined) {
@@ -10,6 +12,13 @@ export function useSession(id: string | undefined) {
   const [error, setError] = useState<string | null>(null);
   const reload = useCallback(async () => {
     if (!id) { setLoaded(true); return; }
+    if (demoOn()) {
+      const demo = demoRecords(Date.now(), dateKey(new Date()));
+      setSession([demo.active, ...demo.today].find((x) => x.id === id) ?? null);
+      setError(null);
+      setLoaded(true);
+      return;
+    }
     try {
       setSession(await getSession(id));
       setError(null);

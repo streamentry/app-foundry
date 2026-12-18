@@ -5,6 +5,7 @@ import { FlashList } from '@shopify/flash-list';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon } from '@foundry/icons';
 import {
+  appealDeadlines,
   CLAIM_STATUSES,
   CLAIM_STATUS_LABELS,
   filterClaims,
@@ -19,6 +20,14 @@ import { hapticSelection } from '../src/ui/haptics';
 import { microLabel, MIN_TARGET, RADIUS, space, tabular, useUnitTheme } from '../src/ui/theme';
 
 const CLAIM_FILTERS: readonly ClaimFilter[] = ['all', ...CLAIM_STATUSES];
+const APPEAL_WINDOW_DAYS = 7;
+
+interface DeadlineRowView {
+  readonly key: string;
+  readonly icon: 'overdue' | 'clock';
+  readonly color: string;
+  readonly text: string;
+}
 
 export default function Claims() {
   const { home, today, outstanding } = useApp();
@@ -28,6 +37,34 @@ export default function Claims() {
   const [filter, setFilter] = useState<ClaimFilter>('all');
   const sorted = useMemo(() => sortClaims(home.claims), [home.claims]);
   const claims = useMemo(() => filterClaims(sorted, query, filter), [sorted, query, filter]);
+  const deadlines = useMemo(
+    () => appealDeadlines(home.claims, today, APPEAL_WINDOW_DAYS),
+    [home.claims, today],
+  );
+  const deadlineRows: readonly DeadlineRowView[] = [
+    deadlines.past > 0
+      ? {
+          key: 'past',
+          icon: 'overdue' as const,
+          color: p.denied,
+          text:
+            deadlines.past === 1
+              ? `${deadlines.past} appeal date passed`
+              : `${deadlines.past} appeal dates passed`,
+        }
+      : null,
+    deadlines.dueSoon > 0
+      ? {
+          key: 'soon',
+          icon: 'clock' as const,
+          color: p.belowThreshold,
+          text:
+            deadlines.dueSoon === 1
+              ? `${deadlines.dueSoon} appeal due within ${APPEAL_WINDOW_DAYS} days`
+              : `${deadlines.dueSoon} appeals due within ${APPEAL_WINDOW_DAYS} days`,
+        }
+      : null,
+  ].filter((row): row is DeadlineRowView => row !== null);
   const filtering = filter !== 'all' || query.trim().length > 0;
   const currency = home.settings.currency;
   const add = () => router.push('/claim-form');
@@ -55,6 +92,16 @@ export default function Claims() {
           </Text>
         </View>
       </View>
+      {deadlineRows.length > 0 ? (
+        <View style={styles.deadlines}>
+          {deadlineRows.map((row) => (
+            <View key={row.key} accessible accessibilityLabel={row.text} style={styles.deadlineRow}>
+              <Icon name={row.icon} size={20} color={row.color} />
+              <Text style={[styles.deadlineText, { color: row.color }]}>{row.text}</Text>
+            </View>
+          ))}
+        </View>
+      ) : null}
       {home.claims.length > 0 ? (
         <>
           <View style={[styles.searchRow, { backgroundColor: p.panel, borderColor: p.rule }]}>
@@ -211,6 +258,14 @@ const styles = StyleSheet.create({
     marginBottom: space.m,
   },
   heroText: { flex: 1 },
+  deadlines: { marginBottom: space.m },
+  deadlineRow: {
+    minHeight: 32,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  deadlineText: { flex: 1, fontSize: 15, fontWeight: '600' },
   big: { fontSize: 34, lineHeight: 40, fontWeight: '600', textAlign: 'auto' },
   searchRow: {
     minHeight: MIN_TARGET + 6,

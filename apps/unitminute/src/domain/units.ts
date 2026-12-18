@@ -56,6 +56,15 @@ export function unitsForMinutes(totalMinutes: number): number {
   return Math.floor((totalMinutes + 7) / 15);
 }
 
+/**
+ * Whole minutes of timed service still needed before the next unit is reached: 15 * units + 8 - T.
+ * Arithmetic only. It says how many minutes the rule's next threshold is away, not a target to reach.
+ * Invalid input throws the same RangeError as unitsForMinutes.
+ */
+export function minutesToNextUnit(totalMinutes: number): number {
+  return 15 * unitsForMinutes(totalMinutes) + 8 - totalMinutes;
+}
+
 /** Groups minutes by code (a code used in several segments is one code) in order of first use. */
 function groupTimed(inputs: readonly UnitInput[]): { code: string; minutes: number }[] {
   const out: { code: string; minutes: number }[] = [];

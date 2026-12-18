@@ -97,7 +97,8 @@ bar), _typography_ (oversized rounded centre figure vs tabular totals), _motion_
 Hours Left: unit arithmetic per session, not a retainer balance.
 
 **Date, owner and design-review evidence:** 2026-12-05, App Foundry agent draft. 2026-12-16: claims search and
-status filters added with pure `filterClaims` tests; simulator captures recorded in QA.md. Human review and
+status filters added with pure `filterClaims` tests; simulator captures recorded in QA.md. 2026-12-19: next-unit
+caption, day summary, spoken timer changes and appeal-deadline rows (see "Changes 2026-12-19"). Human review and
 five-user timing remain pending.
 
 ## Implementation notes (2026-12-05)
@@ -115,6 +116,21 @@ Built as an engineering candidate. Differences from the brief above, each with i
 - **Untimed labels:** count once per session, however often they are tapped. A timed code used in several segments is
   added before the rule is applied. An empty session is created paused; the first tap starts it.
 - **Session numbers:** sessions carry a never-reused number (S-0001) from a counter that only goes up.
+
+## Changes 2026-12-19 (app-improve cycle, not user-validated)
+
+- **Next unit:** under the "Now timing" caption, a muted row with the `timer` symbol reads "4 min to unit 3"
+  (`minutesToNextUnit` = 15 × units + 8 − T). It shows only while a session exists and runs or has timed minutes, and
+  the dial's spoken label includes it. Plain arithmetic: no "earn" or "bill" wording.
+- **Day summary:** when no session is active and today has sessions, a panel above Earlier today shows sessions, timed
+  minutes and units (`daySummary`). Units of a session still waiting on a tie choice are left out and counted in a
+  `warning` line, so the total never guesses a tie.
+- **Spoken changes:** with VoiceOver or TalkBack on, starting or switching a service, pausing and finishing are
+  announced, and so is each new timed unit while running (not untimed taps, not session switches). Builders in
+  `src/domain/announce.ts`.
+- **Appeal deadlines:** under Outstanding on Claims, "N appeal dates passed" (`overdue`, denied colour) and "N appeals
+  due within 7 days" (`clock`, belowThreshold colour), counted from open claims with a date the user set
+  (`appealDeadlines`). Symbol plus words; nothing shows when no open claim has a date in range.
 
 ## Performance budgets
 
