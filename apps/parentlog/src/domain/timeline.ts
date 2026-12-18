@@ -41,6 +41,41 @@ export function weekCells(entries: readonly Entry[], today: DateKey): DayCell[] 
   });
 }
 
+export interface HandoverSummary {
+  readonly total: number;
+  readonly onTime: number;
+  readonly late: number;
+  readonly missed: number;
+  readonly cancelled: number;
+}
+
+/** Counts handovers whose day falls between `from` and `to`, both inclusive. Withdrawn entries are ignored. */
+export function handoverSummary(entries: readonly Entry[], from: DateKey, to: DateKey): HandoverSummary {
+  const summary = { total: 0, onTime: 0, late: 0, missed: 0, cancelled: 0 };
+  for (const e of entries) {
+    if (e.kind !== 'handover' || e.withdrawn) continue;
+    const day = entryDay(e);
+    if (day < from || day > to) continue;
+    const s = stateOf(e);
+    summary.total += 1;
+    if (s === 'onTime') summary.onTime += 1;
+    else if (s === 'late') summary.late += 1;
+    else if (s === 'missed') summary.missed += 1;
+    else if (s === 'cancelled') summary.cancelled += 1;
+  }
+  return summary;
+}
+
+/** "Last 30 days: 12 handovers, 9 on time, 2 late, 1 missed". Zero counts other than the total are left out. */
+export function summaryWords(s: HandoverSummary): string {
+  const parts = [`${s.total} ${s.total === 1 ? 'handover' : 'handovers'}`];
+  if (s.onTime > 0) parts.push(`${s.onTime} on time`);
+  if (s.late > 0) parts.push(`${s.late} late`);
+  if (s.missed > 0) parts.push(`${s.missed} missed`);
+  if (s.cancelled > 0) parts.push(`${s.cancelled} cancelled`);
+  return `Last 30 days: ${parts.join(', ')}`;
+}
+
 export function sortNewestFirst(entries: readonly Entry[]): Entry[] {
   return [...entries].sort((a, b) => (a.occurredAt < b.occurredAt ? 1 : a.occurredAt > b.occurredAt ? -1 : b.seq - a.seq));
 }
