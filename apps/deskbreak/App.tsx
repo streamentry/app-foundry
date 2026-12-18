@@ -399,7 +399,7 @@ function Desk() {
             (d) => persist({ ...data, duration: d }),
             (d) => (d === 30 ? '30 sec' : d === 60 ? '1 min' : '3 min'),
           )}
-          <Button label="Start seated break   →" main act={begin} />
+          <Button label="Start break" hint="Start a seated break" main act={begin} />
           <Text style={styles.body}>
             Use a stable, non-rolling chair. Move gently and stop if you feel pain or dizziness.
           </Text>
@@ -445,7 +445,7 @@ function Desk() {
               <Button label="Set work hours" act={settings} />
             )}
           </View>
-          <Button label="Browse all six guides" act={() => setScreen('guide')} />
+          <Button label="All guides" hint="Browse all six guides" act={() => setScreen('guide')} />
           <Week history={data.history} now={now} />
           {webPreview && (
             <Text style={styles.body}>
@@ -557,7 +557,7 @@ function Desk() {
           <Text style={styles.body}>
             {today} {today === 1 ? 'break' : 'breaks'} today. {nextText}.
           </Text>
-          <Button label="Back to my day" main act={() => setScreen('home')} />
+          <Button label="Back home" hint="Back to my day" main act={() => setScreen('home')} />
           <Week history={data.history} now={now} />
         </>
       )}
@@ -667,7 +667,8 @@ function Desk() {
           </Text>
           {!webPreview && (
             <Button
-              label="Share history (CSV text)"
+              label="Share history"
+              hint="Share history as CSV text"
               act={() =>
                 void Share.share({
                   message: [
