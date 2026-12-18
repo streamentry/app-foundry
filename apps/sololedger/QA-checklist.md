@@ -46,6 +46,7 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] UX-04 (If this is the first release or a major workflow redesign) Observe at least five target users performing the primary task without coaching. Record actual outcomes and retest changes that affect the findings.
 - [ ] UX-05 First run, empty, loading, offline, success, and error states give a clear next action. Pending operations show progress and failures explain recovery.
 - [ ] UX-06 Back, cancel, dismiss, undo, and confirmation behave predictably. A person can recover from an accidental action without losing unrelated work.
+- [ ] UX-90 A new entry starts with the rate, tax mode, category and payment method of the newest active entry of the same kind and says "From your last income/expense"; a deleted category or a rate no longer saved falls back; editing and adjusting never pre-fill. Unit tests: `tests/defaults.test.mjs` (2026-12-18). Device: not run.
 
 ## DSN — Design and visual craft
 
@@ -67,6 +68,8 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] A11Y-05 Large system text, reduced motion, and system accessibility settings preserve access to every core action and result.
 - [ ] A11Y-06 Test each shipping locale for missing strings, long text, pluralization, formats, and keyboard behavior. Test right-to-left layout wherever supported.
 - [ ] A11Y-07 (If the app supports keyboard, pointer, or switch navigation) Complete the key workflows with the supported input methods and verify focus and activation.
+- [ ] A11Y-90 The tax position shows its direction as a symbol and words ("Collected more than paid", "Paid more than collected", "Collected equals paid") on the tape header and the quarter screen, and VoiceOver reads it. Unit tests: `tests/lean.test.mjs` (2026-12-18). Screen reader and greyscale run: not run.
+- [ ] A11Y-91 After Save, VoiceOver and TalkBack announce the result ("Expense saved, …, tax …"). Wording unit-tested in `tests/announce.test.mjs` (2026-12-18). Screen reader run: not run.
 
 ## FUNC — Function and reliability
 
@@ -96,6 +99,7 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] DATA-05 (If users can delete or overwrite records) Verify confirmation, cancellation, scope of the change, and recovery where offered. Confirm unrelated data and settings survive.
 - [ ] DATA-06 Check resource and write failures relevant to the app, including low storage or interruption during a save. Preserve the last valid state and communicate the failure clearly.
 - [ ] DATA-07 (If the app makes domain-sensitive calculations) Verify precision, units, rounding, boundary values, and the app's documented business invariants against independent expected values.
+- [ ] DATA-90 Leaving a changed entry form asks "Discard changes?"; Save and an unchanged form (including a pre-filled one) close without asking. Change detection unit-tested in `tests/dirty.test.mjs` (2026-12-18). Device: not run.
 
 ## PERF — Performance and resources
 
@@ -125,6 +129,7 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] STORE-05 Verify pricing and purchase behavior match the approved monetization model. A free launch without approved billing has no purchase SDK, paywall, limits tied to payment, or subscription claims.
 - [ ] STORE-06 (If billing is approved) Test purchase, pending, cancellation, unavailable products, restore, expiry, and reinstall in the store test environment. Check disclosures and data access when entitlement changes.
 - [ ] STORE-07 Verify store notes, supported devices and locales, and contact or recovery paths are current and that any unpublished prototype functions are absent from claims.
+- [ ] STORE-90 Translated listings (15 locales, `store-locales.cjs`; Japanese and Korean left out until zero-decimal currencies are supported) say the screens are in English and keep the English limits (no shipped rates, not tax advice, nothing filed). Native-speaker review: not run. App Review notes carry the numbered 2.1 answers (`purpose`, `audience`, `regulated`).
 
 ## REL — Verification and release
 

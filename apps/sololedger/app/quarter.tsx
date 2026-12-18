@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@foundry/icons';
 import { closeQuarterRecord } from '../src/data/repository';
 import {
-  isQuarterStart, quarterEnd, quarterLabel, quarterStatus, quarterTotals, shiftQuarter,
+  isQuarterStart, LEAN_WORDS, positionLean, quarterEnd, quarterLabel, quarterStatus, quarterTotals, shiftQuarter,
 } from '../src/domain/index.ts';
 import { shareQuarterPdf } from '../src/services/report';
 import { useApp } from '../src/state/AppState';
@@ -62,7 +62,7 @@ export default function QuarterScreen() {
       <DetailRow label="Tax collected" value={money(t.taxCollectedMinor, currency)} numeric />
       <DetailRow label="Tax paid" value={money(-t.taxPaidMinor, currency)} numeric />
       <DetailRow label="Tax position" value={money(t.taxPositionMinor, currency)} numeric />
-      <Body muted>{`Collected minus paid, for your records. ${plural(t.activeCount, 'active entry', 'active entries')}${t.voidCount ? `, ${plural(t.voidCount, 'void entry', 'void entries')} left out` : ''}.`}</Body>
+      <Body muted>{`${LEAN_WORDS[positionLean(t.taxPositionMinor)]}: collected minus paid, for your records. ${plural(t.activeCount, 'active entry', 'active entries')}${t.voidCount ? `, ${plural(t.voidCount, 'void entry', 'void entries')} left out` : ''}.`}</Body>
       {events.length > 0 ? <SectionLabel icon="history">History</SectionLabel> : null}
       {events.map((e) => (
         <Row key={e.id} icon={e.kind === 'closed' ? 'locked' : 'undo'} title={e.kind === 'closed' ? `Closed ${e.on}` : `Reopened ${e.on}`} subtitle={e.reason || undefined} />

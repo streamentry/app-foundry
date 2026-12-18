@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@foundry/icons';
-import { quarterEnd, quarterLabel, quarterStatus, type QuarterEvent, type QuarterTotals } from '../domain/index.ts';
+import { LEAN_WORDS, positionLean, quarterEnd, quarterLabel, quarterStatus, type QuarterEvent, type QuarterTotals } from '../domain/index.ts';
 import { money, shortDate, spoken } from './format';
 import { useReduceMotion } from './motion';
 import { QuarterChip } from './status';
@@ -25,7 +25,9 @@ export function QuarterHeader({ start, fiscalStartMonth, totals, events, currenc
   const expenses = useCountedValue(totals.expenseNetMinor, reduce);
   const position = useCountedValue(totals.taxPositionMinor, reduce);
   const label = quarterLabel(start, fiscalStartMonth);
-  const spokenLabel = `${label}. Income ${spoken(totals.incomeNetMinor, currency)}. Expenses ${spoken(totals.expenseNetMinor, currency)}. Tax collected minus paid ${spoken(totals.taxPositionMinor, currency)}.`;
+  const lean = positionLean(totals.taxPositionMinor);
+  const leanIcon = lean === 'collected' ? 'chevronUp' : lean === 'paid' ? 'chevronDown' : 'scale';
+  const spokenLabel = `${label}. Income ${spoken(totals.incomeNetMinor, currency)}. Expenses ${spoken(totals.expenseNetMinor, currency)}. Tax collected minus paid ${spoken(totals.taxPositionMinor, currency)}, ${LEAN_WORDS[lean].toLowerCase()}.`;
   return (
     <View>
       <Pressable accessibilityRole="button" accessibilityLabel={spokenLabel} accessibilityHint="Opens the quarter" onPress={onPress} style={[styles.panel, { backgroundColor: p.panel, borderBottomColor: p.ink }]}>
@@ -40,7 +42,10 @@ export function QuarterHeader({ start, fiscalStartMonth, totals, events, currenc
         </View>
         <Text style={[microLabel, { color: p.muted }]}>Tax position</Text>
         <Text style={[mono, styles.position, { color: position > 0 ? p.taxDue : p.ink }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{money(position, currency)}</Text>
-        <Text style={[styles.caption, { color: p.muted }]}>Collected minus paid, for your records</Text>
+        <View style={styles.leanRow}>
+          <Icon name={leanIcon} size={14} color={totals.taxPositionMinor > 0 ? p.taxDue : p.ink} weight="semibold" />
+          <Text style={[styles.caption, { color: p.muted }]}>{`${LEAN_WORDS[lean]}, for your records`}</Text>
+        </View>
       </Pressable>
       <ZigZag color={p.canvas} />
     </View>
@@ -66,4 +71,5 @@ const styles = StyleSheet.create({
   small: { fontSize: 17, fontWeight: '600' },
   position: { fontSize: 30, lineHeight: 36, fontWeight: '700', textAlign: 'auto' },
   caption: { fontSize: 13, lineHeight: 18 },
+  leanRow: { flexDirection: 'row', alignItems: 'center', gap: 4, flexWrap: 'wrap' },
 });
