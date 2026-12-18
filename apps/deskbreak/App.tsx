@@ -766,6 +766,16 @@ function Desk() {
           <Text style={styles.body}>
             Only your settings and the last 500 completion times are saved. No account or analytics.
           </Text>
+          <Button
+            label="Privacy policy"
+            hint="Opens the DeskBreak privacy policy in your browser"
+            icon="privacy"
+            act={() =>
+              void Linking.openURL('https://runlumi.app/apps/deskbreak/privacy/').catch(() =>
+                setError('Could not open the privacy policy.'),
+              )
+            }
+          />
           {!webPreview && (
             <Button
               label="Share history"
