@@ -7,7 +7,7 @@ const { appleMetadata } = require('../../scripts/apple-store-metadata.cjs');
 
 const localesFile = path.join(__dirname, 'store-locales.cjs');
 
-module.exports = appleMetadata({
+const metadata = appleMetadata({
   dir: __dirname,
   slug: 'deskbreak',
   name: 'DeskBreak',
@@ -44,3 +44,9 @@ module.exports = appleMetadata({
   description:
     'DeskBreak is a short, guided break you can take without leaving your chair. Tap Start break and follow one gentle movement at a time, with a simple illustration, a plain-language cue and a countdown.\n\n• Breaks of 30 seconds, 1 minute or 3 minutes\n• Six seated guides: neck, shoulders, hands, eyes, back and ankles. Start with one area or let DeskBreak rotate\n• Pause, swap a move or end early at any time. Early exits are never counted against you\n• Quiet reminders on the work days and hours you choose, every 30 to 120 minutes, with an optional lunch mute\n• Meeting coming up? Pause reminders for 30 or 60 minutes, or for the rest of the day, in one tap\n• A small chart of your breaks over the last seven days. No streaks, scores or nagging\n• Optional gentle haptic taps between moves\n• Works offline. No account, ads, tracking or in-app purchases. Your settings and break times stay on your device\n\nUse a stable chair that does not roll. Move within an easy range, breathe normally and skip anything that feels uncomfortable. Stop if you feel pain or dizziness. DeskBreak offers general movement cues and is not medical advice or a treatment. The app screens are in English.',
 });
+
+// Hold the approved version for a manual release: physical-device QA and performance measurement on the signed
+// candidate are still open (DESIGN.md, QA-checklist.md), so approval must not publish it automatically.
+metadata.apple.release = { automaticRelease: false, phasedRelease: false };
+
+module.exports = metadata;
