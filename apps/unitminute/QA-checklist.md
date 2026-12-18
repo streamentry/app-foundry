@@ -141,4 +141,7 @@ Record one row per observed result or link to a report that lists the check IDs 
 
 | Check ID | Scenario and device | Expected outcome | Observed outcome | Evidence |
 | -------- | ------------------- | ---------------- | ---------------- | -------- |
-|          |                     |                  |                  |          |
+| DATA-07 (partial) | Node tests, 2026-12-19 | `minutesToNextUnit` matches `15u + 8 − T` and moves exactly one unit for T = 0…200 | 93/93 app tests pass | `docs/app-improve-runs/20261219-0012-unitminute.md` |
+| A11Y-04 (partial) | Code review + palette test, 2026-12-19 | Appeal-deadline rows and the tie-waiting line pair colour with a symbol and words; text colours ≥ 4.5:1 on canvas/panel/well | Palette test passes for `denied` and `belowThreshold` on all surfaces | `tests/palette.test.mjs` |
+| PRIV-02 (partial) | Code search + App Store Connect, 2026-12-19 | No network, analytics or account code; App Privacy says Data Not Collected | No `fetch`/XHR/WebSocket/analytics in `src` or `app`; App Privacy published as Data Not Collected | run log |
+| A11Y-01, NAT-*, PERF-* | — | — | not run (founder waiver 2026-12-12: no physical-device QA or independent review this cycle) | — |

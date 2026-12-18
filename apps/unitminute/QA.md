@@ -12,6 +12,7 @@ been run on a device yet.
   escaping, backup round trip and rejection, report escaping, palette contrast.
 - `npm run typecheck -w @foundry/unitminute`, `./node_modules/.bin/eslint apps/unitminute`,
   `node scripts/check-pro-vertical-apps.mjs unitminute`, `node scripts/check-ui-copy.mjs`.
+- 2026-12-19: `minutesToNextUnit` (table and 0–200 sweep), `daySummary`, announcement wording and `appealDeadlines` are covered by `npm test -w @foundry/unitminute`.
 - Claim search/status filters: `npm test -w @foundry/unitminute` covers `filterClaims` by client code, payer, dates, denial/write-off notes, amount and status word plus status filters.
 
 ## Device script
@@ -43,6 +44,11 @@ been run on a device yet.
 - [ ] Leave a timer running past 12 hours (change the device clock): a banner appears; Review time stops it; the segment
       is flagged and cannot be logged until its minutes are edited.
 
+- [ ] While timing 23 min: "15 min to unit 3" under the dial; at 37 min "1 min to unit 3"; VoiceOver reads it in the
+      dial label. With VoiceOver on, crossing 38 min announces "Unit 3 reached"; tapping an untimed service does not.
+- [ ] With no session running and sessions earlier today, the day summary shows their sessions, minutes and units; a
+      session with an open tie shows "1 waiting on a tie choice" and its units are not added.
+
 ### Units and logging
 
 - [ ] 23 min of A and 12 min of B: 2 units, A 1 and B 1, working lines read as in the README. 7 minutes alone gives 0
@@ -67,6 +73,8 @@ been run on a device yet.
 - [ ] Appeal by shows "you set this" and days left; a past date shows "days past" with the overdue symbol; every status
       has a symbol and a word.
 - [ ] The currency cannot change once a claim exists.
+- [ ] Claims shows "1 appeal date passed" (overdue symbol) and "2 appeals due within 7 days" (clock symbol) for open
+      claims with those dates; paid, written-off or undated claims are not counted; with none, no row shows.
 
 ### Share, data and accessibility
 

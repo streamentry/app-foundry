@@ -215,3 +215,23 @@ test('claims search and status filters find claims by client, payer, dates, note
   assert.deepEqual(ids(d.filterClaims(list, 'jd-04', 'denied')), []);
   assert.deepEqual(ids(d.filterClaims(list, 'zzz')), []);
 });
+
+test('appeal deadlines count open claims that passed or fall within the window', () => {
+  const mk = (id, status, appealBy, extra = {}) =>
+    d.makeClaim({ ...claim, id, status, appealBy, ...extra });
+  const claims = [
+    mk('past', 'denied', '2026-12-04'),
+    mk('today', 'appealed', TODAY),
+    mk('week', 'denied', '2026-12-12'),
+    mk('later', 'denied', '2026-12-13'),
+    mk('none', 'denied', null),
+    mk('paid', 'paid', '2026-12-01'),
+    mk('off', 'writtenOff', '2026-12-01', { writeOffReason: 'Not worth pursuing' }),
+  ];
+  assert.deepEqual(d.appealDeadlines(claims, TODAY), { past: 1, dueSoon: 2 });
+  assert.deepEqual(d.appealDeadlines(claims, TODAY, 0), { past: 1, dueSoon: 1 });
+  assert.deepEqual(d.appealDeadlines(claims, TODAY, 8), { past: 1, dueSoon: 3 });
+  assert.deepEqual(d.appealDeadlines([], TODAY), { past: 0, dueSoon: 0 });
+  assert.throws(() => d.appealDeadlines(claims, TODAY, -1), RangeError);
+  assert.throws(() => d.appealDeadlines(claims, TODAY, 1.5), RangeError);
+});

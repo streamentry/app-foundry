@@ -87,6 +87,37 @@ export function isOpenForAppeal(c: Claim): boolean {
   return c.status === 'denied' || c.status === 'appealed';
 }
 
+export interface AppealDeadlines {
+  readonly past: number;
+  readonly dueSoon: number;
+}
+
+/**
+ * Counts open claims whose appeal-by date has passed, or falls within the next `windowDays` local days
+ * (today included). Claims without a date, and claims that are not open, are ignored.
+ */
+export function appealDeadlines(
+  claims: readonly Claim[],
+  today: string,
+  windowDays = 7,
+): AppealDeadlines {
+  if (!Number.isSafeInteger(windowDays) || windowDays < 0) {
+    throw new RangeError('windowDays must be a non-negative safe integer');
+  }
+  assertDateKey(today);
+  return claims.reduce<AppealDeadlines>(
+    (acc, c) => {
+      if (!isOpenForAppeal(c) || c.appealBy === null) return acc;
+      const left = daysLeft(c.appealBy, today);
+      if (left === null) return acc;
+      if (left < 0) return { ...acc, past: acc.past + 1 };
+      if (left <= windowDays) return { ...acc, dueSoon: acc.dueSoon + 1 };
+      return acc;
+    },
+    { past: 0, dueSoon: 0 },
+  );
+}
+
 /** Open claims first with the nearest appeal-by date, then the rest newest first. */
 export function sortClaims(claims: readonly Claim[]): Claim[] {
   const rank = (c: Claim): number =>
