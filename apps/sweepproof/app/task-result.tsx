@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
-import { SKIP_REASON_LABEL, SKIP_REASONS, type SkipReason } from '../src/domain/index.ts';
+import { AccessibilityInfo } from 'react-native';
+import { resultAnnouncement } from '../src/domain/announce.ts';
+import { SKIP_REASON_LABEL, SKIP_REASONS, visitCounts, type ResultState, type SkipReason, type Visit } from '../src/domain/index.ts';
 import { useRecords } from '../src/state/AppState';
 import { errorText } from '../src/ui/confirm';
 import { Button, Choice, Field } from '../src/ui/controls';
@@ -17,11 +19,18 @@ export default function TaskResult() {
   const [note, setNote] = useState(result?.state === state ? result.note : '');
   const [error, setError] = useState<string | null>(null);
 
+  const announce = (nextState: ResultState, next: Visit) => {
+    const c = visitCounts(next);
+    AccessibilityInfo.announceForAccessibility(resultAnnouncement(result?.taskName ?? 'Task', nextState, c.total - c.pending, c.total));
+  };
+
   const save = async () => {
     setError(null);
     try {
-      await actions.setResult(visitId, taskId, skipping ? 'skipped' : 'issue', { skipReason: skipping ? reason : null, note });
+      const nextState: ResultState = skipping ? 'skipped' : 'issue';
+      const next = await actions.setResult(visitId, taskId, nextState, { skipReason: skipping ? reason : null, note });
       hapticSuccess();
+      announce(nextState, next);
       router.back();
     } catch (e: unknown) {
       setError(errorText(e, 'That could not be saved.'));
@@ -29,7 +38,8 @@ export default function TaskResult() {
   };
   const clear = async () => {
     try {
-      await actions.setResult(visitId, taskId, 'pending');
+      const next = await actions.setResult(visitId, taskId, 'pending');
+      announce('pending', next);
       router.back();
     } catch (e: unknown) {
       setError(errorText(e, 'That could not be cleared.'));

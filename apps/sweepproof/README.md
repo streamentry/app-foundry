@@ -31,6 +31,12 @@ backup budget), GPS or geofencing, NFC check-ins, notifications.
   dark with 6 seeded sites; picker shows Expected today (5) / All sites (6), search and expected-first window order.
   Physical-device timing, Android emulator, VoiceOver/TalkBack and performance-dataset runs remain QA work.
 
+## Cycle improvements (2026-12-18)
+
+Area done-all with Undo, a visit result bar with a symbol legend, spoken result confirmations and a 14-day backup
+reminder; App Store listings in 37 locales plus the numbered Guideline 2.1 answers (the screens stay in English). See
+`docs/app-improve-runs/20261218-2012-sweepproof.md`.
+
 ## Launch and price
 
 Launches **free** with no billing, per the free-first policy in `AGENTS.md`. The research file's target price is an

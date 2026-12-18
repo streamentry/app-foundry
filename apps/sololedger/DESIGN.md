@@ -26,10 +26,15 @@ nothing filed or synced.
 2. Entry: date, kind (INCOME or EXPENSE), description (one line), category (user list with starters: sales, fees,
    supplies, travel, equipment, rent, phone, other), amount (cents), tax rate (pick from the user's saved rates; 0
    allowed), amount type: INCLUDES_TAX or EXCLUDES_TAX, payment method label, note.
+   A new entry starts with the rate, amount type, category and payment method of the newest active entry of the same
+   kind (a rate no longer saved falls back to No tax) and says "From your last income/expense"; amount, description,
+   note and date never carry over, and edits and adjustments never pre-fill (2026-12-18).
 3. Formulas, per line, rounding half-up once: if INCLUDES_TAX, tax = round(gross × bp / (10,000 + bp)) and net =
    gross − tax; if EXCLUDES_TAX, tax = round(net × bp / 10,000) and gross = net + tax. Quarter: income net Σ, expense
    net Σ, tax collected = Σ income tax, tax paid = Σ expense tax, tax position = collected − paid (labelled "collected
    minus paid, for your records"), profit before tax = income net − expense net. Running balance = Σ signed gross.
+   The tax position always carries its direction as a symbol and words, never colour alone: chevron up "Collected
+   more than paid", chevron down "Paid more than collected", scale "Collected equals paid" (2026-12-18).
 4. Quarters: calendar quarters by default, or a user-set fiscal year start month (Q1 starts that month). Quarter
    states: OPEN → CLOSED (user marks it after their own filing; closed quarters' lines are read-only, corrections are
    new adjusting lines dated in an open quarter with a reference to the original). REOPEN requires a reason and is
@@ -70,7 +75,9 @@ the pinned figures count to their new values over 160ms. Reduced motion: instant
 
 **First run, empty, loading, success, offline, error and recovery states:** First run: currency and fiscal start
 month, then "Add your first tax rate" (skippable; 0 % is always available). Empty tape: receipt symbol, "No entries
-yet", Add entry. No network states. Strict money parse; bp over 10,000 rejected. Unreadable database offers backup
+yet", Add entry. No network states. Strict money parse; bp over 10,000 rejected. Leaving a changed entry form asks "Discard changes?" (Keep editing / Discard); a
+save or an unchanged form closes without asking. After a save, VoiceOver and TalkBack announce the result
+("Expense saved, …, tax …"). Unreadable database offers backup
 export before reset.
 
 **Platform differences and native components:** Native stack, custom keypad sheet (decimal key follows locale),

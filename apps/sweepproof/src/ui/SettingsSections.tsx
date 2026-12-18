@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import type { Backup } from '../domain/index.ts';
+import { dateKey, type Backup } from '../domain/index.ts';
 import { pickBackup, shareBackup, shareVisitsCSV } from '../services/files';
 import { useRecords, type WeekStart } from '../state/AppState';
 import { confirmDestructive } from './confirm';
 import { Button, Choice, Field } from './controls';
-import { weekdayName } from './format';
+import { formatDate, weekdayName } from './format';
 import { hapticSuccess } from './haptics';
 import { Body, SectionLabel } from './layout';
 
@@ -39,7 +39,12 @@ export function DetailsSection({ run, busy }: { run: Run; busy: boolean }) {
 
 /** Export, backup, restore and delete-all. Restore asks first; delete-all asks twice. */
 export function RecordsSection({ run, busy }: { run: Run; busy: boolean }) {
-  const { actions } = useRecords();
+  const { prefs, actions } = useRecords();
+  const saveBackup = () => void run(async () => {
+    await shareBackup();
+    await actions.setPrefs({ lastBackupAt: Date.now() });
+    return null;
+  });
   const restore = () => void run(async () => {
     const backup = await pickBackup();
     if (!backup) return null;
@@ -59,7 +64,8 @@ export function RecordsSection({ run, busy }: { run: Run; busy: boolean }) {
       <Body muted>Everything stays on this device unless you share a file.</Body>
       <Button kind="quiet" label="Export CSV" icon="exportTable" accessibilityLabel="Export visits as a CSV file" disabled={busy}
         onPress={() => void run(async () => `Exported ${plural(await shareVisitsCSV(), 'visit', 'visits')}.`)} />
-      <Button kind="quiet" label="Save backup" icon="backup" accessibilityLabel="Save a backup file" disabled={busy} onPress={() => void run(async () => { await shareBackup(); return null; })} />
+      <Button kind="quiet" label="Save backup" icon="backup" accessibilityLabel="Save a backup file" disabled={busy} onPress={saveBackup} />
+      <Body muted>{prefs.lastBackupAt === null ? 'No backup file made yet' : `Last backup file made ${formatDate(dateKey(prefs.lastBackupAt))}`}</Body>
       <Button kind="quiet" label="Restore backup" icon="restore" accessibilityLabel="Restore from a backup file" disabled={busy} onPress={restore} />
       <Button kind="danger" label="Delete all" icon="delete" accessibilityLabel="Delete all records" disabled={busy} onPress={deleteAll} />
     </>
