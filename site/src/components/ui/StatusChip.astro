@@ -1,0 +1,39 @@
+---
+/** Availability status: a symbol and a word, never color alone. */
+interface Props {
+  live: boolean;
+}
+
+const { live } = Astro.props;
+---
+
+<span class:list={['status-chip', live ? 'is-live' : 'is-soon']}>
+  {live ? (
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+  ) : (
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="M8 4.8V8l2.2 1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+  )}
+  {live ? 'On the App Store' : 'Coming soon'}
+</span>
+
+<style>
+  .status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    border-radius: 999px;
+    padding: 0.2rem 0.6rem 0.2rem 0.45rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  .is-live {
+    background: #e3f4ea;
+    color: #1d6b3f;
+  }
+  .is-soon {
+    background: #eceff4;
+    color: #4a5566;
+  }
+</style>

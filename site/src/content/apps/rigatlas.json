@@ -1,0 +1,63 @@
+{
+  "id": "rigatlas",
+  "primaryQuery": "RV maintenance log",
+  "h1": "RigAtlas: an RV maintenance log by months, miles or hours",
+  "answer": "RigAtlas is an iPhone and iPad app that keeps the service record for a motorhome, travel trailer, fifth wheel or camper van. You set your own intervals in months, miles or kilometers, and generator or engine hours, and it shows whichever comes due first. It has no account, and records stay on your phone.",
+  "facts": {
+    "price": "Free, with an optional Pro subscription",
+    "highlight": "Intervals by months, miles or hours, whichever is first",
+    "export": "CSV export with Pro",
+    "reminders": "Date reminders with Pro"
+  },
+  "bestFor": [
+    "Motorhome and camper van owners who track chassis and generator service",
+    "Travel trailer and fifth wheel owners who want a record for each component",
+    "RVers who want their own winterize and de-winterize checklists",
+    "Owners who like to note the shop or DIY, the cost and the manual page used"
+  ],
+  "notFor": [
+    "Anyone who wants manufacturer service schedules; RigAtlas does not provide them or read your manuals",
+    "Anyone who wants a roadworthiness or safety certification; RigAtlas does not certify a rig"
+  ],
+  "steps": [
+    {
+      "title": "Add your rig",
+      "text": "Tap Add rig, enter a name and pick a rig type. Add a component such as chassis oil."
+    },
+    {
+      "title": "Set your intervals",
+      "text": "Give each component an interval in months, miles or kilometers, or hours. RigAtlas shows whichever comes due first."
+    },
+    {
+      "title": "Log each service",
+      "text": "Tap Log service, enter the odometer or hour reading, shop or DIY, cost and the manual page you followed."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is RigAtlas free?",
+      "a": "RigAtlas is free to download. The free version covers one rig with unlimited components, service logs, meter readings and checklists. An optional Pro subscription adds more rigs, date reminders, CSV export and backup and restore."
+    },
+    {
+      "q": "Does RigAtlas work offline?",
+      "a": "Yes. There is no account and your records are kept on your phone, so you can log a service at a campsite with no signal."
+    },
+    {
+      "q": "Where are my records stored?",
+      "a": "Your records stay on your device. RigAtlas has no account to sign in to. Anonymous usage statistics are on until you turn them off in Settings."
+    },
+    {
+      "q": "Can RigAtlas track generator hours?",
+      "a": "Yes. You can set intervals in generator or engine hours and log hour readings with each service. RigAtlas checks before an odometer or hour meter goes backwards."
+    },
+    {
+      "q": "Does RigAtlas tell me what service my rig needs?",
+      "a": "No. Intervals come from you and your manuals. RigAtlas does not provide manufacturer schedules, read manuals, or declare a rig roadworthy or safe."
+    },
+    {
+      "q": "Is RigAtlas on Android?",
+      "a": "RigAtlas is on the App Store for iPhone and iPad now. An Android version for Google Play is planned but not yet available."
+    }
+  ],
+  "related": ["hullledger", "acrefolio", "taillog"]
+}

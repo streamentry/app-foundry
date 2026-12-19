@@ -31,7 +31,7 @@ Code: src/domain.ts (pure ledger and validation), src/RetainerHoursApp.tsx (work
 
 ## Privacy, legal and safety
 
-No login, backend, automatic time tracking, tracking SDK, notifications, invoicing, tax logic, payments, client authentication, or data upload. Every time entry is user-entered; the app does **not** verify hours or client authorization. A statement is not an invoice, signed approval or legal record.
+No login, automatic time tracking, third-party tracking SDK, notifications, invoicing, tax logic, payments, client authentication, or upload of your records. Anonymous usage statistics (app opens, session length, feature counts) go to our own server, are not linked to you and are on until you turn them off in the data page. Every time entry is user-entered; the app does **not** verify hours or client authorization. A statement is not an invoice, signed approval or legal record.
 
 Data is stored in the app's local SQLite KV store. It is NOT independently encrypted or automatically backed up; uninstall/device failure can delete records. Users must export backups regularly. Sharing is initiated explicitly by the user.
 

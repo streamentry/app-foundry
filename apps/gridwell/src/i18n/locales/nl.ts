@@ -66,7 +66,7 @@ const s: Strings = {
   resetBody: 'Aantallen opgeloste puzzels en beste tijden worden verwijderd. Je huidige puzzel blijft staan.',
   cancel: 'Annuleer',
   reset: 'Wis',
-  footer: 'Geen advertenties, geen account. Alles blijft op dit apparaat.',
+  footer: 'Geen advertenties, geen account. Je spellen blijven op dit apparaat.',
 };
 
 export default s;

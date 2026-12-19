@@ -146,3 +146,7 @@ Record one row per observed result or link to a report that lists the check IDs 
 | DSN-05, FUNC-03 | Unit tests, `tests/dial.test.mjs` | Beads floor and clamp to 0..60; end bell quiet when more than 10 s late | Pass; late-bell path not exercised on a device | `npm test -w @foundry/stillbell` |
 | A11Y-01, A11Y-05 | Code review only | Phase changes announced once each; ring numerals capped and fit; stats wrap | Not run with VoiceOver or TalkBack, not run at the largest text size | run log 20261215-0012 |
 | STORE-02 | Listing text review | Description and What's New describe only 1.0.1 features | History added to both stores' descriptions; keywords drop words already in the title | `store.config.js`, `store/play.json` |
+
+## Review request
+
+- [ ] Review request: completion event = a sit that ran to its end (ended-early sits do not count), asked from the home screen after closing the finished session; never during purchase, onboarding, errors or active work. Verify fresh install (no request), third completion on a third day (request), dismissal (no retry), update within 120 days (no request), offline.

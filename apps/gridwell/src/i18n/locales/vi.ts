@@ -63,7 +63,7 @@ const s: Strings = {
   resetBody: 'Số câu đã giải và thời gian tốt nhất sẽ bị xóa. Câu đố hiện tại vẫn được giữ.',
   cancel: 'Hủy',
   reset: 'Đặt lại',
-  footer: 'Không quảng cáo, không tài khoản. Mọi thứ nằm trên thiết bị này.',
+  footer: 'Không quảng cáo, không tài khoản. Ván chơi của bạn nằm trên thiết bị này.',
 };
 
 export default s;

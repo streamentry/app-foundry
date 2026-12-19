@@ -15,6 +15,7 @@ import {
   newGame, placeDigit, recordFor, toggleNote, undo, wrongCells, type Difficulty,
 } from './domain';
 import { hapticSelection, hapticSuccess } from './haptics';
+import { review } from './review';
 import { addRecord, flushGame, getGame, load, saveGame, setDemo, useStore } from './store';
 import { dark, digitText, light, type Ink } from './theme';
 
@@ -54,8 +55,12 @@ export default function SudokuApp() {
   const [paused, setPaused] = useState(false);
   const pausedRef = useRef(false);
   pausedRef.current = paused;
+  // True from the moment a puzzle is solved until the player starts another or leaves this screen.
+  const idleAfterSolve = useRef(false);
+  useFocusEffect(useCallback(() => () => { idleAfterSolve.current = false; }, []));
 
   const start = useCallback((seed: string, difficulty: Difficulty) => {
+    idleAfterSolve.current = false;
     saveGame(newGame(generatePuzzle(seed, difficulty)));
     setSelected(null);
     setNotesMode(false);
@@ -131,6 +136,9 @@ export default function SudokuApp() {
       if (record) addRecord(record);
       hapticSuccess();
       setSelected(null);
+      idleAfterSolve.current = true;
+      review.completed();
+      review.atRest(() => idleAfterSolve.current);
     }
   };
 

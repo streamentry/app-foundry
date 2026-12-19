@@ -1,4 +1,5 @@
 ---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { supportEmail } from '../../data/site';
 
@@ -7,7 +8,7 @@ export const prerender = true;
 
 <SiteLayout
   title="DeskBreak privacy"
-  description="How DeskBreak stores your reminder settings and break times."
+  description="How DeskBreak stores your reminder settings and break times. Read what is stored, where it stays and how to delete it."
   path="/deskbreak/privacy/"
 >
   <article class="page-width document-page">
@@ -28,8 +29,7 @@ export const prerender = true;
         Your reminder settings (whether reminders are on, your work days and hours, the reminder
         interval, lunch mute, any pause you set and whether haptic taps are on), your chosen break
         length and starting area, and the times of up to 500 completed breaks. These are kept in local
-        storage on your device. DeskBreak has no account, cloud sync, advertising, analytics or
-        tracking, makes no network requests, and Tini Apps does not receive any of this information.
+        storage on your device. DeskBreak has no account, cloud sync, advertising or tracking, and Tini Apps does not receive the information you enter.
         The app does not read health data, your calendar, your location or your camera.
       </p>
 
@@ -52,6 +52,8 @@ export const prerender = true;
 
       <h2>Children</h2>
       <p>DeskBreak is not directed to children and does not knowingly collect information from them.</p>
+
+      <UsageStatistics appName="DeskBreak" />
 
       <h2>Contact</h2>
       {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}

@@ -1,11 +1,20 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { TelemetryProvider } from '@foundry/telemetry';
 import { AppStateProvider } from '../src/state/AppState';
 import { useBinderTheme } from '../src/ui/theme';
 
 const modal = { presentation: 'modal' } as const;
 
 export default function RootLayout() {
+  return (
+    <TelemetryProvider>
+      <Shell />
+    </TelemetryProvider>
+  );
+}
+
+function Shell() {
   const { p, dark } = useBinderTheme();
   return (
     <AppStateProvider>

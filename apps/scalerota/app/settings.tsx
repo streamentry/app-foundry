@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Alert, Linking, StyleSheet, Switch, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import Constants from 'expo-constants';
+import { TelemetryConsentToggle } from '@foundry/telemetry';
 import { deleteAllRecords } from '../src/data/repository';
 import {
   discardRecoveryCopy, pickBackup, readRecoveryCopy, restoreBackup, saveRecoveryCopy, shareBackup, shareCareCSV,
@@ -175,7 +176,8 @@ export default function Settings() {
       <Body muted>Uses each animal's own interval. No schedules suggested.</Body>
 
       <SectionLabel icon="offline">Your records</SectionLabel>
-      <Body muted>Stays on this device. Nothing uploads unless you share a file.</Body>
+      <Body muted>Records stay on this device. Anonymous usage statistics are on until you turn them off here.</Body>
+      <TelemetryConsentToggle p={{ ink: p.ink, muted: p.muted, accent: p.accent, border: p.rule, surface: p.tile }} />
       <Button kind="quiet" icon="exportTable" label={`Export CSV${pro.isPro ? '' : ' (Pro)'}`} disabled={busy}
         onPress={() => { if (!needPro()) void run(async () => `Exported ${plural(await shareCareCSV(), 'log entry', 'log entries')}.`); }} />
       <Button kind="quiet" icon="backup" label={`Save backup${pro.isPro ? '' : ' (Pro)'}`} accessibilityLabel={`Save a backup${pro.isPro ? '' : ' (Pro)'}`} disabled={busy}

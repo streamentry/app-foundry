@@ -1,0 +1,63 @@
+---
+import type { CatalogApp, StoreFacts } from '../../data/catalog';
+import { basePath } from '../../data/site';
+
+interface Props {
+  app: CatalogApp;
+  shots: StoreFacts['shots'];
+}
+
+const { app, shots } = Astro.props;
+---
+
+<section class="shots" aria-label={`${app.name} screenshots`}>
+  <ul class="shots-track" role="list" tabindex="0">
+    {shots.map((s, i) => (
+      <li>
+        <img
+          src={`${basePath}${s.src}`}
+          alt={`${app.name} on iPhone, screenshot ${i + 1} of ${shots.length}`}
+          width={s.width}
+          height={s.height}
+          loading={i < 2 ? 'eager' : 'lazy'}
+          decoding="async"
+        />
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .shots {
+    margin-inline: calc(50% - 50vw);
+    overflow: hidden;
+  }
+  .shots-track {
+    display: flex;
+    gap: clamp(0.75rem, 2vw, 1.25rem);
+    margin: 0;
+    padding: 0.5rem max(1.5rem, calc(50vw - 500px)) 1.5rem;
+    overflow-x: auto;
+    list-style: none;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: max(1.5rem, calc(50vw - 500px));
+    scrollbar-width: thin;
+  }
+  .shots-track:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: -3px;
+  }
+  .shots-track li {
+    flex: none;
+    scroll-snap-align: start;
+  }
+  .shots-track img {
+    display: block;
+    width: clamp(168px, 22vw, 230px);
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--surface);
+    box-shadow: 0 12px 30px rgb(21 38 59 / 0.1);
+  }
+</style>

@@ -1,3 +1,5 @@
+/* global chrome -- the browser-extension API, evaluated in the extension worker. */
+/* eslint-disable @typescript-eslint/no-require-imports -- CommonJS Node script, run directly with node. */
 const { chromium } = require('playwright'),
   assert = require('node:assert/strict');
 (async () => {

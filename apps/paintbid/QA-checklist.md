@@ -124,7 +124,7 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] PRIV-04 Review how input, files, links, and stored values are validated at trust boundaries. Confirm malformed input fails safely and cannot silently overwrite user data.
 - [ ] PRIV-05 Review dependency and configuration risks that affect the candidate. Verify shipping builds contain only the intended entitlements, permissions, endpoints, and debug settings.
 - [ ] PRIV-06 Review claims, consent, cancellation, and destructive actions. Confirm the app explains limits and avoids misleading health, financial, legal, safety, or notification promises.
-- [ ] PRIV-90 No network calls, analytics or accounts. Customer names, phones and addresses leave the device only through a share sheet or sms link the painter starts.
+- [ ] PRIV-90 No accounts, no third-party analytics and no content upload. The only network traffic is anonymous usage statistics (switch in Settings, on by default; off sends nothing). Customer names, phones and addresses leave the device only through a share sheet or sms link the painter starts.
 - [ ] PRIV-07 (If sign-in, network sync, or sensitive sharing is offered) Verify account and record isolation, session expiry, logout, revocation, and deliberate sharing or deletion in the test environment.
 
 ## STORE — Store and monetization

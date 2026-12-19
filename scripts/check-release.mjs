@@ -62,6 +62,11 @@ export function releaseFailures({ app, expo, design, commit, clean, evidence, qa
     require(passed(check), `${key} needs a passing result and evidence reference.`);
   }
 
+  require(
+    passed(evidence?.telemetry),
+    'telemetry needs a passing result and evidence reference: the signed build carries the TELEMETRY_* configuration and the privacy label, Play Data safety, store text and in-app text match docs/TELEMETRY.md.',
+  );
+
   const targets = [
     { platform: 'ios', id: expo?.ios?.bundleIdentifier, build: expo?.ios?.buildNumber },
     { platform: 'android', id: expo?.android?.package, build: expo?.android?.versionCode },

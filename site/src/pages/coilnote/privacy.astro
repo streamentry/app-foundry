@@ -1,4 +1,5 @@
 ---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { supportEmail } from '../../data/site';
 
@@ -7,7 +8,7 @@ export const prerender = true;
 
 <SiteLayout
   title="CoilNote privacy"
-  description="How CoilNote stores equipment, readings and visit records."
+  description="How CoilNote stores equipment, readings and visit records. Read what is stored, where it stays and how to delete it."
   path="/coilnote/privacy/"
 >
   <article class="page-width document-page">
@@ -31,8 +32,7 @@ export const prerender = true;
         supply air, and optionally outdoor ambient), any refrigerant amount and notes, and a copy of the unit's
         targets at that time. The superheat, subcooling and split figures are calculated on your device from
         those numbers. Your temperature unit choice is kept as a preference. All of this is kept in a local
-        database on your device. CoilNote has no account, cloud sync, advertising, analytics or tracking, makes no
-        network requests, and Tini Apps does not receive your records.
+        database on your device. CoilNote has no account, cloud sync, advertising or tracking, and Tini Apps does not receive your records.
       </p>
       <p>
         Customer and site names are whatever you type. Enter only what you are comfortable keeping on your
@@ -59,6 +59,8 @@ export const prerender = true;
 
       <h2>Children</h2>
       <p>CoilNote is not directed to children and does not knowingly collect information from them.</p>
+
+      <UsageStatistics appName="CoilNote" />
 
       <h2>Contact</h2>
       {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}

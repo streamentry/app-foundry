@@ -1,6 +1,7 @@
 import { Alert, Linking, Pressable, ScrollView, Switch, Text, View } from 'react-native';
 import Constants from 'expo-constants';
 import { Icon, type IconName } from '@foundry/icons';
+import { TelemetryConsentToggle } from '@foundry/telemetry';
 import { hourLabel } from '../src/format';
 import { hapticSelection, hapticSuccess } from '../src/haptics';
 import { pickBackup, shareBackup } from '../src/files';
@@ -95,6 +96,9 @@ export default function SettingsScreen() {
           <Row t={t} icon="backup" label="Save backup" onPress={() => void saveBackup()} />
           <View style={{ height: 1, backgroundColor: t.line }} />
           <Row t={t} icon="restore" label="Restore backup" onPress={() => void restoreBackup()} />
+        </View>
+        <View style={[box, { paddingHorizontal: 16 }]}>
+          <TelemetryConsentToggle p={{ ink: t.ink, muted: t.muted, accent: t.accent, border: t.line, surface: t.card }} />
         </View>
       </Section>
 

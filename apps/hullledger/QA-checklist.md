@@ -109,7 +109,7 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 ## PRIV — Privacy, security, and trust
 
 - [ ] PRIV-01 Review each permission and data flow against the declared user purpose. Request permissions at point of need and handle denial or revocation clearly.
-- [ ] PRIV-02 Verify the app's actual network, storage, backup, deletion, and SDK behavior matches its privacy disclosures. Confirm any telemetry has explicit approval.
+- [ ] PRIV-02 Verify the app's actual network, storage, backup, deletion, and SDK behavior matches its privacy disclosures. Confirm the anonymous usage statistics match docs/TELEMETRY.md and that the Settings switch turns them off.
 - [ ] PRIV-03 Inspect the candidate's logs, build configuration, assets, exports, screenshots, and other evidence for credentials and identifiable user data.
 - [ ] PRIV-04 Review how input, files, links, and stored values are validated at trust boundaries. Confirm malformed input fails safely and cannot silently overwrite user data.
 - [ ] PRIV-05 Review dependency and configuration risks that affect the candidate. Verify shipping builds contain only the intended entitlements, permissions, endpoints, and debug settings.
@@ -134,6 +134,10 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] REL-04 Independently inspect evidence for the primary flow, difficult paths, performance, accessibility, and store truthfulness. Verify that there are zero open defects, including cosmetic and copy defects.
 - [ ] REL-05 Verify the rollout and incident response plan, who owns support, and how to pause, recover, or issue a fix without invalidating user data.
 - [ ] REL-06 Have the reviewer sign off on each score with the evidence in the scorecard. Confirm the publication approval covers the exact artifacts.
+
+## Review request
+
+- [ ] Review request: completion event = a newly logged service entry (app/entry-form.tsx), asked from the Fleet home screen after returning from the saved service log; never during purchase (a visit to Pro drops the pending ask), onboarding, errors or active work. Verify fresh install (no request), third completion on a third day (request), dismissal (no retry), update within 120 days (no request), offline.
 
 ## App-specific evidence and notes
 

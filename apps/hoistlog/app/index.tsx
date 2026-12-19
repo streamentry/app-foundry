@@ -37,7 +37,7 @@ function RouteHeader() {
           <Body muted>
             Add a building, then its elevators and escalators, then the recurring tasks for each unit from your own
             template list. HoistLog shows what is overdue or due this month, and keeps findings open until you close
-            them. Everything stays on this device. No account.
+            them. Your records stay on this device. No account.
           </Body>
         </EmptyPanel>
       ) : null}

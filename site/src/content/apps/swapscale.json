@@ -1,0 +1,57 @@
+{
+  "id": "swapscale",
+  "primaryQuery": "offline unit converter",
+  "h1": "Swapscale: offline unit converter that shows every unit at once",
+  "answer": "Swapscale is an offline unit converter for iPhone and iPad. Type an amount once and read the answer plus every other unit in that category right below it. It covers 11 categories, including US and UK cooking measures and fuel economy, with no ads and no account.",
+  "facts": {
+    "price": "Free. No ads or in-app purchases",
+    "highlight": "11 categories with every unit shown under the answer"
+  },
+  "bestFor": [
+    "Home cooks following recipes that use cups, tablespoons or millilitres",
+    "Travelers reading temperatures, speeds and fuel figures abroad",
+    "Students and DIYers who need quick, exact conversions",
+    "Anyone who wants a built-in keypad that never covers the answer"
+  ],
+  "notFor": [
+    "People who need currency conversion; exchange rates need the internet",
+    "Anyone who wants a scientific calculator or conversion history"
+  ],
+  "steps": [
+    {
+      "title": "Pick a category",
+      "text": "Choose length, weight, volume, temperature, area, speed, time, data, pressure, energy or fuel economy."
+    },
+    {
+      "title": "Type an amount",
+      "text": "Use the built-in keypad. The answer updates on every key, with all other units listed underneath."
+    },
+    {
+      "title": "Swap or refine",
+      "text": "Tap the orange disc to swap direction, tap a row to make it the target, and choose 4, 6 or 10 significant digits."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is Swapscale free?",
+      "a": "Yes. Swapscale is free, with no ads, no account and no in-app purchases."
+    },
+    {
+      "q": "Does Swapscale work offline?",
+      "a": "Yes. It needs no internet connection at all, which is why it has no currency conversion."
+    },
+    {
+      "q": "Does it include US and UK cooking measures?",
+      "a": "Yes. Cups, tablespoons, teaspoons, fluid ounces, pints and gallons are covered, with both US and UK measures labelled in the unit list."
+    },
+    {
+      "q": "Which languages does Swapscale support?",
+      "a": "Swapscale is available in 34 languages and uses the decimal mark of your phone's region."
+    },
+    {
+      "q": "Is Swapscale available to download?",
+      "a": "Swapscale is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
+    }
+  ],
+  "related": ["spendbook", "gridwell", "flipdeck"]
+}

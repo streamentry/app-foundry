@@ -1,0 +1,63 @@
+{
+  "id": "hullledger",
+  "primaryQuery": "boat maintenance log",
+  "h1": "HullLedger: a boat maintenance log by months or engine hours",
+  "answer": "HullLedger is an iPhone and iPad app that keeps a boat's upkeep in one ledger. You set your own service intervals in months, engine hours or both, and it flags whichever comes first. It also tracks hour-meter readings and equipment expiry dates. There is no account, and records stay on your device.",
+  "facts": {
+    "price": "Free, with an optional Pro subscription",
+    "highlight": "Service by months or engine hours, whichever comes first",
+    "export": "CSV export with Pro",
+    "reminders": "Reminders with Pro"
+  },
+  "bestFor": [
+    "Powerboat and sailboat owners who service by engine hours and by season",
+    "Owners who need to track flare, extinguisher and beacon battery expiry dates",
+    "Boaters who do their own oil, impeller and anode work and want a record",
+    "Sellers who want to show a buyer, surveyor or mechanic a service history"
+  ],
+  "notFor": [
+    "Anyone who wants a safety certification, inspection or regulatory compliance check; HullLedger does not judge whether a boat is safe",
+    "Boats with two engines that need separate hour meters; each vessel has one meter"
+  ],
+  "steps": [
+    {
+      "title": "Add your vessel",
+      "text": "Tap Add your vessel, enter a name and the current engine hours."
+    },
+    {
+      "title": "Set service items",
+      "text": "Add items such as an oil change with your own interval in months, hours or both. Add expiry dates for safety gear."
+    },
+    {
+      "title": "Log each service",
+      "text": "Record date, engine hours, DIY or yard, cost and notes. The item resets and shows its next due point."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is HullLedger free?",
+      "a": "HullLedger is free to download. The free version covers one vessel with unlimited service items, logs, meter readings, equipment dates and launch-prep lines. Optional Pro adds more vessels, reminders, CSV export and backup and restore."
+    },
+    {
+      "q": "Does HullLedger work offline?",
+      "a": "Yes. There is no account, and records are kept on your phone, so you can log work at the dock or on the water with no signal."
+    },
+    {
+      "q": "Does HullLedger track engine hours?",
+      "a": "Yes. You can log engine hours with each service and set intervals in hours. Readings cannot go backwards unless you confirm the meter was replaced. Each vessel has one hour meter."
+    },
+    {
+      "q": "Where are my records stored?",
+      "a": "Your records stay on your device. HullLedger has no account and no sync. HullLedger Pro adds backup and restore, so you can save your records to a file and restore them on a new phone. Anonymous usage statistics are on until you turn them off in Settings."
+    },
+    {
+      "q": "Does HullLedger say whether my boat is safe or compliant?",
+      "a": "No. HullLedger is a record keeper, not a safety certification, inspection or compliance tool. Intervals and expiry dates come only from you."
+    },
+    {
+      "q": "Is HullLedger on Android?",
+      "a": "HullLedger is on the App Store for iPhone and iPad now. An Android version for Google Play is planned but not yet available."
+    }
+  ],
+  "related": ["rigatlas", "acrefolio", "hoistlog"]
+}

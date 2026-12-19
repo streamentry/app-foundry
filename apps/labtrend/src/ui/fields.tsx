@@ -3,6 +3,7 @@ import { Animated, Platform, Pressable, StyleSheet, Switch, Text, TextInput, Vie
 import DateTimePicker, { type DateTimePickerEvent } from '@react-native-community/datetimepicker';
 import { Icon, type IconName } from '@foundry/icons';
 import { dateKey, fromDateKey } from '../domain/index.ts';
+import { t } from '../i18n';
 import { IconButton } from './components';
 import { hapticSelection } from './haptics';
 import { useReduceMotion } from './motion';
@@ -104,13 +105,13 @@ export function DateField({ label, value, onChange, maximumDate }: {
       <Text style={[styles.label, { color: p.ink }]}>{label}</Text>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`${label}: ${value ?? 'not set'}`}
-        accessibilityHint="Opens a date picker"
+        accessibilityLabel={t.dateFieldSpoken(label, value ?? t.notSet)}
+        accessibilityHint={t.opensDatePicker}
         onPress={() => setOpen((v) => !v)}
         style={[styles.inputWrap, styles.dateButton, { backgroundColor: p.panel, borderColor: p.rule }]}
       >
         <Icon name="calendar" size={20} color={p.accent} weight="semibold" />
-        <Text style={[styles.dateText, tabular, { color: value ? p.ink : p.muted }]}>{value ?? 'Choose date'}</Text>
+        <Text style={[styles.dateText, tabular, { color: value ? p.ink : p.muted }]}>{value ?? t.chooseDate}</Text>
       </Pressable>
       {open ? (
         <DateTimePicker
@@ -155,7 +156,7 @@ export function Stepper({ label, value, onChange, onStep, unit, help, error }: {
     <View style={styles.field}>
       <Text style={[styles.label, { color: p.ink }]}>{label}</Text>
       <View style={styles.stepRow}>
-        <IconButton icon="decrement" label={`Decrease ${label}`} onPress={() => onStep(-1)} />
+        <IconButton icon="decrement" label={t.decreaseField(label)} onPress={() => onStep(-1)} />
         <View style={[styles.inputWrap, styles.stepInput, { backgroundColor: p.panel, borderColor: error ? p.outside : p.rule }]}>
           <TextInput
             accessibilityLabel={label}
@@ -167,7 +168,7 @@ export function Stepper({ label, value, onChange, onStep, unit, help, error }: {
           />
           <Text style={[styles.unit, { color: p.muted }]}>{unit}</Text>
         </View>
-        <IconButton icon="increment" label={`Increase ${label}`} onPress={() => onStep(1)} />
+        <IconButton icon="increment" label={t.increaseField(label)} onPress={() => onStep(1)} />
       </View>
       {error ? <Text accessibilityLiveRegion="polite" style={[styles.help, { color: p.outside }]}>{error}</Text>
         : help ? <Text style={[styles.help, { color: p.muted }]}>{help}</Text> : null}

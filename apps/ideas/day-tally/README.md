@@ -13,7 +13,7 @@ npm run idea:start -- day-tally
 
 ## Current scope
 
-Calculate inclusive days for one recorded trip and keep stay history. Shared offline Idea Lab renderer: typed inputs, local CRUD, calculator workflow, CSV and confirmation-gated JSON export/restore. Individual trip days only, not visa eligibility. No account, billing, backend, telemetry or scheduled notifications.
+Calculate inclusive days for one recorded trip and keep stay history. Shared offline Idea Lab renderer: typed inputs, local CRUD, calculator workflow, CSV and confirmation-gated JSON export/restore. Individual trip days only, not visa eligibility. No account, billing or scheduled notifications. Anonymous usage statistics (app opens, session length, feature counts) go to our own server, are not linked to you and are on until you turn them off in "Your data".
 
 Fields: Traveler nickname; Entry date; Exit date; Destination; Notes (no passport numbers).
 

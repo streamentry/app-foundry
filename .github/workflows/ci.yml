@@ -19,10 +19,19 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci --no-audit --no-fund
+      # Validates the release telemetry secrets without printing them (docs/TELEMETRY.md). Absent
+      # secrets (forks) pass: such builds send nothing. A malformed or half-set secret fails.
+      - name: Check telemetry build config
+        env:
+          TELEMETRY_ENDPOINT: ${{ secrets.TELEMETRY_ENDPOINT }}
+          TELEMETRY_KEY: ${{ secrets.TELEMETRY_KEY }}
+          TELEMETRY_KID: ${{ secrets.TELEMETRY_KID }}
+        run: node scripts/telemetry-env.mjs --check
       - run: npm run check
       - run: npm run lint
       - run: npm run doctor
       - run: npm run site:build
+      - run: npm run site:verify
       - run: npm run bundle:shift
       - run: npm run bundle:portfolio
       - run: npm run idea:smoke

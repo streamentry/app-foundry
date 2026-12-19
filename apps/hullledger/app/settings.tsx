@@ -3,6 +3,7 @@ import { Linking, StyleSheet, Switch, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { Icon } from '@foundry/icons';
 import Constants from 'expo-constants';
+import { TelemetryConsentToggle } from '@foundry/telemetry';
 import { deleteAllRecords } from '../src/data/repository';
 import { backupAgeText, plural, restoreMessage, restorePreview } from '../src/domain';
 import { lastBackupStamp, pickBackup, restoreBackup, shareBackup, shareLedgerCSV } from '../src/services/files';
@@ -115,7 +116,7 @@ export default function Settings() {
       </Body>
 
       <SectionLabel icon="offline">Your records</SectionLabel>
-      <Body muted>Stays on this device. Nothing uploads unless you share a file.</Body>
+      <Body muted>Your records stay on this device. Nothing uploads unless you share a file. Anonymous usage statistics are on until you turn them off in the About section.</Body>
       <View style={styles.stamp} accessible accessibilityLabel={backupAgeText(lastBackup, today)}>
         <Icon name="backup" size={16} color={p.muted} />
         <Text style={[styles.stampText, { color: p.muted }]}>{backupAgeText(lastBackup, today)}</Text>
@@ -133,6 +134,7 @@ export default function Settings() {
         equipment is safe or approved. Intervals and dates come only from you — follow your manual, mechanic,
         equipment labels and local boating authority.
       </Body>
+      <TelemetryConsentToggle p={{ ink: p.ink, muted: p.muted, accent: p.accent, border: p.rule, surface: p.paper }} />
       <Button kind="quiet" icon="privacy" label="Privacy" onPress={() => void Linking.openURL(LINKS.privacy)} />
       <Button kind="quiet" icon="info" label="Support" onPress={() => void Linking.openURL(LINKS.support)} />
       <Text style={[styles.version, { color: p.muted }]}>{`Version ${Constants.expoConfig?.version ?? '—'}`}</Text>

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useLocalSearchParams } from 'expo-router';
 import { addDose } from '../src/data/repository';
 import { medicationState, newId, parseFlexible, toEditText } from '../src/domain/index.ts';
+import { t } from '../src/i18n';
 import { useApp } from '../src/state/AppState';
 import { Banner, Body, Button, EmptyState, Screen } from '../src/ui/components';
 import { DateField, Field } from '../src/ui/fields';
@@ -15,7 +16,7 @@ export default function DoseForm() {
   const { error, setError, busy, save } = useFormSave();
   const [date, setDate] = useState(today);
   const [amount, setAmount] = useState('');
-  if (!med) return <Screen><EmptyState icon="medical" title="Medication not found" /></Screen>;
+  if (!med) return <Screen><EmptyState icon="medical" title={t.medicationNotFound} /></Screen>;
 
   const stopped = medicationState(med, today) === 'stopped';
   const submit = () => void save(async () => {
@@ -23,12 +24,12 @@ export default function DoseForm() {
     await addDose(med.id, { id: newId('d'), date, mantissa: parsed.mantissa, decimals: parsed.decimals }, today);
   });
   return (
-    <Screen footer={<Button icon="save" label="Save" accessibilityLabel="Save the dose change" onPress={submit} disabled={busy || !amount.trim() || stopped} />}>
+    <Screen footer={<Button icon="save" label={t.save} accessibilityLabel={t.saveDoseSpoken} onPress={submit} disabled={busy || !amount.trim() || stopped} />}>
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
       <Body muted>{med.name}</Body>
-      {stopped ? <Banner text="This medication is stopped. Resume it before changing the dose." /> : null}
-      <DateField label="Date of change" value={date} onChange={(v) => v && setDate(v)} />
-      <Field label={`New dose (${med.doseUnit})`} icon="number" value={amount} onChangeText={setAmount} keyboardType="decimal-pad" maxLength={12} autoFocus placeholder={toEditText('12.5', sep)} />
+      {stopped ? <Banner text={t.errors.medStopped} /> : null}
+      <DateField label={t.dateOfChange} value={date} onChange={(v) => v && setDate(v)} />
+      <Field label={t.newDose(med.doseUnit)} icon="number" value={amount} onChangeText={setAmount} keyboardType="decimal-pad" maxLength={12} autoFocus placeholder={toEditText('12.5', sep)} />
     </Screen>
   );
 }

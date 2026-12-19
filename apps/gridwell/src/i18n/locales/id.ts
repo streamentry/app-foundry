@@ -63,7 +63,7 @@ const s: Strings = {
   resetBody: 'Jumlah selesai dan waktu terbaik akan dihapus. Teka-teki saat ini tetap ada.',
   cancel: 'Batal',
   reset: 'Atur ulang',
-  footer: 'Tanpa iklan, tanpa akun. Semuanya tetap di perangkat ini.',
+  footer: 'Tanpa iklan, tanpa akun. Permainan Anda tetap di perangkat ini.',
 };
 
 export default s;

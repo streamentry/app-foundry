@@ -42,7 +42,7 @@ Record only what was actually run. Screenshots go in `qa/`. Nothing below has be
 - [ ] A malformed or hand-edited backup is rejected with a message and no change; Cancel on the replace prompt changes nothing.
 - [ ] Delete plane, line, price item and job each ask for confirmation; deleting a job also removes its planes and lines.
 - [ ] Settings defaults apply to new jobs only.
-- [ ] Airplane mode: every screen works; no network prompt appears.
+- [ ] Airplane mode: every screen works; no network prompt appears; the app works fully offline. Anonymous usage statistics wait in a queue and are sent later.
 
 ### Accessibility and layout
 - [ ] VoiceOver and TalkBack: rows read as one button with all figures; the pitch glyph is skipped; segments read as tabs; errors are announced.

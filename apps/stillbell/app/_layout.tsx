@@ -2,6 +2,7 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as Notifications from 'expo-notifications';
 import { useColorScheme } from 'react-native';
+import { TelemetryProvider } from '@foundry/telemetry';
 import { dark, display, light } from '../src/theme';
 
 Notifications.setNotificationHandler({
@@ -12,7 +13,7 @@ export default function RootLayout() {
   const isDark = useColorScheme() === 'dark';
   const t = isDark ? dark : light;
   return (
-    <>
+    <TelemetryProvider>
       <Stack
         screenOptions={{
           statusBarStyle: isDark ? 'light' : 'dark',
@@ -29,6 +30,6 @@ export default function RootLayout() {
         <Stack.Screen name="history" options={{ title: 'History' }} />
       </Stack>
       <StatusBar style={isDark ? 'light' : 'dark'} />
-    </>
+    </TelemetryProvider>
   );
 }

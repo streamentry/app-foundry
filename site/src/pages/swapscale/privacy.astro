@@ -1,0 +1,60 @@
+---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Swapscale privacy"
+  description="How Swapscale stores your unit choices. Read what is stored, where it stays and how to delete it."
+  path="/swapscale/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Privacy · Swapscale</p>
+    <h1>Your conversions stay on your phone.</h1>
+    <p class="updated-line">Effective 19 December 2026</p>
+
+    {!supportEmail && (
+      <aside class="draft-notice" aria-label="Publication status">
+        <strong>Pre-release notice</strong>
+        <p>The privacy contact is not set yet. This page is not ready to serve as the store privacy policy.</p>
+      </aside>
+    )}
+
+    <div class="prose-block">
+      <h2>What the app stores</h2>
+      <p>
+        The category you last used, the amount on the keypad, the unit pair for each category and your precision
+        setting. To decide when the system may show its review prompt, it also keeps the local dates on which you
+        converted something (at most ten), a count, and the date and version of the last prompt. All of this stays in
+        local storage on your device. Swapscale has no account, cloud sync, advertising or tracking, and Tini Apps does not receive the data you enter.
+      </p>
+
+      <h2>Review prompt</h2>
+      <p>
+        After repeat use, Swapscale may ask the operating system to show its own rating prompt (at most once per
+        version and once every 120 days). Apple or Google decide whether it appears; Swapscale never sees whether
+        or how you rate it.
+      </p>
+
+      <h2>Purchases</h2>
+      <p>Swapscale is free. It has no purchases, and it does not use your store account.</p>
+
+      <h2>Deletion</h2>
+      <p>Deleting the app removes all of its data unless your operating system keeps it in a device backup.</p>
+
+      <h2>Permissions</h2>
+      <p>Swapscale does not ask for notifications, location, contacts, camera, microphone or any other permission.</p>
+
+      <h2>Children</h2>
+      <p>Swapscale is a general-audience utility. It collects no personal information from anyone, including children. The anonymous usage statistics described above are not linked to a person.</p>
+
+      <UsageStatistics appName="Swapscale" />
+
+      <h2>Contact</h2>
+      {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </div>
+  </article>
+</SiteLayout>

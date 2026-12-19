@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
 import { saveMeeting } from '../src/data/repository';
 import { MEETING_LABELS, MEETING_TYPES, newId, parseMeetingForm, type MeetingType } from '../src/domain/index.ts';
+import { review } from '../src/review';
 import { useApp } from '../src/state/AppState';
 import { attendeeList, AttendeeEditor, attendeeState, NO_ATTENDEES } from '../src/ui/AttendeeEditor';
 import { Banner, Body, Button, Screen } from '../src/ui/components';
@@ -28,7 +29,12 @@ export default function MeetingForm() {
         const meeting = parseMeetingForm({ date, type, attendees: attendeeList(people), notes }, meetingId, existing?.childId ?? activeChild.id, existing?.actions ?? []);
         await saveMeeting(meeting);
       },
-      { after: existing ? undefined : () => router.push(`/meeting/${meetingId}`) },
+      {
+        after: existing ? undefined : () => {
+          review.completed();
+          router.push(`/meeting/${meetingId}`);
+        },
+      },
     );
   };
 

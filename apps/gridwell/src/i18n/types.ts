@@ -91,5 +91,5 @@ export interface Strings {
   resetBody: string; // "Solve counts and best times are deleted. Your current puzzle stays."
   cancel: string; // "Cancel"
   reset: string; // destructive "Reset"
-  footer: string; // "No ads, no account. Everything stays on this device."
+  footer: string; // "No ads, no account. Your games stay on this device."
 }

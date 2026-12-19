@@ -3,6 +3,7 @@ import { Alert, Platform, StyleSheet, Text, ToastAndroid, View } from 'react-nat
 import { FlashList } from '@shopify/flash-list';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { review } from '../../src/review';
 import { deleteDraft, finishInspection } from '../../src/data/repository';
 import { carriedForward, describeProgress } from '../../src/domain/inspection.ts';
 import { useRecords } from '../../src/state/AppState';
@@ -66,6 +67,7 @@ export default function Walk() {
     try {
       await walk.flush();
       await finishInspection(inspection.id, today);
+      review.completed();
       leaving.current = true;
       hapticSuccess();
       await refresh();

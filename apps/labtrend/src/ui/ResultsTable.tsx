@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@foundry/icons';
-import { EVENT_LABELS, formatValue, type ChartModel, type DecimalSep, type MedEvent, type ResultView, type Test } from '../domain/index.ts';
+import { formatValue, type ChartModel, type DecimalSep, type MedEvent, type ResultView, type Test } from '../domain/index.ts';
+import { t } from '../i18n';
 import { dateText, percentText, signedText, valueText } from './format';
 import { BandChip } from './status';
 import { EVENT_ICON, space, tabular, useLabTheme } from './theme';
@@ -16,9 +17,9 @@ export function ResultsTable({ test, model, views, events, sep }: {
     ...model.points.flatMap((pt) => { const view = views.get(pt.id); return view ? [{ key: pt.id, date: pt.date, node: 'result' as const, view }] : []; }),
     ...events.filter((e) => e.date >= model.start && e.date <= model.end).map((e, i) => ({ key: `e${i}${e.date}${e.medicationId}${e.kind}`, date: e.date, node: 'event' as const, event: e })),
   ].sort((a, b) => (a.date === b.date ? (a.node === 'result' ? -1 : 1) : a.date < b.date ? 1 : -1));
-  if (lines.length === 0) return <Text style={[styles.empty, { color: p.muted }]}>No results in this span.</Text>;
+  if (lines.length === 0) return <Text style={[styles.empty, { color: p.muted }]}>{t.noResultsInSpan}</Text>;
   return (
-    <View accessibilityRole="list" accessibilityLabel={`${test.name} results as a table`}>
+    <View accessibilityRole="list" accessibilityLabel={t.resultsAsTable(test.name)}>
       {lines.map((l) => (l.view ? <ResultLine key={l.key} test={test} view={l.view} sep={sep} /> : l.event ? <EventLine key={l.key} event={l.event} sep={sep} /> : null))}
     </View>
   );
@@ -28,9 +29,9 @@ function ResultLine({ test, view, sep }: { test: Test; view: ResultView; sep: De
   const { p } = useLabTheme();
   const value = `${valueText(view.result.mantissa, test.decimals, sep)}${view.result.unit ? ` ${view.result.unit}` : ''}`;
   const change = view.change && view.change.direction !== 'same'
-    ? `${signedText(view.change.delta, test.decimals, sep)}${view.change.bps === null ? '' : ` (${percentText(view.change.bps, sep)})`}` : view.change ? 'No change' : view.unitChanged ? 'Unit changed' : '';
+    ? `${signedText(view.change.delta, test.decimals, sep)}${view.change.bps === null ? '' : ` (${percentText(view.change.bps, sep)})`}` : view.change ? t.noChange : view.unitChanged ? t.unitChanged : '';
   return (
-    <View accessible accessibilityLabel={`${dateText(view.result.date)}, ${value}${change ? `, ${change}` : ''}`} style={[styles.line, { borderBottomColor: p.rule }]}>
+    <View accessible accessibilityLabel={t.resultLineSpoken(dateText(view.result.date), value, change)} style={[styles.line, { borderBottomColor: p.rule }]}>
       <Text style={[styles.date, { color: p.muted }]}>{dateText(view.result.date)}</Text>
       <Text style={[styles.value, tabular, { color: p.ink }]}>{value}</Text>
       <Text style={[styles.change, tabular, { color: p.muted }]}>{change}</Text>
@@ -41,10 +42,10 @@ function ResultLine({ test, view, sep }: { test: Test; view: ResultView; sep: De
 
 function EventLine({ event, sep }: { event: MedEvent; sep: DecimalSep }) {
   const { p } = useLabTheme();
-  const dose = event.doseMantissa !== null && event.doseDecimals !== null ? ` ${formatValue(event.doseMantissa, event.doseDecimals, sep)} ${event.doseUnit}` : '';
-  const text = `${EVENT_LABELS[event.kind]}: ${event.name}${dose}`;
+  const dose = event.doseMantissa !== null && event.doseDecimals !== null ? `${formatValue(event.doseMantissa, event.doseDecimals, sep)} ${event.doseUnit}` : '';
+  const text = t.eventText(t.eventLabels[event.kind], event.name, dose);
   return (
-    <View accessible accessibilityLabel={`${dateText(event.date)}, medication. ${text}`} style={[styles.line, { borderBottomColor: p.rule }]}>
+    <View accessible accessibilityLabel={t.eventLineSpoken(dateText(event.date), text)} style={[styles.line, { borderBottomColor: p.rule }]}>
       <Text style={[styles.date, { color: p.muted }]}>{dateText(event.date)}</Text>
       <Icon name={EVENT_ICON[event.kind]} size={16} color={p.muted} />
       <Text style={[styles.eventText, { color: p.ink }]}>{text}</Text>

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Alert, Linking, StyleSheet, Text } from 'react-native';
 import Constants from 'expo-constants';
+import { TelemetryConsentToggle } from '@foundry/telemetry';
 import { deleteAllRecords } from '../src/data/repository';
 import { pickBackup, restoreBackup, shareAllCSV, shareBackup } from '../src/services/files';
 import { useRecords } from '../src/state/AppState';
@@ -64,7 +65,7 @@ export default function Settings() {
       {message ? <Banner tone={message.tone} text={message.text} onDismiss={() => setMessage(null)} /> : null}
 
       <SectionLabel>Your records</SectionLabel>
-      <Body muted>Everything stays on this device. Nothing is uploaded unless you choose where to send a file.</Body>
+      <Body muted>Records stay on this device. Nothing is uploaded unless you choose where to send a file. Anonymous usage statistics are on until you turn them off in the About section.</Body>
       <Button kind="quiet" label="Export CSV" hint="Saves all calculations as a CSV file" disabled={busy}
         onPress={() => void run(async () => `Exported ${plural(await shareAllCSV(), 'calculation', 'calculations')}.`)} />
       <Button kind="quiet" label="Save a backup" disabled={busy} onPress={() => void run(async () => { await shareBackup(); return null; })} />
@@ -79,6 +80,7 @@ export default function Settings() {
       <Body muted>
         There is no ampacity, conduit fill or box fill calculator, because those depend on licensed code tables. The K constants are values you can edit.
       </Body>
+      <TelemetryConsentToggle p={{ ink: p.ink, muted: p.muted, accent: p.accent, border: p.rule, surface: p.panel }} />
       <Button kind="quiet" label="Privacy" onPress={() => void Linking.openURL(LINKS.privacy)} />
       <Button kind="quiet" label="Support" onPress={() => void Linking.openURL(LINKS.support)} />
       <Text style={[styles.version, { color: p.muted }]}>{`Version ${Constants.expoConfig?.version ?? '—'}`}</Text>

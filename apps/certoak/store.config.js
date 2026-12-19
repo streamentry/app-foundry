@@ -18,9 +18,9 @@ module.exports = appleMetadata({
   "promoText": "Track each certification cycle: credits logged against time left, the pace you need, and an evidence ledger for your renewal.",
   "keywords": [
     "certification",
-    "renewal",
+    "credential",
     "ce credits",
-    "cpe",
+    "expiration",
     "continuing education",
     "pdu",
     "expiry",

@@ -1,4 +1,5 @@
 ---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { supportEmail } from '../../data/site';
 
@@ -7,7 +8,7 @@ export const prerender = true;
 
 <SiteLayout
   title="DryTrace privacy"
-  description="How DryTrace stores job, moisture point, reading and equipment records."
+  description="How DryTrace stores job, moisture point, reading and equipment records. Read what is stored, where it stays and how to delete it."
   path="/drytrace/privacy/"
 >
   <article class="page-width document-page">
@@ -29,8 +30,7 @@ export const prerender = true;
         their material, location, meter mode and dry goal; daily readings with their dates, the time each
         was saved and, when a value was changed, the edit time and first value; equipment records with
         type, unit ID, room and placed and removed dates; and your reminder preferences. These are kept in
-        a local database on your device. DryTrace has no account, cloud sync, advertising, analytics or
-        tracking, makes no network requests, and Tini Apps does not receive your records. Addresses and
+        a local database on your device. DryTrace has no account, cloud sync, advertising or tracking, and Tini Apps does not receive your records. Addresses and
         names are stored only if you type them.
       </p>
 
@@ -56,6 +56,8 @@ export const prerender = true;
 
       <h2>Children</h2>
       <p>DryTrace is not directed to children and does not knowingly collect information from them.</p>
+
+      <UsageStatistics appName="DryTrace" />
 
       <h2>Contact</h2>
       {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}

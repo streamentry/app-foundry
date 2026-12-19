@@ -42,11 +42,15 @@ No competitor names. No price or savings claims. Competitor screenshots: TODO (h
 ## Review notes
 
 Free offline app; no account or demo login needed. To try it: add a project with an original amount, write a change
-order, tap Mark as sent, then Record approval. No network requests, no notifications, no purchases.
+order, tap Mark as sent, then Record approval. No notifications, no purchases. Anonymous usage statistics are on by default and Settings turns them off.
 
 ## Privacy label draft (to verify with a human)
 
-Data not collected. No tracking. Records are stored only on the device. The share sheet is user-initiated.
+Data Not Linked to You: Usage Data (Product Interaction) and Identifiers (Device ID), purpose Analytics. Data Used to
+Track You: none. Records are stored only on the device. The app sends anonymous usage statistics (app opens, session
+length, feature counts) to our own server, not linked to the user and not used for tracking; Settings turns it off.
+The share sheet is user-initiated. Google Play Data safety: App activity (App interactions) and Device or other IDs,
+collected, not shared, encrypted in transit, purpose Analytics.
 
 ## Screenshots
 

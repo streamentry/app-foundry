@@ -1,0 +1,76 @@
+---
+import StatusChip from './StatusChip.astro';
+import { appStoreUrl, type CatalogApp } from '../../data/catalog';
+import { basePath } from '../../data/site';
+
+interface Props {
+  app: CatalogApp;
+  /** Optional decision line under the tagline, such as who the app is for. */
+  note?: string;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { app, note, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+const store = appStoreUrl(app);
+const descriptor = app.descriptor === app.name ? app.category : app.descriptor;
+---
+
+<li class:list={['app-card', !app.live && 'app-card-soon']}>
+  <a class="app-card-main" href={`${basePath}/${app.id}/`}>
+    <img src={`${basePath}/icons/${app.id}.png`} alt="" width="64" height="64" loading="lazy" decoding="async" />
+    <span class="app-card-text">
+      <Heading class="app-card-name">{app.name}</Heading>
+      <span class="app-card-descriptor">{descriptor}</span>
+      <span class="app-card-tagline">{app.tagline}</span>
+      {note && <span class="app-card-note">{note}</span>}
+    </span>
+  </a>
+  <span class="app-card-actions">
+    <StatusChip live={app.live} />
+    {store && <a class="text-link app-card-store" href={store} rel="noopener" aria-label={`${app.name} on the App Store`}>Get the app</a>}
+  </span>
+</li>
+
+<style>
+  .app-card {
+    position: relative;
+    transition: border-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease, transform var(--duration-fast) ease;
+  }
+  .app-card:hover {
+    box-shadow: 0 10px 28px rgb(21 38 59 / 0.08);
+    transform: translateY(-2px);
+  }
+  .app-card-name {
+    margin: 0;
+    color: var(--ink);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  .app-card-main:focus-visible {
+    border-radius: 10px;
+  }
+  .app-card-note {
+    margin-top: 0.35rem;
+    color: #3f4e61;
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+  .app-card-actions {
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+  }
+  .app-card-store {
+    font-size: 0.9rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .app-card,
+    .app-card:hover {
+      transition: none;
+      transform: none;
+    }
+  }
+</style>

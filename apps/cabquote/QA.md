@@ -24,6 +24,7 @@ default and the largest text size, and with reduce motion on and off. Nothing be
 - [ ] Empty price book shows "Price book is empty", Add item and Starter names. Starter names adds five items with "No price".
 - [ ] Simulate an unreadable database: Home shows "Your records cannot be opened", Save copy opens the share sheet, Reset asks twice.
 - [ ] The app works in airplane mode. No network prompt appears at any point.
+- [ ] Settings shows "Share anonymous usage statistics" (only in a build with telemetry configuration). It is on by default; turning it off sends nothing and the choice survives a restart.
 
 ### Quote building
 

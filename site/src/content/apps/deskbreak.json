@@ -1,0 +1,58 @@
+{
+  "id": "deskbreak",
+  "primaryQuery": "desk break reminder",
+  "h1": "DeskBreak: desk break reminders with guided seated stretches",
+  "answer": "DeskBreak is a desk break reminder app for iPhone and iPad with short guided breaks you take from your chair. Tap Start break and follow one gentle movement at a time, then set quiet reminders for your work hours. It works offline, with no account, ads or tracking.",
+  "facts": {
+    "price": "Free. No ads or in-app purchases",
+    "highlight": "One-tap meeting pause and lunch mute for reminders",
+    "reminders": "Quiet workday reminders every 30 to 120 minutes"
+  },
+  "bestFor": [
+    "Remote and office workers who sit for long stretches",
+    "People who want a break they can start in one tap",
+    "Anyone who needs to quiet reminders before a meeting",
+    "Users who want a break log without scores or streak penalties"
+  ],
+  "notFor": [
+    "People who want medical advice or treatment; DeskBreak gives general movement cues only",
+    "Anyone who needs the app in a language other than English"
+  ],
+  "steps": [
+    {
+      "title": "Start a break",
+      "text": "Choose 30 seconds, 1 minute or 3 minutes, then tap Start break. Pick one area or let DeskBreak rotate."
+    },
+    {
+      "title": "Follow each move",
+      "text": "One movement at a time with an illustration, a plain-language cue and a countdown. Pause, swap a move or end early."
+    },
+    {
+      "title": "Set reminders",
+      "text": "Choose your work days and hours and an interval. Pause reminders for 30 or 60 minutes, or for the rest of the day."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is DeskBreak free?",
+      "a": "Yes. DeskBreak is free, with no ads, no account, no tracking and no in-app purchases."
+    },
+    {
+      "q": "Does DeskBreak work offline?",
+      "a": "Yes. Guided breaks and reminders work with no internet connection. Reminders are local notifications on your phone."
+    },
+    {
+      "q": "Is DeskBreak medical advice?",
+      "a": "No. DeskBreak offers general movement cues. Use a stable chair, skip anything uncomfortable and stop if you feel pain or dizziness."
+    },
+    {
+      "q": "Where is my data stored?",
+      "a": "Your settings and break times stay on your device. DeskBreak has no account and no tracking. Anonymous usage statistics are on until you turn them off in Settings."
+    },
+    {
+      "q": "Is DeskBreak available to download?",
+      "a": "DeskBreak is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
+    }
+  ],
+  "related": ["stillbell", "leafcue", "gridwell"]
+}

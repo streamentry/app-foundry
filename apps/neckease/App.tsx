@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { View, Text, AppState } from 'react-native';
+import { TelemetryProvider } from '@foundry/telemetry';
 import {
   Page,
   Button,
@@ -112,96 +113,99 @@ export default function App() {
   daily.setHours(d.hour, 0, 0, 0);
   useReminder(d.on, daily.getTime(), 'Ready for a gentle practice?', setError, true);
   return (
-    <Page
-      screen={String(d.index)}
-      show={home}
-      error={error}
-      settings={
-        <>
-          <Text style={s.title}>Your practice</Text>
-          <Daily hour={d.hour} on={d.on} change={(hour, on) => update({ ...d, hour, on })} />
-          <Archive data={d} reset={() => update({ ...d, history: [] })} />
-        </>
-      }
-    >
-      {over ? (
-        <>
-          <Text style={s.title}>{d.done ? 'Well done' : 'Session ended'}</Text>
-          <Text style={s.text}>Completed · {d.done} holds</Text>
-          <Button
-            primary
-            label={d.done ? 'Save session' : 'Return home'}
-            act={() => reset(-1, !!d.done)}
-          />
-          <Button label="Restart" act={() => reset(0)} />
-        </>
-      ) : (
-        <>
-          <Portrait direction={home || chest || ended ? 0 : step === 'Turn left' ? -1 : 1} />
-          {home ? (
-            <>
-              <Text style={s.title}>A quiet reset</Text>
-              <Text style={s.text}>
-                Turn left and right at your own pace. Finish with a gentle chest opening.
-              </Text>
-              <Text style={s.tag}>ROUNDS BEFORE CHEST OPENING</Text>
-              <Choice
-                values={[1, 2, 3]}
-                value={d.cycles}
-                select={(cycles) => update({ ...d, cycles })}
-              />
-            </>
-          ) : (
-            <>
-              <Text style={s.tag}>
-                STEP {d.index + 1} OF {2 * d.cycles + 1}
-              </Text>
-              <Text style={s.title}>{ended ? 'Return to centre' : step}</Text>
-              <Text style={s.text}>
-                {ended
-                  ? 'Relax and breathe before continuing.'
-                  : chest
-                    ? 'Rest arms by your sides. Draw shoulders back and down. Gently lift your chest.'
-                    : 'Relax your shoulders. Keep your head level. Slowly turn to your ' +
-                      (step === 'Turn left' ? 'left' : 'right') +
-                      ' only as far as comfortable.'}
-              </Text>
-              {!!d.end && <Hold ended={ended} cancel={() => update({ ...d, end: 0 })} />}
-              {ended ? (
-                <Button
-                  primary
-                  label="Centred · continue"
-                  act={() => update(advance(d, Date.now()))}
+    <TelemetryProvider>
+      <Page
+        screen={String(d.index)}
+        show={home}
+        error={error}
+        settings={
+          <>
+            <Text style={s.title}>Your practice</Text>
+            <Daily hour={d.hour} on={d.on} change={(hour, on) => update({ ...d, hour, on })} />
+            <Archive data={d} reset={() => update({ ...d, history: [] })} />
+          </>
+        }
+      >
+        {over ? (
+          <>
+            <Text style={s.title}>{d.done ? 'Well done' : 'Session ended'}</Text>
+            <Text style={s.text}>Completed · {d.done} holds</Text>
+            <Button
+              primary
+              label={d.done ? 'Save session' : 'Return home'}
+              act={() => reset(-1, !!d.done)}
+            />
+            <Button label="Restart" act={() => reset(0)} />
+          </>
+        ) : (
+          <>
+            <Portrait direction={home || chest || ended ? 0 : step === 'Turn left' ? -1 : 1} />
+            {home ? (
+              <>
+                <Text style={s.title}>A quiet reset</Text>
+                <Text style={s.text}>
+                  Turn left and right at your own pace. Finish with a gentle chest opening.
+                </Text>
+                <Text style={s.tag}>ROUNDS BEFORE CHEST OPENING</Text>
+                <Choice
+                  values={[1, 2, 3]}
+                  value={d.cycles}
+                  select={(cycles) => update({ ...d, cycles })}
                 />
-              ) : d.end ? (
-                <>
-                  <Text style={s.big}>{Math.ceil((d.end - now) / 1000)} s</Text>
-                  <Button primary label="Release early" act={() => update({ ...d, end: 0 })} />
-                </>
-              ) : (
-                <Button
-                  primary
-                  label="Ready · hold 5 seconds"
-                  act={() => update({ ...d, end: Date.now() + 5000 })}
-                />
-              )}
-              <Button label="Skip and relax" act={() => update(advance(d, Date.now(), true))} />
-            </>
-          )}
-          <Text style={s.small}>
-            {home ? 'Sit upright on a sturdy chair without wheels. Feet flat. ' : ''}Move gently.
-            Stop if you feel pain or dizziness.
-          </Text>
-          {home ? (
-            <>
-              <Button primary label="Begin" act={() => reset(0)} />
-              <Text style={s.small}>Saved sessions · {d.history.length}</Text>
-            </>
-          ) : (
-            <Button label="End session" act={() => reset(-1)} />
-          )}
-        </>
-      )}
-    </Page>
+              </>
+            ) : (
+              <>
+                <Text style={s.tag}>
+                  STEP {d.index + 1} OF {2 * d.cycles + 1}
+                </Text>
+                <Text style={s.title}>{ended ? 'Return to centre' : step}</Text>
+                <Text style={s.text}>
+                  {ended
+                    ? 'Relax and breathe before continuing.'
+                    : chest
+                      ? 'Rest arms by your sides. Draw shoulders back and down. Gently lift your chest.'
+                      : 'Relax your shoulders. Keep your head level. Slowly turn to your ' +
+                        (step === 'Turn left' ? 'left' : 'right') +
+                        ' only as far as comfortable.'}
+                </Text>
+                {!!d.end && <Hold ended={ended} cancel={() => update({ ...d, end: 0 })} />}
+                {ended ? (
+                  <Button
+                    primary
+                    label="Centred · continue"
+                    act={() => update(advance(d, Date.now()))}
+                  />
+                ) : d.end ? (
+                  <>
+                    <Text style={s.big}>{Math.ceil((d.end - now) / 1000)} s</Text>
+                    <Button primary label="Release early" act={() => update({ ...d, end: 0 })} />
+                  </>
+                ) : (
+                  <Button
+                    primary
+                    label="Ready · hold"
+                    hint="Ready, hold for 5 seconds"
+                    act={() => update({ ...d, end: Date.now() + 5000 })}
+                  />
+                )}
+                <Button label="Skip and relax" act={() => update(advance(d, Date.now(), true))} />
+              </>
+            )}
+            <Text style={s.small}>
+              {home ? 'Sit upright on a sturdy chair without wheels. Feet flat. ' : ''}Move gently.
+              Stop if you feel pain or dizziness.
+            </Text>
+            {home ? (
+              <>
+                <Button primary label="Begin" act={() => reset(0)} />
+                <Text style={s.small}>Saved sessions · {d.history.length}</Text>
+              </>
+            ) : (
+              <Button label="End session" act={() => reset(-1)} />
+            )}
+          </>
+        )}
+      </Page>
+    </TelemetryProvider>
   );
 }

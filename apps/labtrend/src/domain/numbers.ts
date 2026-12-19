@@ -3,6 +3,7 @@
  * one decimal is 57 and 5 at one decimal is 50. Nothing is ever rounded: text with more decimals than
  * the test allows is rejected. Percent changes are integer basis points, rounded half away from zero once.
  */
+import { fail } from './errors.ts';
 import { normalizeDecimalInput, toEditText, type DecimalSep } from './decimalInput.ts';
 import { MAX_DECIMALS, MAX_MANTISSA } from './types.ts';
 
@@ -10,9 +11,9 @@ const NUMBER_RE = /^(\d{0,7})(?:\.(\d+))?$/;
 
 function split(text: string, sep: DecimalSep, decimals?: number): { readonly whole: string; readonly frac: string } {
   const raw = normalizeDecimalInput(text, sep, decimals).trim();
-  if (!raw) throw new RangeError('Enter a number');
+  if (!raw) fail('enterNumber');
   const m = NUMBER_RE.exec(raw);
-  if (!m || (!m[1] && !m[2])) throw new RangeError('Enter a number like 5.7 (digits only, no sign or unit)');
+  if (!m || (!m[1] && !m[2])) fail('enterNumberLike');
   return { whole: m[1] ?? '', frac: m[2] ?? '' };
 }
 
@@ -20,19 +21,18 @@ function split(text: string, sep: DecimalSep, decimals?: number): { readonly who
 export function parseFixed(text: string, decimals: number, sep: DecimalSep = '.'): number {
   const { whole, frac } = split(text, sep, decimals);
   if (frac.length > decimals) {
-    throw new RangeError(decimals === 0
-      ? 'This test uses whole numbers. Edit the test to allow decimals.'
-      : `This test uses ${decimals} decimal${decimals === 1 ? '' : 's'}. Edit the test to allow more.`);
+    if (decimals === 0) fail('wholeNumbersOnly');
+    fail('tooManyDecimals', decimals);
   }
   const mantissa = Number(whole || '0') * 10 ** decimals + Number(frac.padEnd(decimals, '0') || '0');
-  if (!Number.isSafeInteger(mantissa) || mantissa > MAX_MANTISSA) throw new RangeError('That number is too large');
+  if (!Number.isSafeInteger(mantissa) || mantissa > MAX_MANTISSA) fail('numberTooLarge');
   return mantissa;
 }
 
 /** Parses text keeping the decimals as typed (up to three): "12.50" is 1250 at 2 decimals. */
 export function parseFlexible(text: string, sep: DecimalSep = '.'): { readonly mantissa: number; readonly decimals: number } {
   const { frac } = split(text, sep);
-  if (frac.length > MAX_DECIMALS) throw new RangeError('Use at most 3 decimals');
+  if (frac.length > MAX_DECIMALS) fail('atMostDecimals', MAX_DECIMALS);
   const decimals = frac.length;
   return { mantissa: parseFixed(text, decimals, sep), decimals };
 }

@@ -1,0 +1,43 @@
+---
+// Shared "Anonymous usage statistics" section for every app privacy page.
+// Wording follows docs/TELEMETRY.md (What is sent, What is never sent, Canonical wording).
+interface Props {
+  appName: string;
+}
+
+const { appName } = Astro.props;
+---
+
+<h2>Anonymous usage statistics</h2>
+<p>
+  {appName} sends anonymous usage statistics to our own server, telemetry.runlumi.app, so we can see how the app is used.
+  This is on by default, and you can turn it off in Settings. What you enter stays on your device.
+</p>
+<p>What is sent:</p>
+<ul>
+  <li>when the app opens, and when a session starts and ends, with the session length;</li>
+  <li>which days the app is used;</li>
+  <li>coarse counts of which features are used, such as a feature name and a number;</li>
+  <li>a random install ID created on your device, which is not your name, account or any hardware ID;</li>
+  <li>the app version, the operating system version, whether the device is a phone or a tablet, and the language and locale;</li>
+  <li>a country, which our server works out from the request.</li>
+</ul>
+<p>What is never sent:</p>
+<ul>
+  <li>anything you enter, such as records, notes, names, amounts, dates or any other text;</li>
+  <li>hardware IDs, advertising IDs or your location;</li>
+  <li>your contacts.</li>
+</ul>
+<p>
+  The data is encrypted in transit. Our server does not store your IP address or user agent. We do not share or sell it,
+  do not use it for tracking or advertising, and it is not linked to you. No third-party analytics service is used.
+  Raw events are kept for about 90 days.
+</p>
+<p>
+  To turn it off, open Settings and switch off Share anonymous usage statistics. Turning it off deletes the unsent queue
+  and the random install ID on your device. {appName} works the same with it off, and it still works offline.
+</p>
+<p>
+  App Store privacy answers: Data Not Linked to You: Usage Data and Identifiers. Data Used to Track You: none. Data
+  Linked to You: none.
+</p>

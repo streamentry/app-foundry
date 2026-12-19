@@ -66,7 +66,7 @@ const s: Strings = {
   resetBody: 'Antall løste og beste tider slettes. Den nåværende sudokuen beholdes.',
   cancel: 'Avbryt',
   reset: 'Nullstill',
-  footer: 'Ingen reklame, ingen konto. Alt blir på denne enheten.',
+  footer: 'Ingen reklame, ingen konto. Spillene dine blir på denne enheten.',
 };
 
 export default s;

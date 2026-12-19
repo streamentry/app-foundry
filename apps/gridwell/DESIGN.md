@@ -96,7 +96,7 @@ lives or game-over. Compared with Foundry apps: the only game; no lists, forms o
 ## Anti-patterns
 
 Ads, lives/hearts, coins, streak guilt, rating prompts mid-game, account prompts, hints that solve for you,
-any network call, paywalls (launches free).
+any network call except the anonymous usage statistics (the Settings switch), paywalls (launches free).
 
 ## Performance budgets
 

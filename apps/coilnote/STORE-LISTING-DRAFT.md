@@ -48,12 +48,16 @@ after months of store analytics (see `AGENTS.md`).
 
 ## Data safety / privacy labels
 
-- Apple: Data Not Collected. No tracking. No network access. No notifications.
-- Google Play: no data collected or shared; no permissions requested.
+- Apple: Data Not Linked to You: Usage Data (Product Interaction) and Identifiers (Device ID), purpose Analytics. Data
+  Used to Track You: none. No notifications.
+- Google Play: App activity (App interactions) and Device or other IDs, collected, not shared, encrypted in transit,
+  purpose Analytics; can be turned off in Settings. No permissions requested.
+- The app sends anonymous usage statistics (app opens, session length, feature counts) to our own server, not linked to
+  the user and not used for tracking. Settings turns it off.
 
 ## Review notes
 
-Free offline record keeper. No account or server, so no demo account. To try it: add a unit, open it, tap New check
+Free offline record keeper. No account, so no demo account. It sends anonymous usage statistics, which Settings turns off. To try it: add a unit, open it, tap New check
 and enter suction sat, suction line, liquid sat, liquid line, return and supply air temps.
 
 ## Outstanding before submission (owner)

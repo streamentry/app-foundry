@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Alert, Pressable, Text, View } from 'react-native';
 import { BrandHeading, ErrorLine, Field, Screen, dayKey, uniqueId, useLocalRecords, useProductTheme } from '@foundry/mobile-kit';
 import { latestOf, makeEntry, recentEntries, type BabyEntry, type EntryKind } from '../src/domain';
+import { YourData } from '../src/YourData';
 
 function dateLabel(iso: string) {
   return new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit',month:'short',day:'numeric'}).format(new Date(iso));
@@ -79,6 +80,7 @@ export default function BabyScreen() {
       ))}
       {store.records.length>recent.length&&!showAll?<Text style={{color:p.muted,fontSize:13}}>Older logs are available using Show full history.</Text>:null}
     </View>
+    <YourData p={p} />
     <Text style={{color:p.muted,fontSize:12,lineHeight:20}}>Today: {today}. No baby profile, cloud account, health scoring or medical advice. Records live only on this device; export and recovery are not included in this MVP.</Text>
   </Screen>;
 }

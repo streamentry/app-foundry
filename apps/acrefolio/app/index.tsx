@@ -1,6 +1,8 @@
 import { router } from 'expo-router';
+import { useReviewAtRest } from '@foundry/review-request';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { canAddAsset } from '@foundry/pro-access';
+import { review } from '../src/review';
 import { dueProgress } from '../src/domain/display';
 import { describeDue, SYSTEM_LABELS, WORK_LABELS, type SystemSummary } from '../src/domain/property';
 import { PRO_PLAN, usePro, useRecords } from '../src/state/AppState';
@@ -25,6 +27,7 @@ function Tally({ value, label, color, spoken }: { value: number; label: string; 
 
 export default function Passport() {
   const { p } = useAcreTheme();
+  useReviewAtRest(review);
   const { loading, error, summaries, today } = useRecords();
   const pro = usePro();
 

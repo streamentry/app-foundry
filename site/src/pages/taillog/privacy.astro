@@ -1,4 +1,5 @@
 ---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { supportEmail } from '../../data/site';
 
@@ -7,7 +8,7 @@ export const prerender = true;
 
 <SiteLayout
   title="TailLog privacy"
-  description="How TailLog stores aircraft, maintenance item and logbook records."
+  description="How TailLog stores aircraft, maintenance item and logbook records. Read what is stored, where it stays and how to delete it."
   path="/taillog/privacy/"
 >
   <article class="page-width document-page">
@@ -29,8 +30,7 @@ export const prerender = true;
         items with their intervals, last-done dates and tach, and notes; logbook entries with their date, tach,
         description, who performed the work, a certificate number as text, the items they satisfied, and parts
         and notes; your warning thresholds; and your reminder and selected-aircraft preferences. These are kept
-        in a local database on your device. TailLog has no account, cloud sync, advertising, analytics or
-        tracking, makes no network requests, and Tini Apps does not receive your records.
+        in a local database on your device. TailLog has no account, cloud sync, advertising or tracking, and Tini Apps does not receive your records.
       </p>
 
       <h2>Purchases</h2>
@@ -53,6 +53,8 @@ export const prerender = true;
 
       <h2>Children</h2>
       <p>TailLog is not directed to children and does not knowingly collect information from them.</p>
+
+      <UsageStatistics appName="TailLog" />
 
       <h2>Contact</h2>
       {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}

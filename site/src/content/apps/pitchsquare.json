@@ -1,0 +1,63 @@
+{
+  "id": "pitchsquare",
+  "primaryQuery": "roof estimate app",
+  "h1": "PitchSquare: a roof estimate app for squares, waste and bundles",
+  "answer": "PitchSquare is a free roof estimate app for iPhone and iPad. You enter each roof plane's footprint and pitch, and it shows sloped area, squares, squares with waste and bundles, with the working behind each number. You price the lines from your own price list and share a PDF estimate. There is no account.",
+  "facts": {
+    "price": "Free. No account or in-app purchases",
+    "highlight": "Sloped area, squares, waste and bundles with the working shown",
+    "export": "PDF estimates"
+  },
+  "bestFor": [
+    "Roofing contractors who take off a roof from plane measurements",
+    "Estimators who want to check each number against a hand calculation",
+    "Roofers who price from their own list per square, bundle, foot, each or lump sum",
+    "Anyone who needs a client-ready PDF estimate with a validity period"
+  ],
+  "notFor": [
+    "Anyone who wants the app to measure the roof. It uses no aerial imagery or augmented reality.",
+    "Anyone who wants supplier prices. PitchSquare ships none; you enter your own.",
+    "Anyone who needs an invoice or a building-code, safety or legal document. An estimate is none of these."
+  ],
+  "steps": [
+    {
+      "title": "Enter each plane",
+      "text": "Add each roof plane as a footprint length and width, in feet and inches or metres, with its pitch as rise in 12."
+    },
+    {
+      "title": "Read the takeoff",
+      "text": "See the pitch factor, sloped area per plane, and totals for squares, squares with waste, bundles, starter and ridge cap."
+    },
+    {
+      "title": "Price and share",
+      "text": "Add lines from your own price list, check subtotal, tax and total, then share a PDF estimate with measurements and a validity period."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is PitchSquare free?",
+      "a": "Yes. PitchSquare is free, with no account and no in-app purchases."
+    },
+    {
+      "q": "Does PitchSquare work offline?",
+      "a": "Yes. Your jobs and prices stay on your device, and the app needs no internet or signal to work out a roof takeoff."
+    },
+    {
+      "q": "Does PitchSquare measure my roof?",
+      "a": "No. It does arithmetic on the lengths and pitches you enter. The results are only as accurate as your measurements."
+    },
+    {
+      "q": "Does PitchSquare include material prices?",
+      "a": "No. It includes no supplier prices. You build your own price list and the app fills in quantities from the measurements."
+    },
+    {
+      "q": "Where is my data stored?",
+      "a": "Your jobs and price list stay on your device. There is no account. You can export jobs as CSV and keep a backup file. Anonymous usage statistics are on until you turn them off in Settings."
+    },
+    {
+      "q": "Is PitchSquare available to download?",
+      "a": "PitchSquare is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
+    }
+  ],
+  "related": ["paintbid", "cabquote", "changeslip"]
+}

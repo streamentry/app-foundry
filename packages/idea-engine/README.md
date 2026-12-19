@@ -11,7 +11,7 @@ Shared engine for 100 **internal research prototypes**. It is not a shared consu
 
 ## Safety properties
 
-Each export requires user action; the user chooses a destination. JSON restore validates the schema, app slug, record count, typed fields and duplicate IDs before a confirmation-gated replacement. Prevent spreadsheet formula injection in exported cells. No networking/telemetry/credentials.
+Each export requires user action; the user chooses a destination. JSON restore validates the schema, app slug, record count, typed fields and duplicate IDs before a confirmation-gated replacement. Prevent spreadsheet formula injection in exported cells. No credentials. Records never leave the device except through an export you choose. The only network use is anonymous usage statistics (app opens, session length, feature counts) through `@foundry/telemetry`, on by default with a switch in "Your data" (docs/TELEMETRY.md).
 
 ## Known limitations
 

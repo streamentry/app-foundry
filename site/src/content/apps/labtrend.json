@@ -1,0 +1,59 @@
+{
+  "id": "labtrend",
+  "primaryQuery": "lab results tracker",
+  "h1": "LabTrend: lab results tracker that charts the numbers you type",
+  "answer": "LabTrend is a lab results tracker that draws the numbers you type as a chart over time, with medication changes marked on the same timeline. You enter each result yourself. Records stay on your device, with no account. It does not interpret results.",
+  "facts": {
+    "price": "Free. No ads or in-app purchases",
+    "highlight": "One chart per test, with medication changes marked",
+    "export": "One-page PDF summary, CSV export, backup and restore"
+  },
+  "bestFor": [
+    "People who follow a long-term condition and want to see a number move",
+    "Carers who keep results for someone else, using first names or initials",
+    "Anyone who wants a one-page summary to bring to an appointment",
+    "People who want medication starts, dose changes and stops beside their results"
+  ],
+  "notFor": [
+    "Anyone who wants results explained, diagnosed or scored. The app gives no medical advice.",
+    "Anyone who wants reports scanned or synced from a patient portal",
+    "Anyone who needs units converted or a medical record"
+  ],
+  "steps": [
+    {
+      "title": "Add a test",
+      "text": "Enter the test name and its unit. If you like, copy the range printed on your report so it shows as a shaded band."
+    },
+    {
+      "title": "Type each result",
+      "text": "Enter the value with its date. Values are kept exactly as typed, with the decimals your report shows."
+    },
+    {
+      "title": "Read the trend",
+      "text": "See one large chart per test, a table behind it and medication markers on the same time axis. Share a one-page PDF if you want."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is LabTrend free?",
+      "a": "Yes. LabTrend is free, with no ads, no in-app purchases and no account."
+    },
+    {
+      "q": "Does LabTrend work offline?",
+      "a": "Yes. The app has no account and works offline, so you can type results and view charts without an internet connection."
+    },
+    {
+      "q": "Does LabTrend tell me what my results mean?",
+      "a": "No. It does not read reports, set ranges, interpret results, diagnose or give medical advice. If you enter a range from your report, results are described as within, above or below that range. Talk to your clinician."
+    },
+    {
+      "q": "What happens if the unit changes between results?",
+      "a": "The chart line breaks and the change is labelled. LabTrend does not convert units."
+    },
+    {
+      "q": "Is LabTrend on the App Store yet?",
+      "a": "LabTrend is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
+    }
+  ],
+  "related": ["careledger", "parentlog", "iepbinder"]
+}

@@ -3,13 +3,12 @@ import { useLocalSearchParams } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { saveMedication } from '../src/data/repository';
 import { formatValue, newId, parseFlexible, toEditText, type Medication } from '../src/domain/index.ts';
+import { t } from '../src/i18n';
 import { useApp } from '../src/state/AppState';
 import { Banner, Button, Screen } from '../src/ui/components';
 import { Chip, DateField, Field, Toggle } from '../src/ui/fields';
 import { space } from '../src/ui/theme';
 import { useFormSave } from '../src/ui/useFormSave';
-
-const DOSE_UNITS = ['mg', 'mcg', 'mL', 'units', 'tablets'] as const;
 
 /** A medication: name, starting dose, unit, schedule text, start date and an optional end date. */
 export default function MedicationForm() {
@@ -37,18 +36,18 @@ export default function MedicationForm() {
   });
 
   return (
-    <Screen footer={<Button icon="save" label="Save" accessibilityLabel="Save the medication" onPress={submit} disabled={busy || !name.trim() || !dose.trim()} />}>
+    <Screen footer={<Button icon="save" label={t.save} accessibilityLabel={t.saveMedicationSpoken} onPress={submit} disabled={busy || !name.trim() || !dose.trim()} />}>
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
-      <Field label="Name" icon="medical" value={name} onChangeText={setName} maxLength={60} autoFocus={!existing} />
-      <Field label={existing && existing.doses.length > 1 ? 'Starting dose' : 'Dose'} icon="number" value={dose} onChangeText={setDose} keyboardType="decimal-pad" maxLength={12} placeholder={toEditText('12.5', sep)} />
-      <Field label="Dose unit" icon="tag" value={unit} onChangeText={setUnit} maxLength={16} autoCapitalize="none" autoCorrect={false} />
-      <View style={styles.chips} accessibilityRole="radiogroup" accessibilityLabel="Common dose units">
-        {DOSE_UNITS.map((u) => <Chip key={u} label={u} on={unit === u} onPress={() => setUnit(u)} />)}
+      <Field label={t.name} icon="medical" value={name} onChangeText={setName} maxLength={60} autoFocus={!existing} />
+      <Field label={existing && existing.doses.length > 1 ? t.startingDose : t.dose} icon="number" value={dose} onChangeText={setDose} keyboardType="decimal-pad" maxLength={12} placeholder={toEditText('12.5', sep)} />
+      <Field label={t.doseUnit} icon="tag" value={unit} onChangeText={setUnit} maxLength={16} autoCapitalize="none" autoCorrect={false} />
+      <View style={styles.chips} accessibilityRole="radiogroup" accessibilityLabel={t.commonDoseUnits}>
+        {t.doseUnits.map((u) => <Chip key={u} label={u} on={unit === u} onPress={() => setUnit(u)} />)}
       </View>
-      <Field label="Schedule" icon="clock" value={schedule} onChangeText={setSchedule} maxLength={60} placeholder="Morning, with food" />
-      <DateField label="Start date" value={start} onChange={(v) => v && setStart(v)} />
-      <Toggle label="Has an end date" value={hasEnd} onChange={setHasEnd} />
-      {hasEnd ? <DateField label="End date" value={end} onChange={(v) => v && setEnd(v)} /> : null}
+      <Field label={t.schedule} icon="clock" value={schedule} onChangeText={setSchedule} maxLength={60} placeholder={t.schedulePlaceholder} />
+      <DateField label={t.startDate} value={start} onChange={(v) => v && setStart(v)} />
+      <Toggle label={t.hasEndDate} value={hasEnd} onChange={setHasEnd} />
+      {hasEnd ? <DateField label={t.endDate} value={end} onChange={(v) => v && setEnd(v)} /> : null}
     </Screen>
   );
 }

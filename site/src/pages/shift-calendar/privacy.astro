@@ -1,4 +1,5 @@
 ---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { supportEmail } from '../../data/site';
 
@@ -11,7 +12,7 @@ const updatedAt = new Intl.DateTimeFormat('en', {
 
 <SiteLayout
   title="Privacy and data"
-  description="How Shift Calendar stores shift schedules and how the Tini Apps website is delivered."
+  description="How Shift Calendar stores shift schedules and how the Tini Apps website is delivered. Read what is stored, where it stays and how to delete it."
   path="/shift-calendar/privacy/"
 >
   <article class="page-width document-page">
@@ -38,8 +39,7 @@ const updatedAt = new Intl.DateTimeFormat('en', {
       <p>
         The app stores shift dates, shift types, optional work hours, optional
         notes, and your reminder preference in a local SQLite database on your
-        device. The current app has no account, cloud sync, advertising, or
-        analytics service. Tini Apps does not receive your roster from the app.
+        device. The current app has no account, cloud sync or advertising. Tini Apps does not receive your roster from the app.
       </p>
       <p>
         The app uses roster information to show your calendar, upcoming shifts,
@@ -80,6 +80,8 @@ const updatedAt = new Intl.DateTimeFormat('en', {
         delivered through Cloudflare, which may process technical request data
         to operate and protect the service. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.
       </p>
+
+      <UsageStatistics appName="Shift Calendar" />
 
       <h2>Contact</h2>
       {supportEmail ? (

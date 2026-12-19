@@ -8,7 +8,14 @@ Before using it as final store policy, confirm the production SDK inventory, sto
 
 - Calendar entries: start date, shift type, optional work hours, and an optional 160-character personal note.
 - Reminder preference.
-- Records are stored in the app's on-device SQLite database; no server, login, advertising SDK, tracking, analytics or personal account is configured.
+- Records are stored in the app's on-device SQLite database; no login, advertising SDK, tracking, third-party analytics or personal account is configured, and the records are never uploaded.
+
+## Anonymous usage statistics
+
+- The app sends anonymous usage statistics (app opens, session length, feature counts) to our own server. Not linked to you, not used for tracking. Turn it off in Settings.
+- It is on by default. Each event carries a random install ID, a random session ID, the app version, OS version, device class (phone or tablet) and locale. It never carries shifts, notes, hours or any other content you enter, and no hardware, advertising, location or contact data.
+- Turning the switch off clears the queue and the install ID. A build without telemetry configuration sends and stores nothing.
+- App Store privacy label: Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID). Data Used to Track You: none. Google Play Data safety: App activity: App interactions; Device or other IDs. Collected, not shared, encrypted in transit, purpose Analytics. Can be turned off in Settings. See docs/TELEMETRY.md.
 
 ## Optional notifications
 

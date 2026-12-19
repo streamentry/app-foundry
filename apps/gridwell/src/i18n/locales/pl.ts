@@ -85,7 +85,7 @@ const s: Strings = {
   resetBody: 'Liczba rozwiązanych łamigłówek i rekordy zostaną usunięte. Obecna łamigłówka zostanie.',
   cancel: 'Anuluj',
   reset: 'Zresetuj',
-  footer: 'Bez reklam i konta. Wszystko zostaje na tym urządzeniu.',
+  footer: 'Bez reklam i konta. Twoje gry zostają na tym urządzeniu.',
 };
 
 export default s;

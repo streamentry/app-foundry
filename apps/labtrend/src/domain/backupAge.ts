@@ -1,3 +1,5 @@
+import { en } from '../i18n/locales/en.ts';
+import type { Strings } from '../i18n/types.ts';
 import { dayNumber } from './dates.ts';
 
 /** A backup file older than this many days is flagged as stale. */
@@ -30,10 +32,10 @@ export function backupAge(lastOn: string | null, today: string): BackupAge {
 }
 
 /** The status sentence shown in Settings. `lastText` is the localised date of the last backup. */
-export function backupWords(age: BackupAge, lastText: string): string {
+export function backupWords(age: BackupAge, lastText: string, s: Strings = en): string {
   switch (age.state) {
-    case 'never': return 'No backup file yet';
-    case 'recent': return `Backup file made ${lastText}`;
-    case 'stale': return `Last backup file is over ${STALE_AFTER_DAYS} days old (${lastText})`;
+    case 'never': return s.noBackupYet;
+    case 'recent': return s.backupMade(lastText);
+    case 'stale': return s.backupStale(STALE_AFTER_DAYS, lastText);
   }
 }

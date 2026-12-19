@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- CommonJS Node script, run directly with node. */
 const test = require('node:test'),
   assert = require('node:assert/strict');
 test('desktop worker schedules, alerts and clears without a page', async () => {

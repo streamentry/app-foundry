@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Alert, Pressable, Text, View } from 'react-native';
 import { BrandHeading, DateField, ErrorLine, Field, Screen, Tap, dayKey, niceDay, uniqueId, useLocalRecords, useProductTheme } from '@foundry/mobile-kit';
 import { daysLeft, estimatedExpiry, makeWarranty, orderedWarranties, type Warranty } from '../src/domain';
+import { YourData } from '../src/YourData';
 
 export default function WarrantyScreen() {
   const {theme,p}=useProductTheme('warranty-tracker');
@@ -76,6 +77,7 @@ export default function WarrantyScreen() {
       <Tap p={p} label={editing?'Save corrections':'Add to archive'} onPress={()=>{void save();}} disabled={store.loading}/>
       {editing?<Tap p={p} label="Cancel changes" kind="quiet" onPress={()=>{setEditing(null);setProduct('');setMerchant('');setMonths('12');}}/>:null}
     </View>
+    <YourData p={p} />
     <Text style={{color:p.muted,fontSize:12,lineHeight:20}}>Expiry is an estimate calculated from purchase date plus months. Actual legal coverage depends on the warranty terms and jurisdiction. Receipts, camera scanning and alerts are not included in this MVP. Private on this device.</Text>
   </Screen>;
 }

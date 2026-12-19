@@ -12,7 +12,7 @@ Source: `apps/deskbreak/App.tsx`, `src/core.ts`, `DESIGN.md`, `store.config.js`,
 - Reminders: chosen days and hours, interval 30/45/60/90/120 min, lunch mute (12-13), meeting pause of 30 min, 60 min or rest of day in one tap.
 - 7-day chart, no streaks. Optional haptic taps. No Apple Watch, widget or Wear OS code found.
 - Download size about 12 MB on iOS: figure supplied in the task brief, not independently verified here.
-- Observation: `app.json` lists Android permissions `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` and `SYSTEM_ALERT_WINDOW`. Confirm they are needed; they sit awkwardly beside an "offline, no data" claim and the Play Data safety form.
+- Observation: `app.json` lists Android permissions `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` and `SYSTEM_ALERT_WINDOW`. Confirm they are needed; they sit awkwardly beside an "offline" claim and the Play Data safety form, which now declares anonymous usage statistics (App interactions, Device or other IDs).
 
 ## Competitor facts
 
@@ -85,7 +85,7 @@ The Play market for this niche is thin: of the ten listings from one search, Moo
 | Price to use everything | $0                                                     | $0                          | $29.99+ for Pro      | Plus tiers $6.99+                   | $2.99/mo+                         | $5.99/mo+                            | $0 (optional tips) |
 | Ads                     | None                                                   | Yes                         | None claimed         | Not stated                          | Yes                               | Not mentioned                        | Not mentioned      |
 | Account                 | None                                                   | None                        | Email sign-up exists | Not stated, identity data collected | None                              | Sign-in options                      | Not mentioned      |
-| Privacy label (iOS)     | Data not collected (to be confirmed on the live label) | Data Not Collected          | 8 data types linked  | 10+ linked, some tracking           | Tracking and linked usage/ad data | Many linked incl. health and fitness | Data Not Collected |
+| Privacy label (iOS)     | Not linked: usage data, device ID; no tracking (to be set in App Store Connect) | Data Not Collected          | 8 data types linked  | 10+ linked, some tracking           | Tracking and linked usage/ad data | Many linked incl. health and fitness | Data Not Collected |
 | iOS size                | ~12 MB (brief, unverified)                             | 25.3 MB                     | 88.2 MB              | 369.4 MB                            | 99.5 MB                           | 131.1 MB                             | 21.8 MB            |
 | Languages               | English                                                | English (Japanese per text) | 7                    | English                             | 33                                | English                              | English            |
 
@@ -111,7 +111,7 @@ The Play market for this niche is thin: of the ten listings from one search, Moo
 
 ## Conclusion
 
-The evidence supports a narrow claim, not a general one. For a user who wants a free, offline, no-account, no-ad seated break with the ability to silence reminders for a meeting in one tap, DeskBreak looks better than every app checked on these four dimensions: total cost, privacy label and account/ad burden, download size (once measured), and meeting/lunch interruption control. Evidence strength is moderate: it rests on store listings, not on use of the competitors.
+The evidence supports a narrow claim, not a general one. For a user who wants a free, offline, no-account, no-ad seated break with the ability to silence reminders for a meeting in one tap, DeskBreak looks better than every app checked on these four dimensions: total cost, tracking, account and ad burden, download size (once measured), and meeting/lunch interruption control. Evidence strength is moderate: it rests on store listings, not on use of the competitors.
 
 The evidence does not support "better than similar apps" on the core task overall. On content (6 moves versus up to 26 free), localization, Watch support and social proof, DeskBreak is behind. The comparison says nothing about guidance quality, usability or design, which the AGENTS.md market-superiority gate also requires, and DeskBreak's performance budgets are unmeasured. Before treating the superiority gate as met:
 
@@ -129,3 +129,31 @@ The evidence does not support "better than similar apps" on the core task overal
 - Which Moova and deskmo guided breaks are free.
 - Exact Moova Play IAP tiers.
 - Real-device behavior of any competitor's reminders.
+
+## Review mining (2026-12-19)
+
+Samples are small and dated where the source allowed. Sources were [JustUseApp](https://justuseapp.com/) aggregations and App Store pages; Google Play pages could not be fetched this time. Treat the counts as signals, not frequencies.
+
+| App                                                                                               | Sample                   | Repeated complaints                                                                                                          | Repeated praise                                          |
+| ------------------------------------------------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| Moova ([id1518522560](https://apps.apple.com/us/app/id1518522560))                                | 21 reviews               | "Free" but paywalled (3); about 10 stretches repeat (1); login wall (1); a randomization bug and short history (2024 review) | Guided short breaks and schedules (about 14)             |
+| Wakeout ([id1242116567](https://apps.apple.com/us/app/wakeout-1-min-moves-anywhere/id1242116567)) | about 20 of 33           | Trial and lifetime billing (7+); reminders that need turning on daily and a 4-a-day cap (5+); loud sound (2)                 | Videos and timer                                         |
+| Bend ([id1513988468](https://apps.apple.com/us/app/-/id1513988468))                               | App Store page and press | All-or-nothing streak, repetitive content, pausing resets the transition timer, no dark mode                                 | Illustrations instead of videos, beeping transition cues |
+| Stand Up! ([id828244687](https://apps.apple.com/us/app/stand-up-work-break-timer/id828244687))    | 1 review (2017)          | Quiet one-shot alarm, paid sounds                                                                                            | n/a                                                      |
+
+**What the 2026-12-19 build changes in response.**
+
+- 12 code-drawn animated moves, two per area, replace the six static pictures. A favorite area alternates its two moves between breaks.
+- A live beat cue sits beside a countdown ring. Pause and resume continue the same pose and time.
+- Optional haptic beats (a new move, a switch of side, a finished break).
+- "Days with a break" sits on the 7-day chart. There is still no streak to lose.
+- Still poses replace motion under Reduce Motion.
+- Unchanged: no paywall, ads, account or tracking.
+
+**Still behind.**
+
+- Exercise count: 12 moves against 26 free (Stiff) and 25 free of 48 (StretchPause).
+- An English-only interface.
+- No Watch app.
+- No ratings yet.
+- On-device cold launch and frame timing are not yet measured on physical hardware.

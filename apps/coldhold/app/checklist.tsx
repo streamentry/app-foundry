@@ -5,6 +5,7 @@ import { deleteTick, saveItems, saveTick } from '../src/data/repository.ts';
 import { dayChecklist, makeTick, progressText, STARTER_TASKS, PHASE_LABELS, type ChecklistTick, type TaskRow } from '../src/domain/checklist.ts';
 import { formatClock } from '../src/domain/dates.ts';
 import { newId } from '../src/domain/text.ts';
+import { review } from '../src/review.ts';
 import { useHold } from '../src/state/AppState';
 import { Banner, Body, Button, Heading, Screen, SectionLabel } from '../src/ui/components';
 import { Field } from '../src/ui/forms';
@@ -63,7 +64,7 @@ export default function Checklist() {
 }
 
 function useChecklistActions() {
-  const { today, initials: saved, setInitials: saveInitials, refresh } = useHold();
+  const { items, ticks, today, initials: saved, setInitials: saveInitials, refresh } = useHold();
   const [initials, setInitials] = useState(saved);
   const [error, setError] = useState<string | null>(null);
   const guard = async (task: () => Promise<void>, fallback: string) => {
@@ -80,9 +81,13 @@ function useChecklistActions() {
   const toggle = (row: TaskRow) => guard(async () => {
     if (row.tick) { untick(row, row.tick); return; }
     const tick = makeTick({ id: newId('tick'), itemId: row.item.id, date: today, doneAt: Date.now(), initials });
+    // Closing the shift: this tick finishes the last open closing task for today.
+    const closing = dayChecklist(items, ticks, today).find((s) => s.phase === 'closing');
+    const closesShift = row.item.phase === 'closing' && closing !== undefined && closing.rows.every((r) => r.item.id === row.item.id || r.tick !== null);
     await saveTick(tick);
     if (tick.initials !== saved) await saveInitials(tick.initials);
     hapticSuccess();
+    if (closesShift) review.completed();
     await refresh();
   }, 'That task could not be ticked.');
   const addStarters = () => guard(async () => {

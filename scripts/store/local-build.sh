@@ -13,6 +13,16 @@ TEAM=7MBXZKYSY4
 mkdir -p "$OUT"
 export LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 CI=1 EXPO_NO_TELEMETRY=1
 unset EXPO_PUBLIC_DEMO_SEED
+# Anonymous usage statistics (docs/TELEMETRY.md). TELEMETRY_ENDPOINT, TELEMETRY_KEY and TELEMETRY_KID come from the
+# environment or from key-backups/telemetry.env, and become EXPO_PUBLIC_TELEMETRY_* for Metro. Values are never
+# printed. Every store build must carry them; FOUNDRY_TELEMETRY=off builds without (that build sends nothing).
+unset EXPO_PUBLIC_TELEMETRY_ENDPOINT EXPO_PUBLIC_TELEMETRY_KEY EXPO_PUBLIC_TELEMETRY_KID EXPO_PUBLIC_TELEMETRY_ENV
+if [ -f "$KEYS/telemetry.env" ]; then set -a; . "$KEYS/telemetry.env"; set +a; fi
+TELEMETRY_EXPORTS=$(node "$ROOT/scripts/telemetry-env.mjs" --shell) || { echo "TELEMETRY CONFIG INVALID"; exit 1; }
+if [ -z "$TELEMETRY_EXPORTS" ] && [ "${FOUNDRY_TELEMETRY:-on}" != off ]; then
+  echo "TELEMETRY CONFIG MISSING: set TELEMETRY_ENDPOINT and TELEMETRY_KEY (see docs/TELEMETRY.md), or FOUNDRY_TELEMETRY=off"; exit 1
+fi
+eval "$TELEMETRY_EXPORTS"; unset TELEMETRY_EXPORTS TELEMETRY_ENDPOINT TELEMETRY_KEY TELEMETRY_KID
 cd "$ROOT/apps/$ID"
 
 if [ "$MODE" = ios ]; then

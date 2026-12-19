@@ -10,7 +10,7 @@ module.exports = appleMetadata({
   "subtitle": "Room areas to a priced quote",
   free: true,
   locales: require('./store-locales.cjs'),
-  purpose: "PaintBid is a quoting tool for house painters. The painter measures each room (length, width, height), the app works out the paintable wall and ceiling area with doors and windows deducted, prices it with the painter's own rates, and produces a numbered PDF quote to hand to the customer the same day. Everything is stored on the device.",
+  purpose: "PaintBid is a quoting tool for house painters. The painter measures each room (length, width, height), the app works out the paintable wall and ceiling area with doors and windows deducted, prices it with the painter's own rates, and produces a numbered PDF quote to hand to the customer the same day. Records are stored on the device.",
   audience: "solo house painters and small painting crews who quote jobs on site.",
   regulated: "not applicable. PaintBid only does arithmetic on the measurements and prices the painter types; it has no built-in rates or coverage figures. An acceptance record is a note of who agreed, when and how; it is not an electronic signature. The app gives no legal, tax or accounting advice, collects no payments, and includes no third-party protected material.",
   "categories": [

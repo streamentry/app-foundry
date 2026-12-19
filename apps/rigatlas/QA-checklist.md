@@ -109,7 +109,7 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 ## PRIV — Privacy, security, and trust
 
 - [ ] PRIV-01 Review each permission and data flow against the declared user purpose. Request permissions at point of need and handle denial or revocation clearly.
-- [ ] PRIV-02 Verify the app's actual network, storage, backup, deletion, and SDK behavior matches its privacy disclosures. Confirm any telemetry has explicit approval.
+- [ ] PRIV-02 Verify the app's actual network, storage, backup, deletion, and SDK behavior matches its privacy disclosures. Confirm the anonymous usage statistics match docs/TELEMETRY.md and that the Settings switch turns them off.
 - [ ] PRIV-03 Inspect the candidate's logs, build configuration, assets, exports, screenshots, and other evidence for credentials and identifiable user data.
 - [ ] PRIV-04 Review how input, files, links, and stored values are validated at trust boundaries. Confirm malformed input fails safely and cannot silently overwrite user data.
 - [ ] PRIV-05 Review dependency and configuration risks that affect the candidate. Verify shipping builds contain only the intended entitlements, permissions, endpoints, and debug settings.
@@ -168,3 +168,7 @@ an observation.
 - [ ] A11Y-92 Announcements (run 20261217-0512): VoiceOver/TalkBack speak a meter warning once when it appears (dates as words), not on every keystroke, and say "Service saved" / "Reading saved" after Save.
 - [ ] STORE-90 Translated listings (run 20261217-0512): en-GB, en-AU, en-CA, de-DE, fr-FR, fr-CA, nl-NL, it, es-ES, sv, no, da load through `appleMetadata` within length limits, each with translated Pro terms; each non-English description says the app is in English; a native speaker has reviewed them (not yet).
 - [ ] NAT-90 Reminders (Pro): permission asked only on toggle; date intervals notify 7 days before and on the day; mileage and hours are never scheduled.
+
+## Review request
+
+- [ ] Review request: completion event = a new service entry logged (not an edit), asked from the rig atlas home screen after returning from the service form; never during purchase (a visit to Pro drops the pending ask), onboarding, errors or active work. Verify fresh install (no request), third completion on a third day (request), dismissal (no retry), update within 120 days (no request), offline.

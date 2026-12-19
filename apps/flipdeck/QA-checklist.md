@@ -68,6 +68,10 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] A11Y-05 Large system text, reduced motion, and system accessibility settings preserve access to every core action and result.
 - [ ] A11Y-90 At the largest accessibility text size, Study stacks Again / Good / Easy full-width with no clipped label; card text caps at 2×. VoiceOver/TalkBack announce the answer when it appears and read progress as "Card N of M".
 - [ ] A11Y-06 Test each shipping locale for missing strings, long text, pluralization, formats, and keyboard behavior. Test right-to-left layout wherever supported.
+- [ ] L10N-90 In each of the 34 languages (at least de, ja, ar, ru, pt-BR on device): no English left except the brand and the user's cards; plurals right for 1, 2, 5, 21; deck names not inflected; Arabic/Hebrew rows mirror and the paste preview arrow points the reading way. Unit coverage: `tests/i18n.test.mjs`.
+- [ ] FUNC-92 Search in a deck of 200+ cards finds a card by any word of front or back, ignoring case and accents; clear resets the list; no-match state shows. Unit coverage: `tests/search.test.mjs`.
+- [ ] FUNC-93 Paste preview shows the first four cards split correctly and "+ N more"; duplicates are not previewed.
+- [ ] A11Y-91 Deck card rows announce "front. back. status" with "due in N days" spoken in full; status symbol and word present in both themes.
 - [ ] A11Y-07 (If the app supports keyboard, pointer, or switch navigation) Complete the key workflows with the supported input methods and verify focus and activation.
 
 ## FUNC — Function and reliability
@@ -121,6 +125,7 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] PRIV-05 Review dependency and configuration risks that affect the candidate. Verify shipping builds contain only the intended entitlements, permissions, endpoints, and debug settings.
 - [ ] PRIV-06 Review claims, consent, cancellation, and destructive actions. Confirm the app explains limits and avoids misleading health, financial, legal, safety, or notification promises.
 - [ ] PRIV-07 (If sign-in, network sync, or sensitive sharing is offered) Verify account and record isolation, session expiry, logout, revocation, and deliberate sharing or deletion in the test environment.
+- [ ] PRIV-08 Anonymous usage statistics: with a build that has the telemetry configuration, the Settings switch "Share anonymous usage statistics" shows, is on by default and shows the text in the app language; turning it off stops sending and stays off after a restart; a build without configuration hides the switch. The store listing, privacy page and App Review notes say the app sends anonymous usage statistics, never decks and cards. On-device not run.
 
 ## STORE — Store and monetization
 
@@ -140,6 +145,10 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] REL-04 Independently inspect evidence for the primary flow, difficult paths, performance, accessibility, and store truthfulness. Verify that there are zero open defects, including cosmetic and copy defects.
 - [ ] REL-05 Verify the rollout and incident response plan, who owns support, and how to pause, recover, or issue a fix without invalidating user data.
 - [ ] REL-06 Have the reviewer sign off on each score with the evidence in the scorecard. Confirm the publication approval covers the exact artifacts.
+
+## Review request
+
+- [ ] Review request: completion event = a finished study session with at least one graded card, not demo mode (app/study.tsx), asked from the Home screen after returning from the finished session; never during purchase, onboarding, errors or active work. Verify fresh install (no request), third completion on a third day (request), dismissal (no retry), update within 120 days (no request), offline.
 
 ## App-specific evidence and notes
 

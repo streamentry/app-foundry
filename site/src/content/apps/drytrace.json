@@ -1,0 +1,60 @@
+{
+  "id": "drytrace",
+  "primaryQuery": "water damage drying log",
+  "h1": "DryTrace: water damage drying log with moisture map",
+  "answer": "DryTrace is a free daily drying log for water-damage jobs, made for restoration technicians. Mark moisture points once, enter a meter reading at each every day, and watch each point move toward the dry goal you set. It counts equipment days and shares a PDF or CSV drying log. It works with no account.",
+  "facts": {
+    "price": "Free. No ads or in-app purchases",
+    "highlight": "Per-point drying curve with a status written in words",
+    "export": "Drying log as PDF or CSV",
+    "reminders": "Optional daily reminder at a time you pick"
+  },
+  "bestFor": [
+    "Restoration technicians who return to the same loss site every day",
+    "Crews that read a meter at the same marked points and need to show progress",
+    "Project managers who must show equipment days with the arithmetic",
+    "Technicians who share a drying log with an adjuster or customer"
+  ],
+  "notFor": [
+    "Measuring moisture or choosing drying goals. You type readings from your own meter and set your own goals.",
+    "Declaring a structure dry or grading a loss. It is not an inspection, standards or insurance document."
+  ],
+  "steps": [
+    {
+      "title": "Start a job",
+      "text": "Enter a name, address and loss date, add rooms, then add moisture points with material, meter mode and a dry goal."
+    },
+    {
+      "title": "Take daily readings",
+      "text": "Step through every point with a large number field and the previous value shown. Skipped points show NOT READ TODAY."
+    },
+    {
+      "title": "Share the log",
+      "text": "Each point shows its curve and status: AT GOAL, DRYING or NOT READ TODAY. Share the drying log as a PDF or CSV."
+    }
+  ],
+  "faq": [
+    { "q": "Is DryTrace free?", "a": "Yes. DryTrace is free, with no account and no purchases." },
+    {
+      "q": "Does DryTrace work offline?",
+      "a": "Yes. It works offline, so you can enter readings in a basement or flooded building with no internet or signal."
+    },
+    {
+      "q": "Where is my job data stored?",
+      "a": "On your device, in a local database. There is no cloud sync and no tracking. PDF, CSV and backup files are created only when you tap a button. Anonymous usage statistics are on until you turn them off in Settings."
+    },
+    {
+      "q": "Where does the dry goal come from?",
+      "a": "From you. Take a reading from an unaffected reference of the same material, in the same meter mode, and enter it as the goal. DryTrace does not suggest or check goals."
+    },
+    {
+      "q": "Does DryTrace say when a structure is dry?",
+      "a": "No. AT GOAL only means the latest reading is at or below the goal you entered. DryTrace records readings and does not declare a structure dry by any standard."
+    },
+    {
+      "q": "Is DryTrace available to download?",
+      "a": "DryTrace is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
+    }
+  ],
+  "related": ["coldhold", "flarecheck", "hoistlog"]
+}

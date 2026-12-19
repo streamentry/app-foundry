@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Alert, Linking, StyleSheet, Text } from 'react-native';
 import Constants from 'expo-constants';
+import { TelemetryConsentToggle } from '@foundry/telemetry';
 import { deleteAllRecords } from '../src/data/repository';
 import { pickBackup, restoreBackup, shareBackup, shareItemsCSV, shareLogCSV } from '../src/services/files';
 import { disableReminders, enableReminders, remindersEnabled } from '../src/services/reminders';
@@ -95,7 +96,7 @@ export default function Settings() {
       />
 
       <SectionLabel>Your records</SectionLabel>
-      <Body muted>Everything stays on this device. Nothing is uploaded unless you choose where to send a file.</Body>
+      <Body muted>Your records stay on this device. Nothing is uploaded unless you choose where to send a file. Anonymous usage statistics are on until you turn them off in the About section.</Body>
       <Button kind="quiet" label="Export log CSV" hint="Saves the maintenance log as a CSV file" disabled={busy}
         onPress={() => void run(async () => `Exported ${plural(await shareLogCSV(), 'entry', 'entries')}.`)} />
       <Button kind="quiet" label="Export items CSV" hint="Saves items and due dates as a CSV file" disabled={busy}
@@ -110,6 +111,7 @@ export default function Settings() {
         enter. It does not read your aircraft, connect to any authority or mechanic, or tell you whether anything is
         legal to fly. It is not your official logbook. Always follow your mechanic and the rules that apply to you.
       </Body>
+      <TelemetryConsentToggle p={{ ink: p.ink, muted: p.muted, accent: p.accent, border: p.rule, surface: p.panel }} />
       <Button kind="quiet" label="Privacy" onPress={() => void Linking.openURL(LINKS.privacy)} />
       <Button kind="quiet" label="Support" onPress={() => void Linking.openURL(LINKS.support)} />
       <Text style={[styles.version, { color: p.muted }]}>Version {Constants.expoConfig?.version ?? '—'}</Text>

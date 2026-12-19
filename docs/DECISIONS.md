@@ -17,3 +17,5 @@ Small distinct apps need efficient maintenance, reliable updates and low operati
 ## Later decisions
 
 New records live in [docs/adrs](adrs/README.md), starting with [0003 — Cloudflare Workers backend and AI inference, only when needed](adrs/0003-cloudflare-workers-backend-and-ai-inference.md).
+
+- **2026-12-19 — Owner decision: anonymous usage telemetry in every app, on by default with an off switch in Settings.** Recorded with the owner's words in [0004](adrs/0004-default-on-usage-telemetry.md).

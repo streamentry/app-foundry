@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Alert, Linking, StyleSheet, Text } from 'react-native';
 import Constants from 'expo-constants';
+import { TelemetryConsentToggle } from '@foundry/telemetry';
 import { deleteAllRecords } from '../src/data/repository';
 import { pickBackup, restoreBackup, shareBackup, shareEquipmentCSV, shareReadingsCSV } from '../src/services/files';
 import { useRecords } from '../src/state/AppState';
@@ -75,7 +76,7 @@ export default function Settings() {
       <ReminderRow hasActiveJob={jobs.some((j) => j.closedOn === null)} onMessage={(text, tone) => setMessage({ text, tone })} />
 
       <SectionLabel>Your records</SectionLabel>
-      <Body muted>Everything stays on this device. Nothing is uploaded unless you choose where to send a file.</Body>
+      <Body muted>Your records stay on this device. They are not uploaded unless you choose where to send a file.</Body>
       <Button kind="quiet" label="Export drying CSV" hint="Saves the drying log for all jobs as a CSV file" disabled={busy}
         onPress={() => void run(async () => `Exported ${plural(await shareReadingsCSV(), 'reading', 'readings')}.`)} />
       <Button kind="quiet" label="Export equipment CSV" hint="Saves the equipment log for all jobs as a CSV file" disabled={busy}
@@ -90,6 +91,7 @@ export default function Settings() {
         from your own meter and your own reference readings. It does not measure moisture, set drying goals or judge a
         structure, and it is not an inspection, standards or insurance document.
       </Body>
+      <TelemetryConsentToggle p={{ ink: p.ink, muted: p.muted, accent: p.accent, border: p.rule, surface: p.panel }} />
       <Button kind="quiet" label="Privacy" onPress={() => void Linking.openURL(LINKS.privacy)} />
       <Button kind="quiet" label="Support" onPress={() => void Linking.openURL(LINKS.support)} />
       <Text style={[styles.version, { color: p.muted }]}>Version {Constants.expoConfig?.version ?? '—'}</Text>

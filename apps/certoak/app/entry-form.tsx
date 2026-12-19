@@ -8,6 +8,7 @@ import {
   openCycle, parseCredits, repeatDraft, type Category, type EntryStatus,
 } from '../src/domain/certs';
 import { CREDIT_PRESETS, recentActivities, stepCreditsText, type RecentActivity } from '../src/domain/entryInput';
+import { review } from '../src/review';
 import { useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, Choice, DateField, Field, IconButton, Screen } from '../src/ui/components';
 import { hapticSelection, hapticSuccess } from '../src/ui/haptics';
@@ -78,6 +79,7 @@ export default function EntryForm() {
       });
       await saveEntry(entry);
       hapticSuccess();
+      if (!existing) review.completed();
       await refresh();
       router.back();
     } catch (e: unknown) {

@@ -1,6 +1,7 @@
 import { Alert, Linking, Pressable, ScrollView, Switch, Text, View } from 'react-native';
 import Constants from 'expo-constants';
 import { Icon, type IconName } from '@foundry/icons';
+import { TelemetryConsentToggle } from '@foundry/telemetry';
 import { requestAlertPermission } from '../src/alerts';
 import { INTERVAL_CHOICES, PREP_CHOICES } from '../src/domain';
 import { LINKS } from '../src/links';
@@ -93,6 +94,10 @@ export default function SettingsScreen() {
       </Section>
       <Section t={t} title="About">
         <View style={box}>
+          <View style={{ paddingHorizontal: 16 }}>
+            <TelemetryConsentToggle p={{ ink: t.ink, muted: t.muted, accent: t.accent, border: t.line, surface: t.card }} />
+          </View>
+          {divider}
           <Row t={t} icon="privacy" label="Privacy" onPress={() => void Linking.openURL(LINKS.privacy)} />
           {divider}
           <Row t={t} icon="info" label="Support" onPress={() => void Linking.openURL(LINKS.support)} />
@@ -100,7 +105,7 @@ export default function SettingsScreen() {
           <Row t={t} icon="delete" label="Delete history" tone={t.warn} onPress={confirmClear} />
         </View>
       </Section>
-      <Text style={{ color: t.muted, fontSize: 13, textAlign: 'center' }}>Stillbell {version} · No ads, no account. Your history stays on this device.</Text>
+      <Text style={{ color: t.muted, fontSize: 13, textAlign: 'center' }}>Stillbell {version} · No ads, no account. History stays on this device. Anonymous usage statistics are on until you turn them off above.</Text>
     </ScrollView>
   );
 }

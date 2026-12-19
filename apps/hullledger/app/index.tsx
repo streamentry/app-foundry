@@ -1,8 +1,10 @@
 import { router } from 'expo-router';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@foundry/icons';
+import { useReviewAtRest } from '@foundry/review-request';
 import { canAddAsset } from '@foundry/pro-access';
 import { formatHours, plural, spokenText, VESSEL_LABELS, type VesselSummary } from '../src/domain';
+import { review } from '../src/review';
 import { PRO_PLAN, usePro, useRecords } from '../src/state/AppState';
 import { ChartHeader, CompassMark, StatusTag } from '../src/ui/chart';
 import { Banner, Body, Button, EmptyState, IconButton, Screen } from '../src/ui/components';
@@ -61,6 +63,7 @@ function VesselPanel({ v }: { v: VesselSummary }) {
 }
 
 export default function Fleet() {
+  useReviewAtRest(review);
   const { p } = useChartTheme();
   const { loading, error, fleet, today } = useRecords();
   const pro = usePro();

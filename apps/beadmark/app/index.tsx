@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { router } from 'expo-router';
+import { useReviewAtRest } from '@foundry/review-request';
 import { FlashList } from '@shopify/flash-list';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import {
@@ -10,6 +11,7 @@ import {
   type ContinuityFilter,
   type WelderContinuity,
 } from '../src/domain';
+import { review } from '../src/review';
 import { useRecords } from '../src/state/AppState';
 import {
   Banner,
@@ -91,6 +93,7 @@ function BoardHeader({
 }
 
 export default function Board() {
+  useReviewAtRest(review);
   const { loading, error, data, board } = useRecords();
   const listStyle = useListStyle(true, true);
   const [filter, setFilter] = useState<ContinuityFilter>('all');
@@ -133,7 +136,7 @@ export default function Board() {
           ) : (
             <EmptyCard
               title="Start with a welder."
-              text="Add a welder, then the processes they are qualified in. Log each inspection and BeadMark works out how long each process has left in your continuity window. Everything stays on this device."
+              text="Add a welder, then the processes they are qualified in. Log each inspection and BeadMark works out how long each process has left in your continuity window. Your records stay on this device."
             />
           )
         }

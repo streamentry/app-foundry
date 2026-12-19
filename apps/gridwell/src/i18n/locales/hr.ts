@@ -83,7 +83,7 @@ const s: Strings = {
   resetBody: 'Broj riješenih igara i najbolja vremena bit će izbrisani. Trenutna igra ostaje.',
   cancel: 'Odustani',
   reset: 'Resetiraj',
-  footer: 'Bez oglasa i bez računa. Sve ostaje na ovom uređaju.',
+  footer: 'Bez oglasa i bez računa. Tvoje igre ostaju na ovom uređaju.',
 };
 
 export default s;

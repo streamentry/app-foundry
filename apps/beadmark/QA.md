@@ -68,7 +68,7 @@ Record only what was actually run. Screenshots go in `qa/`.
 - [ ] 44pt (iOS) and 48dp (Android) targets for chips, rows, buttons and pickers.
 - [ ] RTL language: layout mirrors (start/end), dates stay readable.
 - [ ] iPad and landscape: content column stays at most 720pt wide.
-- [ ] Offline (airplane mode): everything works. No network requests.
+- [ ] Offline (airplane mode): everything works; the app works fully offline. Anonymous usage statistics wait in a queue and are sent later.
 
 ## Results
 

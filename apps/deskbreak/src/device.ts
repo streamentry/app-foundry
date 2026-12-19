@@ -2,6 +2,8 @@ import { Platform } from 'react-native';
 import * as N from 'expo-notifications';
 import * as Haptics from 'expo-haptics';
 import Storage from 'expo-sqlite/kv-store';
+import * as StoreReview from 'expo-store-review';
+import Constants from 'expo-constants';
 import { schedule, type Settings } from './core.ts';
 export { useKeepAwake } from 'expo-keep-awake';
 export const webPreview = false;
@@ -10,6 +12,22 @@ export const write = (data: string) => Storage.setItemSync('deskbreak-v1', data)
 export const tap = () => {
   void Haptics.selectionAsync().catch(() => undefined);
 };
+export const success = () => {
+  void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
+};
+export const appVersion = Constants.expoConfig?.version ?? '0';
+/** True only where the platform's native review sheet can be requested (App Store, Play installs). */
+export async function reviewAvailable() {
+  try {
+    return await StoreReview.isAvailableAsync();
+  } catch {
+    return false;
+  }
+}
+/** Asks once; the system decides whether to show it. Never retried on dismissal or failure. */
+export function requestReview() {
+  void StoreReview.requestReview().catch(() => undefined);
+}
 const channel = 'deskbreak-quiet';
 N.setNotificationHandler({
   handleNotification: async () => ({

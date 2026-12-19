@@ -103,3 +103,17 @@ export function buildChart({ test, results, events, span, today }: ChartInput): 
     band: points.length ? bandFractions(test, axis.axisMin, axis.axisMax) : null,
   };
 }
+
+/**
+ * The point just before the selected one in the same unit group, so the chart can ring the result it is compared
+ * with. Null when nothing is selected, the id is unknown, or the selected point starts its group (first result or
+ * first after a unit change: nothing comparable before it).
+ */
+export function previousPointId(model: ChartModel, selectedId: string | null): string | null {
+  if (selectedId === null) return null;
+  const i = model.points.findIndex((pt) => pt.id === selectedId);
+  if (i <= 0) return null;
+  const before = model.points[i - 1];
+  const selected = model.points[i];
+  return before !== undefined && selected !== undefined && before.group === selected.group ? before.id : null;
+}

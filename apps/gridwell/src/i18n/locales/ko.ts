@@ -68,7 +68,7 @@ const s: Strings = {
   resetBody: '완료 횟수와 최고 기록이 삭제됩니다. 현재 퍼즐은 유지됩니다.',
   cancel: '취소',
   reset: '초기화',
-  footer: '광고 없음, 계정 없음. 모든 데이터는 이 기기에만 저장됩니다.',
+  footer: '광고 없음, 계정 없음. 게임 기록은 이 기기에만 저장됩니다.',
 };
 
 export default s;

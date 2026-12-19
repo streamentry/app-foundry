@@ -1,3 +1,5 @@
+import { en } from '../i18n/locales/en.ts';
+import type { Strings } from '../i18n/types.ts';
 import { changeFrom, resultsOfTest } from './trend.ts';
 import type { Result } from './types.ts';
 
@@ -18,11 +20,6 @@ export function latestDirection(results: readonly Result[], testId: string): Chi
 }
 
 /** Plain words for a spoken label, so the direction never depends on colour or the symbol alone. */
-export function directionWords(d: ChipDirection): string {
-  switch (d) {
-    case 'up': return 'latest up';
-    case 'down': return 'latest down';
-    case 'same': return 'no change';
-    case 'unit': return 'unit changed';
-  }
+export function directionWords(d: ChipDirection, s: Strings = en): string {
+  return s.directionWords[d];
 }

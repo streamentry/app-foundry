@@ -19,6 +19,7 @@ Record only what was actually run. Screenshots go in `qa/`.
 - [ ] Second animal on free plan opens the Pro screen; existing animal stays editable and loggable.
 - [ ] Pro screen without store products shows a notice, never a broken button.
 - [ ] Sandbox purchase (monthly and annual), restore on reinstall, cancel → lapse returns to free without data loss.
+- [ ] Settings shows "Share anonymous usage statistics" (only in a build with telemetry configured). It is on at first launch; turning it off survives a restart; the app works the same either way.
 - [ ] Reminders: permission asked only on toggle; one notification at 09:00 on each feeding day.
 - [ ] CSV export opens share sheet; formulas in names/notes are neutralised in a spreadsheet.
 - [ ] Backup → delete all → restore round-trips; a malformed file is rejected with no change.

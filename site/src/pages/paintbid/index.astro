@@ -1,54 +1,42 @@
 ---
-import SiteLayout from '../../layouts/SiteLayout.astro';
+import ProductPage from '../../components/product/ProductPage.astro';
 
 export const prerender = true;
 ---
 
-<SiteLayout
-  title="PaintBid: Painting Quotes"
+<ProductPage
+  id="paintbid"
+  title="PaintBid: Painting Estimate App, Room by Room"
   description="Room measurements to a priced, numbered painting quote with your own rates, kept on your phone."
-  path="/paintbid/"
 >
-  <article class="page-width document-page product-page">
-    <p class="eyebrow">Tini Apps product</p>
-    <h1>PaintBid</h1>
-    <p class="page-intro">
-      A quoting tool for painters. Measure each room, deduct the doors and windows, price it with your own rates and
-      share a numbered PDF quote, on your phone, with no account.
-    </p>
+  <Fragment slot="lede">A quoting tool for painters. Measure each room, deduct the doors and windows, price it with your own rates and share a numbered PDF quote, on your phone, with no account.</Fragment>
 
-    <div class="product-facts">
-      <section>
-        <h2>Measure it, then price it</h2>
-        <p>Each room leads with its paintable area. Walls, ceiling, trim, doors and windows each have their own coats and your own price.</p>
-      </section>
-      <section>
-        <h2>Every figure shows its formula</h2>
-        <p>Tap a figure to see the numbers behind it. Each line is rounded once, to the cent, from whole-number arithmetic.</p>
-      </section>
-      <section>
-        <h2>Numbers that are never reused</h2>
-        <p>Quotes are numbered in order. If you delete a draft, its number is skipped and the list says so.</p>
-      </section>
-    </div>
-
-    <section class="prose-block">
-      <h2>Free</h2>
-      <p>
-        PaintBid is free, with no purchases, no account and no advertising. Share a quote as a PDF, text a short summary,
-        export a CSV, or back up and restore your records.
-      </p>
-      <h2>What it does not do</h2>
-      <p>
-        PaintBid does arithmetic on the measurements and prices you enter. It has no built-in rates, coverage figures or
-        labor tables. An acceptance record notes who agreed, when and how; it is not an electronic signature and has no
-        legal effect of its own. It does not give legal, tax or accounting advice, and it does not sync between devices.
-      </p>
+  <div class="product-facts">
+    <section>
+      <h2>Measure it, then price it</h2>
+      <p>Each room leads with its paintable area. Walls, ceiling, trim, doors and windows each have their own coats and your own price.</p>
     </section>
+    <section>
+      <h2>Every figure shows its formula</h2>
+      <p>Tap a figure to see the numbers behind it. Each line is rounded once, to the cent, from whole-number arithmetic.</p>
+    </section>
+    <section>
+      <h2>Numbers that are never reused</h2>
+      <p>Quotes are numbered in order. If you delete a draft, its number is skipped and the list says so.</p>
+    </section>
+  </div>
 
-    <div class="page-links">
-      <a class="button button-primary" href="/apps/paintbid/privacy/">Privacy and data</a>
-      <a class="text-link" href="/apps/paintbid/support/">Get help</a>
-    </div>
-  </article>
-</SiteLayout>
+  <section class="prose-block" slot="details">
+    <h2>Free</h2>
+    <p>
+      PaintBid is free, with no purchases, no account and no advertising. Share a quote as a PDF, text a short summary,
+      export a CSV, or back up and restore your records.
+    </p>
+    <h2>What it does not do</h2>
+    <p>
+      PaintBid does arithmetic on the measurements and prices you enter. It has no built-in rates, coverage figures or
+      labor tables. An acceptance record notes who agreed, when and how; it is not an electronic signature and has no
+      legal effect of its own. It does not give legal, tax or accounting advice, and it does not sync between devices.
+    </p>
+  </section>
+</ProductPage>

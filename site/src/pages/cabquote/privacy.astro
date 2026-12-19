@@ -1,4 +1,5 @@
 ---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { supportEmail } from '../../data/site';
 
@@ -7,7 +8,7 @@ export const prerender = true;
 
 <SiteLayout
   title="CabQuote privacy"
-  description="How CabQuote stores customer, quote, invoice and payment records."
+  description="How CabQuote stores customer, quote, invoice and payment records. Read what is stored, where it stays and how to delete it."
   path="/cabquote/privacy/"
 >
   <article class="page-width document-page">
@@ -29,7 +30,7 @@ export const prerender = true;
         addresses that you enter; your price book; quotes with their lines, job addresses, notes, acceptance records (name,
         date, method, note) and void reasons; invoices; deposits and payments you record with their amounts, dates, methods
         and notes; and a visit timer start time while a timer is running. These are kept in a local database on your device.
-        CabQuote makes no network requests and has no account, cloud sync, advertising, analytics or tracking, and Tini Apps
+        CabQuote has no account, cloud sync, advertising or tracking, and Tini Apps
         does not receive your records.
       </p>
 
@@ -46,6 +47,8 @@ export const prerender = true;
 
       <h2>Children</h2>
       <p>CabQuote is not directed to children and does not knowingly collect information from them.</p>
+
+      <UsageStatistics appName="CabQuote" />
 
       <h2>Contact</h2>
       {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}

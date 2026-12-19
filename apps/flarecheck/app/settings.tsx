@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Alert, Linking, StyleSheet, Switch, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import Constants from 'expo-constants';
+import { TelemetryConsentToggle } from '@foundry/telemetry';
 import { deleteAllRecords } from '../src/data/repository';
 import { pickBackup, restoreBackup, shareBackup, shareInspectionsCSV } from '../src/services/files';
 import { disableReminders, enableReminders, remindersEnabled } from '../src/services/reminders';
@@ -100,7 +101,7 @@ export default function Settings() {
       <Body muted>Local notifications on this phone, based on each site's interval. The permission is asked for only when you turn this on.</Body>
 
       <SectionLabel>Your records</SectionLabel>
-      <Body muted>Everything stays on this device. Nothing is uploaded unless you choose where to send a file.</Body>
+      <Body muted>Your records stay on this device. They are not uploaded unless you choose where to send a file.</Body>
       <Button kind="quiet" label="Export inspections (CSV)" disabled={busy}
         onPress={() => void run(async () => `Exported ${plural(await shareInspectionsCSV(), 'finished inspection', 'finished inspections')}.`)} />
       <Button kind="quiet" label="Save a backup" disabled={busy} onPress={() => void run(async () => { await shareBackup(); return null; })} />
@@ -111,6 +112,7 @@ export default function Settings() {
       <Body muted>
         FlareCheck is a personal record keeper for inspection walks. Every finding is what you enter, and the app only stores it and counts it. It does not judge whether a building meets any code or standard, and it is not a certification or a legal record. Your checklists and intervals are your own.
       </Body>
+      <TelemetryConsentToggle p={{ ink: p.ink, muted: p.muted, accent: p.accent, border: p.rule, surface: p.panel }} />
       <Button kind="quiet" label="Privacy" onPress={() => void Linking.openURL(LINKS.privacy)} />
       <Button kind="quiet" label="Support" onPress={() => void Linking.openURL(LINKS.support)} />
       <Text style={[styles.version, { color: p.muted }]}>Version {Constants.expoConfig?.version ?? '-'}</Text>

@@ -13,7 +13,7 @@ npm run idea:start -- hen-tally
 
 ## Current scope
 
-Record daily egg counts and optional expense notes. Shared offline Idea Lab renderer: typed inputs, local CRUD, ledger workflow, CSV and confirmation-gated JSON export/restore. Private, local records. No account, billing, backend, telemetry or scheduled notifications.
+Record daily egg counts and optional expense notes. Shared offline Idea Lab renderer: typed inputs, local CRUD, ledger workflow, CSV and confirmation-gated JSON export/restore. Private, local records. No account, billing or scheduled notifications. Anonymous usage statistics (app opens, session length, feature counts) go to our own server, are not linked to you and are on until you turn them off in "Your data".
 
 Fields: Flock name; Collection date; Eggs collected; Feed / supplies cost (optional); Flock notes.
 

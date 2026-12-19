@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { ScrollView, StyleSheet, Text, Pressable, View, useColorScheme } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { TelemetryConsentToggle } from '@foundry/telemetry';
 import { brandThemes, getPalette, type ColorMode } from '@foundry/design-system';
 
 export default function GalleryScreen() {
@@ -38,6 +39,9 @@ export default function GalleryScreen() {
             </Pressable>
           );
         })}
+        <TelemetryConsentToggle
+          p={{ ink: '#17212B', muted: '#4C5A66', accent: '#235ECA', border: '#D5DBE1', surface: '#FFFFFF' }}
+        />
         <Text style={styles.footer}>Design decisions require user testing, legal brand clearance and device QA before release.</Text>
       </ScrollView>
     </SafeAreaView>

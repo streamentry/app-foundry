@@ -63,6 +63,7 @@ Record only what was actually run. Screenshots go in `qa/`. All steps on iOS and
 - [ ] Text summary opens Messages with the summary, addressed to the saved phone number.
 - [ ] Export CSV: a customer named `=1+1` opens as text; no cell starts with a minus.
 - [ ] Backup, delete all (asks twice), restore: quotes, statuses, acceptance records, deleted-draft numbers and the counter return. A malformed or edited file is rejected with no change.
+- [ ] Settings shows "Share anonymous usage statistics" (only in a build with telemetry configuration). It is on by default; turning it off sends nothing and the choice survives a restart.
 - [ ] Unreadable database (simulate in a debug build): Try again, Save backup and Reset data (two confirmations) are offered.
 
 ### Accessibility and layout

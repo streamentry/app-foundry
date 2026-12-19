@@ -22,7 +22,7 @@ months of store analytics.
   statement (billed, plan allowed, plan paid, your share), a payment record, the appeal outcome, the appeal-by date, the
   checklist and a dated history of notes.
 - Care expenses (date, category, amount, first name of who paid, note) and tasks (title, due date, repeat).
-- Currency code. Nothing is sent anywhere. Backups and exports are plain files the user creates and shares.
+- Currency code. The records are not uploaded. Anonymous usage statistics (Settings switch, on by default) are the only data sent. Backups and exports are plain files the user creates and shares.
 
 ## What is in it
 

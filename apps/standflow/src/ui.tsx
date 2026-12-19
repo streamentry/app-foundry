@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { AppState, Platform, View, Text, Pressable, ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { read, write, allow, exportData, environment, alertAt } from './device';
+import { TelemetryConsentToggle, useTelemetryConsent } from '@foundry/telemetry';
 import { theme as c } from './theme';
 export const name = 'StandFlow';
 export const serif = Platform.OS === 'android' ? 'serif' : 'Georgia';
@@ -154,7 +155,9 @@ export function AlertControl({ on, change }: { on: boolean; change: (b: boolean)
               change(true);
               return;
             }
-          } catch {}
+          } catch {
+            // Fall through to the error message below.
+          }
           setError('Notifications are unavailable. Check system settings.');
         }}
       />
@@ -193,11 +196,16 @@ export function Daily({
 export function Archive({ data, reset }: { data: object; reset: () => void }) {
   const [confirm, set] = useState(false),
     [err, fail] = useState(false);
+  const { available } = useTelemetryConsent();
   return (
     <View style={{ gap: 8 }}>
       <Text style={styles.small}>
         History stays on this device. Export includes your settings and local records.
+        {available ? ' Anonymous usage statistics are on until you turn them off below.' : ''}
       </Text>
+      <TelemetryConsentToggle
+        p={{ ink: c.ink, muted: c.muted, accent: c.accent, border: c.edge, surface: c.card }}
+      />
       <Button
         label="Export JSON"
         act={() => void exportData(JSON.stringify(data, null, 2)).catch(() => fail(true))}
@@ -281,7 +289,13 @@ export function Page({
               {error}
             </Text>
           )}
-          {remind && <Button label="Break reminder · Dismiss" act={() => prompt(false)} />}
+          {remind && (
+            <Button
+              label="Dismiss reminder"
+              hint="Dismiss reminder for your break"
+              act={() => prompt(false)}
+            />
+          )}
           {open ? settings : children}
         </ScrollView>
       </SafeAreaView>

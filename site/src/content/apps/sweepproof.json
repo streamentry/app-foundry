@@ -1,0 +1,63 @@
+{
+  "id": "sweepproof",
+  "primaryQuery": "cleaning visit log app",
+  "h1": "SweepProof: a cleaning visit log app with monthly reports",
+  "answer": "SweepProof is a free cleaning visit log app for small commercial cleaning businesses on iPhone and iPad. Each site has a checklist and expected days, and Today shows which sites are expected, in progress, done or missed. You log visits with a timer and share a monthly PDF report. There is no account.",
+  "facts": {
+    "price": "Free. No account or in-app purchases",
+    "highlight": "Today view that shows expected, done and missed sites",
+    "export": "Monthly PDF report for each site"
+  },
+  "bestFor": [
+    "Owners of small commercial cleaning businesses who clean offices, clinics or shops",
+    "Cleaners who need to show a property manager what was done each month",
+    "Crews who want each visit timed and each task marked Done, Skipped or Issue",
+    "Anyone who wants missed days shown, not hidden"
+  ],
+  "notFor": [
+    "Anyone who needs proof that cleaning took place. SweepProof does not verify visits or track location.",
+    "Anyone who needs photos, GPS check-ins or NFC tags. They are not in this version.",
+    "Anyone who needs health, safety or compliance advice or a compliance certificate."
+  ],
+  "steps": [
+    {
+      "title": "Set up sites",
+      "text": "Add each site with the days it should be cleaned and its own checklist of areas and tasks."
+    },
+    {
+      "title": "Log the visit",
+      "text": "Start a visit in two taps and let the timer run. Mark each task Done, Skipped with a reason, or Issue with a note, then finish."
+    },
+    {
+      "title": "Share the report",
+      "text": "Open the site's monthly PDF with counts, a visit table and the issues list. Share it, or send a text or email summary."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is SweepProof free?",
+      "a": "Yes. SweepProof is free, with no account and no in-app purchases."
+    },
+    {
+      "q": "Does SweepProof work offline?",
+      "a": "Yes. SweepProof works offline, so you can log visits in a basement or any site with no internet or signal."
+    },
+    {
+      "q": "Does SweepProof prove the cleaning happened?",
+      "a": "No. It records what you enter and the times your phone records. It does not verify that cleaning took place, track location or give compliance advice."
+    },
+    {
+      "q": "Can I fix a visit after I finish it?",
+      "a": "Closed visits are not edited. You add a dated addendum for the correction. A visit can also be voided with a reason."
+    },
+    {
+      "q": "Where is my data stored?",
+      "a": "Your sites, visits and reports stay on your device. There is no account. You can export CSV, make a backup file and restore it later. Anonymous usage statistics are on until you turn them off in Settings."
+    },
+    {
+      "q": "Is SweepProof available to download?",
+      "a": "SweepProof is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
+    }
+  ],
+  "related": ["drytrace", "flarecheck", "coldhold"]
+}

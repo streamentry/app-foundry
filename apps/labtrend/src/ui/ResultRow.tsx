@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@foundry/icons';
-import { BAND_LABELS, type DecimalSep, type ResultView, type Test } from '../domain/index.ts';
+import { type DecimalSep, type ResultView, type Test } from '../domain/index.ts';
+import { t } from '../i18n';
 import { dateText, valueText } from './format';
 import { BandChip } from './status';
 import { BAND_ICON, bandColor, space, tabular, useLabTheme } from './theme';
@@ -14,8 +15,8 @@ export function ResultRow({ test, view, sep, onPress }: { test: Test; view: Resu
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${test.name}, ${value}${unit}, ${dateText(view.result.date)}, ${BAND_LABELS[view.band]}`}
-      accessibilityHint="Opens the result to edit"
+      accessibilityLabel={t.resultRowSpoken(test.name, `${value}${unit}`, dateText(view.result.date), t.bandLabels[view.band])}
+      accessibilityHint={t.opensResultHint}
       onPress={onPress}
       style={({ pressed }) => [styles.row, { borderBottomColor: p.rule, backgroundColor: pressed ? p.well : 'transparent' }]}
     >

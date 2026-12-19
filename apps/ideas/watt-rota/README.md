@@ -13,7 +13,7 @@ npm run idea:start -- watt-rota
 
 ## Current scope
 
-Record meter readings and service dates. Shared offline Idea Lab renderer: typed inputs, local CRUD, timeline workflow, CSV and confirmation-gated JSON export/restore. Private, local records. No account, billing, backend, telemetry or scheduled notifications.
+Record meter readings and service dates. Shared offline Idea Lab renderer: typed inputs, local CRUD, timeline workflow, CSV and confirmation-gated JSON export/restore. Private, local records. No account, billing or scheduled notifications. Anonymous usage statistics (app opens, session length, feature counts) go to our own server, are not linked to you and are on until you turn them off in "Your data".
 
 Fields: Generator or service job; Next due date; Service type; Recorded run hours; Make / model; Last service; Manual / technician notes.
 

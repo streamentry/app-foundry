@@ -67,7 +67,7 @@ const s: Strings = {
   resetBody: "S'esborren els recomptes de resolts i els millors temps. El sudoku actual es conserva.",
   cancel: 'Cancel·la',
   reset: 'Reinicia',
-  footer: 'Sense anuncis ni compte. Tot es queda en aquest dispositiu.',
+  footer: 'Sense anuncis ni compte. Les teves partides es queden en aquest dispositiu.',
 };
 
 export default s;

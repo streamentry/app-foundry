@@ -12,7 +12,7 @@
 // of an App Store Connect API key with the App Manager role). See docs/PUBLISH-IOS.md.
 // With --submit it first fills in what a new app lacks and eas metadata:push cannot send, each only when unset:
 // content rights (no third-party content), a free price, availability (every territory except China) and the age
-// rating (all NONE/false, 4+). App Privacy (data usages) has no public API and must be published in App Store Connect.
+// rating (all NONE/false, 4+). App Privacy (data usages) has no public API and must be published in App Store Connect with the usage statistics label from docs/TELEMETRY.md (Data Not Linked to You: Usage Data, Identifiers), not "Data Not Collected".
 // Adapted from game-foundry tools/store_catalog/asc_submit.py. No dependencies: the ES256 JWT uses node:crypto.
 import { createPrivateKey, sign } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';

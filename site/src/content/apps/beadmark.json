@@ -1,0 +1,63 @@
+{
+  "id": "beadmark",
+  "primaryQuery": "weld inspection log",
+  "h1": "BeadMark: weld inspection log with welder continuity tracking",
+  "answer": "BeadMark is a free weld inspection log for iPhone and iPad, made for weld inspectors and QC leads. Each inspection is a ticket stamped ACCEPT or REJECT, and each welder's process continuity is worked out from those tickets. It works with no account, and records stay on your device.",
+  "facts": {
+    "price": "Free. No ads or in-app purchases",
+    "highlight": "Welder continuity worked out from your own inspection tickets",
+    "export": "CSV export and JSON backup",
+    "reminders": "Optional local reminders before a continuity window ends"
+  },
+  "bestFor": [
+    "Weld inspectors who log visual inspections joint by joint",
+    "Fabrication shop QC leads who need to see which welders are close to a lapse",
+    "Teams that want a permanent record where mistakes are fixed by logging a correction",
+    "Inspectors who want reject rate per project and a CSV they can share"
+  ],
+  "notFor": [
+    "Deciding whether a weld or welder is acceptable or qualified. BeadMark applies no code or standard.",
+    "A certification record. It is a personal record keeper that does date arithmetic on what you enter."
+  ],
+  "steps": [
+    {
+      "title": "Add welders",
+      "text": "Add each welder with a stamp ID and name, then add the processes they are qualified for."
+    },
+    {
+      "title": "Log and stamp",
+      "text": "Enter project, joint ID, welder, process, position and WPS reference, then tap ACCEPT or REJECT. On REJECT, pick a defect type."
+    },
+    {
+      "title": "Check continuity",
+      "text": "The board lists welders closest to a lapse first, with days left per process, based on the window you set."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is BeadMark free?",
+      "a": "Yes. BeadMark is free to download and use. It has no ads, no in-app purchases and no account."
+    },
+    {
+      "q": "Does BeadMark work offline?",
+      "a": "Yes. It works offline, so you can log inspections and check continuity with no internet or signal on site."
+    },
+    {
+      "q": "Where is my data stored?",
+      "a": "On your device, in a local database. There is no cloud sync and no tracking. CSV and backup files are created only when you ask. Anonymous usage statistics are on until you turn them off in Settings."
+    },
+    {
+      "q": "Does BeadMark decide if a welder is qualified?",
+      "a": "No. It adds days to the last use of a process, using a window you set. The 180-day starting value is an editable placeholder. Follow your own procedure and inspection authority."
+    },
+    {
+      "q": "Can I edit or delete a logged ticket?",
+      "a": "No. Tickets are permanent. To fix a mistake, log a correction that references the original. The original stays on file and stops counting toward continuity."
+    },
+    {
+      "q": "Is BeadMark on Android?",
+      "a": "BeadMark is on the App Store for iPhone and iPad now. An Android version for Google Play is planned but not yet available."
+    }
+  ],
+  "related": ["flarecheck", "liftsheet", "drytrace"]
+}

@@ -52,13 +52,16 @@ Competitor screenshots: TODO (human).
 
 Free offline app; no account or demo login needed. To try it: tap Start, then Add bill and type a provider and
 amounts. Tap Add statement and type the four numbers; the difference appears in words. Plan to pay then Record payment,
-or Ask why then Start appeal for the checklist. Care expenses and Tasks are the icons at the top of Home. No network
-requests, no notifications, no purchases.
+or Ask why then Start appeal for the checklist. Care expenses and Tasks are the icons at the top of Home. No
+notifications, no purchases. Anonymous usage statistics are on by default and Settings turns them off.
 
 ## Privacy label draft (to verify with a human)
 
-Data not collected. No tracking. First names, bills, statements, expenses and tasks are stored only on the device. The
-share sheet is user-initiated. This is health-related paperwork: a human must review the label and every statement here.
+Data Not Linked to You: Usage Data (Product Interaction) and Identifiers (Device ID), purpose Analytics. Data Used to
+Track You: none. First names, bills, statements, expenses and tasks are stored only on the device. The app sends
+anonymous usage statistics (app opens, session length, feature counts) to our own server, not linked to the user and
+not used for tracking; Settings turns it off. Google Play Data safety: App activity (App interactions) and Device or
+other IDs, collected, not shared, encrypted in transit, purpose Analytics. The share sheet is user-initiated. This is health-related paperwork: a human must review the label and every statement here.
 
 ## Screenshots
 

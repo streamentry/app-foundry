@@ -74,7 +74,7 @@ const s: Strings = {
   resetBody: 'Les grilles résolues et les meilleurs temps seront supprimés. La grille en cours est conservée.',
   cancel: 'Annuler',
   reset: 'Réinitialiser',
-  footer: 'Sans publicité, sans compte. Tout reste sur cet appareil.',
+  footer: 'Sans publicité, sans compte. Tes parties restent sur cet appareil.',
 };
 
 export default s;

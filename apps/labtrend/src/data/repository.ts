@@ -1,5 +1,5 @@
 import {
-  addDoseStep, assertIntegrity, DEFAULT_SETTINGS, makeMedication, makePerson, makeResult, makeSettings, makeTest, resumeMedication, stopMedication,
+  addDoseStep, assertIntegrity, DEFAULT_SETTINGS, fail, makeMedication, makePerson, makeResult, makeSettings, makeTest, resumeMedication, stopMedication,
   type Backup, type BackupData, type DoseStep, type Medication, type Person, type Result, type Settings, type Test,
 } from '../domain/index.ts';
 import { forgetDB, getDB, type Txn } from './db';
@@ -79,7 +79,7 @@ export async function deletePerson(id: string): Promise<void> {
   const db = await getDB();
   await db.withExclusiveTransactionAsync(async (txn) => {
     const count = await txn.getFirstAsync<{ n: number }>('SELECT COUNT(*) AS n FROM persons');
-    if ((count?.n ?? 0) <= 1) throw new RangeError('At least one person has to stay. Delete all data instead.');
+    if ((count?.n ?? 0) <= 1) fail('lastPersonStays');
     for (const t of await txn.getAllAsync<{ id: string }>('SELECT id FROM tests WHERE person_id = ?', [id])) await removeTestRows(txn, t.id);
     for (const m of await txn.getAllAsync<{ id: string }>('SELECT id FROM medications WHERE person_id = ?', [id])) await removeMedicationRows(txn, m.id);
     await txn.runAsync('DELETE FROM persons WHERE id = ?', [id]);
@@ -96,16 +96,16 @@ export async function saveTest(test: Test, relabelResults: boolean): Promise<Tes
   const db = await getDB();
   await db.withExclusiveTransactionAsync(async (txn) => {
     const person = await txn.getFirstAsync<{ id: string }>('SELECT id FROM persons WHERE id = ?', [t.personId]);
-    if (!person) throw new RangeError('That person is no longer in your records');
+    if (!person) fail('personGone');
     const stored = await txn.getFirstAsync<TestRow>('SELECT id, person_id, name, unit, low, high, decimals FROM tests WHERE id = ?', [t.id]);
     if (!stored) {
       await insertTest(txn, t, await nextPosition(txn, 'tests'));
       return;
     }
-    if (stored.person_id !== t.personId) throw new RangeError('A test cannot move to another person');
+    if (stored.person_id !== t.personId) fail('testCannotMove');
     if (stored.decimals !== t.decimals) {
       const held = await txn.getFirstAsync<{ n: number }>('SELECT COUNT(*) AS n FROM results WHERE test_id = ?', [t.id]);
-      if ((held?.n ?? 0) > 0) throw new RangeError('Decimals cannot change once a test has results. Add a new test instead.');
+      if ((held?.n ?? 0) > 0) fail('decimalsLocked');
     }
     if (relabelResults && stored.unit !== t.unit) await txn.runAsync('UPDATE results SET unit = ? WHERE test_id = ? AND unit = ?', [t.unit, t.id, stored.unit]);
     await txn.runAsync('UPDATE tests SET name=?, unit=?, low=?, high=?, decimals=? WHERE id=?', [t.name, t.unit, t.low, t.high, t.decimals, t.id]);
@@ -125,9 +125,9 @@ export async function saveResult(result: Result): Promise<Result> {
   const db = await getDB();
   await db.withExclusiveTransactionAsync(async (txn) => {
     const test = await txn.getFirstAsync<{ id: string }>('SELECT id FROM tests WHERE id = ?', [r.testId]);
-    if (!test) throw new RangeError('That test is no longer in your records');
+    if (!test) fail('testGone');
     const stored = await txn.getFirstAsync<{ test_id: string }>('SELECT test_id FROM results WHERE id = ?', [r.id]);
-    if (stored && stored.test_id !== r.testId) throw new RangeError('A result cannot move to another test');
+    if (stored && stored.test_id !== r.testId) fail('resultCannotMove');
     if (stored) {
       await txn.runAsync('UPDATE results SET date=?, mantissa=?, unit=?, lab=?, note=? WHERE id=?', [r.date, r.mantissa, r.unit, r.lab, r.note, r.id]);
       return;
@@ -144,7 +144,7 @@ export async function deleteResult(id: string): Promise<void> {
 
 async function readMedication(txn: Txn, id: string): Promise<Medication> {
   const row = await txn.getFirstAsync<MedRow>('SELECT id, person_id, name, dose_unit, schedule, end_date FROM medications WHERE id = ?', [id]);
-  if (!row) throw new RangeError('That medication is no longer in your records');
+  if (!row) fail('medicationGone');
   const doses = await txn.getAllAsync<DoseRow>('SELECT id, medication_id, date, mantissa, decimals FROM med_doses WHERE medication_id = ? ORDER BY date', [id]);
   return toMedication(row, doses);
 }
@@ -161,13 +161,13 @@ export async function saveMedication(medication: Medication): Promise<Medication
   const db = await getDB();
   await db.withExclusiveTransactionAsync(async (txn) => {
     const person = await txn.getFirstAsync<{ id: string }>('SELECT id FROM persons WHERE id = ?', [m.personId]);
-    if (!person) throw new RangeError('That person is no longer in your records');
+    if (!person) fail('personGone');
     const stored = await txn.getFirstAsync<{ person_id: string }>('SELECT person_id FROM medications WHERE id = ?', [m.id]);
     if (!stored) {
       await insertMedication(txn, m, await nextPosition(txn, 'medications'));
       return;
     }
-    if (stored.person_id !== m.personId) throw new RangeError('A medication cannot move to another person');
+    if (stored.person_id !== m.personId) fail('medicationCannotMove');
     await writeMedication(txn, m);
   });
   return m;

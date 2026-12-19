@@ -80,7 +80,7 @@ const s: Strings = {
   resetBody: 'Počty vyřešených hádanek a rekordy budou smazány. Aktuální hádanka zůstane.',
   cancel: 'Zrušit',
   reset: 'Resetovat',
-  footer: 'Bez reklam a bez účtu. Vše zůstává v tomto zařízení.',
+  footer: 'Bez reklam a bez účtu. Vaše hry zůstávají v tomto zařízení.',
 };
 
 export default s;

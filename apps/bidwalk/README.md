@@ -23,7 +23,7 @@ orders after acceptance are out of scope here (they belong to ChangeSlip, which 
 - **Free first.** No billing library, no gate, no paywall, no subscription copy (`AGENTS.md`, free-first policy). The
   trades report's target price of $69/month is an **unvalidated hypothesis** for a human to test after a few months of
   store analytics. It appears nowhere in the app or the store listing.
-- Offline. No account, no network requests, no analytics, no notifications (so no permission prompts). `expo-print`
+- Offline. No account, no notifications (so no permission prompts), no third-party analytics. Anonymous usage statistics go to our own server through `@foundry/telemetry` and can be turned off in Settings. `expo-print`
   makes the PDFs.
 
 ## Rules the code enforces (`src/domain/`)

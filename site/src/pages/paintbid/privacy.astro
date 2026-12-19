@@ -1,4 +1,5 @@
 ---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { supportEmail } from '../../data/site';
 
@@ -7,7 +8,7 @@ export const prerender = true;
 
 <SiteLayout
   title="PaintBid privacy"
-  description="How PaintBid stores quote, customer and room records."
+  description="How PaintBid stores quote, customer and room records. Read what is stored, where it stays and how to delete it."
   path="/paintbid/privacy/"
 >
   <article class="page-width document-page">
@@ -30,7 +31,7 @@ export const prerender = true;
         rates and paint details; acceptance, decline and void records (name, date, method and note); the numbers of
         deleted drafts so they are never reused; and the business name, phone, address, terms line and quote prefix you
         choose to put on quotes. These are kept in a local database on your device. PaintBid has no account, cloud sync,
-        advertising, analytics or tracking, makes no network requests, and Tini Apps does not receive your records.
+        advertising or tracking, and Tini Apps does not receive your records.
       </p>
 
       <h2>Purchases</h2>
@@ -51,6 +52,8 @@ export const prerender = true;
 
       <h2>Children</h2>
       <p>PaintBid is not directed to children and does not knowingly collect information from them.</p>
+
+      <UsageStatistics appName="PaintBid" />
 
       <h2>Contact</h2>
       {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
