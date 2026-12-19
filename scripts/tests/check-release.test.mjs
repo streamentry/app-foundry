@@ -43,6 +43,7 @@ function candidate() {
   for (const check of Object.values(evidence.checks)) {
     Object.assign(check, { passed: true, evidence: 'observed-result' });
   }
+  Object.assign(evidence.telemetry, { passed: true, evidence: 'telemetry-report' });
   for (const platform of ['ios', 'android']) {
     const record = evidence.platforms[platform];
     Object.assign(record, { appId: 'example.app', build: '2', artifact: `signed-${platform}` });
@@ -85,6 +86,14 @@ test('accepts a single platform when the app explicitly supports only that platf
   input.expo.platforms = ['ios'];
   delete input.evidence.platforms.android;
   assert.deepEqual(releaseFailures(input), []);
+});
+
+test('blocks a release without passing telemetry configuration and disclosure evidence', () => {
+  const input = candidate();
+  input.evidence.telemetry.passed = false;
+  assert.match(releaseFailures(input).join('\n'), /telemetry needs a passing result/);
+  delete input.evidence.telemetry;
+  assert.match(releaseFailures(input).join('\n'), /telemetry needs a passing result/);
 });
 
 test('blocks open defects including copy and appearance defects', () => {

@@ -14,7 +14,7 @@
 
 **One core activation event:**
 
-**Privacy and app review risks:**
+**Privacy and app review risks:** (Every app includes `@foundry/telemetry`; say which data the app stores beyond the anonymous usage statistics and whether the privacy label in `docs/TELEMETRY.md` still fits.)
 
 **Cheapest falsification test (within 7 days):**
 

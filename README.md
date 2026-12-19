@@ -51,6 +51,7 @@ Every app owns a `DESIGN.md` with a distinct, durable design, a measurable usabi
 - packages/design-system: unique semantic identities and contrast tests.
 - packages/mobile-kit: date utilities, serial local SQLite KV persistence, accessible input primitives.
 - packages/core: earlier domain-independent primitives.
+- packages/telemetry (`@foundry/telemetry`): anonymous usage statistics (app opens, session length, feature counts) sent to our own server, on by default with a Settings switch, never any user content. Every app includes it; see [docs/TELEMETRY.md](docs/TELEMETRY.md).
 
 Each app owns its user workflows and design composition, not just a color skin.
 

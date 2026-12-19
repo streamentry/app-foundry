@@ -34,6 +34,8 @@ Save this document as `DESIGN.md` at the app root. Mark design assumptions and s
 
 **Three design anti-patterns / explicit do-not-copy list:**
 
+**Usage statistics and privacy disclosure:** Where `<TelemetryProvider>` wraps the root, where the "Share anonymous usage statistics" switch sits in Settings (on by default, see `docs/TELEMETRY.md`), which coarse feature events the app registers (constant names only, never user content), and the privacy text: the canonical wording in the privacy page, store listing, review notes and in-app "Your data" text.
+
 **Date, owner and design-review evidence:**
 
 ## Performance budgets

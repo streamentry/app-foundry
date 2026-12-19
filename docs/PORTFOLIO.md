@@ -17,7 +17,7 @@ Ten distinct mobile utilities (including the original Shift Calendar). All are p
 
 ## Common limitations
 
-- No cloud backup, account system, telemetry or public store builds.
+- No cloud backup, account system or public store builds. Records stay on the device; the only data that leaves it is anonymous usage statistics ([TELEMETRY.md](TELEMETRY.md)), which the person can turn off in Settings.
 - Device builds and usability testing are required before claims of production readiness.
 - Health, baby, pet and elder-care tools are recordkeeping utilities, not clinical decision support.
 - The Countdown app has no operational home-screen widget yet; implement with Expo Widgets and a native development build before marketing widgets.

@@ -48,6 +48,6 @@ All major actions have generous targets (at least 46–53pt); status is communic
 - Archiving blocks new allocations and status changes; reopening preserves history and next number.
 - A failed write is observable and can be retried. Unreadable stored history blocks mutation.
 - CSV prevents spreadsheet formula execution; JSON restore validates everything before confirming replacement.
-- A second device or accounting system is NOT coordinated. No authentication, telemetry or automated data transfer.
+- A second device or accounting system is NOT coordinated. No authentication or automated transfer of invoice data. The only outbound data is the anonymous usage statistics shared by every Foundry app (`docs/TELEMETRY.md`), never invoice content.
 
 **Legal boundary:** E-invoices, credit notes and invoice corrections are jurisdiction-dependent. Folio itself can never certify the validity or uniqueness of an issued invoice. [Research](../../research/INVOICE_NUMBER_PILOT.md) precedes any public product claim.
