@@ -87,11 +87,15 @@ async function openVersion(ascAppId) {
   const vers = (
     await asc('GET', `/v1/apps/${ascAppId}/appStoreVersions?filter[platform]=IOS&limit=10`)
   ).data;
-  const ver = vers.find((v) => v.attributes.appStoreState === 'PREPARE_FOR_SUBMISSION');
-  if (!ver)
-    throw new Error(
-      `no PREPARE_FOR_SUBMISSION version (${vers.map((v) => v.attributes.appStoreState)})`,
-    );
+  // Editable states: a new version, or one pulled from or rejected by App Review.
+  const editable = [
+    'PREPARE_FOR_SUBMISSION',
+    'DEVELOPER_REJECTED',
+    'REJECTED',
+    'METADATA_REJECTED',
+  ];
+  const ver = vers.find((v) => editable.includes(v.attributes.appStoreState));
+  if (!ver) throw new Error(`no editable version (${vers.map((v) => v.attributes.appStoreState)})`);
   return ver;
 }
 
