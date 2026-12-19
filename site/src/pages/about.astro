@@ -1,0 +1,184 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+import { catalog, developer, liveApps } from '../data/catalog';
+import { collections } from '../data/collections';
+import { absolute, basePath, parentName, parentUrl, siteName, supportEmail } from '../data/site';
+import { breadcrumb, ORG_ID } from '../lib/schema';
+
+export const prerender = true;
+
+const dev = developer();
+const live = liveApps();
+const url = absolute('/about/');
+const crumbs = [
+  { name: siteName, url: absolute('/') },
+  { name: 'About', url },
+];
+const boilerplate = `${siteName} is a family of small, single-purpose mobile apps from ${parentName}. Each app does one job, works without an internet connection, needs no account and carries no ads or tracking; what people enter stays on their own device. ${live.length} apps are on the App Store for iPhone and iPad, with more in preparation and Android versions planned.`;
+---
+
+<SiteLayout
+  title="About Tini Apps: who makes them and how they are built"
+  description="Tini Apps are small offline iPhone apps from RunLumi. How we choose what to build, the checks every release must pass, our privacy and pricing rules, and a press kit."
+  path="/about/"
+  pageType="AboutPage"
+  mainEntityId={ORG_ID}
+  schema={[breadcrumb(crumbs)]}
+>
+  <article class="page-width document-page about">
+    <Breadcrumbs crumbs={crumbs} />
+    <p class="eyebrow">About</p>
+    <h1>Small tools, built to be trusted.</h1>
+    <p class="page-intro">
+      Tini Apps is a <a href={parentUrl}>{parentName}</a> project: {catalog.length} small apps, each made for one
+      specific job and one kind of person, from sudoku players to boat owners to fire inspectors.
+    </p>
+
+    <div class="prose-block">
+      <h2>Who makes Tini Apps</h2>
+      <p>
+        Tini Apps are designed and built by {parentName}.{dev && (
+          <Fragment> On the App Store they are sold under the developer name <a href={dev.url} rel="noopener">{dev.seller}</a>, so that is the name you will see on each listing.</Fragment>
+        )}
+      </p>
+
+      <h2>What every app promises</h2>
+      <ul>
+        <li><strong>One job, done well.</strong> Each app opens straight to its main task, with no onboarding carousel or sign-in wall.</li>
+        <li><strong>Works offline.</strong> The main task works, saves and reopens with Wi-Fi and cellular data turned off.</li>
+        <li><strong>No account, ads or tracking.</strong> There is no advertising, analytics or third-party tracking in any app.</li>
+        <li><strong>Your records stay yours.</strong> What you enter is stored on your device. Exports and backups happen only when you ask.</li>
+        <li><strong>Honest limits.</strong> Record keepers and calculators never claim to certify safety, compliance, health or legal status. Each app page says what the app does not do.</li>
+      </ul>
+
+      <h2>How we decide what to build</h2>
+      <p>
+        We start from a recurring job that people already search for, then look hard at the apps and paper methods
+        they use today. A new app has to do that job better, for example faster to use with no signal, with no
+        account to create, or without ads in the way. If it would only be as good as what exists, we do not ship it.
+      </p>
+
+      <h2>What every release has to pass</h2>
+      <p>Before an app or update goes to the store, our release checklist requires, among other checks:</p>
+      <ul>
+        <li>The main task completed with VoiceOver, larger system text, and light and dark appearance.</li>
+        <li>Airplane mode, denied permissions and recovery tested on the signed release build.</li>
+        <li>The exact release build installed and used on physical devices, including the slowest supported ones.</li>
+        <li>Saved data checked through updates, restarts and backup and restore, where the app offers it.</li>
+        <li>A written score above 9 out of 10 in every area, from usability to privacy, verified by a separate reviewer.</li>
+      </ul>
+
+      <h2>Pricing</h2>
+      <p>
+        New Tini Apps are free, with no ads and no in-app purchases. Five earlier record-keeping apps offer an optional
+        Pro subscription for extras such as more records, reminders and export; their free versions remain useful on
+        their own. Prices are always shown in the App Store before you buy.
+      </p>
+
+      <h2>Find an app</h2>
+      <ul class="link-list">
+        {collections.map((c) => <li><a href={`${basePath}/for/${c.slug}/`}>Apps for {c.name.charAt(0).toLowerCase() + c.name.slice(1)}</a></li>)}
+      </ul>
+    </div>
+
+    <section class="press" aria-labelledby="press-title">
+      <h2 id="press-title">Press kit</h2>
+      <p>You are welcome to write about Tini Apps and to use the app icons and social cards on this site to illustrate your article.</p>
+      <h3>Boilerplate</h3>
+      <blockquote>{boilerplate}</blockquote>
+      <h3>Facts</h3>
+      <dl class="press-facts">
+        <div><dt>Maker</dt><dd>{parentName}</dd></div>
+        {dev && <div><dt>App Store developer</dt><dd>{dev.seller}</dd></div>}
+        <div><dt>Apps</dt><dd>{catalog.length} in the family, {live.length} on the App Store</dd></div>
+        <div><dt>Platforms</dt><dd>iPhone and iPad now; Android planned</dd></div>
+        <div><dt>Price</dt><dd>Free to download</dd></div>
+        <div><dt>Data</dt><dd>Stored on the device. No ads, analytics or tracking</dd></div>
+      </dl>
+      <h3>Assets</h3>
+      <p>
+        Each app’s icon is at <code>{absolute('/icons/')}<em>app-id</em>.png</code> (256 × 256) and its social card at{' '}
+        <code>{absolute('/og/')}<em>app-id</em>.png</code> (1200 × 630). A plain-text summary of every app for writers and
+        AI assistants is in <a href={`${basePath}/llms-full.txt`}>llms-full.txt</a>.
+      </p>
+      {supportEmail && <p>Press and partnership questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p>}
+    </section>
+  </article>
+</SiteLayout>
+
+<style>
+  .about {
+    padding-top: 1.25rem;
+  }
+  .about h1 {
+    margin-top: 0.5rem;
+  }
+  .prose-block ul:not(.link-list) {
+    display: grid;
+    gap: 0.6rem;
+    max-width: 68ch;
+    padding-left: 1.2rem;
+    color: #3f4e61;
+    line-height: 1.65;
+  }
+  .prose-block li strong {
+    color: var(--ink);
+  }
+  .press {
+    margin-top: 3.5rem;
+    border-radius: var(--radius);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .press h2 {
+    margin-bottom: 0.5rem;
+  }
+  .press h3 {
+    margin: 1.75rem 0 0.5rem;
+    font-size: 1.02rem;
+  }
+  .press p {
+    max-width: 68ch;
+    color: #3f4e61;
+    line-height: 1.7;
+  }
+  blockquote {
+    margin: 0;
+    border-left: 4px solid var(--accent);
+    padding: 0.75rem 1.1rem;
+    background: var(--soft-blue);
+    color: var(--ink);
+    line-height: 1.7;
+  }
+  .press-facts {
+    margin: 0;
+  }
+  .press-facts div {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: 1rem;
+    padding-block: 0.5rem;
+    border-bottom: 1px solid #e6ebf1;
+    font-size: 0.93rem;
+  }
+  .press-facts dt {
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .press-facts dd {
+    margin: 0;
+    font-weight: 600;
+  }
+  code {
+    font-size: 0.85em;
+    word-break: break-all;
+  }
+  @media (max-width: 520px) {
+    .press-facts div {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
+  }
+</style>

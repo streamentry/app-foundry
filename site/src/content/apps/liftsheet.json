@@ -1,0 +1,62 @@
+{
+  "id": "liftsheet",
+  "primaryQuery": "car inspection estimate app",
+  "h1": "LiftSheet: car inspection estimate app for mechanics",
+  "answer": "LiftSheet is a free car inspection app for mobile mechanics and small shops that turns one pass over a vehicle into a graded inspection and a repair estimate on the same sheet. Grade each system OK, Watch or Fix, price the work, record each customer decision, and share a PDF. It works with no account.",
+  "facts": {
+    "price": "Free. No ads or in-app purchases",
+    "highlight": "Inspection and repair estimate on the same sheet",
+    "export": "PDF inspection report or estimate, and CSV"
+  },
+  "bestFor": [
+    "Mobile mechanics who inspect a car and then quote the repairs",
+    "One-to-three bay shops moving from a paper checklist and a text with a price",
+    "Shops that want each customer decision recorded per line, including declined work",
+    "Anyone who wants line arithmetic shown, in whole cents"
+  ],
+  "notFor": [
+    "A safety or roadworthiness inspection. You grade the car yourself, and LiftSheet grades nothing.",
+    "Looking up labor times, parts or prices. You type every rate. A decision record is not an electronic signature."
+  ],
+  "steps": [
+    {
+      "title": "Grade the systems",
+      "text": "Start an inspection and tap OK, Watch or Fix on each system, in words and symbols."
+    },
+    {
+      "title": "Price the work",
+      "text": "On a Watch or Fix item, add labor by hours and minutes, parts with your markup, fees or sublet work."
+    },
+    {
+      "title": "Record and share",
+      "text": "Record who approved or declined each line, then share a PDF report or estimate, or text the customer the figures."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is LiftSheet free?",
+      "a": "Yes. LiftSheet is free, with no account, no subscriptions and no purchases."
+    },
+    {
+      "q": "Does LiftSheet work offline?",
+      "a": "Yes. It makes no network requests, so you can inspect, price and make PDFs in a driveway or garage with no internet or signal."
+    },
+    {
+      "q": "Where are my inspections stored?",
+      "a": "On your device, in a local database. There is no cloud sync, analytics or tracking. PDFs, CSV files and backups are created only when you ask."
+    },
+    {
+      "q": "Does LiftSheet grade the car for me?",
+      "a": "No. Every system starts as not graded and changes only when you tap OK, Watch or Fix. The grades are your own observations."
+    },
+    {
+      "q": "How does LiftSheet work out totals?",
+      "a": "Labor is minutes times your hourly rate divided by 60. A part is quantity times unit cost plus your markup. Each line is rounded once to the cent. Every line shows its arithmetic."
+    },
+    {
+      "q": "Is LiftSheet available to download?",
+      "a": "LiftSheet is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
+    }
+  ],
+  "related": ["hoistlog", "beadmark", "flarecheck"]
+}

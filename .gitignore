@@ -125,3 +125,6 @@ test-results/
 .DS_Store
 ._*
 Thumbs.db
+
+# Staging folder of site/scripts/fetch-store-facts.mjs
+site/.store-facts-staging/

@@ -1,0 +1,63 @@
+{
+  "id": "acrefolio",
+  "primaryQuery": "septic and well log",
+  "h1": "Acrefolio: a septic and well log for rural home upkeep",
+  "answer": "Acrefolio is an iPhone and iPad app that keeps the service history for the systems behind a rural home: septic tank, private well, propane, generator, sump pump and water softener. It shows what is overdue and what is due soon. It needs no account, and your records stay on your device.",
+  "facts": {
+    "price": "Free, with an optional Pro subscription",
+    "highlight": "Overdue and due-in-30-days view across every system",
+    "export": "CSV export with Pro",
+    "reminders": "Due-date reminders with Pro"
+  },
+  "bestFor": [
+    "Rural homeowners who rely on a septic tank, a private well or propane",
+    "People who forget when the last pump-out or well test happened",
+    "Owners who want one record of every contractor, cost and note",
+    "Sellers who want to hand a buyer or inspector a service history"
+  ],
+  "notFor": [
+    "Anyone who wants water-safety, health or code-compliance advice; Acrefolio is a record keeper only",
+    "Anyone who needs records synced between several devices"
+  ],
+  "steps": [
+    {
+      "title": "Add a system",
+      "text": "Tap Add system, name it, choose a type such as Septic, and set a repeat interval in months or a next date."
+    },
+    {
+      "title": "Log each service",
+      "text": "Open the system and tap Log service. Record the date, contractor, cost and notes for the pump-out, test or repair."
+    },
+    {
+      "title": "Check what is due",
+      "text": "The home screen shows what is overdue and what is due in the next 30 days, so you know what to book next."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is Acrefolio free?",
+      "a": "Acrefolio is free to download. The free version covers one system with unlimited service history. An optional Pro subscription adds more systems, due-date reminders, CSV export and backup and restore."
+    },
+    {
+      "q": "Does Acrefolio work offline?",
+      "a": "Yes. There is no account to sign in to, and your records are kept on your phone, so you can log a service or check due dates with no signal."
+    },
+    {
+      "q": "Where are my records stored?",
+      "a": "Your records stay on your device. Acrefolio has no account, so there is no sign-up and nothing to log in to."
+    },
+    {
+      "q": "Which systems can Acrefolio track?",
+      "a": "Septic tank, private well, propane, generator, sump pump and water softener. For each one you log the date, contractor, cost and notes, and set your own repeat interval or next date."
+    },
+    {
+      "q": "Does Acrefolio tell me if my water is safe?",
+      "a": "No. Acrefolio is a record keeper. It does not give water-safety, health or code-compliance advice. Intervals and dates come from you."
+    },
+    {
+      "q": "Is Acrefolio on Android?",
+      "a": "Acrefolio is on the App Store for iPhone and iPad now. An Android version for Google Play is planned but not yet available."
+    }
+  ],
+  "related": ["hullledger", "rigatlas", "careledger"]
+}

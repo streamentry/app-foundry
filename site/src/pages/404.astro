@@ -1,13 +1,19 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import { basePath } from '../data/site';
+import { collections } from '../data/collections';
 
 export const prerender = true;
 ---
 
-<SiteLayout title="Page not found" description="That page could not be found." path="/404/">
+<SiteLayout title="Page not found" description="That page could not be found." path="/404/" noindex>
   <section class="page-width not-found">
     <p class="eyebrow">404</p>
     <h1>This page is not here.</h1>
-    <a class="text-link" href="/apps/">Return to Tini Apps</a>
+    <p class="page-intro">The app or page may have moved. Start from the full list, or pick who the app is for.</p>
+    <ul class="link-list">
+      <li><a href={`${basePath}/`}>All Tini Apps</a></li>
+      {collections.map((c) => <li><a href={`${basePath}/for/${c.slug}/`}>Apps for {c.name.toLowerCase()}</a></li>)}
+    </ul>
   </section>
 </SiteLayout>

@@ -1,0 +1,62 @@
+{
+  "id": "cabquote",
+  "primaryQuery": "quote and invoice app for contractors",
+  "h1": "CabQuote: a quote and invoice app for contractors in the field",
+  "answer": "CabQuote is an iPhone and iPad quote and invoice app for people who work from a truck, such as plumbers, electricians, HVAC techs and handymen. You quote from your own price book, record a deposit, then make one numbered invoice from the accepted quote. It needs no account.",
+  "facts": {
+    "price": "Free. No ads or in-app purchases",
+    "highlight": "Quote, deposit, then one numbered invoice from the quote",
+    "export": "PDF quotes and CSV export"
+  },
+  "bestFor": [
+    "Plumbers, electricians and HVAC techs who quote on site",
+    "Handymen who want a price book they can add to a quote in one tap",
+    "Owner-operators who want a deposit and a final invoice in one record",
+    "Techs who want a visit timer that turns time into a labor line"
+  ],
+  "notFor": [
+    "Anyone who wants the app to collect or move money; deposits and payments are records you enter",
+    "Anyone who needs legal, tax or accounting advice, default tax rates or electronic signatures"
+  ],
+  "steps": [
+    {
+      "title": "Build the quote",
+      "text": "Tap New quote, enter a customer, then add lines from your price book or free text, each with quantity, unit and price."
+    },
+    {
+      "title": "Send and accept",
+      "text": "Share the quote as a PDF from the share sheet, then record when the customer accepted. Accepted quotes are locked."
+    },
+    {
+      "title": "Deposit and invoice",
+      "text": "Record a deposit, then make one numbered invoice from the accepted quote and record payments against it."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is CabQuote free?",
+      "a": "Yes. CabQuote is planned as a free app with no ads, no in-app purchases and no account."
+    },
+    {
+      "q": "Does CabQuote work offline?",
+      "a": "Yes. There is no account, and your quotes and invoices are kept on your phone, so you can quote in a basement or on a roof with no signal."
+    },
+    {
+      "q": "Where are my quotes stored?",
+      "a": "Your records stay on your device. You can share quotes as PDF, export CSV, and back up and restore your records."
+    },
+    {
+      "q": "Does CabQuote include prices or tax rates?",
+      "a": "No. You build the price book. Any discount or tax rate is one you enter; there are no default rates. CabQuote gives no legal, tax or accounting advice."
+    },
+    {
+      "q": "Does CabQuote take payments?",
+      "a": "No. Deposits and payments are records you enter. The app does not collect or move money. An acceptance record is a note of what the customer said, not an electronic signature."
+    },
+    {
+      "q": "Is CabQuote available to download?",
+      "a": "CabQuote is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
+    }
+  ],
+  "related": ["bidwalk", "paintbid", "changeslip"]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "sololedger",
+  "primaryQuery": "cash book for freelancers",
+  "h1": "SoloLedger: cash book for sole traders and freelancers",
+  "answer": "SoloLedger is a cash book for sole traders and freelancers. It keeps income and expenses on one running tape and shows quarter totals using the tax rates you type yourself. No account; records stay on your device. It is a record keeper and files nothing.",
+  "facts": {
+    "price": "Free. No ads or in-app purchases",
+    "highlight": "One paper tape with a running balance and quarter totals",
+    "export": "PDF quarter summary, CSV export, backup and restore"
+  },
+  "bestFor": [
+    "Tutors, cleaners and market sellers who keep simple books",
+    "Freelancers and small online shops that charge tax at their own rates",
+    "Sole traders who want income, expenses and tax collected by quarter",
+    "People who want closed quarters locked, with corrections kept visible"
+  ],
+  "notFor": [
+    "Anyone who wants tax or accounting advice. Nothing is filed or sent to a tax authority.",
+    "Anyone who wants built-in tax rates. You name each rate and type the percent.",
+    "Anyone who wants bank feeds, receipt scanning or sync"
+  ],
+  "steps": [
+    {
+      "title": "Add an entry",
+      "text": "Use the keypad to type the amount. Choose a category, a tax rate you set (or none) and a date. The net, tax and gross working is shown."
+    },
+    {
+      "title": "Read the quarter",
+      "text": "Income, expenses and tax position for this quarter sit at the top of the tape. Each line has a running balance."
+    },
+    {
+      "title": "Close and share",
+      "text": "Close a quarter to make its lines read-only. Corrections are new adjusting lines. Share a quarter summary PDF or export CSV."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is SoloLedger free?",
+      "a": "SoloLedger is planned as a free app, with no ads, no in-app purchases and no account."
+    },
+    {
+      "q": "Does SoloLedger work offline?",
+      "a": "Records stay on your device and there is no account, sync or bank feed, so adding entries does not depend on an internet connection."
+    },
+    {
+      "q": "Does SoloLedger include tax rates or file my taxes?",
+      "a": "No. No rates come with the app; you name each rate and type the percent, and 0 is always available. It is not tax or accounting advice and nothing is filed or sent to any tax authority."
+    },
+    {
+      "q": "Can I change a line after closing a quarter?",
+      "a": "Closed lines are read-only. You correct them with new adjusting lines that point at the original. Reopening a quarter needs a reason and is recorded. A voided line stays on the tape, struck through."
+    },
+    {
+      "q": "Is SoloLedger on the App Store yet?",
+      "a": "SoloLedger is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
+    }
+  ],
+  "related": ["spendbook", "certoak", "unitminute"]
+}

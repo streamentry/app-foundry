@@ -1,0 +1,60 @@
+{
+  "id": "hoistlog",
+  "primaryQuery": "elevator maintenance log",
+  "h1": "HoistLog: elevator maintenance log and route tracker",
+  "answer": "HoistLog is a free route log for elevator mechanics and small elevator contractors. It shows this month's route by building, each unit's recurring tasks with an honest status in words, and findings that stay open until you close them. It works with no account, and records stay on your device.",
+  "facts": {
+    "price": "Free. No ads or in-app purchases",
+    "highlight": "Route by building, with each unit shown as a stack of task cells",
+    "export": "CSV export and backup",
+    "reminders": "Optional monthly summary on the 1st"
+  },
+  "bestFor": [
+    "Elevator mechanics who run a monthly route across several buildings",
+    "Small elevator contractors who track recurring tasks per unit",
+    "Mechanics who want to log a visit with completed tasks and findings in under a minute",
+    "Anyone who needs findings to stay open until closed with a date and resolution"
+  ],
+  "notFor": [
+    "Inspections, code compliance or safety decisions. HoistLog records what you enter and does date arithmetic.",
+    "Storing door or lockbox codes. Access notes are plain text, so keep codes out of them."
+  ],
+  "steps": [
+    {
+      "title": "Add buildings and units",
+      "text": "Add a building, add its units, then add tasks from your own templates with the interval in months."
+    },
+    {
+      "title": "Log a visit",
+      "text": "Mark tasks done, flag a call-back, add work notes and record any new findings."
+    },
+    {
+      "title": "Work the route",
+      "text": "Buildings sort by most urgent. Tasks show OVERDUE, DUE, OK or NO DATE, and findings stay open until closed."
+    }
+  ],
+  "faq": [
+    { "q": "Is HoistLog free?", "a": "Yes. HoistLog is free, with no account and no purchases." },
+    {
+      "q": "Does HoistLog work offline?",
+      "a": "Yes. It makes no network requests, so you can log visits in a machine room or hoistway with no internet or signal."
+    },
+    {
+      "q": "Where are my records stored?",
+      "a": "On your device, in a local database. There is no cloud sync, analytics or tracking. CSV and backup files are created only when you ask."
+    },
+    {
+      "q": "Where do the task names and intervals come from?",
+      "a": "From you. The six starter templates are generic and editable. Confirm every interval against your jurisdiction and your maintenance control program. HoistLog does not look up requirements."
+    },
+    {
+      "q": "Does HoistLog decide if a unit is safe?",
+      "a": "No. The red-tagged flag only records how you described a finding. HoistLog is not an inspection, code-compliance or safety tool."
+    },
+    {
+      "q": "Is HoistLog available to download?",
+      "a": "HoistLog is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
+    }
+  ],
+  "related": ["liftsheet", "coilnote", "flarecheck"]
+}

@@ -301,7 +301,7 @@
     "title": "DeskBreak: Seated Stretches",
     "tagline": "Desk break reminders, offline",
     "descriptionShort": "A guided seated break in one tap: gentle neck, shoulder, hand, eye, back and ankle moves, with quiet workday reminders you can pause for meetings.",
-    "description": "DeskBreak is a short, guided break you can take without leaving your chair. Tap Start break and follow one gentle movement at a time, with a simple illustration, a plain-language cue and a countdown.\n\n• Breaks of 30 seconds, 1 minute or 3 minutes\n• Six seated guides: neck, shoulders, hands, eyes, back and ankles. Start with one area or let DeskBreak rotate\n• Pause, swap a move or end early at any time. Early exits are never counted against you\n• Quiet reminders on the work days and hours you choose, every 30 to 120 minutes, with an optional lunch mute\n• Meeting coming up? Pause reminders for 30 or 60 minutes, or for the rest of the day, in one tap\n• A small chart of your breaks over the last seven days. No streaks, scores or nagging\n• Optional gentle haptic taps between moves\n• Works offline. No account, ads, tracking or in-app purchases. Your settings and break times stay on your device\n\nUse a stable chair that does not roll. Move within an easy range, breathe normally and skip anything that feels uncomfortable. Stop if you feel pain or dizziness. DeskBreak offers general movement cues and is not medical advice or a treatment. The app screens are in English.",
+    "description": "DeskBreak is a short, guided break you can take without leaving your chair. Tap Start break and follow one gentle movement at a time. An animated figure shows the move, a live cue says when to turn, hold or switch, and a ring counts down.\n\n• Breaks of 30 seconds, 1 minute or 3 minutes\n• Twelve seated moves across six areas: neck, shoulders, hands, eyes, back and ankles. Start with one area or let DeskBreak rotate\n• Pause, swap a move or end early at any time. Pausing keeps your place, and early exits are never counted against you\n• Quiet reminders on the work days and hours you choose, every 30 to 120 minutes, with an optional lunch mute\n• Meeting coming up? Pause reminders for 30 or 60 minutes, or for the rest of the day, in one tap\n• A small chart of your breaks over the last seven days. No streaks, scores or nagging\n• Optional gentle haptic taps at each new move and each switch of side\n• Respects Reduce Motion with still poses\n• Works offline. No account, ads, tracking or in-app purchases. Your settings and break times stay on your device\n\nUse a stable chair that does not roll. Move within an easy range, breathe normally and skip anything that feels uncomfortable. Stop if you feel pain or dizziness. DeskBreak offers general movement cues and is not medical advice or a treatment. The app screens are in English.",
     "keywords": [
       "stretch",
       "desk",
@@ -417,7 +417,7 @@
     "title": "Sudoku Offline: Gridwell",
     "tagline": "Daily puzzle, no ads, no Wi-Fi",
     "descriptionShort": "A calm sudoku that works anywhere: a new daily puzzle, four levels, pencil notes and undo. No ads, no account, no internet needed.",
-    "description": "Gridwell is sudoku the way it should be: a clean grid, a pencil and nothing else.\n\nEvery puzzle is made on your phone and checked to have exactly one solution, so you can solve by logic, never by guessing. A new daily puzzle waits each morning, even in airplane mode.\n\n• Daily puzzle, plus endless Easy, Medium, Hard and Expert puzzles\n• Pencil notes that clear themselves when you place a number\n• Undo, erase, and a count of how many of each number are left\n• Show mistakes as you go, or turn it off for a pure solve\n• Timer that pauses when you leave, and best times per level\n• Your game is saved the moment you make a move\n• Light and dark appearance, large tap targets and VoiceOver labels\n• No ads, no account, no tracking and no internet needed\n\nPick up where you left off on the train, on a plane or in a cabin with no signal. Gridwell is free.",
+    "description": "Gridwell is sudoku the way it should be: a clean grid, a pencil and nothing else.\n\nEvery puzzle is made on your phone and checked to have exactly one solution, so you can solve by logic, never by guessing. A new daily puzzle waits each morning, even in airplane mode.\n\n• Daily puzzle, plus endless Easy, Medium, Hard and Expert puzzles\n• Pencil notes that clear themselves when you place a number\n• Undo, erase, and a count of how many of each number are left\n• Show mistakes as you go, or turn it off for a pure solve\n• Pause that hides the grid, a timer that stops when you leave, and best times per level\n• Your game is saved the moment you make a move\n• In 34 languages, with light and dark appearance, large tap targets and VoiceOver labels\n• No ads, no account, no tracking and no internet needed\n\nPick up where you left off on the train, on a plane or in a cabin with no signal. Gridwell is free.",
     "keywords": [
       "notes",
       "expert",
@@ -816,6 +816,37 @@
     "color": "#F4EEE5"
   },
   {
+    "id": "swapscale",
+    "name": "Swapscale",
+    "title": "Unit Converter: Swapscale",
+    "tagline": "Every unit at once, no ads",
+    "descriptionShort": "Type once, read every unit: length, weight, cooking volumes, temperature, fuel economy and more. Offline, no ads, no account.",
+    "description": "Swapscale is a unit converter that shows the answer the moment you type, and every other unit right under it.\n\nType 1.5 cups and read 354.882 mL, 0.354882 L, 12 fl oz and 24 tbsp without picking anything else. Tap the orange disc to swap direction. Each category remembers the pair you used last.\n\n• 11 categories: length, weight, volume, temperature, area, speed, time, data, pressure, energy and fuel economy\n• US and UK cooking measures: cups, tablespoons, teaspoons, fluid ounces, pints and gallons\n• Fuel economy that converts correctly between L/100 km, km/L and US or UK mpg\n• Exact definitions: an inch is 25.4 mm, a pound is 0.45359237 kg, a US gallon is 3.785411784 L\n• A built-in keypad, so the keyboard never covers the answer\n• Your choice of 4, 6 or 10 significant digits\n• In 34 languages with your own decimal mark, light and dark appearance, large text and VoiceOver labels\n• No ads, no account, no tracking and no internet needed\n\nCurrency is not included, because exchange rates need the internet. Swapscale is free.",
+    "keywords": [
+      "metric",
+      "imperial",
+      "cooking",
+      "cups",
+      "ml",
+      "kg",
+      "lb",
+      "celsius",
+      "fahrenheit",
+      "mpg",
+      "feet",
+      "inches",
+      "offline",
+      "measure",
+      "calculator"
+    ],
+    "category": "Utilities",
+    "descriptor": "Unit Converter",
+    "ascAppId": null,
+    "bundleId": "app.runlumi.tiniapps.swapscale",
+    "live": false,
+    "color": "#EDF0F3"
+  },
+  {
     "id": "sweepproof",
     "name": "SweepProof",
     "title": "SweepProof: Cleaning Log",
@@ -891,39 +922,9 @@
     ],
     "category": "Productivity",
     "descriptor": "Therapy Unit Timer",
-    "ascAppId": null,
+    "ascAppId": "6849240539",
     "bundleId": "app.runlumi.tiniapps.unitminute",
     "live": false,
     "color": "#F4F1F3"
-  },
-  {
-    "id": "swapscale",
-    "name": "Swapscale",
-    "title": "Unit Converter: Swapscale",
-    "tagline": "Every unit at once, no ads",
-    "descriptionShort": "Type once, read every unit: length, weight, cooking volumes, temperature, fuel economy and more. Offline, no ads, no account.",
-    "description": "Swapscale is a unit converter that shows the answer the moment you type, and every other unit right under it.\n\nType 1.5 cups and read 354.882 mL, 0.354882 L, 12 fl oz and 24 tbsp without picking anything else. Tap the orange disc to swap direction. Each category remembers the pair you used last.\n\n• 11 categories: length, weight, volume, temperature, area, speed, time, data, pressure, energy and fuel economy\n• US and UK cooking measures: cups, tablespoons, teaspoons, fluid ounces, pints and gallons\n• Fuel economy that converts correctly between L/100 km, km/L and US or UK mpg\n• Exact definitions: an inch is 25.4 mm, a pound is 0.45359237 kg, a US gallon is 3.785411784 L\n• A built-in keypad, so the keyboard never covers the answer\n• Your choice of 4, 6 or 10 significant digits\n• In 34 languages with your own decimal mark, light and dark appearance, large text and VoiceOver labels\n• No ads, no account, no tracking and no internet needed\n\nCurrency is not included, because exchange rates need the internet. Swapscale is free.",
-    "keywords": [
-      "metric",
-      "imperial",
-      "cooking",
-      "cups",
-      "ml",
-      "kg",
-      "lb",
-      "celsius",
-      "fahrenheit",
-      "mpg",
-      "feet",
-      "inches",
-      "offline",
-      "measure",
-      "calculator"
-    ],
-    "category": "Utilities",
-    "descriptor": "Unit Converter",
-    "bundleId": "app.runlumi.tiniapps.swapscale",
-    "live": false,
-    "color": "#EDF0F3"
   }
 ]

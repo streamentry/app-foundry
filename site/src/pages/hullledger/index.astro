@@ -1,58 +1,45 @@
 ---
-import SiteLayout from '../../layouts/SiteLayout.astro';
+import ProductPage from '../../components/product/ProductPage.astro';
 
 export const prerender = true;
 ---
 
-<SiteLayout
-  title="HullLedger — Boat Maintenance Log"
+<ProductPage
+  id="hullledger"
+  title="HullLedger: Boat Maintenance Log by Engine Hours"
   description="Log boat service by months or engine hours, keep the hour meter, and track equipment expiry dates you enter — offline."
-  path="/hullledger/"
 >
-  <article class="page-width document-page product-page">
-    <p class="eyebrow">Tini Apps product</p>
-    <h1>HullLedger</h1>
-    <p class="page-intro">
-      A maintenance ledger for your boat. Service items counted by months or engine hours,
-      the hour meter, the expiry dates on your flares, extinguisher, beacon battery and
-      documents, and your own launch-prep list — kept on your phone.
-    </p>
+  <Fragment slot="lede">A maintenance ledger for your boat. Service items counted by months or engine hours, the hour meter, the expiry dates on your flares, extinguisher, beacon battery and documents, and your own launch-prep list — kept on your phone.</Fragment>
 
-    <div class="product-facts">
-      <section>
-        <h2>Whichever comes first</h2>
-        <p>Set your own interval for oil, impeller, anodes and the rest — months, engine hours or both. The first limit reached is the one you see.</p>
-      </section>
-      <section>
-        <h2>An honest hour meter</h2>
-        <p>Readings can't go backwards unless you confirm the meter was replaced or reset.</p>
-      </section>
-      <section>
-        <h2>Your dates, counted down</h2>
-        <p>Copy expiry dates from labels and documents. HullLedger shows what has passed and what is coming up, in words.</p>
-      </section>
-    </div>
-
-    <section class="prose-block">
-      <h2>Free and Pro</h2>
-      <p>
-        Free covers one vessel with unlimited service items, logs, meter readings, expiry dates
-        and launch-prep lines. HullLedger Pro adds more vessels, local reminders before service
-        and expiry dates, CSV export, and backup and restore, as a monthly or annual auto-renewing
-        subscription through the App Store or Google Play.
-      </p>
-      <h2>What it does not do</h2>
-      <p>
-        HullLedger is a record keeper. It is not a safety certification, inspection or regulatory
-        compliance tool, and it never says a boat or its equipment is safe, approved or compliant.
-        It does not suggest service intervals or expiry dates, and it does not sync between
-        devices. Follow your engine manual, mechanic, equipment labels and local boating authority.
-      </p>
+  <div class="product-facts">
+    <section>
+      <h2>Whichever comes first</h2>
+      <p>Set your own interval for oil, impeller, anodes and the rest — months, engine hours or both. The first limit reached is the one you see.</p>
     </section>
+    <section>
+      <h2>An honest hour meter</h2>
+      <p>Readings can't go backwards unless you confirm the meter was replaced or reset.</p>
+    </section>
+    <section>
+      <h2>Your dates, counted down</h2>
+      <p>Copy expiry dates from labels and documents. HullLedger shows what has passed and what is coming up, in words.</p>
+    </section>
+  </div>
 
-    <div class="page-links">
-      <a class="button button-primary" href="/apps/hullledger/privacy/">Privacy and data</a>
-      <a class="text-link" href="/apps/hullledger/support/">Get help</a>
-    </div>
-  </article>
-</SiteLayout>
+  <section class="prose-block" slot="details">
+    <h2>Free and Pro</h2>
+    <p>
+      Free covers one vessel with unlimited service items, logs, meter readings, expiry dates
+      and launch-prep lines. HullLedger Pro adds more vessels, local reminders before service
+      and expiry dates, CSV export, and backup and restore, as a monthly or annual auto-renewing
+      subscription through the App Store.
+    </p>
+    <h2>What it does not do</h2>
+    <p>
+      HullLedger is a record keeper. It is not a safety certification, inspection or regulatory
+      compliance tool, and it never says a boat or its equipment is safe, approved or compliant.
+      It does not suggest service intervals or expiry dates, and it does not sync between
+      devices. Follow your engine manual, mechanic, equipment labels and local boating authority.
+    </p>
+  </section>
+</ProductPage>

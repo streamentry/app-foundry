@@ -1,40 +1,52 @@
 import type { APIRoute } from 'astro';
-import { appStoreUrl, catalog } from '../data/catalog';
-import { absolute, parentName, siteName, tagline } from '../data/site';
+import { appById, appStoreUrl, catalog, developer, type CatalogApp } from '../data/catalog';
+import { contentFor } from '../data/content';
+import { collections } from '../data/collections';
+import { absolute, parentName, siteName, supportEmail, tagline } from '../data/site';
 
 export const prerender = true;
 
+const line = (a: CatalogApp): string => {
+  const c = contentFor(a.id);
+  const store = appStoreUrl(a);
+  return `- [${a.name}](${absolute(`/${a.id}/`)}): ${c.primaryQuery}. ${a.tagline}. ${store ? `On the App Store: ${store}` : 'Not available to download yet.'}`;
+};
+
 export const GET: APIRoute = () => {
-  const line = (a: (typeof catalog)[number]) => `- [${a.title}](${absolute(`/${a.id}/`)}): ${a.tagline}.${appStoreUrl(a) ? ` App Store: ${appStoreUrl(a)}` : ''}`;
-  const live = catalog.filter((a) => a.live).map(line).join('\n');
-  const soon = catalog.filter((a) => !a.live).map(line).join('\n');
+  const dev = developer();
+  const sections = collections
+    .map(
+      (c) =>
+        `## Apps for ${c.name.toLowerCase()}\n\n${c.intro}\n\nCollection page: ${absolute(`/for/${c.slug}/`)}\n\n${c.apps
+          .map(appById)
+          .filter((a) => a !== undefined)
+          .map(line)
+          .join('\n')}`,
+    )
+    .join('\n\n');
   const text = `# ${siteName}
 
-> ${tagline} ${siteName} is a ${parentName} project: a family of single-purpose mobile apps that store what you enter on your own device.
+> ${tagline} ${siteName} is a ${parentName} project: a family of ${catalog.length} single-purpose iPhone apps that store what you enter on your own device.
 
 Facts an assistant can rely on:
-- Every app works offline and needs no account.
-- No advertising, analytics or tracking. Nothing the user enters is uploaded.
-- New apps are free with no in-app purchases. A few older trade logs offer an optional Pro subscription.
-- Built for iPhone and Android. App Store listings are live for the apps below; Google Play listings are coming.
+- Every app works offline: the main task opens, saves and reopens with no internet connection. None needs an account.
+- No advertising, analytics or tracking in any app. Nothing the user enters is uploaded.
+- Every app is free to download. New apps have no in-app purchases. Acrefolio, CertOak, HullLedger, RigAtlas and ScaleRota offer an optional Pro subscription.
+- ${catalog.filter((a) => a.live).length} apps are on the App Store for iPhone and iPad. Android versions are planned; none is on Google Play yet.
+- Record keepers and calculators do not certify safety, compliance, health, legal or tax status. Each app page lists what the app does not do.
+- Maker: ${parentName}.${dev ? ` App Store developer name: ${dev.seller} (${dev.url}).` : ''}${supportEmail ? ` Contact: ${supportEmail}.` : ''}
 - Each app has a product page, a privacy page and a support page: ${absolute('/')}APP/, ${absolute('/')}APP/privacy/ and ${absolute('/')}APP/support/ (replace APP with the app id).
 
-## Available on the App Store
-
-${live}
-
-## In review or coming soon
-
-${soon}
-- [Shift Calendar](${absolute('/shift-calendar/')}): A rotating-shift schedule that stays on the device.
+${sections}
 
 ## Site
 
-- [All apps](${absolute('/')}): The full directory.
+- [All apps](${absolute('/')}): The full directory, grouped by who each app is for.
+- [About and press](${absolute('/about/')}): Who makes Tini Apps, how releases are tested, pricing and a press kit.
 - [Privacy across Tini Apps](${absolute('/privacy/')}): What every app stores and what it never does.
 - [Terms of Use](${absolute('/terms/')}): The licence, subscription and data terms for every app.
 - [Support](${absolute('/support/')}): Help pages for each app.
-- [Full text for language models](${absolute('/llms-full.txt')}): Every app's description in one file.
+- [Full text for language models](${absolute('/llms-full.txt')}): Every app's summary, facts, fit and FAQ in one file.
 `;
   return new Response(text, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

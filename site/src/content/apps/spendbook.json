@@ -1,0 +1,62 @@
+{
+  "id": "spendbook",
+  "primaryQuery": "offline expense tracker",
+  "h1": "Spendbook: offline expense tracker with a monthly budget",
+  "answer": "Spendbook is a simple expense tracker for iPhone and iPad that works fully offline. You add an expense in a few taps, see this month's total and a category breakdown, and can set a monthly budget. There are no ads, no account and no bank login.",
+  "facts": {
+    "price": "Free. No ads or in-app purchases",
+    "highlight": "Month total, category split and budget status at a glance",
+    "export": "CSV export"
+  },
+  "bestFor": [
+    "People who want to see where the month's money went",
+    "Anyone who does not want to link a bank account to a budgeting app",
+    "Cash spenders who log a purchase at the till in a few taps",
+    "Households that keep a simple monthly budget"
+  ],
+  "notFor": [
+    "People who want automatic bank import or syncing between devices",
+    "Anyone looking for financial advice; Spendbook is a record-keeping tool"
+  ],
+  "steps": [
+    {
+      "title": "Add an expense",
+      "text": "Tap Add expense, type the amount, pick a category and save. Date and a note are optional; recent expenses can be repeated in one tap."
+    },
+    {
+      "title": "Read the month",
+      "text": "The home screen shows what you spent this month, how it splits by category, and how the month compares with last month."
+    },
+    {
+      "title": "Set a budget",
+      "text": "Add an optional monthly budget and see a clear status: left, close or over. Export a CSV any time."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is Spendbook free?",
+      "a": "Yes. Spendbook is free, with no ads, no account, no bank login and no in-app purchases."
+    },
+    {
+      "q": "Does Spendbook work offline?",
+      "a": "Yes. It needs no internet connection to log expenses, view your month or export a CSV."
+    },
+    {
+      "q": "Does Spendbook connect to my bank?",
+      "a": "No. There is no bank login. You type each expense yourself, which keeps your records on your phone."
+    },
+    {
+      "q": "Which currencies does it support?",
+      "a": "Nine currencies, with amounts kept as exact whole cents. Totals never mix currencies, so to switch currency you export your expenses and delete them first."
+    },
+    {
+      "q": "Can I export my expenses?",
+      "a": "Yes. Settings has an export that makes a CSV you can share or open in a spreadsheet app."
+    },
+    {
+      "q": "Is Spendbook available to download?",
+      "a": "Spendbook is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
+    }
+  ],
+  "related": ["swapscale", "sololedger", "changeslip"]
+}

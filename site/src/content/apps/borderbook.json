@@ -1,0 +1,58 @@
+{
+  "id": "borderbook",
+  "primaryQuery": "travel day counter",
+  "h1": "BorderBook: travel day counter for days per place, your rules",
+  "answer": "BorderBook is a travel day counter for iPhone and iPad. You type your trips, set your own limits, and see days used and days left for each rule. It counts only the days you record, uses no location access and needs no account. It is not tax, residency or immigration advice.",
+  "facts": {
+    "price": "Free. No ads or in-app purchases",
+    "highlight": "Preview a planned trip against each rule before you book",
+    "export": "PDF year summary and CSV export"
+  },
+  "bestFor": [
+    "Remote workers who split the year between places",
+    "Frequent travelers who keep their own count of days abroad",
+    "People living between two countries who track limits an adviser gave them",
+    "Anyone replacing a spreadsheet of entry and exit dates"
+  ],
+  "notFor": [
+    "People who want the app to say what any country or authority requires",
+    "Anyone who wants automatic tracking by location or account numbers stored"
+  ],
+  "steps": [
+    {
+      "title": "Type your trips",
+      "text": "Enter a place, an entry date and an exit date. A trip you are still on counts through today."
+    },
+    {
+      "title": "Set your rules",
+      "text": "Add a limit in days for one or more places, with a rolling, calendar-year or fixed window. Choose which travel days count."
+    },
+    {
+      "title": "Read the gauges",
+      "text": "Each rule shows days used, days left and a status: within, near limit, at limit or over. Preview a planned trip first."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is BorderBook free?",
+      "a": "BorderBook is free, with no ads, no account and no in-app purchases."
+    },
+    {
+      "q": "Does BorderBook work offline?",
+      "a": "Yes. Every date is one you type, so it needs no internet connection and no location access."
+    },
+    {
+      "q": "Does BorderBook tell me which limits apply to me?",
+      "a": "No. It ships no limits, thresholds or rates. Every figure is one you enter, and it is not tax, residency or immigration advice."
+    },
+    {
+      "q": "Where is my travel data stored?",
+      "a": "Your records stay on your device. There is no account, and BorderBook never asks for passport numbers. You can save a backup and restore it on a new phone."
+    },
+    {
+      "q": "Is BorderBook available to download?",
+      "a": "BorderBook is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
+    }
+  ],
+  "related": ["spendbook", "swapscale", "sololedger"]
+}

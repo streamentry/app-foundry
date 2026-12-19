@@ -1,0 +1,245 @@
+---
+import type { GetStaticPaths } from 'astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import AppCard from '../../components/ui/AppCard.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import Faq from '../../components/ui/Faq.astro';
+import StatusChip from '../../components/ui/StatusChip.astro';
+import { appById, type CatalogApp } from '../../data/catalog';
+import { contentFor } from '../../data/content';
+import { collections, type Collection } from '../../data/collections';
+import { absolute, basePath, siteName } from '../../data/site';
+import { breadcrumb, faqPage, itemList } from '../../lib/schema';
+
+export const prerender = true;
+
+export const getStaticPaths = (() => collections.map((c) => ({ params: { slug: c.slug }, props: { collection: c } }))) satisfies GetStaticPaths;
+
+interface Props {
+  collection: Collection;
+}
+
+const { collection: c } = Astro.props;
+const apps: CatalogApp[] = c.apps
+  .map(appById)
+  .filter((a) => a !== undefined)
+  .sort((a, b) => Number(b.live) - Number(a.live));
+const url = absolute(`/for/${c.slug}/`);
+const crumbs = [
+  { name: siteName, url: absolute('/') },
+  { name: c.name, url },
+];
+const live = apps.filter((a) => a.live);
+const pro = apps.filter((a) => /pro subscription/i.test(contentFor(a.id).facts.price));
+const lower = (s: string): string => s.charAt(0).toLowerCase() + s.slice(1);
+
+const faq = [
+  {
+    q: `Which Tini App should I use?`,
+    a: apps.map((a) => `For a ${contentFor(a.id).primaryQuery}, use ${a.name}.`).join(' '),
+  },
+  {
+    q: 'Do these apps work offline?',
+    a: 'Yes. Each one opens, saves and reopens your work with no internet connection, so you can use it where there is no signal. None of them needs an account.',
+  },
+  {
+    q: 'Are these apps free?',
+    a: pro.length
+      ? `All of them are free to download with no ads. ${pro.map((a) => a.name).join(' and ')} ${pro.length === 1 ? 'offers' : 'offer'} an optional Pro subscription for extra features; the rest have no in-app purchases.`
+      : 'Yes. All of them are free to download, with no ads and no in-app purchases.',
+  },
+  {
+    q: 'Where is my data stored?',
+    a: 'On your phone. The apps have no analytics or tracking and do not upload what you enter. You decide when to share a report, export or backup, using your phone’s own share sheet.',
+  },
+  {
+    q: 'Can I download them now?',
+    a: live.length === apps.length
+      ? `Yes. All ${apps.length} are on the App Store for iPhone and iPad. Android versions are planned.`
+      : live.length
+        ? `${live.map((a) => a.name).join(', ')} ${live.length === 1 ? 'is' : 'are'} on the App Store for iPhone and iPad now. The others are being prepared for release. Android versions are planned.`
+        : 'Not yet. These apps are being prepared for the App Store for iPhone and iPad. Android versions are planned.',
+  },
+];
+
+const schema = [itemList(`${url}#apps`, c.title, apps), breadcrumb(crumbs), faqPage(url, faq)];
+---
+
+<SiteLayout title={c.title} description={c.description} path={`/for/${c.slug}/`} schema={schema} pageType="CollectionPage" mainEntityId={`${url}#apps`}>
+  <article class="page-width collection">
+    <Breadcrumbs crumbs={crumbs} />
+    <header class="collection-hero">
+      <p class="eyebrow">Tini Apps for {lower(c.name)}</p>
+      <h1>{c.h1}</h1>
+      <p class="page-intro">{c.intro}</p>
+    </header>
+
+    <section aria-labelledby="apps-title">
+      <h2 id="apps-title" class="visually-hidden">Apps in this collection</h2>
+      <ul class="app-grid">
+        {apps.map((a) => <AppCard app={a} note={contentFor(a.id).bestFor[0]} />)}
+      </ul>
+    </section>
+
+    <section class="choose" aria-labelledby="choose-title">
+      <h2 id="choose-title">What to look for</h2>
+      <ol>
+        {c.criteria.map((k) => (
+          <li>
+            <h3>{k.label}</h3>
+            <p>{k.text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title">Compare at a glance</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="compare-title">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">App</th>
+              <th scope="col">Main job</th>
+              <th scope="col">Stands out for</th>
+              <th scope="col">Price</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {apps.map((a) => {
+              const content = contentFor(a.id);
+              return (
+                <tr>
+                  <th scope="row"><a href={`${basePath}/${a.id}/`}>{a.name}</a></th>
+                  <td>{a.tagline}</td>
+                  <td>{content.facts.highlight ?? content.bestFor[0]}</td>
+                  <td>{content.facts.price}</td>
+                  <td><StatusChip live={a.live} /></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <Faq items={faq} title={`Questions about apps for ${lower(c.name)}`} />
+
+    <nav class="other-collections" aria-label="Other collections">
+      <h2>More Tini Apps</h2>
+      <ul class="link-list">
+        {collections.filter((o) => o.slug !== c.slug).map((o) => <li><a href={`${basePath}/for/${o.slug}/`}>Apps for {lower(o.name)}</a></li>)}
+        <li><a href={`${basePath}/`}>All Tini Apps</a></li>
+      </ul>
+    </nav>
+  </article>
+</SiteLayout>
+
+<style>
+  .collection {
+    padding-block: 1.25rem 5rem;
+  }
+  .collection-hero {
+    padding-block: clamp(1.5rem, 4vw, 3rem) 2rem;
+  }
+  .collection-hero h1 {
+    max-width: 20ch;
+    font-size: clamp(2.2rem, 4.8vw, 3.4rem);
+    line-height: 1.05;
+  }
+  .choose,
+  .compare,
+  .other-collections {
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+  }
+  .choose ol {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: crit;
+  }
+  .choose li {
+    position: relative;
+    counter-increment: crit;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.25rem 1.2rem 3.4rem;
+    background: var(--surface);
+  }
+  .choose li::before {
+    position: absolute;
+    top: 1.05rem;
+    left: 1.1rem;
+    display: grid;
+    width: 1.6rem;
+    height: 1.6rem;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--soft-blue);
+    color: var(--accent-dark);
+    font-size: 0.82rem;
+    font-weight: 800;
+    content: counter(crit);
+  }
+  .choose h3 {
+    margin: 0 0 0.3rem;
+    font-size: 1.02rem;
+  }
+  .choose p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .table-wrap:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  table {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+  th,
+  td {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid #e6ebf1;
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.45;
+  }
+  thead th {
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 750;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  tbody th a {
+    font-weight: 700;
+  }
+  td {
+    color: #3f4e61;
+  }
+  .other-collections h2 {
+    font-size: 1.3rem;
+  }
+  @media (max-width: 760px) {
+    .choose ol {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

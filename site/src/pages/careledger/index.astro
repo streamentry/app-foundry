@@ -1,52 +1,39 @@
 ---
-import SiteLayout from '../../layouts/SiteLayout.astro';
+import ProductPage from '../../components/product/ProductPage.astro';
 
 export const prerender = true;
 ---
 
-<SiteLayout
-  title="CareLedger — Bills and Care Log"
+<ProductPage
+  id="careledger"
+  title="CareLedger: Medical Bill and EOB Tracker for Caregivers"
   description="Keep each medical bill next to the plan's statement you type in, follow it to a close, and log care expenses and tasks. Offline, with no account."
-  path="/careledger/"
 >
-  <article class="page-width document-page product-page">
-    <p class="eyebrow">Tini Apps product</p>
-    <h1>CareLedger</h1>
-    <p class="page-intro">
-      A private paper trail for the medical bills you manage for a parent or partner. Put each bill next to the plan's
-      statement that you type in, see the difference in plain numbers, and follow every bill from received to closed —
-      on your phone, with no account.
-    </p>
+  <Fragment slot="lede">A private paper trail for the medical bills you manage for a parent or partner. Put each bill next to the plan's statement that you type in, see the difference in plain numbers, and follow every bill from received to closed — on your phone, with no account.</Fragment>
 
-    <div class="product-facts">
-      <section>
-        <h2>See where each bill is</h2>
-        <p>Four stations — Received, Matched, Appeal and Closed — with a count for each and the bills that are waiting, nearest date first.</p>
-      </section>
-      <section>
-        <h2>Read the difference</h2>
-        <p>Type in the billed amount, what the plan allowed and paid, and your share. CareLedger shows how far the bill's request is from your share, and never says the bill is wrong.</p>
-      </section>
-      <section>
-        <h2>Keep appeals tidy</h2>
-        <p>An editable checklist and an appeal-by date that you set, with the days left. Every step lands on a dated history.</p>
-      </section>
-    </div>
-
-    <section class="prose-block">
-      <h2>Free</h2>
-      <p>CareLedger is free. There are no purchases, no ads and no account.</p>
-      <h2>What it does not do</h2>
-      <p>
-        CareLedger records what you type and does arithmetic on it. It is not medical, billing, insurance or legal advice.
-        It does not read scans, connect to a bank or a plan, or ship any appeal deadline or plan rule. A payment is a record
-        of one you made elsewhere; the app moves no money. It does not sync between devices.
-      </p>
+  <div class="product-facts">
+    <section>
+      <h2>See where each bill is</h2>
+      <p>Four stations — Received, Matched, Appeal and Closed — with a count for each and the bills that are waiting, nearest date first.</p>
     </section>
+    <section>
+      <h2>Read the difference</h2>
+      <p>Type in the billed amount, what the plan allowed and paid, and your share. CareLedger shows how far the bill's request is from your share, and never says the bill is wrong.</p>
+    </section>
+    <section>
+      <h2>Keep appeals tidy</h2>
+      <p>An editable checklist and an appeal-by date that you set, with the days left. Every step lands on a dated history.</p>
+    </section>
+  </div>
 
-    <div class="page-links">
-      <a class="button button-primary" href="/apps/careledger/privacy/">Privacy and data</a>
-      <a class="text-link" href="/apps/careledger/support/">Get help</a>
-    </div>
-  </article>
-</SiteLayout>
+  <section class="prose-block" slot="details">
+    <h2>Free</h2>
+    <p>CareLedger is free. There are no purchases, no ads and no account.</p>
+    <h2>What it does not do</h2>
+    <p>
+      CareLedger records what you type and does arithmetic on it. It is not medical, billing, insurance or legal advice.
+      It does not read scans, connect to a bank or a plan, or ship any appeal deadline or plan rule. A payment is a record
+      of one you made elsewhere; the app moves no money. It does not sync between devices.
+    </p>
+  </section>
+</ProductPage>

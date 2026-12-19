@@ -1,54 +1,41 @@
 ---
-import SiteLayout from '../../layouts/SiteLayout.astro';
+import ProductPage from '../../components/product/ProductPage.astro';
 
 export const prerender = true;
 ---
 
-<SiteLayout
-  title="BorderBook — Day Counter"
+<ProductPage
+  id="borderbook"
+  title="BorderBook: Travel Day Counter for Days Per Place"
   description="Count the days you spend in each place against limits you set, and log foreign balances against a threshold you enter. Offline."
-  path="/borderbook/"
 >
-  <article class="page-width document-page product-page">
-    <p class="eyebrow">Tini Apps product</p>
-    <h1>BorderBook</h1>
-    <p class="page-intro">
-      A day counter for people who split their year between places. Type each trip, set the limits you
-      track, and see days used and days left for every rule — on your phone, with no account and no
-      location access.
-    </p>
+  <Fragment slot="lede">A day counter for people who split their year between places. Type each trip, set the limits you track, and see days used and days left for every rule — on your phone, with no account and no location access.</Fragment>
 
-    <div class="product-facts">
-      <section>
-        <h2>One gauge per rule</h2>
-        <p>Each rule you set shows days used, days left and a status word, over a rolling, calendar-year or fixed window.</p>
-      </section>
-      <section>
-        <h2>See the shape of your year</h2>
-        <p>A year band shows one cell per day, marked with a pattern and a two-letter code for each place.</p>
-      </section>
-      <section>
-        <h2>Plan before you book</h2>
-        <p>Preview a planned trip against every rule and see the first date a rule would go over. Nothing counts until you mark it taken.</p>
-      </section>
-    </div>
-
-    <section class="prose-block">
-      <h2>Free</h2>
-      <p>
-        BorderBook is free, with no purchases and no advertising.
-      </p>
-      <h2>What it does not do</h2>
-      <p>
-        BorderBook is your own record of dates and figures you type. It ships no limits, thresholds or exchange
-        rates; every one is entered by you and labelled as yours. It does not track your location, link to a bank,
-        or tell you what any country or authority requires. Your own counts. Not tax, residency or immigration advice.
-      </p>
+  <div class="product-facts">
+    <section>
+      <h2>One gauge per rule</h2>
+      <p>Each rule you set shows days used, days left and a status word, over a rolling, calendar-year or fixed window.</p>
     </section>
+    <section>
+      <h2>See the shape of your year</h2>
+      <p>A year band shows one cell per day, marked with a pattern and a two-letter code for each place.</p>
+    </section>
+    <section>
+      <h2>Plan before you book</h2>
+      <p>Preview a planned trip against every rule and see the first date a rule would go over. Nothing counts until you mark it taken.</p>
+    </section>
+  </div>
 
-    <div class="page-links">
-      <a class="button button-primary" href="/apps/borderbook/privacy/">Privacy and data</a>
-      <a class="text-link" href="/apps/borderbook/support/">Get help</a>
-    </div>
-  </article>
-</SiteLayout>
+  <section class="prose-block" slot="details">
+    <h2>Free</h2>
+    <p>
+      BorderBook is free, with no purchases and no advertising.
+    </p>
+    <h2>What it does not do</h2>
+    <p>
+      BorderBook is your own record of dates and figures you type. It ships no limits, thresholds or exchange
+      rates; every one is entered by you and labelled as yours. It does not track your location, link to a bank,
+      or tell you what any country or authority requires. Your own counts. Not tax, residency or immigration advice.
+    </p>
+  </section>
+</ProductPage>
