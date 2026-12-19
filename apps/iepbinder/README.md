@@ -7,8 +7,9 @@ cohort (`docs/research/2026-12-05-life-admin-cohort.md`).
 **Scope disclaimer.** IEPBinder keeps the user's own notes and does arithmetic on the amounts the user types. It is
 **not** legal, educational, medical or insurance advice and never describes itself as such. It ships no statute
 citations, rights explanations, claim-code lists, insurer data or plan rules, and it never submits a claim: "Mark
-submitted" only records the date the user says they submitted it. There are no AI features, no accounts and no network
-requests.
+submitted" only records the date the user says they submitted it. There are no AI features and no accounts. The app
+sends anonymous usage statistics (app opens, session length, feature counts) to our own server, never your notes;
+Settings has an off switch (`docs/TELEMETRY.md`).
 
 **Launch.** Free first (`AGENTS.md`): no billing library, no Pro gate, no paywall. The report's target price of
 $39/month is an **unvalidated hypothesis** from a model-generated market scan. A human may revisit it after a few months
@@ -21,7 +22,7 @@ field), meetings (date, type, attendee roles with optional names, notes), action
 status, dropped reason), incidents (date, time, what, where, reporter role, how the user found out, follow-up note,
 status), claims (service date, provider and service in the user's words, charged and reimbursed amounts in integer minor
 units, paid, submitted, outcome, follow-up and closing dates, closing reason), the chosen currency and the child shown.
-Backups are plain JSON files the user controls. Nothing is logged and nothing leaves the device unless the user shares a
+Backups are plain JSON files the user controls. Record contents are never logged and leave the device only if the user shares a
 PDF, CSV or backup.
 
 ## What is in it

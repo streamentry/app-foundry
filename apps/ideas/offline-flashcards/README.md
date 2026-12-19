@@ -13,7 +13,7 @@ npm run idea:start -- offline-flashcards
 
 ## Current scope
 
-Shared offline Idea Lab renderer: typed inputs, local CRUD, flashcard workflow, CSV and confirmation-gated JSON export/restore. No account, billing, backend, telemetry or notifications.
+Shared offline Idea Lab renderer: typed inputs, local CRUD, flashcard workflow, CSV and confirmation-gated JSON export/restore. No account, billing or notifications. Anonymous usage statistics (app opens, session length, feature counts) go to our own server, are not linked to you and are on until you turn them off in "Your data".
 
 Fields: Front; Back; Deck.
 

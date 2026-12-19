@@ -2,7 +2,7 @@
 
 Store app (free, offline, no account). Type an amount once and read it in the chosen unit and in every other unit of
 the category: length, weight, volume (US/UK cooking measures), temperature, area, speed, time, data, pressure, energy
-and fuel economy. 34 languages. No currency (rates need the internet).
+and fuel economy. 34 languages. No currency (rates need the internet). Anonymous usage statistics (app opens, session length) go to our own server through `@foundry/telemetry`, on until turned off in Settings; what you type stays on the device.
 
 - Design brief: [DESIGN.md](DESIGN.md) · QA: [QA-checklist.md](QA-checklist.md) · Market check:
   [docs/research/2026-12-19-swapscale-market.md](../../docs/research/2026-12-19-swapscale-market.md)

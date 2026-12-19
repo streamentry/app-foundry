@@ -23,6 +23,7 @@ been run on a device yet.
 - [ ] Empty Expenses and Tasks each show a symbol, one line and one add button.
 - [ ] Simulate an unreadable database: Home shows "Your records cannot be opened", Save copy opens the share sheet, Reset asks twice.
 - [ ] The app works in airplane mode. No network or permission prompt appears at any point.
+- [ ] Settings shows "Share anonymous usage statistics" (only in a build with telemetry configuration). It is on by default; turning it off sends nothing and the choice survives a restart.
 
 ### Bill and statement
 

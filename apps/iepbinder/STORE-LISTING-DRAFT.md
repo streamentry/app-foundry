@@ -46,12 +46,16 @@ AI claims. No competitor names. No price or savings claims. Competitor screensho
 
 Free offline app; no account or demo login needed. To try it: enter a first name, tap Start, then Add and Meeting, save
 it, tap Add action and write a promise. Open the Claims tab, add a claim, then Mark submitted and Record outcome with a
-partial amount; the Overview counts change. No network requests, no notifications, no purchases.
+partial amount; the Overview counts change. Works offline, no notifications, no purchases.
 
 ## Privacy label draft (to verify with a human)
 
-Data not collected. No tracking. A child's first name or initials, meeting notes, incident notes and claim amounts are
-stored only on the device. The share sheet (PDF, CSV, backup) is user-initiated.
+App Store: Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID). Data Used to Track You: none.
+Google Play Data safety: App activity (App interactions) and Device or other IDs. Collected, not shared, encrypted in
+transit, purpose Analytics. Can be turned off in Settings.
+The app sends anonymous usage statistics (app opens, session length, feature counts) to our own server. Not linked to
+you, not used for tracking. Turn it off in Settings. A child's first name or initials, meeting notes, incident notes and
+claim amounts are stored only on the device. The share sheet (PDF, CSV, backup) is user-initiated.
 
 ## Screenshots
 

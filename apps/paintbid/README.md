@@ -21,7 +21,7 @@ measuring or payment collection.
 - Identity: Tini Apps, bundle/package `app.runlumi.tiniapps.paintbid`.
 - **Free first.** No billing library, no gate, no paywall. The report's target price of $39/month is an
   **unvalidated hypothesis** for a human to test after a few months of store analytics. It is not in the app or listing.
-- Offline: no account, no network requests, no analytics. `expo-print` makes the PDF; `sms:` and `tel:` open the
+- Offline: no account, no third-party analytics. The only network traffic is anonymous usage statistics (Settings switch, on by default; `docs/TELEMETRY.md`). `expo-print` makes the PDF; `sms:` and `tel:` open the
   system apps.
 - Units: feet or metres, chosen in Settings and stored per quote (fixed once a quote has rooms). Dimensions are integer
   hundredths, areas hundredths of a square unit, money cents, tax and markup basis points, labor whole minutes.

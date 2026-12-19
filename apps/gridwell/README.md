@@ -5,7 +5,7 @@ Free, offline sudoku for iOS and Android (Tini Apps). Promoted from research ide
 - Seeded generator: full grid, then cells removed only while exactly one solution remains (backtracking solver).
   Easy 40, Medium 33, Hard 28, Expert ~24 givens. Daily puzzle from the local date.
 - Notes, erase, 300-step undo, optional mistake marking, per-digit remaining counts, timer, best times.
-- Saved locally with `expo-sqlite/kv-store`. No network, account, ads, tracking or permissions.
+- Saved locally with `expo-sqlite/kv-store`. No account, ads, tracking or permissions. Anonymous usage statistics (app opens, session length) go to our own server through `@foundry/telemetry`, on until turned off in Settings; puzzles and times stay on the device.
 
 ```sh
 npm test -w @foundry/gridwell        # domain tests

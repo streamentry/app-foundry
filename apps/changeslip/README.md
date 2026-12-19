@@ -22,7 +22,7 @@ itself, and does not check a contract's own rules for how changes must be agreed
 - **Free first.** No billing library, no Pro gate, no paywall, no subscription copy (`AGENTS.md`, free-first policy).
   The cohort's target price of $49.99/month is an **unvalidated hypothesis** for a human to test after a few months
   of store analytics; it is not in the app or the store listing.
-- Offline. No account, no network requests, no analytics, no notifications (so no permission prompts). Uses
+- Offline. No account, no third-party analytics, no notifications (so no permission prompts). The only network traffic is anonymous usage statistics (Settings switch, on by default; `docs/TELEMETRY.md`). Uses
   `expo-print` for PDFs.
 
 ## Rules the code enforces (`src/domain/`)

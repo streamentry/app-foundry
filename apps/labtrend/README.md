@@ -8,7 +8,8 @@ and for the carers who help them. Rank 7 of the life-admin cohort (`docs/researc
 set or suggest ranges, interpret values, diagnose, score risk or give medical advice, and it is not a medical record.
 The only ranges are the ones the user copies from their own report, labelled "from your report". Words are "above the
 range you entered", never "abnormal" or "high risk". No unit conversion and no hidden rounding of typed values. There is
-no AI feature, no analytics and no network call.
+no AI feature and no third-party analytics. The app sends anonymous usage statistics (app opens, session length, feature
+counts) to our own server, never your results; Settings has an off switch (`docs/TELEMETRY.md`).
 
 **Launch.** Free first (`AGENTS.md`): no billing library, no Pro gate, no paywall. The report's target price of
 $29/month is an **unvalidated hypothesis** from a model-generated market scan. A human may revisit it after a few months

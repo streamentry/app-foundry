@@ -29,6 +29,7 @@ been run on a device yet.
 - [ ] Simulate an unreadable database: Today shows "Your records cannot be opened"; Save copy opens the share sheet; Reset
       asks twice.
 - [ ] Airplane mode: everything works, no network prompt appears.
+- [ ] Settings shows "Share anonymous usage statistics" (only in a build with telemetry configured). It is on at first launch; turning it off survives a restart; the app works the same either way.
 
 ### Timing
 

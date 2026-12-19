@@ -13,7 +13,7 @@ npm run idea:start -- acre-folio
 
 ## Current scope
 
-Record systems, service dates, contractors and maintenance history. Shared offline Idea Lab renderer: typed inputs, local CRUD, timeline workflow, CSV and confirmation-gated JSON export/restore. Private, local records. No account, billing, backend, telemetry or scheduled notifications.
+Record systems, service dates, contractors and maintenance history. Shared offline Idea Lab renderer: typed inputs, local CRUD, timeline workflow, CSV and confirmation-gated JSON export/restore. Private, local records. No account, billing or scheduled notifications. Anonymous usage statistics (app opens, session length, feature counts) go to our own server, are not linked to you and are on until you turn them off in "Your data".
 
 Fields: System or location; Next due date; System type; Last service date; Contractor; Cost (your currency); Manual or service reference.
 

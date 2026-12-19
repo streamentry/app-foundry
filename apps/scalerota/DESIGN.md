@@ -84,7 +84,7 @@ column ≤720pt.
 ## Anti-patterns
 
 No veterinary, health or husbandry advice; no suggested feeding schedules; no interpretation of refusals, sheds or
-weight changes (no red "weight loss" warnings). No account, sync, analytics, ads or social features. No tiles that
+weight changes (no red "weight loss" warnings). No account, sync, third-party analytics, ads or social features. Anonymous usage statistics only, with an off switch in Settings. No tiles that
 re-sort under the thumb. No colour-only status.
 
 ## Differences from the closest Foundry apps and competitors

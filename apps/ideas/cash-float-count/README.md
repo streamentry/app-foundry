@@ -44,7 +44,7 @@ Official reference sources: [US currency](https://www.uscurrency.gov/denominatio
 
 ## Privacy and continuity
 
-No account, backend, analytics, location permission, POS integration or automatic sync. Records are in device-local SQLite KV storage and **not application-encrypted**. The tool does not guarantee recoverable or audited data. Manual exports go only to a destination the user selects. Uninstalling or losing a device can destroy data if the user never exported a backup.
+No account, location permission, POS integration or automatic sync. Anonymous usage statistics (app opens, session length, feature counts) go to our own server, are not linked to you and are on until you turn them off in the "Your records. Your control." panel. Records are in device-local SQLite KV storage and **not application-encrypted**. The tool does not guarantee recoverable or audited data. Manual exports go only to a destination the user selects. Uninstalling or losing a device can destroy data if the user never exported a backup.
 
 The earlier generic app's local key is not overwritten. Legacy fields had no currency; the opt-in upgrade treats them as USD and labels imported records for verification. Data in the separately installed **Idea Lab** remains in that app's OS sandbox and does not migrate automatically.
 

@@ -12,7 +12,7 @@ Source: `apps/deskbreak/App.tsx`, `src/core.ts`, `DESIGN.md`, `store.config.js`,
 - Reminders: chosen days and hours, interval 30/45/60/90/120 min, lunch mute (12-13), meeting pause of 30 min, 60 min or rest of day in one tap.
 - 7-day chart, no streaks. Optional haptic taps. No Apple Watch, widget or Wear OS code found.
 - Download size about 12 MB on iOS: figure supplied in the task brief, not independently verified here.
-- Observation: `app.json` lists Android permissions `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` and `SYSTEM_ALERT_WINDOW`. Confirm they are needed; they sit awkwardly beside an "offline, no data" claim and the Play Data safety form.
+- Observation: `app.json` lists Android permissions `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` and `SYSTEM_ALERT_WINDOW`. Confirm they are needed; they sit awkwardly beside an "offline" claim and the Play Data safety form, which now declares anonymous usage statistics (App interactions, Device or other IDs).
 
 ## Competitor facts
 
@@ -85,7 +85,7 @@ The Play market for this niche is thin: of the ten listings from one search, Moo
 | Price to use everything | $0                                                     | $0                          | $29.99+ for Pro      | Plus tiers $6.99+                   | $2.99/mo+                         | $5.99/mo+                            | $0 (optional tips) |
 | Ads                     | None                                                   | Yes                         | None claimed         | Not stated                          | Yes                               | Not mentioned                        | Not mentioned      |
 | Account                 | None                                                   | None                        | Email sign-up exists | Not stated, identity data collected | None                              | Sign-in options                      | Not mentioned      |
-| Privacy label (iOS)     | Data not collected (to be confirmed on the live label) | Data Not Collected          | 8 data types linked  | 10+ linked, some tracking           | Tracking and linked usage/ad data | Many linked incl. health and fitness | Data Not Collected |
+| Privacy label (iOS)     | Not linked: usage data, device ID; no tracking (to be set in App Store Connect) | Data Not Collected          | 8 data types linked  | 10+ linked, some tracking           | Tracking and linked usage/ad data | Many linked incl. health and fitness | Data Not Collected |
 | iOS size                | ~12 MB (brief, unverified)                             | 25.3 MB                     | 88.2 MB              | 369.4 MB                            | 99.5 MB                           | 131.1 MB                             | 21.8 MB            |
 | Languages               | English                                                | English (Japanese per text) | 7                    | English                             | 33                                | English                              | English            |
 
@@ -111,7 +111,7 @@ The Play market for this niche is thin: of the ten listings from one search, Moo
 
 ## Conclusion
 
-The evidence supports a narrow claim, not a general one. For a user who wants a free, offline, no-account, no-ad seated break with the ability to silence reminders for a meeting in one tap, DeskBreak looks better than every app checked on these four dimensions: total cost, privacy label and account/ad burden, download size (once measured), and meeting/lunch interruption control. Evidence strength is moderate: it rests on store listings, not on use of the competitors.
+The evidence supports a narrow claim, not a general one. For a user who wants a free, offline, no-account, no-ad seated break with the ability to silence reminders for a meeting in one tap, DeskBreak looks better than every app checked on these four dimensions: total cost, tracking, account and ad burden, download size (once measured), and meeting/lunch interruption control. Evidence strength is moderate: it rests on store listings, not on use of the competitors.
 
 The evidence does not support "better than similar apps" on the core task overall. On content (6 moves versus up to 26 free), localization, Watch support and social proof, DeskBreak is behind. The comparison says nothing about guidance quality, usability or design, which the AGENTS.md market-superiority gate also requires, and DeskBreak's performance budgets are unmeasured. Before treating the superiority gate as met:
 

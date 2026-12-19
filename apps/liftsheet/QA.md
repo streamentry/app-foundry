@@ -67,6 +67,7 @@ Record only what was actually run. Screenshots go in `qa/`. All steps on iOS and
 - [ ] Business name and contact save and print on the PDFs. Privacy and Support links open.
 - [ ] Export CSV opens the share sheet; a note `=1+1` opens as text; no cell starts with a minus.
 - [ ] Backup, delete all, restore: inspections, grades, lines, decisions and skipped numbers return. The next number never
+- [ ] Settings shows "Share anonymous usage statistics" (only in a build with telemetry configuration). It is on by default; turning it off sends nothing and the choice survives a restart.
       goes backwards. A malformed or edited file is rejected with no change.
 - [ ] Restore asks for confirmation naming counts. Delete all asks twice. Delete inspection, remove system and delete line ask once.
 

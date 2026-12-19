@@ -16,7 +16,7 @@ On a Mac with Xcode:
 
 Editable chore cadence, due calculation, completion history and undo without streaks.
 
-Each product is a separate Expo application with its own bundle identifier and offline SQLite-backed key/value store. No user account, backend, analytics, ads or paid features are configured.
+Each product is a separate Expo application with its own bundle identifier and offline SQLite-backed key/value store. No user account, ads or paid features are configured. Entries stay on this device. Anonymous usage statistics (app opens, session length, feature counts) go to our own server, are not linked to you and are on until you turn them off in the "Your data" section.
 
 ## Explicitly deferred
 

@@ -22,6 +22,7 @@ default and the largest text size, and with reduce motion on and off. Nothing be
 - [ ] Filter to Late with no late handovers: "Nothing matches" with Show all.
 - [ ] Simulate an unreadable database: Home shows "Your records cannot be opened", Save copy opens the share sheet, Reset asks twice.
 - [ ] The app works in airplane mode. No network prompt appears at any point.
+- [ ] Settings shows "Share anonymous usage statistics" (only in a build with telemetry configured). It is on at first launch; turning it off survives a restart; the app works the same either way.
 
 ### Handover
 - [ ] Log, Handover, Save with defaults reads "On time". Scheduled 12 minutes earlier previews "12 min late" and saves LATE.

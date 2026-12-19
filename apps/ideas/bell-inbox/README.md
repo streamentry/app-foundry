@@ -13,7 +13,7 @@ npm run idea:start -- bell-inbox
 
 ## Current scope
 
-Manually turn messages into dated action items. Shared offline Idea Lab renderer: typed inputs, local CRUD, checklist workflow, CSV and confirmation-gated JSON export/restore. Manual entry; no email or PDF extraction. No account, billing, backend, telemetry or scheduled notifications.
+Manually turn messages into dated action items. Shared offline Idea Lab renderer: typed inputs, local CRUD, checklist workflow, CSV and confirmation-gated JSON export/restore. Manual entry; no email or PDF extraction. No account, billing or scheduled notifications. Anonymous usage statistics (app opens, session length, feature counts) go to our own server, are not linked to you and are on until you turn them off in "Your data".
 
 Fields: School action or event; Due date; Child nickname; Type; Source reference; Details (avoid sensitive child data).
 

@@ -13,7 +13,7 @@ npm run idea:start -- reef-journal
 
 ## Current scope
 
-Record dated water tests and tank observations. Shared offline Idea Lab renderer: typed inputs, local CRUD, measure workflow, CSV and confirmation-gated JSON export/restore. Private, local records. No account, billing, backend, telemetry or scheduled notifications.
+Record dated water tests and tank observations. Shared offline Idea Lab renderer: typed inputs, local CRUD, measure workflow, CSV and confirmation-gated JSON export/restore. Private, local records. No account, billing or scheduled notifications. Anonymous usage statistics (app opens, session length, feature counts) go to our own server, are not linked to you and are on until you turn them off in "Your data".
 
 Fields: Tank name; Test date; pH; Temperature (°C); Ammonia (ppm); Nitrite (ppm); Nitrate (ppm); Salinity (ppt); Water change or test notes.
 

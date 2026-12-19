@@ -80,7 +80,7 @@ iPad: the list is a single column up to its natural width; the hero scales with 
 ## Anti-patterns
 
 No plant database, AI diagnosis, photo identification, weather logic, streaks, badges or social features. No
-per-plant care advice (schedules are the user's own). No ads, account, analytics or paywall. No daily nagging: a
+per-plant care advice (schedules are the user's own). No ads, account, third-party analytics or paywall. No daily nagging: a
 late plant gets one extra reminder, not one per day.
 
 ## Differences from the closest Foundry apps and competitors

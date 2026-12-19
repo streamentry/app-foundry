@@ -8,7 +8,7 @@ with its own design, data model and subscription. The research prototype stays i
 ## Product decisions
 
 - Identity: Tini Apps, bundle/package `app.runlumi.tiniapps.scalerota`.
-- Billing: on-device StoreKit / Play Billing via `expo-iap` through `@foundry/pro-access`. No server, no RevenueCat.
+- Billing: on-device StoreKit / Play Billing via `expo-iap` through `@foundry/pro-access`. No billing server, no RevenueCat.
 - Free: one animal, unlimited logs. Pro ($1.99/month, $19.99/year hypothesis): more animals, local
   feeding-day reminders, CSV export, JSON backup/restore. Records stay readable and editable if Pro lapses.
 
@@ -59,7 +59,8 @@ a `save` check. Empty states centre a large deep-green disc, one line and the ac
 
 Record keeper only. No veterinary, health or husbandry advice; refusals, sheds and weight changes are
 described, never interpreted; no suggested feeding schedules. The app shows a neutral line pointing to a
-reptile veterinarian. No account, no telemetry, data stays on device.
+reptile veterinarian. No account. Records stay on the device. Anonymous usage statistics
+(app opens, session length, feature counts) go to our own server and can be turned off in Settings (`docs/TELEMETRY.md`).
 
 ## Run
 

@@ -13,7 +13,7 @@ npm run idea:start -- trip-docket
 
 ## Current scope
 
-Record household expiry dates without passport numbers. Shared offline Idea Lab renderer: typed inputs, local CRUD, timeline workflow, CSV and confirmation-gated JSON export/restore. Private, local records. No account, billing, backend, telemetry or scheduled notifications.
+Record household expiry dates without passport numbers. Shared offline Idea Lab renderer: typed inputs, local CRUD, timeline workflow, CSV and confirmation-gated JSON export/restore. Private, local records. No account, billing or scheduled notifications. Anonymous usage statistics (app opens, session length, feature counts) go to our own server, are not linked to you and are on until you turn them off in "Your data".
 
 Fields: Person nickname; Expiry date; Document type; Issuing country or authority; Renewal steps (no document numbers).
 

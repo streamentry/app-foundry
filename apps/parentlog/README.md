@@ -18,8 +18,10 @@ months of store analytics.
 On the phone only, in SQLite: the label for the other parent, children's first names or initials, grace minutes, a
 saved split percent, currency, and entries. An entry holds its type, times, the UTC offset when it happened, optional
 children names, the typed text, an outcome or amount and share, its revisions and a withdrawal reason if any. No
-addresses, schools, photos, birth dates or contact details are asked for. No network, analytics, accounts or logging of
-record contents. Files leave the phone only when the user shares a PDF, CSV or backup.
+addresses, schools, photos, birth dates or contact details are asked for. No accounts, no third-party
+analytics and no logging of record contents. Entries leave the phone only when the user shares a PDF, CSV or backup. The
+app sends anonymous usage statistics (app opens, session length, feature counts) to our own server; Settings has an off
+switch (`docs/TELEMETRY.md`).
 
 ## What is in it
 

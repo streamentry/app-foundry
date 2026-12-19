@@ -45,8 +45,12 @@ reminder is a local notification requested only when the switch is turned on.
 
 ## Privacy label (to confirm in App Store Connect)
 
-Data not collected. No tracking. Records stay on the device; files leave only through the share sheet when the user
-taps an export or backup button.
+Apple: Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID). Data Used to Track You: none.
+Google Play Data safety: App activity: App interactions; Device or other IDs. Collected, not shared, encrypted in
+transit, purpose Analytics. Can be turned off in Settings.
+The app sends anonymous usage statistics (app opens, session length, feature counts) to our own server. Not linked to
+you, not used for tracking. On until turned off in Settings (docs/TELEMETRY.md). Records stay on the device; files
+leave only through the share sheet when the user taps an export or backup button.
 
 ## Screenshots (TODO, from a real build in both themes)
 

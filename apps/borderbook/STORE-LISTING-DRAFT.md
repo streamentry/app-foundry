@@ -45,12 +45,16 @@ AI or cloud claims. No price or savings claims. No competitor names. Competitor 
 Free offline app; no account or demo login needed. To try it: tap Add a rule, name it, choose a place, enter a limit and a
 window, Save rule. Tap Add trip, choose that place and dates, Save trip. The gauge shows days used and left. Plan, then
 Plan trip, previews a trip against each rule. Balances accepts an account nickname, balances, a rate and a threshold.
-No network requests, no location, no notifications, no purchases.
+Works offline, no location, no notifications, no purchases.
 
 ## Privacy label draft (to verify with a human)
 
-Data not collected. No tracking. Trips, rules, account nicknames, balances, rates and a threshold are stored only on the
-device. The share sheet and file picker are user-initiated.
+App Store: Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID). Data Used to Track You: none.
+Google Play Data safety: App activity (App interactions) and Device or other IDs. Collected, not shared, encrypted in
+transit, purpose Analytics. Can be turned off in Settings.
+The app sends anonymous usage statistics (app opens, session length, feature counts) to our own server. Not linked to
+you, not used for tracking. Turn it off in Settings. Trips, rules, account nicknames, balances, rates and a threshold are
+stored only on the device. The share sheet and file picker are user-initiated.
 
 ## Screenshots
 

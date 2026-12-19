@@ -51,7 +51,7 @@ Record only what was actually run. Screenshots go in `qa/`.
 - [ ] RTL layout (Arabic or Hebrew): headers, units and rows mirror; numerals stay readable.
 - [ ] iPad and landscape: content column stays at most 720pt wide.
 - [ ] Reduced motion: nothing animates apart from native navigation.
-- [ ] Offline (airplane mode): every feature works; the app makes no network requests.
+- [ ] Offline (airplane mode): every feature works; the app works fully offline. Anonymous usage statistics wait in a queue and are sent later.
 
 ### Performance (record numbers against DESIGN.md budgets)
 

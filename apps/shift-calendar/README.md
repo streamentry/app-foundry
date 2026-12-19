@@ -30,7 +30,7 @@ Or run from \`apps/shift-calendar\` with \`npm run start\`. Local iOS requires X
 ## Explicit non-goals / limitations
 
 - Not a time clock, wage calculator, overtime/tax advisor, staff rostering backend, or substitute for employer schedules.
-- No login, cloud sync, multi-device backup/import, calendar synchronization, widget, subscriptions or analytics. Do not advertise these features.
+- No login, cloud sync, multi-device backup/import, calendar synchronization, widget, subscriptions or third-party analytics. Do not advertise these features. The app sends anonymous usage statistics to our own server through `@foundry/telemetry`, on by default with an off switch in Settings; describe it that way (`docs/TELEMETRY.md`).
 - Reminders are best effort; only next 30 days (max 32 pending) are scheduled when the app opens or data changes. Power-saving, permissions and timezone changes may affect delivery.
 - Dates are local calendar days. Nominal hours don't subtract breaks or correctly represent payroll time through DST changes.
 - Language: English-first. Internationalization and week-start customization are future work.
