@@ -22,6 +22,7 @@ been run on a device yet.
 - [ ] One result: a single labelled point and "1 result, ... Add another result to see a trend."
 - [ ] Simulate an unreadable database: "Your records cannot be opened", Save copy opens the share sheet, Reset asks twice.
 - [ ] The app works in airplane mode. No network prompt appears at any point.
+- [ ] Settings shows "Share anonymous usage statistics" (only in a build with telemetry configured). It is on at first launch; turning it off survives a restart; the app works the same either way.
 
 ### Results and chart
 - [ ] HbA1c, 1 decimal, range 4.0 to 5.7: type 5.7, 5.8, 5.0, 3.9. Values read 5.7, 5.8, 5.0, 3.9 with bands Within your range,

@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Platform } from 'react-native';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { TelemetryProvider } from '@foundry/telemetry';
 import { configureNotifications } from '../src/services/reminders.ts';
 import { AppStateProvider } from '../src/state/AppState';
 import { fonts, useHoldTheme } from '../src/ui/theme.ts';
@@ -15,6 +16,7 @@ export default function RootLayout() {
   const { p, dark } = useHoldTheme();
   useEffect(() => { configureNotifications(); }, []);
   return (
+    <TelemetryProvider>
     <AppStateProvider>
       <Stack
         screenOptions={{
@@ -38,5 +40,6 @@ export default function RootLayout() {
       </Stack>
       <StatusBar style={dark ? 'light' : 'dark'} />
     </AppStateProvider>
+    </TelemetryProvider>
   );
 }

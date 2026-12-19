@@ -74,7 +74,7 @@ const s: Strings = {
   resetBody: 'Gli schemi risolti e i migliori tempi vengono eliminati. Lo schema in corso resta.',
   cancel: 'Annulla',
   reset: 'Azzera',
-  footer: 'Niente pubblicità, niente account. Tutto resta su questo dispositivo.',
+  footer: 'Niente pubblicità, niente account. Le tue partite restano su questo dispositivo.',
 };
 
 export default s;

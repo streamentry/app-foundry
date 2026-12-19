@@ -33,7 +33,7 @@ export default function Home() {
       {!loading && recent.length === 0 ? (
         <View style={[styles.empty, { borderColor: p.rule, backgroundColor: p.well }]}>
           <Text style={[styles.emptyTitle, { color: p.ink }]}>Saved calculations appear here</Text>
-          <Body muted>After a calculation, choose Save to a job sheet to keep it with its working. Everything stays on this device.</Body>
+          <Body muted>After a calculation, choose Save to a job sheet to keep it with its working. Your sheets stay on this device.</Body>
         </View>
       ) : null}
       {recent.map((s) => (

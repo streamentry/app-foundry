@@ -71,7 +71,7 @@ const s: Strings = {
   resetBody: 'Ratkaisumäärät ja parhaat ajat poistetaan. Nykyinen sudoku säilyy.',
   cancel: 'Peruuta',
   reset: 'Nollaa',
-  footer: 'Ei mainoksia, ei tiliä. Kaikki pysyy tällä laitteella.',
+  footer: 'Ei mainoksia, ei tiliä. Pelisi pysyvät tällä laitteella.',
 };
 
 export default s;

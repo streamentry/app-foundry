@@ -131,7 +131,7 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] STORE-05 Verify pricing and purchase behavior match the approved monetization model. A free launch without approved billing has no purchase SDK, paywall, limits tied to payment, or subscription claims.
 - [ ] STORE-06 (If billing is approved) Test purchase, pending, cancellation, unavailable products, restore, expiry, and reinstall in the store test environment. Check disclosures and data access when entitlement changes.
 - [ ] STORE-07 Verify store notes, supported devices and locales, and contact or recovery paths are current and that any unpublished prototype functions are absent from claims.
-- [ ] STORE-90 Listing, PDF and in-app copy call approvals a record only: no claim of an electronic signature, legally binding approval, contract, invoice or tax advice, and the app has no billing, account or network request.
+- [ ] STORE-90 Listing, PDF and in-app copy call approvals a record only: no claim of an electronic signature, legally binding approval, contract, invoice or tax advice, and the app has no billing or account; its only network traffic is anonymous usage statistics (Settings switch).
 
 ## REL — Verification and release
 

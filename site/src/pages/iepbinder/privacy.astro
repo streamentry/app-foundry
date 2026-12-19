@@ -1,4 +1,5 @@
 ---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { supportEmail } from '../../data/site';
 
@@ -32,7 +33,7 @@ export const prerender = true;
         follow-up note and status; therapy claims with the service date, the provider and service in your own words, the
         amounts charged and reimbursed, the dates you paid, submitted and heard back, a follow-up date and any reason you
         give for closing one; the currency you choose; and which child is shown. These are kept in a local database on
-        your device. IEPBinder makes no network requests and has no account, cloud sync, advertising, analytics or tracking,
+        your device. IEPBinder has no account, cloud sync, advertising or tracking,
         and Tini Apps does not receive your records.
       </p>
 
@@ -51,6 +52,8 @@ export const prerender = true;
 
       <h2>Children</h2>
       <p>IEPBinder is a tool for parents and guardians. It is not directed to children and does not knowingly collect information from them.</p>
+
+      <UsageStatistics appName="IEPBinder" />
 
       <h2>Contact</h2>
       {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}

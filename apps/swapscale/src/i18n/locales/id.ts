@@ -55,7 +55,7 @@ const s: Strings = {
   privacy: 'Privasi',
   support: 'Bantuan',
   terms: 'Ketentuan Penggunaan',
-  footer: 'Tanpa iklan, tanpa akun. Bisa dipakai offline. Tidak ada data yang keluar dari perangkat ini.',
+  footer: 'Tanpa iklan, tanpa akun. Bisa dipakai offline. Yang Anda masukkan tetap di perangkat ini.',
   noCurrency: 'Mata uang tidak termasuk: kurs memerlukan internet.',
 };
 

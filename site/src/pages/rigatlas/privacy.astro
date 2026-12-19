@@ -1,4 +1,5 @@
 ---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { supportEmail } from '../../data/site';
 
@@ -28,8 +29,7 @@ export const prerender = true;
         Rig names, types, distance unit and notes; component names, types, the intervals you set and your manual
         references; service dates, odometer and hour readings, shop names, costs, references and notes; meter
         readings; your seasonal checklists; and your reminder and plan preferences. These are kept in a local
-        database on your device. RigAtlas has no account, cloud sync, location access, advertising, analytics or
-        tracking, and Tini Apps does not receive your records.
+        database on your device. RigAtlas has no account, cloud sync, location access, advertising or tracking, and Tini Apps does not receive your records.
       </p>
 
       <h2>Purchases</h2>
@@ -56,6 +56,8 @@ export const prerender = true;
 
       <h2>Children</h2>
       <p>RigAtlas is not directed to children and does not knowingly collect information from them.</p>
+
+      <UsageStatistics appName="RigAtlas" />
 
       <h2>Contact</h2>
       {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}

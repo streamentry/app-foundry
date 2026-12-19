@@ -25,8 +25,9 @@ code-compliance or safety tool; starter names and intervals are editable; do not
 
 ## Data safety and privacy labels
 
-- Apple: Data Not Collected. No tracking.
-- Google Play: no data collected or shared.
+- Apple: Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID). Data Used to Track You: none.
+- Google Play Data safety: App activity: App interactions; Device or other IDs. Collected, not shared, encrypted in transit, purpose Analytics. Can be turned off in Settings.
+- Usage statistics: the app sends anonymous usage statistics (app opens, session length, feature counts) to our own server. Not linked to you, not used for tracking. On until turned off in Settings (docs/TELEMETRY.md). Records stay on the device.
 - Notifications are local only; no push token is created.
 
 ## Outstanding before submission (human)

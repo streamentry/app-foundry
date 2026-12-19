@@ -22,7 +22,10 @@
     "react-native-safe-area-context": "~5.11.1",
     "react-native-screens": "~4.31.0",
     "@foundry/core": "0.1.0",
-    "@foundry/design-system": "0.1.0"
+    "@foundry/design-system": "0.1.0",
+    "@foundry/telemetry": "0.1.0",
+    "expo-crypto": "~58.0.9",
+    "expo-sqlite": "~58.0.19"
   },
   "devDependencies": {
     "@types/react": "~19.3.0",

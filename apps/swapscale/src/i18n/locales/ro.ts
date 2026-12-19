@@ -55,7 +55,7 @@ const s: Strings = {
   privacy: 'Confidențialitate',
   support: 'Asistență',
   terms: 'Termeni de utilizare',
-  footer: 'Fără reclame, fără cont. Funcționează offline. Nimic nu părăsește dispozitivul.',
+  footer: 'Fără reclame, fără cont. Funcționează offline. Ce introduci rămâne pe acest dispozitiv.',
   noCurrency: 'Moneda nu este inclusă: cursurile necesită internet.',
 };
 

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Alert, Pressable, Text, View } from 'react-native';
 import { BrandHeading, DateField, ErrorLine, Field, Screen, Tap, dayKey, niceDay, uniqueId, useLocalRecords, useProductTheme } from '@foundry/mobile-kit';
 import { daysToWater, makePlant, nextWater, water, type Plant } from '../src/domain';
+import { YourData } from '../src/YourData';
 
 export default function PlantScreen() {
   const { theme, p } = useProductTheme('plant-watering');
@@ -78,6 +79,7 @@ export default function PlantScreen() {
       <Tap p={p} label={editing?'Save changes':'Add plant'} disabled={store.loading} onPress={()=>{void save();}}/>
       {editing?<Tap p={p} label="Cancel edit" kind="quiet" onPress={()=>{setEditing(null);setName('');setInterval('7');setLast(today);}}/>:null}
     </View>
+    <YourData p={p} />
     <Text style={{fontSize:12,lineHeight:20,color:p.muted}}>Watering intervals are personal reminders, not botanical prescriptions. Adjust for plant species, soil, climate and season. Offline · no account.</Text>
   </Screen>;
 }

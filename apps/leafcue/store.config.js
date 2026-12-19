@@ -18,7 +18,7 @@ module.exports = appleMetadata({
     'Leafcue is a plant watering reminder. The user adds each plant with how often it needs water; the app shows which plants need water today, records each watering with one tap and, if the user turns reminders on, schedules a local notification on each plant\'s due day.',
   audience: 'houseplant and garden owners of any age who want a simple reminder to water their plants, including people who prefer not to create an account.',
   services:
-    'None. There is no account, login, server, analytics, advertising, AI service or payment processor. The app makes no network requests. Reminders are local notifications scheduled on the device and are requested only when the user turns reminders on in Settings. The Privacy and Support links in Settings open in Safari.',
+    'Only our own anonymous usage statistics, described at the end of this answer. There is no account, login, advertising, AI service or payment processor. Reminders are local notifications scheduled on the device and are requested only when the user turns reminders on in Settings. The Privacy and Support links in Settings open in Safari.',
   regulated: 'not applicable. Leafcue gives no horticultural, medical or safety advice: watering schedules are entered by the user.',
   releaseNotes:
     '• Snooze a day: soil still wet? Move a plant to tomorrow without logging a watering.\n• Your rhythm: each plant shows its recent waterings and how often you water it.\n• Backup and restore: save your plants to a file and bring them to a new phone.\n• Better VoiceOver: water, snooze or edit a plant from its row.',

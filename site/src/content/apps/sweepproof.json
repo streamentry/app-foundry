@@ -40,7 +40,7 @@
     },
     {
       "q": "Does SweepProof work offline?",
-      "a": "Yes. SweepProof makes no network requests, so you can log visits in a basement or any site with no internet or signal."
+      "a": "Yes. SweepProof works offline, so you can log visits in a basement or any site with no internet or signal."
     },
     {
       "q": "Does SweepProof prove the cleaning happened?",
@@ -52,7 +52,7 @@
     },
     {
       "q": "Where is my data stored?",
-      "a": "Your sites, visits and reports stay on your device. There is no account. You can export CSV, make a backup file and restore it later."
+      "a": "Your sites, visits and reports stay on your device. There is no account. You can export CSV, make a backup file and restore it later. Anonymous usage statistics are on until you turn them off in Settings."
     },
     {
       "q": "Is SweepProof available to download?",

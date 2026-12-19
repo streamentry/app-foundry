@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Alert, Linking, StyleSheet, Text } from 'react-native';
 import { router } from 'expo-router';
 import Constants from 'expo-constants';
+import { TelemetryConsentToggle } from '@foundry/telemetry';
 import { deleteAllRecords } from '../src/data/repository';
 import {
   pickBackup, restoreBackup, shareBackup, shareFindings, shareTaskStatus, shareVisitLog,
@@ -108,7 +109,7 @@ export default function Settings() {
       />
 
       <SectionLabel>Your records</SectionLabel>
-      <Body muted>Everything stays on this device. Nothing is uploaded unless you choose where to send a file.</Body>
+      <Body muted>Your records stay on this device. They are not uploaded unless you choose where to send a file.</Body>
       <Button kind="quiet" label="Export visits CSV" hint="Saves the visit log as a CSV file" disabled={busy}
         onPress={() => void run(async () => `Exported ${plural(await shareVisitLog(), 'visit', 'visits')}.`)} />
       <Button kind="quiet" label="Export tasks CSV" hint="Saves task status as a CSV file" disabled={busy}
@@ -126,6 +127,7 @@ export default function Settings() {
         and does not replace your maintenance control program, your jurisdiction's rules or your employer's procedures.
       </Body>
       <Body muted>Access notes are plain text. Avoid storing door or lockbox codes in them.</Body>
+      <TelemetryConsentToggle p={{ ink: p.ink, muted: p.muted, accent: p.accent, border: p.rule, surface: p.panel }} />
       <Button kind="quiet" label="Privacy" onPress={() => void Linking.openURL(LINKS.privacy)} />
       <Button kind="quiet" label="Support" onPress={() => void Linking.openURL(LINKS.support)} />
       <Text style={[styles.version, { color: p.muted }]}>Version {Constants.expoConfig?.version ?? '—'}</Text>

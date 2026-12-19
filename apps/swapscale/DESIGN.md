@@ -91,7 +91,7 @@ subscription gate, no system keyboard covering the answer.
 ## Anti-patterns
 
 Ads, interstitials, paywalls (launches free), currency with stale rates, a system keyboard over the result, "most
-accurate" or calibration claims, onboarding carousels, custom rating dialogs, any network call.
+accurate" or calibration claims, onboarding carousels, custom rating dialogs, any network call except the anonymous usage statistics (the Settings switch).
 
 ## Performance budgets
 

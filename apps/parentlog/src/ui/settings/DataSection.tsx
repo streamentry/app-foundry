@@ -1,9 +1,11 @@
+import { TelemetryConsentToggle } from '@foundry/telemetry';
 import { deleteAllData } from '../../data/repository';
 import type { Backup } from '../../domain/index.ts';
 import { pickBackup, purgeExportCache, restoreBackup, shareBackup, shareCSV } from '../../services/files';
 import { Body, Button, SectionLabel } from '../components';
 import { confirm } from '../confirm';
 import { plural } from '../format';
+import { useLogTheme } from '../theme';
 
 type Run = (task: () => Promise<string | null>) => Promise<void>;
 
@@ -11,6 +13,7 @@ const restoreMessage = (b: Backup): string => `This backup has ${plural(b.entrie
 
 /** Export, backup, restore and delete-all. Restore asks once; delete-all asks twice. */
 export function DataSection({ run, busy, refresh }: { run: Run; busy: boolean; refresh: () => Promise<void> }) {
+  const { p } = useLogTheme();
   const restore = () => void run(async () => {
     const backup = await pickBackup();
     if (!backup) return null;
@@ -32,7 +35,8 @@ export function DataSection({ run, busy, refresh }: { run: Run; busy: boolean; r
   return (
     <>
       <SectionLabel icon="offline">Your data</SectionLabel>
-      <Body muted>Stays on this phone. Nothing uploads unless you share a file.</Body>
+      <Body muted>Entries stay on this phone. Anonymous usage statistics are on until you turn them off here.</Body>
+      <TelemetryConsentToggle p={{ ink: p.ink, muted: p.muted, accent: p.accent, border: p.rule, surface: p.panel }} />
       <Button kind="quiet" icon="exportTable" label="Export CSV" accessibilityLabel="Export every entry as CSV" disabled={busy}
         onPress={() => void run(async () => `Exported ${plural(await shareCSV(), 'entry', 'entries')}.`)} />
       <Button kind="quiet" icon="backup" label="Save backup" accessibilityLabel="Save a backup file" disabled={busy} onPress={() => void run(async () => { await shareBackup(); return null; })} />

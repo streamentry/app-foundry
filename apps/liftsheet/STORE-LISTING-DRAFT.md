@@ -43,13 +43,17 @@ screenshots: TODO (human).
 
 Free offline app; no account or demo login needed. To try it: tap New inspection, enter a make and model, tap Start
 inspection, tap FIX on Brakes, tap Add line, choose Labor, enter 1:30 and a rate, save, tap Estimate, tap Approve and
-save the record. No network requests, no notifications, no purchases. Call and Text open the phone and messaging apps
+save the record. No notifications, no purchases. Anonymous usage statistics are on by default and Settings turns them off. Call and Text open the phone and messaging apps
 only when tapped.
 
 ## Privacy label draft (to verify with a human)
 
-Data not collected. No tracking. Records, including customer names and phone numbers the user types in, are stored only
-on the device. The share sheet, Call and Text are user-initiated.
+Data Not Linked to You: Usage Data (Product Interaction) and Identifiers (Device ID), purpose Analytics. Data Used to
+Track You: none. Records, including customer names and phone numbers the user types in, are stored only on the device.
+The app sends anonymous usage statistics (app opens, session length, feature counts) to our own server, not linked to
+the user and not used for tracking; Settings turns it off. The share sheet, Call and Text are user-initiated. Google
+Play Data safety: App activity (App interactions) and Device or other IDs, collected, not shared, encrypted in
+transit, purpose Analytics.
 
 ## Screenshots
 

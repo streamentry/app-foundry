@@ -1,4 +1,5 @@
 ---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { supportEmail } from '../../data/site';
 
@@ -30,8 +31,7 @@ export const prerender = true;
         results with their date, value, unit, lab name and note; medications with their name, dose
         steps, unit, schedule text and dates; and your chart preference. The app does not ask for dates
         of birth, record numbers or diagnoses, and we suggest first names or initials only. LabTrend has
-        no account, no network connection for your records, no cloud sync, no advertising, no analytics
-        and no tracking, and Tini Apps does not receive your records.
+        no account, no cloud sync, no advertising, no tracking, and Tini Apps does not receive your records.
       </p>
 
       <h2>Purchases</h2>
@@ -54,6 +54,8 @@ export const prerender = true;
 
       <h2>Children</h2>
       <p>LabTrend is not directed to children and does not knowingly collect information from them.</p>
+
+      <UsageStatistics appName="LabTrend" />
 
       <h2>Contact</h2>
       {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}

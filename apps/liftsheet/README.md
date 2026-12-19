@@ -23,7 +23,7 @@ and gives no legal, tax or accounting advice.
 - **Free first.** No billing library, no gate, no paywall, no subscription copy (`AGENTS.md`, free-first policy). The
   cohort report's target price of $59/month is an **unvalidated hypothesis** for a human to test after a few months of
   store analytics; it is not in the app or the store listing.
-- Offline. No account, no network requests, no analytics, no notifications, no device permissions. `expo-print` makes
+- Offline. No account, no third-party analytics, no notifications, no device permissions. The only network traffic is anonymous usage statistics (Settings switch, on by default; `docs/TELEMETRY.md`). `expo-print` makes
   the PDFs. Call and Text open the phone and messaging apps through `tel:` and `sms:` with the text ready.
 - Photos (the report's wedge) are deferred: they need a camera permission and a storage budget (trades cohort doc).
 

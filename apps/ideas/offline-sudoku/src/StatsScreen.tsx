@@ -11,6 +11,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import Storage from 'expo-sqlite/kv-store';
 import { Icon, type IconName } from '@foundry/icons';
+import { TelemetryConsentToggle, useTelemetryConsent } from '@foundry/telemetry';
 import {
   DIFFICULTIES,
   DIFFICULTY_LABEL,
@@ -141,6 +142,7 @@ export default function StatsScreen() {
   const pageWidth = Math.min(width - 32, 560);
   const [records, setRecords] = useState<SolveRecord[]>([]);
   const [loaded, setLoaded] = useState(false);
+  const telemetry = useTelemetryConsent();
 
   useEffect(() => {
     void Storage.getItem(RECORDS_KEY).then((raw) => {
@@ -381,6 +383,42 @@ export default function StatsScreen() {
             </View>
           </>
         )}
+
+        <View
+          style={{
+            width: pageWidth,
+            backgroundColor: ink.sheet,
+            borderWidth: 1,
+            borderColor: ink.rule,
+            borderRadius: 18,
+            paddingHorizontal: 16,
+            paddingVertical: 12,
+            gap: 4,
+          }}
+        >
+          <Text
+            accessibilityRole="header"
+            style={{ color: ink.graphite, fontFamily: digitFont, fontSize: 20 }}
+          >
+            Your data
+          </Text>
+          <TelemetryConsentToggle
+            p={{
+              ink: ink.graphite,
+              muted: ink.faint,
+              accent: ink.pencil,
+              border: ink.rule,
+              surface: ink.sheet,
+            }}
+            locale="en"
+          />
+          {telemetry.available ? (
+            <Text style={{ color: ink.faint, fontSize: 13, lineHeight: 19 }}>
+              Entries stay on this device. Anonymous usage statistics are on until you turn them
+              off.
+            </Text>
+          ) : null}
+        </View>
       </ScrollView>
     </SafeAreaView>
   );

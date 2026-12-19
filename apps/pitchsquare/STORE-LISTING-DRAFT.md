@@ -35,14 +35,15 @@ safety or legal document.
 
 ## Review notes
 
-Free offline app: no account, login, server or purchase, so no demo account is needed. No network requests and no
-notifications. To try it: tap Start a roof job, create a job, add a plane of 30 ft by 20 ft at a pitch of 6, then in
+Free offline app: no account, login or purchase, so no demo account is needed. No notifications. The app sends
+anonymous usage statistics (see the privacy label). To try it: tap Start a roof job, create a job, add a plane of 30 ft by 20 ft at a pitch of 6, then in
 Estimate add a price item in the price list and add it as a line.
 
 ## Privacy label (draft)
 
-Data not collected. The app has no analytics, no tracking and no network access; jobs and prices stay in a local
-database. Files leave the device only when the user shares a PDF, CSV or backup.
+Apple: Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID). Data Used to Track You: none. Collection can be turned off in Settings.
+Google Play Data safety: App activity (App interactions) and Device or other IDs. Collected, not shared, encrypted in transit, purpose Analytics. Can be turned off in Settings.
+No third-party analytics and no tracking. Sends anonymous usage statistics (app opens, session length, feature counts) to our own server. Not linked to you, not used for tracking. Turn it off in Settings. Jobs and prices stay in a local database. Files leave the device only when the user shares a PDF, CSV or backup.
 
 ## Assets still needed
 

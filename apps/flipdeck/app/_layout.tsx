@@ -1,4 +1,5 @@
 import { Stack } from 'expo-router';
+import { TelemetryProvider } from '@foundry/telemetry';
 import { StatusBar } from 'expo-status-bar';
 import { useColorScheme } from 'react-native';
 import { t as S } from '../src/i18n';
@@ -8,7 +9,7 @@ export default function RootLayout() {
   const isDark = useColorScheme() === 'dark';
   const t = isDark ? dark : light;
   return (
-    <>
+    <TelemetryProvider>
       <Stack
         screenOptions={{
           statusBarStyle: isDark ? 'light' : 'dark',
@@ -28,6 +29,6 @@ export default function RootLayout() {
         <Stack.Screen name="settings" options={{ title: S.settingsTitle }} />
       </Stack>
       <StatusBar style={isDark ? 'light' : 'dark'} />
-    </>
+    </TelemetryProvider>
   );
 }

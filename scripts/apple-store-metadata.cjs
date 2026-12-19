@@ -65,6 +65,37 @@ function screenshots(appDir) {
   return Object.keys(byType).length ? byType : undefined;
 }
 
+/**
+ * Every Foundry app sends anonymous usage statistics (AGENTS.md "Usage telemetry", owner decision
+ * 2026-12-19, docs/TELEMETRY.md). The review notes always say so, in this wording, and a listing or
+ * services answer that still claims the opposite is refused.
+ */
+const USAGE_STATISTICS =
+  'Anonymous usage statistics: app opens, session length and feature counts, sent encrypted to our own server (telemetry.runlumi.app) with a random install ID. Not linked to the user, not used for tracking, never any content the user enters. On by default; Settings > Share anonymous usage statistics turns it off. The app works fully offline.';
+
+/** English claims that became false when usage statistics were turned on. */
+const FALSE_CLAIMS = [
+  /no network requests/i,
+  /makes no network/i,
+  /no network (access|calls)/i,
+  /\bno\b(?![^.]{0,80}third[- ]party)[^.]{0,80}\banalytics\b/i,
+  /\bno telemetry\b/i,
+  /data not collected/i,
+  /collects no data/i,
+  /does not collect (any )?data/i,
+  /nothing leaves (your|the|this) (phone|device)/i,
+  /no data leaves/i,
+];
+
+function refuseFalseClaims(name, field, text) {
+  if (typeof text !== 'string') return;
+  for (const claim of FALSE_CLAIMS) {
+    if (claim.test(text)) {
+      throw new Error(`${name}: ${field} says "${text.match(claim)[0]}", but the app sends anonymous usage statistics (docs/TELEMETRY.md).`);
+    }
+  }
+}
+
 /** Guideline 3.1.2: auto-renewing subscriptions need price, length and links to terms and privacy in the listing. */
 const SUBSCRIPTION_PRICES = ['$1.99', '$19.99'];
 /** Terms of Use for every Tini App. It incorporates Apple's standard EULA for App Store licences. */
@@ -103,9 +134,14 @@ function regionalAnswer(app) {
  */
 function freeReviewNotes(app) {
   if (!app.audience) throw new Error(`${app.name}: set audience with purpose for the App Review notes.`);
-  const services = app.services ?? [
-    'None. There is no account, login, server, analytics, advertising, AI service or payment processor, and the app makes no network requests.',
-    app.reminders ? 'Reminders are local notifications, requested only when the user turns a reminder on.' : 'The app uses no notifications.',
+  refuseFalseClaims(app.name, 'services', app.services);
+  const services = [
+    app.services ??
+      [
+        'There is no account, login, advertising, AI service or payment processor.',
+        app.reminders ? 'Reminders are local notifications, requested only when the user turns a reminder on.' : 'The app uses no notifications.',
+      ].join(' '),
+    USAGE_STATISTICS,
   ].join(' ');
   return [
     `2. Purpose and audience: ${app.purpose} Audience: ${app.audience}`,
@@ -121,18 +157,20 @@ function reviewNotes(app) {
   if (app.free && app.purpose) return freeReviewNotes(app);
   if (app.free) {
     return [
-      `${app.name} is a free offline record keeper. There is no account, login, server or in-app purchase: records are stored only on the device, so no demo account is needed.`,
+      `${app.name} is a free offline record keeper. There is no account, login or in-app purchase: records are stored only on the device, so no demo account is needed.`,
       `To try it: ${app.tryIt}`,
       app.reminders
-        ? 'Reminders are local notifications, requested only when the user turns a reminder on. The app makes no network requests.'
-        : 'The app makes no network requests and uses no notifications.',
+        ? 'Reminders are local notifications, requested only when the user turns a reminder on.'
+        : 'The app uses no notifications.',
+      USAGE_STATISTICS,
     ].join('\n\n');
   }
   return [
-    `${app.name} is an offline record keeper. There is no account, login or server: records are stored only on the device, so no demo account is needed.`,
+    `${app.name} is an offline record keeper. There is no account or login: records are stored only on the device, so no demo account is needed.`,
     `To try it: ${app.tryIt}`,
     `The free plan keeps one ${app.assetNoun} with unlimited history. Adding a second ${app.assetNoun}, or opening Settings > See ${app.name} Pro, shows the paywall with the two auto-renewable subscriptions (${app.name} Pro monthly and annual) sold through StoreKit. Restore purchases, Terms of use (Apple standard EULA) and Privacy links are on that screen.`,
-    'Reminders are local notifications requested only when the user turns on a reminder in Pro. The app makes no network requests apart from StoreKit.',
+    'Reminders are local notifications requested only when the user turns on a reminder in Pro. Network use is limited to StoreKit and the usage statistics below.',
+    USAGE_STATISTICS,
   ].join('\n\n');
 }
 
@@ -212,6 +250,10 @@ function localizedInfo(app, base, update) {
 }
 
 function appleMetadata(app) {
+  for (const field of ['description', 'promoText', 'releaseNotes', 'purpose']) refuseFalseClaims(app.name, field, app[field]);
+  for (const [locale, l] of Object.entries(app.locales ?? {})) {
+    for (const field of ['description', 'promoText', 'releaseNotes']) refuseFalseClaims(`${app.name} ${locale}`, field, l[field]);
+  }
   const keywords = app.keywords.join(',');
   if (keywords.length > 100) throw new Error(`${app.name}: keywords are ${keywords.length} characters (max 100).`);
   for (const [field, max] of [['title', 30], ['subtitle', 30], ['promoText', 170]]) {
@@ -251,4 +293,4 @@ function appleMetadata(app) {
   };
 }
 
-module.exports = { appleMetadata, ADVISORY_NONE };
+module.exports = { appleMetadata, ADVISORY_NONE, USAGE_STATISTICS, FALSE_CLAIMS };

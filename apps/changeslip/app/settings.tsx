@@ -1,5 +1,6 @@
 import { Linking, StyleSheet, Text } from 'react-native';
 import Constants from 'expo-constants';
+import { TelemetryConsentToggle } from '@foundry/telemetry';
 import { useRecords } from '../src/state/AppState';
 import { LINKS } from '../src/links';
 import { Banner, Body, Button, Screen, SectionLabel } from '../src/ui/components';
@@ -24,6 +25,7 @@ export default function Settings() {
         tax or accounting advice. An approval record notes who agreed, when and how; it is not an electronic signature and
         has no legal effect of its own. Check your contract for how changes must be agreed.
       </Body>
+      <TelemetryConsentToggle p={{ ink: p.ink, muted: p.muted, accent: p.accent, border: p.rule, surface: p.panel }} />
       <Button kind="quiet" label="Privacy" onPress={() => void Linking.openURL(LINKS.privacy)} />
       <Button kind="quiet" label="Support" onPress={() => void Linking.openURL(LINKS.support)} />
       <Text style={[styles.version, { color: p.muted }]}>{`Version ${Constants.expoConfig?.version ?? 'unknown'}`}</Text>

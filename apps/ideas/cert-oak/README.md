@@ -13,7 +13,7 @@ npm run idea:start -- cert-oak
 
 ## Current scope
 
-Record certification deadlines, user-entered credits and evidence. Shared offline Idea Lab renderer: typed inputs, local CRUD, timeline workflow, CSV and confirmation-gated JSON export/restore. Private, local records. No account, billing, backend, telemetry or scheduled notifications.
+Record certification deadlines, user-entered credits and evidence. Shared offline Idea Lab renderer: typed inputs, local CRUD, timeline workflow, CSV and confirmation-gated JSON export/restore. Private, local records. No account, billing or scheduled notifications. Anonymous usage statistics (app opens, session length, feature counts) go to our own server, are not linked to you and are on until you turn them off in "Your data".
 
 Fields: Certification; Renewal deadline; Issuer; Credits required (entered); Credits earned (entered); Evidence reference; Official rules or URL.
 

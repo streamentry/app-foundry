@@ -22,6 +22,7 @@ run on a device yet.
 - [ ] Each empty tab (Meetings, Incidents, Claims) shows its symbol, one line and its Add button, and no second Add.
 - [ ] Simulate an unreadable database: "Your records cannot be opened", Save copy opens the share sheet, Reset asks twice.
 - [ ] The app works in airplane mode. No network prompt appears.
+- [ ] Settings shows "Share anonymous usage statistics" (only in a build with telemetry configured). It is on at first launch; turning it off survives a restart; the app works the same either way.
 
 ### Binder tabs and page turns
 - [ ] Four tabs on the leading edge show a symbol and a word (Overview, Meetings, Incidents, Claims). The open tab is

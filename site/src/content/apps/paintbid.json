@@ -40,7 +40,7 @@
     },
     {
       "q": "Does PaintBid work offline?",
-      "a": "Yes. PaintBid makes no network requests, so you can measure rooms and build a quote on site with no internet or signal."
+      "a": "Yes. PaintBid works offline, so you can measure rooms and build a quote on site with no internet or signal."
     },
     {
       "q": "Does PaintBid include paint prices or labor rates?",
@@ -48,7 +48,7 @@
     },
     {
       "q": "Where is my data stored?",
-      "a": "Your quotes and rates stay on your device. There is no account. You can export CSV, make a backup file and restore it later."
+      "a": "Your quotes and rates stay on your device. There is no account. You can export CSV, make a backup file and restore it later. Anonymous usage statistics are on until you turn them off in Settings."
     },
     {
       "q": "Can I see how a figure was worked out?",

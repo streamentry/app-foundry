@@ -46,14 +46,17 @@ are available in the developer accounts.
   - Export your roster as CSV when you choose.
 
   Your schedule stays on your device. The app has no account, cloud sync,
-  advertising, or analytics. It is not a time clock, payroll calculator,
-  employer roster, or cloud backup.
+  or advertising. It sends anonymous usage statistics (app opens, session
+  length, feature counts) to our own server, not linked to you and not used
+  for tracking; turn it off in Settings. It is not a time clock, payroll
+  calculator, employer roster, or cloud backup.
 
 - Privacy policy: <https://runlumi.app/apps/privacy/>
 - Support email: `app@cjs.vn`
 - Support website: <https://runlumi.app/apps/support/>
 - Screenshots: capture from the approved production build after Android device QA.
-- Data safety and content rating: complete in Play Console from the final binary and SDK inventory.
+- Data safety and content rating: complete in Play Console from the final binary and SDK inventory. Data safety: App activity: App interactions; Device or other IDs. Collected, not shared, encrypted in transit, purpose Analytics. Can be turned off in Settings.
+- App Store privacy label: Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID). Data Used to Track You: none.
 
 ## Release gates still open
 

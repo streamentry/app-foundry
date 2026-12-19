@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AccessibilityInfo, Alert, Linking, Platform, Pressable, ScrollView, Share, Text, TextInput, View } from 'react-native';
 import Constants from 'expo-constants';
 import { Icon, type IconName } from '@foundry/icons';
+import { TelemetryConsentToggle } from '@foundry/telemetry';
 import { deletedMessage } from '../src/announce';
 import { amountText, CURRENCIES, currencyOf, parseAmount, toCsv } from '../src/domain';
 import { hapticSelection } from '../src/haptics';
@@ -83,12 +84,16 @@ export default function SettingsScreen() {
       </Section>
       <Section t={t} title="About">
         <View style={box}>
+          <View style={{ paddingHorizontal: 16 }}>
+            <TelemetryConsentToggle p={{ ink: t.ink, muted: t.muted, accent: t.accent, border: t.line, surface: t.card }} />
+          </View>
+          {rule}
           <Row t={t} icon="privacy" label="Privacy" onPress={() => void Linking.openURL(LINKS.privacy)} />
           {rule}
           <Row t={t} icon="info" label="Support" onPress={() => void Linking.openURL(LINKS.support)} />
         </View>
       </Section>
-      <Text style={{ color: t.muted, fontSize: 13, textAlign: 'center' }}>Spendbook {version} · No ads, no account. Expenses stay on this device.</Text>
+      <Text style={{ color: t.muted, fontSize: 13, textAlign: 'center' }}>Spendbook {version} · No ads, no account. Expenses stay on this device. Anonymous usage statistics are on until you turn them off in Settings.</Text>
     </ScrollView>
     <View pointerEvents="box-none" style={{ position: 'absolute', left: 16, right: 16, bottom: 24 }}>
       <View style={{ ...COLUMN }}><UndoBar t={t} /></View>

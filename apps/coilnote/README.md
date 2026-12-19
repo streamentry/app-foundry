@@ -12,8 +12,8 @@ gauge app tied to one brand of probes, or notes on an invoice.
 CoilNote records what the user enters and does subtraction on it. It has **no pressure-temperature tables**, does not
 suggest a charge, does not diagnose a system and makes no claim about codes, standards or compliance. Targets are
 values the user enters from the equipment manufacturer. Result words (WITHIN TARGET, HIGH, LOW, NO TARGET SET)
-compare a figure with the user's own target and nothing more. Local-only: no account, network, analytics or
-notifications.
+compare a figure with the user's own target and nothing more. Local-only: no account, no third-party analytics or
+notifications. The only network traffic is anonymous usage statistics (Settings switch, on by default; `docs/TELEMETRY.md`).
 
 ## Launch and price hypothesis
 

@@ -55,7 +55,7 @@ const s: Strings = {
   privacy: 'Confidentialité',
   support: 'Assistance',
   terms: 'Conditions d\'utilisation',
-  footer: "Sans pub, sans compte. Fonctionne hors ligne. Rien ne quitte cet appareil.",
+  footer: "Sans pub, sans compte. Fonctionne hors ligne. Tes saisies restent sur cet appareil.",
   noCurrency: "Devises non incluses : les taux exigent Internet.",
 };
 

@@ -58,6 +58,7 @@ Record only what was actually run. Screenshots go in `qa/`. All steps on iOS and
 ### Settings
 
 - [ ] Business name, contact and default tax save and are offered on the next CO. Privacy and Support links open.
+- [ ] Settings shows "Share anonymous usage statistics" (only in a build with telemetry configuration). It is on by default; turning it off sends nothing and the choice survives a restart.
 
 ### Accessibility and layout
 

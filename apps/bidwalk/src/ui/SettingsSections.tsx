@@ -73,7 +73,7 @@ export function RecordsSection({ run, busy, refresh }: { run: Run; busy: boolean
   return (
     <>
       <SectionLabel icon="privacy">Your records</SectionLabel>
-      <Body muted>Everything stays on this device. Nothing is uploaded unless you choose where to send a file.</Body>
+      <Body muted>Your bids stay on this device. Nothing is uploaded unless you choose where to send a file. Anonymous usage statistics are on until you turn them off in the About section.</Body>
       <Button kind="quiet" icon="exportTable" label="Export CSV" accessibilityLabel="Export all lines as a CSV file" disabled={busy}
         onPress={() => void run(async () => `Exported ${plural(await shareLinesCSV(), 'line', 'lines')}.`)} />
       <Button kind="quiet" icon="backup" label="Save backup" accessibilityLabel="Save a backup file" disabled={busy} onPress={() => void run(async () => { await shareBackup(); return null; })} />

@@ -39,11 +39,11 @@
     },
     {
       "q": "Does CoilNote work offline?",
-      "a": "Yes. It makes no network requests, so you can enter readings and review history in an attic or basement with no signal."
+      "a": "Yes. It works offline, so you can enter readings and review history in an attic or basement with no signal."
     },
     {
       "q": "Where are my records stored?",
-      "a": "On your device, in a local database. There is no cloud sync, analytics or tracking. Files and text leave the app only when you choose a destination in the share sheet."
+      "a": "On your device, in a local database. There is no cloud sync and no tracking. Files and text leave the app only when you choose a destination in the share sheet. Anonymous usage statistics are on until you turn them off in Settings."
     },
     {
       "q": "Does CoilNote give saturation temperatures?",

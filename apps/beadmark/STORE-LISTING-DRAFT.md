@@ -38,13 +38,15 @@ certification record. Follow your own procedure and your inspection authority.
 
 ## Review notes (draft)
 
-Free offline record keeper. No account, login, server or in-app purchase. To try it: add a welder, add a
+Free offline record keeper. No account, login or in-app purchase. To try it: add a welder, add a
 qualified process, tap Log inspection, add a project when asked, enter a joint ID and tap ACCEPT. Reminders are
-local notifications requested only when the user turns them on. No network requests.
+local notifications requested only when the user turns them on. The app sends anonymous usage statistics (see the privacy label).
 
 ## Privacy label (draft)
 
-Data not collected. Records stay on the device. Local notifications only. Tracking: none.
+Apple: Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID). Data Used to Track You: none. Collection can be turned off in Settings.
+Google Play Data safety: App activity (App interactions) and Device or other IDs. Collected, not shared, encrypted in transit, purpose Analytics. Can be turned off in Settings.
+Records stay on the device. Local notifications only. Tracking: none. Sends anonymous usage statistics (app opens, session length, feature counts) to our own server. Not linked to you, not used for tracking. Turn it off in Settings.
 
 ## Screenshots (to capture from a signed build)
 

@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@foundry/icons';
+import { TelemetryConsentToggle } from '@foundry/telemetry';
 import { deleteAllData } from '../../data/repository';
-import { t } from '../../i18n';
+import { locale, t } from '../../i18n';
 import { backupAge, backupWords } from '../../domain/backupAge.ts';
 import type { Backup } from '../../domain/index.ts';
 import { useApp } from '../../state/AppState';
@@ -69,6 +70,7 @@ export function DataSection({ run, busy, refresh }: { run: Run; busy: boolean; r
     <>
       <SectionLabel icon="offline">{t.yourData}</SectionLabel>
       <Body muted>{t.staysOnDevice}</Body>
+      <TelemetryConsentToggle p={{ ink: p.ink, muted: p.muted, accent: p.accent, border: p.rule, surface: p.panel }} locale={locale} />
       <View accessible accessibilityLabel={words} style={styles.status}>
         <Icon name={fresh ? 'backup' : 'warning'} size={20} color={fresh ? p.accent : p.outside} />
         <Text style={[styles.statusText, { color: p.ink }]}>{words}</Text>

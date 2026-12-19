@@ -55,7 +55,7 @@ const s: Strings = {
   privacy: '隐私',
   support: '支持',
   terms: '使用条款',
-  footer: '无广告，无需账号，可离线使用。数据不会离开此设备。',
+  footer: '无广告，无需账号，可离线使用。你输入的内容仅保存在此设备上。',
   noCurrency: '不含货币：汇率需要联网。',
 };
 

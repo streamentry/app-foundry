@@ -55,7 +55,7 @@ const s: Strings = {
   privacy: 'Prywatność',
   support: 'Pomoc',
   terms: 'Warunki użytkowania',
-  footer: 'Bez reklam i konta. Działa offline. Nic nie opuszcza tego urządzenia.',
+  footer: 'Bez reklam i konta. Działa offline. To, co wpiszesz, zostaje na tym urządzeniu.',
   noCurrency: 'Brak walut: kursy wymagają internetu.',
 };
 

@@ -79,7 +79,7 @@ const s: Strings = {
   resetBody: 'Jocurile rezolvate și cele mai bune timpuri se șterg. Jocul curent rămâne.',
   cancel: 'Anulează',
   reset: 'Resetează',
-  footer: 'Fără reclame, fără cont. Totul rămâne pe acest dispozitiv.',
+  footer: 'Fără reclame, fără cont. Jocurile tale rămân pe acest dispozitiv.',
 };
 
 export default s;

@@ -55,7 +55,7 @@ const s: Strings = {
   privacy: 'Privadesa',
   support: 'Assistència',
   terms: 'Condicions d’ús',
-  footer: 'Sense anuncis ni compte. Funciona sense connexió. Res no surt del dispositiu.',
+  footer: 'Sense anuncis ni compte. Funciona sense connexió. El que introdueixes es queda en aquest dispositiu.',
   noCurrency: 'No inclou divises: els canvis necessiten internet.',
 };
 

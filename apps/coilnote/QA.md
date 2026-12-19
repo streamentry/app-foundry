@@ -18,6 +18,7 @@ run on a device yet.
 - [ ] Clean install: home shows "Add the first unit you service", no list, one primary button "Add your first unit".
 - [ ] The copy "Use your gauge's saturation reading and the equipment manufacturer's targets." is visible.
 - [ ] No network prompt, no notification prompt, no permission prompt at any point.
+- [ ] Settings shows "Share anonymous usage statistics" (only in a build with telemetry configuration). It is on by default; turning it off sends nothing and the choice survives a restart.
 
 ### Unit form
 

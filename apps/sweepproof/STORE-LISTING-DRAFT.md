@@ -36,10 +36,13 @@ cleaning took place, track location, or give health, safety or compliance advice
 
 ## Review notes
 
-Free offline app, no account or login, so no demo account is needed. To try it: add a site, add a task, start a visit,
+Free offline app, no account or login, so no demo account is needed. It sends anonymous usage statistics, which Settings turns off. To try it: add a site, add a task, start a visit,
 mark the task Done, finish the visit, then open the site and share the report as a PDF.
 
 ## Privacy label (to confirm in App Store Connect)
 
-Data not collected. No tracking. Records, including contact names, phone numbers and email addresses the user enters
-for sites, stay in a local database. No network requests.
+Data Not Linked to You: Usage Data (Product Interaction) and Identifiers (Device ID), purpose Analytics. Data Used to
+Track You: none. Records, including contact names, phone numbers and email addresses the user enters for sites, stay in
+a local database. The app sends anonymous usage statistics (app opens, session length, feature counts) to our own
+server, not linked to the user and not used for tracking; Settings turns it off. Google Play Data safety: App activity
+(App interactions) and Device or other IDs, collected, not shared, encrypted in transit, purpose Analytics.

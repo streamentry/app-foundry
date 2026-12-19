@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Alert, Pressable, Text, View } from 'react-native';
 import { BrandHeading, ErrorLine, Field, Screen, Tap, TimeField, dayKey, uniqueId, useLocalRecords, useProductTheme } from '@foundry/mobile-kit';
 import { dueToday, isLogged, makeMedication, toggleLog, type Medication } from '../src/domain';
+import { YourData } from '../src/YourData';
 
 export default function MedicationScreen() {
   const { theme, p } = useProductTheme('medication-checklist');
@@ -78,6 +79,7 @@ export default function MedicationScreen() {
       <Tap label={editing?'Save changes':'Add to checklist'} p={p} onPress={()=>{void save();}} disabled={store.loading} />
       {editing?<Tap label="Cancel" kind="quiet" p={p} onPress={()=>{setEditing(null);setName('');}}/>:null}
     </View>
+    <YourData p={p} />
     <Text style={{color:p.muted,lineHeight:21,fontSize:13}}>
       For personal tracking only. Not medical advice, dosage guidance, or an emergency reminder service. No notifications or caregiver sync are included yet. Do not change prescribed medicines based on this app.
     </Text>

@@ -36,6 +36,7 @@ Record only what was actually run. Screenshots go in `qa/`. Full release scoring
 - [ ] A site name containing `<b>x</b>` renders as text in the PDF.
 - [ ] CSV export opens the share sheet; a note beginning `=` is neutralised in a spreadsheet; missed rows are present.
 - [ ] Backup, Delete all (two confirmations), Restore round-trips everything; a malformed or foreign file is rejected with no change.
+- [ ] Settings shows "Share anonymous usage statistics" (only in a build with telemetry configuration). It is on by default; turning it off sends nothing and the choice survives a restart.
 - [ ] Delete site, area and task each ask for confirmation.
 - [ ] Unreadable database shows the error banner with Export backup and Reset data (confirmed).
 - [ ] VoiceOver / TalkBack: state chips read as words; the ring reads "n of m sites done today"; task controls read as a radio group with the task name; footers are reachable.

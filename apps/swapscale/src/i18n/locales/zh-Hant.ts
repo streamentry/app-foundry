@@ -55,7 +55,7 @@ const s: Strings = {
   privacy: '隱私權',
   support: '支援',
   terms: '使用條款',
-  footer: '無廣告、免註冊、可離線使用。資料不會離開此裝置。',
+  footer: '無廣告、免註冊、可離線使用。你輸入的內容僅儲存在這部裝置上。',
   noCurrency: '不含貨幣：匯率需要連線網路。',
 };
 

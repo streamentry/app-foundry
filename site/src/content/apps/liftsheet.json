@@ -39,11 +39,11 @@
     },
     {
       "q": "Does LiftSheet work offline?",
-      "a": "Yes. It makes no network requests, so you can inspect, price and make PDFs in a driveway or garage with no internet or signal."
+      "a": "Yes. It works offline, so you can inspect, price and make PDFs in a driveway or garage with no internet or signal."
     },
     {
       "q": "Where are my inspections stored?",
-      "a": "On your device, in a local database. There is no cloud sync, analytics or tracking. PDFs, CSV files and backups are created only when you ask."
+      "a": "On your device, in a local database. There is no cloud sync and no tracking. PDFs, CSV files and backups are created only when you ask. Anonymous usage statistics are on until you turn them off in Settings."
     },
     {
       "q": "Does LiftSheet grade the car for me?",

@@ -80,7 +80,7 @@ const s: Strings = {
   resetBody: 'Počty vyriešených hlavolamov a rekordy sa odstránia. Aktuálny hlavolam zostane.',
   cancel: 'Zrušiť',
   reset: 'Obnoviť',
-  footer: 'Bez reklám a bez účtu. Všetko zostáva v tomto zariadení.',
+  footer: 'Bez reklám a bez účtu. Vaše hry zostávajú v tomto zariadení.',
 };
 
 export default s;

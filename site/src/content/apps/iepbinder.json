@@ -40,7 +40,7 @@
     },
     {
       "q": "Does IEPBinder work offline?",
-      "a": "Yes. The app has no account and makes no network requests, so you can add meetings, incidents and claims without an internet connection."
+      "a": "Yes. The app has no account and works offline, so you can add meetings, incidents and claims without an internet connection."
     },
     {
       "q": "Does IEPBinder give legal advice or submit claims?",
@@ -48,7 +48,7 @@
     },
     {
       "q": "Where are my child's records stored?",
-      "a": "On your device only. Each binder is identified by a first name or initials. You can share a PDF, a claims table or a CSV when you choose."
+      "a": "On your device only. Each binder is identified by a first name or initials. You can share a PDF, a claims table or a CSV when you choose. Anonymous usage statistics are on until you turn them off in Settings."
     },
     {
       "q": "Is IEPBinder on Android?",

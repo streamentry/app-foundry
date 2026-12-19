@@ -40,11 +40,11 @@
     },
     {
       "q": "Does BeadMark work offline?",
-      "a": "Yes. It makes no network requests of its own, so you can log inspections and check continuity with no internet or signal on site."
+      "a": "Yes. It works offline, so you can log inspections and check continuity with no internet or signal on site."
     },
     {
       "q": "Where is my data stored?",
-      "a": "On your device, in a local database. There is no cloud sync, analytics or tracking. CSV and backup files are created only when you ask."
+      "a": "On your device, in a local database. There is no cloud sync and no tracking. CSV and backup files are created only when you ask. Anonymous usage statistics are on until you turn them off in Settings."
     },
     {
       "q": "Does BeadMark decide if a welder is qualified?",

@@ -20,6 +20,7 @@ default and the largest text size, and with reduce motion on and off. Nothing be
 - [ ] Home with no rules shows the gauge symbol, "No rules set" and Add rule. With no trips it shows the travel symbol, "No trips yet" and one Add trip button.
 - [ ] Simulate an unreadable database: Home shows "Your records cannot be opened", Save copy opens the share sheet, Reset asks twice.
 - [ ] The app works in airplane mode. No network, location or notification prompt appears at any point.
+- [ ] Settings shows "Share anonymous usage statistics" (only in a build with telemetry configured). It is on at first launch; turning it off survives a restart; the app works the same either way.
 
 ### Rules and counting
 - [ ] Add a rule with two places, limit 90, rolling 180 days, travel days Both. Empty name, no places, limit 0, limit "9.5" and window length 0 are each rejected inline.

@@ -123,6 +123,7 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] PRIV-05 Review dependency and configuration risks that affect the candidate. Verify shipping builds contain only the intended entitlements, permissions, endpoints, and debug settings.
 - [ ] PRIV-06 Review claims, consent, cancellation, and destructive actions. Confirm the app explains limits and avoids misleading health, financial, legal, safety, or notification promises.
 - [ ] PRIV-07 (If sign-in, network sync, or sensitive sharing is offered) Verify account and record isolation, session expiry, logout, revocation, and deliberate sharing or deletion in the test environment.
+- [ ] PRIV-08 Anonymous usage statistics: with a build that has the telemetry configuration, the Settings switch "Share anonymous usage statistics" shows, is on by default and shows the text in the app language; turning it off stops sending and stays off after a restart; a build without configuration hides the switch. The store listing, privacy page and App Review notes say the app sends anonymous usage statistics, never puzzles and times. On-device not run.
 
 ## STORE — Store and monetization
 

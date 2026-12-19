@@ -1,11 +1,13 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { TelemetryProvider } from '@foundry/telemetry';
 import { AppStateProvider } from '../src/state/AppState';
 import { fonts, useHoistTheme } from '../src/ui/theme';
 
 export default function RootLayout() {
   const { p, dark } = useHoistTheme();
   return (
+    <TelemetryProvider>
     <AppStateProvider>
       <Stack
         screenOptions={{
@@ -32,5 +34,6 @@ export default function RootLayout() {
       </Stack>
       <StatusBar style={dark ? 'light' : 'dark'} />
     </AppStateProvider>
+    </TelemetryProvider>
   );
 }

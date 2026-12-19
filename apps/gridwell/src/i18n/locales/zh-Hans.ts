@@ -68,7 +68,7 @@ const s: Strings = {
   resetBody: '完成数量和最佳用时将被删除。当前谜题会保留。',
   cancel: '取消',
   reset: '重置',
-  footer: '无广告，无需账号。所有数据都保存在此设备上。',
+  footer: '无广告，无需账号。你的对局仅保存在此设备上。',
 };
 
 export default s;

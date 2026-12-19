@@ -42,13 +42,15 @@ you whether an installation is acceptable. Check results against the rules that 
 
 ## Review notes
 
-Free offline app: no account, login, server or in-app purchase, so no demo account is needed. To try it: open Voltage
+Free offline app: no account, login or in-app purchase, so no demo account is needed. To try it: open Voltage
 drop, enter 100 A, 200 ft, size 2, 240 V (K 12.9 for copper), read the working under the result and choose Save to a
-job sheet. No network requests and no notifications.
+job sheet. No notifications. The app sends anonymous usage statistics (see the privacy label answers).
 
 ## Privacy label answers (draft)
 
-Data not collected. No tracking. No third-party SDKs. Local storage only, shared only when the user exports a file.
+Apple: Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID). Data Used to Track You: none. Collection can be turned off in Settings.
+Google Play Data safety: App activity (App interactions) and Device or other IDs. Collected, not shared, encrypted in transit, purpose Analytics. Can be turned off in Settings.
+No third-party SDKs. Sends anonymous usage statistics (app opens, session length, feature counts) to our own server. Not linked to you, not used for tracking. Turn it off in Settings. Calculations and job sheets are stored only on the device and shared only when the user exports a file.
 
 ## Screenshots
 

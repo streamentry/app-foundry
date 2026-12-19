@@ -125,9 +125,22 @@ curl -s -o /dev/null -w '%{http_code}\n' https://runlumi.app/apps/<app>/privacy/
 ```
 
 Apple has no public API for App Privacy. Before the first submission of each app, open App Store Connect → the app →
-App Privacy, answer the data-collection questions truthfully and press **Publish**. For a Foundry app that keeps
-everything on the device with no analytics, account or network calls, the answer is **Data Not Collected**. Without
-it, submission fails with `STATE_ERROR.APP_DATA_USAGES_REQUIRED`.
+App Privacy, answer the data-collection questions truthfully and press **Publish**. Every Foundry app sends anonymous
+usage statistics through `@foundry/telemetry` ([TELEMETRY.md](TELEMETRY.md)), so the answer is **not** "Data Not
+Collected". Use the label from `docs/TELEMETRY.md`:
+
+- Data Used to Track You: **none**.
+- Data Linked to You: **none**.
+- Data Not Linked to You: **Usage Data → Product Interaction** and **Identifiers → Device ID**, purpose Analytics (the
+  Device ID is a random install ID, not a hardware or advertising ID).
+
+The label must match `NSPrivacyCollectedDataTypes` in the app's `app.json` and the privacy page. An app already
+published as "Data Not Collected" (see `release-queue.md`) must republish App Privacy with this label before its
+next submission. Without a published label, submission fails with `STATE_ERROR.APP_DATA_USAGES_REQUIRED`.
+
+For Google Play, answer Data safety the same way: data collected is **App activity → App interactions** and **Device or
+other IDs**, purpose Analytics, not shared with third parties, encrypted in transit, and collection can be turned off in
+Settings. Whether to mark it "optional" is the owner's Play Console choice.
 
 ### 4.3 Dry run, then submit
 

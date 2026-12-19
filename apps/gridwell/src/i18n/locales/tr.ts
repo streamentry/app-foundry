@@ -63,7 +63,7 @@ const s: Strings = {
   resetBody: 'Çözüm sayıları ve en iyi süreler silinir. Mevcut bulmaca kalır.',
   cancel: 'Vazgeç',
   reset: 'Sıfırla',
-  footer: 'Reklam yok, hesap yok. Her şey bu cihazda kalır.',
+  footer: 'Reklam yok, hesap yok. Oyunların bu cihazda kalır.',
 };
 
 export default s;

@@ -136,7 +136,7 @@ export default function Board() {
           ) : (
             <EmptyCard
               title="Start with a welder."
-              text="Add a welder, then the processes they are qualified in. Log each inspection and BeadMark works out how long each process has left in your continuity window. Everything stays on this device."
+              text="Add a welder, then the processes they are qualified in. Log each inspection and BeadMark works out how long each process has left in your continuity window. Your records stay on this device."
             />
           )
         }

@@ -48,7 +48,7 @@
     },
     {
       "q": "Where are my records stored?",
-      "a": "Your records stay on your device. HullLedger has no account and no sync. HullLedger Pro adds backup and restore, so you can save your records to a file and restore them on a new phone."
+      "a": "Your records stay on your device. HullLedger has no account and no sync. HullLedger Pro adds backup and restore, so you can save your records to a file and restore them on a new phone. Anonymous usage statistics are on until you turn them off in Settings."
     },
     {
       "q": "Does HullLedger say whether my boat is safe or compliant?",

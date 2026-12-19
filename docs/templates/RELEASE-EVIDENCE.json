@@ -10,6 +10,7 @@
     "storeAndRecovery": { "passed": false, "evidence": "" },
     "defectReview": { "passed": false, "evidence": "" }
   },
+  "telemetry": { "passed": false, "evidence": "" },
   "platforms": {
     "ios": {
       "appId": "",

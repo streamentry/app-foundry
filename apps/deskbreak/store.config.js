@@ -16,7 +16,7 @@ const metadata = appleMetadata({
   free: true,
   reminders: true,
   purpose:
-    'DeskBreak guides a short seated movement break (30 seconds, 1 minute or 3 minutes) for people who work at a desk. Each break shows one gentle movement at a time: an animated figure performs it, with a live cue, a countdown ring and Pause, Swap move and End early controls. Under Reduce Motion the figure shows still poses. Optional local reminders follow the work days, hours and interval the user chooses, with a lunch mute and a one-tap pause for meetings. The last seven days of completed breaks are shown as a small chart. Everything is stored on the device.',
+    'DeskBreak guides a short seated movement break (30 seconds, 1 minute or 3 minutes) for people who work at a desk. Each break shows one gentle movement at a time: an animated figure performs it, with a live cue, a countdown ring and Pause, Swap move and End early controls. Under Reduce Motion the figure shows still poses. Optional local reminders follow the work days, hours and interval the user chooses, with a lunch mute and a one-tap pause for meetings. The last seven days of completed breaks are shown as a small chart. Settings and break times are stored on the device.',
   audience:
     'adults who sit at a desk for long stretches, at home or in an office, and want a simple prompt to stand up from focus and move gently between meetings.',
   regulated:

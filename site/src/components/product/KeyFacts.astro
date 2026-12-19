@@ -16,6 +16,7 @@ const rows: [string, string][] = [
   ['Account', 'None needed'],
   ['Ads and tracking', 'None'],
   ['Your data', 'Stored on your phone'],
+  ['Usage statistics', 'Anonymous, on by default, off in Settings'],
   ...(content.facts.export ? ([['Export', content.facts.export]] as [string, string][]) : []),
   ...(content.facts.reminders ? ([['Reminders', content.facts.reminders]] as [string, string][]) : []),
   ['Platforms', facts ? `${facts.iPad ? 'iPhone and iPad' : 'iPhone'}, iOS ${facts.minimumOs} or later` : 'Coming to iPhone and iPad'],

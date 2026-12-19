@@ -39,11 +39,11 @@
     },
     {
       "q": "Does AmpBench work offline?",
-      "a": "Yes. The app makes no network requests, so every calculator and your saved job sheets work with no internet or signal."
+      "a": "Yes. The app works offline, so every calculator and your saved job sheets work with no internet or signal."
     },
     {
       "q": "Where are my calculations stored?",
-      "a": "On your device, in a local database. There is no account, sync, analytics or tracking. Text and CSV files and backups are created only when you ask."
+      "a": "On your device, in a local database. There is no account, sync or tracking. Text and CSV files and backups are created only when you ask. Anonymous usage statistics are on until you turn them off in Settings."
     },
     {
       "q": "Does AmpBench show the working?",

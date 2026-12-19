@@ -157,8 +157,8 @@ Submitted for review while the gates above are still open. Both stores hold appr
 
 | Store       | Candidate                                          | State                                                                                                                                            |
 | ----------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| App Store   | 1.0.0 (3), `e4b4820`                               | Waiting for Review, manual release. App Privacy: Data Not Collected. Not a regulated medical device. Age rating declares health/wellness topics. |
-| Google Play | 1.0.0 (4), Android-only Back fix on top of build 3 | Production, 178 countries, sent for review with managed publishing on. Content rating: Everyone / PEGI 3. Data safety: no data collected.        |
+| App Store   | 1.0.0 (3), `e4b4820`                               | Waiting for Review, manual release. App Privacy: Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID); Data Used to Track You: none (update the submitted answers before release). Not a regulated medical device. Age rating declares health/wellness topics. |
+| Google Play | 1.0.0 (4), Android-only Back fix on top of build 3 | Production, 178 countries, sent for review with managed publishing on. Content rating: Everyone / PEGI 3. Data safety: App activity (App interactions) and Device or other IDs, collected, not shared, encrypted in transit, purpose Analytics, can be turned off in Settings (update the submitted answers before release).        |
 
 Checked on the release builds: iPhone 16 Pro Max and iPad Pro 13" simulators (light and dark), Pixel 7 emulator (light and dark). Found and fixed: Android Back during a break closed the app; it now returns home (versionCode 4).
 
