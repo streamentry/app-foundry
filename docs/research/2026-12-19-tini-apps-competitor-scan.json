@@ -7,6 +7,7 @@
       "query": "septic and well log",
       "live": true,
       "rank": 1,
+      "ownRatings": 0,
       "own": {
         "name": "Septic & Well Log: Acrefolio",
         "id": 6843021694,
@@ -23,7 +24,7 @@
         "paid": "mentions",
         "offline": ""
       },
-      "competitors": [
+      "others": [
         {
           "name": "Well & Septic Log",
           "id": 6791612192,
@@ -37,7 +38,7 @@
           "languages": 1,
           "ads": "",
           "account": "says none",
-          "paid": "mentions",
+          "paid": "says none",
           "offline": "mentions"
         },
         {
@@ -111,8 +112,9 @@
       "query": "voltage drop calculator",
       "live": true,
       "rank": null,
+      "ownRatings": 0,
       "own": null,
-      "competitors": [
+      "others": [
         {
           "name": "Southwire® Voltage Drop Calc",
           "id": 440338420,
@@ -200,6 +202,7 @@
       "query": "weld inspection log",
       "live": true,
       "rank": 1,
+      "ownRatings": 0,
       "own": {
         "name": "BeadMark: Weld Inspection Log",
         "id": 6843360142,
@@ -216,7 +219,7 @@
         "paid": "",
         "offline": ""
       },
-      "competitors": [
+      "others": [
         {
           "name": "Miller Weld Setting Calculator",
           "id": 452837820,
@@ -304,8 +307,9 @@
       "query": "remodel estimate app",
       "live": false,
       "rank": null,
+      "ownRatings": null,
       "own": null,
-      "competitors": [
+      "others": [
         {
           "name": "SimplyWise: Cost Estimator",
           "id": 6670619664,
@@ -393,8 +397,9 @@
       "query": "travel day counter",
       "live": false,
       "rank": null,
+      "ownRatings": null,
       "own": null,
-      "competitors": [
+      "others": [
         {
           "name": "WanderDays: Travel Day Counter",
           "id": 6746439862,
@@ -482,8 +487,9 @@
       "query": "quote and invoice app for contractors",
       "live": false,
       "rank": null,
+      "ownRatings": null,
       "own": null,
-      "competitors": [
+      "others": [
         {
           "name": "Joist: Contractor Estimate App",
           "id": 592163563,
@@ -571,8 +577,9 @@
       "query": "medical bill tracker",
       "live": false,
       "rank": null,
+      "ownRatings": null,
       "own": null,
-      "competitors": [
+      "others": [
         {
           "name": "BillGuard Medical Bill Tracker",
           "id": 6764091194,
@@ -660,8 +667,9 @@
       "query": "IT certification renewal tracker",
       "live": true,
       "rank": null,
+      "ownRatings": 0,
       "own": null,
-      "competitors": [
+      "others": [
         {
           "name": "CredMinder: License Tracker",
           "id": 1438352691,
@@ -749,8 +757,9 @@
       "query": "change order app",
       "live": false,
       "rank": null,
+      "ownRatings": null,
       "own": null,
-      "competitors": [
+      "others": [
         {
           "name": "Construction Change Order App",
           "id": 1017681058,
@@ -838,8 +847,9 @@
       "query": "superheat subcooling calculator",
       "live": false,
       "rank": null,
+      "ownRatings": null,
       "own": null,
-      "competitors": [
+      "others": [
         {
           "name": "HVACR Check & Charge",
           "id": 574809181,
@@ -885,7 +895,7 @@
           "languages": 9,
           "ads": "mentions",
           "account": "says none",
-          "paid": "mentions",
+          "paid": "says none",
           "offline": "mentions"
         },
         {
@@ -927,6 +937,7 @@
       "query": "food temperature log",
       "live": true,
       "rank": 6,
+      "ownRatings": 0,
       "own": {
         "name": "ColdHold: Food Temperature Log",
         "id": 6843360735,
@@ -943,7 +954,7 @@
         "paid": "",
         "offline": ""
       },
-      "competitors": [
+      "others": [
         {
           "name": "Temperature Log",
           "id": 1579256016,
@@ -972,7 +983,7 @@
           "updated": "2023-03-07",
           "languages": 1,
           "ads": "",
-          "account": "mentions",
+          "account": "",
           "paid": "mentions",
           "offline": ""
         },
@@ -1031,8 +1042,9 @@
       "query": "desk break reminder",
       "live": false,
       "rank": null,
+      "ownRatings": null,
       "own": null,
-      "competitors": [
+      "others": [
         {
           "name": "Healthy Desk Break Reminder",
           "id": 6763518688,
@@ -1046,7 +1058,7 @@
           "languages": 1,
           "ads": "says none",
           "account": "says none",
-          "paid": "",
+          "paid": "says none",
           "offline": "mentions"
         },
         {
@@ -1120,8 +1132,9 @@
       "query": "water damage drying log",
       "live": false,
       "rank": null,
+      "ownRatings": null,
       "own": null,
-      "competitors": [
+      "others": [
         {
           "name": "DryLog: Drying Log & GPP",
           "id": 6815825204,
@@ -1209,8 +1222,9 @@
       "query": "fire inspection checklist app",
       "live": true,
       "rank": null,
+      "ownRatings": 0,
       "own": null,
-      "competitors": [
+      "others": [
         {
           "name": "FTQ360 Mobile Inspection",
           "id": 1167782263,
@@ -1298,8 +1312,9 @@
       "query": "offline flashcards",
       "live": true,
       "rank": null,
+      "ownRatings": 0,
       "own": null,
-      "competitors": [
+      "others": [
         {
           "name": "Flash Cards Flashcards Maker",
           "id": 669486043,
@@ -1345,7 +1360,7 @@
           "languages": 1,
           "ads": "says none",
           "account": "says none",
-          "paid": "mentions",
+          "paid": "says none",
           "offline": "mentions"
         },
         {
@@ -1387,8 +1402,9 @@
       "query": "sudoku offline",
       "live": true,
       "rank": null,
+      "ownRatings": 0,
       "own": null,
-      "competitors": [
+      "others": [
         {
           "name": "Sudoku.com - Number Games",
           "id": 1193508329,
@@ -1418,7 +1434,7 @@
           "languages": 12,
           "ads": "mentions",
           "account": "",
-          "paid": "",
+          "paid": "says none",
           "offline": "mentions"
         },
         {
@@ -1476,8 +1492,9 @@
       "query": "elevator maintenance log",
       "live": false,
       "rank": null,
+      "ownRatings": null,
       "own": null,
-      "competitors": [
+      "others": [
         {
           "name": "Invitation Homes Maintenance",
           "id": 1547390284,
@@ -1565,8 +1582,9 @@
       "query": "boat maintenance log",
       "live": true,
       "rank": null,
+      "ownRatings": 0,
       "own": null,
-      "competitors": [
+      "others": [
         {
           "name": "HullBook: Boat Maintenance Log",
           "id": 6789323006,
@@ -1654,8 +1672,9 @@
       "query": "IEP meeting tracker",
       "live": true,
       "rank": null,
+      "ownRatings": 0,
       "own": null,
-      "competitors": [
+      "others": [
         {
           "name": "Zoom Workplace",
           "id": 546505307,
@@ -1743,8 +1762,9 @@
       "query": "lab results tracker",
       "live": false,
       "rank": null,
+      "ownRatings": null,
       "own": null,
-      "competitors": [
+      "others": [
         {
           "name": "Lab Report tracking",
           "id": 6814425773,
@@ -1790,7 +1810,7 @@
           "languages": 1,
           "ads": "",
           "account": "says none",
-          "paid": "mentions",
+          "paid": "says none",
           "offline": ""
         },
         {
@@ -1832,8 +1852,9 @@
       "query": "plant watering reminder",
       "live": true,
       "rank": null,
+      "ownRatings": 0,
       "own": null,
-      "competitors": [
+      "others": [
         {
           "name": "Plant Watering Reminder",
           "id": 1592638714,
@@ -1846,7 +1867,7 @@
           "updated": "2026-12-15",
           "languages": 15,
           "ads": "",
-          "account": "mentions",
+          "account": "",
           "paid": "",
           "offline": ""
         },
@@ -1863,7 +1884,7 @@
           "languages": 1,
           "ads": "says none",
           "account": "says none",
-          "paid": "mentions",
+          "paid": "says none",
           "offline": ""
         },
         {
@@ -1921,8 +1942,9 @@
       "query": "car inspection estimate app",
       "live": false,
       "rank": null,
+      "ownRatings": null,
       "own": null,
-      "competitors": [
+      "others": [
         {
           "name": "CCC Mobile™ - Quick Estimate",
           "id": 1218370634,
@@ -2000,7 +2022,7 @@
           "languages": 1,
           "ads": "",
           "account": "",
-          "paid": "mentions",
+          "paid": "says none",
           "offline": ""
         }
       ]
@@ -2010,8 +2032,9 @@
       "query": "painting estimate app",
       "live": false,
       "rank": null,
+      "ownRatings": null,
       "own": null,
-      "competitors": [
+      "others": [
         {
           "name": "BidCoat: Painting Estimate App",
           "id": 6815941425,
@@ -2099,8 +2122,9 @@
       "query": "co-parenting log app",
       "live": false,
       "rank": null,
+      "ownRatings": null,
       "own": null,
-      "competitors": [
+      "others": [
         {
           "name": "TalkingParents: Co-Parent App",
           "id": 1092220726,
@@ -2146,7 +2170,7 @@
           "languages": 8,
           "ads": "",
           "account": "mentions",
-          "paid": "mentions",
+          "paid": "says none",
           "offline": ""
         },
         {
@@ -2177,7 +2201,7 @@
           "updated": "2026-12-07",
           "languages": 9,
           "ads": "",
-          "account": "mentions",
+          "account": "",
           "paid": "",
           "offline": ""
         }
@@ -2188,8 +2212,9 @@
       "query": "roof estimate app",
       "live": false,
       "rank": null,
+      "ownRatings": null,
       "own": null,
-      "competitors": [
+      "others": [
         {
           "name": "Roof Estimator",
           "id": 6723899139,
@@ -2277,8 +2302,9 @@
       "query": "RV maintenance log",
       "live": true,
       "rank": null,
+      "ownRatings": 0,
       "own": null,
-      "competitors": [
+      "others": [
         {
           "name": "Recreation.gov",
           "id": 1440487780,
@@ -2324,7 +2350,7 @@
           "languages": 1,
           "ads": "",
           "account": "says none",
-          "paid": "mentions",
+          "paid": "says none",
           "offline": "mentions"
         },
         {
@@ -2366,8 +2392,9 @@
       "query": "reptile feeding tracker",
       "live": true,
       "rank": null,
+      "ownRatings": 0,
       "own": null,
-      "competitors": [
+      "others": [
         {
           "name": "Reptile Rocket: pet tracker",
           "id": 1558082005,
@@ -2444,7 +2471,7 @@
           "updated": "2026-07-25",
           "languages": 3,
           "ads": "",
-          "account": "mentions",
+          "account": "",
           "paid": "",
           "offline": ""
         }
@@ -2455,8 +2482,9 @@
       "query": "cash book for freelancers",
       "live": false,
       "rank": null,
+      "ownRatings": null,
       "own": null,
-      "competitors": [
+      "others": [
         {
           "name": "Fiverr - Freelance Services",
           "id": 346080608,
@@ -2544,8 +2572,9 @@
       "query": "offline expense tracker",
       "live": false,
       "rank": null,
+      "ownRatings": null,
       "own": null,
-      "competitors": [
+      "others": [
         {
           "name": "zero: offline expense tracker",
           "id": 6759560225,
@@ -2633,6 +2662,7 @@
       "query": "meditation timer",
       "live": true,
       "rank": 8,
+      "ownRatings": 0,
       "own": {
         "name": "Meditation Timer: Stillbell",
         "id": 6846739128,
@@ -2649,7 +2679,7 @@
         "paid": "",
         "offline": "mentions"
       },
-      "competitors": [
+      "others": [
         {
           "name": "Insight Timer: Meditate, Sleep",
           "id": 337472899,
@@ -2737,8 +2767,9 @@
       "query": "offline unit converter",
       "live": false,
       "rank": null,
+      "ownRatings": null,
       "own": null,
-      "competitors": [
+      "others": [
         {
           "name": "Offline Unit Converter",
           "id": 6786961471,
@@ -2814,7 +2845,7 @@
           "sizeMb": 31.4,
           "updated": "2025-05-12",
           "languages": 1,
-          "ads": "",
+          "ads": "mentions",
           "account": "",
           "paid": "",
           "offline": ""
@@ -2826,8 +2857,9 @@
       "query": "cleaning visit log app",
       "live": false,
       "rank": null,
+      "ownRatings": null,
       "own": null,
-      "competitors": [
+      "others": [
         {
           "name": "Turno Cleaners",
           "id": 1263301809,
@@ -2905,7 +2937,7 @@
           "languages": 1,
           "ads": "",
           "account": "says none",
-          "paid": "mentions",
+          "paid": "says none",
           "offline": ""
         }
       ]
@@ -2915,8 +2947,9 @@
       "query": "aircraft maintenance tracker",
       "live": false,
       "rank": null,
+      "ownRatings": null,
       "own": null,
-      "competitors": [
+      "others": [
         {
           "name": "Vehicle Maintenance Tracker",
           "id": 1315913699,
@@ -3004,8 +3037,9 @@
       "query": "therapy unit timer",
       "live": false,
       "rank": null,
+      "ownRatings": null,
       "own": null,
-      "competitors": [
+      "others": [
         {
           "name": "Interval Timer Plus",
           "id": 1554256831,
@@ -3035,7 +3069,7 @@
           "languages": 1,
           "ads": "",
           "account": "",
-          "paid": "mentions",
+          "paid": "says none",
           "offline": ""
         },
         {

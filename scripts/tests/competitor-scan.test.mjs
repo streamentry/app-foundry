@@ -11,10 +11,20 @@ test('listingFlags reads explicit "none" claims before mentions', () => {
     offline: 'mentions',
   });
   assert.equal(listingFlags('Upgrade to remove ads').ads, 'mentions');
+  assert.equal(listingFlags('This app is ad-supported').ads, 'mentions');
+  assert.equal(listingFlags('Totally free from ads').ads, 'says none');
   assert.equal(listingFlags('Sign in with Apple to sync').account, 'mentions');
+  assert.equal(listingFlags('No need to create an account').account, 'says none');
   assert.equal(listingFlags('Start your free trial of Premium').paid, 'mentions');
+  assert.equal(listingFlags('No subscription and no in-app purchases').paid, 'says none');
   assert.deepEqual(listingFlags(''), { ads: '', account: '', paid: '', offline: '' });
-  assert.equal(listingFlags('Download today').ads, '', 'no false hit inside a word');
+});
+
+test('listingFlags avoids common false hits', () => {
+  assert.equal(listingFlags('Download today').ads, '', 'no hit inside a word');
+  assert.equal(listingFlags('Log in seconds what you did').account, '');
+  assert.equal(listingFlags('Track the cash register float').account, '');
+  assert.equal(listingFlags('Advertise your business').ads, '');
 });
 
 test('rankOf is 1-based and null when absent', () => {
@@ -23,65 +33,63 @@ test('rankOf is 1-based and null when absent', () => {
   assert.equal(rankOf(results, 9), null);
 });
 
-test('summarize excludes our seller from competitors and keeps our listing', () => {
+test('summarize excludes our seller, ignoring case, and keeps our listing', () => {
   const results = [
     {
       trackId: 10,
       trackName: 'Rival',
-      sellerName: 'Other',
+      sellerName: 'OTHER',
       userRatingCount: 50,
       averageUserRating: 4.5,
       description: 'Contains ads',
     },
-    {
-      trackId: 20,
-      trackName: 'Ours',
-      sellerName: 'Us',
-      userRatingCount: 0,
-      description: 'No ads. Offline.',
-    },
-    { trackId: 30, trackName: 'Sister', sellerName: 'Us' },
+    { trackId: 20, trackName: 'Ours', sellerName: 'US LTD', userRatingCount: 0 },
+    { trackId: 30, trackName: 'Sister', sellerName: 'Us Ltd' },
   ];
-  const row = summarize({ id: 'x', primaryQuery: 'q' }, results, '20', 'Us');
+  const row = summarize({ id: 'x', primaryQuery: 'q' }, results, {
+    ownId: '20',
+    ownSeller: 'Us Ltd',
+    country: 'gb',
+  });
   assert.equal(row.rank, 2);
   assert.equal(row.own.name, 'Ours');
+  assert.equal(row.ownRatings, 0);
   assert.deepEqual(
-    row.competitors.map((c) => c.name),
+    row.others.map((c) => c.name),
     ['Rival'],
   );
-  assert.equal(row.competitors[0].ads, 'mentions');
+  assert.equal(row.others[0].ads, 'mentions');
+  assert.equal(row.others[0].url, 'https://apps.apple.com/gb/app/id10');
 
-  const upper = summarize(
-    { id: 'z', primaryQuery: 'q' },
-    results.map((r) => ({ ...r, sellerName: r.sellerName?.toUpperCase() })),
-    '20',
-    'us',
-  );
-  assert.deepEqual(
-    upper.competitors.map((c) => c.name),
-    ['Rival'],
-    'seller match ignores case',
-  );
+  const unranked = summarize({ id: 'u', primaryQuery: 'q' }, results.slice(0, 1), {
+    ownId: '99',
+    ownSeller: 'Us Ltd',
+    ownRatings: 3,
+  });
+  assert.equal(unranked.rank, null);
+  assert.equal(unranked.ownRatings, 3, 'store-facts count when outside the results');
 
-  const notLive = summarize({ id: 'y', primaryQuery: 'q' }, results, null, null);
+  const notLive = summarize({ id: 'y', primaryQuery: 'q' }, results);
   assert.equal(notLive.live, false);
   assert.equal(notLive.rank, null);
-  assert.equal(notLive.competitors.length, 3);
+  assert.equal(notLive.others.length, 3);
 });
 
-test('toMarkdown counts first places and escapes pipes', () => {
+test('toMarkdown counts first places and escapes table cells', () => {
   const rows = [
     summarize(
       { id: 'a', primaryQuery: 'q|x' },
-      [{ trackId: 1, trackName: 'A|B', sellerName: 'Us' }],
-      '1',
-      'Us',
+      [{ trackId: 1, trackName: 'A|B [x]\nC', sellerName: 'Us' }],
+      { ownId: '1', ownSeller: 'Us' },
     ),
-    summarize({ id: 'b', primaryQuery: 'q' }, [], null, null),
+    summarize({ id: 'b', primaryQuery: 'q' }, [
+      { trackId: 2, trackName: 'R', sellerName: 'Them', userRatingCount: 4 },
+    ]),
   ];
   const md = toMarkdown(rows, { country: 'us', date: '2026-12-19' });
   assert.match(md, /Live apps: 1 of 2\. Ranked first for their own query: 1\./);
-  assert.match(md, /\| a \| q\/x \| 1 \|/);
-  assert.match(md, /A\/B \(ours\)/);
+  assert.match(md, /\| a \| q\/x \| 1 \| 0 \|/);
+  assert.match(md, /\[A\/B x C \(ours\)\]/);
   assert.match(md, /Not live on the App Store yet\./);
+  assert.match(md, /\| \[R\]\(https:\/\/apps\.apple\.com\/us\/app\/id2\) \| Free \| \? \(4\) \|/);
 });

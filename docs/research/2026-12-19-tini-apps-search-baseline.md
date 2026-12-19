@@ -19,16 +19,18 @@ Where each app stands in search on the day the runlumi.app/apps rebuild went liv
 
 - All 14 live apps have **0 ratings**. They first went on sale between 2026-12-05 and 2026-12-18.
 - Nine of the ten unranked apps are found at #1 when searched by their own store name, so the listings are indexed. IEPBinder (released 2026-12-18) was not yet found by name.
-- Several unranked apps already carry the query in their store name (Gridwell is "Sudoku Offline: Gridwell", Flipdeck is "Offline Flashcards: Flipdeck", HullLedger is "Boat Maintenance: HullLedger"). For those, the missing signals are ratings, downloads and listing age, not keywords.
-- Where the leaders are weak (the top result from another seller has under 100 ratings), a few ratings could decide the query: CertOak (leader 41 ratings), FlareCheck (3), HullLedger (0), Leafcue (92), ScaleRota (99), and the top-ten ColdHold (1).
-- Where the leaders are very large (Gridwell against apps with 1.9M ratings, Flipdeck 18K, StillBell 450K, RigAtlas 398K), the primary query is a long-term target; longer, more specific queries are the realistic first goal.
-- Store names that do not carry the page's query: AmpBench ("Electric Calculator" vs "voltage drop calculator"), CertOak ("IT Cert & CPE Tracker" vs "IT certification renewal tracker"), IEPBinder ("School & Therapy" vs "IEP meeting tracker"). Subtitles and keyword fields were not checked here.
+- **Query in the store name, still outside the top 25:** Gridwell ("Sudoku Offline: Gridwell") and Flipdeck ("Offline Flashcards: Flipdeck"). Their other results include apps with hundreds of thousands to millions of ratings (Sudoku.com 1.9M, Quizlet 1.15M). StillBell (#8 for "meditation timer") is in the same position against Insight Timer (450K). For these, the head query is a long-term target and more specific queries are the realistic first goal.
+- **Query not fully in the store name, while small apps that carry it do appear:** HullLedger ("Boat Maintenance: HullLedger"; four of its five other results are named "... Boat Maintenance Log" and have 0 to 3 ratings), RigAtlas ("RV Maintenance: RigAtlas"; two "RV Maintenance Log" apps with 0 ratings appear), Leafcue ("Leafcue: Plant Watering"; a "Water Reminder" app with 0 ratings appears) and CertOak ("IT Cert & CPE Tracker: CertOak"; apps with 0 to 2 ratings appear). Ratings alone do not explain these misses; the wording of the name looks like a factor. This is a hypothesis: subtitles and keyword fields were not checked, and the API order is not the store app's order.
+- **Query wording differs from the name:** AmpBench ("Electric Calculator" vs "voltage drop calculator") and IEPBinder ("School & Therapy" vs "IEP meeting tracker").
+- **Unclear:** ScaleRota ("Reptile Tracker: ScaleRota") and FlareCheck, whose other results are small apps (0 to 1,340 ratings).
+- The "top other result" column is what the search returns, not a judged competitor: it is off-topic for RigAtlas (Recreation.gov), IEPBinder (Zoom) and SoloLedger (Fiverr).
 
 ## Gaps this points to
 
-1. **No live app asks for a rating.** Only DeskBreak (in review) calls the store review API. A well-timed request after a completed task, as DeskBreak does, is the largest available lever on store rank.
-2. **No measurement of web search.** Without Search Console and Bing Webmaster data, the site's effect cannot be seen. Both need the owner's accounts.
-3. **No task-level comparison** for any app except DeskBreak.
+1. **No live app asks for a rating,** although AGENTS.md ("Required review feature for returning users") requires a native review request in every eligible store build. Only DeskBreak (in review) has one.
+2. **Six live store names do not carry their page's primary query:** HullLedger, RigAtlas, Leafcue, CertOak, AmpBench and IEPBinder. A title review under AGENTS.md "Long-tail publishing and offline ASO" would record the current name, a natural challenger and where the term belongs (name, subtitle or keywords). A name change ships as a store update through the normal release process.
+3. **No measurement of web search.** Without Search Console and Bing Webmaster data, the site's effect cannot be seen. Both need the owner's accounts.
+4. **No task-level comparison** for any app except DeskBreak.
 
 ## Rerun
 
