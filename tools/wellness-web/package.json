@@ -1,0 +1,17 @@
+{
+  "private": true,
+  "name": "offline-wellness-web",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node test.cjs"
+  },
+  "dependencies": {
+    "@sparticuz/chromium": "^158.0.1",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.3",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "react-native-web": "^0.22.0",
+    "playwright": "1.62.1"
+  }
+}

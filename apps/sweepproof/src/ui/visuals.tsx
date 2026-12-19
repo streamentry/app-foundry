@@ -1,8 +1,10 @@
 import { useEffect, useRef } from 'react';
 import { Animated, StyleSheet, Text, View } from 'react-native';
 import { Icon, type IconName } from '@foundry/icons';
+import { segmentsLabel, visitSegments, type SegmentKind } from '../domain/segments.ts';
+import type { VisitCounts } from '../domain/types.ts';
 import { useReduceMotion } from './motion';
-import { fonts, space, STATE_ICON, STATE_WORD, stateColor, tabular, useSweepTheme, type StateKey } from './theme';
+import { fonts, space, STATE_ICON, STATE_WORD, stateColor, tabular, useSweepTheme, type StateKey, type SweepPalette } from './theme';
 
 /** State as a symbol and a word on a tinted pill. Colour is never the only signal. */
 export function StateChip({ state, detail }: { state: StateKey; detail?: string }) {
@@ -13,6 +15,55 @@ export function StateChip({ state, detail }: { state: StateKey; detail?: string 
     <View accessible accessibilityLabel={`Status: ${word}`} style={[styles.chip, { borderColor: color }]}>
       <Icon name={STATE_ICON[state]} size={16} color={color} weight="bold" />
       <Text style={[styles.chipText, { color }]}>{word}</Text>
+    </View>
+  );
+}
+
+const LEGEND: Readonly<Record<SegmentKind, { word: string; icon: IconName }>> = {
+  done: { word: 'Done', icon: 'done' },
+  skipped: { word: 'Skipped', icon: 'void' },
+  issue: { word: 'Issues', icon: 'warning' },
+  pending: { word: 'Not marked', icon: 'todo' },
+};
+
+const LEGEND_ORDER: readonly SegmentKind[] = ['done', 'skipped', 'issue', 'pending'];
+
+const fillFor = (p: SweepPalette, kind: SegmentKind): string =>
+  kind === 'done' ? p.done : kind === 'skipped' ? p.void : kind === 'issue' ? p.issue : p.well;
+
+const inkFor = (p: SweepPalette, kind: SegmentKind): string =>
+  kind === 'done' ? p.done : kind === 'skipped' ? p.void : kind === 'issue' ? p.issue : p.muted;
+
+/**
+ * Visit result breakdown: one proportional bar and a wrapping legend. The bar is a single element
+ * with the full spoken summary; the legend repeats it visually, so screen readers skip it.
+ */
+export function VisitBar({ counts }: { counts: VisitCounts }) {
+  const { p } = useSweepTheme();
+  const segments = visitSegments(counts);
+  const numbers: Readonly<Record<SegmentKind, number>> = { done: counts.done, skipped: counts.skipped, issue: counts.issues, pending: counts.pending };
+  return (
+    <View style={styles.visitBar}>
+      <View accessible accessibilityLabel={segmentsLabel(counts)} style={[styles.bar, { backgroundColor: p.well }]}>
+        {segments.map((s) => (
+          <View
+            key={s.kind}
+            style={[
+              styles.segment,
+              { flex: s.count, backgroundColor: fillFor(p, s.kind) },
+              s.kind === 'pending' ? { borderWidth: StyleSheet.hairlineWidth, borderColor: p.rule } : null,
+            ]}
+          />
+        ))}
+      </View>
+      <View style={styles.legend} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+        {LEGEND_ORDER.map((kind) => (
+          <View key={kind} style={styles.legendItem}>
+            <Icon name={LEGEND[kind].icon} size={16} color={inkFor(p, kind)} weight="bold" />
+            <Text style={[styles.legendText, tabular, { color: p.ink }]}>{`${LEGEND[kind].word} ${numbers[kind]}`}</Text>
+          </View>
+        ))}
+      </View>
     </View>
   );
 }
@@ -95,4 +146,10 @@ const styles = StyleSheet.create({
   ringCenter: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: '24%' },
   ringValue: { fontFamily: fonts.heading, fontSize: 32, fontWeight: '700' },
   ringLabel: { fontFamily: fonts.body, fontSize: 13, marginTop: -space.xs },
+  visitBar: { marginTop: space.s, gap: space.s },
+  bar: { flexDirection: 'row', height: 12, borderRadius: 6, overflow: 'hidden' },
+  segment: { height: '100%' },
+  legend: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s },
+  legendItem: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
+  legendText: { fontFamily: fonts.body, fontSize: 15, lineHeight: 20 },
 });

@@ -3,11 +3,11 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { deleteServiceItem, saveServiceItem } from '../src/data/repository';
 import {
   makeServiceItem, MAX_INTERVAL_HOURS, MAX_INTERVAL_MONTHS, MAX_NAME, MAX_TEXT, newId, plural, SERVICE_KINDS, SERVICE_LABELS,
-  serviceName, type ServiceKind,
+  savedAnnouncement, serviceName, type ServiceKind,
 } from '../src/domain';
 import { errorText, useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, Choice, Field, Screen } from '../src/ui/components';
-import { hapticSuccess } from '../src/ui/haptics';
+import { announce, hapticSuccess } from '../src/ui/haptics';
 import { confirmDestructive } from '../src/ui/prompts';
 
 function wholeOrNull(text: string, max: number, label: string): number | null {
@@ -52,6 +52,7 @@ export default function ServiceItemForm() {
       });
       await saveServiceItem(item);
       hapticSuccess();
+      announce(savedAnnouncement('item', Boolean(existing)));
       await refresh();
       router.back();
     } catch (e: unknown) {

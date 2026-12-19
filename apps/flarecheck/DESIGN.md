@@ -16,14 +16,18 @@ report at night, or enterprise inspection suites priced per seat. FlareCheck rep
 report PDF exists the moment the walk ends, and deficiencies carry forward to the next visit. Competitor captures:
 TODO before release (human).
 
-**Design thesis and enduring principles:** *A walk, not a form.* Each inspection is a vertical rail of items. Each
+**Design thesis and enduring principles:** _A walk, not a form._ Each inspection is a vertical rail of items. Each
 item is answered with one of three large result buttons (Pass / Deficient / N/A), and the rail scrolls the next
 unanswered item into view. What should endure is the clear three-state result, deficiencies that cannot be lost,
 and the dated, unedited record. Platform materials and colour values can evolve.
 
 **Distinct content hierarchy / primary action flow:**
+
 1. Home: an "Open deficiencies" count (large numeral), then a "Due" list of sites with next-due dates, then all sites.
    Header action: New inspection.
+   Tapping the count opens **Open deficiencies**: severity filter buttons (All / Critical / Major / Minor) with
+   global counts, live "Showing X of Y open" count, selected state, one tap to isolate a severity and tap again to
+   reset; zero-count filters are disabled. With no open findings, the screen shows a designed empty state.
 2. Site: name, address, contact, inspection interval in months, inspection history, and open deficiencies.
 3. Inspection walk: progress "12 of 30 answered", a section header such as "Extinguishers", then item rows. Each row
    has the item text, three result buttons and, if Deficient, a note field and a severity (Minor / Major / Critical).
@@ -46,11 +50,12 @@ deficiency count is the largest element on home (44pt).
 
 **Semantic light + dark palettes:** Warm paper and charcoal, with signal red reserved for deficiencies and critical
 items.
+
 - Light: canvas `#F4F1EC`, panel `#FFFFFF`, well `#E8E3DA`, ink `#1B1A19`, muted `#57524B`, rule `#CFC8BC`,
   accent (actions) `#1F4E79`, pass `#1E6B3A`, deficient `#B3261E`, na `#57524B`, onAccent `#FFFFFF`.
 - Dark: canvas `#161514`, panel `#211F1D`, well `#2C2926`, ink `#F3EFE8`, muted `#BDB5AA`, rule `#45403A`,
   accent `#8DB8E8`, pass `#7FD19A`, deficient `#FF9D92`, na `#BDB5AA`, onAccent `#0B1A2A`.
-A result is always shown as a word and an icon glyph (✓ / ! / –), never colour alone.
+  A result is always shown as a word and an icon glyph (✓ / ! / –), never colour alone.
 
 **Shape / spacing / density:** Squared 6pt corners, which reads as a printed form. Item rows are separated by hairlines
 inside a panel. Result buttons form a segmented row of three equal 56pt-tall cells. The density is low because the app
@@ -76,13 +81,16 @@ exits the walk with a draft-saved toast.
 above the large accessibility text sizes. Layout uses start/end.
 
 **Usability targets:** A first-time inspector creates a site, walks the 30-item starter checklist marking 3
-deficiencies and shares a PDF in under 6 minutes without coaching, with zero lost answers.
+deficiencies and shares a PDF in under 6 minutes without coaching, with zero lost answers. On the demanding
+dataset (200 sites, 1,500 inspections) a critical open finding is isolated from the home count in two taps.
 
 **Three design anti-patterns / explicit do-not-copy list:** (1) Do not show a dense spreadsheet grid of items.
 (2) Do not imply code compliance: no "NFPA compliant" or "passes inspection" claims. The report says "Findings
 recorded by the inspector". (3) Do not show red anywhere except deficiencies.
 
-**Date, owner and design-review evidence:** 2026-12-05, App Foundry agent draft. Human design review: pending.
+**Date, owner and design-review evidence:** 2026-12-05, App Foundry agent draft. 2026-12-16: open deficiencies
+gained severity filters with pure `countDeficiencies` / `filterDeficiencies` tests and simulator captures
+recorded in QA.md. Human design review and five-user timing remain pending.
 
 ## Performance budgets
 
@@ -92,7 +100,19 @@ answer 30 items, finish and make the PDF.
 
 ```json
 {
-  "ios": { "coldStartP90Ms": 1500, "feedbackP95Ms": 100, "slowFramesPercent": 2, "peakMemoryMiB": 230, "downloadMiB": 40 },
-  "android": { "coldStartP90Ms": 2200, "feedbackP95Ms": 150, "slowFramesPercent": 4, "peakMemoryMiB": 280, "downloadMiB": 45 }
+  "ios": {
+    "coldStartP90Ms": 1500,
+    "feedbackP95Ms": 100,
+    "slowFramesPercent": 2,
+    "peakMemoryMiB": 230,
+    "downloadMiB": 40
+  },
+  "android": {
+    "coldStartP90Ms": 2200,
+    "feedbackP95Ms": 150,
+    "slowFramesPercent": 4,
+    "peakMemoryMiB": 280,
+    "downloadMiB": 45
+  }
 }
 ```

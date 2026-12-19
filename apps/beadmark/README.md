@@ -40,6 +40,16 @@ human decides after a few months of App Store Connect and Play Console analytics
   validation (shapes, bounds, duplicate stamps, foreign keys, corrections, settings), a 25 MiB cap and
   confirmation. Delete all data is confirmed twice.
 
+## Recent UX improvement (2026-12-16)
+
+- Home **Lapsed**, **Due soon** and **OK** count readouts are now filters: tapping one keeps only matching process
+  chips and welders with a match, recomputes row status, marks the readout SHOWING/selected, and tapping again (or
+  another count) changes the filter. Global counts stay visible; zero-count filters are disabled. Pure
+  `filterContinuityBoard` in `src/domain/continuity.ts` is covered by tests.
+- Market comparison (from `DESIGN.md`): paper weld maps and spreadsheets have no derived continuity view, while
+  enterprise weld logs require manual status review. BeadMark keeps continuity derived from immutable tickets and
+  now isolates lapsed/due-soon processes in one tap across the 60-welder dataset.
+
 ## Layout
 
 - `src/domain/*` pure logic (no React Native or Expo imports): dates, records and validation, continuity,

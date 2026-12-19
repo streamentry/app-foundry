@@ -1,11 +1,14 @@
 import { useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { addAction, changeAction } from '../src/data/repository';
 import { defaultDueDate, newId, OWNER_ROLES, parseActionForm, reviseAction, ROLE_LABELS, type OwnerRole } from '../src/domain/index.ts';
+import { DUE_PRESETS, presetDue, presetFor } from '../src/domain/due.ts';
 import { useApp } from '../src/state/AppState';
 import { Banner, Body, Button, Screen } from '../src/ui/components';
-import { Choice, DateField, Field } from '../src/ui/fields';
+import { Chip, Choice, DateField, Field } from '../src/ui/fields';
 import { useFormSave } from '../src/ui/useFormSave';
+import { space, useBinderTheme } from '../src/ui/theme';
 
 /** Adds a promise from a meeting: what, who owns it and when it is due. Save and add keeps the sheet open for the next one. */
 export default function ActionForm() {
@@ -13,6 +16,7 @@ export default function ActionForm() {
   const { records, today } = useApp();
   const meeting = records.meetings.find((m) => m.id === meetingId);
   const existing = meeting?.actions.find((a) => a.id === id);
+  const { p } = useBinderTheme();
   const { error, setError, busy, save } = useFormSave();
   const [text, setText] = useState(existing?.text ?? '');
   const [owner, setOwner] = useState<OwnerRole>(existing?.ownerRole ?? 'parent');
@@ -48,7 +52,27 @@ export default function ActionForm() {
       {saved > 0 ? <Banner text={`Saved ${saved}. Add the next one.`} /> : null}
       <Field label="What was promised" icon="todo" value={text} onChangeText={setText} maxLength={280} multiline autoFocus={!existing} placeholder="Send the latest report" />
       <Choice label="Owner" options={OWNER_ROLES} value={owner} onChange={setOwner} labels={ROLE_LABELS} />
+      <View style={styles.quick} accessibilityRole="radiogroup" accessibilityLabel="Quick due dates">
+        <Text style={[styles.quickLabel, { color: p.ink }]}>Quick dates</Text>
+        <View style={styles.quickChips}>
+          {DUE_PRESETS.map((preset) => (
+            <Chip
+              key={preset.id}
+              label={preset.label}
+              icon="calendar"
+              on={presetFor(today, due) === preset.id}
+              onPress={() => setDue(presetDue(today, preset.id))}
+            />
+          ))}
+        </View>
+      </View>
       <DateField label="Due" value={due} onChange={setDue} />
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  quick: { marginBottom: space.m },
+  quickLabel: { fontSize: 16, fontWeight: '600', marginBottom: space.s },
+  quickChips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s },
+});

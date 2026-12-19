@@ -1,55 +1,42 @@
 ---
-import SiteLayout from '../../layouts/SiteLayout.astro';
+import ProductPage from '../../components/product/ProductPage.astro';
 
 export const prerender = true;
 ---
 
-<SiteLayout
-  title="ParentLog — Shared Care Log"
+<ProductPage
+  id="parentlog"
+  title="ParentLog: Co-Parenting Log for Handovers and Costs"
   description="A private log of handovers, incidents and shared expenses, kept on your phone, with a dated PDF you share when you choose."
-  path="/parentlog/"
 >
-  <article class="page-width document-page product-page">
-    <p class="eyebrow">Tini Apps product</p>
-    <h1>ParentLog</h1>
-    <p class="page-intro">
-      A calm, private log for parents who share care of a child. Note handovers with their times, write
-      incidents as short facts, split shared costs to the cent, and share a dated PDF when you decide to
-      — on your phone, with no account.
-    </p>
+  <Fragment slot="lede">A calm, private log for parents who share care of a child. Note handovers with their times, write incidents as short facts, split shared costs to the cent, and share a dated PDF when you decide to — on your phone, with no account.</Fragment>
 
-    <div class="product-facts">
-      <section>
-        <h2>See the week at a glance</h2>
-        <p>A strip of seven days shows each day's handovers as a symbol and a word, so a late or missed one stands out. Late minutes are counted for you.</p>
-      </section>
-      <section>
-        <h2>Keep shared costs straight</h2>
-        <p>Enter an amount, who paid and the other parent's share you agreed. A running balance matches a hand total to the cent, and each expense moves from owed to settled.</p>
-      </section>
-      <section>
-        <h2>Edits leave a trail</h2>
-        <p>Changing an entry adds a revision and keeps the original. Withdrawing one keeps it in the log with your reason.</p>
-      </section>
-    </div>
-
-    <section class="prose-block">
-      <h2>Free</h2>
-      <p>
-        ParentLog is free, with no purchases, no ads and no account.
-      </p>
-      <h2>What it does not do</h2>
-      <p>
-        ParentLog is a personal record that you write yourself, kept on one phone. It is not tamper-proof and
-        it does not verify anything. It does not message the other parent, give legal advice or calculate
-        anything about care arrangements. Shares and amounts are the numbers you enter. It does not sync
-        between devices.
-      </p>
+  <div class="product-facts">
+    <section>
+      <h2>See the week at a glance</h2>
+      <p>A strip of seven days shows each day's handovers as a symbol and a word, so a late or missed one stands out. Late minutes are counted for you.</p>
     </section>
+    <section>
+      <h2>Keep shared costs straight</h2>
+      <p>Enter an amount, who paid and the other parent's share you agreed. A running balance matches a hand total to the cent, and each expense moves from owed to settled.</p>
+    </section>
+    <section>
+      <h2>Edits leave a trail</h2>
+      <p>Changing an entry adds a revision and keeps the original. Withdrawing one keeps it in the log with your reason.</p>
+    </section>
+  </div>
 
-    <div class="page-links">
-      <a class="button button-primary" href="/parentlog/privacy/">Privacy and data</a>
-      <a class="text-link" href="/parentlog/support/">Get help</a>
-    </div>
-  </article>
-</SiteLayout>
+  <section class="prose-block" slot="details">
+    <h2>Free</h2>
+    <p>
+      ParentLog is free, with no purchases, no ads and no account.
+    </p>
+    <h2>What it does not do</h2>
+    <p>
+      ParentLog is a personal record that you write yourself, kept on one phone. It is not tamper-proof and
+      it does not verify anything. It does not message the other parent, give legal advice or calculate
+      anything about care arrangements. Shares and amounts are the numbers you enter. It does not sync
+      between devices.
+    </p>
+  </section>
+</ProductPage>

@@ -2,8 +2,10 @@ import { useEffect } from 'react';
 import { ActivityIndicator, Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Icon, type IconName } from '@foundry/icons';
+import { useReviewHold } from '@foundry/review-request';
 import { usePro } from '../src/state/AppState';
 import { LINKS } from '../src/links';
+import { review } from '../src/review';
 import { ChartHeader } from '../src/ui/chart';
 import { Banner, Body, Button, Screen } from '../src/ui/components';
 import { fonts, MIN_TARGET, space, useChartTheme } from '../src/ui/theme';
@@ -19,6 +21,8 @@ export default function ProScreen() {
   const { p } = useChartTheme();
   const { reason } = useLocalSearchParams<{ reason?: string }>();
   const pro = usePro();
+  // No review request after a purchase or paywall visit.
+  useReviewHold(review);
 
   useEffect(() => {
     if (!pro.isPro) return undefined;

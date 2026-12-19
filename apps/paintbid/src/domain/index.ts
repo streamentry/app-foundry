@@ -1,4 +1,6 @@
+export * from './announce.ts';
 export * from './backup.ts';
+export * from './copyRoom.ts';
 export * from './csv.ts';
 export * from './dates.ts';
 export * from './decimalInput.ts';
@@ -9,6 +11,7 @@ export * from './money.ts';
 export * from './numbers.ts';
 export * from './pricing.ts';
 export * from './report.ts';
+export * from './roomChecks.ts';
 export * from './types.ts';
 export * from './validate.ts';
 export * from './workflow.ts';

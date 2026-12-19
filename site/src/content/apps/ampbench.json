@@ -1,0 +1,62 @@
+{
+  "id": "ampbench",
+  "primaryQuery": "voltage drop calculator",
+  "h1": "AmpBench: voltage drop calculator that shows its working",
+  "answer": "AmpBench is a free electrical calculator app for iPhone and iPad, built for electricians and apprentices. It solves Ohm's law and power, voltage drop, and circular mils or AWG, and shows the formula, the values used and the rounding for every answer. Calculations save to job sheets on your device, with no account and no ads.",
+  "facts": {
+    "price": "Free. No ads or in-app purchases",
+    "highlight": "Formula, values and rounding shown for every answer",
+    "export": "Job sheets as text or CSV"
+  },
+  "bestFor": [
+    "Electricians who want to check a voltage drop figure against their own hand calculation",
+    "Apprentices learning how Ohm's law, power and circular mils fit together",
+    "Foremen who want saved calculations kept together under a named job",
+    "Anyone who wants a calculator with no ads and no account"
+  ],
+  "notFor": [
+    "Looking up ampacity, conduit fill or box fill. Those need licensed code tables, which AmpBench does not include.",
+    "Deciding whether an installation is acceptable. It does arithmetic on your values and is not a code reference."
+  ],
+  "steps": [
+    {
+      "title": "Pick a calculator",
+      "text": "Choose Ohm's law and power, voltage drop, or circular mils and AWG, then enter your values."
+    },
+    {
+      "title": "Read the working",
+      "text": "See the formula, the values put into it and the rounding step, so you can check the answer by hand."
+    },
+    {
+      "title": "Save to job sheet",
+      "text": "Save the calculation under a named job, then share the sheet as text or CSV."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is AmpBench free?",
+      "a": "Yes. AmpBench is free to download and use, with no ads, no in-app purchases and no account."
+    },
+    {
+      "q": "Does AmpBench work offline?",
+      "a": "Yes. The app makes no network requests, so every calculator and your saved job sheets work with no internet or signal."
+    },
+    {
+      "q": "Where are my calculations stored?",
+      "a": "On your device, in a local database. There is no account, sync, analytics or tracking. Text and CSV files and backups are created only when you ask."
+    },
+    {
+      "q": "Does AmpBench show the working?",
+      "a": "Yes. Each answer shows the formula, the values put into it and the rounding step. Results round to three significant figures, and you can tap one to see more digits."
+    },
+    {
+      "q": "Does AmpBench include a voltage drop limit?",
+      "a": "No. You enter your own percentage limit, and the result reads within or over your limit. K constants for copper and aluminum are editable starting values."
+    },
+    {
+      "q": "Is AmpBench on Android?",
+      "a": "AmpBench is on the App Store for iPhone and iPad now. An Android version for Google Play is planned but not yet available."
+    }
+  ],
+  "related": ["coilnote", "beadmark", "hoistlog"]
+}

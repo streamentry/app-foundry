@@ -133,6 +133,19 @@ Pure logic unit tested; not yet checked on a device.
 - Spoken dates in screen-reader labels.
 - Last backup stamp in Settings (records when a backup file was made; the share sheet cannot confirm where it went).
 
+## Added in run 20261217-0512
+
+Pure logic unit tested; not yet checked on a device.
+- Log service shows a dashed "NEXT DUE AFTER THIS" box above Cost: what this entry sets as the next due date, distance
+  and hours, computed with the same arithmetic as the Next due panel. Hidden when a later or same-day service exists.
+- Each scheduled Next due line carries a 6pt route bar (track `grid`, fill in the status colour, square ends) showing
+  how much of the interval is used. Decorative: hidden from screen readers; the status word still carries meaning.
+- VoiceOver/TalkBack: a meter warning is announced once when it appears; saves announce "Service saved" /
+  "Reading saved".
+- Restore confirmation names the backup's made date and age and, when this device holds more, how many more records
+  of each type. Counts are stated as facts, never as losses.
+- App Store listings in 12 more locales (`store-locales.cjs`). The app UI stays English until `@foundry/i18n` lands.
+
 ## Performance budgets (targets, not yet measured)
 
 Devices (assumed): iPhone SE (3rd gen) on iOS 26 and Pixel 6a on Android 16. Dataset: normal is 1 rig with 15

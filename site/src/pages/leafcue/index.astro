@@ -1,54 +1,42 @@
 ---
-import SiteLayout from '../../layouts/SiteLayout.astro';
+import ProductPage from '../../components/product/ProductPage.astro';
 
 export const prerender = true;
 ---
 
-<SiteLayout
-  title="Leafcue — Plant Watering Reminder That Works Offline"
-  description="A plant watering reminder for iPhone and Android: one tap to water, a reminder on each plant's day, an undo. No ads, no account, no internet needed."
-  path="/leafcue/"
+<ProductPage
+  id="leafcue"
+  title="Leafcue: Plant Watering Reminder That Works Offline"
+  description="A plant watering reminder for iPhone and iPad: one tap to water, a reminder on each plant's day, an undo. No ads, no account, no internet needed."
 >
-  <article class="page-width document-page product-page">
-    <p class="eyebrow">Tini Apps product</p>
-    <h1>Leafcue</h1>
-    <p class="page-intro">
-      A plant watering reminder that stays out of the way. Add each plant with how often it likes water,
-      see who is thirsty today, and tap once when you have watered. Free, offline, with no ads or account.
-    </p>
+  <Fragment slot="lede">A plant watering reminder that stays out of the way. Add each plant with how often it likes water, see who is thirsty today, and tap once when you have watered. Free, offline, with no ads or account.</Fragment>
 
-    <div class="product-facts">
-      <section>
-        <h2>Today first</h2>
-        <p>The home screen counts the plants that need water now and sorts every plant by when it is due.</p>
-      </section>
-      <section>
-        <h2>One tap to water</h2>
-        <p>Water one plant, or all that are due. Tapped by mistake? Undo takes it back.</p>
-      </section>
-      <section>
-        <h2>Reminders on your terms</h2>
-        <p>Turn reminders on to get one notification on each plant's day, at the hour you pick. They are scheduled on your phone.</p>
-      </section>
-      <section>
-        <h2>Your rhythm</h2>
-        <p>Water every 1 to 90 days. Edit a plant, change its rhythm or log a day you forgot to record.</p>
-      </section>
-    </div>
-
-    <section class="prose-block">
-      <h2>Free</h2>
-      <p>Leafcue is free. It has no purchases, no ads and no account.</p>
-      <h2>What it does not do</h2>
-      <p>
-        Leafcue does not identify plants or diagnose them, and its schedules are your own reminders, not
-        care advice. Your plants stay on the device you use.
-      </p>
+  <div class="product-facts">
+    <section>
+      <h2>Today first</h2>
+      <p>The home screen counts the plants that need water now and sorts every plant by when it is due.</p>
     </section>
+    <section>
+      <h2>One tap to water</h2>
+      <p>Water one plant, or all that are due. Tapped by mistake? Undo takes it back.</p>
+    </section>
+    <section>
+      <h2>Reminders on your terms</h2>
+      <p>Turn reminders on to get one notification on each plant's day, at the hour you pick. They are scheduled on your phone.</p>
+    </section>
+    <section>
+      <h2>Your rhythm</h2>
+      <p>Water every 1 to 90 days. Edit a plant, change its rhythm or log a day you forgot to record.</p>
+    </section>
+  </div>
 
-    <div class="page-links">
-      <a class="button button-primary" href="/leafcue/privacy/">Privacy and data</a>
-      <a class="text-link" href="/leafcue/support/">Get help</a>
-    </div>
-  </article>
-</SiteLayout>
+  <section class="prose-block" slot="details">
+    <h2>Free</h2>
+    <p>Leafcue is free. It has no purchases, no ads and no account.</p>
+    <h2>What it does not do</h2>
+    <p>
+      Leafcue does not identify plants or diagnose them, and its schedules are your own reminders, not
+      care advice. Your plants stay on the device you use.
+    </p>
+  </section>
+</ProductPage>

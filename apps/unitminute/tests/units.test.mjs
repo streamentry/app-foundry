@@ -189,3 +189,21 @@ test('dial: the second lap shows only the segments inside it', () => {
   assert.equal(s.lapSeconds, 300);
   assert.ok(s.bars.slice(0, 20).every((b) => b === 1));
 });
+
+test('minutes to the next unit: 0→8, 7→1, 8→15, 22→1, 23→15, 37→1, 38→15', () => {
+  const table = [[0, 8], [7, 1], [8, 15], [22, 1], [23, 15], [37, 1], [38, 15]];
+  for (const [minutes, next] of table) assert.equal(d.minutesToNextUnit(minutes), next, `${minutes} min`);
+});
+
+test('minutes to the next unit always reaches exactly one more unit, and one minute earlier is still the old count', () => {
+  for (let total = 0; total <= 200; total += 1) {
+    const n = d.minutesToNextUnit(total);
+    assert.equal(d.unitsForMinutes(total + n), d.unitsForMinutes(total) + 1, `${total} min + ${n}`);
+    assert.equal(d.unitsForMinutes(total + n - 1), d.unitsForMinutes(total), `${total} min + ${n} - 1`);
+  }
+});
+
+test('minutesToNextUnit rejects negatives and fractions like unitsForMinutes', () => {
+  assert.throws(() => d.minutesToNextUnit(-1), RangeError);
+  assert.throws(() => d.minutesToNextUnit(1.5), RangeError);
+});

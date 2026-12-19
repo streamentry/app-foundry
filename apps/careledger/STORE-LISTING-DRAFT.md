@@ -12,8 +12,8 @@
 - Category: Productivity (candidate; alternative Lifestyle). Not listed as a medical app.
 - Price: Free. No in-app purchases, no advertising.
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content)
-- Privacy policy: <https://tiniapps.runlumi.app/careledger/privacy/>
-- Support: <https://tiniapps.runlumi.app/careledger/support/>
+- Privacy policy: <https://runlumi.app/apps/careledger/privacy/>
+- Support: <https://runlumi.app/apps/careledger/support/>
 - Keyword hypotheses (unverified volume): medical bills, eob, caregiver, appeal, care expenses, parent care
 - Google Play short description: Keep each medical bill next to the plan's statement and see the difference.
 
@@ -34,6 +34,12 @@ CareLedger is a private paper trail for the medical bills you manage for a paren
 - No account. Records stay on your device. Use a first name or initials, never a member number.
 
 CareLedger records what you type and does the arithmetic. It is not medical, billing or legal advice, and it moves no money.
+
+## Translations
+
+App Store listings in es-MX, es-ES, fr-FR, fr-CA, pt-BR, de-DE, zh-Hans, zh-Hant, ko and vi live in
+`store-locales.cjs` (2026-12-17). Each says the app is in English and keeps the scope note. Native-speaker review is
+pending. The app's own screens are English only until the shared i18n work lands.
 
 ## Claims to avoid
 

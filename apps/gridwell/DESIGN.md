@@ -22,9 +22,11 @@ Gridwell leads with quiet.
 
 ## Information architecture and primary interaction
 
-One screen: header (difficulty, timer, mistakes, New, Settings) → board → tools (Undo, Erase, Notes) → 1–9 pad
+One screen: header (difficulty, timer, mistakes, New, Settings) → board → tools (Undo, Erase, Notes, Pause) → 1–9 pad
 under the thumb. Settings is a pushed screen: statistics per level, Show mistakes, Privacy, Support, Reset.
-Interaction: tap a square, then a number. Notes mode turns the pad into pencil marks.
+Interaction: tap a square, then a number. Notes mode turns the pad into pencil marks. Pause swaps the board for a
+same-size sheet (pause symbol, "Paused", Resume) and hides the tools and pad, so a pause is not a free look; it is
+screen state only and is not saved.
 
 ## Composition, typography, colour, shape
 
@@ -34,12 +36,30 @@ Interaction: tap a square, then a number. Notes mode turns the pad into pencil m
   sheet #1E1D1A, graphite #F1EDE4, pencil #9CC2FF, mistake #FFB4AB. All text pairs ≥ 4.5:1.
 - Heavy 2 pt box rules, 0.5 pt cell rules. 12–16 pt corner radius on controls; the grid itself is square.
 - Selected square, its row/column/box and matching digits are tinted (select, peer, same). Mistakes are red
-  **and** underlined, never colour alone.
+  **and** underlined, never colour alone. With Show mistakes off, only entered digits that repeat a digit in
+  their row, column or box are marked the same way (rule feedback; the solution is never used).
+
+## Large text
+
+UI text follows Dynamic Type. The timer and level label cap at 1.5× so the header stays within the board width;
+at large sizes the mistakes counter becomes symbol + number and the header wraps rather than overflowing. Times are
+spoken in words ("4 minutes 28 seconds"). In Settings, above 1.3× text each statistics row stacks the solved count and
+best time under the level name instead of fixed-width columns (also needed for long words in German or Finnish).
+
+## Languages
+
+34 languages (`src/i18n/pick.ts`): en, ar, ca, cs, da, de, el, es, fi, fr, he, hi, hr, hu, id, it, ja, ko, ms, nb, nl,
+pl, pt-BR, pt-PT, ro, ru, sk, sv, th, tr, uk, vi, zh-Hans, zh-Hant. The language follows the device (Hermes `Intl`;
+iOS lists them in `CFBundleLocalizations`), with English as fallback. Each locale is a typed table, so a missing
+string fails the type check; phrases are functions so each language owns word order and plural forms. Board and pad
+digits stay Western 1–9 everywhere. Arabic and Hebrew lay out right to left except the grid and the number pad, which
+keep left-to-right order so rows, columns and the pad match the spoken labels. Translations were written by model
+translators and reviewed by the commander; native-speaker review is still pending.
 
 ## Imagery and icons
 
 `@foundry/icons` only (SF Symbols / Material Symbols): add, settings, undo, erase, pencil, puzzle, calendar,
-done, warning. App icon: a 3×3 block grid on paper with the centre block in pencil blue and a tick. No mascots,
+done, warning, pause, play. App icon: a 3×3 block grid on paper with the centre block in pencil blue and a tick. No mascots,
 no illustrations.
 
 ## Motion and haptics
@@ -51,9 +71,14 @@ No haptic per digit (too frequent) and none on errors. Reduced motion: nothing t
 
 - First launch: today's daily puzzle opens immediately, nothing selected, one hint line ("Tap a square, then a
   number.").
+- New day: if the saved puzzle is finished and today's daily is not yet solved, launch opens today's daily
+  (Medium). An unfinished puzzle is always resumed. Decided once, when saved data loads.
 - In progress: saved after every move; timer runs only while the board is on screen and the app is active.
-- Solved: a card replaces the tools with time, mistakes, best time and New puzzle.
-- Saved game unreadable: ignored (not overwritten until a new move), today's puzzle opens.
+- Solved: a card replaces the tools with time, mistakes, best time and New puzzle. When the solve beats every
+  earlier solve of that level, a "New best" mark (symbol + word, no animation) sits under the time.
+- Paused: the board is covered and the clock frozen until Resume (or a new puzzle).
+- Saved game unreadable: its raw text is copied once to `gridwell.game.v1.unreadable` (an existing copy is never
+  replaced), then today's puzzle opens.
 - Statistics empty: em dash for best time, "0 solved".
 
 ## Platform differences

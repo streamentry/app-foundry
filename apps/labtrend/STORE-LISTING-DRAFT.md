@@ -12,8 +12,8 @@
 - Category: Health & Fitness (candidate; alternative Productivity)
 - Price: Free. No in-app purchases, no advertising.
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content)
-- Privacy policy: <https://tiniapps.runlumi.app/labtrend/privacy/>
-- Support: <https://tiniapps.runlumi.app/labtrend/support/>
+- Privacy policy: <https://runlumi.app/apps/labtrend/privacy/>
+- Support: <https://runlumi.app/apps/labtrend/support/>
 - Keyword hypotheses (unverified volume): lab results, blood test, hba1c, cholesterol, trend, chart, medication, carer
 - Google Play short description: Chart the lab results you type, with your medication changes marked on the same dates.
 
@@ -32,6 +32,12 @@ LabTrend draws the lab results you type as a chart over time, so you can see whe
 
 LabTrend is a record keeper for numbers you type. It does not read reports, set ranges, interpret results, diagnose or
 give medical advice, and it is not a medical record. Talk to your clinician about your results.
+
+## Translated listings
+
+`store-locales.cjs` (wired into `store.config.js`): de-DE, fr-FR, es-ES, es-MX, pt-BR, it, nl-NL, ja, ko, zh-Hans,
+zh-Hant. Written natively on 2026-12-17, native-speaker review pending. Each says the app is in English and repeats the
+scope note (no report reading, ranges, interpretation, diagnosis or advice; not a medical record).
 
 ## Claims to avoid
 

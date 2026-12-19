@@ -1,6 +1,9 @@
 import { router } from 'expo-router';
+import { useReviewAtRest } from '@foundry/review-request';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { canAddAsset } from '@foundry/pro-access';
+import { review } from '../src/review';
+import { dueProgress } from '../src/domain/display';
 import { describeDue, SYSTEM_LABELS, WORK_LABELS, type SystemSummary } from '../src/domain/property';
 import { PRO_PLAN, usePro, useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, EmptyState, IconButton, Screen, SectionLabel, ServiceCard, SurveyHeader } from '../src/ui/components';
@@ -24,6 +27,7 @@ function Tally({ value, label, color, spoken }: { value: number; label: string; 
 
 export default function Passport() {
   const { p } = useAcreTheme();
+  useReviewAtRest(review);
   const { loading, error, summaries, today } = useRecords();
   const pro = usePro();
 
@@ -73,6 +77,7 @@ export default function Passport() {
           dueDate={s.due}
           dueLine={describeDue(s)}
           detail={lastLine(s)}
+          progress={dueProgress(s.last?.date ?? null, s.due, today)}
           onPress={() => router.push({ pathname: '/system/[id]', params: { id: s.system.id } })}
         />
       ))}

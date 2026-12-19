@@ -1,3 +1,4 @@
+import { AccessibilityInfo } from 'react-native';
 import * as Haptics from 'expo-haptics';
 
 /**
@@ -15,4 +16,9 @@ export function hapticSelection(): void {
 /** A record was saved or a purchase completed. */
 export function hapticSuccess(): void {
   Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(ignore);
+}
+
+/** Speaks a message to the user. Spoken only when a screen reader is running. */
+export function announce(message: string): void {
+  AccessibilityInfo.announceForAccessibility(message);
 }

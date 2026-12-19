@@ -3,7 +3,7 @@
     "name": "HullLedger",
     "slug": "tini-hullledger",
     "scheme": "tini-hullledger",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "icon": "./assets/icon.png",
     "orientation": "default",
     "userInterfaceStyle": "automatic",
@@ -14,7 +14,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "app.runlumi.tiniapps.hullledger",
-      "buildNumber": "2",
+      "buildNumber": "3",
       "config": {
         "usesNonExemptEncryption": false
       },
@@ -52,7 +52,7 @@
     },
     "android": {
       "package": "app.runlumi.tiniapps.hullledger",
-      "versionCode": 2,
+      "versionCode": 3,
       "edgeToEdgeEnabled": true,
       "adaptiveIcon": {
         "foregroundImage": "./assets/icon-adaptive-foreground.png",

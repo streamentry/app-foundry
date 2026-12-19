@@ -1,6 +1,7 @@
+import { AccessibilityInfo } from 'react-native';
 import { router } from 'expo-router';
 import { advanceBill, removeChecklistStep, toggleChecklistStep } from '../../data/repository';
-import { canTransition, type Bill, type BillState } from '../../domain/index.ts';
+import { canTransition, moveMessage, oneWayConfirm, type Bill, type BillState } from '../../domain/index.ts';
 import { useApp } from '../../state/AppState';
 import { confirm } from '../confirm';
 import { hapticSuccess } from '../haptics';
@@ -14,7 +15,10 @@ export function useBillActions(bill: Bill | undefined) {
 
   const move = (to: BillState) => void run(async () => {
     if (!bill || !canTransition(bill.state, to)) return null;
+    const ask = oneWayConfirm(to);
+    if (ask && !(await confirm(ask.title, ask.message, ask.action, false))) return null;
     await advanceBill(bill.id, to, {}, today);
+    AccessibilityInfo.announceForAccessibility(moveMessage(to));
     hapticSuccess();
     await refresh();
     return null;

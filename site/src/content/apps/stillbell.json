@@ -1,0 +1,58 @@
+{
+  "id": "stillbell",
+  "primaryQuery": "meditation timer",
+  "h1": "Stillbell: a simple offline meditation timer with bells",
+  "answer": "Stillbell is a free meditation timer for iPhone and iPad. You pick how long to sit, press Begin, and a singing-bowl bell opens and closes the session, with optional interval bells in between. It works offline, with no ads, no account and no tracking.",
+  "facts": {
+    "price": "Free. No ads or in-app purchases",
+    "highlight": "Start, interval and end bells from 1 minute to 3 hours",
+    "reminders": "Optional chime if the screen locks"
+  },
+  "bestFor": [
+    "People who sit daily for meditation, prayer or breathwork",
+    "Anyone who wants a plain bell timer instead of a course or a streak game",
+    "Sitters who use interval bells every 5, 10 or 15 minutes",
+    "Users who want large controls and VoiceOver labels"
+  ],
+  "notFor": [
+    "People who want guided meditations, courses or teachers",
+    "Anyone who needs sit history to sync between devices"
+  ],
+  "steps": [
+    {
+      "title": "Choose the time",
+      "text": "Pick a preset from 5 to 45 minutes, or set any length from 1 minute to 3 hours. Choose your bells in Settings."
+    },
+    {
+      "title": "Press Begin",
+      "text": "An optional short settle-in countdown runs, then the start bell sounds. The screen stays on while you sit."
+    },
+    {
+      "title": "Sit and finish",
+      "text": "Interval bells mark the time and a last bell ends the session. Pause, or end early and keep the time you sat."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is Stillbell free?",
+      "a": "Yes. Stillbell is free, with no ads, no account and no in-app purchases."
+    },
+    {
+      "q": "Does Stillbell work offline?",
+      "a": "Yes. It needs no internet connection, so you can use it anywhere with no signal."
+    },
+    {
+      "q": "What happens if my screen locks?",
+      "a": "Stillbell keeps the screen on during a sit, but the phone may still lock. Turn on the chime when locked in Settings to get a notification at the end. Audio bells cannot play in the background."
+    },
+    {
+      "q": "Does Stillbell keep a history?",
+      "a": "Yes. It shows minutes today, this week and your streak, plus a view of the last seven days and recent sits. This is kept privately on your phone."
+    },
+    {
+      "q": "Is Stillbell on Android?",
+      "a": "Stillbell is on the App Store for iPhone and iPad now. An Android version for Google Play is planned but not yet available."
+    }
+  ],
+  "related": ["deskbreak", "gridwell", "leafcue"]
+}

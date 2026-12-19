@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-require-imports -- EAS Metadata loads this file with require() (CommonJS). */
 // App Store listing for EAS Metadata (`eas metadata:push`). Review contact name and phone come from env vars.
 const { appleMetadata } = require('../../scripts/apple-store-metadata.cjs');
+const locales = require('./store-locales.cjs');
 
 module.exports = appleMetadata({
   "dir": __dirname,
@@ -9,6 +10,10 @@ module.exports = appleMetadata({
   "title": "IEPBinder: School & Therapy",
   "subtitle": "Meetings, incidents, claims",
   free: true,
+  purpose: "IEPBinder is a personal record keeper for parents of a child with an IEP, a 504 plan or private therapy. The parent records school meetings with dated action items, incidents at school, and therapy claims from paid to reimbursed, so promises, follow-ups and money owed are not lost between meetings. Everything is stored on the device.",
+  audience: "parents and carers who coordinate a child's school support or therapy and keep their own notes. Children do not use the app; records identify a child by first name or initials only.",
+  regulated: "not applicable. IEPBinder keeps the parent's own notes and does arithmetic on amounts the parent types. It does not submit insurance claims, contact schools or insurers, include billing codes or plan rules, or give legal, educational or insurance advice, and it includes no third-party protected material.",
+  locales,
   "categories": [
     "PRODUCTIVITY",
     "EDUCATION"
@@ -18,8 +23,9 @@ module.exports = appleMetadata({
     "iep",
     "504 plan",
     "special education",
-    "school meeting",
-    "therapy",
+    "tracker",
+    "meeting",
+    "binder",
     "superbill",
     "reimbursement",
     "incident log",

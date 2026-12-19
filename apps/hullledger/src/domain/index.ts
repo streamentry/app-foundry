@@ -8,3 +8,6 @@ export * from './spoken.ts';
 export * from './checklist.ts';
 export * from './exporting.ts';
 export * from './backup-age.ts';
+export * from './cadence.ts';
+export * from './restore.ts';
+export * from './announce.ts';

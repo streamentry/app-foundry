@@ -141,4 +141,8 @@ Record one row per observed result or link to a report that lists the check IDs 
 
 | Check ID | Scenario and device | Expected outcome | Observed outcome | Evidence |
 | -------- | ------------------- | ---------------- | ---------------- | -------- |
-|          |                     |                  |                  |          |
+| UX-90 (unchecked) | Result form shows the test's last value; a value 10× or a tenth of it (same unit) shows "Check the decimal point" without blocking Save | Row and note visible; Save enabled | Unit tests only (`tests/entry.test.mjs`, 2026-12-17); device not run | app-improve 20261217-2030 |
+| UX-91 (unchecked) | Home test chips carry chevron up / down / minus for each test's latest change; spoken "HbA1c, latest down" | Symbol + words, neutral colour | Unit tests only (`tests/direction.test.mjs`); device not run | app-improve 20261217-2030 |
+| A11Y-90 (unchecked) | After Save or "Save, next test", VoiceOver/TalkBack say "HbA1c 5.7 % saved for 3 Mar 2026" | Spoken once, only on success | Unit tests only (`tests/announce.test.mjs`); screen readers not run | app-improve 20261217-2030 |
+| DATA-90 (unchecked) | Settings > Your data shows "No backup file yet", "Backup file made <date>", or after 90 days "Last backup file is over 90 days old" with a warning symbol | Status matches the last Save backup; cleared by Delete all and Restore | Unit tests only (`tests/backup-age.test.mjs`); device not run | app-improve 20261217-2030 |
+| STORE-90 (unchecked) | App Store listings in de-DE, fr-FR, es-ES, es-MX, pt-BR, it, nl-NL, ja, ko, zh-Hans, zh-Hant each say the app is in English and keep the scope note | Lengths within limits; no interpretation or advice claims | `store.config.js` loads, lengths checked 2026-12-17; native-speaker review not run | `store-locales.cjs` |

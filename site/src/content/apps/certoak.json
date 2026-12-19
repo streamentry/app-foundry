@@ -1,0 +1,60 @@
+{
+  "id": "certoak",
+  "primaryQuery": "IT certification renewal tracker",
+  "h1": "CertOak: IT certification renewal and CPE credit tracker",
+  "answer": "CertOak is an IT certification renewal and CPE credit tracker for iPhone and iPad. It shows days left, credits remaining and the pace per month you need, with an evidence ledger of every course, webinar and conference you log. No account; records stay on your device.",
+  "facts": {
+    "price": "Free, with an optional Pro subscription",
+    "highlight": "Cycle dial: credits logged against time elapsed",
+    "export": "CSV evidence ledger export with Pro",
+    "reminders": "Cycle-end, fee and pace reminders with Pro"
+  },
+  "bestFor": [
+    "IT professionals who renew certifications on a continuing-education cycle",
+    "People who want credits, dates and certificate links in one ledger",
+    "Anyone who needs to know the monthly pace to finish a cycle on time",
+    "Renewers who start a new cycle but want earlier cycles kept"
+  ],
+  "notFor": [
+    "Anyone who wants CertOak to confirm that an issuer accepted their credits",
+    "Anyone who needs professional licences or CE for regulated health or legal fields",
+    "Teams or employers managing staff credentials"
+  ],
+  "steps": [
+    {
+      "title": "Set up a cycle",
+      "text": "Enter your certification, the cycle dates and the credits you need. The dial shows credits logged against time elapsed."
+    },
+    {
+      "title": "Log your learning",
+      "text": "Add each course, webinar or conference with its date, provider, category, credits and a certificate number or link."
+    },
+    {
+      "title": "Watch your pace",
+      "text": "See days left, credits remaining and the pace per month you need. Mark entries submitted once you report them to your issuer."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is CertOak free?",
+      "a": "Yes, CertOak is free to download and use, with no account. CertOak Pro is an optional subscription: $1.99 per month or $19.99 per year, or the local equivalent shown in the app."
+    },
+    {
+      "q": "What does CertOak Pro add?",
+      "a": "Pro adds more certifications, reminders before cycle ends and fee dates (and when your pace slips), a CSV evidence ledger export, and backup and restore."
+    },
+    {
+      "q": "Does CertOak work offline?",
+      "a": "Yes. Records stay on your device and no account is needed, so you can log credits without an internet connection."
+    },
+    {
+      "q": "Does CertOak connect to my certification body?",
+      "a": "No. It does not connect to any certification body, cannot tell you whether credits were accepted and is not a compliance certificate. Requirements, dates and credit amounts are what you enter. It is not affiliated with any issuer."
+    },
+    {
+      "q": "Is CertOak on Android?",
+      "a": "CertOak is on the App Store for iPhone and iPad now. An Android version for Google Play is planned but not yet available."
+    }
+  ],
+  "related": ["unitminute", "sololedger", "flipdeck"]
+}

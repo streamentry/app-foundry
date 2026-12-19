@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { ScrollView, Text, TextInput, View } from 'react-native';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { Icon } from '@foundry/icons';
-import { cleanDeckName, MAX_DECKS } from '../src/domain';
+import { cleanDeckName, FieldError, MAX_DECKS } from '../src/domain';
+import { t as S } from '../src/i18n';
 import { hapticSuccess } from '../src/haptics';
 import { addDeck, getDecks, renameDeck } from '../src/store';
 import { display, useTone } from '../src/theme';
@@ -22,21 +23,21 @@ export default function NewDeck() {
     try {
       if (existing) { renameDeck(existing.id, cleanDeckName(name)); hapticSuccess(); router.back(); return; }
       const id = newId();
-      if (!addDeck({ id, name: cleanDeckName(name), cards: [] })) { setError(`Flipdeck holds up to ${MAX_DECKS} decks.`); return; }
+      if (!addDeck({ id, name: cleanDeckName(name), cards: [] })) { setError(S.deckLimit(MAX_DECKS)); return; }
       hapticSuccess();
       router.replace({ pathname: '/deck', params: { id } });
     } catch (e) {
-      setError(e instanceof RangeError ? e.message : 'Could not save this deck.');
+      setError(e instanceof FieldError ? S.fieldError(e.code, e.max) : S.saveDeckFailed);
     }
   };
 
   return (
     <ScrollView contentContainerStyle={{ ...COLUMN, padding: 20, gap: 24 }} keyboardShouldPersistTaps="handled">
-      <Stack.Screen options={{ title: existing ? 'Rename deck' : 'New deck' }} />
-      <Section t={t} title="Deck name">
+      <Stack.Screen options={{ title: existing ? S.renameDeckTitle : S.newDeckTitle }} />
+      <Section t={t} title={S.deckName}>
         <View style={{ backgroundColor: t.card, borderRadius: 16, borderWidth: 1, borderColor: t.line, paddingHorizontal: 16 }}>
-          <TextInput value={name} onChangeText={(v) => { setName(v); setError(null); }} placeholder="Spanish, biology, capitals…" placeholderTextColor={t.muted}
-            maxLength={40} autoFocus returnKeyType="done" onSubmitEditing={save} accessibilityLabel="Deck name"
+          <TextInput value={name} onChangeText={(v) => { setName(v); setError(null); }} placeholder={S.deckNamePlaceholder} placeholderTextColor={t.muted}
+            maxLength={40} autoFocus returnKeyType="done" onSubmitEditing={save} accessibilityLabel={S.deckName}
             style={{ minHeight: 52, color: t.ink, fontSize: 20, fontWeight: '700', fontFamily: display }} />
         </View>
       </Section>
@@ -46,7 +47,7 @@ export default function NewDeck() {
           <Text style={{ color: t.again, fontSize: 15, fontWeight: '600', flex: 1 }}>{error}</Text>
         </View>
       ) : null}
-      <Button t={t} icon="save" label={existing ? 'Save' : 'Create'} onPress={save} />
+      <Button t={t} icon="save" label={existing ? S.save : S.create} onPress={save} />
     </ScrollView>
   );
 }

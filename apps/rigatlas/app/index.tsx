@@ -2,9 +2,11 @@ import { router } from 'expo-router';
 import { Icon } from '@foundry/icons';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { canAddAsset } from '@foundry/pro-access';
+import { useReviewAtRest } from '@foundry/review-request';
 import { COMPONENT_CODES, COMPONENT_LABELS, gridRef, METER_LABELS, RIG_LABELS, UNIT_LABELS, type Meter } from '../src/domain/rig';
 import { headline } from '../src/domain/due';
 import { checklistFor, checklistProgress, SEASON_LABELS, SEASONS } from '../src/domain/records';
+import { review } from '../src/review';
 import { PRO_PLAN, usePro, useRecords } from '../src/state/AppState';
 import { AtlasHeader, Banner, Button, EmptyState, IconButton, IndexRow, MeterCard, Screen, SectionLabel, Body } from '../src/ui/components';
 import { COMPONENT_ICON, fonts, MIN_TARGET, space, useAtlasTheme } from '../src/ui/theme';
@@ -23,6 +25,7 @@ export default function AtlasPage() {
   const { p } = useAtlasTheme();
   const { loading, error, rigs, rig, components, readings, summaries, meters, checklist, today, selectRig } = useRecords();
   const pro = usePro();
+  useReviewAtRest(review);
 
   const addRig = () => {
     const gate = canAddAsset(PRO_PLAN, rigs.length, pro.isPro);

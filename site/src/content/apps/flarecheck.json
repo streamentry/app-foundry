@@ -1,0 +1,63 @@
+{
+  "id": "flarecheck",
+  "primaryQuery": "fire inspection checklist app",
+  "h1": "FlareCheck: fire inspection checklist app with PDF report",
+  "answer": "FlareCheck is a free fire inspection checklist app for iPhone and iPad. Walk a building item by item with large Pass, Deficient and N/A buttons, carry open deficiencies to the next visit, and share a PDF report when you finish. It works with no account, and records stay on your device.",
+  "facts": {
+    "price": "Free. No ads or in-app purchases",
+    "highlight": "Open deficiencies carry forward until you mark them corrected",
+    "export": "PDF report, CSV export and backup",
+    "reminders": "Optional reminders before a site is due"
+  },
+  "bestFor": [
+    "Inspectors who walk buildings and need a finished report the moment they finish",
+    "Technicians who wear gloves or work in poor light and need big result buttons",
+    "Anyone tracking deficiencies across visits until each one is corrected",
+    "Inspectors who manage several sites and want to see which are due"
+  ],
+  "notFor": [
+    "Judging whether a building meets any code or standard. The report says findings were recorded by the inspector.",
+    "A certification or legal record. Checklists and intervals are what you enter."
+  ],
+  "steps": [
+    {
+      "title": "Add a site",
+      "text": "Add a site and set how often it is inspected. A general starter checklist is included, and you can edit it."
+    },
+    {
+      "title": "Walk the checklist",
+      "text": "Mark each item Pass, Deficient or N/A. For a deficiency, choose Minor, Major or Critical and add a note."
+    },
+    {
+      "title": "Share the report",
+      "text": "Finish the walk and share a PDF report. Deficiencies stay open for the next visit until corrected."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is FlareCheck free?",
+      "a": "Yes. FlareCheck is free to download and use, with no ads, no in-app purchases and no account."
+    },
+    {
+      "q": "Does FlareCheck work offline?",
+      "a": "Yes. It makes no network requests, so you can walk a building, answer items and make the PDF with no internet or signal."
+    },
+    {
+      "q": "Where are my inspection records stored?",
+      "a": "On your device, in a local database. There is no cloud sync, analytics or tracking. Reports, CSV files and backups are created only when you ask."
+    },
+    {
+      "q": "Does the FlareCheck report say a building passes?",
+      "a": "No. The report says findings were recorded by the inspector. FlareCheck does not judge whether a building meets any code or standard and is not a certification."
+    },
+    {
+      "q": "Can I change an inspection after I finish it?",
+      "a": "No. A finished inspection is read-only so the record stays as it was. Each inspection also keeps its own copy of the checklist as it was when you started."
+    },
+    {
+      "q": "Is FlareCheck on Android?",
+      "a": "FlareCheck is on the App Store for iPhone and iPad now. An Android version for Google Play is planned but not yet available."
+    }
+  ],
+  "related": ["beadmark", "liftsheet", "coldhold"]
+}

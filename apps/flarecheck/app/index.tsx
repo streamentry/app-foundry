@@ -1,9 +1,11 @@
 import { useMemo } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
+import { useReviewAtRest } from '@foundry/review-request';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { countItems } from '../src/domain/checklist.ts';
+import { review } from '../src/review';
 import { SEVERITIES, SEVERITY_LABELS, type Deficiency, type Severity } from '../src/domain/types.ts';
 import type { SiteSummary } from '../src/domain/site.ts';
 import { useRecords } from '../src/state/AppState';
@@ -46,6 +48,7 @@ function OpenCount({ open, siteCount }: { open: readonly Deficiency[]; siteCount
 }
 
 export default function Home() {
+  useReviewAtRest(review);
   const { p } = useFlareTheme();
   const insets = useSafeAreaInsets();
   const { loading, error, summaries, openDeficiencies, templates, draftCounts, today, refresh } = useRecords();

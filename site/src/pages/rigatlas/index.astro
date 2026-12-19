@@ -1,56 +1,43 @@
 ---
-import SiteLayout from '../../layouts/SiteLayout.astro';
+import ProductPage from '../../components/product/ProductPage.astro';
 
 export const prerender = true;
 ---
 
-<SiteLayout
-  title="RigAtlas — RV Maintenance"
+<ProductPage
+  id="rigatlas"
+  title="RigAtlas: RV Maintenance Log by Miles and Hours"
   description="Log RV component services with odometer and generator-hour readings, and see which of your own intervals comes due first."
-  path="/rigatlas/"
 >
-  <article class="page-width document-page product-page">
-    <p class="eyebrow">Tini Apps product</p>
-    <h1>RigAtlas</h1>
-    <p class="page-intro">
-      A service log for motorhomes, travel trailers, fifth wheels and camper vans. Each rig gets its own page,
-      with its generator, roof, tires, brakes, batteries and the rest — every service, meter reading and manual
-      reference kept on your phone.
-    </p>
+  <Fragment slot="lede">A service log for motorhomes, travel trailers, fifth wheels and camper vans. Each rig gets its own page, with its generator, roof, tires, brakes, batteries and the rest — every service, meter reading and manual reference kept on your phone.</Fragment>
 
-    <div class="product-facts">
-      <section>
-        <h2>Whichever comes first</h2>
-        <p>Set your own interval in months, miles or kilometres, and generator or engine hours. RigAtlas shows which one comes due first.</p>
-      </section>
-      <section>
-        <h2>Meters that only count up</h2>
-        <p>Keep odometer and hour-meter readings by date. If a new reading is lower than an earlier one, RigAtlas asks before saving it.</p>
-      </section>
-      <section>
-        <h2>Your own checklists</h2>
-        <p>Write de-winterize and winterize lists for each rig. Optional starter items are there to edit, not to follow blindly.</p>
-      </section>
-    </div>
-
-    <section class="prose-block">
-      <h2>Free and Pro</h2>
-      <p>
-        Free covers one rig with unlimited components, service logs, meter readings and checklists. RigAtlas Pro adds
-        more rigs, local reminders for date intervals, CSV export and backup and restore, as a monthly or annual
-        auto-renewing subscription through the App Store or Google Play.
-      </p>
-      <h2>What it does not do</h2>
-      <p>
-        RigAtlas is a record keeper. Every interval comes from you. It does not provide manufacturer schedules, does
-        not read or extract anything from manuals, does not certify that a rig is roadworthy or safe, and does not
-        sync between devices. Follow your RV, chassis and equipment manuals and a qualified technician.
-      </p>
+  <div class="product-facts">
+    <section>
+      <h2>Whichever comes first</h2>
+      <p>Set your own interval in months, miles or kilometres, and generator or engine hours. RigAtlas shows which one comes due first.</p>
     </section>
+    <section>
+      <h2>Meters that only count up</h2>
+      <p>Keep odometer and hour-meter readings by date. If a new reading is lower than an earlier one, RigAtlas asks before saving it.</p>
+    </section>
+    <section>
+      <h2>Your own checklists</h2>
+      <p>Write de-winterize and winterize lists for each rig. Optional starter items are there to edit, not to follow blindly.</p>
+    </section>
+  </div>
 
-    <div class="page-links">
-      <a class="button button-primary" href="/rigatlas/privacy/">Privacy and data</a>
-      <a class="text-link" href="/rigatlas/support/">Get help</a>
-    </div>
-  </article>
-</SiteLayout>
+  <section class="prose-block" slot="details">
+    <h2>Free and Pro</h2>
+    <p>
+      Free covers one rig with unlimited components, service logs, meter readings and checklists. RigAtlas Pro adds
+      more rigs, local reminders for date intervals, CSV export and backup and restore, as a monthly or annual
+      auto-renewing subscription through the App Store.
+    </p>
+    <h2>What it does not do</h2>
+    <p>
+      RigAtlas is a record keeper. Every interval comes from you. It does not provide manufacturer schedules, does
+      not read or extract anything from manuals, does not certify that a rig is roadworthy or safe, and does not
+      sync between devices. Follow your RV, chassis and equipment manuals and a qualified technician.
+    </p>
+  </section>
+</ProductPage>

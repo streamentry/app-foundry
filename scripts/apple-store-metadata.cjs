@@ -4,7 +4,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const SITE = 'https://tiniapps.runlumi.app';
+const SITE = 'https://runlumi.app/apps';
 const REVIEW_EMAIL = 'hi@cjs.vn';
 
 /**
@@ -66,10 +66,14 @@ function screenshots(appDir) {
 }
 
 /** Guideline 3.1.2: auto-renewing subscriptions need price, length and links to terms and privacy in the listing. */
+const SUBSCRIPTION_PRICES = ['$1.99', '$19.99'];
+/** Terms of Use for every Tini App. It incorporates Apple's standard EULA for App Store licences. */
+const TERMS_URL = `${SITE}/terms/`;
+
 function subscriptionTerms(app) {
   return [
-    `${app.name} Pro is an optional auto-renewable subscription: $1.99 per month or $19.99 per year (or the local equivalent shown in the app). Payment is charged to your Apple Account and renews automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel in your App Store account settings.`,
-    'Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/',
+    `${app.name} Pro is an optional auto-renewable subscription: ${SUBSCRIPTION_PRICES[0]} per month or ${SUBSCRIPTION_PRICES[1]} per year (or the local equivalent shown in the app). Payment is charged to your Apple Account and renews automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel in your App Store account settings.`,
+    `Terms of Use: ${TERMS_URL}`,
     `Privacy: ${SITE}/${app.slug}/privacy/`,
   ].join('\n');
 }
@@ -141,6 +145,53 @@ function appVersion(dir) {
   return version;
 }
 
+/**
+ * Optional translated listings: `app.locales` maps an App Store Connect locale (for example `de-DE`) to its own
+ * title, subtitle, promoText, description, keywords and, for updates, releaseNotes. URLs and screenshots are shared
+ * with en-US. Lengths are checked like en-US. A paid app's locale must also carry `subscriptionTerms`: its own
+ * translation of the English terms, with the same two prices, the Terms of Use link and the app's privacy link. A paid
+ * app without them is refused, so a translated listing never drops the subscription disclosure.
+ */
+function translatedTerms(app, locale, l) {
+  if (app.free) return null;
+  const terms = l.subscriptionTerms;
+  if (typeof terms !== 'string' || !terms.trim()) {
+    throw new Error(`${app.name} ${locale}: paid apps need translated subscriptionTerms for each locale.`);
+  }
+  for (const required of [...SUBSCRIPTION_PRICES, TERMS_URL, `${SITE}/${app.slug}/privacy/`]) {
+    if (!terms.includes(required)) throw new Error(`${app.name} ${locale}: subscriptionTerms must include ${required}.`);
+  }
+  return terms;
+}
+
+function localizedInfo(app, base, update) {
+  const out = {};
+  for (const [locale, l] of Object.entries(app.locales ?? {})) {
+    for (const field of ['title', 'subtitle', 'promoText', 'description']) {
+      if (typeof l[field] !== 'string' || !l[field].trim()) throw new Error(`${app.name} ${locale}: ${field} is missing.`);
+    }
+    for (const [field, max] of [['title', 30], ['subtitle', 30], ['promoText', 170], ['description', 4000]]) {
+      if (l[field].length > max) throw new Error(`${app.name} ${locale}: ${field} is longer than ${max} characters.`);
+    }
+    if (!Array.isArray(l.keywords) || l.keywords.join(',').length > 100) throw new Error(`${app.name} ${locale}: keywords are missing or longer than 100 characters.`);
+    if (update && !l.releaseNotes) throw new Error(`${app.name} ${locale}: version needs releaseNotes (What's New).`);
+    if (l.releaseNotes && l.releaseNotes.length > 4000) throw new Error(`${app.name} ${locale}: releaseNotes is longer than 4000 characters.`);
+    const terms = translatedTerms(app, locale, l);
+    const description = terms ? `${l.description}\n\n${terms}` : l.description;
+    if (description.length > 4000) throw new Error(`${app.name} ${locale}: description with terms is longer than 4000 characters.`);
+    out[locale] = {
+      ...base,
+      title: l.title,
+      subtitle: l.subtitle,
+      description,
+      keywords: l.keywords,
+      promoText: l.promoText,
+      ...(update ? { releaseNotes: l.releaseNotes } : {}),
+    };
+  }
+  return out;
+}
+
 function appleMetadata(app) {
   const keywords = app.keywords.join(',');
   if (keywords.length > 100) throw new Error(`${app.name}: keywords are ${keywords.length} characters (max 100).`);
@@ -151,6 +202,12 @@ function appleMetadata(app) {
   const update = version !== '1.0.0';
   if (update && !app.releaseNotes) throw new Error(`${app.name}: version ${version} needs releaseNotes (What's New).`);
   if (app.releaseNotes && app.releaseNotes.length > 4000) throw new Error(`${app.name}: releaseNotes is longer than 4000 characters.`);
+  const shared = {
+    marketingUrl: `${SITE}/${app.slug}/`,
+    supportUrl: `${SITE}/${app.slug}/support/`,
+    privacyPolicyUrl: `${SITE}/${app.slug}/privacy/`,
+    screenshots: screenshots(app.dir),
+  };
   return {
     configVersion: 0,
     apple: {
@@ -167,11 +224,9 @@ function appleMetadata(app) {
           keywords: app.keywords,
           promoText: app.promoText,
           ...(update ? { releaseNotes: app.releaseNotes } : {}),
-          marketingUrl: `${SITE}/${app.slug}/`,
-          supportUrl: `${SITE}/${app.slug}/support/`,
-          privacyPolicyUrl: `${SITE}/${app.slug}/privacy/`,
-          screenshots: screenshots(app.dir),
+          ...shared,
         },
+        ...localizedInfo(app, shared, update),
       },
     },
   };

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { router } from 'expo-router';
 import { ActivityIndicator, Alert, StyleSheet, Text, View } from 'react-native';
 import { siteToday, todayProgress, type Site, type SiteToday } from '../src/domain/index.ts';
+import { backupDue, daysSince, oldestVisitStart } from '../src/domain/backupDue.ts';
 import { shareBackup } from '../src/services/files';
 import { useRecords } from '../src/state/AppState';
 import { Button, Field, IconButton } from '../src/ui/controls';
@@ -69,8 +70,9 @@ function LoadError({ message }: { message: string }) {
 
 export default function Home() {
   const { p } = useSweepTheme();
-  const { loading, error, sites, visits, today } = useRecords();
+  const { loading, error, sites, visits, today, prefs, actions } = useRecords();
   const now = useNow(60_000);
+  const [backupNudgeHidden, setBackupNudgeHidden] = useState(false);
 
   const rows = useMemo<Row[]>(() => {
     const all = sites.map((site) => ({ site, today: siteToday(site, visits, today, now) }))
@@ -82,6 +84,15 @@ export default function Home() {
   const progress = todayProgress(rows.map((r) => r.today.state));
   const missedSites = rows.filter((r) => r.today.recentMissed.length > 0).length;
   const start = () => router.push(sites.length === 0 ? '/site-form' : '/pick-site');
+  const showBackupNudge = !loading && !error && !backupNudgeHidden && backupDue(prefs.lastBackupAt, Date.now(), oldestVisitStart(visits));
+  const backUpNow = async () => {
+    try {
+      await shareBackup();
+      await actions.setPrefs({ lastBackupAt: Date.now() });
+    } catch (e: unknown) {
+      Alert.alert('Backup failed', e instanceof Error ? e.message : 'The backup could not be made.');
+    }
+  };
 
   const header = (
     <View>
@@ -95,6 +106,13 @@ export default function Home() {
       {loading ? <ActivityIndicator accessibilityLabel="Loading sites" color={p.accent} /> : null}
       {!loading && !error ? <FirstRun /> : null}
       {!loading && !error && sites.length > 0 ? <Summary {...progress} missedSites={missedSites} /> : null}
+      {showBackupNudge ? (
+        <Banner
+          text={prefs.lastBackupAt === null ? 'No backup file made yet.' : `No backup file made in ${daysSince(prefs.lastBackupAt, Date.now())} days.`}
+          action={{ label: 'Back up', icon: 'backup', accessibilityLabel: 'Share a backup file', onPress: () => void backUpNow() }}
+          onDismiss={() => setBackupNudgeHidden(true)}
+        />
+      ) : null}
       {!loading && !error && sites.length > 0 ? (
         <SectionLabel icon="business" right={<IconButton icon="add" label="Add site" onPress={() => router.push('/site-form')} />}>Sites</SectionLabel>
       ) : null}

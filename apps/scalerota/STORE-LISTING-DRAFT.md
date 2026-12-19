@@ -12,9 +12,11 @@
 - Bundle / package ID: `app.runlumi.tiniapps.scalerota` (availability not checked)
 - Category: Lifestyle (candidate; alternative Productivity)
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content)
-- Privacy policy: <https://tiniapps.runlumi.app/scalerota/privacy/>
-- Support: <https://tiniapps.runlumi.app/scalerota/support/>
+- Privacy policy: <https://runlumi.app/apps/scalerota/privacy/>
+- Support: <https://runlumi.app/apps/scalerota/support/>
 - Keyword hypotheses (unverified volume): reptile feeding tracker, snake feeding log, gecko, shed tracker, reptile weight
+- 1.0.1 App Store keywords (99 chars, title/subtitle words removed): snake, gecko, python, lizard, bearded dragon,
+  tortoise, turtle, chameleon, pet care, enclosure, vivarium, herp. Live text lives in `store.config.js`.
 
 ## Description draft
 

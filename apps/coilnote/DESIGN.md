@@ -14,14 +14,17 @@ brand of probes, or notes on an invoice. CoilNote turns six entered numbers into
 split. Each result shows its working and a plain "within / outside your target" word, and it is saved against the
 equipment's history so the next visit has a baseline. Competitor captures: TODO (human).
 
-**Design thesis and enduring principles:** *The manifold, on paper.* A readings screen is split into a low side (blue
+**Design thesis and enduring principles:** _The manifold, on paper._ A readings screen is split into a low side (blue
 rule) and a high side (red rule), echoing the gauge set the tech already holds. Each computed figure appears as a
 large readout with its formula underneath. What should endure is that the substituted formula is always visible,
 the user sets the targets, and a reading's history is kept per unit.
 
 **Distinct content hierarchy / primary action flow:**
+
 1. Home: equipment list grouped by customer site, with the last visit date and the last superheat and subcooling
-   values. Primary action: New check.
+   values. Primary action: New check. A search field under the heading filters units by label, site, make, model or
+   serial (reusing the same query helper as the unit picker), keeps matching site groups, shows "Showing X of Y
+   units", and gives a No matching units state with Clear search so the 300-unit budget stays reachable.
 2. Equipment: make, model, serial, kind (split AC, heat pump, package unit, mini-split, furnace, other), refrigerant
    label as free text, metering device (TXV/EEV, fixed orifice, unknown), filter size, location note, targets
    (superheat target ± tolerance, subcooling target ± tolerance, split range min–max) and visit history.
@@ -41,6 +44,7 @@ The app does **not** contain pressure–temperature tables, and it does not sugg
 ± key on Android via `numbers-and-punctuation` where needed.
 
 **Semantic light + dark palettes:**
+
 - Light: canvas `#EEF2F5`, panel `#FFFFFF`, well `#E1E8EE`, ink `#0D1620`, muted `#4A5866`, rule `#C3CED8`,
   low `#0A5DA8`, high `#B0262D`, within `#1D6B3F`, outside `#8C4A00`, accent `#0A5DA8`, onAccent `#FFFFFF`.
 - Dark: canvas `#0B1118`, panel `#141D27`, well `#1C2733`, ink `#EAF0F6`, muted `#A9B6C3`, rule `#2D3B4A`,
@@ -67,12 +71,15 @@ accessory on the iOS decimal pad, and Android back to dismiss.
 text stacks the panels.
 
 **Usability targets:** A tech records a full check in under 60 seconds after the equipment exists, with zero
-arithmetic errors versus a hand calculation.
+arithmetic errors versus a hand calculation. With 300 units, a unit is found by label, site, make, model or serial
+from Home in under 2 seconds.
 
 **Three design anti-patterns / explicit do-not-copy list:** (1) No fake gauge dials or skeuomorphic needles.
 (2) No "system is undercharged" diagnosis language. (3) Never show a result without its formula.
 
-**Date, owner and design-review evidence:** 2026-12-05, App Foundry agent draft. Human review pending.
+**Date, owner and design-review evidence:** 2026-12-05, App Foundry agent draft. 2026-12-16: home unit search added
+with tests over existing `matchesQuery` and grouped results; simulator captures recorded in QA.md. Human review and
+five-user timing remain pending.
 
 ## Performance budgets
 
@@ -81,7 +88,19 @@ Flow: open the app, open a unit, enter a check, save.
 
 ```json
 {
-  "ios": { "coldStartP90Ms": 1500, "feedbackP95Ms": 100, "slowFramesPercent": 2, "peakMemoryMiB": 220, "downloadMiB": 40 },
-  "android": { "coldStartP90Ms": 2200, "feedbackP95Ms": 150, "slowFramesPercent": 4, "peakMemoryMiB": 260, "downloadMiB": 45 }
+  "ios": {
+    "coldStartP90Ms": 1500,
+    "feedbackP95Ms": 100,
+    "slowFramesPercent": 2,
+    "peakMemoryMiB": 220,
+    "downloadMiB": 40
+  },
+  "android": {
+    "coldStartP90Ms": 2200,
+    "feedbackP95Ms": 150,
+    "slowFramesPercent": 4,
+    "peakMemoryMiB": 260,
+    "downloadMiB": 45
+  }
 }
 ```

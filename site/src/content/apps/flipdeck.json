@@ -1,0 +1,61 @@
+{
+  "id": "flipdeck",
+  "primaryQuery": "offline flashcards",
+  "h1": "Flipdeck: offline flashcards with spaced repetition",
+  "answer": "Flipdeck is a free flashcard app for iPhone and iPad that works with no internet connection. You write your own cards, rate each one Again, Good or Easy, and Flipdeck schedules when you see it next using spaced repetition. There are no ads, no account and no tracking.",
+  "facts": {
+    "price": "Free. No ads or in-app purchases",
+    "highlight": "Spaced repetition with Again, Good and Easy grades"
+  },
+  "bestFor": [
+    "Students revising for an exam in short bursts",
+    "Language learners building a vocabulary list from their own words",
+    "Commuters who study on trains and in places with no signal",
+    "Anyone who wants flashcards without ads, a login or a subscription"
+  ],
+  "notFor": [
+    "People who want ready-made decks or a library of shared sets",
+    "Anyone who needs decks and study progress to sync between devices"
+  ],
+  "steps": [
+    {
+      "title": "Make a deck",
+      "text": "Create a deck, then add cards one by one or paste a list with one card per line, like \"hola - hello\"."
+    },
+    {
+      "title": "Study what is due",
+      "text": "The Today screen counts the cards due. Show the answer, then tap Again, Good or Easy; the next interval appears under each button."
+    },
+    {
+      "title": "Let it schedule",
+      "text": "Hard cards return soon and easy ones come back much later. A daily limit on new cards keeps a big deck from flooding you."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is Flipdeck free?",
+      "a": "Yes. Flipdeck is free, with no ads, no account and no in-app purchases."
+    },
+    {
+      "q": "Does Flipdeck work offline?",
+      "a": "Yes. Flipdeck needs no internet connection to make decks, add cards or study, so you can use it with no signal."
+    },
+    {
+      "q": "Can I add many cards at once?",
+      "a": "Yes. Paste a list with one card per line, such as \"hola - hello\". Cards already in the deck are skipped. Lines that do not fit are skipped and counted."
+    },
+    {
+      "q": "Where are my cards stored?",
+      "a": "Your cards stay on your phone. Flipdeck has no account, no sync and no tracking, and it comes with no ready-made content: you write the cards."
+    },
+    {
+      "q": "Can I move my decks to a new phone?",
+      "a": "You can share a deck as plain text and paste it into Flipdeck on another device. Study progress does not move, because there is no account or sync."
+    },
+    {
+      "q": "Is Flipdeck on Android?",
+      "a": "Flipdeck is on the App Store for iPhone and iPad now. An Android version for Google Play is planned but not yet available."
+    }
+  ],
+  "related": ["gridwell", "stillbell", "swapscale"]
+}

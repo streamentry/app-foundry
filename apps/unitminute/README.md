@@ -35,6 +35,24 @@ of store analytics.
   (formula-injection safe). Settings has service labels, currency, CSV, JSON backup and restore (whole file validated,
   malformed or oversized files rejected), delete all with two confirmations, and privacy and support links.
 
+## Recent UX improvement (2026-12-16)
+
+- **Claims** now has search over client code, payer, service/submitted/appeal dates, denial or write-off notes,
+  amount text and status word, plus status chips All / Submitted / Paid / Denied / Appealed / Upheld / Written off,
+  a live Showing X of Y claims count, Clear and a No matching claims state. Pure `filterClaims` in
+  `src/domain/claims.ts` is covered by tests.
+- Market comparison (from `DESIGN.md`): EMR practice-management suites let billers filter denied and appealed claims;
+  a wall-clock + sticky-note workflow has no index at all. UnitMinute keeps the one-hand timer dial while making its
+  1,500-claim tracker searchable for follow-up and appeal dates.
+
+## Improvements (2026-12-19)
+
+- Today shows the minutes to the next unit under the dial and, between sessions, a day summary (sessions, timed
+  minutes, units; a session waiting on a tie choice is counted apart). Claims shows how many appeal dates you set have
+  passed or fall within 7 days. Screen readers hear service starts, pause, finish and each new timed unit.
+- App Store: numbered App Review answers and 21 translated listings (`store-locales.cjs`; the app screens stay in
+  English and every listing says so). App Store Connect app 6849240539.
+
 ## Rules for numbers
 
 Minutes are whole integers; a segment's minutes are `floor(elapsed seconds / 60)` and can be edited before logging. Claim

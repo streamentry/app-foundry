@@ -1,7 +1,8 @@
 import { useState } from 'react';
+import { AccessibilityInfo } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { advanceBill } from '../src/data/repository';
-import { parsePaymentForm, PAY_LABELS, PAY_METHODS, type PayMethod } from '../src/domain/index.ts';
+import { moveMessage, parsePaymentForm, PAY_LABELS, PAY_METHODS, type PayMethod } from '../src/domain/index.ts';
 import { useApp } from '../src/state/AppState';
 import { Banner, Body, Button, Screen } from '../src/ui/components';
 import { Choice, DateField, Field } from '../src/ui/fields';
@@ -23,6 +24,7 @@ export default function PaymentForm() {
   const submit = () => void save(async () => {
     const payment = parsePaymentForm({ amount, date, method, note }, sep);
     await advanceBill(bill.id, 'paid', { payment }, today);
+    AccessibilityInfo.announceForAccessibility(moveMessage('paid'));
   });
 
   return (

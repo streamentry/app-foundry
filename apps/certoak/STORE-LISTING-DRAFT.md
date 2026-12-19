@@ -11,8 +11,8 @@
 - Bundle / package ID: `app.runlumi.tiniapps.certoak` (availability not checked)
 - Category: Productivity (candidate; alternative Education)
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content)
-- Privacy policy: <https://tiniapps.runlumi.app/certoak/privacy/>
-- Support: <https://tiniapps.runlumi.app/certoak/support/>
+- Privacy policy: <https://runlumi.app/apps/certoak/privacy/>
+- Support: <https://runlumi.app/apps/certoak/support/>
 - Keyword hypotheses (unverified volume): IT certification renewal tracker, CPE tracker, CE credits log,
   continuing education log, certification expiry reminder
 - Google Play short description: Track IT certification cycles, CPE credits and evidence on your phone.

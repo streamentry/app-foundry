@@ -22,10 +22,16 @@ user typed, their rules labelled "you set this", inclusive counting stated in wo
 
 **Distinct content hierarchy / primary action flow:**
 1. Home: rule gauges (arc with "used 74 of 183 · 109 left"), then the year band with today marked. Primary action:
-   Add trip.
+   Add trip. Each gauge that is not over adds one muted line with the `soon` symbol: "From today: 23 days in a row
+   (to 8 Jan)", the longest stay from today that keeps that rule at or under its limit on every day (`roomFrom`,
+   400-day horizon; "over at once" at 0; "limit not reached in 400 days" beyond). Trip rows lead with a place badge,
+   the same pattern and code as the place's year-band cell (decorative to screen readers).
 2. Trip: place (ISO 3166-1 alpha-2 picker with the localized name), entry date, exit date (optional while still
    there; open trips count through today), note. Trips may not overlap in the same place; overlapping places on one
-   date (travel days) are allowed and both are counted only if the rule's counting mode says so.
+   date (travel days) are allowed and both are counted only if the rule's counting mode says so. An open trip's form
+   offers End today (one tap, exit = today, same overlap check); turning off Still there starts the exit picker on
+   today. After a successful save, VoiceOver/TalkBack hears "Trip saved. <rule>: n left." for up to three changed
+   rules.
 3. Rule (all user-entered, none shipped): name, places (one or more), limit in days, window type: ROLLING (N days
    ending today: [today − (N − 1), today]), CALENDAR_YEAR, or FIXED (start and end dates, inclusive); travel-day mode:
    count arrival and departure days, arrival only, departure only, or neither.

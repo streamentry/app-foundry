@@ -1,5 +1,5 @@
 /** Public URLs shown in the app. The privacy and support pages live on the Tini Apps site (site/). */
 export const LINKS = {
-  privacy: 'https://tiniapps.runlumi.app/coldhold/privacy/',
-  support: 'https://tiniapps.runlumi.app/coldhold/support/',
+  privacy: 'https://runlumi.app/apps/coldhold/privacy/',
+  support: 'https://runlumi.app/apps/coldhold/support/',
 } as const;

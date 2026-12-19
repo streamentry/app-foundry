@@ -135,6 +135,10 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] REL-05 Verify the rollout and incident response plan, who owns support, and how to pause, recover, or issue a fix without invalidating user data.
 - [ ] REL-06 Have the reviewer sign off on each score with the evidence in the scorecard. Confirm the publication approval covers the exact artifacts.
 
+## Review request
+
+- [ ] Review request: completion event = a continuing-education activity logged (new entry saved), asked from the dashboard (home) after it gains focus; never during purchase (a visit to Pro drops the pending ask), onboarding, errors or active work. Verify fresh install (no request), third completion on a third day (request), dismissal (no retry), update within 120 days (no request), offline.
+
 ## App-specific evidence and notes
 
 Record one row per observed result or link to a report that lists the check IDs and devices. Record each defect, fix, and retest on its actual build.
@@ -159,3 +163,8 @@ scorecard and result cell stays blank or reads "not run" until a reviewer record
 - [ ] FUNC-97 Log again: the new entry copies title, provider, category and credits, and never copies evidence, note or status. The new entry starts as Logged.
 - [ ] A11Y-91 Evidence gaps: the count equals counted entries with no evidence reference, shown with a warning symbol and words in a neutral colour, and read by VoiceOver and TalkBack.
 - [ ] A11Y-92 Spoken dates: ledger and cycle labels read dates in words, for example "4 December 2029".
+- [ ] FUNC-98 Credit stepper: from blank, + gives 0.25; − never goes below 0.25; preset chips set 0.5, 1, 2, 4, 8 and show the matching chip as selected; a typed value such as 1.5 still saves exactly.
+- [ ] FUNC-99 Recent activities: on a new entry with an empty Activity field, chips show up to four distinct recent activities of this certification only; a tap fills title, provider and category and leaves credits, evidence, note and status untouched.
+- [ ] DATA-95 Restore preview: the confirmation shows the backup date (or "date unknown"), the backup and device counts, and the fewer-entries warning only when the backup has fewer entries; Cancel changes nothing.
+- [ ] A11Y-93 Dashboard counters are read as full sentences by VoiceOver and TalkBack, with no symbols read aloud.
+- [ ] STORE-91 Each translated App Store listing (de-DE, fr-FR, es-ES, pt-BR, it, nl-NL, ja) states the app is in English and ends with translated subscription terms carrying the same prices, Apple EULA and privacy links.

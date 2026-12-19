@@ -1,5 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AppState as RNAppState } from 'react-native';
+import { demoOn } from '../demo';
+import { demoRecords } from '../demoData.ts';
 import { EMPTY_RECORDS, loadAll, type Records } from '../data/repository';
 import { computeBalance, dateKey, deviceDecimalSeparator, sortNewestFirst, type Balance, type DecimalSep, type Entry } from '../domain/index.ts';
 
@@ -31,7 +33,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
 
   const refresh = useCallback(async () => {
     try {
-      setRecords(await loadAll());
+      setRecords(demoOn() ? demoRecords(dateKey(new Date())) : await loadAll());
       setError(null);
     } catch (e: unknown) {
       setError(e instanceof Error ? e.message : 'Your records could not be opened.');

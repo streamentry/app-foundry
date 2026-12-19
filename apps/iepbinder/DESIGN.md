@@ -41,6 +41,12 @@ endure: the user's own notes, promises tracked to a date and owner, integer cent
    nothing overwritten without confirmation), CSV export, delete all data (confirmed twice), privacy and support
    links, scope note: "Your notes. Not legal, educational or insurance advice."
 
+**Due dates and follow-ups (2026-12-17):** the action form offers "Quick dates" chips (Tomorrow, 1 week, 2 weeks, 30
+days) above the OS date picker, because promises are usually made as "in two weeks". Open action rows say how far the
+date is in words ("3 days late", "Due tomorrow") beside the date. A claim's user-entered follow-up date raises a bell
+"Follow up" chip on its row once it arrives, and the cover sheet's Claims and Incidents blocks say how many need
+follow-up (bell, dueSoon colour, plus a word). No notifications are scheduled.
+
 **Typography / type scales / number treatment:** Tab labels 13pt semibold, rotated 0° (horizontal) inside tall tabs
 for legibility; page titles 28pt serif (`Georgia` iOS, `serif` Android); body 17pt sans; money tabular.
 
@@ -62,7 +68,8 @@ screen readers). Medium density inside pages.
 App icon concept: a binder spine with three offset tabs and two ring holes (no letters).
 
 **Motion and reduced-motion equivalent:** Switching tabs slides the page 200ms horizontally from the tab's side.
-Completing an action item strikes it through over 120ms with a success haptic. Reduced motion: instant page swap and
+Completing an action item strikes it through over 120ms with a success haptic and is then spoken ("Done: …"); claim
+submissions and outcomes are spoken after the save resolves, never on failure. Reduced motion: instant page swap and
 strike.
 
 **First run, empty, loading, success, offline, error and recovery states:** First run: child's first name or initials

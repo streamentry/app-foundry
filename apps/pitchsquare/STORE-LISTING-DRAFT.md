@@ -12,8 +12,8 @@
 - Category: Business (candidate; alternative Productivity)
 - Price: free, no in-app purchases
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content)
-- Privacy policy: <https://tiniapps.runlumi.app/pitchsquare/privacy/>
-- Support: <https://tiniapps.runlumi.app/pitchsquare/support/>
+- Privacy policy: <https://runlumi.app/apps/pitchsquare/privacy/>
+- Support: <https://runlumi.app/apps/pitchsquare/support/>
 - Keyword hypotheses (unverified volume): roofing, roof, squares, estimate, pitch, takeoff, shingle, contractor, waste, quote
 
 ## Description draft

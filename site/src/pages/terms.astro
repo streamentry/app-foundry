@@ -1,0 +1,71 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { basePath, parentName, parentUrl, supportEmail } from '../data/site';
+
+export const prerender = true;
+
+const appleEula = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
+const playTerms = 'https://play.google.com/about/play-terms/';
+---
+
+<SiteLayout
+  title="Terms of Use for Tini Apps"
+  description="The terms that apply when you download and use a Tini App on iPhone or Android, including optional subscriptions, your data and the limits of what each app does."
+  path="/terms/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Terms of Use</p>
+    <h1>Plain terms for small tools.</h1>
+    <p class="page-intro">
+      These terms cover every Tini App, made by <a href={parentUrl}>{parentName}</a>, and this website. By using an app
+      you agree to them.
+    </p>
+    <div class="prose-block">
+      <h2>Your licence</h2>
+      <p>
+        Apps from the App Store are licensed to you under Apple's
+        <a href={appleEula}>Licensed Application End User License Agreement</a>. Apps from Google Play are provided under
+        the <a href={playTerms}>Google Play Terms of Service</a>. These pages add to those terms and do not replace them.
+      </p>
+
+      <h2>Subscriptions</h2>
+      <p>
+        Most Tini Apps are free. Where an app offers an optional subscription, the price and period are shown before you
+        buy. Payment is charged to your Apple Account or Google account and renews automatically unless you cancel at
+        least 24 hours before the current period ends. Manage or cancel it in your App Store or Google Play account
+        settings. Refunds follow Apple's or Google's policies.
+      </p>
+
+      <h2>Your data</h2>
+      <p>
+        What you enter stays on your device. Tini Apps have no accounts, ads, analytics or tracking, and we cannot see,
+        recover or restore your records. Keep your own backups or exports. See <a href={`${basePath}/privacy/`}>Privacy</a>
+        for each app's details.
+      </p>
+
+      <h2>What the apps are not</h2>
+      <p>
+        Tini Apps are record-keeping and calculation tools. They do not give legal, tax, medical, financial, safety or
+        regulatory advice, and their output is not certified or official evidence. Check anything important with a
+        qualified person.
+      </p>
+
+      <h2>Acceptable use</h2>
+      <p>Do not use the apps to break the law, or copy, resell or reverse engineer them except where the law allows.</p>
+
+      <h2>No warranty and liability</h2>
+      <p>
+        The apps are provided as they are, without warranties beyond those the law requires. To the extent the law
+        allows, {parentName} is not liable for lost data, lost profits or indirect losses from using the apps. Nothing
+        here limits rights you have under consumer law where you live.
+      </p>
+
+      <h2>Changes</h2>
+      <p>We may update these terms. The date below shows the latest version. Continuing to use an app means you accept them.</p>
+
+      <h2>Contact</h2>
+      {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+      <p><small>Last updated 18 December 2026.</small></p>
+    </div>
+  </article>
+</SiteLayout>

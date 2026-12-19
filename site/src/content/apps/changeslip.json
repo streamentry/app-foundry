@@ -1,0 +1,62 @@
+{
+  "id": "changeslip",
+  "primaryQuery": "change order app",
+  "h1": "ChangeSlip: a change order app with approvals and PDFs",
+  "answer": "ChangeSlip is a free change order app for contractors on iPhone and iPad. It writes each change to a job as a numbered change order, records who approved it, and keeps the revised contract sum current to the cent. Any change order or the whole project ledger shares as a PDF. There is no account, and records stay on your device.",
+  "facts": {
+    "price": "Free. No account or in-app purchases",
+    "highlight": "Numbered change orders and a live revised contract sum",
+    "export": "PDF change orders and project ledger"
+  },
+  "bestFor": [
+    "Small general contractors who agree extra work on site and need it written down",
+    "Remodelers and trades who want each change numbered and tied to one project",
+    "Contractors who need to see who approved a change, when and how",
+    "Anyone who wants a project ledger to share as a PDF or export as CSV"
+  ],
+  "notFor": [
+    "Anyone who needs a legal contract review. ChangeSlip records approvals; it is not a legal tool.",
+    "Anyone who needs an electronic signature. The approval record is a note of who agreed, when and how."
+  ],
+  "steps": [
+    {
+      "title": "Start a project",
+      "text": "Add the project with its original contract sum. The revised sum starts there and moves as changes are approved."
+    },
+    {
+      "title": "Write the change",
+      "text": "Add line items with quantity, unit and price, plus optional tax, credits and days of time impact. Each slip gets the next number."
+    },
+    {
+      "title": "Record the approval",
+      "text": "Mark the slip sent, then approved or rejected. For an approval, enter the approver's name, date and method. Share the slip as a PDF."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is ChangeSlip free?",
+      "a": "Yes. ChangeSlip is free, with no account and no in-app purchases."
+    },
+    {
+      "q": "Does ChangeSlip work offline?",
+      "a": "Yes. ChangeSlip makes no network requests, so you can write change orders on a job site with no internet or signal."
+    },
+    {
+      "q": "Where is my data stored?",
+      "a": "Your projects and change orders stay on your device. There is no account. You can export CSV, make a backup file and restore it later."
+    },
+    {
+      "q": "Is an approval record a legal signature?",
+      "a": "No. It notes who agreed, when and how. It is not an electronic signature, and ChangeSlip gives no legal, tax or accounting advice."
+    },
+    {
+      "q": "Can I edit a change order after I send it?",
+      "a": "No. Sent, approved, rejected and void slips are locked. A correction is a new change order, and numbers are never reused, even if you delete a draft."
+    },
+    {
+      "q": "Is ChangeSlip available to download?",
+      "a": "ChangeSlip is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
+    }
+  ],
+  "related": ["paintbid", "bidwalk", "cabquote"]
+}

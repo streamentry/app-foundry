@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { Animated, I18nManager, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@foundry/icons';
 import { ACTION_LABELS, ROLE_LABELS, actionDisplay, type ActionItem } from '../../domain/index.ts';
+import { dueWords } from '../../domain/due.ts';
 import { IconButton } from '../components';
 import { showDay } from '../format';
 import { hapticSuccess } from '../haptics';
@@ -26,7 +27,8 @@ export function ActionRow({ item, today, context, onComplete, onDrop }: {
   const display = actionDisplay(item, today);
   const tone = actionTone(p, display, ACTION_LABELS[display]);
   const open = item.status === 'open';
-  const sub = `${ROLE_LABELS[item.ownerRole]} · due ${showDay(item.dueOn)}${context ? ` · ${context}` : ''}`;
+  const dueText = open ? `${dueWords(item.dueOn, today)} (${showDay(item.dueOn)})` : `due ${showDay(item.dueOn)}`;
+  const sub = `${ROLE_LABELS[item.ownerRole]} · ${dueText}${context ? ` · ${context}` : ''}`;
 
   const check = async () => {
     if (!open || guard.current) return;
@@ -49,7 +51,7 @@ export function ActionRow({ item, today, context, onComplete, onDrop }: {
     <View style={[styles.row, { borderBottomColor: p.rule }]}>
       <Pressable
         accessibilityRole="checkbox"
-        accessibilityLabel={open ? `Mark done: ${item.text}` : `${ACTION_LABELS[display]}: ${item.text}`}
+        accessibilityLabel={open ? `Mark done: ${item.text}. ${dueWords(item.dueOn, today)}` : `${ACTION_LABELS[display]}: ${item.text}`}
         accessibilityState={{ checked: item.status === 'done', disabled: !open }}
         disabled={!open}
         onPress={() => void check()}

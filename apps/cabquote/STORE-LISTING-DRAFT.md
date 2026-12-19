@@ -12,8 +12,8 @@
 - Category: Business (candidate; alternative Productivity)
 - Price: Free. No in-app purchases, no advertising.
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content)
-- Privacy policy: <https://tiniapps.runlumi.app/cabquote/privacy/>
-- Support: <https://tiniapps.runlumi.app/cabquote/support/>
+- Privacy policy: <https://runlumi.app/apps/cabquote/privacy/>
+- Support: <https://runlumi.app/apps/cabquote/support/>
 - Keyword hypotheses (unverified volume): quote, estimate, invoice, plumber, electrician, hvac, handyman, contractor
 - Google Play short description: Quote from your price book, record a deposit, make one numbered invoice.
 

@@ -1,9 +1,9 @@
 /** Public URLs shown in the app. The privacy and support pages live on the Tini Apps site (site/). */
 export const LINKS = {
-  privacy: 'https://tiniapps.runlumi.app/certoak/privacy/',
-  support: 'https://tiniapps.runlumi.app/certoak/support/',
-  /** Apple's standard licensed application end user licence agreement. */
-  terms: 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/',
+  privacy: 'https://runlumi.app/apps/certoak/privacy/',
+  support: 'https://runlumi.app/apps/certoak/support/',
+  /** Tini Apps Terms of Use; it incorporates Apple's standard EULA for App Store licences. */
+  terms: 'https://runlumi.app/apps/terms/',
   manageIOS: 'https://apps.apple.com/account/subscriptions',
   manageAndroid: 'https://play.google.com/store/account/subscriptions',
 } as const;

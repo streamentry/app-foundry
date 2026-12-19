@@ -23,11 +23,13 @@ revisions instead of overwrites, integer cents, and no claim the record proves a
 
 **Distinct content hierarchy / primary action flow:**
 1. Home: week strip (seven days, handover dot states) over the timeline, newest at top. Primary action: Log, which
-   opens a three-way picker: Handover, Incident, Expense (plus Note).
+   opens a three-way picker: Handover, Incident, Expense (plus Note). Under the week strip, one muted line counts the
+   last 30 days of handovers by outcome (symbol + number + word, zeros left out); tapping it shows Late.
 2. Handover: scheduled time, actual time (default now), place label, child(ren), outcome. Late minutes =
    max(0, actual − scheduled) in whole minutes. Outcome: ON_TIME (late = 0), LATE (> 0, label shows "12 min late"),
    MISSED, CANCELLED_AHEAD (with who cancelled: me / other parent label). Grace minutes are a user setting with no
-   default value shipped (0 until set).
+   default value shipped (0 until set). A new handover is pre-filled from the last one (place, children, scheduled
+   clock time on today) with a quiet "From your last handover" line; never the outcome or actual time.
 3. Incident: date-time, category picker (communication, schedule, health, school, safety, other), what happened
    (one short field, 500 characters, with a hint "Facts: who, what, when"), children involved, follow-up.
 4. Expense: date, category (school, medical, activities, clothing, childcare, other), amount (cents), who paid (me /
@@ -62,11 +64,14 @@ blocks, not cards. Week strip cells are 44pt circles. Soft 20pt radius on sheets
 `done`. App icon concept: a vertical line with three nodes, the middle one a pair of curved arrows (no letters).
 
 **Motion and reduced-motion equivalent:** A new entry drops onto the spine with a 160ms fade and slide; the week dot
-fills. Reduced motion: appears instantly. Success haptic on save; never on MISSED.
+fills. Reduced motion: appears instantly. Success haptic on save; never on MISSED. After a save, VoiceOver/TalkBack announce
+what was recorded.
 
 **First run, empty, loading, success, offline, error and recovery states:** First run: children's first names and the
 other parent's label (both skippable), optional app lock. Empty home: timeline symbol, "Nothing logged yet", Log. No
 network states. Failed lock falls back to device passcode. Unreadable database offers backup export before reset.
+Leaving a form with unsaved changes asks "Discard changes?" (Keep editing / Discard); an unchanged form closes
+silently.
 
 **Platform differences and native components:** Native stack, bottom sheet for the type picker, OS date and time
 pickers, `Alert` for withdraw and delete, share sheet. Face ID usage string on iOS; BiometricPrompt on Android.

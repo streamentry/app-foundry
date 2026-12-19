@@ -58,6 +58,42 @@ test('entries sort newest first and gain one heading per day', () => {
   assert.deepEqual(items.map((i) => (i.type === 'day' ? i.key : 'entry')), ['2026-12-04', 'entry', 'entry', '2026-12-03', 'entry']);
 });
 
+test('handover summary counts each outcome in the window', () => {
+  const entries = [
+    handover('05', '08:00', '08:00'),
+    handover('04', '08:00', '08:20'),
+    handover('03', '08:00', null, { result: 'missed' }),
+    handover('02', '08:00', null, { result: 'cancelled', cancelledBy: 'me' }),
+  ];
+  assert.deepEqual(d.handoverSummary(entries, '2026-12-01', '2026-12-05'), { total: 4, onTime: 1, late: 1, missed: 1, cancelled: 1 });
+});
+
+test('handover summary includes both bounds and nothing outside them', () => {
+  const before = build(handoverInput({ scheduledAt: at('2026-11-30T08:00:00.000Z'), actualAt: at('2026-11-30T08:00:00.000Z') }));
+  const onFrom = handover('01', '08:00', '08:00');
+  const onTo = handover('05', '08:00', '08:00');
+  const after = handover('06', '08:00', '08:00');
+  assert.equal(d.handoverSummary([before, onFrom, onTo, after], '2026-12-01', '2026-12-05').total, 2);
+});
+
+test('handover summary skips withdrawn and non-handover entries', () => {
+  const gone = d.withdrawEntry(handover('04', '08:00', null, { result: 'missed' }), 'Duplicate', new Date());
+  const kept = handover('03', '08:00', '08:00');
+  const incident = build(incidentInput({ occurredAt: at('2026-12-04T17:00:00.000Z') }));
+  const expense = build(expenseInput({ occurredAt: at('2026-12-04T10:00:00.000Z') }));
+  assert.deepEqual(d.handoverSummary([gone, kept, incident, expense], '2026-12-01', '2026-12-05'), { total: 1, onTime: 1, late: 0, missed: 0, cancelled: 0 });
+});
+
+test('handover summary of nothing is all zeros', () => {
+  assert.deepEqual(d.handoverSummary([], '2026-11-19', '2026-12-18'), { total: 0, onTime: 0, late: 0, missed: 0, cancelled: 0 });
+});
+
+test('summary words name only the non-zero counts', () => {
+  assert.equal(d.summaryWords({ total: 12, onTime: 9, late: 2, missed: 1, cancelled: 0 }), 'Last 30 days: 12 handovers, 9 on time, 2 late, 1 missed');
+  assert.equal(d.summaryWords({ total: 1, onTime: 0, late: 0, missed: 0, cancelled: 1 }), 'Last 30 days: 1 handover, 1 cancelled');
+  assert.equal(d.summaryWords({ total: 0, onTime: 0, late: 0, missed: 0, cancelled: 0 }), 'Last 30 days: 0 handovers');
+});
+
 test('date helpers: keys, offsets and formatting', () => {
   assert.equal(d.addDays('2026-12-01', -1), '2026-11-30');
   assert.equal(d.addDays('2026-02-27', 2), '2026-03-01');

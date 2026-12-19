@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
-import { activeSegment, elapsedSeconds, type Session } from '../domain/index.ts';
+import { AccessibilityInfo, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Icon } from '@foundry/icons';
+import { activeSegment, announceUnitReached, elapsedSeconds, minutesToNextUnit, unitsForMinutes, type Session } from '../domain/index.ts';
 import { Dial } from './Dial';
 import { count, formatClock, plural } from './format';
 import { hapticSelection } from './haptics';
@@ -30,9 +31,25 @@ export function TodayDial({ session }: { session: Session | null }) {
     past.current = dial.pastThreshold;
   }, [dial.pastThreshold, running]);
 
+  // Announce only a rise in timed units while running, in the same session. Untimed taps and session switches
+  // just record the new starting value.
+  const timedUnits = unitsForMinutes(units.timedMinutes);
+  const lastUnits = useRef<{ id: string; units: number } | null>(null);
+  useEffect(() => {
+    const previous = lastUnits.current;
+    lastUnits.current = session ? { id: session.id, units: timedUnits } : null;
+    if (running && session && previous?.id === session.id && timedUnits > previous.units) {
+      AccessibilityInfo.announceForAccessibility(announceUnitReached(units.totalUnits, units.timedMinutes));
+    }
+  }, [session, timedUnits, units.totalUnits, units.timedMinutes, running]);
+
   const minutesText = count(units.timedMinutes);
   const unitsText = plural(units.totalUnits, 'unit', 'units');
-  const label = `${units.timedMinutes} timed minutes, ${units.totalUnits} units, lap ${dial.lap}`;
+  const showNext = session !== null && (running || units.timedMinutes > 0);
+  const nextMinutes = minutesToNextUnit(units.timedMinutes);
+  const nextText = `${nextMinutes === 1 ? '1 min' : `${count(nextMinutes)} min`} to unit ${count(units.totalUnits + 1)}`;
+  const label = `${units.timedMinutes} timed minutes, ${units.totalUnits} units, lap ${dial.lap}`
+    + (showNext ? `, ${nextMinutes === 1 ? '1 minute' : `${nextMinutes} minutes`} to unit ${units.totalUnits + 1}` : '');
   const seg = session ? activeSegment(session) : null;
   return (
     <View style={styles.wrap}>
@@ -49,6 +66,12 @@ export function TodayDial({ session }: { session: Session | null }) {
       <Text style={[styles.caption, { color: p.muted }]}>
         {seg ? `Now timing ${seg.code}  ${formatClock(elapsedSeconds(seg.startedAt, now))}` : session ? 'Paused' : 'Tap a service to start'}
       </Text>
+      {showNext ? (
+        <View style={styles.nextRow}>
+          <Icon name="timer" size={14} color={p.muted} />
+          <Text style={[styles.nextCaption, tabular, { color: p.muted }]}>{nextText}</Text>
+        </View>
+      ) : null}
       <Legend lines={units.lines} tintOfCode={tintOfCode} />
     </View>
   );
@@ -60,4 +83,6 @@ const styles = StyleSheet.create({
   outMinutes: { fontSize: 44, fontWeight: '600' },
   outUnits: { fontSize: 22, fontWeight: '600' },
   caption: { fontSize: 15, textAlign: 'center', marginTop: space.m, ...tabular },
+  nextRow: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 6, marginTop: space.xs },
+  nextCaption: { fontSize: 14 },
 });

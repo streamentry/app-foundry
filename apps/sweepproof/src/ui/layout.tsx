@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon, type IconName } from '@foundry/icons';
 import { IconButton } from './controls';
 import { KeyboardFill } from './KeyboardFill';
-import { fonts, PANEL_RADIUS, space, useSweepTheme } from './theme';
+import { fonts, MIN_TARGET, PANEL_RADIUS, space, useSweepTheme } from './theme';
 import { useKeyboardVisible } from './useKeyboardVisible';
 
 export const CONTENT_MAX = 720;
@@ -90,13 +90,33 @@ export function EmptyState({ icon, title, children }: { icon: IconName; title: s
   );
 }
 
-export function Banner({ text, tone = 'info', onDismiss }: { text: string; tone?: 'info' | 'error'; onDismiss?: () => void }) {
+export interface BannerAction {
+  readonly label: string;
+  readonly icon: IconName;
+  readonly onPress: () => void;
+  readonly accessibilityLabel?: string;
+}
+
+export function Banner({ text, tone = 'info', onDismiss, action }: {
+  text: string; tone?: 'info' | 'error'; onDismiss?: () => void; action?: BannerAction;
+}) {
   const { p } = useSweepTheme();
   const color = tone === 'error' ? p.missed : p.accent;
   return (
     <View accessibilityRole="alert" style={[styles.banner, { borderLeftColor: color, backgroundColor: p.well }]}>
       <Icon name={tone === 'error' ? 'overdue' : 'info'} size={20} color={color} />
       <Text style={[styles.bannerText, { color: p.ink }]}>{text}</Text>
+      {action ? (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={action.accessibilityLabel ?? action.label}
+          onPress={action.onPress}
+          style={({ pressed }) => [styles.bannerAction, { opacity: pressed ? 0.6 : 1 }]}
+        >
+          <Icon name={action.icon} size={18} color={color} weight="semibold" />
+          <Text style={[styles.bannerActionText, { color }]}>{action.label}</Text>
+        </Pressable>
+      ) : null}
       {onDismiss ? <IconButton icon="close" well={false} label="Dismiss message" onPress={onDismiss} /> : null}
     </View>
   );
@@ -126,5 +146,7 @@ const styles = StyleSheet.create({
   emptyTitle: { flex: 1, fontFamily: fonts.heading, fontSize: 20, lineHeight: 25, fontWeight: '700' },
   banner: { borderLeftWidth: 4, borderRadius: 8, padding: space.m, marginBottom: space.l, flexDirection: 'row', alignItems: 'center', gap: space.s },
   bannerText: { flex: 1, fontFamily: fonts.body, fontSize: 15, lineHeight: 21 },
+  bannerAction: { minHeight: MIN_TARGET, paddingHorizontal: space.s, flexDirection: 'row', alignItems: 'center', gap: space.xs },
+  bannerActionText: { fontFamily: fonts.heading, fontSize: 15, fontWeight: '700' },
   body: { fontFamily: fonts.body, fontSize: 16, lineHeight: 23, marginBottom: space.s },
 });

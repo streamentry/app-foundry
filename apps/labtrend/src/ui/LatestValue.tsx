@@ -1,7 +1,8 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@foundry/icons';
 import type { DecimalSep, Result, ResultView, Test } from '../domain/index.ts';
-import { dateText, percentText, signedText, valueText } from './format';
+import { changeSentence } from '../domain/changeLine.ts';
+import { dateText, percentText, valueText } from './format';
 import { BandChip } from './status';
 import { microLabel, space, tabular, useLabTheme } from './theme';
 
@@ -11,9 +12,9 @@ function changeLine(test: Test, view: ResultView, previous: Result | undefined, 
   const { change } = view;
   if (!change) return { text: `Unit changed since ${since}`, icon: 'info' };
   if (change.direction === 'same') return { text: `No change since ${since}`, icon: 'info' };
-  const word = change.direction === 'up' ? 'Up' : 'Down';
-  const pct = change.bps === null ? '' : ` (${percentText(change.bps, sep)})`;
-  return { text: `${word} ${signedText(Math.abs(change.delta), test.decimals, sep)}${pct} since ${since}`, icon: change.direction === 'up' ? 'chevronUp' : 'chevronDown' };
+  const pct = change.bps === null ? '' : percentText(change.bps, sep);
+  const text = changeSentence(change.direction, valueText(Math.abs(change.delta), test.decimals, sep), pct, since);
+  return { text, icon: change.direction === 'up' ? 'chevronUp' : 'chevronDown' };
 }
 
 /** The newest (or scrubbed) value large, with its date, change from the previous result and place against the user's range. */

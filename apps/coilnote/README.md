@@ -41,6 +41,15 @@ months of App Store Connect and Play Console analytics. Nothing in the app depen
 - Backup (`coilnote-backup` v1) is validated as a whole before any write: shapes, bounds, ids, duplicate ids, visit to
   equipment links, target consistency, size caps. Restore replaces all data in one transaction after confirmation.
 
+## Recent UX improvement (2026-12-16)
+
+- Home now has a **Find a unit** search over label, site, make, model and serial (same `matchesQuery` helper as the
+  new-check picker), keeping matching site groups, a live "Showing X of Y units" count, and a No matching units state
+  with Clear search. Tests cover filtered grouping and sorting.
+- Market comparison (from `DESIGN.md`): probe-brand gauge apps tie readings to one equipment list and invoices hold
+  no searchable service history; CoilNote keeps its per-unit history offline while making the 300-unit home list
+  searchable by the identifiers a tech already has on the nameplate.
+
 ## Design
 
 See `DESIGN.md`: the manifold on paper, blue low side and red high side, large monospace readouts, 150 ms crossfade

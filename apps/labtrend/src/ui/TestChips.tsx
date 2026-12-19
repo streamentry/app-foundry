@@ -1,18 +1,44 @@
+import { useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
-import { Icon } from '@foundry/icons';
-import type { Test } from '../domain/index.ts';
+import { Icon, type IconName } from '@foundry/icons';
+import type { Result, Test } from '../domain/index.ts';
+import { type ChipDirection, directionWords, latestDirection } from '../domain/direction.ts';
 import { Chip } from './fields';
 import { hapticSelection } from './haptics';
 import { MIN_TARGET, RADIUS, space, useLabTheme } from './theme';
 
+/** The symbol for each latest direction. Unit changes and single results show none. */
+const DIRECTION_ICON: Readonly<Record<ChipDirection, IconName | null>> = {
+  up: 'chevronUp',
+  down: 'chevronDown',
+  same: 'decrement',
+  unit: null,
+};
+
 /** A row of test chips that switches the chart, ending in an add-test chip. Scrolls sideways when there are many. */
-export function TestChips({ tests, selectedId, onSelect, onAdd }: {
-  tests: readonly Test[]; selectedId: string | null; onSelect: (id: string) => void; onAdd: () => void;
+export function TestChips({ tests, results, selectedId, onSelect, onAdd }: {
+  tests: readonly Test[]; results: readonly Result[]; selectedId: string | null; onSelect: (id: string) => void; onAdd: () => void;
 }) {
   const { p } = useLabTheme();
+  const directions = useMemo(
+    () => new Map(tests.map((t) => [t.id, latestDirection(results, t.id)] as const)),
+    [tests, results],
+  );
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row} accessibilityRole="radiogroup" accessibilityLabel="Tests">
-      {tests.map((t) => <Chip key={t.id} label={t.name} on={t.id === selectedId} onPress={() => onSelect(t.id)} />)}
+      {tests.map((t) => {
+        const d = directions.get(t.id) ?? null;
+        return (
+          <Chip
+            key={t.id}
+            label={t.name}
+            on={t.id === selectedId}
+            onPress={() => onSelect(t.id)}
+            icon={d ? DIRECTION_ICON[d] ?? undefined : undefined}
+            accessibilityLabel={d ? `${t.name}, ${directionWords(d)}` : undefined}
+          />
+        );
+      })}
       <Pressable
         accessibilityRole="button" accessibilityLabel="Add a test"
         onPress={() => { hapticSelection(); onAdd(); }}

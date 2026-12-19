@@ -49,7 +49,7 @@ export function Stepper({ t, value, min, max, text, spoken, onChange }: StepperP
       onAccessibilityAction={(e) => onChange(Math.min(max, Math.max(min, value + (e.nativeEvent.actionName === 'increment' ? 1 : -1))))}
       style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
       {btn('decrement', -1, `Less: ${spoken}`, value <= min)}
-      <Text style={{ minWidth: 132, textAlign: 'center', color: t.ink, fontSize: 20, fontWeight: '700', ...numeric }}>{text}</Text>
+      <Text maxFontSizeMultiplier={1.6} numberOfLines={1} adjustsFontSizeToFit style={{ minWidth: 132, textAlign: 'center', color: t.ink, fontSize: 20, fontWeight: '700', ...numeric }}>{text}</Text>
       {btn('increment', 1, `More: ${spoken}`, value >= max)}
     </View>
   );

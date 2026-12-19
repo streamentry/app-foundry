@@ -1,7 +1,10 @@
 import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
-import { dumpRawRows, loadAll, replaceAll } from '../data/repository';
-import { makeBackup, MAX_BACKUP_CHARS, parseBackup, toCSV, type Backup } from '../domain/index.ts';
+import { dumpRawRows, getPreference, loadAll, replaceAll, setPreference } from '../data/repository';
+import { dateKey, makeBackup, MAX_BACKUP_CHARS, parseBackup, toCSV, type Backup } from '../domain/index.ts';
+
+/** Preference key holding the local date (YYYY-MM-DD) of the last backup file the owner shared. */
+export const LAST_BACKUP_KEY = 'lastBackupOn';
 
 async function shareFile(name: string, mimeType: string, content: string, title: string, uti: string): Promise<void> {
   if (!(await Sharing.isAvailableAsync())) throw new Error('File sharing is not available on this device.');
@@ -24,6 +27,12 @@ export async function shareBackup(): Promise<void> {
   const all = await loadAll();
   const backup = makeBackup(all, new Date());
   await shareFile(`labtrend-backup-${stamp()}.json`, 'application/json', JSON.stringify(backup, null, 2), 'Save LabTrend backup', 'public.json');
+  await setPreference(LAST_BACKUP_KEY, dateKey(new Date()));
+}
+
+/** The local date of the last backup file, or null if none has been saved since records were last replaced. */
+export function getLastBackupOn(): Promise<string | null> {
+  return getPreference(LAST_BACKUP_KEY);
 }
 
 /** A raw table dump for when records cannot be opened. It is for safekeeping and support, not for restoring. */

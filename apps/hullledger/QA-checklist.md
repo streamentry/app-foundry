@@ -135,6 +135,10 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] REL-05 Verify the rollout and incident response plan, who owns support, and how to pause, recover, or issue a fix without invalidating user data.
 - [ ] REL-06 Have the reviewer sign off on each score with the evidence in the scorecard. Confirm the publication approval covers the exact artifacts.
 
+## Review request
+
+- [ ] Review request: completion event = a newly logged service entry (app/entry-form.tsx), asked from the Fleet home screen after returning from the saved service log; never during purchase (a visit to Pro drops the pending ask), onboarding, errors or active work. Verify fresh install (no request), third completion on a third day (request), dismissal (no retry), update within 120 days (no request), offline.
+
 ## App-specific evidence and notes
 
 Record one row per observed result or link to a report that lists the check IDs and devices. Record each defect, fix, and retest on its actual build.
@@ -161,6 +165,11 @@ observation.
 - [ ] DATA-90 Backup → delete all → restore round-trips every record; malformed, duplicate-id, orphaned or out-of-order meter files are rejected with no change.
 - [ ] DATA-91 CSV export neutralises leading = + - @ | % tab and CR in notes; open in a spreadsheet and confirm nothing evaluates.
 - [ ] DATA-92 Last backup stamp: "No backup file made on this device yet" before the first backup; after Save backup the stamp shows today's date; the stamp survives relaunch.
+- [ ] FUNC-99 Use meter chip (run 20261217-0014): with the hours field empty on Log service, the chip offers the latest meter value on or before the chosen date; changing the date changes it; tapping fills the field and the live line says "Same as …"; with no earlier reading there is no chip.
+- [ ] FUNC-100 Service cadence: each log row except the oldest shows "+N days" (under 60 days) or "+N months", plus "+X h" when both services noted hours and the meter was not reset.
+- [ ] DATA-93 Restore preview: the confirmation names the backup date and age (or "Backup date unknown."), the backup's counts, and how many more vessels, items, services, readings, equipment dates or prep lines this device holds; Cancel changes nothing.
+- [ ] A11Y-92 VoiceOver (iOS) and TalkBack announce a meter warning once when typed hours turn into a warning, and announce each save ("Service logged.", "Changes saved.").
+- [ ] STORE-90 Translated App Store listings (en-GB, en-AU, en-CA, de-DE, fr-FR, es-ES, it, nl-NL, pt-BR, sv, no, da) each say the app is in English, carry translated Pro terms with both prices and links, and make no safety or compliance claim.
 - [ ] A11Y-90 Screen-reader labels speak dates in words ("4 December 2027") and hours as "engine hours"; ledger rows read as one button with the status in words.
 - [ ] A11Y-91 Largest Dynamic Type / font scale: no clipped figures on the meter, Next up slip or ledger lines; iPad and landscape keep the column ≤ 720pt.
 - [ ] PLAT-90 Reminders: permission asked only on toggle; notifications 7 days before / on service dates and 30 days before / on expiry dates; capped at 60.

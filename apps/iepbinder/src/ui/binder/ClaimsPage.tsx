@@ -23,7 +23,7 @@ function OpenTotal({ minor, count, currency }: { minor: number; count: number; c
 }
 
 export function ClaimsPage() {
-  const { binder, records } = useApp();
+  const { binder, records, today } = useApp();
   const currency = records.settings.currency;
   const f = binder.figures;
   return (
@@ -31,8 +31,8 @@ export function ClaimsPage() {
       title="Claims"
       data={binder.claims}
       keyOf={(c) => c.id}
-      extraData={currency}
-      render={(c) => <ClaimRow claim={c} currency={currency} onPress={() => router.push(`/claim/${c.id}`)} />}
+      extraData={`${currency}|${today}`}
+      render={(c) => <ClaimRow claim={c} currency={currency} today={today} onPress={() => router.push(`/claim/${c.id}`)} />}
       emptyIcon="receipt"
       emptyTitle="No claims yet"
       addLabel="Add claim"

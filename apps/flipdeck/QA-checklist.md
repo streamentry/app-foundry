@@ -1,4 +1,4 @@
-# QA checklist — Gridwell (Sudoku Offline)
+# QA checklist — Flipdeck (Offline Flashcards)
 
 Copy this file to the app root as `QA-checklist.md` when starting an app, including research prototypes. Add cases for the app's risks and features before implementation. Keep the rubric IDs and numbered master checks when updating the copy. Put new checks under their rubric with unused IDs such as `DATA-90`.
 
@@ -46,6 +46,7 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] UX-04 (If this is the first release or a major workflow redesign) Observe at least five target users performing the primary task without coaching. Record actual outcomes and retest changes that affect the findings.
 - [ ] UX-05 First run, empty, loading, offline, success, and error states give a clear next action. Pending operations show progress and failures explain recovery.
 - [ ] UX-06 Back, cancel, dismiss, undo, and confirmation behave predictably. A person can recover from an accidental action without losing unrelated work.
+- [ ] UX-90 Grade a card by mistake, tap Undo (header, or on the done screen after the last card): the card returns with its answer shown, its saved schedule is exactly as before, and the progress count steps back. Unit-tested in `tests/session.test.mjs`; on-device not run.
 
 ## DSN — Design and visual craft
 
@@ -65,7 +66,12 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] A11Y-03 Controls meet the app's touch target requirements of at least 44pt on iOS and 48dp on Android. Check crowded controls and any required gesture alternatives.
 - [ ] A11Y-04 Verify rendered text and essential graphics against the contrast requirements in both themes. Status and meaning have a cue beyond color, sound, or motion.
 - [ ] A11Y-05 Large system text, reduced motion, and system accessibility settings preserve access to every core action and result.
+- [ ] A11Y-90 At the largest accessibility text size, Study stacks Again / Good / Easy full-width with no clipped label; card text caps at 2×. VoiceOver/TalkBack announce the answer when it appears and read progress as "Card N of M".
 - [ ] A11Y-06 Test each shipping locale for missing strings, long text, pluralization, formats, and keyboard behavior. Test right-to-left layout wherever supported.
+- [ ] L10N-90 In each of the 34 languages (at least de, ja, ar, ru, pt-BR on device): no English left except the brand and the user's cards; plurals right for 1, 2, 5, 21; deck names not inflected; Arabic/Hebrew rows mirror and the paste preview arrow points the reading way. Unit coverage: `tests/i18n.test.mjs`.
+- [ ] FUNC-92 Search in a deck of 200+ cards finds a card by any word of front or back, ignoring case and accents; clear resets the list; no-match state shows. Unit coverage: `tests/search.test.mjs`.
+- [ ] FUNC-93 Paste preview shows the first four cards split correctly and "+ N more"; duplicates are not previewed.
+- [ ] A11Y-91 Deck card rows announce "front. back. status" with "due in N days" spoken in full; status symbol and word present in both themes.
 - [ ] A11Y-07 (If the app supports keyboard, pointer, or switch navigation) Complete the key workflows with the supported input methods and verify focus and activation.
 
 ## FUNC — Function and reliability
@@ -75,6 +81,8 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] FUNC-03 Try repeated taps, rapid edits, backgrounding, interruption, force quit, and relaunch. Verify results and prevent duplicate work or stale success messages.
 - [ ] FUNC-04 Exercise airplane mode, denied or revoked permissions, and recovery when connectivity or permission returns. The supported offline task still works.
 - [ ] FUNC-05 (If the app uses dates, reminders, or schedules) Exercise boundary dates, locale/calendar formatting, timezone changes, daylight saving, and schedule edits and cancellation where supported.
+- [ ] FUNC-90 With 20 new cards and a limit of 15: study 15, return to Home the same day — 0 due and no Study button; the next day 15 reviews + 5 new. Home hero, deck row badge and deck header equal the cards Study serves. Unit-tested in `tests/domain.test.mjs`.
+- [ ] FUNC-91 When nothing is due, Home and Study show a calendar symbol and "Next: N cards tomorrow / in N days" matching `nextStudy` (`tests/forecast.test.mjs`).
 - [ ] FUNC-06 Exercise minimum, typical, and demanding amounts of data. Check empty, single-record, and populated behavior. Record crashes, hangs, and unhandled errors as defects.
 - [ ] FUNC-07 Test every fixed defect with its reproduction steps and run the adjacent regression flows. Verify the result after relaunch when the fix affects persisted state.
 
@@ -94,6 +102,8 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] DATA-03 (If the app imports or restores data) Round trip the full supported collection and reject malformed, duplicate, unrelated, or incompatible data before any replacement. Check links, foreign keys, and transaction recovery where relevant.
 - [ ] DATA-04 (If the app exports or shares records) Open the actual files on each supported platform. Verify encoding, units, dates, data selection, and safe spreadsheet handling where applicable.
 - [ ] DATA-05 (If users can delete or overwrite records) Verify confirmation, cancellation, scope of the change, and recovery where offered. Confirm unrelated data and settings survive.
+- [ ] DATA-90 Paste the same list twice into one deck: the second paste adds 0 cards and the status line says how many are already in the deck (case- and spacing-insensitive, `tests/paste.test.mjs`).
+- [ ] DATA-91 Upgrade from 1.0.0 with populated decks: cards saved without `introduced` load unchanged and do not count against today's new-card limit.
 - [ ] DATA-06 Check resource and write failures relevant to the app, including low storage or interruption during a save. Preserve the last valid state and communicate the failure clearly.
 - [ ] DATA-07 (If the app makes domain-sensitive calculations) Verify precision, units, rounding, boundary values, and the app's documented business invariants against independent expected values.
 
@@ -134,6 +144,10 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] REL-04 Independently inspect evidence for the primary flow, difficult paths, performance, accessibility, and store truthfulness. Verify that there are zero open defects, including cosmetic and copy defects.
 - [ ] REL-05 Verify the rollout and incident response plan, who owns support, and how to pause, recover, or issue a fix without invalidating user data.
 - [ ] REL-06 Have the reviewer sign off on each score with the evidence in the scorecard. Confirm the publication approval covers the exact artifacts.
+
+## Review request
+
+- [ ] Review request: completion event = a finished study session with at least one graded card, not demo mode (app/study.tsx), asked from the Home screen after returning from the finished session; never during purchase, onboarding, errors or active work. Verify fresh install (no request), third completion on a third day (request), dismissal (no retry), update within 120 days (no request), offline.
 
 ## App-specific evidence and notes
 

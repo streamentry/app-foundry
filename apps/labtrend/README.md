@@ -29,6 +29,9 @@ of store analytics.
 - Summary: pick up to six tests and a span, share a one-page PDF (small chart and last three values per test, medication
   list with change dates). Footer: "Typed by the user. Not a medical record or advice."
 - People: optional, first name or initials only; each person's tests, results and medications are separate.
+- Since 2026-12-17: the result form shows the last value and a non-blocking "Check the decimal point" note for a value
+  10× or a tenth of it; a spoken confirmation after each save; test chips with a neutral up/down/no-change symbol; and a
+  last-backup-file status in Settings (stored in the existing `preferences` table, no schema change).
 - Settings: people, chart default span, CSV export, JSON backup and restore (whole collection validated, replace needs
   confirmation), delete all (confirmed twice), privacy and support links, scope note.
 
@@ -54,6 +57,8 @@ and file export. `src/ui/chart` draws the chart from Views (no SVG package); the
 domain. `app/` holds the expo-router screens.
 
 ## Run and test
+
+Screenshots: build with `EXPO_PUBLIC_DEMO_SEED=1`; launch with `-LabtrendDemo on`, optionally `-LabtrendDemoTest hba1c|ldl|egfr|vitd` and `-LabtrendDemoRoute medications|summary`. Never active in store builds.
 
 ```sh
 npm run ios -w @foundry/labtrend

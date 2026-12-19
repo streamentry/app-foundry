@@ -44,6 +44,15 @@ itself, and does not check a contract's own rules for how changes must be agreed
 - CSV cells starting with `= + - @ tab CR` get a leading apostrophe; amounts are unsigned with a Direction column.
 - PDF HTML escapes every interpolated string.
 
+## Recent UX improvement (2026-12-16)
+
+- Home now has **Search / Filtered** over project name, client, address and notes, with **All**, **Pending COs**
+  (draft/sent exposure) and **Changed** (approved COs) chips, a live Showing X of Y count, Clear and a No matching
+  projects state. Pure `filterProjects` in `src/domain/ledger.ts` is covered by tests.
+- Market comparison (from `DESIGN.md`): construction suites make contract records searchable, while paper pads have
+  no index; ChangeSlip stays lightweight and offline while surfacing the projects that still need a yes and letting
+  the contractor find any project by client, name, address or note across the 150-project dataset.
+
 ## Run
 
 ```sh

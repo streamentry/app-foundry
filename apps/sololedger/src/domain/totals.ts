@@ -29,6 +29,21 @@ export function quarterTotals(entries: readonly Entry[], start: DateKey): Quarte
   };
 }
 
+export type PositionLean = 'collected' | 'paid' | 'even';
+
+/** Which way the tax position leans: collected more than paid, paid more than collected, or equal. Words only, never advice. */
+export function positionLean(positionMinor: number): PositionLean {
+  if (positionMinor > 0) return 'collected';
+  if (positionMinor < 0) return 'paid';
+  return 'even';
+}
+
+export const LEAN_WORDS: Readonly<Record<PositionLean, string>> = {
+  collected: 'Collected more than paid',
+  paid: 'Paid more than collected',
+  even: 'Collected equals paid',
+};
+
 export type TapeItem =
   | { readonly type: 'entry'; readonly key: string; readonly entry: Entry; /** Running balance after this line; unchanged by a void line. */ readonly balanceMinor: number }
   | { readonly type: 'tear'; readonly key: string; readonly start: DateKey; readonly totals: QuarterTotals; readonly closed: boolean };

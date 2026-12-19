@@ -10,8 +10,8 @@
 - Subtitle: Unit tasks due & findings (25 characters)
 - Bundle / package ID: `app.runlumi.tiniapps.hoistlog` (availability not checked)
 - Category: Productivity (candidate; alternative Business)
-- Privacy policy: <https://tiniapps.runlumi.app/hoistlog/privacy/>
-- Support: <https://tiniapps.runlumi.app/hoistlog/support/>
+- Privacy policy: <https://runlumi.app/apps/hoistlog/privacy/>
+- Support: <https://runlumi.app/apps/hoistlog/support/>
 - Price: free, no in-app purchases (target price is an unvalidated hypothesis, see README)
 
 ## Description draft

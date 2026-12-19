@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import Storage from 'expo-sqlite/kv-store';
 import { DIFFICULTIES, restoreGame, type Game, type SolveRecord } from './domain';
+import { recoveryPlan, UNREADABLE_SUFFIX } from './recovery';
 
 const GAME_KEY = 'gridwell.game.v1';
 const RECORDS_KEY = 'gridwell.records.v1';
@@ -47,12 +48,19 @@ export function parseSettings(raw: string | null): Settings {
 }
 
 let loading: Promise<void> | null = null;
-/** Loads saved data once. A malformed saved game is left in storage untouched and play starts fresh. */
+/** Loads saved data once. An unreadable saved game is copied to the backup key (once, never replaced) before play starts fresh. */
 export function load(): Promise<void> {
-  loading ??= Promise.all([Storage.getItem(GAME_KEY), Storage.getItem(RECORDS_KEY), Storage.getItem(SETTINGS_KEY)])
-    .then(([g, r, s]) => {
+  loading ??= Promise.all([
+    Storage.getItem(GAME_KEY),
+    Storage.getItem(RECORDS_KEY),
+    Storage.getItem(SETTINGS_KEY),
+    Storage.getItem(GAME_KEY + UNREADABLE_SUFFIX),
+  ])
+    .then(([g, r, s, existingBackup]) => {
       let game: Game | null = null;
       try { game = g ? restoreGame(JSON.parse(g)) : null; } catch { game = null; }
+      const plan = recoveryPlan(g, game !== null, existingBackup);
+      if (plan.backup) void Storage.setItem(GAME_KEY + UNREADABLE_SUFFIX, plan.raw);
       set({ ready: true, game, records: parseRecords(r), settings: parseSettings(s) });
     })
     .catch(() => set({ ready: true }));

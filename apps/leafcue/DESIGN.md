@@ -26,7 +26,15 @@ Competitors lead with plant identification, AI diagnosis and paywalls; Leafcue i
 One home screen (Today): date, big count with a Water all button, then "Water now" and "Coming up" lists. Add and
 Settings are icon buttons in the header. Plant form is a modal sheet: name, room, water every, last watered, next
 watering preview. Settings is a pushed screen: reminders switch and hour, Privacy, Support, Delete all.
-Interaction: tap the drop on a row to water; an Undo bar appears for six seconds.
+Interaction: tap the drop on a row to water; an Undo bar appears for six seconds. On a due plant the sheet also offers
+**Snooze a day** (soil still wet): the due day moves to tomorrow, no watering is recorded, the reminder follows, and
+watering or changing the schedule clears it. An existing plant's sheet shows **Recent waterings** (up to eight drops
+with dates, newest in accent) and, from three waterings on, "You water about every N days" with a **Use N days**
+chip. That line describes the user's own habit, never care advice. Settings has a **Data** box: Save backup (JSON
+through the share sheet) and Restore backup (whole file validated, then a confirmation stating the count; settings
+are not restored because reminder permission belongs to the device).
+Screen readers: each plant row exposes custom actions Water, Snooze a day and open, because the drop button inside
+the row is not reachable as a separate element.
 
 ## Composition, typography, colour, shape
 
@@ -59,6 +67,9 @@ the reminders switch. None for errors or taps that change nothing.
 - Reminders denied: switch returns to off and an alert offers Open Settings.
 - Saved data unreadable: ignored (not overwritten until the user changes something); the app starts empty.
 - 200 plants: Add shows "Leafcue holds up to 200 plants."
+- Snoozed: the row reads "Tomorrow" with the clock status; the Undo bar says "Snoozed <name>" with a clock.
+- Backup rejected: an alert names the reason (not a Leafcue backup, made by a newer Leafcue, damaged plants, too
+  large) and nothing is replaced. An empty backup is refused rather than wiping the list.
 
 ## Platform differences
 

@@ -46,6 +46,7 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] UX-04 (If this is the first release or a major workflow redesign) Observe at least five target users performing the primary task without coaching. Record actual outcomes and retest changes that affect the findings.
 - [ ] UX-05 First run, empty, loading, offline, success, and error states give a clear next action. Pending operations show progress and failures explain recovery.
 - [ ] UX-06 Back, cancel, dismiss, undo, and confirmation behave predictably. A person can recover from an accidental action without losing unrelated work.
+- [ ] UX-91 Copy room gives the next free name ("Bedroom 2") right after the original with identical measurements; leaving a room sheet with unsaved changes asks before discarding (unit tests `copy-room`, `dirty`; device check pending).
 - [ ] UX-90 Measure, price and share a four-room quote as PDF in under 3 minutes with the painter's own rates; every total matches a hand total to the cent.
 
 ## DSN — Design and visual craft
@@ -69,6 +70,7 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] A11Y-05 Large system text, reduced motion, and system accessibility settings preserve access to every core action and result.
 - [ ] A11Y-06 Test each shipping locale for missing strings, long text, pluralization, formats, and keyboard behavior. Test right-to-left layout wherever supported.
 - [ ] A11Y-07 (If the app supports keyboard, pointer, or switch navigation) Complete the key workflows with the supported input methods and verify focus and activation.
+- [ ] A11Y-91 Saving or copying a room announces the room, its paintable area and the new quote total to VoiceOver/TalkBack (unit test `announce`; device check pending).
 - [ ] A11Y-90 Steppers, toggles, room cards and the total bar work with VoiceOver and TalkBack; the 34pt total and 28pt area never truncate at the largest text size.
 
 ## FUNC — Function and reliability
@@ -81,6 +83,7 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] FUNC-06 Exercise minimum, typical, and demanding amounts of data. Check empty, single-record, and populated behavior. Record crashes, hangs, and unhandled errors as defects.
 - [ ] FUNC-07 Test every fixed defect with its reproduction steps and run the adjacent regression flows. Verify the result after relaunch when the fix affects persisted state.
 - [ ] FUNC-90 Room maths: openings larger than the wall floor at zero, half-up rounding once per line, paint containers round up, labor-hours mode, discount capped at the subtotal, comma-decimal input.
+- [ ] FUNC-92 Room checks warn, without blocking Save, when openings cover the whole wall or no surface is priced in area mode, while the painter is still typing (unit test `room-checks`; device check pending).
 - [ ] FUNC-91 Status machine on device: draft to sent to accepted or declined, void with a reason from any non-accepted status, accepted quotes read-only, duplicate gives a new draft.
 
 ## NAT — Native and device behavior
@@ -132,6 +135,7 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] STORE-04 Run the reviewer setup path including demo instructions or sample data where needed. Verify the reviewer can reach and evaluate the primary feature.
 - [ ] STORE-05 Verify pricing and purchase behavior match the approved monetization model. A free launch without approved billing has no purchase SDK, paywall, limits tied to payment, or subscription claims.
 - [ ] STORE-06 (If billing is approved) Test purchase, pending, cancellation, unavailable products, restore, expiry, and reinstall in the store test environment. Check disclosures and data access when entitlement changes.
+- [ ] STORE-90 App Store listing in en-US plus de-DE, fr-FR, es-ES, es-MX, pt-BR, it, nl-NL, ja, ko and zh-Hans (`store-locales.cjs`), each saying the app is in English; review notes answer the Guideline 2.1 questions 2 to 7. Native-speaker review pending.
 - [ ] STORE-07 Verify store notes, supported devices and locales, and contact or recovery paths are current and that any unpublished prototype functions are absent from claims.
 
 ## REL — Verification and release

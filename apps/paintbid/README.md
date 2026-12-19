@@ -33,6 +33,13 @@ measuring or payment collection.
 - Paint: containers = round up(coat-area / coverage); materials = containers x price plus an optional markup in basis
   points. Walls and ceiling count as coat-area; trim, doors and windows do not.
 - Totals: rooms + materials, minus the discount (capped at the subtotal), plus tax on the remainder.
+- Home search and status filter (`filterQuotes`): matches quote number, customer, phone, address or room names
+  without changing stored order; selected chips carry a check icon and a live "Showing X of Y quotes" count. Deleted
+  draft numbers remain visible when unfiltered, and the New quote action remains reachable when only deleted rows
+  exist.
+- Room checks (`roomChecks`, `surfaceChecks`): advisory warnings when openings cover the whole wall or nothing is
+  priced; Save is never blocked. Copy room (`copyRoom`, `nextRoomName`) copies the saved room with fresh ids and the
+  next free name, within the 40-room limit. `roomFieldsChanged` drives the "Discard changes?" guard on the room sheet.
 - Status machine: draft -> sent -> accepted or declined; any non-accepted quote can be void with a reason. Only
   drafts are editable or deletable. Accepted quotes are read-only; change one by duplicating it.
 - Numbers (PB-0001) come from one counter that only rises. A deleted draft leaves a tombstone and the list shows
@@ -62,6 +69,12 @@ npm test -w @foundry/paintbid             # domain + palette tests (Node, no dev
 npm run typecheck -w @foundry/paintbid
 npm exec --no-install eslint apps/paintbid
 ```
+
+## Store screenshots
+
+`EXPO_PUBLIC_DEMO_SEED=1` Release simulator builds can show fictional quotes from `src/demoData.ts` (in memory only,
+never written to SQLite) when launched with `-PaintbidDemo on`; `-PaintbidDemoRoute quote|breakdown|room` opens that
+screen on the demo draft. Store builds (`scripts/store/local-build.sh`) unset the variable, so the seed is unreachable.
 
 ## Release status
 

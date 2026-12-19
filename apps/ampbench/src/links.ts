@@ -1,5 +1,5 @@
 /** Public URLs shown in the app. The privacy and support pages live on the Tini Apps site (site/). */
 export const LINKS = {
-  privacy: 'https://tiniapps.runlumi.app/ampbench/privacy/',
-  support: 'https://tiniapps.runlumi.app/ampbench/support/',
+  privacy: 'https://runlumi.app/apps/ampbench/privacy/',
+  support: 'https://runlumi.app/apps/ampbench/support/',
 } as const;

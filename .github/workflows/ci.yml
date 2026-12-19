@@ -23,6 +23,7 @@ jobs:
       - run: npm run lint
       - run: npm run doctor
       - run: npm run site:build
+      - run: npm run site:verify
       - run: npm run bundle:shift
       - run: npm run bundle:portfolio
       - run: npm run idea:smoke

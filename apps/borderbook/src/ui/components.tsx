@@ -151,8 +151,8 @@ export function Body({ children, muted = false }: { children: ReactNode; muted?:
 }
 
 /** A tappable list row at least 56pt tall with an optional leading symbol and a trailing chevron. */
-export function Row({ title, subtitle, trailing, icon, onPress, accessibilityLabel, hint }: {
-  title: string; subtitle?: string; trailing?: ReactNode; icon?: IconName; onPress?: () => void; accessibilityLabel?: string; hint?: string;
+export function Row({ title, subtitle, trailing, icon, leading, onPress, accessibilityLabel, hint }: {
+  title: string; subtitle?: string; trailing?: ReactNode; icon?: IconName; leading?: ReactNode; onPress?: () => void; accessibilityLabel?: string; hint?: string;
 }) {
   const { p } = useBorderTheme();
   return (
@@ -164,7 +164,7 @@ export function Row({ title, subtitle, trailing, icon, onPress, accessibilityLab
       disabled={!onPress}
       style={({ pressed }) => [styles.row, { borderBottomColor: p.rule, backgroundColor: pressed ? p.well : 'transparent' }]}
     >
-      {icon ? <Icon name={icon} size={22} color={p.accent} /> : null}
+      {leading ?? (icon ? <Icon name={icon} size={22} color={p.accent} /> : null)}
       <View style={styles.rowText}>
         <Text style={[styles.rowTitle, { color: p.ink }]}>{title}</Text>
         {subtitle ? <Text style={[styles.rowSub, { color: p.muted }]}>{subtitle}</Text> : null}

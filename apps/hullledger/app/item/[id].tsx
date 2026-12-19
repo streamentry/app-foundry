@@ -2,7 +2,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@foundry/icons';
 import {
-  describeDate, describeHours, DONE_BY_LABELS, formatHours, formatMoney, plural, serviceName, SERVICE_LABELS, sortEntries, spokenText,
+  describeDate, describeHours, DONE_BY_LABELS, formatHours, formatMoney, gapText, plural, serviceGaps, serviceName, SERVICE_LABELS, sortEntries, spokenText,
   type ServiceSummary,
 } from '../../src/domain';
 import { useRecords } from '../../src/state/AppState';
@@ -54,6 +54,7 @@ export default function ServiceItemDetail() {
   const { item } = summary;
   const name = serviceName(item);
   const history = sortEntries(records.entries.filter((e) => e.itemId === item.id));
+  const gaps = serviceGaps(history);
   const c = toneColor(p, summary.status);
 
   const header = (
@@ -106,10 +107,11 @@ export default function ServiceItemDetail() {
       renderItem={(e) => {
         const hours = e.tenths !== null ? `${formatHours(e.tenths)} h${e.meterReset ? ' (meter reset)' : ''}` : 'hours not noted';
         const cost = e.costMinor !== null ? formatMoney(e.costMinor) : null;
+        const gap = gaps.get(e.id);
         return (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={spokenText(`${e.date}, ${DONE_BY_LABELS[e.doneBy]}, ${hours}${cost ? `, cost ${cost}` : ''}${e.note ? `. ${e.note}` : ''}`)}
+            accessibilityLabel={spokenText(`${e.date}, ${DONE_BY_LABELS[e.doneBy]}, ${hours}${cost ? `, cost ${cost}` : ''}${gap ? `, ${gapText(gap).replace(' · ', ', ')} since the previous service` : ''}${e.note ? `. ${e.note}` : ''}`)}
             accessibilityHint="Edit this log entry"
             onPress={() => router.push({ pathname: '/entry-form', params: { itemId: item.id, id: e.id } })}
             style={({ pressed }) => [styles.entry, { borderBottomColor: p.rule, backgroundColor: pressed ? p.depth : 'transparent' }]}
@@ -119,6 +121,12 @@ export default function ServiceItemDetail() {
               <Text style={[styles.entryHours, { color: p.ink }]}>{hours}</Text>
             </View>
             <Text style={[styles.entryMeta, { color: p.muted }]}>{[DONE_BY_LABELS[e.doneBy], cost].filter(Boolean).join(' · ')}</Text>
+            {gap ? (
+              <View style={styles.gapRow}>
+                <Icon name="history" size={14} color={p.muted} />
+                <Text style={[styles.gapLabel, { color: p.muted }]}>{gapText(gap)}</Text>
+              </View>
+            ) : null}
             {e.note ? <Text style={[styles.entryNote, { color: p.ink }]}>{e.note}</Text> : null}
             <Icon name="chevronRight" size={16} color={p.muted} weight="semibold" style={styles.entryChevron} />
           </Pressable>
@@ -144,5 +152,7 @@ const styles = StyleSheet.create({
   entryHours: { ...soundingText, fontSize: 17 },
   entryMeta: { fontSize: 14, marginTop: 2 },
   entryNote: { fontSize: 15, lineHeight: 21, marginTop: 2 },
+  gapRow: { flexDirection: 'row', alignItems: 'center', gap: space.xs, marginTop: 2 },
+  gapLabel: { ...soundingText, fontSize: 14 },
   total: { ...soundingText, fontSize: 15, marginTop: space.m },
 });

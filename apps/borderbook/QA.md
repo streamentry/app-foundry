@@ -30,12 +30,16 @@ default and the largest text size, and with reduce motion on and off. Nothing be
 - [ ] Calendar-year and Fixed windows show their dates on the gauge's VoiceOver label.
 - [ ] Gauge states: left above the near setting reads Within with a check; 1 to the setting reads Near limit with a clock; 0 reads At limit with a warning triangle; below 0 reads "over by n" with Over. The arc is full and the big number is the amount over.
 - [ ] Changing the near setting in Settings changes the status on Home at once.
+- [ ] Each gauge that is not over shows "From today: n days in a row (to <date>)"; check two rules by hand. An over rule shows no such line.
 
 ### Trips
 - [ ] Add trip: place picker searches by name or two-letter code; one tap chooses and closes. Names follow the device language.
 - [ ] Exit before entry, overlap in the same place (either end), and a note with 8 or more digits are blocked inline; the overlap message names the clashing trip.
 - [ ] Two trips in different places may share a date; the band cell shows the later arrival's code and a corner mark.
 - [ ] Editing and deleting a trip updates the gauges and the band. Delete asks first.
+- [ ] Open a trip you are still on: End today saves it with today's exit in one tap and the sheet closes. Turning off Still there starts the exit date on today.
+- [ ] Each trip row starts with the place's badge (same pattern and code as its year-band cell); planned trips have a dashed badge.
+- [ ] With VoiceOver on, Save trip speaks "Trip saved." and the new days left of each changed rule.
 
 ### Year band and months
 - [ ] The band scrolls sideways and opens near today; today has a heavy outline; planned days are dashed. Months are labelled.

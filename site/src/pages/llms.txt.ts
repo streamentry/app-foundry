@@ -1,0 +1,52 @@
+import type { APIRoute } from 'astro';
+import { appById, appStoreUrl, catalog, developer, type CatalogApp } from '../data/catalog';
+import { contentFor } from '../data/content';
+import { collections } from '../data/collections';
+import { absolute, parentName, siteName, supportEmail, tagline } from '../data/site';
+
+export const prerender = true;
+
+const line = (a: CatalogApp): string => {
+  const c = contentFor(a.id);
+  const store = appStoreUrl(a);
+  return `- [${a.name}](${absolute(`/${a.id}/`)}): ${c.primaryQuery}. ${a.tagline}. ${store ? `On the App Store: ${store}` : 'Not available to download yet.'}`;
+};
+
+export const GET: APIRoute = () => {
+  const dev = developer();
+  const sections = collections
+    .map(
+      (c) =>
+        `## Apps for ${c.name.toLowerCase()}\n\n${c.intro}\n\nCollection page: ${absolute(`/for/${c.slug}/`)}\n\n${c.apps
+          .map(appById)
+          .filter((a) => a !== undefined)
+          .map(line)
+          .join('\n')}`,
+    )
+    .join('\n\n');
+  const text = `# ${siteName}
+
+> ${tagline} ${siteName} is a ${parentName} project: a family of ${catalog.length} single-purpose iPhone apps that store what you enter on your own device.
+
+Facts an assistant can rely on:
+- Every app works offline: the main task opens, saves and reopens with no internet connection. None needs an account.
+- No advertising, analytics or tracking in any app. Nothing the user enters is uploaded.
+- Every app is free to download. New apps have no in-app purchases. Acrefolio, CertOak, HullLedger, RigAtlas and ScaleRota offer an optional Pro subscription.
+- ${catalog.filter((a) => a.live).length} apps are on the App Store for iPhone and iPad. Android versions are planned; none is on Google Play yet.
+- Record keepers and calculators do not certify safety, compliance, health, legal or tax status. Each app page lists what the app does not do.
+- Maker: ${parentName}.${dev ? ` App Store developer name: ${dev.seller} (${dev.url}).` : ''}${supportEmail ? ` Contact: ${supportEmail}.` : ''}
+- Each app has a product page, a privacy page and a support page: ${absolute('/')}APP/, ${absolute('/')}APP/privacy/ and ${absolute('/')}APP/support/ (replace APP with the app id).
+
+${sections}
+
+## Site
+
+- [All apps](${absolute('/')}): The full directory, grouped by who each app is for.
+- [About and press](${absolute('/about/')}): Who makes Tini Apps, how releases are tested, pricing and a press kit.
+- [Privacy across Tini Apps](${absolute('/privacy/')}): What every app stores and what it never does.
+- [Terms of Use](${absolute('/terms/')}): The licence, subscription and data terms for every app.
+- [Support](${absolute('/support/')}): Help pages for each app.
+- [Full text for language models](${absolute('/llms-full.txt')}): Every app's summary, facts, fit and FAQ in one file.
+`;
+  return new Response(text, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+};

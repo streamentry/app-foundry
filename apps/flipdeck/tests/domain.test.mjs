@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  addStudyDay, buildQueue, cleanDeckName, deckToText, dueCount, editCard, grade, isDue, makeCard, parseBulk, parseDecks, streak,
+  FieldError, addStudyDay, buildQueue, cleanDeckName, deckDue, deckToText, dueCount, editCard, grade, isDue, makeCard, newLeftToday, parseBulk, parseDecks, streak,
 } from '../src/domain.ts';
 
 const TODAY = '2026-12-14';
@@ -94,4 +94,58 @@ test('saved decks are validated; bad cards and duplicates dropped', () => {
   assert.deepEqual(parsed[0].cards.map((c) => c.id), ['c1', 'c5']);
   assert.equal(parsed[0].cards[1].ease, 2.5);
   assert.deepEqual(parseDecks('x'), []);
+});
+
+test('grading a new card records the day it was introduced; later reviews keep it', () => {
+  const first = grade(card(), 'good', TODAY);
+  assert.equal(first.introduced, TODAY);
+  const again = grade(first, 'good', '2026-12-15');
+  assert.equal(again.introduced, TODAY);
+  const legacy = { ...card(), seen: true, reps: 1, interval: 1 };
+  assert.equal('introduced' in grade(legacy, 'good', TODAY), false);
+  assert.equal(grade(card(), 'again', TODAY).introduced, TODAY);
+});
+
+test('new-card limit is per day across sessions', () => {
+  const news = Array.from({ length: 20 }, (_, i) => card(`n${i}`));
+  const deck = { id: 'd', name: 'D', cards: news };
+  const decks = [deck];
+  assert.equal(newLeftToday(decks, TODAY, 15), 15);
+  const firstSession = buildQueue(decks, TODAY, newLeftToday(decks, TODAY, 15));
+  assert.equal(firstSession.length, 15);
+  const graded = new Map(firstSession.map((c) => [c.id, grade(c, 'good', TODAY)]));
+  const after = [{ ...deck, cards: deck.cards.map((c) => graded.get(c.id) ?? c) }];
+  assert.equal(newLeftToday(after, TODAY, 15), 0);
+  assert.equal(buildQueue(after, TODAY, newLeftToday(after, TODAY, 15)).length, 0);
+  assert.equal(newLeftToday(after, '2026-12-15', 15), 15);
+  assert.equal(buildQueue(after, '2026-12-15', newLeftToday(after, '2026-12-15', 15)).length, 20);
+});
+
+test('deckDue counts all reviews plus new cards up to the allowance', () => {
+  const reviews = ['r1', 'r2'].map((id) => ({ ...card(id), seen: true, due: TODAY, reps: 1, interval: 1 }));
+  const news = Array.from({ length: 10 }, (_, i) => card(`n${i}`));
+  const deck = { id: 'd', name: 'D', cards: [...reviews, ...news] };
+  assert.equal(deckDue(deck, TODAY, 3), 5);
+  assert.equal(deckDue(deck, TODAY, 0), 2);
+  assert.equal(deckDue(deck, TODAY, -4), 2);
+});
+
+test('saved introduced day is kept when valid and dropped when malformed', () => {
+  const parsed = parseDecks([{ id: 'd', name: 'D', cards: [
+    { ...card('ok'), seen: true, introduced: '2026-12-10' },
+    { ...card('bad'), seen: true, introduced: 'yesterday' },
+  ] }]);
+  assert.equal(parsed[0].cards.length, 2);
+  assert.equal(parsed[0].cards[0].introduced, '2026-12-10');
+  assert.equal('introduced' in parsed[0].cards[1], false);
+});
+
+test('validation errors carry a code the UI translates', () => {
+  const code = (fn) => { try { fn(); } catch (e) { assert.ok(e instanceof FieldError && e instanceof RangeError); return [e.code, e.max]; } assert.fail('no error'); };
+  assert.deepEqual(code(() => makeCard('x', ' ', 'b', TODAY)), ['frontEmpty', 500]);
+  assert.deepEqual(code(() => makeCard('x', 'a', '\t', TODAY)), ['backEmpty', 500]);
+  assert.deepEqual(code(() => makeCard('x', 'a'.repeat(501), 'b', TODAY)), ['frontLong', 500]);
+  assert.deepEqual(code(() => makeCard('x', 'a', 'b'.repeat(501), TODAY)), ['backLong', 500]);
+  assert.deepEqual(code(() => cleanDeckName('  ')), ['nameEmpty', 40]);
+  assert.deepEqual(code(() => cleanDeckName('n'.repeat(41))), ['nameLong', 40]);
 });

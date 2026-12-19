@@ -9,6 +9,10 @@ module.exports = appleMetadata({
   "title": "UnitMinute: Therapy Unit Timer",
   "subtitle": "Session timer & 8-minute math",
   free: true,
+  purpose: "UnitMinute is a session timer and unit calculator kept on one phone by a therapist in a small or solo practice. The user starts a timer for each service segment of a session and switches between services; the app applies the published Medicare 8-minute rule arithmetic (CMS Medicare Claims Processing Manual, Pub. 100-04, Ch. 5, section 20.2) and shows each step, using only the service codes the user types. A session is confirmed and logged read-only, and a correction is an amended copy with a reason. The app also tracks claims the user submitted, denied or appealed, with the appeal-by dates the user sets. It makes a PDF day sheet, exports CSV and backs up and restores, all on the device, with no account.",
+  audience: "physical, occupational and speech therapists in small or solo practices.",
+  regulated: "not applicable. UnitMinute is arithmetic and records only: it is not billing, coding, clinical, legal or tax advice and does not check claims against any payer's rules. It stores only a short client code, never names, dates of birth or diagnoses, is not a medical device, and includes no third-party protected material (no code list, fee schedule or payer rule is shipped).",
+  locales: require('./store-locales.cjs'),
   "categories": [
     "PRODUCTIVITY",
     "BUSINESS"

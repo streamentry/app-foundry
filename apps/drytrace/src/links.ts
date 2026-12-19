@@ -1,5 +1,5 @@
 /** Public URLs shown in the app. The privacy and support pages live on the Tini Apps site (site/). */
 export const LINKS = {
-  privacy: 'https://tiniapps.runlumi.app/drytrace/privacy/',
-  support: 'https://tiniapps.runlumi.app/drytrace/support/',
+  privacy: 'https://runlumi.app/apps/drytrace/privacy/',
+  support: 'https://runlumi.app/apps/drytrace/support/',
 } as const;

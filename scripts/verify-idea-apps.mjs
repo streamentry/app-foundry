@@ -38,6 +38,12 @@ for (const idea of data.ideas) {
     assert.ok(existsSync(join(dir, 'src', 'domain.ts')));
     assert.ok(existsSync(join(dir, 'src', 'InvoiceNumberApp.tsx')));
     assert.ok(existsSync(join(dir, 'tests', 'domain.test.mjs')));
+  } else if (idea.slug === 'offline-sudoku') {
+    // Gridwell: playable offline sudoku with its own generator, not the shared record renderer.
+    assert.ok(screen.includes('<SudokuApp'), 'Sudoku entrypoint missing');
+    assert.ok(existsSync(join(dir, 'src', 'domain.ts')));
+    assert.ok(existsSync(join(dir, 'src', 'SudokuApp.tsx')));
+    assert.ok(existsSync(join(dir, 'tests', 'domain.test.mjs')));
   } else {
     assert.ok(screen.includes('<IdeaApp slug="' + idea.slug + '"'));
   }

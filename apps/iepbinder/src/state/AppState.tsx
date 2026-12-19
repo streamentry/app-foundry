@@ -1,5 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { AppState as RNAppState } from 'react-native';
+import { demoOn } from '../demo';
+import { demoRecords, DEMO_CHILD_ID } from '../demoData.ts';
 import { getPreference, loadAll, setPreference } from '../data/repository';
 import {
   dateKey, deviceDecimalSeparator, overview, DEFAULT_SETTINGS, type Child, type Claim, type DecimalSep, type Incident, type Meeting, type Overview,
@@ -7,7 +9,7 @@ import {
 } from '../domain/index.ts';
 
 const EMPTY: Records = { settings: DEFAULT_SETTINGS, children: [], meetings: [], incidents: [], claims: [] };
-const EMPTY_OVERVIEW: Overview = { actionsDue: 0, overdue: 0, claimsOpenMinor: 0, claimsOpenCount: 0, incidentsThisMonth: 0, dueNext: [] };
+const EMPTY_OVERVIEW: Overview = { actionsDue: 0, overdue: 0, claimsOpenMinor: 0, claimsOpenCount: 0, incidentsThisMonth: 0, claimsToFollowUp: 0, incidentsFollowUp: 0, dueNext: [] };
 const ACTIVE_KEY = 'active-child';
 
 /** One child's binder: their meetings, incidents and claims, newest first, and the cover-sheet figures. */
@@ -41,6 +43,14 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const sep = useMemo(() => deviceDecimalSeparator(), []);
 
   const refresh = useCallback(async () => {
+    if (demoOn()) {
+      setRecords(demoRecords(dateKey(new Date())));
+      setActiveId(DEMO_CHILD_ID);
+      setError(null);
+      setLoading(false);
+      setToday(dateKey(new Date()));
+      return;
+    }
     try {
       const [all, stored] = await Promise.all([loadAll(), getPreference(ACTIVE_KEY)]);
       setRecords(all);

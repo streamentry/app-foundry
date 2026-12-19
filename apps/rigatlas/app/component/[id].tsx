@@ -2,7 +2,8 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Icon } from '@foundry/icons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { COMPONENT_CODES, COMPONENT_LABELS, formatMoney, formatWhole, gridRef, PERFORMER_LABELS, type ServiceEntry } from '../../src/domain/rig';
-import { currentMeters, describePlan, DIMENSION_LABELS, sortEntries, summarizeComponent, type ComponentSummary } from '../../src/domain/due';
+import { currentMeters, describePlan, DIMENSION_LABELS, sortEntries, summarizeComponent, type ComponentSummary, type DueLine } from '../../src/domain/due';
+import { usedFraction } from '../../src/domain/progress';
 import { spokenText } from '../../src/domain/spoken';
 import { useRecords } from '../../src/state/AppState';
 import { AtlasHeader, Body, Button, EmptyState, IconButton, ListScreen, RouteShield, Screen, SectionLabel, StatusSign } from '../../src/ui/components';
@@ -127,6 +128,7 @@ function DuePanel({ summary, hasReadings }: { summary: ComponentSummary; hasRead
             {summary.trigger === l ? <Text style={[styles.dim, { color: p.muted }]}>FIRST</Text> : null}
           </View>
           <Text style={[styles.dueText, { color: statusColor(p, l.status) }]}>{l.text}</Text>
+          <UsageBar line={l} />
         </View>
       ))}
       {!hasReadings && summary.lines.some((l) => l.dimension !== 'time') ? (
@@ -136,7 +138,22 @@ function DuePanel({ summary, hasReadings }: { summary: ComponentSummary; hasRead
   );
 }
 
+function UsageBar({ line }: { line: DueLine }) {
+  const { p } = useAtlasTheme();
+  const used = usedFraction(line);
+  if (used === null) return null;
+  return (
+    <View style={[styles.track, { backgroundColor: p.grid }]}
+      importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+      <View style={[styles.fill, { width: `${Math.round(used * 100)}%`, backgroundColor: statusColor(p, line.status) }]}
+        importantForAccessibility="no-hide-descendants" accessibilityElementsHidden />
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
+  track: { height: 6, borderRadius: 0, marginTop: space.xs, overflow: 'hidden' },
+  fill: { height: '100%' },
   due: { borderWidth: 2, borderRadius: 10, padding: space.l },
   dueTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: space.s, marginBottom: space.s },
   dueLabel: { fontFamily: fonts.mono, fontSize: 11, letterSpacing: 1.2, flexShrink: 1 },

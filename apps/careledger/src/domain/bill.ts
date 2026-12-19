@@ -62,6 +62,18 @@ export function mismatchView(mismatch: number, currency: string): MismatchView {
   return { kind: 'match', text: 'Matches' };
 }
 
+export interface DifferenceChipView { readonly kind: MismatchKind; readonly text: string; readonly spoken: string }
+
+/** The short row chip: "$150.50 more", "$40.00 less" or "Matches". Null until a statement is typed in. Never says the bill is wrong. */
+export function differenceChip(askedMinor: number, statement: Statement | null, currency: string): DifferenceChipView | null {
+  const diff = mismatchMinor(askedMinor, statement);
+  if (diff === null) return null;
+  const view = mismatchView(diff, currency);
+  if (diff > 0) return { kind: view.kind, text: `${formatCurrency(diff, currency)} more`, spoken: view.text };
+  if (diff < 0) return { kind: view.kind, text: `${formatCurrency(-diff, currency)} less`, spoken: view.text };
+  return { kind: view.kind, text: 'Matches', spoken: 'Bill matches the statement' };
+}
+
 export interface DeadlineInfo {
   readonly days: number;
   readonly soon: boolean;

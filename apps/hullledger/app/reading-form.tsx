@@ -1,14 +1,15 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@foundry/icons';
 import { deleteReading, saveReading } from '../src/data/repository';
 import {
-  formatHours, isAfter, makeReading, meterHintFor, meterHintIsWarning, meterHintText, meterPoints, newId, parseHours, spokenText,
+  formatHours, hintAnnouncement, isAfter, makeReading, meterHintFor, meterHintIsWarning, meterHintText, meterPoints, newId, parseHours,
+  savedAnnouncement, spokenText, type MeterHint,
 } from '../src/domain';
 import { errorText, useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, DateField, Field, Screen, SectionLabel } from '../src/ui/components';
-import { hapticSuccess } from '../src/ui/haptics';
+import { announce, hapticSuccess } from '../src/ui/haptics';
 import { confirmDestructive, decideMeter } from '../src/ui/prompts';
 import { MIN_TARGET, soundingText, space, toneColor, useChartTheme } from '../src/ui/theme';
 
@@ -27,6 +28,19 @@ export default function ReadingForm() {
   const [hours, setHours] = useState(existing ? formatHours(existing.tenths) : '');
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+
+  const hint = vessel ? meterHintFor(points, existing?.id ?? '__new__', date, hours, existing?.meterReset ?? false) : null;
+  const hintText = hint ? meterHintText(hint) : '';
+  const warn = hint ? meterHintIsWarning(hint) : false;
+
+  // VoiceOver ignores live regions, so a warning that just appeared is spoken explicitly.
+  // Runs after every render; hintAnnouncement only returns text when the warning changes.
+  const lastHint = useRef<MeterHint | null>(null);
+  useEffect(() => {
+    const text = hintAnnouncement(lastHint.current, hint);
+    lastHint.current = hint;
+    if (text) announce(spokenText(text));
+  });
 
   if (!vessel) {
     return (
@@ -50,6 +64,7 @@ export default function ReadingForm() {
       if (decision === 'cancel') return;
       await saveReading(makeReading({ id: readingId, vesselId: vessel.id, date, tenths, meterReset: decision === 'save-reset' }));
       hapticSuccess();
+      announce(savedAnnouncement('reading', Boolean(existing)));
       await refresh();
       router.back();
     } catch (e: unknown) {
@@ -73,10 +88,6 @@ export default function ReadingForm() {
   };
 
   const recent = [...points].reverse().slice(0, RECENT);
-  const hint = meterHintFor(points, existing?.id ?? '__new__', date, hours, existing?.meterReset ?? false);
-  const hintText = hint ? meterHintText(hint) : '';
-  const warn = hint ? meterHintIsWarning(hint) : false;
-
   return (
     <Screen footer={<Button icon={existing ? 'save' : 'gauge'} label={existing ? 'Save reading' : 'Log reading'} onPress={() => void save()} disabled={saving} />}>
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}

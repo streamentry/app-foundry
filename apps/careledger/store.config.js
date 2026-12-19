@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-require-imports -- EAS Metadata loads this file with require() (CommonJS). */
 // App Store listing for EAS Metadata (`eas metadata:push`). Review contact name and phone come from env vars.
 const { appleMetadata } = require('../../scripts/apple-store-metadata.cjs');
+const locales = require('./store-locales.cjs');
 
 module.exports = appleMetadata({
   "dir": __dirname,
@@ -9,6 +10,10 @@ module.exports = appleMetadata({
   "title": "CareLedger: Bills & Care Log",
   "subtitle": "Medical bills, EOBs, appeals",
   free: true,
+  purpose: "CareLedger is a personal record keeper for people who manage medical bills for a parent or partner. The user types each bill and the plan's statement (explanation of benefits), sees the difference between them in plain numbers, and tracks payments made elsewhere, appeal checklists, care expenses and tasks. Everything is stored on the device.",
+  audience: "adult family caregivers who handle bills and paperwork for someone else.",
+  regulated: "not applicable. CareLedger only records what the user types and does arithmetic. It does not connect to providers, insurers or health records, moves no money, never says a bill is wrong, and gives no medical, billing or legal advice. It includes no third-party protected material.",
+  locales,
   "categories": [
     "PRODUCTIVITY",
     "LIFESTYLE"

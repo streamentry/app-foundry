@@ -1,56 +1,44 @@
 ---
-import SiteLayout from '../../layouts/SiteLayout.astro';
+import ProductPage from '../../components/product/ProductPage.astro';
 
 export const prerender = true;
 ---
 
-<SiteLayout
-  title="DryTrace — Drying Moisture Log"
+<ProductPage
+  id="drytrace"
+  title="DryTrace: Water Damage Drying Log and Moisture Map"
   description="Record water-damage moisture points, daily readings, equipment days and a shareable drying log in one offline app."
-  path="/drytrace/"
 >
-  <article class="page-width document-page product-page">
-    <p class="eyebrow">Tini Apps product</p>
-    <h1>DryTrace</h1>
-    <p class="page-intro">
-      A daily drying log for water-damage jobs. Mark each moisture point once, read it every day,
-      and see how it is moving toward its dry goal — on your phone, with no account.
-    </p>
+  <Fragment slot="lede">A daily drying log for water-damage jobs. Mark each moisture point once, read it every day, and see how it is moving toward its dry goal — on your phone, with no account.</Fragment>
 
-    <div class="product-facts">
-      <section>
-        <h2>Read the same points every day</h2>
-        <p>A daily flow steps through every point with a large number field, the previous value and the goal.</p>
-      </section>
-      <section>
-        <h2>See the drying curve</h2>
-        <p>Each point shows its latest readings falling toward a dashed goal line, with a status written in words.</p>
-      </section>
-      <section>
-        <h2>Share a log an adjuster can read</h2>
-        <p>Export a PDF or CSV with the readings by day, edits kept with the first value, and equipment days with the formula shown.</p>
-      </section>
-    </div>
-
-    <section class="prose-block">
-      <h2>Free</h2>
-      <p>
-        DryTrace is free. There is no account, no purchase and no tracking. An optional daily reminder
-        is a local notification at a time you choose.
-      </p>
-      <h2>What it does not do</h2>
-      <p>
-        DryTrace is a personal record keeper. Readings, dry goals, labels and dates are what you
-        enter from your own meter and your own reference readings. It does not measure moisture, set
-        drying goals or judge a structure, and it is not an inspection, standards or insurance
-        document. Meter modes are never compared between points. Records stay on the device and do
-        not sync.
-      </p>
+  <div class="product-facts">
+    <section>
+      <h2>Read the same points every day</h2>
+      <p>A daily flow steps through every point with a large number field, the previous value and the goal.</p>
     </section>
+    <section>
+      <h2>See the drying curve</h2>
+      <p>Each point shows its latest readings falling toward a dashed goal line, with a status written in words.</p>
+    </section>
+    <section>
+      <h2>Share a log an adjuster can read</h2>
+      <p>Export a PDF or CSV with the readings by day, edits kept with the first value, and equipment days with the formula shown.</p>
+    </section>
+  </div>
 
-    <div class="page-links">
-      <a class="button button-primary" href="/drytrace/privacy/">Privacy and data</a>
-      <a class="text-link" href="/drytrace/support/">Get help</a>
-    </div>
-  </article>
-</SiteLayout>
+  <section class="prose-block" slot="details">
+    <h2>Free</h2>
+    <p>
+      DryTrace is free. There is no account, no purchase and no tracking. An optional daily reminder
+      is a local notification at a time you choose.
+    </p>
+    <h2>What it does not do</h2>
+    <p>
+      DryTrace is a personal record keeper. Readings, dry goals, labels and dates are what you
+      enter from your own meter and your own reference readings. It does not measure moisture, set
+      drying goals or judge a structure, and it is not an inspection, standards or insurance
+      document. Meter modes are never compared between points. Records stay on the device and do
+      not sync.
+    </p>
+  </section>
+</ProductPage>

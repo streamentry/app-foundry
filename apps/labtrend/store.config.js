@@ -9,6 +9,10 @@ module.exports = appleMetadata({
   "title": "LabTrend: Lab Result Tracker",
   "subtitle": "Chart the results you type",
   free: true,
+  purpose: "LabTrend is a personal record keeper that charts lab results the user types in (for example HbA1c or cholesterol) over time, with the user's medication changes marked on the same dates, so they can bring a clear summary to an appointment. Everything is stored on the device.",
+  audience: "adults tracking their own results, and family carers tracking results for someone they look after.",
+  regulated: "not applicable. LabTrend is not a medical device: it does not read reports, set reference ranges, interpret results, diagnose or give medical advice, and it is not a medical record. It only draws the numbers and optional ranges the user types. It includes no third-party protected material.",
+  locales: require('./store-locales.cjs'),
   "categories": [
     "HEALTH_AND_FITNESS",
     "PRODUCTIVITY"
