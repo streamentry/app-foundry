@@ -30,17 +30,31 @@ export interface Card {
 
 export interface Deck { id: string; name: string; cards: Card[] }
 
-function clean(text: string, label: string): string {
+export type FieldErrorCode = 'frontEmpty' | 'frontLong' | 'backEmpty' | 'backLong' | 'nameEmpty' | 'nameLong';
+
+/** A validation error with a code the UI translates; the message stays English for logs and tests. */
+export class FieldError extends RangeError {
+  readonly code: FieldErrorCode;
+  readonly max: number;
+  constructor(code: FieldErrorCode, max: number, message: string) {
+    super(message);
+    this.name = 'FieldError';
+    this.code = code;
+    this.max = max;
+  }
+}
+
+function clean(text: string, side: 'front' | 'back'): string {
   const t = text.trim().replace(/[ \t]+/g, ' ');
-  if (!t) throw new RangeError(`Write the ${label} of the card.`);
-  if (t.length > MAX_TEXT) throw new RangeError(`Keep the ${label} under ${MAX_TEXT + 1} characters.`);
+  if (!t) throw new FieldError(side === 'front' ? 'frontEmpty' : 'backEmpty', MAX_TEXT, `Write the ${side} of the card.`);
+  if (t.length > MAX_TEXT) throw new FieldError(side === 'front' ? 'frontLong' : 'backLong', MAX_TEXT, `Keep the ${side} under ${MAX_TEXT + 1} characters.`);
   return t;
 }
 
 export function cleanDeckName(name: string): string {
   const n = name.trim().replace(/\s+/g, ' ');
-  if (!n) throw new RangeError('Give the deck a name.');
-  if (n.length > MAX_DECK_NAME) throw new RangeError(`Keep the name under ${MAX_DECK_NAME + 1} characters.`);
+  if (!n) throw new FieldError('nameEmpty', MAX_DECK_NAME, 'Give the deck a name.');
+  if (n.length > MAX_DECK_NAME) throw new FieldError('nameLong', MAX_DECK_NAME, `Keep the name under ${MAX_DECK_NAME + 1} characters.`);
   return n;
 }
 

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  addStudyDay, buildQueue, cleanDeckName, deckDue, deckToText, dueCount, editCard, grade, isDue, makeCard, newLeftToday, parseBulk, parseDecks, streak,
+  FieldError, addStudyDay, buildQueue, cleanDeckName, deckDue, deckToText, dueCount, editCard, grade, isDue, makeCard, newLeftToday, parseBulk, parseDecks, streak,
 } from '../src/domain.ts';
 
 const TODAY = '2026-12-14';
@@ -138,4 +138,14 @@ test('saved introduced day is kept when valid and dropped when malformed', () =>
   assert.equal(parsed[0].cards.length, 2);
   assert.equal(parsed[0].cards[0].introduced, '2026-12-10');
   assert.equal('introduced' in parsed[0].cards[1], false);
+});
+
+test('validation errors carry a code the UI translates', () => {
+  const code = (fn) => { try { fn(); } catch (e) { assert.ok(e instanceof FieldError && e instanceof RangeError); return [e.code, e.max]; } assert.fail('no error'); };
+  assert.deepEqual(code(() => makeCard('x', ' ', 'b', TODAY)), ['frontEmpty', 500]);
+  assert.deepEqual(code(() => makeCard('x', 'a', '\t', TODAY)), ['backEmpty', 500]);
+  assert.deepEqual(code(() => makeCard('x', 'a'.repeat(501), 'b', TODAY)), ['frontLong', 500]);
+  assert.deepEqual(code(() => makeCard('x', 'a', 'b'.repeat(501), TODAY)), ['backLong', 500]);
+  assert.deepEqual(code(() => cleanDeckName('  ')), ['nameEmpty', 40]);
+  assert.deepEqual(code(() => cleanDeckName('n'.repeat(41))), ['nameLong', 40]);
 });

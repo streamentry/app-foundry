@@ -2,6 +2,7 @@ import { Platform, useColorScheme } from 'react-native';
 import { dark, light, type Tone } from './palette';
 import type { Grade } from './domain';
 import type { IconName } from '@foundry/icons';
+import { t as S } from './i18n';
 
 export { dark, light, type Tone };
 
@@ -19,8 +20,8 @@ export interface GradeLook { icon: IconName; label: string; fg: string; bg: stri
 /** Each grade is colour plus symbol plus word. */
 export function gradeLook(g: Grade, t: Tone): GradeLook {
   switch (g) {
-    case 'again': return { icon: 'undo', label: 'Again', fg: t.again, bg: t.againTint };
-    case 'good': return { icon: 'done', label: 'Good', fg: t.good, bg: t.goodTint };
-    default: return { icon: 'bolt', label: 'Easy', fg: t.easy, bg: t.easyTint };
+    case 'again': return { icon: 'undo', label: S.again, fg: t.again, bg: t.againTint };
+    case 'good': return { icon: 'done', label: S.good, fg: t.good, bg: t.goodTint };
+    default: return { icon: 'bolt', label: S.easy, fg: t.easy, bg: t.easyTint };
   }
 }

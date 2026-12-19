@@ -68,6 +68,10 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] A11Y-05 Large system text, reduced motion, and system accessibility settings preserve access to every core action and result.
 - [ ] A11Y-90 At the largest accessibility text size, Study stacks Again / Good / Easy full-width with no clipped label; card text caps at 2×. VoiceOver/TalkBack announce the answer when it appears and read progress as "Card N of M".
 - [ ] A11Y-06 Test each shipping locale for missing strings, long text, pluralization, formats, and keyboard behavior. Test right-to-left layout wherever supported.
+- [ ] L10N-90 In each of the 34 languages (at least de, ja, ar, ru, pt-BR on device): no English left except the brand and the user's cards; plurals right for 1, 2, 5, 21; deck names not inflected; Arabic/Hebrew rows mirror and the paste preview arrow points the reading way. Unit coverage: `tests/i18n.test.mjs`.
+- [ ] FUNC-92 Search in a deck of 200+ cards finds a card by any word of front or back, ignoring case and accents; clear resets the list; no-match state shows. Unit coverage: `tests/search.test.mjs`.
+- [ ] FUNC-93 Paste preview shows the first four cards split correctly and "+ N more"; duplicates are not previewed.
+- [ ] A11Y-91 Deck card rows announce "front. back. status" with "due in N days" spoken in full; status symbol and word present in both themes.
 - [ ] A11Y-07 (If the app supports keyboard, pointer, or switch navigation) Complete the key workflows with the supported input methods and verify focus and activation.
 
 ## FUNC — Function and reliability
