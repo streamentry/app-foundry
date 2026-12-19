@@ -32,7 +32,8 @@ const privacyMessage = (spec: IdeaSpec, telemetryConfigured: boolean): string =>
   if (/medic|health|vaccin|emergency|smoke|pretrip/.test(spec.slug)) return 'Recordkeeping only. Not medical, regulatory, inspection or emergency certification. Check important details with a qualified professional.';
   if (spec.category === 'Family & caregiving' || spec.category === 'Pets & animals') return 'Not a medical, veterinary, child-safety or caregiver monitoring service.';
   if (spec.category === 'Personal admin & money' || spec.category === 'Small-business admin') return 'Figures are your own estimates, not payroll, accounting, tax or legal advice.';
-  // Optional usage counts exist only in builds that carry telemetry configuration. See docs/TELEMETRY.md.
+  // Anonymous usage statistics (default on, off switch in "Your data") exist only in builds that carry
+  // telemetry configuration. See docs/TELEMETRY.md.
   return telemetryConfigured ? 'No cloud backup, account or location tracking.' : 'No cloud backup, account, location tracking or analytics.';
 };
 
@@ -209,7 +210,7 @@ function LoadedIdeaApp({ spec }: { spec: IdeaSpec }) {
     <View style={{ borderTopWidth: 1, borderColor: p.border, paddingTop: 20, gap: 14 }}>
       <SectionHeading p={p} icon="privacy" title="Your data" />
       <Text style={{ fontSize: 14, lineHeight: 21, color: p.muted }}>{telemetry.available
-        ? 'Saved on this device only. No account. Usage counts are off unless you turn them on.'
+        ? 'Entries stay on this device. No account. Anonymous usage statistics are on until you turn them off.'
         : 'Saved on this device only. No account, server or tracking.'}</Text>
       <TelemetryConsentToggle p={p} />
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>

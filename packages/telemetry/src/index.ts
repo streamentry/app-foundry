@@ -1,4 +1,5 @@
-export { TelemetryConsentToggle } from './ConsentToggle.tsx';
+export { TelemetryConsentToggle, type TelemetrySwitchPalette } from './ConsentToggle.tsx';
+export { SWITCH_TEXT, switchLocale, switchText, type SwitchLocale, type SwitchText } from './strings.ts';
 export {
   TelemetryProvider,
   useTelemetryConsent,
@@ -21,6 +22,7 @@ export {
 } from './config.ts';
 export {
   CONSENT_KEY,
+  consentAllows,
   createConsentController,
   readConsent,
   type ConsentController,

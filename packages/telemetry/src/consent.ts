@@ -2,14 +2,23 @@ import type { ConsentState, SyncStorage } from './types.ts';
 
 export const CONSENT_KEY = 'foundry.telemetry.consent.v1';
 
-/** Only the exact stored words count. Anything else, including a read failure, is "unset" (off). */
+/**
+ * Reads the stored choice. `unset` means the person never touched the switch, which is ON under the
+ * default-on policy (owner decision, 2026-12-19, docs/TELEMETRY.md). A read failure counts as
+ * `denied`: if the choice cannot be read, nothing is collected.
+ */
 export function readConsent(storage: SyncStorage): ConsentState {
   try {
     const value = storage.get(CONSENT_KEY);
     return value === 'granted' || value === 'denied' ? value : 'unset';
   } catch {
-    return 'unset';
+    return 'denied';
   }
+}
+
+/** Default-on: only an explicit, stored "off" stops collection. */
+export function consentAllows(state: ConsentState): boolean {
+  return state !== 'denied';
 }
 
 export interface ConsentController {

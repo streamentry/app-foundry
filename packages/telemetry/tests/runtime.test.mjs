@@ -61,16 +61,18 @@ test('without configuration the runtime is a silent no-op that touches nothing',
   }
 });
 
-test('configured but not consented: off, and nothing is stored or sent', async () => {
+test('default-on: a configured build collects from first launch with no prompt', async () => {
+  // Owner decision 2026-12-19. The switch in Settings is on until the person turns it off.
   const { runtime, storage, fetch, scheduler } = make();
   assert.equal(runtime.available, true);
   assert.equal(runtime.getConsent(), 'unset');
   runtime.setActive(true);
-  runtime.track('export_used');
-  runtime.setActive(false);
-  assert.equal(fetch.calls.length, 0);
-  assert.equal(telemetryKeys(storage).length, 0);
-  assert.equal(scheduler.timers.size, 0);
+  assert.equal(fetch.calls.length, 0, 'nothing is sent synchronously on launch');
+  await sendPending(scheduler);
+  assert.equal(fetch.calls.length, 1);
+  assert.deepEqual(names(fetch.calls[0]), ['first_open', 'session_start']);
+  assert.ok(telemetryKeys(storage).length > 0, 'an install id exists');
+  assert.equal(storage.get(CONSENT_KEY), null, 'the default is not written as a choice');
 });
 
 test('a stored grant is evaluated before the client starts', async () => {
@@ -83,15 +85,33 @@ test('a stored grant is evaluated before the client starts', async () => {
   assert.deepEqual(names(fetch.calls[0]), ['first_open', 'session_start']);
 });
 
-test('a stored denial stays off', () => {
+test('a stored off stays off across launches: nothing is stored, timed or sent', async () => {
   const storage = memoryStorage({ [CONSENT_KEY]: 'denied' });
-  const { runtime, fetch } = make({ storage });
+  const { runtime, fetch, scheduler } = make({ storage });
   runtime.setActive(true);
+  runtime.track('export_used');
+  await sendPending(scheduler);
+  runtime.setActive(false);
+  assert.equal(fetch.calls.length, 0);
+  assert.deepEqual(telemetryKeys(storage), []);
+  assert.equal(scheduler.timers.size, 0);
+});
+
+test('a storage that cannot be read never collects', async () => {
+  const storage = memoryStorage();
+  storage.get = () => {
+    throw new Error('io');
+  };
+  const { runtime, fetch, scheduler } = make({ storage });
+  runtime.setActive(true);
+  await sendPending(scheduler);
+  assert.equal(runtime.getConsent(), 'denied');
   assert.equal(fetch.calls.length, 0);
 });
 
-test('granting consent while the app is open starts a session immediately', async () => {
-  const { runtime, fetch, storage, scheduler } = make();
+test('turning the switch back on while the app is open starts a session immediately', async () => {
+  const storage0 = memoryStorage({ [CONSENT_KEY]: 'denied' });
+  const { runtime, fetch, storage, scheduler } = make({ storage: storage0 });
   runtime.setActive(true);
   assert.equal(fetch.calls.length, 0);
   runtime.setConsent(true);
@@ -101,10 +121,9 @@ test('granting consent while the app is open starts a session immediately', asyn
   assert.deepEqual(names(fetch.calls[0]), ['first_open', 'session_start']);
 });
 
-test('revoking consent clears the queue and identity and stops all sending', async () => {
+test('turning the switch off clears the queue and identity and stops all sending', async () => {
   const { runtime, fetch, storage, scheduler } = make();
   runtime.setActive(true);
-  runtime.setConsent(true);
   await sendPending(scheduler);
   runtime.track('export_used', { feature: 'csv' });
   runtime.setConsent(false);

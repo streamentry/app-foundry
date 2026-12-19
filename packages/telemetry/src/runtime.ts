@@ -1,7 +1,7 @@
 import { normalizeAppId } from './allowlist.ts';
 import { Telemetry } from './client.ts';
 import { resolveTelemetryConfig } from './config.ts';
-import { createConsentController } from './consent.ts';
+import { consentAllows, createConsentController } from './consent.ts';
 import type {
   Cipher,
   ConsentState,
@@ -37,7 +37,7 @@ export interface TelemetryRuntime {
   readonly available: boolean;
   getConsent(): ConsentState;
   subscribe(listener: () => void): () => void;
-  /** Stores the choice and applies it. Revoking always stops collection and clears the queue. */
+  /** Stores the choice and applies it. Turning off always stops collection and clears the queue. */
   setConsent(granted: boolean): void;
   /** Feed app foreground (true) and background (false) from AppState. */
   setActive(active: boolean): void;
@@ -59,6 +59,10 @@ export const inertRuntime: TelemetryRuntime = {
 /**
  * Ties consent, the client and the app lifecycle together without any React Native imports,
  * so the whole policy is unit tested. Consent is read before the client exists.
+ *
+ * Policy: default-on (owner decision, 2026-12-19). A configured build collects from first launch
+ * until the person turns the Settings switch off. A stored "off" is honoured before anything is
+ * written or sent, and survives relaunches.
  */
 export function createTelemetryRuntime(deps: RuntimeDeps): TelemetryRuntime {
   const config = resolveTelemetryConfig(deps.config ?? undefined);
@@ -80,7 +84,7 @@ export function createTelemetryRuntime(deps: RuntimeDeps): TelemetryRuntime {
     platform: deps.platform,
     environment: deps.environment,
     events: deps.events,
-    enabled: consent.get() === 'granted',
+    enabled: consentAllows(consent.get()),
     storage: deps.storage,
     cipher: deps.cipher,
     random: deps.random,
@@ -121,7 +125,7 @@ export function createTelemetryRuntime(deps: RuntimeDeps): TelemetryRuntime {
       if (!granted) {
         disarm();
         client.setEnabled(false);
-      } else if (consent.get() === 'granted') {
+      } else if (consentAllows(consent.get())) {
         client.setEnabled(true);
         if (active) begin();
       }
