@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Alert, Linking, StyleSheet, Switch, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import Constants from 'expo-constants';
+import { TelemetryConsentToggle } from '@foundry/telemetry';
 import { deleteAllRecords, getPreference } from '../src/data/repository';
 import { pickBackup, restoreBackup, shareBackup, shareServiceCSV } from '../src/services/files';
 import { disableReminders, enableReminders, remindersEnabled } from '../src/services/reminders';
@@ -111,7 +112,7 @@ export default function Settings() {
       <Body muted>Reminders cover date intervals only. Mileage and hours show on the atlas page.</Body>
 
       <SectionLabel>Your records</SectionLabel>
-      <Body muted>Stays on this device. Nothing is uploaded unless you send a file.</Body>
+      <Body muted>Your records stay on this device. Nothing is uploaded unless you send a file. Anonymous usage statistics are on until you turn them off in the About section.</Body>
       <Button kind="quiet" icon="exportTable" label={`Export CSV${pro.isPro ? '' : ' (Pro)'}`} disabled={busy}
         onPress={() => { if (!needPro()) void run(async () => `Exported ${await shareServiceCSV()} services.`); }} />
       <Button kind="quiet" icon="backup" label={`Backup${pro.isPro ? '' : ' (Pro)'}`} accessibilityLabel="Save a backup" disabled={busy}
@@ -122,6 +123,7 @@ export default function Settings() {
 
       <SectionLabel>About</SectionLabel>
       <Body muted>A record keeper. Intervals are yours; it does not certify a rig as roadworthy or safe. Follow your manuals and a qualified technician.</Body>
+      <TelemetryConsentToggle p={{ ink: p.ink, muted: p.muted, accent: p.accent, border: p.rule, surface: p.paper }} />
       <Button kind="quiet" icon="privacy" label="Privacy" onPress={() => void Linking.openURL(LINKS.privacy)} />
       <Button kind="quiet" icon="info" label="Support" onPress={() => void Linking.openURL(LINKS.support)} />
       <Text style={[styles.version, { color: p.muted }]}>Version {Constants.expoConfig?.version ?? '—'}</Text>

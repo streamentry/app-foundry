@@ -33,6 +33,7 @@ import { Ring } from './src/Ring';
 import { Badge, Button, Enter, Steps, Week } from './src/ui';
 import { ThemeContext, darkTheme, lightTheme, serif, useTheme } from './src/theme';
 import { StatusBar } from 'expo-status-bar';
+import { TelemetryConsentToggle, TelemetryProvider, useTelemetryConsent } from '@foundry/telemetry';
 import {
   read,
   write,
@@ -92,18 +93,21 @@ export default function App() {
   const scheme = useColorScheme();
   const theme = scheme === 'dark' ? darkTheme : lightTheme;
   return (
-    <ThemeContext.Provider value={theme}>
-      <SafeAreaProvider>
-        <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
-        <SafeAreaView style={{ flex: 1, backgroundColor: theme.c.paper }}>
-          <Desk />
-        </SafeAreaView>
-      </SafeAreaProvider>
-    </ThemeContext.Provider>
+    <TelemetryProvider>
+      <ThemeContext.Provider value={theme}>
+        <SafeAreaProvider>
+          <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
+          <SafeAreaView style={{ flex: 1, backgroundColor: theme.c.paper }}>
+            <Desk />
+          </SafeAreaView>
+        </SafeAreaProvider>
+      </ThemeContext.Provider>
+    </TelemetryProvider>
   );
 }
 function Desk() {
   const { c, styles } = useTheme();
+  const { available: statsAvailable } = useTelemetryConsent();
   const compact = useWindowDimensions().height < 680;
   const [stored] = useState(load);
   const [data, setData] = useState(stored ?? initial);
@@ -729,9 +733,21 @@ function Desk() {
             {busy && <Text style={styles.body}>Updating reminders…</Text>}
             <Text style={styles.micro}>ON THIS DEVICE</Text>
             <Text style={styles.body}>
-              Only your settings and the last 500 completion times are saved. No account or
-              analytics.
+              Only your settings and the last 500 completion times are saved on this device. No
+              account.
+              {statsAvailable
+                ? ' Anonymous usage statistics (app opens, session length, feature counts) go to our own server and are on until you turn them off below.'
+                : ''}
             </Text>
+            <TelemetryConsentToggle
+              p={{
+                ink: c.ink,
+                muted: c.muted,
+                accent: c.accent,
+                border: c.border,
+                surface: c.card,
+              }}
+            />
             <Button
               label="Privacy policy"
               hint="Opens the DeskBreak privacy policy in your browser"

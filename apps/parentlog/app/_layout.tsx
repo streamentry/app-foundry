@@ -1,6 +1,7 @@
 import { Platform } from 'react-native';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { TelemetryProvider } from '@foundry/telemetry';
 import { AppStateProvider } from '../src/state/AppState';
 import { useLogTheme } from '../src/ui/theme';
 
@@ -10,6 +11,14 @@ const SHEET = Platform.OS === 'ios'
   : { presentation: 'modal' as const };
 
 export default function RootLayout() {
+  return (
+    <TelemetryProvider>
+      <Shell />
+    </TelemetryProvider>
+  );
+}
+
+function Shell() {
   const { p, dark } = useLogTheme();
   return (
     <AppStateProvider>

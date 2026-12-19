@@ -55,7 +55,7 @@ const s: Strings = {
   privacy: 'Privacy',
   support: 'Hulp',
   terms: 'Gebruiksvoorwaarden',
-  footer: 'Geen advertenties, geen account. Werkt offline. Niets verlaat dit apparaat.',
+  footer: 'Geen advertenties, geen account. Werkt offline. Wat je invoert, blijft op dit apparaat.',
   noCurrency: 'Valuta niet inbegrepen: koersen hebben internet nodig.',
 };
 

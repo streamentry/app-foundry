@@ -66,7 +66,7 @@ const s: Strings = {
   resetBody: 'Antal lösta och bästa tider raderas. Ditt pågående pussel finns kvar.',
   cancel: 'Avbryt',
   reset: 'Nollställ',
-  footer: 'Inga annonser, inget konto. Allt stannar på den här enheten.',
+  footer: 'Inga annonser, inget konto. Dina spel stannar på den här enheten.',
 };
 
 export default s;

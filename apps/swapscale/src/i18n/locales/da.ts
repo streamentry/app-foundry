@@ -55,7 +55,7 @@ const s: Strings = {
   privacy: 'Privatliv',
   support: 'Support',
   terms: 'Vilkår for brug',
-  footer: 'Ingen reklamer, ingen konto. Virker offline. Intet forlader denne enhed.',
+  footer: 'Ingen reklamer, ingen konto. Virker offline. Det du indtaster, bliver på denne enhed.',
   noCurrency: 'Valuta er ikke med: kurser kræver internet.',
 };
 

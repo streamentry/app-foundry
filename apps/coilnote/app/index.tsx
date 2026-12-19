@@ -57,7 +57,7 @@ export default function Home() {
           <Body muted>
             Enter the make, model and the targets from the manufacturer once. Then record each
             visit's six readings and CoilNote works out superheat, subcooling and temperature split,
-            showing the working. Everything stays on this device, with no account.
+            showing the working. Your records stay on this device, with no account.
           </Body>
         </View>
       ) : null}

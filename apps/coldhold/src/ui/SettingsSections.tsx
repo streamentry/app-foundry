@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Alert, Linking, StyleSheet, Text } from 'react-native';
 import { router } from 'expo-router';
 import Constants from 'expo-constants';
+import { TelemetryConsentToggle } from '@foundry/telemetry';
 import { deleteAllData } from '../data/repository.ts';
 import { plural } from '../domain/text.ts';
 import { TEMP_SCALES, type TempScale } from '../domain/temperature.ts';
@@ -88,7 +89,7 @@ export function RecordsSection({ run, busy }: { run: Run; busy: boolean }) {
   return (
     <>
       <SectionLabel>Your records</SectionLabel>
-      <Body muted>Everything stays on this device. Nothing is uploaded unless you choose where to send a file.</Body>
+      <Body muted>Your records stay on this device. They are not uploaded unless you choose where to send a file.</Body>
       <Button kind="quiet" label="Export CSV" hint="Saves all readings as a CSV file" disabled={busy}
         onPress={() => void run(async () => `Exported ${plural(await shareReadingsCSV(null), 'reading')}.`)} />
       <Button kind="quiet" label="Save a backup" disabled={busy} onPress={() => void run(async () => { await shareBackup(); return null; })} />
@@ -108,6 +109,7 @@ export function AboutSection() {
         starting values it suggests are common references only: confirm them with your local food code. It reads no
         sensors, does not tell you what is safe, and is not a food-safety, HACCP or inspection record.
       </Body>
+      <TelemetryConsentToggle p={{ ink: p.ink, muted: p.muted, accent: p.accent, border: p.rule, surface: p.panel }} />
       <Button kind="quiet" label="Privacy" onPress={() => void Linking.openURL(LINKS.privacy)} />
       <Button kind="quiet" label="Support" onPress={() => void Linking.openURL(LINKS.support)} />
       <Text style={[styles.version, { color: p.muted }]}>Version {Constants.expoConfig?.version ?? '—'}</Text>

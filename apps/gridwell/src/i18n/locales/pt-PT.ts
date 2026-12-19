@@ -74,7 +74,7 @@ const s: Strings = {
   resetBody: 'As contagens de resolvidos e os melhores tempos são apagados. O jogo atual é mantido.',
   cancel: 'Cancelar',
   reset: 'Repor',
-  footer: 'Sem anúncios, sem conta. Tudo fica neste dispositivo.',
+  footer: 'Sem anúncios, sem conta. Os teus jogos ficam neste dispositivo.',
 };
 
 export default s;

@@ -55,7 +55,7 @@ const s: Strings = {
   privacy: 'Adatvédelem',
   support: 'Támogatás',
   terms: 'Felhasználási feltételek',
-  footer: 'Nincs hirdetés, nincs fiók. Offline is működik. Semmi sem hagyja el az eszközt.',
+  footer: 'Nincs hirdetés, nincs fiók. Offline is működik. Amit beírsz, ezen az eszközön marad.',
   noCurrency: 'Pénznemek nincsenek: az árfolyamokhoz internet kell.',
 };
 

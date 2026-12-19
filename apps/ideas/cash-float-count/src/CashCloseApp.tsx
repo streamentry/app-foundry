@@ -16,6 +16,7 @@ import {
   errorMessage, formatDay, flexRow, mono, varianceIcon,
 } from './components';
 import { Icon } from '@foundry/icons';
+import { TelemetryConsentToggle, useTelemetryConsent } from '@foundry/telemetry';
 const DRAFT_KEY='foundry.cash-close.draft.v1';
 type Step='count'|'review'|'history'|'detail';
 
@@ -56,6 +57,7 @@ function moneyInputHint(code:CurrencyCode):string{
 export default function CashCloseApp(){
   const c=useColorScheme()==='dark'?NIGHT:DAY;
   const store=useLocalRecords<CloseSession>('cash-close.sessions');
+  const telemetry=useTelemetryConsent();
   const [step,setStep]=useState<Step>('count');
   const [draft,setDraft]=useState<CountDraft>(()=>emptyDraft(preferredCurrency()));
   const [editingId,setEditingId]=useState<string|null>(null);
@@ -510,6 +512,7 @@ export default function CashCloseApp(){
           <Action c={c} kind="outline" label={backupOpen?'Hide restore':'Restore'} icon={backupOpen?'chevronUp':'restore'}
             accessibilityLabel={backupOpen?'Hide restore':'Restore from JSON backup'}
             onPress={()=>setBackupOpen(value=>!value)}/>
+          <TelemetryConsentToggle p={{ink:c.ink,muted:c.sub,accent:c.brand,border:c.line,surface:c.card}} locale="en"/>
           {backupOpen?<View style={{gap:12}}>
             <Text style={{color:c.sub,fontSize:14,lineHeight:21}}>
               Paste a Counter Close JSON backup. It replaces existing history after confirmation; export current records first.
@@ -546,7 +549,8 @@ export default function CashCloseApp(){
 
       <View style={{paddingTop:16,borderTopColor:c.line,borderTopWidth:1,gap:8}}>
         <Text style={{color:c.sub,fontSize:12,lineHeight:20}}>
-          OFFLINE BY DEFAULT. No account, tracking, automatic backups, payroll logic, payment processing or sync.
+          WORKS OFFLINE. No account, tracking, automatic backups, payroll logic, payment processing or sync.
+          {telemetry.available?' Entries stay on this device. Anonymous usage statistics are on until you turn them off.':''}
           This is a counting aid, not a certified point-of-sale or audit system.
         </Text>
         <Text style={{color:c.sub,fontSize:12,lineHeight:20}}>

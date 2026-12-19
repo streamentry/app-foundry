@@ -55,7 +55,7 @@ const s: Strings = {
   privacy: 'Soukromí',
   support: 'Podpora',
   terms: 'Podmínky použití',
-  footer: 'Bez reklam a účtu. Funguje offline. Nic neopouští toto zařízení.',
+  footer: 'Bez reklam a účtu. Funguje offline. Co zadáte, zůstává v tomto zařízení.',
   noCurrency: 'Měny nejsou součástí: kurzy vyžadují internet.',
 };
 

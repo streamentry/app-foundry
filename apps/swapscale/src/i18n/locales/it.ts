@@ -55,7 +55,7 @@ const s: Strings = {
   privacy: 'Privacy',
   support: 'Assistenza',
   terms: 'Termini d\'uso',
-  footer: 'Niente pubblicità, niente account. Funziona offline. Nulla lascia questo dispositivo.',
+  footer: 'Niente pubblicità, niente account. Funziona offline. Ciò che inserisci resta su questo dispositivo.',
   noCurrency: 'Valute escluse: i cambi richiedono internet.',
 };
 

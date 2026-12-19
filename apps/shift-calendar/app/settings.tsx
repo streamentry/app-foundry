@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import { useFocusEffect } from 'expo-router';
 import { Alert, Linking, Pressable, ScrollView, Text, View } from 'react-native';
 import { Icon } from '@foundry/icons';
+import { TelemetryConsentToggle } from '@foundry/telemetry';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { clearAllShifts, listShifts, remindersEnabled } from '../src/data/repository';
 import { disableReminders, enableReminders, syncReminders } from '../src/services/reminders';
@@ -94,7 +95,7 @@ export default function SettingsScreen() {
   return (
     <SafeAreaView edges={['bottom']} style={[styles.safe, { backgroundColor: p.canvas }]}>
       <ScrollView contentContainerStyle={styles.page}>
-        <PageHeader eyebrow="YOUR DATA / YOUR CONTROL" title="Settings." subtitle="Everything stays on this device unless you export it." p={p} />
+        <PageHeader eyebrow="YOUR DATA / YOUR CONTROL" title="Settings." subtitle="Your shifts stay on this device unless you export them." p={p} />
         {error ? <Text accessibilityRole="alert" style={{ padding: 13, color: p.ink, borderColor: p.accent, borderWidth: 1 }}>{error}</Text> : null}
 
         <View style={{ gap: 13 }}>
@@ -132,9 +133,10 @@ export default function SettingsScreen() {
         <View style={{ gap: 13 }}>
           <Section title="Privacy" p={p} right={<Icon name="privacy" size={22} color={p.accent} weight="semibold" />} />
           <Text style={{ color: p.muted, fontSize: 15, lineHeight: 24 }}>
-            Stored in a local SQLite database. No account, analytics, location, ads or remote server.
+            Shifts are stored in a local SQLite database on this device. No account, location or ads. Anonymous usage statistics are on until you turn them off below.
             Uninstalling may remove your data, so export a CSV first.
           </Text>
+          <TelemetryConsentToggle p={p} />
           <Pressable
             accessibilityRole="link"
             accessibilityLabel="Read the full privacy policy"

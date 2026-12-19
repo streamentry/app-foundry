@@ -1,7 +1,8 @@
 import { Alert, Linking, Pressable, ScrollView, Text, View } from 'react-native';
 import Constants from 'expo-constants';
+import { TelemetryConsentToggle } from '@foundry/telemetry';
 import { Icon, type IconName } from '@foundry/icons';
-import { t as S } from '../src/i18n';
+import { locale, t as S } from '../src/i18n';
 import { LINKS } from '../src/links';
 import { clearAll, setNewPerDay, totalCards, useStore } from '../src/store';
 import { useTone, type Tone } from '../src/theme';
@@ -39,6 +40,10 @@ export default function SettingsScreen() {
       </Section>
       <Section t={t} title={S.aboutSection}>
         <View style={box}>
+          <View style={{ paddingHorizontal: 16 }}>
+            <TelemetryConsentToggle p={{ ink: t.ink, muted: t.muted, accent: t.accent, border: t.line, surface: t.card }} locale={locale} />
+          </View>
+          <View style={{ height: 1, backgroundColor: t.line }} />
           <Row t={t} icon="privacy" label={S.privacy} onPress={() => void Linking.openURL(LINKS.privacy)} />
           <View style={{ height: 1, backgroundColor: t.line }} />
           <Row t={t} icon="info" label={S.support} onPress={() => void Linking.openURL(LINKS.support)} />

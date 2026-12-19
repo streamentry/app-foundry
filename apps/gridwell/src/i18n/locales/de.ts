@@ -66,7 +66,7 @@ const s: Strings = {
   resetBody: 'Lösungsanzahl und Bestzeiten werden gelöscht. Dein aktuelles Rätsel bleibt erhalten.',
   cancel: 'Abbrechen',
   reset: 'Zurücksetzen',
-  footer: 'Keine Werbung, kein Konto. Alles bleibt auf diesem Gerät.',
+  footer: 'Keine Werbung, kein Konto. Deine Spiele bleiben auf diesem Gerät.',
 };
 
 export default s;

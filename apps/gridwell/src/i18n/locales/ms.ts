@@ -63,7 +63,7 @@ const s: Strings = {
   resetBody: 'Bilangan selesai dan masa terbaik akan dipadam. Teka-teki semasa kekal.',
   cancel: 'Batal',
   reset: 'Set semula',
-  footer: 'Tiada iklan, tiada akaun. Semuanya kekal pada peranti ini.',
+  footer: 'Tiada iklan, tiada akaun. Permainan anda kekal pada peranti ini.',
 };
 
 export default s;

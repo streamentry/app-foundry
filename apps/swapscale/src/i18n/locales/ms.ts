@@ -55,7 +55,7 @@ const s: Strings = {
   privacy: 'Privasi',
   support: 'Sokongan',
   terms: 'Terma Penggunaan',
-  footer: 'Tiada iklan, tiada akaun. Berfungsi tanpa internet. Tiada apa-apa keluar dari peranti ini.',
+  footer: 'Tiada iklan, tiada akaun. Berfungsi tanpa internet. Apa yang anda masukkan kekal pada peranti ini.',
   noCurrency: 'Mata wang tidak disertakan: kadar memerlukan internet.',
 };
 

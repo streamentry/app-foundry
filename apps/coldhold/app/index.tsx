@@ -58,7 +58,7 @@ function EmptyBoard() {
       <Text style={[styles.emptyTitle, { color: p.ink }]}>Add your first fridge.</Text>
       <Body muted>
         Name a unit and set the temperature limit you work to. ColdHold then asks for a reading when it is due, and asks
-        what you did whenever a reading is outside the limit. Everything stays on this device.
+        what you did whenever a reading is outside the limit. Your records stay on this device.
       </Body>
       <Button label="Add fridge" onPress={() => router.push({ pathname: '/unit-form', params: { kind: 'cold' } })} />
       <Button kind="quiet" label="Add starter units" onPress={() => void addStarters()}

@@ -23,6 +23,7 @@ for (const name of ['EyeRest', 'StandFlow', 'NeckEase', 'ChairFlow']) {
       'react-dom': path.join(qa, 'node_modules/react-dom'),
       'react-native': path.join(qa, 'node_modules/react-native-web'),
       'react-native-safe-area-context': path.join(qa, 'safe.ts'),
+      '@foundry/telemetry': path.join(qa, 'telemetry.ts'),
     },
     resolveExtensions: ['.web.ts', '.tsx', '.ts', '.js', '.json'],
     legalComments: 'inline',

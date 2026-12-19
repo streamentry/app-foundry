@@ -1,10 +1,11 @@
 import { Alert, Linking, Pressable, ScrollView, Switch, Text, View, useColorScheme, useWindowDimensions } from 'react-native';
 import Constants from 'expo-constants';
+import { TelemetryConsentToggle } from '@foundry/telemetry';
 import { Icon, type IconName } from '@foundry/icons';
 import { DIFFICULTIES, bestTime, formatTime } from '../src/domain';
 import { hapticSelection } from '../src/haptics';
 import { LINKS } from '../src/links';
-import { spokenDuration, t } from '../src/i18n';
+import { locale, spokenDuration, t } from '../src/i18n';
 import { clearRecords, updateSettings, useStore } from '../src/store';
 import { dark, digitText, light, type Ink } from '../src/theme';
 
@@ -77,6 +78,10 @@ export default function SettingsScreen() {
       </Section>
 
       <Section ink={ink} title={t.about}>
+        <View style={{ paddingHorizontal: 16 }}>
+          <TelemetryConsentToggle p={{ ink: ink.graphite, muted: ink.faint, accent: ink.accent, border: ink.rule, surface: ink.sheet }} locale={locale} />
+        </View>
+        <View style={{ height: 1, backgroundColor: ink.rule }} />
         <Row ink={ink} icon="privacy" label={t.privacy} onPress={() => void Linking.openURL(LINKS.privacy)} />
         <View style={{ height: 1, backgroundColor: ink.rule }} />
         <Row ink={ink} icon="info" label={t.support} onPress={() => void Linking.openURL(LINKS.support)} />

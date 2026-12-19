@@ -55,7 +55,7 @@ const s: Strings = {
   privacy: 'Gizlilik',
   support: 'Destek',
   terms: 'Kullanım koşulları',
-  footer: 'Reklam yok, hesap yok. Çevrimdışı çalışır. Hiçbir şey cihazdan çıkmaz.',
+  footer: 'Reklam yok, hesap yok. Çevrimdışı çalışır. Girdiğin her şey bu cihazda kalır.',
   noCurrency: 'Para birimleri yok: kurlar için internet gerekir.',
 };
 

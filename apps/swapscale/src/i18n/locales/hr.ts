@@ -60,7 +60,7 @@ const s: Strings = {
   privacy: 'Privatnost',
   support: 'Podrška',
   terms: 'Uvjeti korištenja',
-  footer: 'Bez oglasa i računa. Radi izvan mreže. Ništa ne napušta uređaj.',
+  footer: 'Bez oglasa i računa. Radi izvan mreže. Ono što upišeš ostaje na ovom uređaju.',
   noCurrency: 'Valute nisu uključene: tečajevi trebaju internet.',
 };
 

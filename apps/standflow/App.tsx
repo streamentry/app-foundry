@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text } from 'react-native';
+import { TelemetryProvider } from '@foundry/telemetry';
 import {
   Page,
   Button,
@@ -80,88 +81,90 @@ export default function App() {
     setError,
   );
   return (
-    <Page
-      screen={active ? d.pose : 'off'}
-      show
-      error={error}
-      settings={
-        <>
-          {(['Sit', 'Stand'] as const).map((p) => (
-            <View key={p} style={{ gap: 8 }}>
-              <Text style={s.title}>{p} interval</Text>
-              <Choice
-                values={p === 'Sit' ? [15, 25, 30, 45, 60] : [5, 10, 15, 20, 30]}
-                value={d[p]}
-                select={(n) => update({ ...d, [p]: n })}
-                suffix="m"
-              />
-            </View>
-          ))}
-          <Text style={s.small}>
-            Applies to new intervals. Pick a comfortable rhythm. Tracked time stops at the scheduled
-            end.
-          </Text>
-          <AlertControl on={d.on} change={(on) => update({ ...d, on })} />
-          <Archive data={d} reset={() => update({ ...d, history: [] })} />
-        </>
-      }
-    >
-      <Desk high={(active || paused) && d.pose === 'Stand'} />
-      <Text style={s.tag}>
-        SIT {d.Sit} MIN / STAND {d.Stand} MIN
-      </Text>
-      <Text style={s.title}>
-        {paused
-          ? 'On pause'
-          : due
-            ? 'Ready to switch?'
-            : active
-              ? d.pose === 'Sit'
-                ? 'Sitting'
-                : 'Standing'
-              : 'At your desk?'}
-      </Text>
-      {active || paused ? (
-        <>
-          <Text style={s.big}>{clock(d.left || d.end - now)}</Text>
-          <Button
-            primary
-            label={
-              paused
+    <TelemetryProvider>
+      <Page
+        screen={active ? d.pose : 'off'}
+        show
+        error={error}
+        settings={
+          <>
+            {(['Sit', 'Stand'] as const).map((p) => (
+              <View key={p} style={{ gap: 8 }}>
+                <Text style={s.title}>{p} interval</Text>
+                <Choice
+                  values={p === 'Sit' ? [15, 25, 30, 45, 60] : [5, 10, 15, 20, 30]}
+                  value={d[p]}
+                  select={(n) => update({ ...d, [p]: n })}
+                  suffix="m"
+                />
+              </View>
+            ))}
+            <Text style={s.small}>
+              Applies to new intervals. Pick a comfortable rhythm. Tracked time stops at the
+              scheduled end.
+            </Text>
+            <AlertControl on={d.on} change={(on) => update({ ...d, on })} />
+            <Archive data={d} reset={() => update({ ...d, history: [] })} />
+          </>
+        }
+      >
+        <Desk high={(active || paused) && d.pose === 'Stand'} />
+        <Text style={s.tag}>
+          SIT {d.Sit} MIN / STAND {d.Stand} MIN
+        </Text>
+        <Text style={s.title}>
+          {paused
+            ? 'On pause'
+            : due
+              ? 'Ready to switch?'
+              : active
                 ? d.pose === 'Sit'
-                  ? 'Resume sitting'
-                  : 'Resume standing'
-                : 'Switch to ' + next
-            }
-            act={go(paused ? 'Resume' : next)}
-          />
-          <View style={s.row}>
-            {active && !due && <Button label="Pause for meeting" act={go('Pause')} />}
-            <Button label="Finish" act={go('End')} />
-          </View>
-        </>
-      ) : (
-        <>
-          <Text style={s.text}>
-            Choose your position. Tap to switch only when you actually move.
-          </Text>
-          <View style={s.row}>
-            <Button primary label="Sitting" act={go('Sit')} />
-            <Button primary label="Standing" act={go('Stand')} />
-          </View>
-        </>
-      )}
-      <View style={s.block}>
-        <Text style={s.tag}>TODAY / TIMED MINUTES</Text>
-        <View style={s.row}>
-          {(['Sit', 'Stand'] as const).map((p) => (
-            <View key={p} style={{ flex: 1 }}>
-              <Text style={s.small}>{p}</Text>
-              <Text style={s.title}>{minutes(d, now, p)}</Text>
+                  ? 'Sitting'
+                  : 'Standing'
+                : 'At your desk?'}
+        </Text>
+        {active || paused ? (
+          <>
+            <Text style={s.big}>{clock(d.left || d.end - now)}</Text>
+            <Button
+              primary
+              label={
+                paused
+                  ? d.pose === 'Sit'
+                    ? 'Resume sitting'
+                    : 'Resume standing'
+                  : 'Switch to ' + next
+              }
+              act={go(paused ? 'Resume' : next)}
+            />
+            <View style={s.row}>
+              {active && !due && <Button label="Pause for meeting" act={go('Pause')} />}
+              <Button label="Finish" act={go('End')} />
             </View>
-          ))}
+          </>
+        ) : (
+          <>
+            <Text style={s.text}>
+              Choose your position. Tap to switch only when you actually move.
+            </Text>
+            <View style={s.row}>
+              <Button primary label="Sitting" act={go('Sit')} />
+              <Button primary label="Standing" act={go('Stand')} />
+            </View>
+          </>
+        )}
+        <View style={s.block}>
+          <Text style={s.tag}>TODAY / TIMED MINUTES</Text>
+          <View style={s.row}>
+            {(['Sit', 'Stand'] as const).map((p) => (
+              <View key={p} style={{ flex: 1 }}>
+                <Text style={s.small}>{p}</Text>
+                <Text style={s.title}>{minutes(d, now, p)}</Text>
+              </View>
+            ))}
+          </View>
         </View>
-      </View>
-    </Page>
+      </Page>
+    </TelemetryProvider>
   );
 }

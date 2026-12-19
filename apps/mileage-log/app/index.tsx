@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Alert, Pressable, Text, View } from 'react-native';
 import { BrandHeading, DateField, ErrorLine, Field, Screen, Tap, dayKey, niceDay, uniqueId, useLocalRecords, useProductTheme } from '@foundry/mobile-kit';
 import { fromKm, makeTrip, totalDistance, tripsCSV, type Trip, type Unit } from '../src/domain';
+import { YourData } from '../src/YourData';
 import { shareTrips } from '../src/export';
 
 export default function MileageScreen() {
@@ -91,6 +92,7 @@ export default function MileageScreen() {
         ))}
       </View>
     </View>
+    <YourData p={p} />
     <Text style={{color:p.muted,fontSize:12,lineHeight:19}}>Manual distance records only. No GPS, background location, tax classification or reimbursement calculations. Check local rules independently. Data stays on this device until you export it.</Text>
   </Screen>;
 }

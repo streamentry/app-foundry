@@ -34,7 +34,7 @@ function Empty() {
       <Body muted>
         Then write each change as a numbered slip: what changed, the line items, and whether the
         client approved. ChangeSlip keeps the revised contract sum current from the approved slips.
-        Everything stays on this device, with no account.
+        Your records stay on this device, with no account.
       </Body>
     </View>
   );

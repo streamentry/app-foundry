@@ -55,6 +55,6 @@ export const en: Strings = {
   privacy: 'Privacy',
   support: 'Support',
   terms: 'Terms of Use',
-  footer: 'No ads, no account. Works offline. Nothing leaves this device.',
+  footer: 'No ads, no account. Works offline. What you enter stays on this device.',
   noCurrency: 'Currency is not included: rates need the internet.',
 };

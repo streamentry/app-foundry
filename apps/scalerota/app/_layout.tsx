@@ -1,9 +1,18 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { TelemetryProvider } from '@foundry/telemetry';
 import { AppStateProvider } from '../src/state/AppState';
 import { fonts, useScaleTheme } from '../src/ui/theme';
 
 export default function RootLayout() {
+  return (
+    <TelemetryProvider>
+      <Shell />
+    </TelemetryProvider>
+  );
+}
+
+function Shell() {
   const { p, dark } = useScaleTheme();
   return (
     <AppStateProvider>

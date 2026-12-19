@@ -64,5 +64,5 @@ export const en: Strings = {
   resetBody: 'Solve counts and best times are deleted. Your current puzzle stays.',
   cancel: 'Cancel',
   reset: 'Reset',
-  footer: 'No ads, no account. Everything stays on this device.',
+  footer: 'No ads, no account. Your games stay on this device.',
 };

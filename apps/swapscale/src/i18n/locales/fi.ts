@@ -55,7 +55,7 @@ const s: Strings = {
   privacy: 'Tietosuoja',
   support: 'Tuki',
   terms: 'Käyttöehdot',
-  footer: 'Ei mainoksia, ei tiliä. Toimii offline-tilassa. Mikään ei poistu laitteelta.',
+  footer: 'Ei mainoksia, ei tiliä. Toimii offline-tilassa. Syöttämäsi pysyy tällä laitteella.',
   noCurrency: 'Valuuttoja ei ole mukana: kurssit vaativat verkkoyhteyden.',
 };
 

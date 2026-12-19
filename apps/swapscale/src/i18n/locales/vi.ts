@@ -55,7 +55,7 @@ const s: Strings = {
   privacy: 'Quyền riêng tư',
   support: 'Hỗ trợ',
   terms: 'Điều khoản sử dụng',
-  footer: 'Không quảng cáo, không tài khoản. Dùng được khi offline. Không có gì rời khỏi thiết bị này.',
+  footer: 'Không quảng cáo, không tài khoản. Dùng được khi offline. Những gì bạn nhập nằm trên thiết bị này.',
   noCurrency: 'Không có tiền tệ: tỷ giá cần internet.',
 };
 

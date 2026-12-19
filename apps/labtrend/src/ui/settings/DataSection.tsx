@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@foundry/icons';
+import { TelemetryConsentToggle } from '@foundry/telemetry';
 import { deleteAllData } from '../../data/repository';
 import { backupAge, backupWords } from '../../domain/backupAge.ts';
 import type { Backup } from '../../domain/index.ts';
@@ -67,7 +68,8 @@ export function DataSection({ run, busy, refresh }: { run: Run; busy: boolean; r
   return (
     <>
       <SectionLabel icon="offline">Your data</SectionLabel>
-      <Body muted>Stays on this device. Nothing uploads unless you share a file.</Body>
+      <Body muted>Entries stay on this device. Anonymous usage statistics are on until you turn them off here.</Body>
+      <TelemetryConsentToggle p={{ ink: p.ink, muted: p.muted, accent: p.accent, border: p.rule, surface: p.panel }} />
       <View accessible accessibilityLabel={words} style={styles.status}>
         <Icon name={fresh ? 'backup' : 'warning'} size={20} color={fresh ? p.accent : p.outside} />
         <Text style={[styles.statusText, { color: p.ink }]}>{words}</Text>

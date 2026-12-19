@@ -11,6 +11,7 @@ import {
 } from './domain.ts';
 import { shareDocument } from './share.ts';
 import { Icon, type IconName } from '@foundry/icons';
+import { TelemetryConsentToggle, useTelemetryConsent } from '@foundry/telemetry';
 import {
   LIGHT,DARK,Button,Mark,Panel,Field,Rule,Eyebrow,Pair,Status,ReferenceRow,ErrorBanner,
   STATUS_ICON,mono,type Palette,
@@ -116,6 +117,7 @@ function EventTimeline({p,selected}:{p:Palette;selected:Reference}){
 }
 export default function InvoiceNumberApp(){
   const p=useColorScheme()==='dark'?DARK:LIGHT;
+  const telemetry=useTelemetryConsent();
   const store=useLocalRecords<LedgerRecord>(STORE_KEY);
   const [page,setPage]=useState<Page>('home');
   const [seriesId,setSeriesId]=useState<string|null>(null);
@@ -588,7 +590,7 @@ export default function InvoiceNumberApp(){
       </>:null}
 
       {page==='data'?<>
-        <Heading p={p} icon="privacy" eyebrow="Manual exports / local-only"
+        <Heading p={p} icon="privacy" eyebrow="Manual exports / on-device records"
           title="Keep your ledger portable."
           body="Records stay on this device until you deliberately share them."/>
         <Panel p={p}>
@@ -625,11 +627,15 @@ export default function InvoiceNumberApp(){
             <Eyebrow p={p}>Data and safety boundaries</Eyebrow>
           </View>
           <Text style={{color:p.sub,fontSize:14,lineHeight:24}}>
-            No login, analytics, cloud sync, digital signatures, invoice creation, amount calculations
+            No login, cloud sync, digital signatures, invoice creation, amount calculations
             or tax compliance checks. Local device storage is not a tamper-proof audit system.
             It is not independently encrypted by this app. Uninstalling the app without saving a backup may lose everything.
             Numbers issued from a second device or tool are invisible here until manually recorded.
           </Text>
+          {telemetry.available?<Text style={{color:p.sub,fontSize:14,lineHeight:24}}>
+            Entries stay on this device. Anonymous usage statistics are on until you turn them off.
+          </Text>:null}
+          <TelemetryConsentToggle p={{ink:p.ink,muted:p.sub,accent:p.accent,border:p.rule,surface:p.card}} locale="en"/>
         </Panel>
       </>:null}
       <View style={{borderTopColor:p.rule,borderTopWidth:1,paddingTop:15,gap:7}}>

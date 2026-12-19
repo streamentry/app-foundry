@@ -72,7 +72,7 @@ const s: Strings = {
   resetBody: 'A megoldott feladványok száma és a legjobb idők törlődnek. A jelenlegi feladvány megmarad.',
   cancel: 'Mégse',
   reset: 'Nullázás',
-  footer: 'Reklámok és fiók nélkül. Minden ezen az eszközön marad.',
+  footer: 'Reklámok és fiók nélkül. A játékaid ezen az eszközön maradnak.',
 };
 
 export default s;

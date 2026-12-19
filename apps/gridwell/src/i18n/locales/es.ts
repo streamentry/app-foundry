@@ -67,7 +67,7 @@ const s: Strings = {
   resetBody: 'Se borran los recuentos de resueltos y los mejores tiempos. El sudoku actual se conserva.',
   cancel: 'Cancelar',
   reset: 'Restablecer',
-  footer: 'Sin anuncios ni cuenta. Todo se queda en este dispositivo.',
+  footer: 'Sin anuncios ni cuenta. Tus partidas se quedan en este dispositivo.',
 };
 
 export default s;

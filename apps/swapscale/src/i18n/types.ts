@@ -56,7 +56,7 @@ export interface Strings {
   privacy: string; // "Privacy"
   support: string; // "Support"
   terms: string; // "Terms of Use"
-  footer: string; // "No ads, no account. Works offline. Nothing leaves this device."
+  footer: string; // "No ads, no account. Works offline. What you enter stays on this device."
   /** One line under the footer: "Currency is not included: rates need the internet." */
   noCurrency: string;
 }

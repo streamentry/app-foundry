@@ -58,7 +58,7 @@ const s: Strings = {
   privacy: 'Privacidade',
   support: 'Suporte',
   terms: 'Termos de Uso',
-  footer: 'Sem anúncios, sem conta. Funciona offline. Nada sai deste aparelho.',
+  footer: 'Sem anúncios, sem conta. Funciona offline. O que você digita fica neste aparelho.',
   noCurrency: 'Moedas não incluídas: as cotações precisam de internet.',
 };
 

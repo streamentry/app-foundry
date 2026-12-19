@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Alert, Linking, StyleSheet, Switch, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import Constants from 'expo-constants';
+import { TelemetryConsentToggle } from '@foundry/telemetry';
 import { deleteAllRecords } from '../src/data/repository';
 import { restorePreview } from '../src/domain/restore';
 import { pickBackup, restoreBackup, shareBackup, shareEvidenceCSV } from '../src/services/files';
@@ -129,6 +130,7 @@ export default function Settings() {
         can't tell if credits were accepted, and is not a compliance certificate. Follow your issuer's renewal rules.
         Not affiliated with any issuer.
       </Body>
+      <TelemetryConsentToggle p={{ ink: p.ink, muted: p.muted, accent: p.signal, border: p.rule, surface: p.panel }} />
       <Button kind="quiet" icon="privacy" label="Privacy" onPress={() => void Linking.openURL(LINKS.privacy)} />
       <Button kind="quiet" icon="info" label="Support" onPress={() => void Linking.openURL(LINKS.support)} />
       <Text style={[styles.version, { color: p.muted }]}>Version {Constants.expoConfig?.version ?? '—'}</Text>

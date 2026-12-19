@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Alert, Pressable, Text, View } from 'react-native';
 import { BrandHeading, ErrorLine, Field, Screen, Tap, dayKey, uniqueId, useLocalRecords, useProductTheme } from '@foundry/mobile-kit';
 import { completeChore, daysUntilChore, makeChore, undoChore, type Chore } from '../src/domain';
+import { YourData } from '../src/YourData';
 
 export default function CleaningScreen() {
   const {theme,p}=useProductTheme('cleaning-schedule');
@@ -85,6 +86,7 @@ export default function CleaningScreen() {
       <Tap p={p} label={editing?'Save task':'Add a task'} disabled={store.loading} onPress={()=>{void save();}}/>
       {editing?<Tap p={p} label="Cancel edit" kind="quiet" onPress={()=>{setEditing(null);setTitle('');setInterval('7');}}/>:null}
     </View>
+    <YourData p={p} />
     <Text style={{color:p.muted,fontSize:12,lineHeight:19}}>No streak penalties, accounts, or remote tracking. Tasks repeat after their last actual completion; overdue days do not count as failures.</Text>
   </Screen>;
 }
