@@ -1,5 +1,6 @@
 ---
 import '../styles/site.css';
+import lumiMark from '../assets/brand/lumi-logo.svg?raw';
 import { absolute, basePath, parentName, parentUrl, siteName, tagline } from '../data/site';
 import { appById } from '../data/catalog';
 import { collectionOf, collections } from '../data/collections';
@@ -26,6 +27,8 @@ const canonical = absolute(path);
 const segments = path.split('/').filter(Boolean);
 const app = segments[0] ? appById(segments[0]) : undefined;
 const isHub = segments.length === 0;
+// Only the real hub URL gets the Lumi landing style; some pages omit `path` and would otherwise match.
+const isLanding = Astro.url.pathname.replace(/\/+$/, '') === basePath;
 const sub = app ? segments[1] : undefined;
 const ogImage = absolute(image ?? (app ? `/og/${app.id}.png` : '/og/tini-apps.png'));
 const fullTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
@@ -94,7 +97,8 @@ const jsonLd = JSON.stringify(graph).replace(/[<\u2028\u2029]/g, (c) => `\\u${c.
     <link rel="apple-touch-icon" href={`${basePath}/apple-touch-icon.png`} />
     <link rel="sitemap" type="application/xml" href={`${basePath}/sitemap.xml`} />
     <link rel="alternate" type="text/plain" href={`${basePath}/llms.txt`} title="LLM-readable site summary" />
-    <meta name="theme-color" content="#f4f6f9" />
+    <meta name="theme-color" content={isLanding ? '#f4f0e8' : '#f4f6f9'} />
+    {isLanding && <link rel="preload" href={`${basePath}/fonts/geist-wght.woff2`} as="font" type="font/woff2" crossorigin />}
     <meta name="application-name" content={siteName} />
     <meta name="author" content={parentName} />
     {app && app.live && app.ascAppId && !sub && <meta name="apple-itunes-app" content={`app-id=${app.ascAppId}`} />}
@@ -114,12 +118,16 @@ const jsonLd = JSON.stringify(graph).replace(/[<\u2028\u2029]/g, (c) => `\\u${c.
     <meta name="twitter:image" content={ogImage} />
     <script type="application/ld+json" set:html={jsonLd} />
   </head>
-  <body>
+  <body class={isLanding ? 'landing' : undefined}>
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="site-frame">
       <header class="site-header">
         <a class="wordmark" href={`${basePath}/`} aria-label={`${siteName} home`}>
-          <span class="wordmark-mark" aria-hidden="true">T</span>
+          {isLanding ? (
+            <span class="wordmark-lumi" aria-hidden="true" set:html={lumiMark} />
+          ) : (
+            <span class="wordmark-mark" aria-hidden="true">T</span>
+          )}
           <span>Tini Apps</span>
         </a>
         <nav aria-label="Main navigation">
