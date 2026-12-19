@@ -93,7 +93,7 @@ Choose recurring jobs where working locally removes a real obstacle such as an u
 
 - Keep launch, the core task, saving, reopening and applicable export or recovery usable without connectivity, a service account or a live license check after documented setup. Disclose any initial activation or asset download before users commit. Test first launch separately.
 - Prefer deterministic local code, then on-device inference where it improves outcomes. Document device limits, model size and recovery from interrupted downloads. Never silently switch to remote processing.
-- Keep network features optional and isolated. Document the destination, purpose, data sent and failure behavior. Require informed opt-in before sending content. Keep the ban on in-app tracking. A timeout, revoked permission or unavailable service must leave local work intact.
+- Keep network features optional and isolated. Document the destination, purpose, data sent and failure behavior. Require informed opt-in before sending content. Keep the ban on tracking and third-party analytics; the only telemetry is the mandatory anonymous usage statistics in [Usage telemetry](#usage-telemetry-mandatory). A timeout, revoked permission or unavailable service must leave local work intact.
 - Before release, run the [offline checks](docs/ROADMAP.md#offline-release-checks) on the shipping build. Record missing evidence as unverified. Block release for a broken core path, data loss or undisclosed transmission. Limit public claims to the tested scope.
 
 ## Cross-foundry idea intake
@@ -108,7 +108,7 @@ Read `README.md`, `ARCHITECTURE.md`, `DESIGN.md`, and `docs/SDLC.md`. For app wo
 
 1. State the target user, primary task, current alternative, measurable UX and performance targets, scope, and stop condition.
 2. Inspect the smallest relevant scope. Plan risks and tests in the PR for nontrivial changes.
-3. Implement narrow, reversible changes. Avoid speculative packages, backend dependencies and automatic tracking. When a feature truly needs a backend or hosted AI inference, follow ADR 0003 (Cloudflare Workers).
+3. Implement narrow, reversible changes. Avoid speculative packages, backend dependencies and tracking. Usage statistics go only through `@foundry/telemetry`. When a feature truly needs a backend or hosted AI inference, follow ADR 0003 (Cloudflare Workers).
 4. Review the implementation in a separate pass against the app brief. Try to break the main task, data lifecycle, accessibility, and recovery flows. Inspect real screens for layout, copy, motion, polish, originality, and platform fit.
 5. Run `npm run check`, `npm run lint`, and `npm run doctor`. Run `npm run format:check` once sources are formatted. For UI, exercise interactive flows and inspect captured screenshots on iOS and Android. Before release, run the physical device and performance checks on the exact signed candidates.
 6. Record commands and results, observed defects, device and build details, performance measurements, and recovery steps. Keep work with missing evidence in draft.
@@ -178,8 +178,20 @@ Every game (puzzle, card, board, arcade, idle or word game, in `apps/` or `apps/
 - **Authentic, funny, cool.** Copy is handwritten by a person with a voice that belongs to that game, set down in the app's `DESIGN.md` (voice, do and don't, sample lines). It is specific, short and a little witty. No AI slop: no filler like "Ready for a brain boost?", no stacked emoji, no corporate cheer, no fake urgency, no guilt or shame ("Your streak is dying!"), no invented scarcity and no repeated copy. Keep a varied pool per trigger (at least six lines for each) and never repeat a line twice in a row. Read the lines aloud; if they sound like a template, rewrite them.
 - **Respectful.** Local notifications only (see Security and architecture: no push server, no token, no tracking to measure them). Ask for permission at the point of need, after the player has finished a first game and with a one-line reason, never at launch. Provide a Settings control for each nudge type and the time of day, a hard cap (at most one a day, fewer when the player is inactive), automatic back-off after ignored nudges, and a full stop after a few weeks of silence. Cancel a pending nudge as soon as it is no longer true. Never use notifications for ads or other apps.
 - **Testable.** Keep the scheduling in a pure module (inputs: game state, now, last-played times, settings, history; outputs: which nudge, when, which line). Unit-test the caps, quiet hours, back-off, cancellation and line rotation. Build the demo state used for store screenshots without scheduling anything.
-- **Disclosed.** Set `reminders: true` in `store.config.js`, describe the nudges in the review notes ("local notifications, requested only after the first game, turn off in Settings"), and keep privacy copy accurate: no data leaves the device.
+- **Disclosed.** Set `reminders: true` in `store.config.js`, describe the nudges in the review notes ("local notifications, requested only after the first game, turn off in Settings"), and keep privacy copy accurate: no game data leaves the device, only the anonymous usage statistics in `docs/TELEMETRY.md`.
 - **Evidence.** Before release, record the trigger list, the sample copy for each, and a screenshot of the Settings controls in the QA checklist, and have the reviewer confirm the copy reads as authentic, not generated.
+
+## Usage telemetry (mandatory)
+
+**Owner decision, 2026-12-19** ([ADR 0004](docs/adrs/0004-default-on-usage-telemetry.md), [docs/TELEMETRY.md](docs/TELEMETRY.md)): every app sends anonymous usage statistics so that we can see repeat use. This replaces the earlier "no in-app analytics" rule.
+
+- **Every app includes `@foundry/telemetry`**, in `apps/` and `apps/ideas/`, including prototypes and every new app. Wire it when you create the app, before any other feature: run `npm run telemetry:wire -- apps/<app-id>`, `npm install`, wrap the root layout in `<TelemetryProvider>` and put `<TelemetryConsentToggle>` (or a control built on `useTelemetryConsent()`) in Settings. Apps on the shared Idea Lab renderer get both from `packages/idea-engine`. `npm run telemetry:check` (part of `npm run check`) fails for any app without the dependency, the provider, the switch or the privacy manifest entries.
+- **On by default, with a Settings switch.** "Share anonymous usage statistics" is on until the person turns it off. Off wipes the queue and install ID, cancels sends and stays off. Never hide, bury or nag about the switch, and never re-enable it.
+- **Only allowlisted coarse events.** Lifecycle events from the package plus coarse feature events registered in `events`, with property keys from the package allowlist and constant values. **Never content**: no record text, names, amounts, dates typed by a person, search text, file names, hardware or advertising IDs, location or contacts.
+- **No third-party analytics.** No Firebase Analytics, Amplitude, Segment, Mixpanel, PostHog, Sentry, attribution or ad SDKs. The guard test lists them.
+- **One app ID per app** (the shared iOS bundle ID / Android package) and environment `production` only for release builds. The service caps new app/environment pairs (100 a day, 1000 total) and events (20,000 per app/environment/day).
+- **Privacy and store text must match.** Privacy pages, store listings in every locale, review notes, App Store privacy answers ("Data Not Linked to You: Usage Data, Identifiers"), Play Data safety, `NSPrivacyCollectedDataTypes` and in-app text use the canonical wording in `docs/TELEMETRY.md`. Never claim "no analytics", "no network requests", "nothing leaves your device" or "Data Not Collected". Keep the claims that stay true: no ads, no required account, no upload of user content, works offline.
+- **Release builds carry the configuration.** `scripts/store/local-build.sh` reads `TELEMETRY_ENDPOINT`, `TELEMETRY_KEY`, `TELEMETRY_KID` and refuses to build without them; EAS builds use the `EXPO_PUBLIC_TELEMETRY_*` EAS environment variables. Never print or commit a key. `expo-crypto` is native, so a new native build is needed before telemetry works on device.
 
 ## App performance and release quality
 
@@ -218,7 +230,7 @@ The internal disk is small, and a full set of iOS builds fills it. Keep all loca
 
 - Strict TypeScript, no `any`, no unnecessary side effects; test pure business logic without device dependencies.
 - `apps/*` owns brand, product logic and store identity. `packages/*` contains narrowly scoped shared contracts or proven reusable behavior.
-- Default offline-first, no mandatory account, no undisclosed telemetry; `EXPO_PUBLIC_*` variables are public.
+- Default offline-first, no mandatory account, no undisclosed telemetry; every app includes the disclosed `@foundry/telemetry` (see Usage telemetry). `EXPO_PUBLIC_*` variables are public.
 - Request permissions at point of need. Never put keys, signing assets, credentials or personal data into repo or logs.
 - Keep `package-lock.json` committed and synchronized with workspace manifests. Use `npm ci` in CI; update the lockfile intentionally with `npm install` and review dependency diffs. Never bypass CI or force-push to solve warnings.
 
@@ -236,13 +248,13 @@ Follow [ADR 0003](docs/adrs/0003-cloudflare-workers-backend-and-ai-inference.md)
 From 2026-12-05, new apps ship **free first, with no subscriptions, in-app purchases or paywall**. This saves setup and review effort before we know an app gets used.
 
 - Do not add billing libraries (such as expo-iap), Pro gates, free-tier limits, paywall screens or subscription copy to a new app. Do not create subscription groups, products or prices in App Store Connect or Play Console for it. Store listings, privacy labels and review notes describe a free app.
-- After a few months live, a human reviews usage in the stores' own analytics (App Store Connect, Play Console): installs, active devices, retention, crashes. They decide per app whether to add a subscription. Add billing only after that decision, as its own change.
-- Do not add in-app analytics or tracking to measure usage. Store analytics are the default source. Any in-app telemetry still needs disclosure and explicit human authorization (see the security rules above and the authority boundary below).
+- After a few months live, a human reviews usage in the stores' own analytics (App Store Connect, Play Console) and in our own anonymous usage statistics (`telemetry.runlumi.app`): installs, active devices, retention, crashes. They decide per app whether to add a subscription. Add billing only after that decision, as its own change.
+- Measure usage only through `@foundry/telemetry` (see Usage telemetry). No third-party analytics, attribution or tracking SDKs.
 - Apps that already shipped with subscriptions (the top-5 cohort: Acrefolio, RigAtlas, HullLedger, CertOak, ScaleRota) keep them. Do not remove billing from a live app without a human decision.
 
 ## Authority boundary
 
-Agents may propose/edit code, docs and tests. **Obtain explicit human authorization** before spending money, configuring external services, issuing credentials, deleting personal data, enabling telemetry, changing permissions or merging protected branches. **Publishing app releases is autonomous after review:** once the release review and `release:check` gate pass with zero open defects, automatically build, upload, submit, and roll out the candidate without waiting for separate human authorization (see "Automatic release after review"). Use draft PRs for unverified changes.
+Agents may propose/edit code, docs and tests. **Obtain explicit human authorization** before spending money, configuring external services, issuing credentials, deleting personal data, changing what telemetry collects (new data types, property keys, third parties or the default-on policy), changing permissions or merging protected branches. Wiring the standard `@foundry/telemetry` into an app is authorized for every app (owner decision 2026-12-19, ADR 0004). **Publishing app releases is autonomous after review:** once the release review and `release:check` gate pass with zero open defects, automatically build, upload, submit, and roll out the candidate without waiting for separate human authorization (see "Automatic release after review"). Use draft PRs for unverified changes.
 
 ## Completion
 
