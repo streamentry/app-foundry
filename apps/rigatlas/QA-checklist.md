@@ -171,4 +171,4 @@ an observation.
 
 ## Review request
 
-- [ ] Review request: completion event = a new service entry logged (not an edit), asked from the rig atlas home screen after returning from the service form; never during purchase, onboarding, errors or active work. Verify fresh install (no request), third completion on a third day (request), dismissal (no retry), update within 120 days (no request), offline.
+- [ ] Review request: completion event = a new service entry logged (not an edit), asked from the rig atlas home screen after returning from the service form; never during purchase (a visit to Pro drops the pending ask), onboarding, errors or active work. Verify fresh install (no request), third completion on a third day (request), dismissal (no retry), update within 120 days (no request), offline.

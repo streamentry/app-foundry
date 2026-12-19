@@ -153,4 +153,4 @@ Record one row per observed result or link to a report that lists the check IDs 
 
 ## Review request
 
-- [ ] Review request: completion event = a new meal logged as eaten (Fed quick-log or a new eaten feed entry), asked from the roster (home) screen after the user returns to it; never during purchase, onboarding, errors or active work. Verify fresh install (no request), third completion on a third day (request), dismissal (no retry), update within 120 days (no request), offline.
+- [ ] Review request: completion event = a new feeding logged, eaten or refused (a Fed or Refused quick-log once its undo bar has gone without Undo, or a new feed entry from the form), asked from the roster (home) after the undo bar closes or when the user returns to it, never while an error banner shows; never after a visit to Pro; never during purchase, onboarding, errors or active work. Verify fresh install (no request), third completion on a third day (request), dismissal (no retry), update within 120 days (no request), offline.

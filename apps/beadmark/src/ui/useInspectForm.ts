@@ -59,7 +59,8 @@ export function useInspectForm(params: InspectParams): InspectForm {
       appendTicket(data, ticket);
       await insertTicket(ticket);
       hapticSuccess();
-      review.completed();
+      // A correction re-stamps an existing ticket; only a new inspection counts.
+      if (!original) review.completed();
       await refresh();
       setStamped(result);
     } catch (e: unknown) {

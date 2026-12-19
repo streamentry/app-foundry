@@ -143,24 +143,26 @@ export default function LeafApp() {
 
   const showUndo = (u: Undo) => {
     if (timer.current) clearTimeout(timer.current);
+    // A replaced watering can no longer be undone, so it counts now.
+    if (undo?.verb === 'Watered') review.completed();
     setUndo(u);
     timer.current = setTimeout(() => {
       setUndo(null);
-      // Ask only once the undo bar has gone and the user has done nothing else since watering.
+      if (u.verb !== 'Watered') return;
+      // One watering (or Water all) counts once its undo bar has gone; ask only if nothing happened since.
+      review.completed();
       review.atRest(() => idle.current);
     }, 6000);
   };
-  // One watering (or Water all) counts as one completion; the request waits until the undo bar has gone.
-  const askForReview = () => {
+  const settle = () => {
     idle.current = true;
-    review.completed();
   };
   const water = (p: Plant) => {
     idle.current = false;
     hapticSuccess();
     updatePlant(p.id, (cur) => waterPlant(cur, today));
     showUndo({ name: p.name, before: [p], verb: 'Watered' });
-    askForReview();
+    settle();
   };
   const waterAll = () => {
     const due = plants.filter((p) => needsWater(p, today) && !p.history.includes(today));
@@ -169,7 +171,7 @@ export default function LeafApp() {
     hapticSuccess();
     for (const p of due) updatePlant(p.id, (cur) => waterPlant(cur, today));
     showUndo({ name: due.length === 1 ? due[0]!.name : `${due.length} plants`, before: due, verb: 'Watered' });
-    askForReview();
+    settle();
   };
   const snooze = (p: Plant) => {
     idle.current = false;
@@ -180,6 +182,7 @@ export default function LeafApp() {
   const takeBack = () => {
     if (!undo) return;
     idle.current = false;
+    if (timer.current) clearTimeout(timer.current);
     for (const p of undo.before) updatePlant(p.id, () => p);
     setUndo(null);
   };

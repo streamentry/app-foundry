@@ -14,7 +14,8 @@
     "expo-constants": "*",
     "expo-router": "*",
     "expo-sqlite": "*",
-    "react": "*"
+    "react": "*",
+    "react-native": "*"
   },
   "dependencies": {
     "expo-store-review": "~58.0.3"

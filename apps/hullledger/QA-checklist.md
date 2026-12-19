@@ -137,7 +137,7 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 
 ## Review request
 
-- [ ] Review request: completion event = a newly logged service entry (app/entry-form.tsx), asked from the Fleet home screen after returning from the saved service log; never during purchase, onboarding, errors or active work. Verify fresh install (no request), third completion on a third day (request), dismissal (no retry), update within 120 days (no request), offline.
+- [ ] Review request: completion event = a newly logged service entry (app/entry-form.tsx), asked from the Fleet home screen after returning from the saved service log; never during purchase (a visit to Pro drops the pending ask), onboarding, errors or active work. Verify fresh install (no request), third completion on a third day (request), dismissal (no retry), update within 120 days (no request), offline.
 
 ## App-specific evidence and notes
 

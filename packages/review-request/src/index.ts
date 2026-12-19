@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react';
+import { AppState } from 'react-native';
 import Constants from 'expo-constants';
 import { useFocusEffect } from 'expo-router';
 import Storage from 'expo-sqlite/kv-store';
@@ -17,15 +18,20 @@ export * from './core';
 
 /** Wait after reaching a resting screen, so the request never lands mid-tap or mid-transition. */
 const ASK_DELAY_MS = 1500;
+/** A completion arms one ask for this long; later, the moment has passed. */
+const PENDING_MS = 5 * 60_000;
 
 export type ReviewRequest = Readonly<{
   /** Call once after the app's completion event has been saved. */
   completed: () => void;
   /**
    * Call where the user is idle after finishing (usually the home screen gaining focus).
-   * It asks only right after `completed` in this session, and only when the policy allows.
+   * It asks only within a few minutes of `completed` in this session, only while the app is in
+   * the foreground, and only when the policy allows.
    */
   atRest: (stillHere?: () => boolean) => void;
+  /** Drops a pending ask; call where asking would interrupt (purchase screens). */
+  cancel: () => void;
 }>;
 
 /**
@@ -36,7 +42,7 @@ export function createReviewRequest(appId: string): ReviewRequest {
   if (!/^[a-z0-9-]+$/.test(appId)) throw new RangeError(`Invalid app id: ${appId}`);
   const key = `${appId}-review-v1`;
   const version = Constants.expoConfig?.version ?? '0';
-  let pending = false;
+  let pendingAt: number | null = null;
 
   const load = (now: number): ReviewState | null => {
     try {
@@ -60,16 +66,19 @@ export function createReviewRequest(appId: string): ReviewRequest {
     completed() {
       const now = Date.now();
       const state = load(now);
-      if (state && save(recordCompletion(state, now))) pending = true;
+      if (state && save(recordCompletion(state, now))) pendingAt = now;
     },
     atRest(stillHere: () => boolean = () => true) {
-      if (!pending) return;
-      pending = false;
+      if (pendingAt === null) return;
+      const fresh = Date.now() - pendingAt <= PENDING_MS;
+      pendingAt = null;
+      if (!fresh) return;
+      const ok = () => AppState.currentState === 'active' && stillHere();
       setTimeout(() => {
-        if (!stillHere()) return;
+        if (!ok()) return;
         StoreReview.isAvailableAsync()
           .then((available) => {
-            if (!available || !stillHere()) return;
+            if (!available || !ok()) return;
             const now = Date.now();
             const state = load(now);
             if (!state || !reviewDue(state, version, now)) return;
@@ -80,7 +89,19 @@ export function createReviewRequest(appId: string): ReviewRequest {
           .catch(() => undefined);
       }, ASK_DELAY_MS);
     },
+    cancel() {
+      pendingAt = null;
+    },
   });
+}
+
+/** Drops any pending ask whenever this screen gains focus (use on purchase screens). */
+export function useReviewHold(review: ReviewRequest) {
+  useFocusEffect(
+    useCallback(() => {
+      review.cancel();
+    }, [review]),
+  );
 }
 
 const alwaysReady = () => true;

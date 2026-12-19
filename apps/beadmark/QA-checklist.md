@@ -146,7 +146,7 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 
 ## Review request
 
-- [ ] Review request: completion event = an inspection ticket stamped (accept or reject), asked from the continuity board (home) after it gains focus; never during purchase, onboarding, errors or active work. Verify fresh install (no request), third completion on a third day (request), dismissal (no retry), update within 120 days (no request), offline.
+- [ ] Review request: completion event = a new inspection ticket stamped (accept or reject; a correction does not count), asked from the continuity board (home) after it gains focus; never during purchase, onboarding, errors or active work. Verify fresh install (no request), third completion on a third day (request), dismissal (no retry), update within 120 days (no request), offline.
 
 ## App-specific evidence and notes
 

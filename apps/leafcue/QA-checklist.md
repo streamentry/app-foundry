@@ -148,4 +148,4 @@ Record one row per observed result or link to a report that lists the check IDs 
 
 ## Review request
 
-- [ ] Review request: completion event = a plant marked watered (Water or Water all), asked from Today (home) after the user is idle 1.5 s with no further action; never during purchase, onboarding, errors or active work. Verify fresh install (no request), third completion on a third day (request), dismissal (no retry), update within 120 days (no request), offline.
+- [ ] Review request: completion event = a watering (Water or Water all) that was not undone, counted when its undo bar goes or is replaced, asked from Today (home) 1.5 s after the undo bar goes if the user did nothing else; never during purchase, onboarding, errors or active work. Verify fresh install (no request), third completion on a third day (request), dismissal (no retry), update within 120 days (no request), offline.
