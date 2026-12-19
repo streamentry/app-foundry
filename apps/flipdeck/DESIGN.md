@@ -11,6 +11,10 @@ offline. Large type for the card, 48 pt grade buttons, Dynamic Type everywhere, 
 shown, the answer. Every grade is colour plus symbol plus word. No motion to reduce. Above 1.3× font scale the grade buttons stack
 full-width; card text caps at 2×, captions at 1.5×, the hero count at 1.2×. Revealing the answer announces it.
 
+Languages (since 1.0.2): the interface, alerts and spoken labels follow the device language in 34 languages (typed
+table in `src/i18n/`, plural phrases written per language, Western digits). Arabic and Hebrew mirror rows; card text
+is the user's own and is never translated or inflected (deck names sit in quotes or at a phrase edge).
+
 ## Job and success
 
 Open, see how many cards are due, study them, close. Success: a session starts in two taps, never shows a card the
@@ -57,7 +61,12 @@ when a session finishes; none per grade tap (too frequent) and none on errors.
   show a check. Study's "Nothing due" screen shows the same line.
 - New-card limit: counted per calendar day (cards first graded today), not per session. Every count on Home, deck rows
   and the deck header equals what Study serves.
-- Paste: cards whose front already exists in the deck (or earlier in the paste) are skipped and counted.
+- Paste: cards whose front already exists in the deck (or earlier in the paste) are skipped and counted. A preview
+  shows the first four cards split into front and back, plus "+ N more", before Add.
+- Deck rows: a leading status symbol plus a word chip — open circle "New", play "Due", calendar "3d" (spoken
+  "due in 3 days"); never colour alone.
+- Search (decks of 8+ cards): matches front or back, every word, case- and accent-insensitive; a count line
+  ("3 of 240 cards"), and a designed "No cards match" state with a search symbol.
 - Session done: check, review count, remembered count, streak, Back.
 - Saved data unreadable: ignored (not overwritten until the user changes something); the app starts empty.
 - Limits: 100 decks and 2000 cards, with a clear message.

@@ -2,12 +2,13 @@ import type { ReactNode } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { Icon, type IconName } from '@foundry/icons';
 import { hapticSelection } from './haptics';
+import { t as S } from './i18n';
 import { display, numeric, type Tone } from './theme';
 
 export function Section({ t, title, children }: { t: Tone; title: string; children: ReactNode }) {
   return (
     <View style={{ gap: 8 }}>
-      <Text accessibilityRole="header" style={{ color: t.muted, fontSize: 13, fontWeight: '700', letterSpacing: 1 }}>{title.toUpperCase()}</Text>
+      <Text accessibilityRole="header" style={{ color: t.muted, fontSize: 13, fontWeight: '700', letterSpacing: 1 }}>{title.toLocaleUpperCase()}</Text>
       {children}
     </View>
   );
@@ -48,9 +49,9 @@ export function Stepper({ t, value, min, max, text, spoken, onChange }: StepperP
       accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
       onAccessibilityAction={(e) => onChange(Math.min(max, Math.max(min, value + (e.nativeEvent.actionName === 'increment' ? 1 : -1))))}
       style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-      {btn('decrement', -1, `Less: ${spoken}`, value <= min)}
+      {btn('decrement', -1, S.less(spoken), value <= min)}
       <Text style={{ minWidth: 132, textAlign: 'center', color: t.ink, fontSize: 20, fontWeight: '700', ...numeric }}>{text}</Text>
-      {btn('increment', 1, `More: ${spoken}`, value >= max)}
+      {btn('increment', 1, S.more(spoken), value >= max)}
     </View>
   );
 }
