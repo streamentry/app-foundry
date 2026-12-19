@@ -12,7 +12,7 @@ module.exports = appleMetadata({
   subtitle: 'Watering reminder, offline',
   categories: ['LIFESTYLE', 'PRODUCTIVITY'],
   promoText: 'See which plants are thirsty today, water with one tap and get a reminder on each plant\'s day. No ads, no account, no internet needed.',
-  keywords: ['reminder', 'houseplant', 'garden', 'care', 'schedule', 'tracker', 'water', 'planner', 'indoor', 'succulent', 'herb', 'log', 'backup', 'leaf'],
+  keywords: ['orchid', 'houseplant', 'garden', 'care', 'schedule', 'tracker', 'water', 'planner', 'indoor', 'succulent', 'herb', 'log', 'backup', 'leaf'],
   tryIt: 'tap + to add a plant (name, room, water every N days, last watered) and Save. The home screen lists plants by due date; tap the drop to water one, or Water all. Tap Undo to take a watering back. Settings → Watering reminders asks for notification permission.',
   purpose:
     'Leafcue is a plant watering reminder. The user adds each plant with how often it needs water; the app shows which plants need water today, records each watering with one tap and, if the user turns reminders on, schedules a local notification on each plant\'s due day.',

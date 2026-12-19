@@ -1,12 +1,14 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator } from 'react-native';
 import type { IconName } from '@foundry/icons';
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { canAddAsset } from '@foundry/pro-access';
+import { useReviewAtRest } from '@foundry/review-request';
 import {
   describeNextFeed, describeSinceMeal, formatGrams, SEX_LABELS, type AnimalSummary, type QuickAction,
 } from '../src/domain/roster';
 import { formatDayRelative } from '../src/domain/dates';
+import { review } from '../src/review';
 import { PRO_PLAN, usePro, useRecords } from '../src/state/AppState';
 import {
   AnimalTile, Banner, Body, Button, EmptyState, IconButton, LampHeader, Screen, SectionLabel, UndoSnackbar, type QuickActionSpec,
@@ -16,7 +18,7 @@ import { useScaleTheme } from '../src/ui/theme';
 const QUICK_WORD: Readonly<Record<QuickAction, string>> = { fed: 'Fed', refused: 'Refused', shed: 'Shed' };
 const QUICK_ICON: Readonly<Record<QuickAction, IconName>> = { fed: 'feed', refused: 'refuse', shed: 'shed' };
 
-interface Undoable { readonly token: string; readonly eventId: string; readonly message: string }
+interface Undoable { readonly token: string; readonly eventId: string; readonly message: string; readonly feed: boolean }
 
 function subtitle(s: AnimalSummary): string {
   const a = s.animal;
@@ -38,6 +40,27 @@ export default function Roster() {
   const [pending, setPending] = useState<Undoable | null>(null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  // Never ask while an error banner shows or a save is running.
+  useReviewAtRest(review, () => !error && !message);
+  const here = useRef(true);
+  const countedToken = useRef<string | null>(null);
+  // Each quick-logged feeding counts once, when it can no longer be undone.
+  const countFeed = (u: Undoable | null) => {
+    if (!u?.feed || countedToken.current === u.token) return false;
+    countedToken.current = u.token;
+    review.completed();
+    return true;
+  };
+  const calm = useRef(true);
+  useEffect(() => {
+    calm.current = !error && !message && !busy;
+  });
+  useFocusEffect(useCallback(() => {
+    here.current = true;
+    return () => {
+      here.current = false;
+    };
+  }, []));
 
   const addAnimal = () => {
     const gate = canAddAsset(PRO_PLAN, summaries.length, pro.isPro);
@@ -49,7 +72,8 @@ export default function Roster() {
     setMessage(null);
     try {
       const event = await quickLog(s, action);
-      setPending({ token: event.id, eventId: event.id, message: `${QUICK_WORD[action]} logged for ${s.animal.name}` });
+      countFeed(pending);
+      setPending({ token: event.id, eventId: event.id, message: `${QUICK_WORD[action]} logged for ${s.animal.name}`, feed: action !== 'shed' });
     } catch (e: unknown) {
       setMessage(e instanceof Error ? e.message : 'That entry could not be saved.');
     } finally {
@@ -101,7 +125,10 @@ export default function Roster() {
     <Screen
       footer={summaries.length ? <Button icon="add" label="Add animal" onPress={addAnimal} /> : undefined}
       overlay={pending ? (
-        <UndoSnackbar token={pending.token} message={pending.message} onUndo={() => void undoPending()} onTimeout={() => setPending(null)} />
+        <UndoSnackbar token={pending.token} message={pending.message} onUndo={() => void undoPending()} onTimeout={() => {
+          if (countFeed(pending)) review.atRest(() => here.current && calm.current);
+          setPending(null);
+        }} />
       ) : null}
     >
       <LampHeader icon="animal" kicker={`Roster · ${today}`} title="Your animals" note={tally} right={settings} />

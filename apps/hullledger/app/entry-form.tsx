@@ -8,6 +8,7 @@ import {
   meterHintText, meterPoints, meterSuggestion, newId, parseHours, parseMoney, savedAnnouncement, serviceName, spokenText, type DoneBy,
   type MeterHint,
 } from '../src/domain';
+import { review } from '../src/review';
 import { errorText, useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, Choice, DateField, Field, Screen } from '../src/ui/components';
 import { announce, hapticSelection, hapticSuccess } from '../src/ui/haptics';
@@ -72,6 +73,7 @@ export default function EntryForm() {
       }
       const entry = makeEntry({ id: entryId, itemId: item.id, date, tenths, meterReset, doneBy, costMinor: parseMoney(cost), note });
       await saveEntry(entry, item.vesselId);
+      if (!existing) review.completed();
       hapticSuccess();
       announce(savedAnnouncement('service', Boolean(existing)));
       await refresh();

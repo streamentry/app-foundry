@@ -6,6 +6,7 @@ import { dayKey } from '../src/dates';
 import { buildQueue, grade, newLeftToday, streak, type Card, type Grade } from '../src/domain';
 import { nextStudy, whenLabel } from '../src/forecast';
 import { hapticSuccess } from '../src/haptics';
+import { review } from '../src/review';
 import { answerSession, currentId, isFinished, startSession, undoSession, type Session } from '../src/session';
 import { getDecks, markStudied, updateCard, useStore } from '../src/store';
 import { cardFont, display, gradeLook, numeric, useTone } from '../src/theme';
@@ -45,7 +46,10 @@ export default function StudyScreen() {
     if (next === session) return;
     updateCard(current.id, (c) => grade(c, g, today));
     markStudied(today);
-    if (isFinished(next)) hapticSuccess();
+    if (isFinished(next)) {
+      hapticSuccess();
+      if (demo !== '1') review.completed();
+    }
     setSession(next);
     setShown(false);
   };

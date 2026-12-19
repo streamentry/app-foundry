@@ -6,6 +6,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Icon } from '@foundry/icons';
 import { cancelEndAlert, scheduleEndAlert } from '../src/alerts';
 import { releaseBell, ring } from '../src/bell';
+import { review } from '../src/review';
 import { COLUMN } from '../src/ui';
 import { formatClock, formatMinutes, intervalMarks, makeEntry, pause, progress, resume, sat, secondsLeft, startTimer, tick, todayKey, type Timer } from '../src/domain';
 import { BEADS, beadPositions, bellIsLate, litBeads } from '../src/dial';
@@ -69,7 +70,11 @@ export default function SessionScreen() {
       saved.current = true;
       if (settings.endBell && !bellIsLate(timer.endAt, Date.now())) { hapticSuccess(); void ring(); }
       const e = makeEntry(newId(), todayKey(), timer.totalSeconds, true);
-      if (e) addEntry(e);
+      if (e) {
+        addEntry(e);
+        // Only a sit that ran to its end counts; the request waits for the home screen.
+        if (demo !== '1') review.completed();
+      }
     }
   }, [timer, now, settings, demo]);
 

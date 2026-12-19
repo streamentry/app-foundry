@@ -1,8 +1,10 @@
 import { router } from 'expo-router';
+import { useReviewAtRest } from '@foundry/review-request';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { groupByKind, type BoardCounts } from '../src/domain/board.ts';
 import { dayChecklist } from '../src/domain/checklist.ts';
 import { STARTER_UNITS } from '../src/domain/units.ts';
+import { review } from '../src/review.ts';
 import { saveUnits } from '../src/data/repository.ts';
 import { newId } from '../src/domain/text.ts';
 import { useHold } from '../src/state/AppState';
@@ -68,6 +70,7 @@ function EmptyBoard() {
 
 export default function Board() {
   const { p } = useHoldTheme();
+  useReviewAtRest(review);
   const { loading, error, board, counts, scale, today, items, ticks } = useHold();
   const groups = groupByKind(board);
   const sections = dayChecklist(items, ticks, today);

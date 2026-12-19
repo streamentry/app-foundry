@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { router } from 'expo-router';
+import { useReviewAtRest } from '@foundry/review-request';
 import { FlashList } from '@shopify/flash-list';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import {
@@ -10,6 +11,7 @@ import {
   type ContinuityFilter,
   type WelderContinuity,
 } from '../src/domain';
+import { review } from '../src/review';
 import { useRecords } from '../src/state/AppState';
 import {
   Banner,
@@ -91,6 +93,7 @@ function BoardHeader({
 }
 
 export default function Board() {
+  useReviewAtRest(review);
   const { loading, error, data, board } = useRecords();
   const listStyle = useListStyle(true, true);
   const [filter, setFilter] = useState<ContinuityFilter>('all');

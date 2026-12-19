@@ -141,6 +141,10 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] REL-05 Verify the rollout and incident response plan, who owns support, and how to pause, recover, or issue a fix without invalidating user data.
 - [ ] REL-06 Have the reviewer sign off on each score with the evidence in the scorecard. Confirm the publication approval covers the exact artifacts.
 
+## Review request
+
+- [ ] Review request: completion event = a finished study session with at least one graded card, not demo mode (app/study.tsx), asked from the Home screen after returning from the finished session; never during purchase, onboarding, errors or active work. Verify fresh install (no request), third completion on a third day (request), dismissal (no retry), update within 120 days (no request), offline.
+
 ## App-specific evidence and notes
 
 Record one row per observed result or link to a report that lists the check IDs and devices. Record each defect, fix, and retest on its actual build.

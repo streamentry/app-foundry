@@ -168,3 +168,7 @@ an observation.
 - [ ] A11Y-92 Announcements (run 20261217-0512): VoiceOver/TalkBack speak a meter warning once when it appears (dates as words), not on every keystroke, and say "Service saved" / "Reading saved" after Save.
 - [ ] STORE-90 Translated listings (run 20261217-0512): en-GB, en-AU, en-CA, de-DE, fr-FR, fr-CA, nl-NL, it, es-ES, sv, no, da load through `appleMetadata` within length limits, each with translated Pro terms; each non-English description says the app is in English; a native speaker has reviewed them (not yet).
 - [ ] NAT-90 Reminders (Pro): permission asked only on toggle; date intervals notify 7 days before and on the day; mileage and hours are never scheduled.
+
+## Review request
+
+- [ ] Review request: completion event = a new service entry logged (not an edit), asked from the rig atlas home screen after returning from the service form; never during purchase (a visit to Pro drops the pending ask), onboarding, errors or active work. Verify fresh install (no request), third completion on a third day (request), dismissal (no retry), update within 120 days (no request), offline.

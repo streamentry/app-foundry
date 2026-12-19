@@ -8,7 +8,7 @@ module.exports = appleMetadata({
   locales,
   "slug": "rigatlas",
   "name": "RigAtlas",
-  "title": "RV Maintenance: RigAtlas",
+  "title": "RV Maintenance Log: RigAtlas",
   "subtitle": "Motorhome service & checklists",
   "categories": [
     "TRAVEL",
@@ -24,7 +24,7 @@ module.exports = appleMetadata({
     "generator hours",
     "winterize",
     "odometer",
-    "log",
+    "schedule",
     "tracker",
     "repair"
   ],
