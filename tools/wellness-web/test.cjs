@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- CommonJS Node script, run directly with node. */
 const { chromium } = require('playwright'),
   assert = require('node:assert/strict');
 (async () => {
@@ -35,7 +36,7 @@ const { chromium } = require('playwright'),
           await click('In 2 minutes');
           await click('Rest now');
           await page.clock.fastForward(21000);
-          await click('Done · restart clock');
+          await click('Done · restart');
           await see('Breaks today · 1');
           await click('Stop');
           break;
@@ -64,12 +65,12 @@ const { chromium } = require('playwright'),
           break;
         case 'NeckEase':
           await click('Begin');
-          await click('Ready · hold 5 seconds');
+          await click('Ready · hold');
           await click('Release early');
           await click('Skip and relax');
           await see('Turn right');
           for (let i = 0; i < 2; i++) {
-            await click('Ready · hold 5 seconds');
+            await click('Ready · hold');
             await page.clock.fastForward(6000);
             await click('Centred · continue');
           }

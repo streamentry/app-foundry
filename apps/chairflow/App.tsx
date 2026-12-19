@@ -1,17 +1,7 @@
-import React, { useEffect } from 'react';
-import { View, Text, AppState } from 'react-native';
-import {
-  Page,
-  Button,
-  Choice,
-  Archive,
-  Daily,
-  useReminder,
-  styles as s,
-  useLocal,
-  useClock,
-} from './src/ui';
-import { finish, useKeepAwake } from './src/device';
+import React from 'react';
+import { View, Text } from 'react-native';
+import { Page, Button, Choice, Archive, Daily, useReminder, styles as s, useLocal } from './src/ui';
+import { finish } from './src/device';
 import { credit } from './src/time';
 import { initial, advance, moves, routes } from './src/core';
 function shape(

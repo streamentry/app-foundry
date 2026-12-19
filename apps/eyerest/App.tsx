@@ -156,7 +156,14 @@ export default function App() {
         </Text>
         {rest ? (
           <>
-            {due && <Button primary label="Done · restart clock" act={go('done')} />}
+            {due && (
+              <Button
+                primary
+                label="Done · restart"
+                hint="Done, restart the focus clock"
+                act={go('done')}
+              />
+            )}
             <Button label="End without saving" act={go('stop')} />
           </>
         ) : (

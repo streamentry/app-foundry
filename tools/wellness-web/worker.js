@@ -1,3 +1,4 @@
+/* global chrome -- browser-extension service worker. */
 const url = chrome.runtime.getURL('index.html');
 async function openApp() {
   const [tab] = await chrome.tabs.query({ url });

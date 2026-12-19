@@ -181,7 +181,8 @@ export default function App() {
               ) : (
                 <Button
                   primary
-                  label="Ready · hold 5 seconds"
+                  label="Ready · hold"
+                  hint="Ready, hold for 5 seconds"
                   act={() => update({ ...d, end: Date.now() + 5000 })}
                 />
               )}
