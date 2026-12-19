@@ -128,3 +128,5 @@ Thumbs.db
 
 # Staging folder of site/scripts/fetch-store-facts.mjs
 site/.store-facts-staging/
+# Pages site/scripts/indexnow.mjs still has to send after a deploy
+site/.indexnow-pending.json*
