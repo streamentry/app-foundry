@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@foundry/icons';
+import { errorText } from '../domain/index.ts';
+import { t } from '../i18n';
 import { resetDatabase } from '../data/repository';
 import { shareRawCopy } from '../services/files';
 import { Banner, Body, Button } from './components';
@@ -19,15 +21,15 @@ export function ErrorRecovery({ message, onReset }: { message: string; onReset: 
     try {
       setNotice(await task());
     } catch (e: unknown) {
-      setNotice(e instanceof Error ? e.message : 'Something went wrong.');
+      setNotice(errorText(e, t, t.somethingWentWrong));
     } finally {
       setBusy(false);
     }
   };
 
   const reset = () => void run(async () => {
-    if (!(await confirm('Reset LabTrend?', 'Every record on this device will be erased. Save a raw copy first if you can.', 'Continue'))) return null;
-    if (!(await confirm('Erase everything?', 'This is the last step and it cannot be undone.', 'Erase everything'))) return 'Nothing was erased.';
+    if (!(await confirm(t.resetTitle, t.resetMessage, t.continueLabel))) return null;
+    if (!(await confirm(t.eraseEverythingTitle, t.lastStepIrreversible, t.eraseEverythingAction))) return t.nothingErased;
     await resetDatabase();
     await onReset();
     return null;
@@ -37,12 +39,12 @@ export function ErrorRecovery({ message, onReset }: { message: string; onReset: 
     <View>
       <View style={[styles.hero, { backgroundColor: p.panel, borderColor: p.rule }]}>
         <Icon name="warning" size={32} color={p.outside} />
-        <Text accessibilityRole="header" style={[styles.title, { color: p.ink }]}>Your records cannot be opened</Text>
+        <Text accessibilityRole="header" style={[styles.title, { color: p.ink }]}>{t.recordsCannotOpen}</Text>
       </View>
       <Body muted>{message}</Body>
       {notice ? <Banner text={notice} onDismiss={() => setNotice(null)} /> : null}
-      <Button icon="backup" label="Save copy" accessibilityLabel="Save a raw copy of the records" hint="Opens the share sheet" onPress={() => void run(async () => { await shareRawCopy(); return null; })} disabled={busy} />
-      <Button kind="danger" icon="delete" label="Reset" accessibilityLabel="Reset LabTrend and erase all records" onPress={reset} disabled={busy} />
+      <Button icon="backup" label={t.saveCopy} accessibilityLabel={t.saveCopySpoken} hint={t.opensShareSheet} onPress={() => void run(async () => { await shareRawCopy(); return null; })} disabled={busy} />
+      <Button kind="danger" icon="delete" label={t.reset} accessibilityLabel={t.resetSpoken} onPress={reset} disabled={busy} />
     </View>
   );
 }

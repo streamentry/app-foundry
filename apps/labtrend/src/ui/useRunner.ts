@@ -1,4 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
+import { errorText } from '../domain/index.ts';
+import { t } from '../i18n';
 
 export interface Notice { readonly text: string; readonly tone: 'info' | 'error' }
 
@@ -16,7 +18,7 @@ export function useRunner() {
       const text = await task();
       if (text) setMessage({ text, tone: 'info' });
     } catch (e: unknown) {
-      setMessage({ text: e instanceof Error ? e.message : 'Something went wrong.', tone: 'error' });
+      setMessage({ text: errorText(e, t, t.somethingWentWrong), tone: 'error' });
     } finally {
       locked.current = false;
       setBusy(false);

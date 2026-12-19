@@ -78,6 +78,25 @@ function subscriptionTerms(app) {
   ].join('\n');
 }
 
+/** The app's in-app languages, read from the iOS CFBundleLocalizations in its app.json; 1 when it lists none. */
+function uiLanguageCount(dir) {
+  try {
+    const plist = JSON.parse(fs.readFileSync(path.join(dir, 'app.json'), 'utf8')).expo?.ios?.infoPlist ?? {};
+    const tags = plist.CFBundleLocalizations;
+    return Array.isArray(tags) && tags.length > 0 ? tags.length : 1;
+  } catch {
+    return 1;
+  }
+}
+
+/** Guideline 2.1 item 5. Says "English only" only when the build really ships one language. */
+function regionalAnswer(app) {
+  const count = app.dir ? uiLanguageCount(app.dir) : 1;
+  return count > 1
+    ? `5. Regional differences: none. The app works the same in every region where it is available. Its interface follows the device language (${count} languages; English when the device language is not one of them).`
+    : '5. Regional differences: none. The app works the same in every region where it is available (English only).';
+}
+
 /**
  * Free apps that set `purpose` answer the numbered Guideline 2.1 "Information Needed" questions (2–7) up front.
  * Item 1, the screen recording from a physical device, is attached by a person in App Store Connect.
@@ -92,7 +111,7 @@ function freeReviewNotes(app) {
     `2. Purpose and audience: ${app.purpose} Audience: ${app.audience}`,
     `3. How to use it: no login, account or sample data is needed. ${app.tryIt.charAt(0).toUpperCase()}${app.tryIt.slice(1)}`,
     `4. External services: ${services}`,
-    '5. Regional differences: none. The app works the same in every region where it is available (English only).',
+    regionalAnswer(app),
     `6. Regulated industry or third-party material: ${app.regulated ?? 'not applicable. The app does not provide a regulated service, certify anything, or include third-party protected material.'}`,
     `7. In-App Purchase: none. ${app.name} is free with no in-app purchases, subscriptions or ads.`,
   ].join('\n\n');

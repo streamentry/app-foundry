@@ -78,3 +78,17 @@ test('free apps keep working without subscription terms', () => {
   const meta = appleMetadata(app({ free: true, purpose: 'Demo.', audience: 'everyone.', locales: { 'de-DE': locale() } }));
   assert.equal(meta.apple.info['de-DE'].description, 'Deutsche Beschreibung.');
 });
+
+test('review notes item 5 says English only for a one-language build', () => {
+  const meta = appleMetadata(app({ free: true, purpose: 'Demo.', audience: 'everyone.' }));
+  assert.match(meta.apple.review.notes, /^5\. .*\(English only\)\.$/m);
+});
+
+test('review notes item 5 names the languages a multilingual build ships', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'asm-'));
+  const tags = ['en', 'de', 'fr'];
+  writeFileSync(join(dir, 'app.json'), JSON.stringify({ expo: { version: '1.0.1', ios: { infoPlist: { CFBundleLocalizations: tags } } } }));
+  const notes = appleMetadata(app({ dir, free: true, purpose: 'Demo.', audience: 'everyone.' })).apple.review.notes;
+  assert.match(notes, /^5\. .*follows the device language \(3 languages;/m);
+  assert.doesNotMatch(notes, /English only/);
+});

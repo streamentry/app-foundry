@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
 import { PixelRatio, StyleSheet, Text, View } from 'react-native';
 import {
-  accessibilitySummary, annotate, buildChart, resultsOfTest, SPANS, SPAN_LABELS,
+  accessibilitySummary, annotate, buildChart, resultsOfTest, SPANS,
   type MedEvent, type Result, type Test,
 } from '../domain/index.ts';
+import { t } from '../i18n';
 import { useApp } from '../state/AppState';
 import { TrendChart } from './chart/TrendChart';
 import { Button } from './components';
@@ -26,7 +27,7 @@ export function HomeTrend({ test, results, events }: { test: Test; results: read
     const byId = new Map(views.map((v) => [v.result.id, v] as const));
     const model = buildChart({ test, results: own, events, span, today });
     const windowViews = model.points.flatMap((pt) => { const v = byId.get(pt.id); return v ? [v] : []; });
-    return { views, byId, model, summary: accessibilitySummary(test, windowViews, summaryFormat(sep)) };
+    return { views, byId, model, summary: accessibilitySummary(test, windowViews, summaryFormat(sep), t) };
   }, [test, results, events, span, today, sep]);
 
   const shown = selectedId ? data.byId.get(selectedId) : undefined;
@@ -34,8 +35,8 @@ export function HomeTrend({ test, results, events }: { test: Test; results: read
   const index = view ? data.views.indexOf(view) : -1;
   return (
     <View>
-      <View style={styles.spans} accessibilityRole="radiogroup" accessibilityLabel="Chart span">
-        {SPANS.map((s) => <Chip key={s} label={SPAN_LABELS[s]} on={s === span} onPress={() => { setSelectedId(null); setSpan(s); }} />)}
+      <View style={styles.spans} accessibilityRole="radiogroup" accessibilityLabel={t.chartSpan}>
+        {SPANS.map((s) => <Chip key={s} label={t.spanLabels[s]} on={s === span} onPress={() => { setSelectedId(null); setSpan(s); }} />)}
       </View>
       {table ? (
         <View style={styles.pad}><ResultsTable test={test} model={data.model} views={data.byId} events={events} sep={sep} /></View>
@@ -44,7 +45,7 @@ export function HomeTrend({ test, results, events }: { test: Test; results: read
       )}
       <View style={styles.pad}>
         <Text accessibilityRole="summary" style={[styles.summary, { color: p.muted }]}>{data.summary}</Text>
-        <Button kind="quiet" icon={table ? 'chart' : 'list'} label={table ? 'Show chart' : 'View as table'} accessibilityLabel={table ? 'Show the chart' : 'View the results as a table'} onPress={() => setTable((v) => !v)} />
+        <Button kind="quiet" icon={table ? 'chart' : 'list'} label={table ? t.showChart : t.viewAsTable} accessibilityLabel={table ? t.showTheChart : t.viewResultsTable} onPress={() => setTable((v) => !v)} />
         {view ? <View style={styles.latest}><LatestValue test={test} view={view} previous={index > 0 ? data.views[index - 1]?.result : undefined} sep={sep} selected={Boolean(shown)} /></View> : null}
       </View>
     </View>

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { saveSettings, saveTest } from '../data/repository';
 import { newId, type Person } from '../domain/index.ts';
+import { t } from '../i18n';
 import { ChartGlyph } from './chart/ChartGlyph';
 import { Banner, Button } from './components';
 import { DecimalsChoice, TestFields, type Decimals } from './TestFields';
@@ -26,13 +27,13 @@ export function FirstRun({ person, onDone }: { person: Person | null; onDone: ()
   return (
     <View>
       <ChartGlyph />
-      <Text accessibilityRole="header" style={[styles.title, { color: p.ink }]}>Add your first test</Text>
-      <Text style={[styles.sub, { color: p.muted }]}>Your values stay on this device.</Text>
+      <Text accessibilityRole="header" style={[styles.title, { color: p.ink }]}>{t.addFirstTest}</Text>
+      <Text style={[styles.sub, { color: p.muted }]}>{t.valuesStayOnDevice}</Text>
       {message ? <Banner tone={message.tone} text={message.text} onDismiss={() => setMessage(null)} /> : null}
       <TestFields name={name} onName={setName} unit={unit} onUnit={setUnit} showStarters />
       <DecimalsChoice value={decimals} onChange={setDecimals} locked={false} />
-      <Button icon="add" label="Add test" accessibilityLabel="Add this test and start" onPress={() => finish(true)} disabled={busy || !name.trim() || !person} />
-      <Button kind="quiet" icon="chevronRight" label="Skip" accessibilityLabel="Skip and add tests later" onPress={() => finish(false)} disabled={busy} />
+      <Button icon="add" label={t.addTest} accessibilityLabel={t.addThisTestSpoken} onPress={() => finish(true)} disabled={busy || !name.trim() || !person} />
+      <Button kind="quiet" icon="chevronRight" label={t.skip} accessibilityLabel={t.skipSpoken} onPress={() => finish(false)} disabled={busy} />
     </View>
   );
 }

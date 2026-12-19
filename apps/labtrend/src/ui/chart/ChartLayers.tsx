@@ -1,7 +1,8 @@
 import type { ReactElement } from 'react';
 import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 import type { ChartModel, DecimalSep, ResultView, SummaryFormat, Test } from '../../domain/index.ts';
-import { pointLabel } from '../../domain/index.ts';
+import { pointLabel, previousPointId } from '../../domain/index.ts';
+import { t } from '../../i18n';
 import { dateText, valueText } from '../format';
 import { hapticSelection } from '../haptics';
 import { MIN_TARGET, tabular, useLabTheme } from '../theme';
@@ -90,6 +91,7 @@ export function ChartPoints({ test, model, views, frame, selectedId, onSelect, f
   const { p } = useLabTheme();
   const dense = model.points.length > MAX_HIT_POINTS;
   const last = model.points.length - 1;
+  const previousId = previousPointId(model, selectedId);
   return (
     <>
       {model.points.map((pt, i) => {
@@ -97,12 +99,21 @@ export function ChartPoints({ test, model, views, frame, selectedId, onSelect, f
         if (!view) return null;
         const c = at(frame, pt.x, pt.y);
         const on = pt.id === selectedId;
-        const dot = <View style={[styles.dot, on ? styles.dotOn : null, dense ? styles.dotSmall : null, { backgroundColor: p.accent, borderColor: on ? p.ink : p.panel }]} />;
+        // The result the selected one is compared with gets a hollow ring: shape, not colour, carries the meaning.
+        const ring = pt.id === previousId;
+        const dot = (
+          <View
+            style={[
+              styles.dot, on ? styles.dotOn : null, dense && !on && !ring ? styles.dotSmall : null, ring ? styles.dotRing : null,
+              { backgroundColor: ring ? p.panel : p.accent, borderColor: on || ring ? p.ink : p.panel },
+            ]}
+          />
+        );
         return (
           <Animated.View key={pt.id} pointerEvents={dense ? 'none' : 'box-none'} style={[styles.hit, { start: c.x - MIN_TARGET / 2, top: c.y - MIN_TARGET / 2, opacity: i === last ? fresh : 1 }]}>
             {dense ? <View style={styles.hitInner}>{dot}</View> : (
               <Pressable
-                accessibilityRole="button" accessibilityLabel={pointLabel(test, view, fmt, dateText(pt.date))} accessibilityState={{ selected: on }}
+                accessibilityRole="button" accessibilityLabel={pointLabel(test, view, fmt, dateText(pt.date), t)} accessibilityState={{ selected: on }}
                 onPress={() => { hapticSelection(); onSelect(on ? null : pt.id); }} style={styles.hitInner}
               >
                 {dot}
@@ -142,4 +153,5 @@ const styles = StyleSheet.create({
   dot: { width: 10, height: 10, borderRadius: 5, borderWidth: 1.5 },
   dotSmall: { width: 6, height: 6, borderRadius: 3, borderWidth: 0 },
   dotOn: { width: 16, height: 16, borderRadius: 8, borderWidth: 3 },
+  dotRing: { width: 14, height: 14, borderRadius: 7, borderWidth: 2.5 },
 });

@@ -1,5 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import { COMMON_UNITS, STARTER_TEST_NAMES } from '../domain/index.ts';
+import { t } from '../i18n';
 import { Choice, Chip, Field } from './fields';
 import { space } from './theme';
 
@@ -9,14 +10,14 @@ export function TestFields({ name, onName, unit, onUnit, showStarters, autoFocus
 }) {
   return (
     <View>
-      <Field label="Test name" icon="tag" value={name} onChangeText={onName} maxLength={40} autoFocus={autoFocus} placeholder="HbA1c" help="Type it as it appears on your report." />
+      <Field label={t.testName} icon="tag" value={name} onChangeText={onName} maxLength={40} autoFocus={autoFocus} placeholder={t.testNamePlaceholder} help={t.testNameHelp} />
       {showStarters ? (
-        <View style={styles.chips} accessibilityRole="radiogroup" accessibilityLabel="Starter names">
+        <View style={styles.chips} accessibilityRole="radiogroup" accessibilityLabel={t.starterNames}>
           {STARTER_TEST_NAMES.map((n) => <Chip key={n} label={n} on={name === n} onPress={() => onName(n)} />)}
         </View>
       ) : null}
-      <Field label="Unit" icon="number" value={unit} onChangeText={onUnit} maxLength={20} autoCapitalize="none" autoCorrect={false} placeholder="%" help="Type the unit on your report. Nothing is converted." />
-      <View style={styles.chips} accessibilityRole="radiogroup" accessibilityLabel="Common units">
+      <Field label={t.unit} icon="number" value={unit} onChangeText={onUnit} maxLength={20} autoCapitalize="none" autoCorrect={false} placeholder={t.unitPlaceholder} help={t.unitHelpTest} />
+      <View style={styles.chips} accessibilityRole="radiogroup" accessibilityLabel={t.commonUnits}>
         {COMMON_UNITS.map((u) => <Chip key={u} label={u} on={unit === u} onPress={() => onUnit(u)} />)}
       </View>
     </View>
@@ -32,8 +33,8 @@ const DECIMAL_LABELS: Readonly<Record<Decimals, string>> = { '0': '0', '1': '1',
 export function DecimalsChoice({ value, onChange, locked }: { value: Decimals; onChange: (v: Decimals) => void; locked: boolean }) {
   return (
     <Choice
-      label="Decimals" options={DECIMALS} labels={DECIMAL_LABELS} value={value} onChange={locked ? () => undefined : onChange}
-      help={locked ? 'Locked while the test has results.' : 'How many your report shows. Values are never rounded.'}
+      label={t.decimals} options={DECIMALS} labels={DECIMAL_LABELS} value={value} onChange={locked ? () => undefined : onChange}
+      help={locked ? t.decimalsLockedHelp : t.decimalsHelp}
     />
   );
 }

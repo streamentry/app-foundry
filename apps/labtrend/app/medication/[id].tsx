@@ -1,7 +1,8 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 import { deleteMedication, resumeMedicationRecord } from '../../src/data/repository';
-import { EVENT_LABELS, lastDose, medicationEvents, medicationState } from '../../src/domain/index.ts';
+import { lastDose, medicationEvents, medicationState } from '../../src/domain/index.ts';
+import { t } from '../../src/i18n';
 import { useApp } from '../../src/state/AppState';
 import { Banner, Body, Button, EmptyState, Row, Screen, SectionLabel } from '../../src/ui/components';
 import { confirm } from '../../src/ui/confirm';
@@ -18,18 +19,18 @@ export default function MedicationDetail() {
   const { medications, today, sep, refresh } = useApp();
   const { message, setMessage, busy, run } = useRunner();
   const med = medications.find((m) => m.id === id);
-  if (!med) return <Screen><EmptyState icon="medical" title="Medication not found" /></Screen>;
+  if (!med) return <Screen><EmptyState icon="medical" title={t.medicationNotFound} /></Screen>;
 
   const state = medicationState(med, today);
   const stopped = state === 'stopped';
   const resume = () => void run(async () => {
-    if (!(await confirm('Resume this medication?', 'The end date is cleared and it shows as Active again.', 'Resume', false))) return null;
+    if (!(await confirm(t.resumeTitle, t.resumeMessage, t.resume, false))) return null;
     await resumeMedicationRecord(med.id);
     await refresh();
     return null;
   });
   const remove = () => void run(async () => {
-    if (!(await confirm('Delete this medication?', `${med.name} and its dated changes are removed from this device. Chart markers for it disappear.`, 'Delete'))) return null;
+    if (!(await confirm(t.deleteMedicationTitle, t.deleteMedicationMessage(med.name), t.deleteAction))) return null;
     await deleteMedication(med.id);
     await refresh();
     router.back();
@@ -46,22 +47,22 @@ export default function MedicationDetail() {
         <MedChip state={state} />
       </View>
       {med.schedule ? <Body muted>{med.schedule}</Body> : null}
-      <SectionLabel icon="history">Dated changes</SectionLabel>
+      <SectionLabel icon="history">{t.datedChanges}</SectionLabel>
       {events.map((e, i) => (
         <Row
           key={`${e.date}${e.kind}${i}`}
           icon={EVENT_ICON[e.kind]}
-          title={EVENT_LABELS[e.kind]}
+          title={t.eventLabels[e.kind]}
           subtitle={`${dateText(e.date)}${e.doseMantissa !== null && e.doseDecimals !== null ? ` · ${valueText(e.doseMantissa, e.doseDecimals, sep)} ${e.doseUnit}` : ''}`}
         />
       ))}
-      <Button icon="swap" label="Change dose" accessibilityLabel="Record a dose change" onPress={() => router.push(`/dose-form?id=${med.id}`)} disabled={busy || stopped} hint={stopped ? 'Resume first' : undefined} />
+      <Button icon="swap" label={t.changeDose} accessibilityLabel={t.changeDoseSpoken} onPress={() => router.push(`/dose-form?id=${med.id}`)} disabled={busy || stopped} hint={stopped ? t.resumeFirst : undefined} />
       {stopped
-        ? <Button kind="quiet" icon="play" label="Resume" accessibilityLabel="Resume this medication" onPress={resume} disabled={busy} />
-        : <Button kind="quiet" icon="stop" label="Stop" accessibilityLabel="Stop this medication on a date" onPress={() => router.push(`/stop-form?id=${med.id}`)} disabled={busy} />}
-      <Button kind="quiet" icon="edit" label="Edit" accessibilityLabel="Edit name, dose, schedule and dates" onPress={() => router.push(`/medication-form?id=${med.id}`)} disabled={busy} />
-      <Button kind="danger" icon="delete" label="Delete" accessibilityLabel="Delete this medication" onPress={remove} disabled={busy} />
-      <Text style={[styles.foot, { color: p.muted }]}>{`Current dose set ${dateText(current.date)}.`}</Text>
+        ? <Button kind="quiet" icon="play" label={t.resume} accessibilityLabel={t.resumeSpoken} onPress={resume} disabled={busy} />
+        : <Button kind="quiet" icon="stop" label={t.stop} accessibilityLabel={t.stopSpoken} onPress={() => router.push(`/stop-form?id=${med.id}`)} disabled={busy} />}
+      <Button kind="quiet" icon="edit" label={t.edit} accessibilityLabel={t.editMedicationSpoken} onPress={() => router.push(`/medication-form?id=${med.id}`)} disabled={busy} />
+      <Button kind="danger" icon="delete" label={t.deleteAction} accessibilityLabel={t.deleteMedicationSpoken} onPress={remove} disabled={busy} />
+      <Text style={[styles.foot, { color: p.muted }]}>{t.currentDoseSet(dateText(current.date))}</Text>
     </Screen>
   );
 }

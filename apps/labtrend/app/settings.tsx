@@ -3,8 +3,9 @@ import { Linking, StyleSheet, Text } from 'react-native';
 import Constants from 'expo-constants';
 import { Icon } from '@foundry/icons';
 import { saveSettings } from '../src/data/repository';
-import { SPANS, SPAN_LABELS, type Span } from '../src/domain/index.ts';
+import { SPANS, type Span } from '../src/domain/index.ts';
 import { LINKS } from '../src/links';
+import { t } from '../src/i18n';
 import { useApp } from '../src/state/AppState';
 import { Banner, Body, Button, Row, Screen, SectionLabel } from '../src/ui/components';
 import { Choice } from '../src/ui/fields';
@@ -25,18 +26,15 @@ export default function Settings() {
   return (
     <Screen>
       {message ? <Banner tone={message.tone} text={message.text} onDismiss={() => setMessage(null)} /> : null}
-      <Row icon="people" title="People" subtitle={`${records.persons.length} on this device`} onPress={() => router.push('/people')} trailing={<Icon name="chevronRight" size={16} color={p.muted} />} />
-      <SectionLabel icon="chart">Chart</SectionLabel>
-      <Choice label="Opens on" options={SPANS} labels={SPAN_LABELS} value={span} onChange={changeSpan} />
+      <Row icon="people" title={t.people} subtitle={t.peopleOnDevice(records.persons.length)} onPress={() => router.push('/people')} trailing={<Icon name="chevronRight" size={16} color={p.muted} />} />
+      <SectionLabel icon="chart">{t.chart}</SectionLabel>
+      <Choice label={t.opensOn} options={SPANS} labels={t.spanLabels} value={span} onChange={changeSpan} />
       <DataSection run={run} busy={busy} refresh={refresh} />
-      <SectionLabel icon="info">About</SectionLabel>
-      <Body muted>
-        LabTrend shows the numbers you type. It does not read reports, set ranges, interpret values, diagnose or give medical advice.
-        Ranges are the ones you copy from your own report. Use first names or initials only.
-      </Body>
-      <Button kind="quiet" icon="privacy" label="Privacy" accessibilityLabel="Open the privacy page" onPress={() => void Linking.openURL(LINKS.privacy)} />
-      <Button kind="quiet" icon="info" label="Support" accessibilityLabel="Open the support page" onPress={() => void Linking.openURL(LINKS.support)} />
-      <Text style={[styles.version, { color: p.muted }]}>{`Version ${Constants.expoConfig?.version ?? ''}`}</Text>
+      <SectionLabel icon="info">{t.about}</SectionLabel>
+      <Body muted>{t.aboutText}</Body>
+      <Button kind="quiet" icon="privacy" label={t.privacy} accessibilityLabel={t.privacySpoken} onPress={() => void Linking.openURL(LINKS.privacy)} />
+      <Button kind="quiet" icon="info" label={t.supportLabel} accessibilityLabel={t.supportSpoken} onPress={() => void Linking.openURL(LINKS.support)} />
+      <Text style={[styles.version, { color: p.muted }]}>{t.version(Constants.expoConfig?.version ?? '')}</Text>
     </Screen>
   );
 }

@@ -1,5 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
 import { router } from 'expo-router';
+import { errorText } from '../domain/index.ts';
+import { t } from '../i18n';
 import { useApp } from '../state/AppState';
 import { hapticSuccess } from './haptics';
 
@@ -27,7 +29,7 @@ export function useFormSave() {
       if (options.then) options.then();
       else router.back();
     } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : (options.fallback ?? 'This could not be saved.'));
+      setError(errorText(e, t, options.fallback ?? t.couldNotSave));
     } finally {
       locked.current = false;
       setBusy(false);
