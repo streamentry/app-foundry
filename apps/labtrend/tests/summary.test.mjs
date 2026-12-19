@@ -103,3 +103,11 @@ test('tests beyond the sixth are announced as not shown', () => {
   assert.ok(html.includes('2 more tests not shown'));
   assert.ok(!d.summaryHtml(input({ tests: tests.slice(0, 6), results: [] })).includes('not shown'));
 });
+
+test('the summary page carries the app language and direction; values stay left to right', () => {
+  assert.match(d.summaryHtml(input()), /<html lang="en" dir="ltr">/);
+  const html = d.summaryHtml(input({ lang: 'ar', rtl: true }));
+  assert.match(html, /<html lang="ar" dir="rtl">/);
+  assert.match(html, /td\.n \{[^}]*direction: ltr; unicode-bidi: isolate;/);
+  assert.match(d.summaryHtml(input({ lang: '"><script>' })), /<html lang="en" dir="ltr">/, 'a malformed tag falls back to en');
+});

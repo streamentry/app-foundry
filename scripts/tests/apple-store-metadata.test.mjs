@@ -107,3 +107,17 @@ test('claims that stay true are kept: offline, no ads, no account, no third-part
   const ok = 'Works offline with no network connection. No ads, no account, no third-party analytics SDK. Your entries stay on your phone.';
   assert.doesNotThrow(() => appleMetadata(app({ free: true, description: ok })));
 });
+
+test('review notes item 5 says English only for a one-language build', () => {
+  const meta = appleMetadata(app({ free: true, purpose: 'Demo.', audience: 'everyone.' }));
+  assert.match(meta.apple.review.notes, /^5\. .*\(English only\)\.$/m);
+});
+
+test('review notes item 5 names the languages a multilingual build ships', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'asm-'));
+  const tags = ['en', 'de', 'fr'];
+  writeFileSync(join(dir, 'app.json'), JSON.stringify({ expo: { version: '1.0.1', ios: { infoPlist: { CFBundleLocalizations: tags } } } }));
+  const notes = appleMetadata(app({ dir, free: true, purpose: 'Demo.', audience: 'everyone.' })).apple.review.notes;
+  assert.match(notes, /^5\. .*follows the device language \(3 languages;/m);
+  assert.doesNotMatch(notes, /English only/);
+});

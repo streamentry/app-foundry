@@ -104,3 +104,14 @@ test('value axis ticks are unique', () => {
   const t = d.valueAxis(0, 0).ticks;
   assert.equal(new Set(t).size, t.length);
 });
+
+test('previous point: the earlier result in the same unit group, else null', () => {
+  const pt = (id, group) => ({ id, date: '2026-01-01', x: 0, y: 0, mantissa: 1, unit: '%', band: 'NO_RANGE', group });
+  const model = { points: [pt('a', 0), pt('b', 0), pt('c', 1), pt('d', 1)] };
+  assert.equal(d.previousPointId(model, 'b'), 'a');
+  assert.equal(d.previousPointId(model, 'd'), 'c');
+  assert.equal(d.previousPointId(model, 'a'), null, 'first result has nothing before it');
+  assert.equal(d.previousPointId(model, 'c'), null, 'a unit change starts a new comparison');
+  assert.equal(d.previousPointId(model, null), null);
+  assert.equal(d.previousPointId(model, 'zz'), null);
+});

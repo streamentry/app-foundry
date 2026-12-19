@@ -49,6 +49,14 @@ and a sitemap that lists exactly the indexable pages.
 
 ## Deploy
 
+Pushes to `main` that touch `site/`, `package.json`, `package-lock.json` or the workflow deploy automatically:
+`.github/workflows/site-deploy.yml` runs `npm run site:deploy` on GitHub Actions, then smoke-tests the live hub,
+legal and app pages, the sitemap, `llms.txt`, a 404 and the `tiniapps.runlumi.app` redirect. It can also be
+started by hand (Actions → Website deploy → Run workflow). It needs the repository secrets `CLOUDFLARE_ACCOUNT_ID`
+and `CLOUDFLARE_API_TOKEN` (a token for the RunLumi account with Workers Scripts: Edit, and for the `runlumi.app`
+zone Workers Routes: Edit plus the permissions Wrangler needs for the `tiniapps.runlumi.app` custom domain).
+Without them the deploy step fails with a message saying so. Deploying by hand works as before (below).
+
 The Worker binds the custom domain `runlumi.app/apps`. The public privacy and
 support contact is committed in `src/data/contact.json`; set `PUBLIC_SUPPORT_EMAIL`
 only to override it for a build. The privacy page displays a pre-release notice if
@@ -61,10 +69,20 @@ npx wrangler whoami
 npm run site:deploy
 ```
 
-`site:deploy` builds, runs `site:verify` and only then deploys. After a deploy, run `npm run site:indexnow` to
-ask Bing and the other IndexNow search engines to recrawl the sitemap's pages (pass paths such as `/gridwell/`
-to submit only those). Its key file, `public/<key>.txt`, is public by design; keep it deployed. Security headers
-and image cache rules are in `public/_headers`.
+`site:deploy` builds, runs `site:verify` and only then deploys. It then asks Bing and the other IndexNow search
+engines to recrawl the pages the deploy changed. Before deploying it compares the built sitemap with the live one
+and saves the new pages, pages whose `lastmod` moved or is today, and removed pages to
+`site/.indexnow-pending.json`. After the deploy it waits until the live sitemap matches the build, sends the list
+and deletes it. A failed send prints a warning and leaves `site:deploy` passing, because the deploy is live; the
+list stays, and the next deploy or `npm run site:indexnow` sends it. The list belongs to the checkout that
+deployed, so retry from there.
+
+By hand: `npm run site:indexnow -- --all` sends every page in the live sitemap, `npm run site:indexnow -- /gridwell/`
+sends just that page, and `--dry-run` prints the request without sending anything to IndexNow. `--force` sends a
+pending list without checking that its deploy is live. The key file, `public/<key>.txt`, is public by design;
+keep it deployed, because IndexNow checks it on every request and it limits submissions to URLs under `/apps/`.
+Google does not use IndexNow; the sitemap covers it. Security headers and image cache rules are in
+`public/_headers`.
 
 Do not put Cloudflare tokens in this repository. Use `wrangler login` for local
 authorization or a secured `CLOUDFLARE_API_TOKEN` in automation.

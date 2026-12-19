@@ -1,3 +1,4 @@
+import { fail } from './errors.ts';
 import { makeDoseStep, makeMedication } from './validate.ts';
 import type { DoseStep, EventKind, MedState, Medication } from './types.ts';
 
@@ -8,14 +9,14 @@ export function medicationState(m: Pick<Medication, 'endDate'>, today: string): 
 
 export function lastDose(m: Pick<Medication, 'doses'>): DoseStep {
   const dose = m.doses[m.doses.length - 1];
-  if (!dose) throw new RangeError('A medication needs a dose');
+  if (!dose) fail('medNeedsDose');
   return dose;
 }
 
 /** The dose in force on a date: the latest step on or before it, else the first. */
 export function doseOn(m: Pick<Medication, 'doses'>, date: string): DoseStep {
   const first = m.doses[0];
-  if (!first) throw new RangeError('A medication needs a dose');
+  if (!first) fail('medNeedsDose');
   let found = first;
   for (const d of m.doses) if (d.date <= date) found = d;
   return found;
@@ -23,21 +24,21 @@ export function doseOn(m: Pick<Medication, 'doses'>, date: string): DoseStep {
 
 /** Records a dose change. Only an active medication changes dose; resume a stopped one first. */
 export function addDoseStep(m: Medication, step: DoseStep, today: string): Medication {
-  if (medicationState(m, today) === 'stopped') throw new RangeError('This medication is stopped. Resume it before changing the dose.');
+  if (medicationState(m, today) === 'stopped') fail('medStopped');
   const checked = makeDoseStep(step);
-  if (checked.date < m.startDate) throw new RangeError('A dose change cannot be dated before the start date');
+  if (checked.date < m.startDate) fail('doseBeforeStart');
   return makeMedication({ ...m, doses: [...m.doses, checked] });
 }
 
 /** Stops an active medication on a date that is not before its start or its last dose change. */
 export function stopMedication(m: Medication, date: string): Medication {
-  if (m.endDate !== null) throw new RangeError('This medication is already stopped');
+  if (m.endDate !== null) fail('alreadyStopped');
   return makeMedication({ ...m, endDate: date });
 }
 
 /** Clears the end date of a stopped medication. */
 export function resumeMedication(m: Medication): Medication {
-  if (m.endDate === null) throw new RangeError('This medication is already active');
+  if (m.endDate === null) fail('alreadyActive');
   return makeMedication({ ...m, endDate: null });
 }
 

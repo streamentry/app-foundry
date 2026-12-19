@@ -1,4 +1,6 @@
+import type { FieldLabel } from '../i18n/types.ts';
 import { assertDateKey } from './dates.ts';
+import { fail, failField } from './errors.ts';
 import {
   EVENT_KINDS, MAX_DECIMALS, MAX_DOSES, MAX_MANTISSA, MAX_TEXT, SPANS,
   type DoseStep, type Medication, type Person, type Result, type Settings, type Test,
@@ -7,36 +9,36 @@ import {
 interface TextRule { readonly required?: boolean; readonly max?: number }
 
 /** Trims text, enforces a length cap and rejects control characters. */
-export function cleanText(value: string, label: string, rule: TextRule = {}): string {
-  if (typeof value !== 'string') throw new RangeError(`${label} must be text`);
+export function cleanText(value: string, label: FieldLabel, rule: TextRule = {}): string {
+  if (typeof value !== 'string') failField('mustBeText', label);
   const text = value.trim();
-  if (rule.required && !text) throw new RangeError(`${label} is required`);
-  if (text.length > (rule.max ?? MAX_TEXT)) throw new RangeError(`${label} is too long`);
+  if (rule.required && !text) failField('required', label);
+  if (text.length > (rule.max ?? MAX_TEXT)) failField('tooLong', label);
   // eslint-disable-next-line no-control-regex -- rejecting control characters on purpose
-  if (/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/.test(text)) throw new RangeError(`${label} has characters that cannot be stored`);
+  if (/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/.test(text)) failField('badCharacters', label);
   return text;
 }
 
-export function cleanId(value: string, label = 'Id'): string {
-  if (typeof value !== 'string' || !/^[A-Za-z0-9_-]{1,64}$/.test(value)) throw new RangeError(`${label} is not valid`);
+export function cleanId(value: string, label: FieldLabel = 'Id'): string {
+  if (typeof value !== 'string' || !/^[A-Za-z0-9_-]{1,64}$/.test(value)) failField('notValid', label);
   return value;
 }
 
-export function intIn(value: unknown, min: number, max: number, label: string): number {
-  if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < min || value > max) throw new RangeError(`${label} is out of range`);
+export function intIn(value: unknown, min: number, max: number, label: FieldLabel): number {
+  if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < min || value > max) failField('outOfRange', label);
   return value;
 }
 
 export const makePerson = (p: Person): Person => ({ id: cleanId(p.id), name: cleanText(p.name, 'Name', { max: 30 }) });
 
-function optionalMantissa(value: number | null, label: string): number | null {
+function optionalMantissa(value: number | null, label: FieldLabel): number | null {
   return value === null ? null : intIn(value, 0, MAX_MANTISSA, label);
 }
 
 export function makeTest(t: Test): Test {
   const low = optionalMantissa(t.low, 'Low end of the range');
   const high = optionalMantissa(t.high, 'High end of the range');
-  if (low !== null && high !== null && low > high) throw new RangeError('The low end of the range is above the high end');
+  if (low !== null && high !== null && low > high) fail('rangeLowAboveHigh');
   return {
     id: cleanId(t.id), personId: cleanId(t.personId, 'Person'), name: cleanText(t.name, 'Test name', { required: true, max: 40 }),
     unit: cleanText(t.unit, 'Unit', { max: 20 }), low, high, decimals: intIn(t.decimals, 0, MAX_DECIMALS, 'Decimals'),
@@ -61,14 +63,14 @@ export function makeDoseStep(d: DoseStep): DoseStep {
 export function makeMedication(m: Medication): Medication {
   const startDate = assertDateKey(m.startDate);
   const endDate = m.endDate === null ? null : assertDateKey(m.endDate);
-  if (!Array.isArray(m.doses) || m.doses.length < 1 || m.doses.length > MAX_DOSES) throw new RangeError('A medication needs between 1 and 60 doses');
+  if (!Array.isArray(m.doses) || m.doses.length < 1 || m.doses.length > MAX_DOSES) fail('doseCount', MAX_DOSES);
   const doses = m.doses.map(makeDoseStep).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
-  if (new Set(doses.map((d) => d.date)).size !== doses.length) throw new RangeError('Only one dose can be set on a date');
+  if (new Set(doses.map((d) => d.date)).size !== doses.length) fail('oneDosePerDate');
   const first = doses[0];
   const last = doses[doses.length - 1];
-  if (!first || !last || first.date !== startDate) throw new RangeError('The first dose must be dated on the start date');
-  if (endDate !== null && endDate < startDate) throw new RangeError('The end date is before the start date');
-  if (endDate !== null && endDate < last.date) throw new RangeError('The end date is before the last dose change');
+  if (!first || !last || first.date !== startDate) fail('firstDoseOnStart');
+  if (endDate !== null && endDate < startDate) fail('endBeforeStart');
+  if (endDate !== null && endDate < last.date) fail('endBeforeLastDose');
   return {
     id: cleanId(m.id), personId: cleanId(m.personId, 'Person'), name: cleanText(m.name, 'Medication name', { required: true, max: 60 }),
     doseUnit: cleanText(m.doseUnit, 'Dose unit', { required: true, max: 16 }), schedule: cleanText(m.schedule, 'Schedule', { max: 60 }),
@@ -77,8 +79,8 @@ export function makeMedication(m: Medication): Medication {
 }
 
 export function makeSettings(s: Settings): Settings {
-  if (!SPANS.includes(s.span)) throw new RangeError('Chart span is not valid');
-  if (typeof s.setupDone !== 'boolean') throw new RangeError('Setup flag is not valid');
+  if (!SPANS.includes(s.span)) fail('spanNotValid');
+  if (typeof s.setupDone !== 'boolean') fail('setupFlagNotValid');
   return { span: s.span, setupDone: s.setupDone };
 }
 

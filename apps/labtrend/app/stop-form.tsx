@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useLocalSearchParams } from 'expo-router';
 import { stopMedicationRecord } from '../src/data/repository';
+import { t } from '../src/i18n';
 import { useApp } from '../src/state/AppState';
 import { Banner, Body, Button, EmptyState, Screen } from '../src/ui/components';
 import { DateField } from '../src/ui/fields';
@@ -13,12 +14,12 @@ export default function StopForm() {
   const med = medications.find((m) => m.id === id);
   const { error, setError, busy, save } = useFormSave();
   const [date, setDate] = useState(today);
-  if (!med) return <Screen><EmptyState icon="medical" title="Medication not found" /></Screen>;
+  if (!med) return <Screen><EmptyState icon="medical" title={t.medicationNotFound} /></Screen>;
   return (
-    <Screen footer={<Button icon="stop" label="Stop" accessibilityLabel="Stop this medication on this date" onPress={() => void save(() => stopMedicationRecord(med.id, date))} disabled={busy} />}>
+    <Screen footer={<Button icon="stop" label={t.stop} accessibilityLabel={t.stopOnDateSpoken} onPress={() => void save(() => stopMedicationRecord(med.id, date))} disabled={busy} />}>
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
       <Body muted>{med.name}</Body>
-      <DateField label="Last day" value={date} onChange={(v) => v && setDate(v)} />
+      <DateField label={t.lastDay} value={date} onChange={(v) => v && setDate(v)} />
     </Screen>
   );
 }

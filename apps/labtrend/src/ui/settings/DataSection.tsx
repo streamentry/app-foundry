@@ -3,18 +3,19 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@foundry/icons';
 import { TelemetryConsentToggle } from '@foundry/telemetry';
 import { deleteAllData } from '../../data/repository';
+import { locale, t } from '../../i18n';
 import { backupAge, backupWords } from '../../domain/backupAge.ts';
 import type { Backup } from '../../domain/index.ts';
 import { useApp } from '../../state/AppState';
 import { getLastBackupOn, pickBackup, restoreBackup, shareBackup, shareCSV } from '../../services/files';
 import { Body, Button, SectionLabel } from '../components';
 import { confirm } from '../confirm';
-import { dateText, plural } from '../format';
+import { dateText } from '../format';
 import { space, useLabTheme } from '../theme';
 
 type Run = (task: () => Promise<string | null>) => Promise<void>;
 
-const restoreMessage = (b: Backup): string => `This backup has ${plural(b.results.length, 'result', 'results')}, ${plural(b.tests.length, 'test', 'tests')}, ${plural(b.medications.length, 'medication', 'medications')} and ${plural(b.persons.length, 'person', 'people')}. Everything currently in LabTrend will be replaced. This cannot be undone.`;
+const restoreMessage = (b: Backup): string => t.restoreMessage(b.results.length, b.tests.length, b.medications.length, b.persons.length);
 
 /** Export, backup, restore and delete-all. Restore asks once and keeps current data if cancelled; delete-all asks twice. Shows how fresh the last backup file is. */
 export function DataSection({ run, busy, refresh }: { run: Run; busy: boolean; refresh: () => Promise<void> }) {
@@ -37,7 +38,7 @@ export function DataSection({ run, busy, refresh }: { run: Run; busy: boolean; r
 
   const age = backupAge(lastOn, today);
   const lastText = lastOn !== null && age.state !== 'never' ? dateText(lastOn) : '';
-  const words = backupWords(age, lastText);
+  const words = backupWords(age, lastText, t);
   const fresh = age.state === 'recent';
 
   const backup = () => void run(async () => {
@@ -49,36 +50,36 @@ export function DataSection({ run, busy, refresh }: { run: Run; busy: boolean; r
   const restore = () => void run(async () => {
     const picked = await pickBackup();
     if (!picked) return null;
-    if (!(await confirm('Replace all records?', restoreMessage(picked), 'Replace'))) return 'Restore cancelled. Nothing was changed.';
+    if (!(await confirm(t.replaceAllTitle, restoreMessage(picked), t.replace))) return t.restoreCancelled;
     await restoreBackup(picked);
     await refresh();
     await loadLastBackup();
-    return 'Backup restored.';
+    return t.backupRestored;
   });
 
   const deleteAll = () => void run(async () => {
-    if (!(await confirm('Delete all data?', 'Every person, test, result and medication on this device will be removed. Files you saved elsewhere are not affected.', 'Continue'))) return null;
-    if (!(await confirm('Delete everything?', 'This is the last step. Everything is erased and this cannot be undone.', 'Delete everything'))) return 'Nothing was deleted.';
+    if (!(await confirm(t.deleteAllTitle, t.deleteAllMessage, t.continueLabel))) return null;
+    if (!(await confirm(t.deleteEverythingTitle, t.deleteEverythingMessage, t.deleteEverythingAction))) return t.nothingDeleted;
     await deleteAllData();
     await refresh();
     await loadLastBackup();
-    return 'All data was deleted from this device.';
+    return t.allDataDeleted;
   });
 
   return (
     <>
-      <SectionLabel icon="offline">Your data</SectionLabel>
-      <Body muted>Entries stay on this device. Anonymous usage statistics are on until you turn them off here.</Body>
-      <TelemetryConsentToggle p={{ ink: p.ink, muted: p.muted, accent: p.accent, border: p.rule, surface: p.panel }} />
+      <SectionLabel icon="offline">{t.yourData}</SectionLabel>
+      <Body muted>{t.staysOnDevice}</Body>
+      <TelemetryConsentToggle p={{ ink: p.ink, muted: p.muted, accent: p.accent, border: p.rule, surface: p.panel }} locale={locale} />
       <View accessible accessibilityLabel={words} style={styles.status}>
         <Icon name={fresh ? 'backup' : 'warning'} size={20} color={fresh ? p.accent : p.outside} />
         <Text style={[styles.statusText, { color: p.ink }]}>{words}</Text>
       </View>
-      <Button kind="quiet" icon="exportTable" label="Export CSV" accessibilityLabel="Export results and medications as CSV" disabled={busy}
-        onPress={() => void run(async () => `Exported ${plural(await shareCSV(), 'result', 'results')}.`)} />
-      <Button kind="quiet" icon="backup" label="Save backup" accessibilityLabel="Save a backup file" disabled={busy} onPress={backup} />
-      <Button kind="quiet" icon="restore" label="Restore backup" accessibilityLabel="Restore from a backup file" disabled={busy} onPress={restore} />
-      <Button kind="danger" icon="delete" label="Delete all" accessibilityLabel="Delete all data" disabled={busy} onPress={deleteAll} />
+      <Button kind="quiet" icon="exportTable" label={t.exportCsv} accessibilityLabel={t.exportCsvSpoken} disabled={busy}
+        onPress={() => void run(async () => t.exportedResults(await shareCSV()))} />
+      <Button kind="quiet" icon="backup" label={t.saveBackup} accessibilityLabel={t.saveBackupSpoken} disabled={busy} onPress={backup} />
+      <Button kind="quiet" icon="restore" label={t.restoreBackup} accessibilityLabel={t.restoreBackupSpoken} disabled={busy} onPress={restore} />
+      <Button kind="danger" icon="delete" label={t.deleteAll} accessibilityLabel={t.deleteAllSpoken} disabled={busy} onPress={deleteAll} />
     </>
   );
 }
