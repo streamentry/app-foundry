@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- CommonJS Node script, run directly with node. */
 const es = require('esbuild'),
   fs = require('fs'),
   path = require('path');

@@ -9,7 +9,9 @@ export function useKeepAwake() {}
 export function finish() {
   try {
     navigator.vibrate?.(80);
-  } catch {}
+  } catch {
+    // Vibration is optional; some browsers block it.
+  }
 }
 export async function exportData(s: string) {
   const a = document.createElement('a');

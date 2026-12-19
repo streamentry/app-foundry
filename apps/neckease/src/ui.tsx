@@ -154,7 +154,9 @@ export function AlertControl({ on, change }: { on: boolean; change: (b: boolean)
               change(true);
               return;
             }
-          } catch {}
+          } catch {
+            // Fall through to the error message below.
+          }
           setError('Notifications are unavailable. Check system settings.');
         }}
       />
@@ -281,7 +283,13 @@ export function Page({
               {error}
             </Text>
           )}
-          {remind && <Button label="Break reminder · Dismiss" act={() => prompt(false)} />}
+          {remind && (
+            <Button
+              label="Dismiss reminder"
+              hint="Dismiss reminder for your break"
+              act={() => prompt(false)}
+            />
+          )}
           {open ? settings : children}
         </ScrollView>
       </SafeAreaView>
