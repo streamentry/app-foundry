@@ -52,7 +52,7 @@
     },
     {
       "q": "Where is my data stored?",
-      "a": "Your jobs and price list stay on your device. There is no account. You can export jobs as CSV and keep a backup file."
+      "a": "Your jobs and price list stay on your device. There is no account. You can export jobs as CSV and keep a backup file. Anonymous usage statistics are on until you turn them off in Settings."
     },
     {
       "q": "Is PitchSquare available to download?",

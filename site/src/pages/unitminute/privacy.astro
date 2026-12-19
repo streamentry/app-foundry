@@ -1,4 +1,5 @@
 ---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { supportEmail } from '../../data/site';
 
@@ -30,8 +31,8 @@ export const prerender = true;
         a payer label you type, the amount, the date of service, the submitted date, the status, a denial reason or
         write-off reason you type, and the appeal-by date you set; and your currency setting. These are kept in a local
         database on your device. The app asks for a short client code and does not ask for a name, date of birth or
-        diagnosis. UnitMinute has no account, cloud sync, advertising, analytics or tracking, and Tini Apps does not
-        receive your records. The app makes no network requests.
+        diagnosis. UnitMinute has no account, cloud sync, advertising or tracking, and Tini Apps does not
+        receive your records.
       </p>
 
       <h2>Purchases</h2>
@@ -47,6 +48,8 @@ export const prerender = true;
 
       <h2>Children</h2>
       <p>UnitMinute is not directed to children and does not knowingly collect information from them.</p>
+
+      <UsageStatistics appName="UnitMinute" />
 
       <h2>Contact</h2>
       {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}

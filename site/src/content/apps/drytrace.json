@@ -37,11 +37,11 @@
     { "q": "Is DryTrace free?", "a": "Yes. DryTrace is free, with no account and no purchases." },
     {
       "q": "Does DryTrace work offline?",
-      "a": "Yes. It makes no network requests, so you can enter readings in a basement or flooded building with no internet or signal."
+      "a": "Yes. It works offline, so you can enter readings in a basement or flooded building with no internet or signal."
     },
     {
       "q": "Where is my job data stored?",
-      "a": "On your device, in a local database. There is no cloud sync, analytics or tracking. PDF, CSV and backup files are created only when you tap a button."
+      "a": "On your device, in a local database. There is no cloud sync and no tracking. PDF, CSV and backup files are created only when you tap a button. Anonymous usage statistics are on until you turn them off in Settings."
     },
     {
       "q": "Where does the dry goal come from?",

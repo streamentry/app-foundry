@@ -1,4 +1,5 @@
 ---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { supportEmail } from '../../data/site';
 
@@ -26,8 +27,7 @@ export const prerender = true;
       <h2>What the app stores</h2>
       <p>
         The decks and cards you write, when each card is next due, the days you studied and your settings.
-        These are kept in local storage on your device. Flipdeck has no account, cloud sync, advertising,
-        analytics or tracking, makes no network requests, and Tini Apps does not receive any of your data.
+        These are kept in local storage on your device. Flipdeck has no account, cloud sync, advertising or tracking, and Tini Apps does not receive the data you enter.
       </p>
 
       <h2>Sharing</h2>
@@ -50,7 +50,9 @@ export const prerender = true;
       <p>Flipdeck asks for no permissions. It does not ask for notifications, location, contacts, camera, photos or microphone.</p>
 
       <h2>Children</h2>
-      <p>Flipdeck is a general-audience tool. It collects no information from anyone, including children.</p>
+      <p>Flipdeck is a general-audience tool. It collects no personal information from anyone, including children. The anonymous usage statistics described above are not linked to a person.</p>
+
+      <UsageStatistics appName="Flipdeck" />
 
       <h2>Contact</h2>
       {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}

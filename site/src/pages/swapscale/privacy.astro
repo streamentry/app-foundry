@@ -1,4 +1,5 @@
 ---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { supportEmail } from '../../data/site';
 
@@ -28,8 +29,7 @@ export const prerender = true;
         The category you last used, the amount on the keypad, the unit pair for each category and your precision
         setting. To decide when the system may show its review prompt, it also keeps the local dates on which you
         converted something (at most ten), a count, and the date and version of the last prompt. All of this stays in
-        local storage on your device. Swapscale has no account, cloud sync, advertising, analytics or tracking, makes
-        no network requests, and Tini Apps does not receive any of your data.
+        local storage on your device. Swapscale has no account, cloud sync, advertising or tracking, and Tini Apps does not receive the data you enter.
       </p>
 
       <h2>Review prompt</h2>
@@ -49,7 +49,9 @@ export const prerender = true;
       <p>Swapscale does not ask for notifications, location, contacts, camera, microphone or any other permission.</p>
 
       <h2>Children</h2>
-      <p>Swapscale is a general-audience utility. It collects no information from anyone, including children.</p>
+      <p>Swapscale is a general-audience utility. It collects no personal information from anyone, including children. The anonymous usage statistics described above are not linked to a person.</p>
+
+      <UsageStatistics appName="Swapscale" />
 
       <h2>Contact</h2>
       {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}

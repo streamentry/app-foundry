@@ -37,11 +37,11 @@
     { "q": "Is HoistLog free?", "a": "Yes. HoistLog is free, with no account and no purchases." },
     {
       "q": "Does HoistLog work offline?",
-      "a": "Yes. It makes no network requests, so you can log visits in a machine room or hoistway with no internet or signal."
+      "a": "Yes. It works offline, so you can log visits in a machine room or hoistway with no internet or signal."
     },
     {
       "q": "Where are my records stored?",
-      "a": "On your device, in a local database. There is no cloud sync, analytics or tracking. CSV and backup files are created only when you ask."
+      "a": "On your device, in a local database. There is no cloud sync and no tracking. CSV and backup files are created only when you ask. Anonymous usage statistics are on until you turn them off in Settings."
     },
     {
       "q": "Where do the task names and intervals come from?",

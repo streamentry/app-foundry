@@ -67,7 +67,7 @@ export const collections: Collection[] = [
     criteria: [
       {
         label: 'Private by design',
-        text: 'Sensitive family records belong on your device. Prefer apps with no account, no analytics and no sync you did not ask for.',
+        text: 'Sensitive family records belong on your device. Prefer apps with no account, no ads and no sync you did not ask for.',
       },
       {
         label: 'Dates and evidence',

@@ -40,11 +40,11 @@
     },
     {
       "q": "Does ColdHold work offline?",
-      "a": "Yes. The app makes no network requests, so you can log temperatures in a walk-in or a truck with no internet or signal."
+      "a": "Yes. The app works offline, so you can log temperatures in a walk-in or a truck with no internet or signal."
     },
     {
       "q": "Where is my temperature log stored?",
-      "a": "On your device, in a local database. There is no cloud sync, analytics or tracking. Exports and backups are created only when you ask."
+      "a": "On your device, in a local database. There is no cloud sync and no tracking. Exports and backups are created only when you ask. Anonymous usage statistics are on until you turn them off in Settings."
     },
     {
       "q": "Does ColdHold certify food safety?",

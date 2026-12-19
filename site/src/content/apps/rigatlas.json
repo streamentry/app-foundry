@@ -44,7 +44,7 @@
     },
     {
       "q": "Where are my records stored?",
-      "a": "Your records stay on your device. RigAtlas has no account to sign in to."
+      "a": "Your records stay on your device. RigAtlas has no account to sign in to. Anonymous usage statistics are on until you turn them off in Settings."
     },
     {
       "q": "Can RigAtlas track generator hours?",

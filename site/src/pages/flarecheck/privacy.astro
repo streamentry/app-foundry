@@ -1,4 +1,5 @@
 ---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { supportEmail } from '../../data/site';
 
@@ -30,8 +31,7 @@ export const prerender = true;
         checklist used, each answer, severity and note; deficiencies with their correction date and
         note; and a few preferences: whether reminders are on, the last inspector name you used, and
         a flag that the starter checklist was added. All of it is kept in a local database on your
-        device. FlareCheck has no account, cloud sync, advertising, analytics or tracking, makes no
-        network requests, and Tini Apps does not receive your records.
+        device. FlareCheck has no account, cloud sync, advertising or tracking, and Tini Apps does not receive your records.
       </p>
 
       <h2>Purchases</h2>
@@ -56,6 +56,8 @@ export const prerender = true;
 
       <h2>Children</h2>
       <p>FlareCheck is not directed to children and does not knowingly collect information from them.</p>
+
+      <UsageStatistics appName="FlareCheck" />
 
       <h2>Contact</h2>
       {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}

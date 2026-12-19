@@ -39,11 +39,11 @@
     },
     {
       "q": "Does ChangeSlip work offline?",
-      "a": "Yes. ChangeSlip makes no network requests, so you can write change orders on a job site with no internet or signal."
+      "a": "Yes. ChangeSlip works offline, so you can write change orders on a job site with no internet or signal."
     },
     {
       "q": "Where is my data stored?",
-      "a": "Your projects and change orders stay on your device. There is no account. You can export CSV, make a backup file and restore it later."
+      "a": "Your projects and change orders stay on your device. There is no account. You can export CSV, make a backup file and restore it later. Anonymous usage statistics are on until you turn them off in Settings."
     },
     {
       "q": "Is an approval record a legal signature?",

@@ -1,4 +1,5 @@
 ---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { supportEmail } from '../../data/site';
 
@@ -27,7 +28,7 @@ export const prerender = true;
       <p>
         The expenses you enter (amount, category, date and note) and your settings (currency and monthly budget).
         These are kept in local storage on your device. Spendbook has no account, bank connection, cloud sync,
-        advertising, analytics or tracking, makes no network requests, and Tini Apps does not receive any of your data.
+        advertising or tracking, and Tini Apps does not receive the data you enter.
       </p>
 
       <h2>Export</h2>
@@ -49,7 +50,9 @@ export const prerender = true;
       <p>Spendbook asks for no permissions. It does not use location, contacts, camera, photos, microphone or notifications.</p>
 
       <h2>Children</h2>
-      <p>Spendbook is a general-audience tool. It collects no information from anyone, including children.</p>
+      <p>Spendbook is a general-audience tool. It collects no personal information from anyone, including children. The anonymous usage statistics described above are not linked to a person.</p>
+
+      <UsageStatistics appName="Spendbook" />
 
       <h2>Contact</h2>
       {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}

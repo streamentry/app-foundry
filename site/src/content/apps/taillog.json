@@ -44,7 +44,7 @@
     },
     {
       "q": "Where are my records stored?",
-      "a": "Your records stay on your device. TailLog has no account. You can export your log or items as CSV, and back up or restore your records."
+      "a": "Your records stay on your device. TailLog has no account. You can export your log or items as CSV, and back up or restore your records. Anonymous usage statistics are on until you turn them off in Settings."
     },
     {
       "q": "Does TailLog replace my aircraft logbook?",

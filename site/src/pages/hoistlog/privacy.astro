@@ -1,4 +1,5 @@
 ---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { supportEmail } from '../../data/site';
 
@@ -29,8 +30,7 @@ export const prerender = true;
         floors served; task names, intervals and last-done dates; task templates; visits with their dates,
         call-back flags, work notes and the tasks completed; findings with their descriptions, priorities,
         red-tag notes, dates and resolutions; and your reminder preference. These are kept in a local database on
-        your device. HoistLog has no account, cloud sync, advertising, analytics or tracking, makes no network
-        requests, and Tini Apps does not receive your records. Access notes are plain text, so please do not
+        your device. HoistLog has no account, cloud sync, advertising or tracking, and Tini Apps does not receive your records. Access notes are plain text, so please do not
         store door or lockbox codes in them.
       </p>
 
@@ -54,6 +54,8 @@ export const prerender = true;
 
       <h2>Children</h2>
       <p>HoistLog is not directed to children and does not knowingly collect information from them.</p>
+
+      <UsageStatistics appName="HoistLog" />
 
       <h2>Contact</h2>
       {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}

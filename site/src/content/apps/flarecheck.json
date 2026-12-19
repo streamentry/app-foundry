@@ -40,11 +40,11 @@
     },
     {
       "q": "Does FlareCheck work offline?",
-      "a": "Yes. It makes no network requests, so you can walk a building, answer items and make the PDF with no internet or signal."
+      "a": "Yes. It works offline, so you can walk a building, answer items and make the PDF with no internet or signal."
     },
     {
       "q": "Where are my inspection records stored?",
-      "a": "On your device, in a local database. There is no cloud sync, analytics or tracking. Reports, CSV files and backups are created only when you ask."
+      "a": "On your device, in a local database. There is no cloud sync and no tracking. Reports, CSV files and backups are created only when you ask. Anonymous usage statistics are on until you turn them off in Settings."
     },
     {
       "q": "Does the FlareCheck report say a building passes?",

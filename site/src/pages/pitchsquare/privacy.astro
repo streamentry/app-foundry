@@ -1,4 +1,5 @@
 ---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { supportEmail } from '../../data/site';
 
@@ -29,7 +30,7 @@ export const prerender = true;
         linear measures; roof planes with their names, lengths, widths and pitches; estimate lines; your price
         list; and your defaults, including a currency symbol, business name and contact details if you enter
         them. These are kept in a local database on your device. PitchSquare has no account, cloud sync,
-        advertising, analytics or tracking, makes no network requests, and Tini Apps does not receive your data.
+        advertising or tracking, and Tini Apps does not receive the data you enter.
       </p>
 
       <h2>Purchases</h2>
@@ -46,6 +47,8 @@ export const prerender = true;
 
       <h2>Children</h2>
       <p>PitchSquare is not directed to children and does not knowingly collect information from them.</p>
+
+      <UsageStatistics appName="PitchSquare" />
 
       <h2>Contact</h2>
       {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}

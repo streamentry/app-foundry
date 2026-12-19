@@ -43,7 +43,7 @@
     },
     {
       "q": "Where are my quotes stored?",
-      "a": "Your records stay on your device. You can share quotes as PDF, export CSV, and back up and restore your records."
+      "a": "Your records stay on your device. You can share quotes as PDF, export CSV, and back up and restore your records. Anonymous usage statistics are on until you turn them off in Settings."
     },
     {
       "q": "Does CabQuote include prices or tax rates?",

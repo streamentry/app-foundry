@@ -1,4 +1,5 @@
 ---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { supportEmail } from '../../data/site';
 
@@ -29,8 +30,7 @@ export const prerender = true;
         number, title, description, reason, line items, tax rate, time impact, status and dates; approval records
         (approver name, date, method and note), rejection and void notes; the numbers of deleted drafts so they are
         never reused; and the business name, contact details and default tax rate you choose to put on PDFs. These are
-        kept in a local database on your device. ChangeSlip has no account, cloud sync, advertising, analytics or
-        tracking, makes no network requests, and Tini Apps does not receive your records.
+        kept in a local database on your device. ChangeSlip has no account, cloud sync, advertising or tracking, and Tini Apps does not receive your records.
       </p>
 
       <h2>Purchases</h2>
@@ -50,6 +50,8 @@ export const prerender = true;
 
       <h2>Children</h2>
       <p>ChangeSlip is not directed to children and does not knowingly collect information from them.</p>
+
+      <UsageStatistics appName="ChangeSlip" />
 
       <h2>Contact</h2>
       {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
