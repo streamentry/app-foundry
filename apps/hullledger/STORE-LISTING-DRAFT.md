@@ -12,8 +12,8 @@
 - Bundle / package ID: `app.runlumi.tiniapps.hullledger` (availability not checked)
 - Category: Productivity (candidate; alternative Sports)
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content)
-- Privacy policy: <https://tiniapps.runlumi.app/hullledger/privacy/>
-- Support: <https://tiniapps.runlumi.app/hullledger/support/>
+- Privacy policy: <https://runlumi.app/apps/hullledger/privacy/>
+- Support: <https://runlumi.app/apps/hullledger/support/>
 - Keyword hypotheses (unverified volume): boat maintenance log, engine hours, marine service, flare expiry, boat log
 
 Note: "safety log" in the subtitle means a log of safety-equipment dates. The description keeps the
@@ -54,8 +54,9 @@ uses the first offer token returned). No free trial configured; add one delibera
 
 ## Data safety / privacy labels
 
-- Apple: Data Not Collected. No tracking.
-- Google Play: no data collected or shared; nothing is transmitted.
+- Apple: Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID). Data Used to Track You: none. Collection can be turned off in Settings.
+- Google Play Data safety: App activity (App interactions) and Device or other IDs. Collected, not shared, encrypted in transit, purpose Analytics. Can be turned off in Settings.
+- Sends anonymous usage statistics (app opens, session length, feature counts) to our own server. Not linked to you, not used for tracking. Turn it off in Settings.
 - Purchases are handled by Apple/Google; the app reads entitlement on-device only.
 
 ## Outstanding before submission (owner)

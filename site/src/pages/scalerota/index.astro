@@ -1,57 +1,44 @@
 ---
-import SiteLayout from '../../layouts/SiteLayout.astro';
+import ProductPage from '../../components/product/ProductPage.astro';
 
 export const prerender = true;
 ---
 
-<SiteLayout
-  title="ScaleRota — Reptile Tracker"
+<ProductPage
+  id="scalerota"
+  title="ScaleRota: Reptile Feeding, Shed and Weight Tracker"
   description="Log reptile feedings, sheds, weights and enclosure care per animal, offline, with one-tap quick logs."
-  path="/scalerota/"
 >
-  <article class="page-width document-page product-page">
-    <p class="eyebrow">Tini Apps product</p>
-    <h1>ScaleRota</h1>
-    <p class="page-intro">
-      A fast care log for reptile keepers. Every animal gets a roster tile with one-tap
-      Fed, Refused, Shed and Weigh buttons, so feedings, sheds, weights and enclosure care
-      are logged the moment they happen and kept on your phone.
-    </p>
+  <Fragment slot="lede">A fast care log for reptile keepers. Every animal gets a roster tile with one-tap Fed, Refused, Shed and Weigh buttons, so feedings, sheds, weights and enclosure care are logged the moment they happen and kept on your phone.</Fragment>
 
-    <div class="product-facts">
-      <section>
-        <h2>Log it in one tap</h2>
-        <p>Fed, Refused and Shed save straight from the roster, with an undo if you tapped the wrong animal.</p>
-      </section>
-      <section>
-        <h2>See the record</h2>
-        <p>Days since the last meal, your next feeding day, refusals in a row, shed gaps and weight change.</p>
-      </section>
-      <section>
-        <h2>Your own rota</h2>
-        <p>Feeding days come only from the interval you set for each animal.</p>
-      </section>
-    </div>
-
-    <section class="prose-block">
-      <h2>Free and Pro</h2>
-      <p>
-        Free covers one animal with unlimited logs. ScaleRota Pro adds more animals, local
-        feeding-day reminders, CSV export and backup and restore, as a monthly or annual
-        auto-renewing subscription through the App Store or Google Play.
-      </p>
-      <h2>What it does not do</h2>
-      <p>
-        ScaleRota is a record keeper. It does not give veterinary, health or husbandry advice,
-        does not interpret refusals, sheds or weight changes, does not suggest feeding
-        schedules, and does not sync between devices. If you're worried about your animal,
-        contact a reptile veterinarian.
-      </p>
+  <div class="product-facts">
+    <section>
+      <h2>Log it in one tap</h2>
+      <p>Fed, Refused and Shed save straight from the roster, with an undo if you tapped the wrong animal.</p>
     </section>
+    <section>
+      <h2>See the record</h2>
+      <p>Days since the last meal, your next feeding day, refusals in a row, shed gaps and weight change.</p>
+    </section>
+    <section>
+      <h2>Your own rota</h2>
+      <p>Feeding days come only from the interval you set for each animal.</p>
+    </section>
+  </div>
 
-    <div class="page-links">
-      <a class="button button-primary" href="/scalerota/privacy/">Privacy and data</a>
-      <a class="text-link" href="/scalerota/support/">Get help</a>
-    </div>
-  </article>
-</SiteLayout>
+  <section class="prose-block" slot="details">
+    <h2>Free and Pro</h2>
+    <p>
+      Free covers one animal with unlimited logs. ScaleRota Pro adds more animals, local
+      feeding-day reminders, CSV export and backup and restore, as a monthly or annual
+      auto-renewing subscription through the App Store.
+    </p>
+    <h2>What it does not do</h2>
+    <p>
+      ScaleRota is a record keeper. It does not give veterinary, health or husbandry advice,
+      does not interpret refusals, sheds or weight changes, does not suggest feeding
+      schedules, and does not sync between devices. If you're worried about your animal,
+      contact a reptile veterinarian.
+    </p>
+  </section>
+</ProductPage>

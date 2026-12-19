@@ -1,0 +1,59 @@
+{
+  "id": "unitminute",
+  "primaryQuery": "therapy unit timer",
+  "h1": "UnitMinute: therapy unit timer with 8-minute rule math",
+  "answer": "UnitMinute is a session timer for therapists in small or solo practices. It times each service you give, then shows the unit arithmetic step by step, including the Medicare 8-minute rule. It stores only a short client code. No account; records stay on your device.",
+  "facts": {
+    "price": "Free. No ads or in-app purchases",
+    "highlight": "Every step of the unit math shown as arithmetic",
+    "export": "PDF day sheet, CSV export, backup and restore"
+  },
+  "bestFor": [
+    "Physical, occupational and speech therapists in solo or small practices",
+    "Therapists who time several services within one session",
+    "Practices that want each step of the unit math visible",
+    "Therapists who track denied claims and their own appeal-by dates"
+  ],
+  "notFor": [
+    "Anyone who wants billing, coding, clinical or legal advice. It is arithmetic and records only.",
+    "Anyone who wants claims checked against a payer's rules. Your payer may differ.",
+    "Anyone who needs a built-in service code list. You type your own codes."
+  ],
+  "steps": [
+    {
+      "title": "Time each service",
+      "text": "Tap a service to start timing it, tap another to switch, or pause and finish. The start time is saved, so the timer survives a restart."
+    },
+    {
+      "title": "Check the units",
+      "text": "The 8-minute rule arithmetic appears as lines of math. When remainders tie, you choose. Confirm the minutes before logging."
+    },
+    {
+      "title": "Log and track",
+      "text": "A logged session is read-only; a correction is an amended copy with a reason. Track submitted claims, denial reasons and appeal-by dates you set."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is UnitMinute free?",
+      "a": "UnitMinute is planned as a free app, with no ads, no in-app purchases and no account."
+    },
+    {
+      "q": "Does UnitMinute work offline?",
+      "a": "Records stay on your device and the app needs no account, so timing a session does not depend on an internet connection. The start time is saved, so the timer survives a restart."
+    },
+    {
+      "q": "Which rule does the unit math use?",
+      "a": "The Medicare 8-minute rule arithmetic as published in the CMS Medicare Claims Processing Manual, Pub. 100-04, Ch. 5, section 20.2. It is a calculator, not billing advice, and your payer may differ."
+    },
+    {
+      "q": "What client information does UnitMinute store?",
+      "a": "Only a short client code, such as JD-04. It never stores a name, date of birth or diagnosis. Your entries stay on your device unless you share a PDF or CSV."
+    },
+    {
+      "q": "Is UnitMinute on the App Store yet?",
+      "a": "UnitMinute is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
+    }
+  ],
+  "related": ["certoak", "sololedger", "careledger"]
+}

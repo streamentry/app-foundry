@@ -1,0 +1,24 @@
+{
+  "status": "draft-unverified-do-not-publish",
+  "locale": "en-US",
+  "title": "Tally Counter: Clicktick",
+  "subtitle": "Multi counters & quick tally",
+  "primaryQuery": "tally counter",
+  "keywordHypotheses": [
+    "tally counter",
+    "counter",
+    "click counter"
+  ],
+  "googlePlayShortDescription": "Count several things at once with one tap each",
+  "seoTitle": "Tally Counter: Clicktick | Multi counters & quick tally",
+  "seoSlug": "tally-counter",
+  "seoDescription": "Count several things at once with one tap each",
+  "descriptionDraft": "Count several things at once with one tap each. Works offline. Private, local records. No account required. Research prototype.",
+  "priceHypothesis": {
+    "monthlyUSD": 0,
+    "annualUSD": 0,
+    "implemented": false,
+    "note": "Launches free (AGENTS.md monetization)."
+  },
+  "releaseGate": "Live keyword popularity check, naming and trademark audit; bespoke native UI, original screenshots, accurate claims, privacy labels, device QA and human approval."
+}

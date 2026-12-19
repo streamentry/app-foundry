@@ -19,6 +19,7 @@ Record only what was actually run. Screenshots go in `qa/`.
 - [ ] Second animal on free plan opens the Pro screen; existing animal stays editable and loggable.
 - [ ] Pro screen without store products shows a notice, never a broken button.
 - [ ] Sandbox purchase (monthly and annual), restore on reinstall, cancel → lapse returns to free without data loss.
+- [ ] Settings shows "Share anonymous usage statistics" (only in a build with telemetry configured). It is on at first launch; turning it off survives a restart; the app works the same either way.
 - [ ] Reminders: permission asked only on toggle; one notification at 09:00 on each feeding day.
 - [ ] CSV export opens share sheet; formulas in names/notes are neutralised in a spreadsheet.
 - [ ] Backup → delete all → restore round-trips; a malformed file is rejected with no change.
@@ -26,6 +27,11 @@ Record only what was actually run. Screenshots go in `qa/`.
 - [ ] VoiceOver / TalkBack: tile reads name, status in words, meal and feeding lines; quick actions say "Log fed today for …".
 - [ ] Reduce Motion on: snackbar appears without sliding. Largest Dynamic Type: tiles and quick bar do not clip.
 - [ ] iPad and landscape: content column stays ≤720pt wide.
+- [ ] Animal page: weight chart appears from the second weigh-in, newest bar in accent, min/max labels; VoiceOver reads one summary.
+- [ ] Care-log filter chips appear with two or more kinds; each narrows the list and the count; deleting the last entry of a kind returns to All.
+- [ ] Dates read "4 Dec · 10 days ago" on tiles and the animal page; CSV still has ISO dates.
+- [ ] VoiceOver/TalkBack actions on a tile log Fed/Refused/Shed and open Weigh.
+- [ ] Restore and Delete all create a recovery copy; Settings → Recovery copy → Undo puts records back; Discard removes it; both ask first.
 
 ## Results
 

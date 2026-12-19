@@ -8,7 +8,7 @@ with its own design, data model and subscription. The research prototype stays i
 ## Product decisions
 
 - Identity: Tini Apps, bundle/package `app.runlumi.tiniapps.scalerota`.
-- Billing: on-device StoreKit / Play Billing via `expo-iap` through `@foundry/pro-access`. No server, no RevenueCat.
+- Billing: on-device StoreKit / Play Billing via `expo-iap` through `@foundry/pro-access`. No billing server, no RevenueCat.
 - Free: one animal, unlimited logs. Pro ($1.99/month, $19.99/year hypothesis): more animals, local
   feeding-day reminders, CSV export, JSON backup/restore. Records stay readable and editable if Pro lapses.
 
@@ -45,6 +45,13 @@ a `save` check. Empty states centre a large deep-green disc, one line and the ac
 - Shed gaps = days between consecutive distinct shed dates, newest first, up to three.
 - Weight trend = latest vs previous weight, delta in grams and % change to one decimal; no % from a zero base.
 - Weight is integer grams (strict parsing). Length is entered in cm with ≤1 decimal and stored as integer mm.
+- Weight chart (`src/domain/history.ts`): the last 12 weigh-ins oldest→newest, shown from two weigh-ins; neutral
+  colours, min/max only, no targets or interpretation. Care-log filter counts every kind and keeps newest-first order.
+- Display dates (`src/domain/dates.ts`) are short and relative ("4 Dec · 10 days ago"); storage, CSV, backups and
+  date fields stay ISO.
+- Recovery copy: before a confirmed restore or "Delete all" the current records are written to one local file
+  (`scalerota-recovery.json`, app documents); if that fails the destructive step does not run. Settings offers Undo
+  (validated with the backup parser, then a confirmed replace) and Discard. Free and Pro alike.
 - CSV guards against spreadsheet formula injection. Backups are validated as a whole (types, bounds, ids,
   duplicates, animal links, format, version) before a confirmed, transactional replace.
 
@@ -52,7 +59,8 @@ a `save` check. Empty states centre a large deep-green disc, one line and the ac
 
 Record keeper only. No veterinary, health or husbandry advice; refusals, sheds and weight changes are
 described, never interpreted; no suggested feeding schedules. The app shows a neutral line pointing to a
-reptile veterinarian. No account, no telemetry, data stays on device.
+reptile veterinarian. No account. Records stay on the device. Anonymous usage statistics
+(app opens, session length, feature counts) go to our own server and can be turned off in Settings (`docs/TELEMETRY.md`).
 
 ## Run
 

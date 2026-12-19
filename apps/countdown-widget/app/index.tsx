@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Alert, Pressable, Text, View } from 'react-native';
 import { BrandHeading, DateField, ErrorLine, Field, Screen, Tap, dayKey, niceDay, uniqueId, useLocalRecords, useProductTheme } from '@foundry/mobile-kit';
 import { daysUntil, makeMoment, timeline, type Moment } from '../src/domain';
+import { YourData } from '../src/YourData';
 
 export default function CountdownScreen() {
   const { theme, p } = useProductTheme('countdown-widget');
@@ -80,6 +81,7 @@ export default function CountdownScreen() {
         </View>
       ))}
     </View>
+    <YourData p={p} />
     <Text style={{ color: p.muted, lineHeight: 20, fontSize: 12 }}>
       Private on this device. Home-screen widget integration requires a separate native development build and is not enabled in this MVP.
     </Text>

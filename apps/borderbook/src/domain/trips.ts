@@ -48,6 +48,18 @@ export function tripLength(trip: Pick<Trip, 'entry' | 'exit'>, today: DateKey): 
 export const lastDay = (trip: Pick<Trip, 'entry' | 'exit'>, today: DateKey): DateKey =>
   trip.exit ?? (toEpochDay(today) >= toEpochDay(trip.entry) ? today : fromEpochDay(toEpochDay(trip.entry)));
 
+/** A new copy of an open trip that ends on `date`. Only a trip the person is still on can be ended, and never before it began. */
+export function endTripOn(trip: Trip, date: DateKey): Trip {
+  if (trip.exit !== null || trip.planned) throw new Error('Only a trip you are still on can be ended.');
+  if (toEpochDay(date) < toEpochDay(trip.entry)) throw new Error('The exit date cannot be before the entry date.');
+  return { ...trip, exit: date };
+}
+
+/** The exit date the picker starts on when "Still there" is switched off: today, unless the trip has not begun yet. */
+export function defaultExit(entry: DateKey, today: DateKey): DateKey {
+  return toEpochDay(today) >= toEpochDay(entry) ? today : entry;
+}
+
 /** Newest first. */
 export function sortTrips(trips: readonly Trip[]): Trip[] {
   return [...trips].sort((a, b) => toEpochDay(b.entry) - toEpochDay(a.entry) || a.place.localeCompare(b.place) || a.id.localeCompare(b.id));

@@ -12,9 +12,11 @@
 - Bundle / package ID: `app.runlumi.tiniapps.scalerota` (availability not checked)
 - Category: Lifestyle (candidate; alternative Productivity)
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content)
-- Privacy policy: <https://tiniapps.runlumi.app/scalerota/privacy/>
-- Support: <https://tiniapps.runlumi.app/scalerota/support/>
+- Privacy policy: <https://runlumi.app/apps/scalerota/privacy/>
+- Support: <https://runlumi.app/apps/scalerota/support/>
 - Keyword hypotheses (unverified volume): reptile feeding tracker, snake feeding log, gecko, shed tracker, reptile weight
+- 1.0.1 App Store keywords (99 chars, title/subtitle words removed): snake, gecko, python, lizard, bearded dragon,
+  tortoise, turtle, chameleon, pet care, enclosure, vivarium, herp. Live text lives in `store.config.js`.
 
 ## Description draft
 
@@ -46,8 +48,11 @@ Play Console: create two subscription products with these IDs, each with one aut
 
 ## Data safety / privacy labels
 
-- Apple: Data Not Collected. No tracking.
-- Google Play: no data collected or shared; nothing is transmitted.
+- Apple: Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID). Data Used to Track You: none.
+- Google Play: App activity (App interactions) and Device or other IDs. Collected, not shared, encrypted in transit,
+  purpose Analytics. Can be turned off in Settings.
+- The app sends anonymous usage statistics (app opens, session length, feature counts) to our own server. Not linked to
+  you, not used for tracking. Turn it off in Settings. Records stay on the device.
 - Purchases are handled by Apple/Google; the app reads entitlement on-device only.
 
 ## Outstanding before submission (owner)

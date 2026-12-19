@@ -1,0 +1,76 @@
+---
+import { formatDate, formatSize, type CatalogApp, type StoreFacts } from '../../data/catalog';
+import type { AppContent } from '../../data/content';
+
+interface Props {
+  app: CatalogApp;
+  content: AppContent;
+  facts: StoreFacts | null;
+}
+
+const { app, content, facts } = Astro.props;
+const languages = facts?.languages ?? [];
+const rows: [string, string][] = [
+  ['Price', content.facts.price],
+  ['Works offline', 'Yes, with no internet connection'],
+  ['Account', 'None needed'],
+  ['Ads and tracking', 'None'],
+  ['Your data', 'Stored on your phone'],
+  ['Usage statistics', 'Anonymous, on by default, off in Settings'],
+  ...(content.facts.export ? ([['Export', content.facts.export]] as [string, string][]) : []),
+  ...(content.facts.reminders ? ([['Reminders', content.facts.reminders]] as [string, string][]) : []),
+  ['Platforms', facts ? `${facts.iPad ? 'iPhone and iPad' : 'iPhone'}, iOS ${facts.minimumOs} or later` : 'Coming to iPhone and iPad'],
+  ...(facts
+    ? ([
+        ['Languages', languages.length > 4 ? `${languages.length} languages, including ${languages.slice(0, 3).join(', ')}` : languages.join(', ')],
+        ['Size', formatSize(facts.sizeBytes)],
+        ['Version', `${facts.version}, updated ${formatDate(facts.updated)}`],
+        ['Developer', facts.seller],
+      ] as [string, string][])
+    : []),
+];
+---
+
+<div class="key-facts">
+  <h2 class="visually-hidden">{app.name} key facts</h2>
+  <dl>
+    {rows.map(([k, v]) => (
+      <div>
+        <dt>{k}</dt>
+        <dd>{v}</dd>
+      </div>
+    ))}
+  </dl>
+</div>
+
+<style>
+  .key-facts {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 0.4rem 1.25rem;
+    background: var(--surface);
+  }
+  dl {
+    margin: 0;
+  }
+  dl div {
+    display: grid;
+    grid-template-columns: minmax(7.5rem, 0.8fr) minmax(0, 1.4fr);
+    gap: 0.75rem;
+    padding-block: 0.6rem;
+    border-bottom: 1px solid #e6ebf1;
+    font-size: 0.92rem;
+  }
+  dl div:last-child {
+    border-bottom: 0;
+  }
+  dt {
+    color: var(--muted);
+    font-weight: 600;
+  }
+  dd {
+    margin: 0;
+    color: var(--ink);
+    font-weight: 600;
+  }
+</style>

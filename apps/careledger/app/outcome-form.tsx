@@ -1,7 +1,8 @@
 import { useState } from 'react';
+import { AccessibilityInfo } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { advanceBill } from '../src/data/repository';
-import { OUTCOME_LABELS, OUTCOMES, type Outcome } from '../src/domain/index.ts';
+import { moveMessage, OUTCOME_LABELS, OUTCOMES, type Outcome } from '../src/domain/index.ts';
 import { useApp } from '../src/state/AppState';
 import { Banner, Body, Button, Screen } from '../src/ui/components';
 import { Chip } from '../src/ui/fields';
@@ -21,6 +22,7 @@ export default function OutcomeForm() {
   const submit = () => void save(async () => {
     if (!outcome) throw new RangeError('Choose the outcome');
     await advanceBill(bill.id, 'decided', { outcome }, today);
+    AccessibilityInfo.announceForAccessibility(moveMessage('decided', outcome));
   });
 
   return (

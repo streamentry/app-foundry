@@ -13,7 +13,7 @@ npm run idea:start -- hull-ledger
 
 ## Current scope
 
-Record vessel service and equipment expiry dates. Shared offline Idea Lab renderer: typed inputs, local CRUD, timeline workflow, CSV and confirmation-gated JSON export/restore. Private, local records. No account, billing, backend, telemetry or scheduled notifications.
+Record vessel service and equipment expiry dates. Shared offline Idea Lab renderer: typed inputs, local CRUD, timeline workflow, CSV and confirmation-gated JSON export/restore. Private, local records. No account, billing or scheduled notifications. Anonymous usage statistics (app opens, session length, feature counts) go to our own server, are not linked to you and are on until you turn them off in "Your data".
 
 Fields: Vessel or equipment task; Next due date; Category; Vessel / engine model; Engine hours; Last checked; Manual or inspection reference.
 

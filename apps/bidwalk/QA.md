@@ -5,9 +5,9 @@ largest text, with Reduce Motion on and off.
 
 ## Automated (run before every build)
 
-- `npm test -w @foundry/bidwalk`: money parsing and rounding, every figure and formula, allowance states, the full status
-  machine including rejected transitions, never-reused numbers, room reordering, CSV escaping, backup round-trip and
-  rejection, PDF escaping, palette contrast.
+- `npm test -w @foundry/bidwalk`: money parsing and rounding, every figure and formula, allowance states, home bid
+  search/status/over-allowance filters, the full status machine including rejected transitions, never-reused numbers,
+  room reordering, CSV escaping, backup round-trip and rejection, PDF escaping, palette contrast.
 - `npm run typecheck -w @foundry/bidwalk`, `npx eslint apps/bidwalk`, `node scripts/check-pro-vertical-apps.mjs bidwalk`.
 
 ## Hand-computed sample (USD, markup 10, contingency 5, tax on at 8.25)
@@ -19,7 +19,10 @@ Subtotal 8,008.85; markup 800.89; contingency 440.49; tax 763.14; **total 10,013
 ## Device script
 
 ### First run, empty and recovery states
+
 - [ ] Clean install: home shows a "Business name" card, then "No bids yet" with a house symbol and one New bid button.
+- [ ] Home search/filter: search BW-002, client, title, address and a room name; filter each status and Over allowance; live "Showing X of Y bids" count updates; Clear resets; no matches shows "No matching bids" with Clear filters; active key state and deleted-draft row hiding while filtering work.
+- [ ] Home search/filter with VoiceOver/TalkBack: key, field, chips, selected state, live count and Clear are announced; targets are at least 44pt/48dp.
 - [ ] Save a business name: the card goes away. Adding a bid without a name also dismisses it.
 - [ ] Open a bid with no rooms: a door symbol, "No rooms yet", and one Add room button.
 - [ ] Open a room with no lines: "No lines yet" and Add line.
@@ -27,6 +30,7 @@ Subtotal 8,008.85; markup 800.89; contingency 440.49; tax 763.14; **total 10,013
       confirmation and the app starts empty.
 
 ### Bids, rooms and lines
+
 - [ ] New bid: title required; currency must be three letters; markup and contingency start empty (or at your Settings
       defaults); tax is off until switched on. Rates such as "-1", "abc", "100.5" are rejected with a message.
 - [ ] Add Kitchen from the starter chips, then rename it. Add Bath. Reorder with the move buttons: the card slides in
@@ -39,6 +43,7 @@ Subtotal 8,008.85; markup 800.89; contingency 440.49; tax 763.14; **total 10,013
 - [ ] Currency cannot be changed once the bid has a line.
 
 ### Allowances and selections
+
 - [ ] Mark Cabinets as an allowance (blank amount uses the line total). The room card and bid header show a gauge in words.
 - [ ] Record a choice of 4,240.00: the gauge fills over about 200 ms (instantly with Reduce Motion) and reads "Over by"
       240.00 on the line, room and bid. The bid total is unchanged and "Selections over allowance" shows beside it.
@@ -46,6 +51,7 @@ Subtotal 8,008.85; markup 800.89; contingency 440.49; tax 763.14; **total 10,013
 - [ ] Clear the choice (confirmation) and switch the allowance off: the choice is dropped.
 
 ### Status machine
+
 - [ ] Draft offers: Add room, Present bid, Void bid, Delete draft, Share. Presenting asks first and needs one priced line.
 - [ ] Presented offers: Record acceptance, Mark declined, Void bid; rooms and lines can still be edited.
 - [ ] Record acceptance: name required, date picker, method, optional note; the label "Acceptance record — not an
@@ -56,6 +62,7 @@ Subtotal 8,008.85; markup 800.89; contingency 440.49; tax 763.14; **total 10,013
       the deleted one.
 
 ### PDF, export, backup, restore, delete
+
 - [ ] Share PDF > Bid: business name and contact appear if set; rooms, lines, allowances, totals and the acceptance record.
 - [ ] Share PDF > Selections: overage in words; "not included in the bid total".
 - [ ] Titles or notes containing `<b>`, `&` and quotes appear literally in both PDFs.
@@ -65,8 +72,11 @@ Subtotal 8,008.85; markup 800.89; contingency 440.49; tax 763.14; **total 10,013
 - [ ] Restore asks for confirmation naming counts. Delete all asks twice. Delete room, delete line and clear choice ask once.
 
 ### Accessibility and layout
+
 - [ ] VoiceOver and TalkBack: every control has a role and name; gauges and the ring read their value in words; status
       is spoken as words.
 - [ ] Largest text: gauge labels wrap below the bar; no clipped totals; footers stay above the keyboard.
 - [ ] RTL: room spine and gauge fill start at the leading edge.
 - [ ] Targets are at least 44pt (iOS) and 48dp (Android).
+
+| 2026-12-16 | Release simulator build (`xcodebuild`, JS entry-4198a2f8…) | iPhone 17 Pro simulator, iOS 26.5 | Build succeeded; seeded 4 bids (draft, presented with over-allowance selection, accepted within allowance, declined) plus deleted draft BW-005. Captured home light/dark and filtered-search light/dark with query "oak" + Over allowance showing "Showing 1 of 4 bids" to `/Volumes/SANDISK-Data/app-foundry-builds/bidwalk/qa/`. Filtered state used a temporary initial-state change for headless capture; source restored and final build rebuilt. No physical device, Android emulator, VoiceOver/TalkBack, large-text or 100-bid performance run yet. |

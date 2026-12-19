@@ -22,7 +22,7 @@ months of store analytics.
   statement (billed, plan allowed, plan paid, your share), a payment record, the appeal outcome, the appeal-by date, the
   checklist and a dated history of notes.
 - Care expenses (date, category, amount, first name of who paid, note) and tasks (title, due date, repeat).
-- Currency code. Nothing is sent anywhere. Backups and exports are plain files the user creates and shares.
+- Currency code. The records are not uploaded. Anonymous usage statistics (Settings switch, on by default) are the only data sent. Backups and exports are plain files the user creates and shares.
 
 ## What is in it
 
@@ -46,6 +46,16 @@ Integer cents everywhere, strict money parsing, comma-decimal input accepted (di
 and PDF keep "."). Mismatch = amount the bill asks for minus your share. Days left = deadline minus today in whole local
 days; 7 or fewer is shown as Soon. Month total = sum of that calendar month's amounts. There are no document numbers, so
 there is no number counter to keep; record ids are random and never reused.
+
+## Recent UX improvement (2026-12-16)
+
+- Home now has a **bill search** over every station: provider, recipient first name, service/received/due/appeal
+  date, billed/asked/share amount text or state word. Results sort by Next up, show "Search results: N", and a
+  no-match state offers Clear search; clearing returns to the selected station. Pure `searchBills` in
+  `src/domain/home.ts` is covered by tests.
+- Market comparison (from `DESIGN.md`): a shoebox or spreadsheet has no index, while patient-billing portals search
+  across their own statements. CareLedger stays offline and private but lets a caregiver find a bill across all four
+  stations without remembering where it sits in the 1,200-bill dataset.
 
 ## Structure
 
@@ -77,3 +87,10 @@ node scripts/check-pro-vertical-apps.mjs careledger
 Engineering candidate, not a release candidate. `docs/RELEASE.md` still requires signed builds, physical-device QA,
 measured performance budgets, independent review, store records and explicit human authorization. A human must also
 review every health-related claim and privacy statement before any submission.
+
+## Store screenshots
+
+Build a Release simulator app with `EXPO_PUBLIC_DEMO_SEED=1`, load `store/demo-seed.sql` (fictional names) into the
+app's `Documents/SQLite/careledger.db`, then launch with `-AppleLocale en_US -CareLedgerDemoStation 0..3` and optionally
+`-CareLedgerDemoRoute bill/<id>|expenses|tasks`. Store builds (`scripts/store/local-build.sh`) unset the flag, so these
+hooks do nothing there.

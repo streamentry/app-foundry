@@ -1,7 +1,10 @@
-import { useMemo, useState } from 'react';
-import { router, useLocalSearchParams } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
-import { dateKey, groupResultsByArea, visitCounts, visitStatus, type Addendum, type ResultGroup, type TaskResult } from '../../src/domain/index.ts';
+import { useCallback, useMemo, useState } from 'react';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { AccessibilityInfo, StyleSheet, Text, View } from 'react-native';
+import { bulkAnnouncement, finishAnnouncement, resultAnnouncement } from '../../src/domain/announce.ts';
+import {
+  dateKey, groupResultsByArea, visitCounts, visitStatus, type Addendum, type ResultGroup, type ResultState, type TaskResult, type Visit,
+} from '../../src/domain/index.ts';
 import { useRecords } from '../../src/state/AppState';
 import { confirmDestructive, errorText } from '../../src/ui/confirm';
 import { Button } from '../../src/ui/controls';
@@ -48,6 +51,9 @@ export default function VisitScreen() {
   const { visits, sites, actions } = useRecords();
   const visit = visits.find((v) => v.id === id);
   const [error, setError] = useState<string | null>(null);
+  /** The last bulk mark in this screen, offered for undo until any single task changes. */
+  const [lastMarked, setLastMarked] = useState<{ area: string; ids: string[] } | null>(null);
+  useFocusEffect(useCallback(() => () => setLastMarked(null), []));
   const groups = useMemo(() => (visit ? groupResultsByArea(visit) : []), [visit]);
   const items = useMemo(() => buildItems(groups, visit?.addenda ?? []), [groups, visit?.addenda]);
 
@@ -61,12 +67,46 @@ export default function VisitScreen() {
   const status = visitStatus(visit, Date.now());
   const editable = status === 'inProgress';
 
+  /** Spoken count of tasks no longer pending, taken from the visit as saved. */
+  const announceResult = (taskName: string, state: ResultState, next: Visit) => {
+    const c = visitCounts(next);
+    AccessibilityInfo.announceForAccessibility(resultAnnouncement(taskName, state, c.total - c.pending, c.total));
+  };
+
   const select = (r: TaskResult, s: 'done' | 'skipped' | 'issue') => {
     if (s === 'done') {
-      actions.setResult(visit.id, r.taskId, r.state === 'done' ? 'pending' : 'done').catch((e: unknown) => setError(errorText(e, 'That could not be saved.')));
+      const nextState: ResultState = r.state === 'done' ? 'pending' : 'done';
+      actions.setResult(visit.id, r.taskId, nextState)
+        .then((next) => {
+          setLastMarked(null);
+          announceResult(r.taskName, nextState, next);
+        })
+        .catch((e: unknown) => setError(errorText(e, 'That could not be saved.')));
       return;
     }
     router.push({ pathname: '/task-result', params: { visitId: visit.id, taskId: r.taskId, state: s } });
+  };
+
+  const markRest = async (group: ResultGroup) => {
+    try {
+      const ids = await actions.markAreaDone(visit.id, group.results.map((r) => r.taskId));
+      if (ids.length === 0) return;
+      hapticSuccess();
+      setLastMarked({ area: group.areaName, ids });
+      AccessibilityInfo.announceForAccessibility(bulkAnnouncement(group.areaName, ids.length));
+    } catch (e: unknown) {
+      setError(errorText(e, 'Those tasks could not be marked.'));
+    }
+  };
+
+  const undoMarked = async () => {
+    if (!lastMarked) return;
+    try {
+      await actions.undoMarked(visit.id, lastMarked.ids);
+      setLastMarked(null);
+    } catch (e: unknown) {
+      setError(errorText(e, 'Those tasks could not be restored.'));
+    }
   };
 
   const finish = async () => {
@@ -74,8 +114,9 @@ export default function VisitScreen() {
     const note = c.pending > 0 ? `${c.pending} ${c.pending === 1 ? 'task is' : 'tasks are'} not marked and will be recorded as not marked. ` : '';
     if (!(await confirmDestructive('Finish this visit?', `${note}Once finished it cannot be edited. You can add an addendum later.`, 'Finish visit'))) return;
     try {
-      await actions.finishVisit(visit.id);
+      const finished = await actions.finishVisit(visit.id);
       hapticSuccess();
+      AccessibilityInfo.announceForAccessibility(finishAnnouncement(finished.durationMinutes ?? 0));
       router.dismissTo('/');
     } catch (e: unknown) {
       setError(errorText(e, 'The visit could not be finished.'));
@@ -91,6 +132,13 @@ export default function VisitScreen() {
     <View>
       <VisitHeader visit={visit} site={site} />
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
+      {lastMarked ? (
+        <Banner
+          text={`${lastMarked.ids.length} ${lastMarked.ids.length === 1 ? 'task' : 'tasks'} in ${lastMarked.area} marked done.`}
+          action={{ label: 'Undo', icon: 'undo', accessibilityLabel: `Undo marking ${lastMarked.area} done`, onPress: () => void undoMarked() }}
+          onDismiss={() => setLastMarked(null)}
+        />
+      ) : null}
       {status === 'unfinished' ? <Banner text="This visit was not finished within 24 hours. Close it with the right end time." /> : null}
     </View>
   );
@@ -108,7 +156,18 @@ export default function VisitScreen() {
       header={header}
       footer={footer}
       renderItem={(item) => {
-        if (item.kind === 'area') return <AreaHeader name={item.group.areaName} done={item.group.done} total={item.group.results.length} />;
+        if (item.kind === 'area') {
+          const group = item.group;
+          return (
+            <AreaHeader
+              name={group.areaName}
+              done={group.done}
+              total={group.results.length}
+              pending={group.results.filter((r) => r.state === 'pending').length}
+              onMarkRest={editable ? () => void markRest(group) : undefined}
+            />
+          );
+        }
         if (item.kind === 'task') return <TaskRow result={item.result} editable={editable} onSelect={(s) => select(item.result, s)} />;
         if (item.kind === 'addendum') return <AddendumRow entry={item.entry} />;
         if (item.kind === 'void') return <View style={styles.void}>{voidButton}</View>;

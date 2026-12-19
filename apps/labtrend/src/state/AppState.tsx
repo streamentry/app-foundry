@@ -1,8 +1,11 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AppState as RNAppState } from 'react-native';
 import { getPreference, loadAll, setPreference, type Records } from '../data/repository';
+import { t } from '../i18n';
+import { demoOn } from '../demo';
+import { demoRecords, DEMO_PERSON_ID } from '../demoData.ts';
 import {
-  DEFAULT_SETTINGS, dateKey, deviceDecimalSeparator, medicationEvents,
+  DEFAULT_SETTINGS, dateKey, errorText, deviceDecimalSeparator, medicationEvents,
   type DecimalSep, type MedEvent, type Medication, type Person, type Result, type Span, type Test,
 } from '../domain/index.ts';
 
@@ -39,6 +42,17 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const first = useRef(true);
 
   const refresh = useCallback(async () => {
+    if (demoOn()) {
+      const demo = demoRecords(dateKey(new Date()));
+      setRecords(demo);
+      setActiveId(DEMO_PERSON_ID);
+      if (first.current) setSpanState(demo.settings.span);
+      first.current = false;
+      setError(null);
+      setLoading(false);
+      setToday(dateKey(new Date()));
+      return;
+    }
     try {
       const [all, stored] = await Promise.all([loadAll(), getPreference(ACTIVE_KEY)]);
       setRecords(all);
@@ -47,7 +61,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       first.current = false;
       setError(null);
     } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : 'Your records could not be opened.');
+      setError(errorText(e, t, t.recordsCouldNotOpen));
     } finally {
       setLoading(false);
       setToday(dateKey(new Date()));

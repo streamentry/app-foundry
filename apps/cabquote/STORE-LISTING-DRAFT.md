@@ -12,8 +12,8 @@
 - Category: Business (candidate; alternative Productivity)
 - Price: Free. No in-app purchases, no advertising.
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content)
-- Privacy policy: <https://tiniapps.runlumi.app/cabquote/privacy/>
-- Support: <https://tiniapps.runlumi.app/cabquote/support/>
+- Privacy policy: <https://runlumi.app/apps/cabquote/privacy/>
+- Support: <https://runlumi.app/apps/cabquote/support/>
 - Keyword hypotheses (unverified volume): quote, estimate, invoice, plumber, electrician, hvac, handyman, contractor
 - Google Play short description: Quote from your price book, record a deposit, make one numbered invoice.
 
@@ -46,12 +46,16 @@ TODO (human).
 
 Free offline app; no account or demo login needed. To try it: set a business name, create a quote for a new customer,
 add lines from the price book (Home, list icon), tap Send quote and Share PDF, then Record acceptance and Make invoice.
-Record deposit and Record payment change the balance. No network requests, no notifications, no purchases.
+Record deposit and Record payment change the balance. No notifications, no purchases. Anonymous usage statistics are on by default and Settings turns them off.
 
 ## Privacy label draft (to verify with a human)
 
-Data not collected. No tracking. Customer names and contact details, quotes, invoices and payment records are stored
-only on the device. The share sheet and the text message are user-initiated.
+Data Not Linked to You: Usage Data (Product Interaction) and Identifiers (Device ID), purpose Analytics. Data Used to
+Track You: none. Customer names and contact details, quotes, invoices and payment records are stored only on the
+device. The app sends anonymous usage statistics (app opens, session length, feature counts) to our own server, not
+linked to the user and not used for tracking; Settings turns it off. The share sheet and the text message are
+user-initiated. Google Play Data safety: App activity (App interactions) and Device or other IDs, collected, not
+shared, encrypted in transit, purpose Analytics.
 
 ## Screenshots
 

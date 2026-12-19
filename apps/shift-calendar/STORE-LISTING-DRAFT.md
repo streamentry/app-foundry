@@ -9,8 +9,8 @@
 - Approved bundle/package ID: `app.runlumi.tiniapps.shiftcalendar` (availability not checked)
 - Approved icon: [`assets/icon.png`](assets/icon.png); Android uses a derived adaptive foreground.
 - Support: `app@cjs.vn`
-- Privacy: <https://tiniapps.runlumi.app/privacy/>
-- Support page: <https://tiniapps.runlumi.app/support/>
+- Privacy: <https://runlumi.app/apps/privacy/>
+- Support page: <https://runlumi.app/apps/support/>
 - Category: Productivity (candidate)
 
 The stores already contain several products called “Shift Calendar,” including
@@ -26,8 +26,8 @@ are available in the developer accounts.
 - Subtitle: Rotating schedules, made clear (30 characters)
 - Promotional text: Leave blank for first release.
 - Category: Productivity (candidate)
-- Privacy policy URL: <https://tiniapps.runlumi.app/privacy/>
-- Support URL: <https://tiniapps.runlumi.app/support/>
+- Privacy policy URL: <https://runlumi.app/apps/privacy/>
+- Support URL: <https://runlumi.app/apps/support/>
 - Screenshots: capture from the approved production build after iOS device QA.
 - Age rating: answer the current App Store Connect questionnaire.
 
@@ -46,14 +46,17 @@ are available in the developer accounts.
   - Export your roster as CSV when you choose.
 
   Your schedule stays on your device. The app has no account, cloud sync,
-  advertising, or analytics. It is not a time clock, payroll calculator,
-  employer roster, or cloud backup.
+  or advertising. It sends anonymous usage statistics (app opens, session
+  length, feature counts) to our own server, not linked to you and not used
+  for tracking; turn it off in Settings. It is not a time clock, payroll
+  calculator, employer roster, or cloud backup.
 
-- Privacy policy: <https://tiniapps.runlumi.app/privacy/>
+- Privacy policy: <https://runlumi.app/apps/privacy/>
 - Support email: `app@cjs.vn`
-- Support website: <https://tiniapps.runlumi.app/support/>
+- Support website: <https://runlumi.app/apps/support/>
 - Screenshots: capture from the approved production build after Android device QA.
-- Data safety and content rating: complete in Play Console from the final binary and SDK inventory.
+- Data safety and content rating: complete in Play Console from the final binary and SDK inventory. Data safety: App activity: App interactions; Device or other IDs. Collected, not shared, encrypted in transit, purpose Analytics. Can be turned off in Settings.
+- App Store privacy label: Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID). Data Used to Track You: none.
 
 ## Release gates still open
 

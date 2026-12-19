@@ -12,8 +12,8 @@
 - Category: Productivity (candidate; alternative Business). Not Medical: the app keeps timings and records only.
 - Price: Free. No in-app purchases, no advertising.
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content)
-- Privacy policy: <https://tiniapps.runlumi.app/unitminute/privacy/>
-- Support: <https://tiniapps.runlumi.app/unitminute/support/>
+- Privacy policy: <https://runlumi.app/apps/unitminute/privacy/>
+- Support: <https://runlumi.app/apps/unitminute/support/>
 - Keyword hypotheses (unverified volume): therapy, timer, units, 8 minute rule, physical therapy, occupational, speech, denial, appeal, session
 - Google Play short description: Time each service and see the 8-minute rule arithmetic worked out step by step.
 
@@ -45,12 +45,16 @@ names. Competitor screenshots: TODO (human).
 Free offline app; no account or demo login needed. To try it: first run asks for one or two service codes (any text,
 for example "A1" timed and "B2" untimed). Type a client code, tap a service pill, wait a minute, tap Finish. The session
 shows minutes, units and the working. Claims (document icon on Today) adds a claim and moves it through denied and
-appealed. No network requests, no notifications, no purchases. The 8-minute rule text names its public source.
+appealed. Works offline, no notifications, no purchases. The 8-minute rule text names its public source.
 
 ## Privacy label draft (to verify with a human)
 
-Data not collected. No tracking. Client codes, service codes, session timings and claim records (payer label, amount,
-dates, free-text reasons) are stored only on the device. The share sheet is user-initiated. A human must review these
+App Store: Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID). Data Used to Track You: none.
+Google Play Data safety: App activity (App interactions) and Device or other IDs. Collected, not shared, encrypted in
+transit, purpose Analytics. Can be turned off in Settings.
+The app sends anonymous usage statistics (app opens, session length, feature counts) to our own server. Not linked to
+you, not used for tracking. Turn it off in Settings. Client codes, service codes, session timings and claim records
+(payer label, amount, dates, free-text reasons) are stored only on the device. The share sheet is user-initiated. A human must review these
 statements before any store submission.
 
 ## Screenshots

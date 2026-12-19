@@ -54,6 +54,8 @@ export function validateSpec(spec: IdeaSpec): void {
   const required:Record<string,readonly string[]>={
     rounding:['clockIn','clockOut','interval'],
     stayDays:['start','end'],
+    convert:['value','conversion'],
+    loanPayment:['principal','rate','months'],
     cash:['hundreds','fifties','twenties','tens','fives','ones'],
     shortage:['ordered','received'],
     commission:['amount','percent'],
@@ -83,7 +85,7 @@ export function cleanValues(spec: IdeaSpec, values: Record<string,string>): Reco
         const n=numberOrThrow(value,field.label);
         if (spec.rule==='cash' && (!Number.isInteger(n)||n<0))
           throw new RangeError('Cash denominations require whole non-negative counts');
-        if(['quantity','threshold','minutes','board','cut','people','target','interval','paidHours','usedHours'].includes(field.key) && n<0)
+        if(['quantity','threshold','minutes','principal','months','seconds','strokes','reps','sets','result','board','cut','people','target','interval','paidHours','usedHours'].includes(field.key) && n<0)
           throw new RangeError(field.label+' must be non-negative');
         if(field.key==='percent'&&(n<0||n>100))throw new RangeError('Percentage must be 0–100');
       }
@@ -107,6 +109,16 @@ export function recordLabel(spec:IdeaSpec, entry:Entry):string {
   return entry.values[spec.fields[0]!.key]||'Untitled record';
 }
 
+/** Fixed, exact conversion factors (NIST). Temperature needs an offset, so each entry is a function. */
+const CONVERSIONS:Record<string,{unit:string;apply:(x:number)=>number}>={
+  'cm to in':{unit:'in',apply:x=>x/2.54},'in to cm':{unit:'cm',apply:x=>x*2.54},
+  'm to ft':{unit:'ft',apply:x=>x/0.3048},'ft to m':{unit:'m',apply:x=>x*0.3048},
+  'km to mi':{unit:'mi',apply:x=>x/1.609344},'mi to km':{unit:'km',apply:x=>x*1.609344},
+  'kg to lb':{unit:'lb',apply:x=>x/0.45359237},'lb to kg':{unit:'kg',apply:x=>x*0.45359237},
+  'C to F':{unit:'°F',apply:x=>x*9/5+32},'F to C':{unit:'°C',apply:x=>(x-32)*5/9},
+  'L to US gal':{unit:'US gal',apply:x=>x/3.785411784},'US gal to L':{unit:'L',apply:x=>x*3.785411784},
+};
+
 export type Metric={value:number;display:string;label:string};
 
 /** Domain-specific formulas run locally. Never financial, tax, payroll, clinical or legal advice. */
@@ -123,6 +135,20 @@ export function calculate(spec:IdeaSpec, entry:Entry):Metric|null {
       const days=daysBetween(v.start??'',v.end??'')+1;
       if(days<1)throw new RangeError('Exit date must be on or after entry date');
       return m(days,'Inclusive trip days (not visa eligibility)',' days');
+    }
+    case 'convert':{
+      const conversion=CONVERSIONS[v.conversion??''];
+      if(!conversion)throw new RangeError('Unknown conversion');
+      return m(conversion.apply(get('value')),'Converted value',' '+conversion.unit);
+    }
+    case 'loanPayment':{
+      const principal=get('principal');const months=get('months');const rate=get('rate');
+      if(principal<=0)throw new RangeError('Amount borrowed must be positive');
+      if(!Number.isSafeInteger(months)||months<1||months>600)throw new RangeError('Term must be 1–600 whole months');
+      if(rate<0||rate>100)throw new RangeError('Annual rate must be 0–100%');
+      const r=rate/1200;
+      const payment=r===0?principal/months:principal*r/(1-(1+r)**-months);
+      return m(payment,'Estimated monthly payment (not financial advice)');
     }
     case 'counterValue':return m(entry.count,'Current count');
     case 'rounding':{

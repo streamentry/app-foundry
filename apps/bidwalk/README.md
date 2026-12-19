@@ -23,7 +23,7 @@ orders after acceptance are out of scope here (they belong to ChangeSlip, which 
 - **Free first.** No billing library, no gate, no paywall, no subscription copy (`AGENTS.md`, free-first policy). The
   trades report's target price of $69/month is an **unvalidated hypothesis** for a human to test after a few months of
   store analytics. It appears nowhere in the app or the store listing.
-- Offline. No account, no network requests, no analytics, no notifications (so no permission prompts). `expo-print`
+- Offline. No account, no notifications (so no permission prompts), no third-party analytics. Anonymous usage statistics go to our own server through `@foundry/telemetry` and can be turned off in Settings. `expo-print`
   makes the PDFs.
 
 ## Rules the code enforces (`src/domain/`)
@@ -46,6 +46,16 @@ orders after acceptance are out of scope here (they belong to ChangeSlip, which 
   data after user confirmation.
 - **CSV:** one row per line; cells starting with `= + - @ tab CR` get a leading apostrophe; amounts are unsigned.
 - **PDF HTML** escapes every interpolated string.
+
+## Recent UX improvement (2026-12-16)
+
+- Home now has **Search and filter**: search bid number, title, client, address or room names; filter All, Draft,
+  Presented, Accepted, Declined, Void or **Over allowance** (selection overage > 0). Active key state, live
+  "Showing X of Y bids" count, Clear and a defined No matching bids empty state. Pure `filterBidEntries` in
+  `src/domain/workflow.ts` is covered by tests.
+- Market comparison (from `DESIGN.md`): remodeling suites lead with project management and can search job records,
+  while a notebook/spreadsheet has no index; BidWalk keeps its room-by-room walk but now surfaces over-allowance bids
+  and finds any bid by client, number, address or room without scrolling the 100-bid dataset.
 
 ## Interpretations of DESIGN.md (flagged for the human review)
 

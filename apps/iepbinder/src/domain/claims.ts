@@ -37,6 +37,12 @@ export function isOpenClaim(c: Claim): boolean {
   return c.status !== 'reimbursed' && c.status !== 'closed';
 }
 
+/** An open claim whose follow-up date has arrived (today or earlier). */
+export function followUpDue(c: Claim, today: string): boolean {
+  assertDateKey(today);
+  return isOpenClaim(c) && c.followUpOn !== null && c.followUpOn <= today;
+}
+
 export function openClaimsMinor(claims: readonly Claim[]): number {
   return claims.filter(isOpenClaim).reduce((sum, c) => sum + outstandingMinor(c), 0);
 }

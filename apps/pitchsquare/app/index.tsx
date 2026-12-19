@@ -15,7 +15,7 @@ function EmptyJobs() {
       <Text style={[styles.emptyTitle, { color: p.ink }]}>Start a roof job</Text>
       <Body muted>
         Add a client, then enter each roof plane as a footprint and a pitch. PitchSquare works out sloped area, squares, waste and
-        bundles, prices them from your own price list and makes a PDF estimate. Everything stays on this device.
+        bundles, prices them from your own price list and makes a PDF estimate. Your jobs stay on this device.
       </Body>
     </View>
   );

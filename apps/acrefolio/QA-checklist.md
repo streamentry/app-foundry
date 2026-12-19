@@ -144,10 +144,18 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] REL-05 Verify the rollout and incident response plan, who owns support, and how to pause, recover, or issue a fix without invalidating user data.
 - [ ] REL-06 Have the reviewer sign off on each score with the evidence in the scorecard. Confirm the publication approval covers the exact artifacts.
 
+## Review request
+
+- [ ] Review request: completion event = a service logged (new entry saved), asked from the property passport (home) after it gains focus; never during purchase (a visit to Pro drops the pending ask), onboarding, errors or active work. Verify fresh install (no request), third completion on a third day (request), dismissal (no retry), update within 120 days (no request), offline.
+
 ## App-specific evidence and notes
 
 Record one row per observed result or link to a report that lists the check IDs and devices. Record each defect, fix, and retest on its actual build.
 
 | Check ID | Scenario and device | Expected outcome | Observed outcome | Evidence |
 | -------- | ------------------- | ---------------- | ---------------- | -------- |
-|          |                     |                  |                  |          |
+| FUNC-05 / DATA-01 (run 20261215-0513) | Unit tests, Node 22 | Work dates after today rejected; old records and backups unchanged | `workDateError` tests pass (20/20 suite); `makeEntry`/restore untouched | `tests/display.test.mjs` |
+| UX-02 (run 20261215-0513) | Unit tests | Contractor chips: this system first, newest first, case-insensitive de-dup, max 4 | Tests pass | `tests/display.test.mjs` |
+| A11Y-01 (run 20261215-0513) | Unit tests; code review | Save/delete announces the new due date; progress lines hidden from screen readers | Wording tests pass; VoiceOver/TalkBack not run | `tests/display.test.mjs` |
+| UX-06 (run 20261215-0513) | Code review only | Dirty form asks before discarding; save, delete and Pro redirect never ask | Not exercised on a simulator or device | `app/service-form.tsx`, `app/system-form.tsx` |
+| STORE-02 (run 20261215-0513) | Listing text review | What's New lists only 1.0.1 build features; keywords drop title words | 94-character keywords | `store.config.js` |

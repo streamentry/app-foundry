@@ -11,8 +11,8 @@
 - Bundle / package ID: `app.runlumi.tiniapps.coilnote` (availability not checked)
 - Category: Utilities (candidate; alternative Productivity)
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content)
-- Privacy policy: <https://tiniapps.runlumi.app/coilnote/privacy/>
-- Support: <https://tiniapps.runlumi.app/coilnote/support/>
+- Privacy policy: <https://runlumi.app/apps/coilnote/privacy/>
+- Support: <https://runlumi.app/apps/coilnote/support/>
 - Keyword hypotheses (unverified volume): hvac, superheat, subcooling, refrigeration, technician, service, readings,
   delta t, temperature split, log
 - Google Play short description: HVAC service readings with superheat, subcooling and split, kept per unit.
@@ -48,12 +48,16 @@ after months of store analytics (see `AGENTS.md`).
 
 ## Data safety / privacy labels
 
-- Apple: Data Not Collected. No tracking. No network access. No notifications.
-- Google Play: no data collected or shared; no permissions requested.
+- Apple: Data Not Linked to You: Usage Data (Product Interaction) and Identifiers (Device ID), purpose Analytics. Data
+  Used to Track You: none. No notifications.
+- Google Play: App activity (App interactions) and Device or other IDs, collected, not shared, encrypted in transit,
+  purpose Analytics; can be turned off in Settings. No permissions requested.
+- The app sends anonymous usage statistics (app opens, session length, feature counts) to our own server, not linked to
+  the user and not used for tracking. Settings turns it off.
 
 ## Review notes
 
-Free offline record keeper. No account or server, so no demo account. To try it: add a unit, open it, tap New check
+Free offline record keeper. No account, so no demo account. It sends anonymous usage statistics, which Settings turns off. To try it: add a unit, open it, tap New check
 and enter suction sat, suction line, liquid sat, liquid line, return and supply air temps.
 
 ## Outstanding before submission (owner)

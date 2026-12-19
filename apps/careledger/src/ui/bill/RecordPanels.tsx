@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { Icon, type IconName } from '@foundry/icons';
-import { OUTCOME_LABELS, PAY_LABELS, type Bill } from '../../domain/index.ts';
+import { dateLabel, OUTCOME_LABELS, PAY_LABELS, type Bill } from '../../domain/index.ts';
 import { SectionLabel } from '../components';
 import { money } from '../format';
 import { RADIUS, space, tabular, useLedgerTheme } from '../theme';
@@ -29,11 +29,11 @@ export function RecordPanels({ bill, currency }: { bill: Bill; currency: string 
         <Panel
           icon="ok"
           title={`Paid ${money(payment.amountMinor, currency)}`}
-          lines={[`${payment.date} - ${PAY_LABELS[payment.method]}`, ...(payment.note ? [payment.note] : []), 'A note of a payment made elsewhere']}
+          lines={[`${dateLabel(payment.date)} - ${PAY_LABELS[payment.method]}`, ...(payment.note ? [payment.note] : []), 'A note of a payment made elsewhere']}
         />
       ) : null}
       {outcome ? <Panel icon="certificate" title={`Appeal outcome: ${OUTCOME_LABELS[outcome]}`} lines={['As the plan told the family']} /> : null}
-      {voided ? <Panel icon="void" title={`Void on ${voided.on}`} lines={[voided.reason]} /> : null}
+      {voided ? <Panel icon="void" title={`Void on ${dateLabel(voided.on)}`} lines={[voided.reason]} /> : null}
     </>
   );
 }

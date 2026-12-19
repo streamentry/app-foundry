@@ -1,33 +1,49 @@
 import { useState } from 'react';
 import { createEntry, editEntry } from '../src/data/repository';
 import {
-  EXPENSE_CATEGORIES, EXPENSE_LABELS, dateKey, formatMinorForEdit, formatPercent, isExpenseLocked, localDateKey, occurredFromDate,
-  parseExpenseForm, toEditText, type ExpenseCategory, type Party,
+  EXPENSE_CATEGORIES, EXPENSE_LABELS, dateKey, fieldsChanged, formatMinorForEdit, formatPercent, isExpenseLocked, localDateKey, occurredFromDate,
+  parseExpenseForm, toEditText, type DateKey, type ExpenseCategory, type Party,
 } from '../src/domain/index.ts';
 import { useApp } from '../src/state/AppState';
 import { Banner, Body, Button, Screen } from '../src/ui/components';
 import { SharePreview } from '../src/ui/ExpenseFields';
 import { Choice, DateField, Field, MultiPick } from '../src/ui/fields';
+import { useDiscardGuard } from '../src/ui/useDiscardGuard';
 import { useEditing } from '../src/ui/useEditing';
 import { useFormSave } from '../src/ui/useFormSave';
 
 const PARTIES = ['me', 'other'] as const;
+
+/** The values the form opened with. Any difference later means unsaved changes. */
+type ExpenseFields = {
+  day: DateKey; category: ExpenseCategory; description: string; amount: string; paidBy: Party; share: string; kids: string[];
+};
 
 export default function ExpenseForm() {
   const { records, sep } = useApp();
   const { settings } = records;
   const { existing, missing } = useEditing('expense');
   const { error, setError, busy, save } = useFormSave();
-  const [day, setDay] = useState(existing ? localDateKey(existing.occurredAt, existing.utcOffsetMin) : dateKey(new Date()));
-  const [category, setCategory] = useState<ExpenseCategory>(existing?.category ?? 'school');
-  const [description, setDescription] = useState(existing?.description ?? '');
-  const [amount, setAmount] = useState(existing ? formatMinorForEdit(existing.amountMinor, sep) : '');
-  const [paidBy, setPaidBy] = useState<Party>(existing?.paidBy ?? 'me');
-  const [share, setShare] = useState(() => {
+  const [initial] = useState((): ExpenseFields => {
     const bps = existing ? existing.otherShareBps : settings.otherShareBps;
-    return bps === null ? '' : toEditText(formatPercent(bps), sep);
+    return {
+      day: existing ? localDateKey(existing.occurredAt, existing.utcOffsetMin) : dateKey(new Date()),
+      category: existing?.category ?? 'school',
+      description: existing?.description ?? '',
+      amount: existing ? formatMinorForEdit(existing.amountMinor, sep) : '',
+      paidBy: existing?.paidBy ?? 'me',
+      share: bps === null ? '' : toEditText(formatPercent(bps), sep),
+      kids: existing ? [...existing.children] : [],
+    };
   });
-  const [kids, setKids] = useState<string[]>(existing ? [...existing.children] : []);
+  const [day, setDay] = useState(initial.day);
+  const [category, setCategory] = useState<ExpenseCategory>(initial.category);
+  const [description, setDescription] = useState(initial.description);
+  const [amount, setAmount] = useState(initial.amount);
+  const [paidBy, setPaidBy] = useState<Party>(initial.paidBy);
+  const [share, setShare] = useState(initial.share);
+  const [kids, setKids] = useState<string[]>([...initial.kids]);
+  const allowLeave = useDiscardGuard(!missing && fieldsChanged(initial, { day, category, description, amount, paidBy, share, kids }));
   if (missing) return <Screen><Body>This entry is no longer in your records.</Body></Screen>;
 
   const locked = existing ? isExpenseLocked(existing) : false;
@@ -36,7 +52,7 @@ export default function ExpenseForm() {
     const occurredAt = sameDay && existing ? new Date(existing.occurredAt) : occurredFromDate(day, new Date());
     const input = parseExpenseForm({ occurredAt, category, description, amountText: amount, paidBy, shareText: share, children: kids, sep });
     return existing ? editEntry(existing.id, input) : createEntry(input);
-  }, !existing);
+  }, !existing, allowLeave);
 
   return (
     <Screen footer={<Button icon="save" label="Save" accessibilityLabel="Save the expense" onPress={submit} disabled={busy} />}>

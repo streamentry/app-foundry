@@ -1,0 +1,314 @@
+---
+/**
+ * The product page for one app. The page file passes its own title, description, lede, feature sections and details
+ * (Free/Pro, limits) through slots; everything else comes from the catalog, the app's content file and App Store facts.
+ */
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Breadcrumbs from '../ui/Breadcrumbs.astro';
+import AppCard from '../ui/AppCard.astro';
+import Faq from '../ui/Faq.astro';
+import StatusChip from '../ui/StatusChip.astro';
+import KeyFacts from './KeyFacts.astro';
+import Screenshots from './Screenshots.astro';
+import { appById, appStoreUrl, factsFor } from '../../data/catalog';
+import { contentFor } from '../../data/content';
+import { collectionOf } from '../../data/collections';
+import { absolute, basePath, siteName } from '../../data/site';
+import { breadcrumb, faqPage, mobileApplication } from '../../lib/schema';
+
+interface Props {
+  id: string;
+  title: string;
+  description: string;
+}
+
+const { id, title, description } = Astro.props;
+const app = appById(id);
+if (!app) throw new Error(`ProductPage: no catalog app "${id}"`);
+const content = contentFor(id);
+const facts = factsFor(app);
+const store = appStoreUrl(app);
+const collection = collectionOf(id);
+const related = content.related.map(appById).filter((a) => a !== undefined);
+const url = absolute(`/${id}/`);
+
+const crumbs = [
+  { name: siteName, url: absolute('/') },
+  ...(collection ? [{ name: collection.name, url: absolute(`/for/${collection.slug}/`) }] : []),
+  { name: app.name, url },
+];
+
+// Feature headings from the page's own feature sections become the app's featureList.
+const featuresHtml = Astro.slots.has('default') ? await Astro.slots.render('default') : '';
+const features = [...featuresHtml.matchAll(/<h2[^>]*>(.*?)<\/h2>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').trim());
+const schema = [mobileApplication(app, content, features), breadcrumb(crumbs), faqPage(url, content.faq)];
+const platform = facts ? (facts.iPad ? 'iPhone and iPad' : 'iPhone') : 'iPhone and iPad';
+---
+
+<SiteLayout title={title} description={description} path={`/${id}/`} schema={schema} pageType="ItemPage" mainEntityId={`${url}#app`}>
+  <article class="product page-width">
+    <Breadcrumbs crumbs={crumbs} />
+
+    <header class="product-hero">
+      <img class="product-icon" src={`${basePath}/icons/${id}.png`} alt={`${app.name} app icon`} width="128" height="128" fetchpriority="high" />
+      <div class="product-hero-text">
+        <p class="eyebrow">{app.descriptor === app.name ? app.category : app.descriptor}{collection && ` · ${collection.name}`}</p>
+        <h1>{content.h1}</h1>
+        <p class="page-intro"><slot name="lede" /></p>
+        <div class="product-cta">
+          {store ? (
+            <a class="button button-primary button-store" href={store} rel="noopener">
+              <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 3v10m0 0l-4-4m4 4l4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              Get it free
+            </a>
+          ) : (
+            <StatusChip live={false} />
+          )}
+          <p class="product-cta-meta">
+            {store ? `Free on the App Store for ${platform}` : `Not available to download yet. Planned for ${platform}; Android to follow.`}
+          </p>
+        </div>
+      </div>
+    </header>
+
+    {facts && facts.shots.length > 0 && <Screenshots app={app} shots={facts.shots} />}
+
+    <section class="product-summary" aria-labelledby="summary-title">
+      <div class="answer-card">
+        <h2 id="summary-title">{app.name} in short</h2>
+        <p>{content.answer}</p>
+      </div>
+      <KeyFacts app={app} content={content} facts={facts} />
+    </section>
+
+    <section class="product-features" aria-labelledby="features-title">
+      <h2 id="features-title" class="section-title">What {app.name} does</h2>
+      <Fragment set:html={featuresHtml} />
+    </section>
+
+    <section class="product-fit" aria-labelledby="fit-title">
+      <h2 id="fit-title" class="section-title">Is {app.name} right for you?</h2>
+      <div class="fit-grid">
+        <div class="fit-col fit-yes">
+          <h3>A good fit for</h3>
+          <ul>{content.bestFor.map((b) => <li>{b}</li>)}</ul>
+        </div>
+        <div class="fit-col fit-no">
+          <h3>Not the best fit for</h3>
+          <ul>{content.notFor.map((n) => <li>{n}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="product-steps" aria-labelledby="steps-title">
+      <h2 id="steps-title" class="section-title">How it works</h2>
+      <ol class="steps">
+        {content.steps.map((s) => (
+          <li>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    {Astro.slots.has('details') && <div class="product-details"><slot name="details" /></div>}
+
+    <Faq items={content.faq} title={`${app.name} questions`} />
+
+    {related.length > 0 && (
+      <section class="product-related" aria-labelledby="related-title">
+        <h2 id="related-title" class="section-title">You might also like</h2>
+        <ul class="app-grid">{related.map((r) => <AppCard app={r} />)}</ul>
+      </section>
+    )}
+
+    <nav class="page-links" aria-label={`More about ${app.name}`}>
+      <a class="button button-secondary" href={`${basePath}/${id}/privacy/`}>Privacy and data</a>
+      <a class="text-link" href={`${basePath}/${id}/support/`}>Help and support</a>
+      {collection && <a class="text-link" href={`${basePath}/for/${collection.slug}/`}>More {collection.name.toLowerCase()} apps</a>}
+    </nav>
+  </article>
+</SiteLayout>
+
+<style>
+  .product {
+    padding-block: 1.25rem 6rem;
+  }
+  .product-hero {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(1.25rem, 4vw, 2.5rem);
+    align-items: start;
+    padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2rem, 4vw, 3rem);
+  }
+  .product-icon {
+    width: clamp(88px, 12vw, 128px);
+    height: auto;
+    border-radius: 22.5%;
+    box-shadow: 0 1px 0 rgb(21 38 59 / 0.06), 0 14px 34px rgb(21 38 59 / 0.16);
+  }
+  .product-hero h1 {
+    max-width: 22ch;
+    margin-bottom: 1rem;
+    font-size: clamp(2rem, 4.4vw, 3.25rem);
+    line-height: 1.06;
+  }
+  .product-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.1rem;
+    margin-top: 1.75rem;
+  }
+  .button-store {
+    gap: 0.5rem;
+    padding-inline: 1.3rem 1.45rem;
+    box-shadow: 0 8px 20px rgb(49 95 230 / 0.28);
+  }
+  .button-store:active {
+    transform: translateY(1px);
+  }
+  .product-cta-meta {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .section-title {
+    font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+  }
+  .product-summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 1.25rem;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+  .answer-card {
+    align-self: start;
+    border-radius: var(--radius);
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    background: var(--ink);
+    color: #e9eef6;
+  }
+  .answer-card h2 {
+    margin-bottom: 0.75rem;
+    color: #fff;
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+  }
+  .answer-card p {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+  .product-features,
+  .product-fit,
+  .product-steps,
+  .product-related {
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+  }
+  .product-features :global(.product-facts) {
+    margin-top: 1.25rem;
+  }
+  .fit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+  .fit-col {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.4rem;
+    background: var(--surface);
+  }
+  .fit-col h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1rem;
+  }
+  .fit-col ul {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .fit-col li {
+    position: relative;
+    padding-left: 1.6rem;
+    color: #3f4e61;
+    line-height: 1.55;
+  }
+  .fit-col li::before {
+    position: absolute;
+    top: 0.2rem;
+    left: 0;
+    width: 1.05rem;
+    height: 1.05rem;
+    border-radius: 50%;
+    content: '';
+  }
+  .fit-yes li::before {
+    background: #e3f4ea url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%231d6b3f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 80% no-repeat;
+  }
+  .fit-no {
+    background: transparent;
+  }
+  .fit-no li::before {
+    background: #eceff4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 8h6' fill='none' stroke='%234a5566' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / 80% no-repeat;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+  .steps li {
+    counter-increment: step;
+    border-top: 3px solid var(--accent);
+    padding-top: 1rem;
+  }
+  .steps li::before {
+    display: block;
+    margin-bottom: 0.4rem;
+    color: var(--accent-dark);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    content: 'STEP ' counter(step);
+  }
+  .steps h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+  }
+  .steps p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .product-details {
+    margin-top: 1.5rem;
+  }
+  .button-secondary {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .button-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent-dark);
+  }
+  @media (max-width: 760px) {
+    .product-hero {
+      grid-template-columns: 1fr;
+    }
+    .product-summary,
+    .fit-grid,
+    .steps {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

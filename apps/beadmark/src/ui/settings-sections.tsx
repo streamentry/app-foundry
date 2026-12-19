@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Alert, Linking, StyleSheet, Switch, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import Constants from 'expo-constants';
+import { TelemetryConsentToggle } from '@foundry/telemetry';
 import { deleteAllRecords, saveSettings } from '../data/repository';
 import { MAX_LEAD_DAYS, MAX_WINDOW_DAYS, makeSettings, parseDays, plural } from '../domain';
 import { pickBackup, restoreBackup, shareBackup, shareTicketsCSV } from '../services/files';
@@ -117,7 +118,7 @@ export function RecordsSection({ busy, run }: SectionProps) {
   return (
     <>
       <SectionLabel>Your records</SectionLabel>
-      <Body muted>Everything stays on this device. Nothing is uploaded unless you choose where to send a file.</Body>
+      <Body muted>Your records stay on this device. Nothing is uploaded unless you choose where to send a file. Anonymous usage statistics are on until you turn them off in the About section.</Body>
       <Button kind="quiet" label="Export CSV" hint="Saves all tickets as a CSV file" disabled={busy}
         onPress={() => void run(async () => `Exported ${plural(await shareTicketsCSV(), 'ticket', 'tickets')}.`)} />
       <Button kind="quiet" label="Save a backup" disabled={busy} onPress={() => void run(async () => { await shareBackup(); return null; })} />
@@ -137,6 +138,7 @@ export function AboutSection() {
         tickets and the window you set. It does not apply any code or standard, does not decide whether a weld or a welder
         qualifies, and is not a certification record. Follow your own procedure and your inspection authority.
       </Body>
+      <TelemetryConsentToggle p={{ ink: p.ink, muted: p.muted, accent: p.accent, border: p.rule, surface: p.panel }} />
       <Button kind="quiet" label="Privacy" onPress={() => void Linking.openURL(LINKS.privacy)} />
       <Button kind="quiet" label="Support" onPress={() => void Linking.openURL(LINKS.support)} />
       <Text style={[styles.version, { color: p.muted }]}>Version {Constants.expoConfig?.version ?? '—'}</Text>

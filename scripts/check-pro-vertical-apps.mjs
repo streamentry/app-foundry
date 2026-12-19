@@ -50,6 +50,14 @@ for (const id of targets) {
   assert.ok(!JSON.stringify(expo.plugins).includes('expo-iap'), `${id}: no expo-iap plugin`);
   assert.equal(expo.ios.config?.usesNonExemptEncryption, false, `${id}: export compliance`);
   assert.equal(expo.ios.privacyManifests?.NSPrivacyTracking, false, `${id}: no tracking`);
+  // Usage statistics (docs/TELEMETRY.md): product interaction and device ID, not linked, not tracking.
+  const collected = expo.ios.privacyManifests?.NSPrivacyCollectedDataTypes ?? [];
+  for (const type of ['ProductInteraction', 'DeviceID']) {
+    const entry = collected.find((c) => c.NSPrivacyCollectedDataType === `NSPrivacyCollectedDataType${type}`);
+    assert.ok(entry, `${id}: privacy manifest declares ${type}`);
+    assert.equal(entry.NSPrivacyCollectedDataTypeLinked, false, `${id}: ${type} not linked`);
+    assert.equal(entry.NSPrivacyCollectedDataTypeTracking, false, `${id}: ${type} not used for tracking`);
+  }
   assert.ok(!bundleIds.has(bundle), `${id}: unique bundle id`);
   bundleIds.add(bundle);
 
@@ -75,7 +83,7 @@ for (const id of targets) {
   }
 
   const links = read(`${dir}/src/links.ts`);
-  assert.ok(links.includes(`tiniapps.runlumi.app/${id}/privacy/`), `${id}: privacy link`);
+  assert.ok(links.includes(`runlumi.app/apps/${id}/privacy/`), `${id}: privacy link`);
   for (const page of ['index', 'privacy', 'support']) {
     assert.ok(exists(`site/src/pages/${id}/${page}.astro`), `${id}: site ${page} page`);
   }

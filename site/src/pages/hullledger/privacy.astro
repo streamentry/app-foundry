@@ -1,4 +1,5 @@
 ---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { supportEmail } from '../../data/site';
 
@@ -7,7 +8,7 @@ export const prerender = true;
 
 <SiteLayout
   title="HullLedger privacy"
-  description="How HullLedger stores vessel, service, hour-meter and equipment records."
+  description="How HullLedger stores vessel, service, hour-meter and equipment records. Read what is stored, where it stays and how to delete it."
   path="/hullledger/privacy/"
 >
   <article class="page-width document-page">
@@ -29,7 +30,7 @@ export const prerender = true;
         meter readings; service items and intervals; service dates, hours, whether the work was
         DIY or done by a yard, costs and notes; equipment names and expiry dates; your launch-prep
         list; and your reminder and plan preferences. These are kept in a local database on your
-        device. HullLedger has no account, cloud sync, advertising, analytics or tracking, and
+        device. HullLedger has no account, cloud sync, advertising or tracking, and
         Tini Apps does not receive your records.
       </p>
 
@@ -59,6 +60,8 @@ export const prerender = true;
 
       <h2>Children</h2>
       <p>HullLedger is not directed to children and does not knowingly collect information from them.</p>
+
+      <UsageStatistics appName="HullLedger" />
 
       <h2>Contact</h2>
       {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}

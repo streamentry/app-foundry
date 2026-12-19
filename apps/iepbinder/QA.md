@@ -22,6 +22,7 @@ run on a device yet.
 - [ ] Each empty tab (Meetings, Incidents, Claims) shows its symbol, one line and its Add button, and no second Add.
 - [ ] Simulate an unreadable database: "Your records cannot be opened", Save copy opens the share sheet, Reset asks twice.
 - [ ] The app works in airplane mode. No network prompt appears.
+- [ ] Settings shows "Share anonymous usage statistics" (only in a build with telemetry configured). It is on at first launch; turning it off survives a restart; the app works the same either way.
 
 ### Binder tabs and page turns
 - [ ] Four tabs on the leading edge show a symbol and a word (Overview, Meetings, Incidents, Claims). The open tab is
@@ -61,6 +62,9 @@ run on a device yet.
 - [ ] Claims PDF for a range includes only that child's claims by service date, with exact totals.
 - [ ] Changing currency in Settings is blocked once a claim exists.
 
+- [ ] A claim whose follow-up date is today or earlier shows the bell "Follow up" chip; the Overview Claims block says
+      "1 to follow up". A future follow-up date or a reimbursed claim shows neither.
+
 ### Children, data and settings
 - [ ] Add a second child: the switcher appears on every page and each child's data stays separate. Renaming works.
 - [ ] Deleting a child names the counts in the Alert and removes only that child's records; the last child cannot be deleted.
@@ -71,6 +75,10 @@ run on a device yet.
 - [ ] Privacy and Support open the site pages. The scope line reads "Your notes. Not legal, educational or insurance advice."
 
 ### Accessibility
+- [ ] Add action: tap "2 weeks", the Due field shows the date 14 days out and the chip is selected; pick another date with the
+      picker and no chip is selected. Rows read "Due in 14 days (Dec 31)", and a late one "3 days late (Dec 14)".
+- [ ] With VoiceOver and TalkBack: checking an item says "Done: …"; Mark submitted says "Claim marked submitted"; a part
+      paid outcome says "Claim part paid. $40.00 still owed". A failed save says nothing extra.
 - [ ] Every control has a role and a label; all targets are at least 44pt (iOS) and 48dp (Android).
 - [ ] Status is always a word plus a symbol. Text scales with the system setting without clipping.
 - [ ] Both themes are legible; light and dark screenshots of each tab are captured for the design review.

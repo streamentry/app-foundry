@@ -1,56 +1,43 @@
 ---
-import SiteLayout from '../../layouts/SiteLayout.astro';
+import ProductPage from '../../components/product/ProductPage.astro';
 
 export const prerender = true;
 ---
 
-<SiteLayout
-  title="TailLog — Aircraft Maintenance"
+<ProductPage
+  id="taillog"
+  title="TailLog: Aircraft Maintenance Tracker by Tach Hours"
   description="Track aircraft maintenance items due by tach hours and by calendar, and keep a personal maintenance record."
-  path="/taillog/"
 >
-  <article class="page-width document-page product-page">
-    <p class="eyebrow">Tini Apps product</p>
-    <h1>TailLog</h1>
-    <p class="page-intro">
-      A maintenance tracker for aircraft owners. Set your own intervals in hours, months or both,
-      enter the current tach, and see what is left on every item, whichever limit comes first. Keep a
-      personal record of the work your mechanic did, on your phone, with no account.
-    </p>
+  <Fragment slot="lede">A maintenance tracker for aircraft owners. Set your own intervals in hours, months or both, enter the current tach, and see what is left on every item, whichever limit comes first. Keep a personal record of the work your mechanic did, on your phone, with no account.</Fragment>
 
-    <div class="product-facts">
-      <section>
-        <h2>Remaining, not elapsed</h2>
-        <p>Each item shows what is left, such as 12.4 hours or 38 days, with the limit that comes first marked and the status written in words.</p>
-      </section>
-      <section>
-        <h2>Exact hours, honest dates</h2>
-        <p>Hours are stored in exact tenths. Calendar due dates handle month ends and leap years, with an optional end-of-month rule. A lower tach reading must be confirmed as a correction.</p>
-      </section>
-      <section>
-        <h2>A record of the work</h2>
-        <p>Log the date, tach, what was done, who did it, a certificate number as text, and which items it satisfied. Export it as CSV or back it up.</p>
-      </section>
-    </div>
-
-    <section class="prose-block">
-      <h2>Free</h2>
-      <p>
-        TailLog is free, with no account and no in-app purchases. Optional local reminders tell you
-        on the day a calendar-based item becomes due soon.
-      </p>
-      <h2>What it does not do</h2>
-      <p>
-        TailLog is a personal record keeper. Intervals, dates and tach readings are what you enter. It
-        is not the official aircraft logbook, does not connect to any authority or mechanic, and cannot
-        tell you whether an aircraft is legal to fly. The starter items are editable headings, not
-        requirements: confirm intervals with your mechanic and the rules that apply to you.
-      </p>
+  <div class="product-facts">
+    <section>
+      <h2>Remaining, not elapsed</h2>
+      <p>Each item shows what is left, such as 12.4 hours or 38 days, with the limit that comes first marked and the status written in words.</p>
     </section>
+    <section>
+      <h2>Exact hours, honest dates</h2>
+      <p>Hours are stored in exact tenths. Calendar due dates handle month ends and leap years, with an optional end-of-month rule. A lower tach reading must be confirmed as a correction.</p>
+    </section>
+    <section>
+      <h2>A record of the work</h2>
+      <p>Log the date, tach, what was done, who did it, a certificate number as text, and which items it satisfied. Export it as CSV or back it up.</p>
+    </section>
+  </div>
 
-    <div class="page-links">
-      <a class="button button-primary" href="/taillog/privacy/">Privacy and data</a>
-      <a class="text-link" href="/taillog/support/">Get help</a>
-    </div>
-  </article>
-</SiteLayout>
+  <section class="prose-block" slot="details">
+    <h2>Free</h2>
+    <p>
+      TailLog is free, with no account and no in-app purchases. Optional local reminders tell you
+      on the day a calendar-based item becomes due soon.
+    </p>
+    <h2>What it does not do</h2>
+    <p>
+      TailLog is a personal record keeper. Intervals, dates and tach readings are what you enter. It
+      is not the official aircraft logbook, does not connect to any authority or mechanic, and cannot
+      tell you whether an aircraft is legal to fly. The starter items are editable headings, not
+      requirements: confirm intervals with your mechanic and the rules that apply to you.
+    </p>
+  </section>
+</ProductPage>

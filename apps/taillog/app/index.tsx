@@ -14,8 +14,8 @@ function FirstRun() {
       <Text style={[styles.emptyTitle, { color: p.ink }]}>Add your aircraft</Text>
       <Body muted>
         Enter the tail number and the current tach reading. TailLog offers five editable starter items; you set every
-        interval yourself. Then it shows what is left on each item, in hours or days, whichever comes first. Everything
-        stays on this device. No account.
+        interval yourself. Then it shows what is left on each item, in hours or days, whichever comes first. Your records
+        stay on this device. No account.
       </Body>
       <Button label="Add your aircraft" onPress={() => router.push('/aircraft-form')} />
     </View>

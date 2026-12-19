@@ -1,5 +1,6 @@
 import { StyleSheet, Text } from 'react-native';
 import Constants from 'expo-constants';
+import { TelemetryConsentToggle } from '@foundry/telemetry';
 import { LINKS } from '../src/links';
 import { openWeb } from '../src/services/contact';
 import { useRecords } from '../src/state/AppState';
@@ -22,6 +23,7 @@ export default function Settings() {
       <RecordsSection run={run} busy={busy} />
       <SectionLabel icon="info">About</SectionLabel>
       <Body muted>SweepProof keeps your own visit records on this device. Times are as recorded by the phone, and nothing is verified.</Body>
+      <TelemetryConsentToggle p={{ ink: p.ink, muted: p.muted, accent: p.accent, border: p.rule, surface: p.panel }} />
       <Button kind="quiet" label="Privacy" icon="privacy" onPress={() => open(LINKS.privacy)} />
       <Button kind="quiet" label="Support" icon="message" onPress={() => open(LINKS.support)} />
       <Text style={[styles.version, { color: p.muted }]}>{`Version ${Constants.expoConfig?.version ?? 'unknown'}`}</Text>

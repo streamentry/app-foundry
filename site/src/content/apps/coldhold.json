@@ -1,0 +1,63 @@
+{
+  "id": "coldhold",
+  "primaryQuery": "food temperature log",
+  "h1": "ColdHold: food temperature log for fridges, freezers and hot holding",
+  "answer": "ColdHold is a free food temperature log for iPhone and iPad, for small restaurants, cafes and food trucks. Record fridge, freezer and hot-holding readings in a couple of taps. A reading outside your limits cannot be saved until you record a corrective action. It works offline with no account.",
+  "facts": {
+    "price": "Free. No ads or in-app purchases",
+    "highlight": "Out-of-range readings need a corrective action before saving",
+    "export": "CSV and text summary for any date range",
+    "reminders": "Optional recheck reminder 30 minutes after an out-of-range reading"
+  },
+  "bestFor": [
+    "Owners and shift leads who now log temperatures on a clipboard by the walk-in",
+    "Cafes and food trucks that need a quick fridge, freezer and hot-holding log",
+    "Managers who want opening and closing checklists ticked with initials and time",
+    "Kitchens that want a dated record of every reading, action and recheck"
+  ],
+  "notFor": [
+    "Food-safety certification or health-department approval. ColdHold is a personal log, not an inspection record.",
+    "Reading temperatures automatically. It does not connect to sensors, so you type each reading."
+  ],
+  "steps": [
+    {
+      "title": "Set up units",
+      "text": "Add each fridge, freezer or hot-holding unit and set its limits. Starting values are editable suggestions only."
+    },
+    {
+      "title": "Record a reading",
+      "text": "Open a unit from today's board, type the temperature on the keypad and save. Out-of-range readings need an action."
+    },
+    {
+      "title": "Recheck and export",
+      "text": "Link a later reading as the recheck, then export a CSV or share a text summary for any dates."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is ColdHold free?",
+      "a": "Yes. ColdHold is free to download and use, with no ads, no subscriptions, no in-app purchases and no account."
+    },
+    {
+      "q": "Does ColdHold work offline?",
+      "a": "Yes. The app works offline, so you can log temperatures in a walk-in or a truck with no internet or signal."
+    },
+    {
+      "q": "Where is my temperature log stored?",
+      "a": "On your device, in a local database. There is no cloud sync and no tracking. Exports and backups are created only when you ask. Anonymous usage statistics are on until you turn them off in Settings."
+    },
+    {
+      "q": "Does ColdHold certify food safety?",
+      "a": "No. It logs the temperatures and actions you enter and compares them with limits you set. Confirm limits with your local food code. It is not an inspection or food-safety record."
+    },
+    {
+      "q": "Can I edit or delete a reading?",
+      "a": "No. Readings are kept as entered so the log stays honest. If you made a mistake, take a new reading and add a note."
+    },
+    {
+      "q": "Is ColdHold on Android?",
+      "a": "ColdHold is on the App Store for iPhone and iPad now. An Android version for Google Play is planned but not yet available."
+    }
+  ],
+  "related": ["flarecheck", "sweepproof", "beadmark"]
+}

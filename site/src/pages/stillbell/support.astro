@@ -1,0 +1,49 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Stillbell support"
+  description="Answers about bells, session length, pausing and history in Stillbell."
+  path="/stillbell/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Support · Stillbell</p>
+    <h1>Help with Stillbell</h1>
+
+    <div class="faq-list">
+      <section>
+        <h2>How do I start a sit?</h2>
+        <p>Choose the minutes on the home screen, using a preset or the plus and minus buttons, then tap Begin.</p>
+      </section>
+      <section>
+        <h2>I did not hear the bell.</h2>
+        <p>Check that your volume is up and that the bell is on in Settings. Stillbell plays even with the ring switch on silent, but not when media volume is zero.</p>
+      </section>
+      <section>
+        <h2>What happens if the screen locks?</h2>
+        <p>Stillbell keeps the screen on during a sit, but your phone may still lock. Turn on Settings → Chime when locked to get a notification at the end. Audio bells cannot play while the app is in the background.</p>
+      </section>
+      <section>
+        <h2>What does Settle in do?</h2>
+        <p>It counts down 10 or 30 seconds before the sit starts, so you can get comfortable. That time is not counted as sitting.</p>
+      </section>
+      <section>
+        <h2>Is a short or ended sit saved?</h2>
+        <p>If you end a sit early, the time you sat is saved when it is at least 30 seconds. Shorter ones are not recorded.</p>
+      </section>
+      <section>
+        <h2>Can I move my history to a new phone?</h2>
+        <p>Not yet. Stillbell has no account or sync, so history stays on the device you use.</p>
+      </section>
+    </div>
+
+    <section class="contact-block">
+      <h2>Need something else?</h2>
+      {supportEmail ? <p>Email <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </section>
+  </article>
+</SiteLayout>

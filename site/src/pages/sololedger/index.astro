@@ -1,56 +1,43 @@
 ---
-import SiteLayout from '../../layouts/SiteLayout.astro';
+import ProductPage from '../../components/product/ProductPage.astro';
 
 export const prerender = true;
 ---
 
-<SiteLayout
-  title="SoloLedger — Cash Book for Sole Traders"
+<ProductPage
+  id="sololedger"
+  title="SoloLedger: Cash Book for Sole Traders and Freelancers"
   description="A cash book on one paper tape: income, expenses, your own tax rates and quarter totals, with an open CSV."
-  path="/sololedger/"
 >
-  <article class="page-width document-page product-page">
-    <p class="eyebrow">Tini Apps product</p>
-    <h1>SoloLedger</h1>
-    <p class="page-intro">
-      A cash book for sole traders and freelancers. Add each income and expense on a paper tape,
-      use the tax rates you set, and read this quarter's position the moment you open the app. On
-      your phone, with no account.
-    </p>
+  <Fragment slot="lede">A cash book for sole traders and freelancers. Add each income and expense on a paper tape, use the tax rates you set, and read this quarter's position the moment you open the app. On your phone, with no account.</Fragment>
 
-    <div class="product-facts">
-      <section>
-        <h2>Read the quarter at launch</h2>
-        <p>Income, expenses and the tax position (collected minus paid, for your records) stay pinned above the tape.</p>
-      </section>
-      <section>
-        <h2>One entry, one line</h2>
-        <p>A keypad for the amount, then a category, a tax rate you named and a date. Tax is rounded once per line and the working is shown.</p>
-      </section>
-      <section>
-        <h2>Close a quarter, keep the history</h2>
-        <p>Closed lines are read-only. Corrections are new adjusting lines that point at the original, and reopening needs a reason that is recorded.</p>
-      </section>
-    </div>
-
-    <section class="prose-block">
-      <h2>Free</h2>
-      <p>
-        SoloLedger is free, with no in-app purchases and no advertising. Export every entry as CSV,
-        share a quarter summary as a PDF, and back up and restore a file you keep.
-      </p>
-      <h2>What it does not do</h2>
-      <p>
-        SoloLedger is a personal record keeper. It does arithmetic on the amounts and rates you
-        enter; no rates come with the app. It is not tax or accounting advice, it does not file or
-        send anything to any tax authority, and it has no bank feeds, receipt scanning or sync
-        between devices.
-      </p>
+  <div class="product-facts">
+    <section>
+      <h2>Read the quarter at launch</h2>
+      <p>Income, expenses and the tax position (collected minus paid, for your records) stay pinned above the tape.</p>
     </section>
+    <section>
+      <h2>One entry, one line</h2>
+      <p>A keypad for the amount, then a category, a tax rate you named and a date. Tax is rounded once per line and the working is shown.</p>
+    </section>
+    <section>
+      <h2>Close a quarter, keep the history</h2>
+      <p>Closed lines are read-only. Corrections are new adjusting lines that point at the original, and reopening needs a reason that is recorded.</p>
+    </section>
+  </div>
 
-    <div class="page-links">
-      <a class="button button-primary" href="/sololedger/privacy/">Privacy and data</a>
-      <a class="text-link" href="/sololedger/support/">Get help</a>
-    </div>
-  </article>
-</SiteLayout>
+  <section class="prose-block" slot="details">
+    <h2>Free</h2>
+    <p>
+      SoloLedger is free, with no in-app purchases and no advertising. Export every entry as CSV,
+      share a quarter summary as a PDF, and back up and restore a file you keep.
+    </p>
+    <h2>What it does not do</h2>
+    <p>
+      SoloLedger is a personal record keeper. It does arithmetic on the amounts and rates you
+      enter; no rates come with the app. It is not tax or accounting advice, it does not file or
+      send anything to any tax authority, and it has no bank feeds, receipt scanning or sync
+      between devices.
+    </p>
+  </section>
+</ProductPage>

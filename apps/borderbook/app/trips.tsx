@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { sortTrips, type Trip } from '../src/domain/index.ts';
+import { placesUsed, sortTrips, type Trip } from '../src/domain/index.ts';
 import { useApp } from '../src/state/AppState';
 import { Button, EmptyState } from '../src/ui/components';
 import { space, useBorderTheme } from '../src/ui/theme';
@@ -14,12 +14,13 @@ export default function Trips() {
   const { p } = useBorderTheme();
   const insets = useSafeAreaInsets();
   const trips = useMemo(() => sortTrips(records.trips), [records.trips]);
+  const order = useMemo(() => placesUsed(records.trips), [records.trips]);
   return (
     <View style={[styles.fill, { backgroundColor: p.canvas }]}>
       <FlashList
         data={trips}
         keyExtractor={(t) => t.id}
-        renderItem={({ item }: { item: Trip }) => <TripRow trip={item} today={today} onPress={() => router.push({ pathname: '/trip-form', params: { id: item.id } })} />}
+        renderItem={({ item }: { item: Trip }) => <TripRow trip={item} today={today} order={order} onPress={() => router.push({ pathname: '/trip-form', params: { id: item.id } })} />}
         ListEmptyComponent={(
           <EmptyState icon="travel" title="No trips yet">
             <Button icon="add" label="Add trip" accessibilityLabel="Add a trip" onPress={() => router.push('/trip-form')} />

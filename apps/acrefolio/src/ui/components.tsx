@@ -4,7 +4,7 @@ import DateTimePicker, { type DateTimePickerEvent } from '@react-native-communit
 import { FlashList } from '@shopify/flash-list';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon, type IconName } from '@foundry/icons';
-import { dateKey, fromDateKey, type DueStatus } from '../domain/property';
+import { dateKey, fromDateKey, type DateKey, type DueStatus } from '../domain/property';
 import { spokenDate } from '../domain/display';
 import { hapticSelection } from './haptics';
 import { fonts, MIN_TARGET, STATUS_ICON, space, STATUS_WORD, statusColor, useAcreTheme } from './theme';
@@ -124,11 +124,13 @@ export interface ServiceCardProps {
   dueLine: string;
   dueDate: string | null;
   detail: string;
+  /** Elapsed share (0–1) of the interval since the last service; drawn only when known. */
+  progress?: number | null;
   onPress: () => void;
 }
 
 /** A dated service card with a status rail; the whole card is one accessible button. */
-export function ServiceCard({ title, kicker, kindIcon, status, dueLine, dueDate, detail, onPress }: ServiceCardProps) {
+export function ServiceCard({ title, kicker, kindIcon, status, dueLine, dueDate, detail, progress = null, onPress }: ServiceCardProps) {
   const { p } = useAcreTheme();
   const c = statusColor(p, status);
   return (
@@ -153,6 +155,11 @@ export function ServiceCard({ title, kicker, kindIcon, status, dueLine, dueDate,
           <Text style={[styles.dueDate, { color: c }]}>{dueDate ?? '—'}</Text>
           <Text style={[styles.dueLine, { color: c }]}>{dueLine}</Text>
         </View>
+        {progress !== null ? (
+          <View style={[styles.cardTrack, { backgroundColor: p.rule }]} importantForAccessibility="no" accessibilityElementsHidden>
+            <View style={[styles.cardFill, { backgroundColor: c, width: `${Math.round(progress * 100)}%` }]} />
+          </View>
+        ) : null}
         <Text style={[styles.detail, { color: p.muted }]}>{detail}</Text>
       </View>
       <View style={styles.disclosure}>
@@ -268,8 +275,34 @@ export function Choice<T extends string>({ label, options, value, onChange, labe
   );
 }
 
-export function DateField({ label, value, onChange, optional = false }: {
+/** Outlined one-tap suggestions (e.g. recent contractors). Renders nothing when there are none. */
+export function SuggestionChips({ label, suggestions, onPick }: {
+  label: string; suggestions: readonly string[]; onPick: (value: string) => void;
+}) {
+  const { p } = useAcreTheme();
+  if (suggestions.length === 0) return null;
+  return (
+    <View style={styles.chips}>
+      {suggestions.map((name) => (
+        <Pressable
+          key={name}
+          accessibilityRole="button"
+          accessibilityLabel={`${label} ${name}`}
+          onPress={() => onPick(name)}
+          style={({ pressed }) => [styles.chip, styles.suggestion, { borderColor: p.rule, backgroundColor: pressed ? p.statusTint : p.paper }]}
+        >
+          <Icon name="person" size={16} color={p.accent} weight="semibold" />
+          <Text style={[styles.chipText, { color: p.ink }]}>{name}</Text>
+        </Pressable>
+      ))}
+    </View>
+  );
+}
+
+export function DateField({ label, value, onChange, optional = false, maximumDate }: {
   label: string; value: string | null; onChange: (v: string | null) => void; optional?: boolean;
+  /** Latest selectable date. Omit for no limit. */
+  maximumDate?: DateKey | null;
 }) {
   const { p, dark } = useAcreTheme();
   const [open, setOpen] = useState(false);
@@ -300,6 +333,7 @@ export function DateField({ label, value, onChange, optional = false }: {
         <DateTimePicker
           value={current}
           mode="date"
+          maximumDate={maximumDate ? fromDateKey(maximumDate) : undefined}
           display={Platform.OS === 'ios' ? 'inline' : 'default'}
           themeVariant={dark ? 'dark' : 'light'}
           accentColor={p.accent}
@@ -358,6 +392,8 @@ const styles = StyleSheet.create({
   cardDue: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', gap: space.s, marginTop: space.s },
   dueDate: { fontFamily: fonts.mono, fontSize: 18, fontWeight: '700' },
   dueLine: { fontSize: 15, fontWeight: '600' },
+  cardTrack: { height: 4, marginTop: space.s, overflow: 'hidden' },
+  cardFill: { height: 4 },
   detail: { fontSize: 15, lineHeight: 21, marginTop: space.xs },
   button: { minHeight: MIN_TARGET + 6, borderRadius: 4, borderWidth: 1.5, flexDirection: 'row', gap: space.s, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.l, marginTop: space.s },
   buttonText: { fontSize: 17, fontWeight: '700' },
@@ -369,6 +405,7 @@ const styles = StyleSheet.create({
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s },
   chip: { minHeight: MIN_TARGET, justifyContent: 'center', paddingHorizontal: space.m, borderWidth: 1, borderRadius: 4 },
   chipText: { fontSize: 15, fontWeight: '600' },
+  suggestion: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
   dateRow: { flexDirection: 'row', alignItems: 'center', gap: space.s },
   dateButton: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: space.s },
   dateText: { fontFamily: fonts.mono, fontSize: 17 },

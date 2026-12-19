@@ -46,6 +46,7 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] UX-04 (If this is the first release or a major workflow redesign) Observe at least five target users performing the primary task without coaching. Record actual outcomes and retest changes that affect the findings.
 - [ ] UX-05 First run, empty, loading, offline, success, and error states give a clear next action. Pending operations show progress and failures explain recovery.
 - [ ] UX-06 Back, cancel, dismiss, undo, and confirmation behave predictably. A person can recover from an accidental action without losing unrelated work.
+- [ ] UX-90 An open trip ends with one tap on End today (exit = today); turning off Still there starts the exit picker on today, not the entry date. Unit tests: `tests/trip-end.test.mjs` (2026-12-16).
 
 ## DSN — Design and visual craft
 
@@ -61,6 +62,7 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 ## A11Y — Accessibility and language
 
 - [ ] A11Y-01 Complete the main task with VoiceOver and TalkBack on the supported platforms. Labels, roles, values, errors, and state changes are understandable in context.
+- [ ] A11Y-90 After Save trip or End today the screen reader says "Trip saved." and the new days left for up to three changed rules; planned trips say counts are unchanged. Message tested in `tests/announce.test.mjs`; spoken output not yet heard on a device.
 - [ ] A11Y-02 Reading order, focus visibility, focus movement, and focus return work through screen changes, dialogs, and validation failures.
 - [ ] A11Y-03 Controls meet the app's touch target requirements of at least 44pt on iOS and 48dp on Android. Check crowded controls and any required gesture alternatives.
 - [ ] A11Y-04 Verify rendered text and essential graphics against the contrast requirements in both themes. Status and meaning have a cue beyond color, sound, or motion.
@@ -96,6 +98,7 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] DATA-05 (If users can delete or overwrite records) Verify confirmation, cancellation, scope of the change, and recovery where offered. Confirm unrelated data and settings survive.
 - [ ] DATA-06 Check resource and write failures relevant to the app, including low storage or interruption during a save. Preserve the last valid state and communicate the failure clearly.
 - [ ] DATA-07 (If the app makes domain-sensitive calculations) Verify precision, units, rounding, boundary values, and the app's documented business invariants against independent expected values.
+- [ ] DATA-90 "From today: n days in a row" on each gauge matches a brute-force count (`tests/room.test.mjs`: rolling roll-off, calendar-year reset, fixed window end, travel modes, open trip, planned and other places ignored). Hand-check two rules on a device.
 
 ## PERF — Performance and resources
 
@@ -120,6 +123,7 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 
 - [ ] STORE-01 Confirm app IDs, version and build numbers, signing, distribution profile, ownership, and selected artifacts for each store.
 - [ ] STORE-02 Open each listing preview and review name, description, translations, age rating, availability, support contact, privacy link, and disclosures against the candidate and current store rules.
+- [ ] STORE-90 Translated App Store listings (de-DE, fr-FR, es-ES, pt-BR, it, nl-NL in `store-locales.cjs`) each say the app is in English, keep the scope note, and pass the helper's length checks. Native-speaker review not yet done.
 - [ ] STORE-03 Verify icons, screenshots, and previews show the actual app and supported features on the correct devices. Review originality, rights, legibility, and assets at their delivered size.
 - [ ] STORE-04 Run the reviewer setup path including demo instructions or sample data where needed. Verify the reviewer can reach and evaluate the primary feature.
 - [ ] STORE-05 Verify pricing and purchase behavior match the approved monetization model. A free launch without approved billing has no purchase SDK, paywall, limits tied to payment, or subscription claims.

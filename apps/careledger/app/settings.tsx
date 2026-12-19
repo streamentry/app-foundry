@@ -1,5 +1,6 @@
 import { Linking, StyleSheet, Text } from 'react-native';
 import Constants from 'expo-constants';
+import { TelemetryConsentToggle } from '@foundry/telemetry';
 import { LINKS } from '../src/links';
 import { useApp } from '../src/state/AppState';
 import { Banner, Body, Button, Screen, SectionLabel } from '../src/ui/components';
@@ -21,6 +22,7 @@ export default function Settings() {
       <DataSection run={run} busy={busy} refresh={refresh} />
       <SectionLabel icon="info">About</SectionLabel>
       <Body muted>Your records only. Not medical, billing or legal advice.</Body>
+      <TelemetryConsentToggle p={{ ink: p.ink, muted: p.muted, accent: p.accent, border: p.rule, surface: p.panel }} />
       <Button kind="quiet" icon="privacy" label="Privacy" accessibilityLabel="Open the privacy page" onPress={() => void Linking.openURL(LINKS.privacy)} />
       <Button kind="quiet" icon="info" label="Support" accessibilityLabel="Open the support page" onPress={() => void Linking.openURL(LINKS.support)} />
       <Text style={[styles.version, { color: p.muted }]}>{`Version ${Constants.expoConfig?.version ?? ''}`}</Text>

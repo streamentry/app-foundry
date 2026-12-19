@@ -13,14 +13,17 @@ offer to log an inspection.
 continuity logs kept separately. BeadMark derives continuity from the inspection log itself, so logging a weld
 updates the welder's continuity automatically. Competitor captures: TODO (human).
 
-**Design thesis and enduring principles:** *Stamp it.* Each inspection is a ticket that ends with a large ACCEPT or
+**Design thesis and enduring principles:** _Stamp it._ Each inspection is a ticket that ends with a large ACCEPT or
 REJECT stamp. Each welder has a continuity bar showing the days since the last use of each process, against the
 user's window. What should endure is that continuity is derived from records rather than typed, the window is set by
 the user, and logged tickets are immutable (corrections are new tickets that reference the original).
 
 **Distinct content hierarchy / primary action flow:**
+
 1. Home: a Continuity board with welders sorted by soonest lapse. Each row shows the stamp ID, name, and per-process
-   chips "GMAW · 142 d left" / "SMAW · LAPSED". Primary action: Log inspection.
+   chips "GMAW · 142 d left" / "SMAW · LAPSED". Primary action: Log inspection. The Lapsed, Due soon and OK readouts
+   are filters: tap one to keep only matching process chips and welders with a match, tap it again to show all, with
+   selected border, SHOWING word and spoken selected state. Counts stay global; zero-count filters are disabled.
 2. Log inspection (modal): project, joint ID, date, welder, process (SMAW, GMAW, FCAW, GTAW, SAW, other), position
    (free text), WPS reference (free text), result ACCEPT / REJECT. On REJECT, choose a defect type from an editable
    list (starter: porosity, undercut, crack, incomplete fusion, overlap, spatter, profile, other) and add a note.
@@ -30,9 +33,9 @@ the user, and logged tickets are immutable (corrections are new tickets that ref
 4. Projects: list. Project detail shows tickets, reject rate and a CSV export.
 5. Settings: continuity window in days (default 180, labelled "editable — set this to your code or company
    procedure"), and a reminder lead time.
-Continuity rule: for each welder × qualified process, the last use is the latest ticket date for that welder and
-process, or the qualified-on date if there are no tickets. Lapse date = last use + window days. Status is OK, DUE
-SOON (within the lead days) or LAPSED. Rejected welds still count as process use, and the help text says so.
+   Continuity rule: for each welder × qualified process, the last use is the latest ticket date for that welder and
+   process, or the qualified-on date if there are no tickets. Lapse date = last use + window days. Status is OK, DUE
+   SOON (within the lead days) or LAPSED. Rejected welds still count as process use, and the help text says so.
 
 Reminders: optional local notifications before lapse.
 
@@ -40,6 +43,7 @@ Reminders: optional local notifications before lapse.
 weight 900) and system body text. Day counts use tabular digits.
 
 **Semantic light + dark palettes:** Steel and stamp ink.
+
 - Light: canvas `#ECEDEE`, panel `#FFFFFF`, well `#DFE2E5`, ink `#15181B`, muted `#4B535B`, rule `#C3C8CD`,
   accent `#3D4B57`, accept `#1E6B3A`, reject `#AE2328`, soon `#8A4B00`, onAccent `#FFFFFF`.
 - Dark: canvas `#0F1113`, panel `#181B1E`, well `#22262A`, ink `#ECEEF0`, muted `#B0B7BE`, rule `#353B41`,
@@ -63,12 +67,14 @@ sheet.
 **Localization / RTL / dynamic-type checks:** Stamps never clip and process chips wrap.
 
 **Usability targets:** An inspector logs a rejected weld with a defect and note in under 40 seconds. The continuity
-board matches a hand-kept log.
+board matches a hand-kept log. With 60 welders and 10,000 tickets, lapsed or due-soon processes are isolated in one tap.
 
 **Three design anti-patterns / explicit do-not-copy list:** (1) No AWS D1.1 / ASME IX acceptance criteria text or
 claims of code conformance. (2) No editable past tickets. (3) No red/green-only status without words.
 
-**Date, owner and design-review evidence:** 2026-12-05, App Foundry agent draft. Human review pending.
+**Date, owner and design-review evidence:** 2026-12-05, App Foundry agent draft. 2026-12-16: continuity count
+readouts became Lapsed/Due soon/OK filters with pure `filterContinuityBoard` tests; simulator captures recorded in
+QA.md. Human review and five-user timing remain pending.
 
 ## Performance budgets
 
@@ -77,7 +83,19 @@ Flow: open the app (continuity board), log a ticket, save.
 
 ```json
 {
-  "ios": { "coldStartP90Ms": 1500, "feedbackP95Ms": 100, "slowFramesPercent": 2, "peakMemoryMiB": 230, "downloadMiB": 40 },
-  "android": { "coldStartP90Ms": 2200, "feedbackP95Ms": 150, "slowFramesPercent": 4, "peakMemoryMiB": 280, "downloadMiB": 45 }
+  "ios": {
+    "coldStartP90Ms": 1500,
+    "feedbackP95Ms": 100,
+    "slowFramesPercent": 2,
+    "peakMemoryMiB": 230,
+    "downloadMiB": 40
+  },
+  "android": {
+    "coldStartP90Ms": 2200,
+    "feedbackP95Ms": 150,
+    "slowFramesPercent": 4,
+    "peakMemoryMiB": 280,
+    "downloadMiB": 45
+  }
 }
 ```

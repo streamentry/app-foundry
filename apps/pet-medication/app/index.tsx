@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Alert, Pressable, Text, View } from 'react-native';
 import { BrandHeading, DateField, ErrorLine, Field, Screen, Tap, dayKey, niceDay, uniqueId, useLocalRecords, useProductTheme } from '@foundry/mobile-kit';
 import { makeTreatment, recordGiven, treatmentRemaining, undoLast, type Treatment } from '../src/domain';
+import { YourData } from '../src/YourData';
 
 export default function PetScreen() {
   const {theme,p}=useProductTheme('pet-medication');
@@ -86,6 +87,7 @@ export default function PetScreen() {
       <Tap p={p} label={editing?'Save changes':'Add treatment'} onPress={()=>{void save();}} disabled={store.loading}/>
       {editing?<Tap p={p} label="Cancel edit" kind="quiet" onPress={()=>{setEditing(null);setPet('');setName('');}}/>:null}
     </View>
+    <YourData p={p} />
     <Text style={{color:p.muted,fontSize:12,lineHeight:20}}>A recordkeeping tool, not veterinary guidance. Consult your veterinarian about dosing and missed treatments. No reminders, accounts or synchronization in this MVP.</Text>
   </Screen>;
 }

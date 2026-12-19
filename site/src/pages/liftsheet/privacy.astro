@@ -1,4 +1,5 @@
 ---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { supportEmail } from '../../data/site';
 
@@ -7,7 +8,7 @@ export const prerender = true;
 
 <SiteLayout
   title="LiftSheet privacy"
-  description="How LiftSheet stores inspection and estimate records."
+  description="How LiftSheet stores inspection and estimate records. Read what is stored, where it stays and how to delete it."
   path="/liftsheet/privacy/"
 >
   <article class="page-width document-page">
@@ -31,7 +32,7 @@ export const prerender = true;
         name of the person who answered, the date, the method and a note); the numbers of deleted inspections so they
         are never reused; and your shop details (business name, contact details, labor rate, markup, currency and
         odometer unit). These are kept in a local database on your device. LiftSheet has no account, cloud sync,
-        advertising, analytics or tracking, makes no network requests, and Tini Apps does not receive your records.
+        advertising or tracking, and Tini Apps does not receive your records.
       </p>
 
       <h2>Purchases</h2>
@@ -52,6 +53,8 @@ export const prerender = true;
 
       <h2>Children</h2>
       <p>LiftSheet is not directed to children and does not knowingly collect information from them.</p>
+
+      <UsageStatistics appName="LiftSheet" />
 
       <h2>Contact</h2>
       {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}

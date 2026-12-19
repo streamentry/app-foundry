@@ -10,10 +10,11 @@ Ten independent Expo app packages coexist under apps/*. The earlier Shift Calend
 - packages/mobile-kit/src/store.ts — serialized asynchronous writes to app-private SQLite KV store.
 - packages/mobile-kit/src/ui.tsx — semantic buttons, date/time pickers and accessible inputs.
 - packages/design-system — semantic light/dark visual identity, not a generic interchangeable layout.
+- packages/telemetry — `TelemetryProvider`, the Settings switch and the anonymous usage statistics client; wrapped around every app's root.
 
 ## Privacy, safety and constraints
 
-Each app's OS sandbox and bundle ID are separate; no account, and no backend by default. A feature that cannot run on the device (such as AI inference) uses a Cloudflare Worker under [ADR 0003](docs/adrs/0003-cloudflare-workers-backend-and-ai-inference.md). Data cannot automatically follow users to other devices, and recordkeeping-sensitive apps require a documented recovery and privacy policy before publication. Medical, pet and elderly apps make no diagnostic or clinical claims; do not market local reminders as guaranteed safety alarms. No production signing, payment or GPS configured.
+Each app's OS sandbox and bundle ID are separate; no account, and no backend for user content by default. Every app sends anonymous usage statistics (app opens, session length, feature counts; never content) to our own telemetry service through `packages/telemetry` (`@foundry/telemetry`): on by default, with a Settings switch ([docs/TELEMETRY.md](docs/TELEMETRY.md)). A feature that cannot run on the device (such as AI inference) uses a Cloudflare Worker under [ADR 0003](docs/adrs/0003-cloudflare-workers-backend-and-ai-inference.md). Data cannot automatically follow users to other devices, and recordkeeping-sensitive apps require a documented recovery and privacy policy before publication. Medical, pet and elderly apps make no diagnostic or clinical claims; do not market local reminders as guaranteed safety alarms. No production signing, payment or GPS configured.
 
 Only create more shared abstraction when repeated real product needs justify it. See docs/PORTFOLIO.md and docs/RELEASE.md.
 

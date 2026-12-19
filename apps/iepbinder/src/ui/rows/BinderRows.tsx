@@ -1,11 +1,11 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@foundry/icons';
 import {
-  CLAIM_LABELS, INCIDENT_LABELS, MEETING_LABELS, openCount, outstandingMinor, overdueCount, type Claim, type Incident, type Meeting,
+  CLAIM_LABELS, INCIDENT_LABELS, MEETING_LABELS, followUpDue, openCount, outstandingMinor, overdueCount, type Claim, type Incident, type Meeting,
 } from '../../domain/index.ts';
 import { money, plural, showDate, showDay, showTime } from '../format';
 import { StatusChip } from '../status';
-import { claimTone, incidentTone, space, tabular, useBinderTheme } from '../theme';
+import { claimTone, incidentTone, space, tabular, useBinderTheme, type Tone } from '../theme';
 import { ListRow } from './ListRow';
 
 export function MeetingRow({ meeting, today, onPress }: { meeting: Meeting; today: string; onPress: () => void }) {
@@ -49,22 +49,25 @@ export function IncidentRow({ incident, onPress }: { incident: Incident; onPress
   );
 }
 
-export function ClaimRow({ claim, currency, onPress }: { claim: Claim; currency: string; onPress: () => void }) {
+export function ClaimRow({ claim, currency, today, onPress }: { claim: Claim; currency: string; today: string; onPress: () => void }) {
   const { p } = useBinderTheme();
   const status = CLAIM_LABELS[claim.status];
   const owed = money(outstandingMinor(claim), currency);
+  const due = followUpDue(claim, today);
+  const followUp: Tone = { color: p.dueSoon, icon: 'bell', label: 'Follow up' };
   return (
     <ListRow
       icon="receipt"
       tint={p.tabClaims}
       title={claim.provider}
       subtitle={`${claim.service} · ${showDay(claim.serviceOn)}`}
-      label={`${claim.provider}, ${claim.service}, ${showDate(claim.serviceOn)}, outstanding ${owed}, ${status}`}
+      label={`${claim.provider}, ${claim.service}, ${showDate(claim.serviceOn)}, outstanding ${owed}, ${status}${due ? ', follow up due' : ''}`}
       onPress={onPress}
       trailing={(
         <View style={styles.claimEnd}>
           <Text style={[styles.amount, tabular, { color: p.ink }]}>{owed}</Text>
           <StatusChip tone={claimTone(p, claim.status, status)} />
+          {due ? <StatusChip tone={followUp} /> : null}
         </View>
       )}
     />

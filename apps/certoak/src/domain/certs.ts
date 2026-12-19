@@ -439,6 +439,60 @@ export function suggestNextCycle(current: Cycle): Pick<Cycle, 'start' | 'end' | 
   return { start, end: addDays(start, daysBetween(current.start, current.end)), requiredQuarters: current.requiredQuarters };
 }
 
+export interface CategoryTotal {
+  readonly category: Category;
+  readonly quarters: number;
+}
+
+/** Quarter-credits per category for one cycle, counting only entries dated inside it. Categories with zero are omitted. */
+export function categoryTotals(cycle: Cycle, entries: readonly CreditEntry[]): CategoryTotal[] {
+  const sums = new Map<Category, number>();
+  for (const e of entries) {
+    if (e.cycleId !== cycle.id || !inCycle(cycle, e.date)) continue;
+    sums.set(e.category, (sums.get(e.category) ?? 0) + e.quarters);
+  }
+  return CATEGORIES.flatMap((category) => {
+    const quarters = sums.get(category) ?? 0;
+    return quarters > 0 ? [{ category, quarters }] : [];
+  });
+}
+
+export interface EntryDraft {
+  readonly date: DateKey;
+  readonly title: string;
+  readonly provider: string;
+  readonly category: Category;
+  readonly quarters: number;
+  readonly evidence: string;
+  readonly note: string;
+  readonly status: EntryStatus;
+}
+
+/** Copies the reusable fields of an entry into a new draft dated `today`, with evidence and note cleared and status 'logged'. */
+export function repeatDraft(entry: CreditEntry, today: DateKey): EntryDraft {
+  return {
+    date: assertDateKey(today),
+    title: entry.title,
+    provider: entry.provider,
+    category: entry.category,
+    quarters: entry.quarters,
+    evidence: '',
+    note: '',
+    status: 'logged',
+  };
+}
+
+export interface EvidenceGaps {
+  readonly count: number;
+  readonly quarters: number;
+}
+
+/** Counted in-cycle entries that have no evidence (blank or whitespace-only), with their total quarters. */
+export function evidenceGaps(cycle: Cycle, entries: readonly CreditEntry[]): EvidenceGaps {
+  const missing = entries.filter((e) => e.cycleId === cycle.id && inCycle(cycle, e.date) && e.evidence.trim() === '');
+  return { count: missing.length, quarters: missing.reduce((sum, e) => sum + e.quarters, 0) };
+}
+
 // ───────────────────────── Summaries & wording ─────────────────────────
 
 export interface CertSummary {

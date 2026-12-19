@@ -115,7 +115,7 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 ## PRIV — Privacy, security, and trust
 
 - [ ] PRIV-01 Review each permission and data flow against the declared user purpose. Request permissions at point of need and handle denial or revocation clearly.
-- [ ] PRIV-02 Verify the app's actual network, storage, backup, deletion, and SDK behavior matches its privacy disclosures. Confirm any telemetry has explicit approval.
+- [ ] PRIV-02 Verify the app's actual network, storage, backup, deletion, and SDK behavior matches its privacy disclosures. Confirm the anonymous usage statistics match docs/TELEMETRY.md and that the Settings switch turns them off.
 - [ ] PRIV-03 Inspect the candidate's logs, build configuration, assets, exports, screenshots, and other evidence for credentials and identifiable user data.
 - [ ] PRIV-04 Review how input, files, links, and stored values are validated at trust boundaries. Confirm malformed input fails safely and cannot silently overwrite user data.
 - [ ] PRIV-05 Review dependency and configuration risks that affect the candidate. Verify shipping builds contain only the intended entitlements, permissions, endpoints, and debug settings.
@@ -131,7 +131,7 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] STORE-05 Verify pricing and purchase behavior match the approved monetization model. A free launch without approved billing has no purchase SDK, paywall, limits tied to payment, or subscription claims.
 - [ ] STORE-06 (If billing is approved) Test purchase, pending, cancellation, unavailable products, restore, expiry, and reinstall in the store test environment. Check disclosures and data access when entitlement changes.
 - [ ] STORE-07 Verify store notes, supported devices and locales, and contact or recovery paths are current and that any unpublished prototype functions are absent from claims.
-- [ ] STORE-90 Results and listing say results are calculations from the entered values and are not a code reference: no claim of NEC or other code compliance, conductor sizing approval or electrical safety, and the app has no permissions and no network requests.
+- [ ] STORE-90 Results and listing say results are calculations from the entered values and are not a code reference: no claim of NEC or other code compliance, conductor sizing approval or electrical safety, and the app asks for no permissions.
 
 ## REL — Verification and release
 
@@ -141,6 +141,10 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] REL-04 Independently inspect evidence for the primary flow, difficult paths, performance, accessibility, and store truthfulness. Verify that there are zero open defects, including cosmetic and copy defects.
 - [ ] REL-05 Verify the rollout and incident response plan, who owns support, and how to pause, recover, or issue a fix without invalidating user data.
 - [ ] REL-06 Have the reviewer sign off on each score with the evidence in the scorecard. Confirm the publication approval covers the exact artifacts.
+
+## Review request
+
+- [ ] Review request: completion event = a calculation saved to a job sheet, asked from the calculators home after it gains focus; never during purchase, onboarding, errors or active work. Verify fresh install (no request), third completion on a third day (request), dismissal (no retry), update within 120 days (no request), offline.
 
 ## App-specific evidence and notes
 

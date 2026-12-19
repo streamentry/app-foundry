@@ -13,7 +13,7 @@ npm run idea:start -- scale-rota
 
 ## Current scope
 
-Log feeding, sheds and enclosure care per animal. Shared offline Idea Lab renderer: typed inputs, local CRUD, journal workflow, CSV and confirmation-gated JSON export/restore. Private, local records. No account, billing, backend, telemetry or scheduled notifications.
+Log feeding, sheds and enclosure care per animal. Shared offline Idea Lab renderer: typed inputs, local CRUD, journal workflow, CSV and confirmation-gated JSON export/restore. Private, local records. No account, billing or scheduled notifications. Anonymous usage statistics (app opens, session length, feature counts) go to our own server, are not linked to you and are on until you turn them off in "Your data".
 
 Fields: Reptile / enclosure; Care date; Care event; Weight (g); Food or feeder; Observation.
 

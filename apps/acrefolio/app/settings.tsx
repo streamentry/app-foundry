@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Alert, Linking, StyleSheet, Switch, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import Constants from 'expo-constants';
+import { TelemetryConsentToggle } from '@foundry/telemetry';
 import { deleteAllRecords } from '../src/data/repository';
 import { describeBackup } from '../src/domain/property';
 import { pickBackup, restoreBackup, shareBackup, shareServiceCSV } from '../src/services/files';
@@ -125,6 +126,7 @@ export default function Settings() {
 
       <SectionLabel>About</SectionLabel>
       <Body muted>A record keeper, not advice on water safety, health or code. Follow your contractor and local authority.</Body>
+      <TelemetryConsentToggle p={{ ink: p.ink, muted: p.muted, accent: p.accent, border: p.rule, surface: p.paper }} />
       <Button kind="quiet" icon="privacy" label="Privacy" onPress={() => void Linking.openURL(LINKS.privacy)} />
       <Button kind="quiet" icon="info" label="Support" onPress={() => void Linking.openURL(LINKS.support)} />
       <Text style={[styles.version, { color: p.muted }]}>Version {Constants.expoConfig?.version ?? '—'}</Text>

@@ -4,7 +4,7 @@ import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
 import { Icon } from '@foundry/icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { sortTrips, type Trip } from '../src/domain/index.ts';
+import { placesUsed, roomFrom, sortTrips, type Trip } from '../src/domain/index.ts';
 import { useApp } from '../src/state/AppState';
 import { Button, EmptyState, IconButton, Screen, SectionLabel } from '../src/ui/components';
 import { ErrorRecovery } from '../src/ui/ErrorRecovery';
@@ -36,6 +36,11 @@ export default function Home() {
   const insets = useSafeAreaInsets();
   const { records, today } = app;
   const latest = useMemo(() => sortTrips(records.trips).slice(0, LATEST), [records.trips]);
+  const order = useMemo(() => placesUsed(records.trips), [records.trips]);
+  const rooms = useMemo(
+    () => new Map(records.rules.map((r) => [r.id, roomFrom(r, records.trips, today, today)])),
+    [records.rules, records.trips, today],
+  );
 
   if (app.loading) {
     return <View style={[styles.center, { backgroundColor: p.canvas }]}><ActivityIndicator accessibilityLabel="Opening your records" color={p.accent} /></View>;
@@ -52,7 +57,7 @@ export default function Home() {
         <IconButton icon="settings" label="Settings" onPress={() => router.push('/settings')} />
       </View>
       {app.summaries.length === 0 ? <NoRules /> : app.summaries.map((s) => (
-        <RuleGauge key={s.rule.id} summary={s} onPress={() => router.push({ pathname: '/rule-form', params: { id: s.rule.id } })} />
+        <RuleGauge key={s.rule.id} summary={s} room={rooms.get(s.rule.id)} today={today} onPress={() => router.push({ pathname: '/rule-form', params: { id: s.rule.id } })} />
       ))}
       <YearSection trips={records.trips} today={today} />
       <NavTiles
@@ -70,7 +75,7 @@ export default function Home() {
       <FlashList
         data={latest}
         renderItem={({ item }: { item: Trip }) => (
-          <TripRow trip={item} today={today} onPress={() => router.push({ pathname: '/trip-form', params: { id: item.id } })} />
+          <TripRow trip={item} today={today} order={order} onPress={() => router.push({ pathname: '/trip-form', params: { id: item.id } })} />
         )}
         keyExtractor={(t) => t.id}
         ListHeaderComponent={header}

@@ -1,19 +1,53 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  awgCircularMils, awgDiameterInches, awgLabel, csvCell, formatExact, formatSig, makeBackup, makeSaved, makeSheet,
-  newId, parseBackup, parseConductorSize, parseNumber, readPositive, sheetToText, solveAwg, solveOhm, solveVDrop,
-  summarizeSheets, suggestTitle, toCSV, workingLines, K_DEFAULTS, MM2_PER_CMIL,
+  awgCircularMils,
+  awgDiameterInches,
+  awgLabel,
+  csvCell,
+  formatExact,
+  formatSig,
+  makeBackup,
+  makeSaved,
+  makeSheet,
+  newId,
+  parseBackup,
+  parseConductorSize,
+  parseNumber,
+  readPositive,
+  sheetToText,
+  solveAwg,
+  solveOhm,
+  solveVDrop,
+  summarizeSheets,
+  filterSheets,
+  suggestTitle,
+  toCSV,
+  workingLines,
+  K_DEFAULTS,
+  MM2_PER_CMIL,
 } from '../src/domain/index.ts';
 
 const near = (actual, expected, tolerance, message) =>
   assert.ok(Math.abs(actual - expected) <= tolerance, `${message ?? ''} ${actual} vs ${expected}`);
-const within = (actual, expected, fraction) => near(actual, expected, Math.abs(expected) * fraction);
+const within = (actual, expected, fraction) =>
+  near(actual, expected, Math.abs(expected) * fraction);
 
-const vd = (over = {}) => solveVDrop({
-  system: 'single', material: 'copper', k: '12.9', sizeMode: 'size', size: '2', cm: '', lengthUnit: 'ft',
-  length: '200', current: '100', voltage: '240', limit: '', ...over,
-});
+const vd = (over = {}) =>
+  solveVDrop({
+    system: 'single',
+    material: 'copper',
+    k: '12.9',
+    sizeMode: 'size',
+    size: '2',
+    cm: '',
+    lengthUnit: 'ft',
+    length: '200',
+    current: '100',
+    voltage: '240',
+    limit: '',
+    ...over,
+  });
 const out = (result, symbol) => {
   assert.equal(result.status, 'ok', JSON.stringify(result));
   return result.calculation.outputs.find((o) => o.symbol === symbol);
@@ -26,7 +60,18 @@ test('number parsing is strict and locale tolerant', () => {
   assert.equal(parseNumber('12,5'), 12.5);
   assert.equal(parseNumber('.5'), 0.5);
   assert.equal(parseNumber('-3'), -3);
-  for (const bad of ['1e3', 'abc', '1,234.5', '1,2,3', 'Infinity', 'NaN', '--1', '1 2', '0x10', '12.5.1']) {
+  for (const bad of [
+    '1e3',
+    'abc',
+    '1,234.5',
+    '1,2,3',
+    'Infinity',
+    'NaN',
+    '--1',
+    '1 2',
+    '0x10',
+    '12.5.1',
+  ]) {
     assert.throws(() => parseNumber(bad), RangeError, bad);
   }
   assert.equal(readPositive('').value, null);
@@ -55,18 +100,37 @@ test('three significant figures with the exact value kept', () => {
 
 test("Ohm's law: every pair solves both unknowns with the formula shown", () => {
   const cases = [
-    [{ v: '120', i: '10' }, { R: 12, P: 1200 }],
-    [{ v: '120', r: '12' }, { I: 10, P: 1200 }],
-    [{ v: '120', p: '1200' }, { I: 10, R: 12 }],
-    [{ i: '10', r: '12' }, { V: 120, P: 1200 }],
-    [{ i: '10', p: '1200' }, { V: 120, R: 12 }],
-    [{ r: '12', p: '1200' }, { V: 120, I: 10 }],
+    [
+      { v: '120', i: '10' },
+      { R: 12, P: 1200 },
+    ],
+    [
+      { v: '120', r: '12' },
+      { I: 10, P: 1200 },
+    ],
+    [
+      { v: '120', p: '1200' },
+      { I: 10, R: 12 },
+    ],
+    [
+      { i: '10', r: '12' },
+      { V: 120, P: 1200 },
+    ],
+    [
+      { i: '10', p: '1200' },
+      { V: 120, R: 12 },
+    ],
+    [
+      { r: '12', p: '1200' },
+      { V: 120, I: 10 },
+    ],
   ];
   for (const [entered, expected] of cases) {
     const result = solveOhm({ v: '', i: '', r: '', p: '', ...entered });
     assert.equal(result.status, 'ok');
     assert.equal(result.calculation.outputs.length, 2);
-    for (const [symbol, value] of Object.entries(expected)) within(out(result, symbol).value, value, 1e-12);
+    for (const [symbol, value] of Object.entries(expected))
+      within(out(result, symbol).value, value, 1e-12);
     for (const o of result.calculation.outputs) {
       assert.match(o.formula, /^[VIRP] = /);
       assert.match(o.substitution, /^[VIRP] = /);
@@ -77,7 +141,13 @@ test("Ohm's law: every pair solves both unknowns with the formula shown", () => 
   assert.equal(out(r, 'R').substitution, 'R = 120 ÷ 10');
   assert.equal(out(r, 'P').formula, 'P = V × I');
   assert.equal(out(r, 'R').rounding, 'R = 12 Ω');
-  assert.deepEqual(r.calculation.inputs.map((i) => [i.label, i.entered, i.value, i.unit]), [['Voltage', '120', 120, 'V'], ['Current', '10', 10, 'A']]);
+  assert.deepEqual(
+    r.calculation.inputs.map((i) => [i.label, i.entered, i.value, i.unit]),
+    [
+      ['Voltage', '120', 120, 'V'],
+      ['Current', '10', 10, 'A'],
+    ],
+  );
 });
 
 test("Ohm's law: validation messages and rounding step", () => {
@@ -164,7 +234,15 @@ test('voltage drop: 100 A, 200 ft, #2 Cu, 240 V single-phase', () => {
 });
 
 test('voltage drop: three-phase, aluminium, kcmil, metres and direct circular mils', () => {
-  const three = vd({ system: 'three', size: '250', material: 'aluminium', k: '21.2', current: '80', length: '300', voltage: '480' });
+  const three = vd({
+    system: 'three',
+    size: '250',
+    material: 'aluminium',
+    k: '21.2',
+    current: '80',
+    length: '300',
+    voltage: '480',
+  });
   near(out(three, 'VD').value, (Math.sqrt(3) * 21.2 * 80 * 300) / 250000, 1e-9);
   assert.equal(out(three, 'VD').formula, 'VD = √3 × K × I × L ÷ CM');
   assert.ok(three.calculation.inputs.some((i) => i.label === 'K (aluminium)' && i.value === 21.2));
@@ -204,12 +282,16 @@ test('voltage drop: limit verdict, boundaries and errors', () => {
 test('suggested titles and working lines', () => {
   assert.equal(suggestTitle(vd().calculation), 'Voltage drop · 100 A · 2');
   assert.equal(suggestTitle(solveAwg('12').calculation), 'Circular mils · 12 AWG');
-  assert.equal(suggestTitle(solveOhm({ v: '120', i: '10', r: '', p: '' }).calculation), "Ohm's law · R = 12 Ω");
+  assert.equal(
+    suggestTitle(solveOhm({ v: '120', i: '10', r: '', p: '' }).calculation),
+    "Ohm's law · R = 12 Ω",
+  );
   assert.equal(workingLines(vd().calculation.outputs).length % 3, 0);
 });
 
 const NOW = '2026-12-05T10:00:00.000Z';
-const sheet = (over = {}) => makeSheet({ id: 's1', name: 'Kitchen feeder', note: 'Panel B', createdAt: NOW, ...over });
+const sheet = (over = {}) =>
+  makeSheet({ id: 's1', name: 'Kitchen feeder', note: 'Panel B', createdAt: NOW, ...over });
 const saved = (id, sheetId, at, calc = vd().calculation, title = 'Feeder drop') =>
   makeSaved({ id, sheetId, title, savedAt: at, calculation: calc });
 
@@ -221,12 +303,25 @@ test('sheet and saved-calculation validation', () => {
   assert.throws(() => sheet({ id: 'bad id!' }), RangeError);
   assert.throws(() => sheet({ createdAt: 'yesterday' }), RangeError);
   assert.throws(() => saved('c1', 's1', NOW, vd().calculation, '  '), /title/);
-  assert.throws(() => makeSaved({ id: 'c1', sheetId: 's1', title: 't', savedAt: NOW, calculation: { kind: 'ohm' } }), RangeError);
+  assert.throws(
+    () =>
+      makeSaved({
+        id: 'c1',
+        sheetId: 's1',
+        title: 't',
+        savedAt: NOW,
+        calculation: { kind: 'ohm' },
+      }),
+    RangeError,
+  );
   const calc = vd().calculation;
   assert.throws(() => saved('c1', 's1', NOW, { ...calc, verdict: 'maybe' }), RangeError);
   assert.throws(() => saved('c1', 's1', NOW, { ...calc, outputs: [] }), /at least one/);
   assert.throws(() => saved('c1', 's1', NOW, { ...calc, kind: 'ampacity' }), /not recognised/);
-  assert.throws(() => saved('c1', 's1', NOW, { ...calc, outputs: [{ ...calc.outputs[0], value: NaN }] }), RangeError);
+  assert.throws(
+    () => saved('c1', 's1', NOW, { ...calc, outputs: [{ ...calc.outputs[0], value: NaN }] }),
+    RangeError,
+  );
   assert.equal(newId('sheet', 1, () => 0).startsWith('sheet_'), true);
 });
 
@@ -234,15 +329,29 @@ test('sheet summaries sort by latest activity', () => {
   const a = sheet({ id: 'a', name: 'A', createdAt: '2026-12-01T00:00:00.000Z' });
   const b = sheet({ id: 'b', name: 'B', createdAt: '2026-12-02T00:00:00.000Z' });
   const c = sheet({ id: 'c', name: 'C', createdAt: '2026-11-01T00:00:00.000Z' });
-  const calcs = [saved('1', 'a', '2026-12-04T00:00:00.000Z'), saved('2', 'a', '2026-12-03T00:00:00.000Z')];
+  const calcs = [
+    saved('1', 'a', '2026-12-04T00:00:00.000Z'),
+    saved('2', 'a', '2026-12-03T00:00:00.000Z'),
+  ];
   const summary = summarizeSheets([c, b, a], calcs);
-  assert.deepEqual(summary.map((s) => [s.sheet.id, s.count]), [['a', 2], ['b', 0], ['c', 0]]);
+  assert.deepEqual(
+    summary.map((s) => [s.sheet.id, s.count]),
+    [
+      ['a', 2],
+      ['b', 0],
+      ['c', 0],
+    ],
+  );
   assert.equal(summary[0].lastAt, '2026-12-04T00:00:00.000Z');
 });
 
 test('text export shows inputs, working and verdict', () => {
   const s = sheet();
-  const text = sheetToText(s, [saved('c1', 's1', NOW, vd({ limit: '3' }).calculation), saved('c2', 'other', NOW)], new Date(NOW));
+  const text = sheetToText(
+    s,
+    [saved('c1', 's1', NOW, vd({ limit: '3' }).calculation), saved('c2', 'other', NOW)],
+    new Date(NOW),
+  );
   assert.match(text, /^AmpBench job sheet: Kitchen feeder\nNote: Panel B\nExported: 2026-12-05/);
   assert.match(text, /1\. Feeder drop \(Voltage drop, saved 2026-12-05\)/);
   assert.match(text, /VD = 2 × K × I × L ÷ CM/);
@@ -262,7 +371,9 @@ test('CSV escapes quotes and neutralises spreadsheet formulas', () => {
   const csv = toCSV([s], [saved('c1', 's1', NOW)]);
   const lines = csv.split('\r\n');
   assert.equal(lines[0], 'Sheet,Sheet note,Saved,Title,Type,Inputs,Results,Working,Verdict');
-  assert.ok(lines[1].startsWith('"\'=HYPERLINK(""x"")","\'+1,2",2026-12-05,Feeder drop,Voltage drop,'));
+  assert.ok(
+    lines[1].startsWith('"\'=HYPERLINK(""x"")","\'+1,2",2026-12-05,Feeder drop,Voltage drop,'),
+  );
   assert.ok(csv.endsWith('\r\n'));
   assert.equal(toCSV([s], []).split('\r\n').length, 2);
   assert.equal(toCSV([], [saved('c1', 's1', NOW)]).split('\r\n').length, 2);
@@ -271,31 +382,131 @@ test('CSV escapes quotes and neutralises spreadsheet formulas', () => {
 test('backup round-trips and rejects anything malformed', () => {
   const s1 = sheet();
   const s2 = sheet({ id: 's2', name: 'Barn' });
-  const calcs = [saved('c1', 's1', NOW), saved('c2', 's2', NOW, solveAwg('4/0').calculation, 'Wire')];
+  const calcs = [
+    saved('c1', 's1', NOW),
+    saved('c2', 's2', NOW, solveAwg('4/0').calculation, 'Wire'),
+  ];
   const file = JSON.stringify(makeBackup([s1, s2], calcs, new Date(NOW)));
   const back = parseBackup(file);
   assert.deepEqual(back.sheets, [s1, s2]);
   assert.deepEqual(back.calculations, calcs);
   assert.equal(back.exportedAt, NOW);
-  const mutate = (fn) => { const o = JSON.parse(file); fn(o); return JSON.stringify(o); };
+  const mutate = (fn) => {
+    const o = JSON.parse(file);
+    fn(o);
+    return JSON.stringify(o);
+  };
   const bad = {
     'not JSON': 'not json',
-    'wrong format': mutate((o) => { o.format = 'other'; }),
-    'newer version': mutate((o) => { o.version = 2; }),
-    'old version': mutate((o) => { o.version = 0; }),
-    'missing lists': mutate((o) => { delete o.calculations; }),
-    'duplicate sheet': mutate((o) => { o.sheets[1].id = 's1'; }),
-    'duplicate calculation': mutate((o) => { o.calculations[1].id = 'c1'; }),
-    'orphan calculation': mutate((o) => { o.calculations[0].sheetId = 'ghost'; }),
-    'bad sheet name': mutate((o) => { o.sheets[0].name = ''; }),
-    'bad calculation kind': mutate((o) => { o.calculations[0].calculation.kind = 'ampacity'; }),
-    'NaN-like value': mutate((o) => { o.calculations[0].calculation.outputs[0].value = 'x'; }),
-    'bad date': mutate((o) => { o.calculations[0].savedAt = 'later'; }),
+    'wrong format': mutate((o) => {
+      o.format = 'other';
+    }),
+    'newer version': mutate((o) => {
+      o.version = 2;
+    }),
+    'old version': mutate((o) => {
+      o.version = 0;
+    }),
+    'missing lists': mutate((o) => {
+      delete o.calculations;
+    }),
+    'duplicate sheet': mutate((o) => {
+      o.sheets[1].id = 's1';
+    }),
+    'duplicate calculation': mutate((o) => {
+      o.calculations[1].id = 'c1';
+    }),
+    'orphan calculation': mutate((o) => {
+      o.calculations[0].sheetId = 'ghost';
+    }),
+    'bad sheet name': mutate((o) => {
+      o.sheets[0].name = '';
+    }),
+    'bad calculation kind': mutate((o) => {
+      o.calculations[0].calculation.kind = 'ampacity';
+    }),
+    'NaN-like value': mutate((o) => {
+      o.calculations[0].calculation.outputs[0].value = 'x';
+    }),
+    'bad date': mutate((o) => {
+      o.calculations[0].savedAt = 'later';
+    }),
     'array root': '[]',
   };
-  for (const [name, text] of Object.entries(bad)) assert.throws(() => parseBackup(text), RangeError, name);
+  for (const [name, text] of Object.entries(bad))
+    assert.throws(() => parseBackup(text), RangeError, name);
   const empty = parseBackup(JSON.stringify(makeBackup([], [], new Date(NOW))));
   assert.deepEqual([empty.sheets.length, empty.calculations.length], [0, 0]);
-  const tooMany = mutate((o) => { o.calculations = Array.from({ length: 5001 }, () => o.calculations[0]); });
+  const tooMany = mutate((o) => {
+    o.calculations = Array.from({ length: 5001 }, () => o.calculations[0]);
+  });
   assert.throws(() => parseBackup(tooMany), /too large/);
+});
+
+test('job sheet search and sorting match name, note, saved calculation title or type', () => {
+  const z = sheet({
+    id: 'z',
+    name: 'Zebra kitchen',
+    note: 'Panel B',
+    createdAt: '2026-12-01T00:00:00.000Z',
+  });
+  const a = sheet({ id: 'a', name: 'alpha barn', note: '', createdAt: '2026-12-02T00:00:00.000Z' });
+  const m = sheet({
+    id: 'm',
+    name: 'Middle shop',
+    note: 'Panel A',
+    createdAt: '2026-11-01T00:00:00.000Z',
+  });
+  const calcs = [
+    saved('cz', 'z', '2026-12-04T00:00:00.000Z', vd().calculation, 'Feeder drop'),
+    saved(
+      'cm',
+      'm',
+      '2026-12-03T00:00:00.000Z',
+      solveOhm({ v: '120', i: '10', r: '', p: '' }).calculation,
+      'Ohm check',
+    ),
+  ];
+  const summaries = summarizeSheets([a, m, z], calcs);
+  assert.deepEqual(
+    summaries.map((s) => s.sheet.id),
+    ['z', 'm', 'a'],
+  );
+  assert.deepEqual(
+    filterSheets(summaries, calcs, '').map((s) => s.sheet.id),
+    ['z', 'm', 'a'],
+  );
+  assert.deepEqual(
+    filterSheets(summaries, calcs, '', 'name').map((s) => s.sheet.id),
+    ['a', 'm', 'z'],
+  );
+  assert.deepEqual(
+    filterSheets(summaries, calcs, '  KITCHEN ').map((s) => s.sheet.id),
+    ['z'],
+  );
+  assert.deepEqual(
+    filterSheets(summaries, calcs, 'panel b').map((s) => s.sheet.id),
+    ['z'],
+  );
+  assert.deepEqual(
+    filterSheets(summaries, calcs, 'feeder').map((s) => s.sheet.id),
+    ['z'],
+  );
+  assert.deepEqual(
+    filterSheets(summaries, calcs, 'voltage drop').map((s) => s.sheet.id),
+    ['z'],
+  );
+  assert.deepEqual(
+    filterSheets(summaries, calcs, 'middle').map((s) => s.sheet.id),
+    ['m'],
+  );
+  assert.deepEqual(
+    filterSheets(summaries, calcs, 'ohm').map((s) => s.sheet.id),
+    ['m'],
+  );
+  assert.deepEqual(
+    filterSheets(summaries, calcs, 'panel', 'name').map((s) => s.sheet.id),
+    ['m', 'z'],
+  );
+  assert.deepEqual(filterSheets(summaries, calcs, 'zzz'), []);
 });

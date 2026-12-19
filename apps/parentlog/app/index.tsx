@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { filterEntries, weekCells, withDayHeadings, type TimelineFilter, type TimelineItem } from '../src/domain/index.ts';
+import { addDays, filterEntries, handoverSummary, weekCells, withDayHeadings, type TimelineFilter, type TimelineItem } from '../src/domain/index.ts';
 import { useApp } from '../src/state/AppState';
 import { Button, EmptyState, IconButton, Screen } from '../src/ui/components';
 import { ErrorRecovery } from '../src/ui/ErrorRecovery';
@@ -11,6 +11,7 @@ import { FirstRun } from '../src/ui/FirstRun';
 import { BalanceRow } from '../src/ui/timeline/BalanceRow';
 import { FilterBar } from '../src/ui/timeline/FilterBar';
 import { DayHeading, TimelineRow } from '../src/ui/timeline/TimelineRow';
+import { SummaryLine } from '../src/ui/timeline/SummaryLine';
 import { WeekStrip } from '../src/ui/timeline/WeekStrip';
 import { space, useLogTheme } from '../src/ui/theme';
 
@@ -25,6 +26,7 @@ export default function Home() {
   const { records, entries } = app;
   const items = useMemo<TimelineItem[]>(() => withDayHeadings(filterEntries(entries, filter, day)), [entries, filter, day]);
   const cells = useMemo(() => weekCells(records.entries, app.today), [records.entries, app.today]);
+  const summary = useMemo(() => handoverSummary(records.entries, addDays(app.today, -29), app.today), [records.entries, app.today]);
 
   if (app.loading) {
     return <View style={[styles.center, { backgroundColor: p.canvas }]}><ActivityIndicator accessibilityLabel="Opening your log" color={p.accent} /></View>;
@@ -41,6 +43,7 @@ export default function Home() {
         <IconButton icon="settings" label="Settings" onPress={() => router.push('/settings')} />
       </View>
       <WeekStrip cells={cells} selected={day} onSelect={setDay} />
+      <SummaryLine summary={summary} onPress={() => { setFilter('late'); setDay(null); }} />
       <BalanceRow balance={app.balance} currency={settings.currency} otherLabel={settings.otherParentLabel} />
       {entries.length > 0 ? <FilterBar value={filter} onChange={setFilter} /> : null}
     </View>

@@ -18,19 +18,23 @@ months of store analytics.
 On the phone only, in SQLite: the label for the other parent, children's first names or initials, grace minutes, a
 saved split percent, currency, and entries. An entry holds its type, times, the UTC offset when it happened, optional
 children names, the typed text, an outcome or amount and share, its revisions and a withdrawal reason if any. No
-addresses, schools, photos, birth dates or contact details are asked for. No network, analytics, accounts or logging of
-record contents. Files leave the phone only when the user shares a PDF, CSV or backup.
+addresses, schools, photos, birth dates or contact details are asked for. No accounts, no third-party
+analytics and no logging of record contents. Entries leave the phone only when the user shares a PDF, CSV or backup. The
+app sends anonymous usage statistics (app opens, session length, feature counts) to our own server; Settings has an off
+switch (`docs/TELEMETRY.md`).
 
 ## What is in it
 
 - Home: a week strip of seven 44pt circles (a symbol per day's worst handover, tap to show one day), the shared-expense
-  balance at 28pt tabular, filter chips (All, Late, Incidents, Expenses) and a vertical day-spine timeline, newest
+  balance at 28pt tabular, a muted 30-day handover line (symbol, count and word per outcome; tap shows late and
+  missed), filter chips (All, Late, Incidents, Expenses) and a vertical day-spine timeline, newest
   first. One pinned action: Log.
 - Log (bottom sheet): Handover, Incident, Expense, Note.
 - Handover: scheduled time, actual time (default now), place, children, result (Happened, Missed, Cancelled with who).
   Late minutes = max(0, actual - scheduled) in whole minutes, seconds ignored. Outcome ON_TIME, LATE, MISSED or
   CANCELLED_AHEAD. A live preview shows how it will read. Grace is a setting that is 0 until set, and an entry records
-  the grace it was made with.
+  the grace it was made with. A new handover starts with the place, children and scheduled clock time of the last
+  handover ("From your last handover"); actual time and result are never carried over.
 - Incident: time, category, up to 500 characters ("Facts: who, what, when"), children, follow-up.
 - Expense: date, category, amount in cents, who paid, the other parent's share in percent (stored as basis points),
   description. Other parent's share = round-half-up(amount x bp / 10,000), once per expense; your share is the rest.
@@ -40,6 +44,8 @@ record contents. Files leave the phone only when the user shares a PDF, CSV or b
 - Revisions: editing records each changed field (was and now) as a new revision; the original and creation time stay.
   Nothing is overwritten and no-op edits write nothing. Withdrawing an entry needs a reason, keeps it in the log and in
   reports, and removes it from totals. Only delete-all removes records.
+- Forms: leaving with unsaved changes asks "Discard changes?"; after Save, screen readers hear what was recorded
+  ("Handover saved, 12 min late").
 - Exports (CSV, backup, raw copy, PDF) are written to the app cache only to open the share sheet and are deleted right after; Delete all also clears any left over in the cache.
 - Share: a dated PDF for a range (entries in time order, revision marks, withdrawn reasons, expense table and balance,
   footer "Created by the user in ParentLog on <date>. Not verified by any third party."), and a CSV of all entries

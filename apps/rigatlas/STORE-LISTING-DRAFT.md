@@ -11,8 +11,8 @@
 - Bundle / package ID: `app.runlumi.tiniapps.rigatlas` (availability not checked)
 - Category: Travel (candidate; alternative Productivity)
 - Age rating: 4+ / Everyone
-- Privacy policy: <https://tiniapps.runlumi.app/rigatlas/privacy/>
-- Support: <https://tiniapps.runlumi.app/rigatlas/support/>
+- Privacy policy: <https://runlumi.app/apps/rigatlas/privacy/>
+- Support: <https://runlumi.app/apps/rigatlas/support/>
 - Keyword hypotheses (unverified volume): RV maintenance schedule, motorhome service log, travel trailer maintenance,
   generator hours, winterize checklist
 
@@ -46,8 +46,9 @@ Play Console: create two subscription products with these IDs, each with one aut
 
 ## Data safety / privacy labels
 
-- Apple: Data Not Collected. No tracking.
-- Google Play: no data collected or shared.
+- Apple: Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID). Data Used to Track You: none. Collection can be turned off in Settings.
+- Google Play Data safety: App activity (App interactions) and Device or other IDs. Collected, not shared, encrypted in transit, purpose Analytics. Can be turned off in Settings.
+- Sends anonymous usage statistics (app opens, session length, feature counts) to our own server. Not linked to you, not used for tracking. Turn it off in Settings.
 - Purchases are handled by Apple/Google; the app reads entitlement on-device only.
 
 ## Outstanding before submission (owner)

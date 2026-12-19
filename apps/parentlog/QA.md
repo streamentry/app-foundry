@@ -22,6 +22,7 @@ default and the largest text size, and with reduce motion on and off. Nothing be
 - [ ] Filter to Late with no late handovers: "Nothing matches" with Show all.
 - [ ] Simulate an unreadable database: Home shows "Your records cannot be opened", Save copy opens the share sheet, Reset asks twice.
 - [ ] The app works in airplane mode. No network prompt appears at any point.
+- [ ] Settings shows "Share anonymous usage statistics" (only in a build with telemetry configured). It is on at first launch; turning it off survives a restart; the app works the same either way.
 
 ### Handover
 - [ ] Log, Handover, Save with defaults reads "On time". Scheduled 12 minutes earlier previews "12 min late" and saves LATE.
@@ -30,6 +31,11 @@ default and the largest text size, and with reduce motion on and off. Nothing be
 - [ ] Cancelled: asks who cancelled; Save is refused until chosen. Cancelled ahead shows the word and a close symbol.
 - [ ] Time zone: change the device time zone, reopen an old entry: it shows the original local time.
 - [ ] Saving fast with two taps creates one entry.
+- [ ] After one handover, a new handover shows "From your last handover" with its place, children and scheduled clock
+      time on today; actual time is now and the result is Happened. Withdraw that handover: the next form uses the one
+      before it. With no handovers, no line and empty fields.
+- [ ] Change a field on any form and swipe down: "Discard changes?" appears; Keep editing stays, Discard closes. An
+      untouched form (including a pre-filled handover) closes without asking. Save never asks.
 
 ### Incident, expense and note
 - [ ] Incident with 501 characters is stopped at 500; empty text is rejected. Category chips announce selection.
@@ -52,6 +58,8 @@ default and the largest text size, and with reduce motion on and off. Nothing be
 - [ ] Week strip shows seven days, oldest first, a symbol per worst state, and tapping a day filters the timeline; tapping again clears it.
 - [ ] At the largest text size the week strip wraps to two rows and nothing is cut off.
 - [ ] Late filter lists late and missed handovers across all dates, newest first.
+- [ ] The 30-day line under the week strip shows symbol, number and word for each non-zero outcome, ignores withdrawn
+      entries, is hidden with no handovers in 30 days, and tapping it selects Late.
 - [ ] Share icon: choose a range; Share PDF opens the share sheet. The PDF lists entries in time order, revision marks,
       withdrawn reasons, the expense table, the balance and the footer text. A note with "<b>" and "&" renders as text.
 - [ ] Nothing is marked as shared after the share sheet closes.
@@ -66,6 +74,8 @@ default and the largest text size, and with reduce motion on and off. Nothing be
 ### Motion, accessibility and layout
 - [ ] A new entry fades and slides in over about 160 ms; with Reduce Motion it appears instantly. The week symbol pops in.
 - [ ] VoiceOver and TalkBack read every control with a label; status reads its word; amounts read as currency.
+- [ ] With VoiceOver/TalkBack on, saving announces the result ("Handover saved, 12 min late", "Expense saved, $123.45,
+      their share $61.73", "Note updated").
 - [ ] Targets are at least 44pt on iOS and 48dp on Android. RTL moves the spine to the trailing side.
 - [ ] No state is conveyed by colour alone. Red appears only for Missed.
 - [ ] Footers stay above the keyboard on every form.

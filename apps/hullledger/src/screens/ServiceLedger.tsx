@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { formatHours, headline, describeDate, describeHours, serviceName, type ServiceSummary, type VesselSummary } from '../domain';
+import { formatHours, headline, describeDate, describeHours, serviceName, spokenText, type ServiceSummary, type VesselSummary } from '../domain';
 import { LedgerRow } from '../ui/chart';
 import { Button, EmptyState } from '../ui/components';
 import { SERVICE_WORD } from '../ui/theme';
@@ -37,7 +37,7 @@ export function ServiceLedger({ v }: { v: VesselSummary }) {
             value={figure(s)}
             tag={{ word: SERVICE_WORD[s.status], tone: s.status }}
             detail={detail}
-            a11yLabel={`${name}. ${SERVICE_WORD[s.status].toLowerCase()}. ${detail}.`}
+            a11yLabel={spokenText(`${name}. ${SERVICE_WORD[s.status].toLowerCase()}. ${detail}.`)}
             hint="Opens the service log for this item"
             onPress={() => router.push({ pathname: '/item/[id]', params: { id: s.item.id } })}
           />

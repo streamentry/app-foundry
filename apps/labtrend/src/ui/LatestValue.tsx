@@ -1,7 +1,9 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@foundry/icons';
 import type { DecimalSep, Result, ResultView, Test } from '../domain/index.ts';
-import { dateText, percentText, signedText, valueText } from './format';
+import { changeSentence } from '../domain/changeLine.ts';
+import { t } from '../i18n';
+import { dateText, percentText, valueText } from './format';
 import { BandChip } from './status';
 import { microLabel, space, tabular, useLabTheme } from './theme';
 
@@ -9,11 +11,11 @@ function changeLine(test: Test, view: ResultView, previous: Result | undefined, 
   if (!previous) return null;
   const since = dateText(previous.date);
   const { change } = view;
-  if (!change) return { text: `Unit changed since ${since}`, icon: 'info' };
-  if (change.direction === 'same') return { text: `No change since ${since}`, icon: 'info' };
-  const word = change.direction === 'up' ? 'Up' : 'Down';
-  const pct = change.bps === null ? '' : ` (${percentText(change.bps, sep)})`;
-  return { text: `${word} ${signedText(Math.abs(change.delta), test.decimals, sep)}${pct} since ${since}`, icon: change.direction === 'up' ? 'chevronUp' : 'chevronDown' };
+  if (!change) return { text: t.unitChangedSince(since), icon: 'info' };
+  if (change.direction === 'same') return { text: t.noChangeSince(since), icon: 'info' };
+  const pct = change.bps === null ? '' : percentText(change.bps, sep);
+  const text = changeSentence(change.direction, valueText(Math.abs(change.delta), test.decimals, sep), pct, since, t);
+  return { text, icon: change.direction === 'up' ? 'chevronUp' : 'chevronDown' };
 }
 
 /** The newest (or scrubbed) value large, with its date, change from the previous result and place against the user's range. */
@@ -24,8 +26,8 @@ export function LatestValue({ test, view, previous, sep, selected }: {
   const value = valueText(view.result.mantissa, test.decimals, sep);
   const change = changeLine(test, view, previous, sep);
   return (
-    <View accessible accessibilityLabel={`${selected ? 'Selected' : 'Latest'} ${test.name}: ${value} ${view.result.unit}, ${dateText(view.result.date)}${change ? `. ${change.text}` : ''}`}>
-      <Text style={[microLabel, { color: p.muted }]}>{`${selected ? 'Selected' : 'Latest'} · ${dateText(view.result.date)}`}</Text>
+    <View accessible accessibilityLabel={t.latestSpoken(selected, test.name, value, view.result.unit, dateText(view.result.date), change ? change.text : null)}>
+      <Text style={[microLabel, { color: p.muted }]}>{t.latestHeading(selected, dateText(view.result.date))}</Text>
       <View style={styles.valueRow}>
         <Text style={[styles.value, tabular, { color: p.ink }]} adjustsFontSizeToFit numberOfLines={1} minimumFontScale={0.6}>{value}</Text>
         {view.result.unit ? <Text style={[styles.unit, { color: p.muted }]}>{view.result.unit}</Text> : null}

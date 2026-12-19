@@ -1,8 +1,10 @@
 import { router } from 'expo-router';
+import { useReviewAtRest } from '@foundry/review-request';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { groupByKind, type BoardCounts } from '../src/domain/board.ts';
 import { dayChecklist } from '../src/domain/checklist.ts';
 import { STARTER_UNITS } from '../src/domain/units.ts';
+import { review } from '../src/review.ts';
 import { saveUnits } from '../src/data/repository.ts';
 import { newId } from '../src/domain/text.ts';
 import { useHold } from '../src/state/AppState';
@@ -56,7 +58,7 @@ function EmptyBoard() {
       <Text style={[styles.emptyTitle, { color: p.ink }]}>Add your first fridge.</Text>
       <Body muted>
         Name a unit and set the temperature limit you work to. ColdHold then asks for a reading when it is due, and asks
-        what you did whenever a reading is outside the limit. Everything stays on this device.
+        what you did whenever a reading is outside the limit. Your records stay on this device.
       </Body>
       <Button label="Add fridge" onPress={() => router.push({ pathname: '/unit-form', params: { kind: 'cold' } })} />
       <Button kind="quiet" label="Add starter units" onPress={() => void addStarters()}
@@ -68,6 +70,7 @@ function EmptyBoard() {
 
 export default function Board() {
   const { p } = useHoldTheme();
+  useReviewAtRest(review);
   const { loading, error, board, counts, scale, today, items, ticks } = useHold();
   const groups = groupByKind(board);
   const sections = dayChecklist(items, ticks, today);

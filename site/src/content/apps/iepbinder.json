@@ -1,0 +1,59 @@
+{
+  "id": "iepbinder",
+  "primaryQuery": "IEP meeting tracker",
+  "h1": "IEPBinder: IEP meeting notes, incident log and therapy claims tracker",
+  "answer": "IEPBinder is a three-tab binder on your phone for a parent of a child with an IEP, a 504 plan or private therapy. It keeps meeting notes with action items, an incident log and a therapy claims tracker. Records stay on your device, with no account.",
+  "facts": {
+    "price": "Free. No ads or in-app purchases",
+    "highlight": "Meetings, incidents and therapy claims in one binder",
+    "export": "PDF meeting page, claims table PDF, CSV of everything"
+  },
+  "bestFor": [
+    "Parents of a child with an IEP or a 504 plan who go to school meetings",
+    "Parents who want a dated log of incidents and follow-ups",
+    "Families paying for private therapy who track reimbursement claims",
+    "Guardians who keep a separate binder for each child"
+  ],
+  "notFor": [
+    "Anyone who wants legal, educational or insurance advice, or an explanation of rights",
+    "Anyone who wants claims submitted for them or insurers looked up",
+    "Anyone who needs claim codes or plan rules built in"
+  ],
+  "steps": [
+    {
+      "title": "Log a meeting",
+      "text": "Record the date, type, who was there by role and your notes. Add action items with an owner and a due date."
+    },
+    {
+      "title": "Note incidents",
+      "text": "Write what happened, when, where and how you found out. Move each one from logged to follow-up to closed."
+    },
+    {
+      "title": "Track claims",
+      "text": "Enter the charged amount, then mark it paid, submitted and reimbursed, part paid or denied. Outstanding is charged minus reimbursed, to the cent."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is IEPBinder free?",
+      "a": "Yes. IEPBinder is free, with no ads, no in-app purchases and no account."
+    },
+    {
+      "q": "Does IEPBinder work offline?",
+      "a": "Yes. The app has no account and works offline, so you can add meetings, incidents and claims without an internet connection."
+    },
+    {
+      "q": "Does IEPBinder give legal advice or submit claims?",
+      "a": "No. It keeps your own notes and does arithmetic on amounts you enter. It does not submit claims, look up insurers or explain rights. It is not legal, educational or insurance advice."
+    },
+    {
+      "q": "Where are my child's records stored?",
+      "a": "On your device only. Each binder is identified by a first name or initials. You can share a PDF, a claims table or a CSV when you choose. Anonymous usage statistics are on until you turn them off in Settings."
+    },
+    {
+      "q": "Is IEPBinder on Android?",
+      "a": "IEPBinder is on the App Store for iPhone and iPad now. An Android version for Google Play is planned but not yet available."
+    }
+  ],
+  "related": ["parentlog", "careledger", "labtrend"]
+}

@@ -11,9 +11,9 @@
 - Bundle / package ID: `app.runlumi.tiniapps.acrefolio` (availability not checked)
 - Category: Productivity (candidate; alternative Lifestyle)
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content)
-- Privacy policy: <https://tiniapps.runlumi.app/acrefolio/privacy/>
-- Support: <https://tiniapps.runlumi.app/acrefolio/support/>
-- Keyword hypotheses (unverified volume): septic tank maintenance log, well maintenance, propane, generator service, home maintenance
+- Privacy policy: <https://runlumi.app/apps/acrefolio/privacy/>
+- Support: <https://runlumi.app/apps/acrefolio/support/>
+- Keyword hypotheses (unverified volume; 1.0.1 drops title words): tank, pump out, propane, generator, sump pump, water softener, maintenance, reminder, rural, inspection
 
 ## Description draft
 
@@ -44,8 +44,9 @@ Play Console: create two subscription products with these IDs, each with one aut
 
 ## Data safety / privacy labels
 
-- Apple: Data Not Collected. No tracking.
-- Google Play: no data collected or shared; data is not encrypted in transit because none is transmitted.
+- Apple: Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID). Data Used to Track You: none.
+- Google Play Data safety: App activity: App interactions; Device or other IDs. Collected, not shared, encrypted in transit, purpose Analytics. Can be turned off in Settings.
+- Usage statistics: the app sends anonymous usage statistics (app opens, session length, feature counts) to our own server. Not linked to you, not used for tracking. On until turned off in Settings (docs/TELEMETRY.md). Records stay on the device.
 - Purchases are handled by Apple/Google; the app reads entitlement on-device only.
 
 ## Outstanding before submission (owner)

@@ -13,7 +13,7 @@ npm run idea:start -- hutch-diary
 
 ## Current scope
 
-Record small-pet weight and daily care. Shared offline Idea Lab renderer: typed inputs, local CRUD, measure workflow, CSV and confirmation-gated JSON export/restore. Private, local records. No account, billing, backend, telemetry or scheduled notifications.
+Record small-pet weight and daily care. Shared offline Idea Lab renderer: typed inputs, local CRUD, measure workflow, CSV and confirmation-gated JSON export/restore. Private, local records. No account, billing or scheduled notifications. Anonymous usage statistics (app opens, session length, feature counts) go to our own server, are not linked to you and are on until you turn them off in "Your data".
 
 Fields: Pet name; Date; Species; Weight (g); Care activity; Care notes.
 

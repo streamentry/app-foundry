@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { AppState as RNAppState } from 'react-native';
 import * as repo from '../data/repository';
 import {
-  addAddendum as domainAddAddendum, dateKey, finishVisit as domainFinish, makeArea, makeSite, makeTask, newId, parseVisit,
+  addAddendum as domainAddAddendum, dateKey, finishVisit as domainFinish, makeArea, makeSite, makeTask, markPendingDone, newId, parseVisit,
   setTaskResult as domainSetResult, startVisit as domainStart, updateVisitText, voidVisit as domainVoid,
   type Area, type Collections, type ResultState, type Site, type SkipReason, type Task, type Visit,
 } from '../domain/index.ts';
@@ -13,9 +13,17 @@ export interface Preferences {
   readonly businessContact: string;
   readonly weekStart: WeekStart;
   readonly onboarded: boolean;
+  /** When a backup file was last shared, in epoch ms. Null if never (or older installs). */
+  readonly lastBackupAt: number | null;
 }
 
-const DEFAULT_PREFS: Preferences = { businessName: '', businessContact: '', weekStart: 1, onboarded: false };
+const DEFAULT_PREFS: Preferences = { businessName: '', businessContact: '', weekStart: 1, onboarded: false, lastBackupAt: null };
+
+/** Accepts only a stored positive integer timestamp. '' (cleared) and anything else read as null. */
+function readBackupTime(raw: string | undefined): number | null {
+  const n = Number(raw ?? '');
+  return Number.isInteger(n) && n > 0 ? n : null;
+}
 
 function readPrefs(raw: Readonly<Record<string, string>>): Preferences {
   const week = Number(raw.weekStart);
@@ -24,6 +32,7 @@ function readPrefs(raw: Readonly<Record<string, string>>): Preferences {
     businessContact: raw.businessContact ?? '',
     weekStart: week === 0 || week === 6 ? week : 1,
     onboarded: raw.onboarded === '1',
+    lastBackupAt: readBackupTime(raw.lastBackupAt),
   };
 }
 
@@ -36,9 +45,13 @@ export interface Actions {
   saveTask: (task: Task) => Promise<void>;
   deleteTask: (id: string) => Promise<void>;
   startVisit: (siteId: string, cleaner: string) => Promise<string>;
-  setResult: (visitId: string, taskId: string, state: ResultState, detail?: { skipReason?: SkipReason | null; note?: string }) => Promise<void>;
+  setResult: (visitId: string, taskId: string, state: ResultState, detail?: { skipReason?: SkipReason | null; note?: string }) => Promise<Visit>;
+  /** Marks the pending tasks among taskIds done. Resolves with the ids that changed. */
+  markAreaDone: (visitId: string, taskIds: readonly string[]) => Promise<string[]>;
+  /** Returns the tasks among taskIds that are still done back to pending. */
+  undoMarked: (visitId: string, taskIds: readonly string[]) => Promise<void>;
   setVisitText: (visitId: string, patch: { cleaner?: string; notes?: string }) => Promise<void>;
-  finishVisit: (visitId: string, endedAt?: number) => Promise<void>;
+  finishVisit: (visitId: string, endedAt?: number) => Promise<Visit>;
   voidVisit: (visitId: string, reason: string) => Promise<void>;
   addAddendum: (visitId: string, text: string) => Promise<void>;
   restore: (data: Collections) => Promise<void>;
@@ -119,6 +132,34 @@ function useMutations(
       const next = domainSetResult(find(visitId), taskId, state, detail);
       await repo.saveResult(next, taskId);
       putVisit(next);
+      return next;
+    },
+    markAreaDone: async (visitId, taskIds) => {
+      const { visit: next, changed } = markPendingDone(find(visitId), taskIds);
+      try {
+        for (const taskId of changed) await repo.saveResult(next, taskId);
+      } catch (e: unknown) {
+        await refresh(); // Some rows may have been written: show what is actually stored.
+        throw e;
+      }
+      putVisit(next);
+      return changed;
+    },
+    undoMarked: async (visitId, taskIds) => {
+      const reverted: string[] = [];
+      let next = find(visitId);
+      for (const taskId of taskIds) {
+        if (next.results.find((r) => r.taskId === taskId)?.state !== 'done') continue;
+        next = domainSetResult(next, taskId, 'pending');
+        reverted.push(taskId);
+      }
+      try {
+        for (const taskId of reverted) await repo.saveResult(next, taskId);
+      } catch (e: unknown) {
+        await refresh();
+        throw e;
+      }
+      putVisit(next);
     },
     setVisitText: async (visitId, patch) => {
       const next = updateVisitText(find(visitId), patch);
@@ -130,6 +171,7 @@ function useMutations(
       const next = domainFinish(find(visitId), endedAt ?? now, now);
       await repo.saveVisitFields(next);
       putVisit(next);
+      return next;
     },
     voidVisit: async (visitId, reason) => {
       const next = domainVoid(find(visitId), reason, Date.now());
@@ -164,6 +206,7 @@ function useMutations(
       const entries: [string, string][] = [
         ['businessName', next.businessName], ['businessContact', next.businessContact],
         ['weekStart', String(next.weekStart)], ['onboarded', next.onboarded ? '1' : '0'],
+        ['lastBackupAt', next.lastBackupAt === null ? '' : String(next.lastBackupAt)],
       ];
       for (const [k, v] of entries) await repo.setPreference(k, v);
       setPrefsState(next);

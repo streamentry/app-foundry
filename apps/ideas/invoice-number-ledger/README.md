@@ -15,7 +15,7 @@
 - Export complete CSV event history and full validated JSON backup. Replacement restore requires confirmation.
 - Purpose-built warm paper / sienna visual language with legible monospaced serials, light/dark mode and large controls.
 
-Every change is saved in one local SQLite KV store, with serialized writes. No account, backend, automatic sync, tracking or remote uploads. Exports are user-triggered through OS sharing.
+Every change is saved in one local SQLite KV store, with serialized writes. No account, automatic sync or remote upload of your records. Exports are user-triggered through OS sharing. Anonymous usage statistics (app opens, session length, feature counts) go to our own server, are not linked to you and are on until you turn them off in the data page.
 
 ## Run
 

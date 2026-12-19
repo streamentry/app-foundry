@@ -12,8 +12,8 @@
 - Category: Business (candidate; alternative Productivity)
 - Price: Free. No in-app purchases, no subscriptions, no advertising.
 - Age rating: 4+ / Everyone
-- Privacy policy: <https://tiniapps.runlumi.app/paintbid/privacy/>
-- Support: <https://tiniapps.runlumi.app/paintbid/support/>
+- Privacy policy: <https://runlumi.app/apps/paintbid/privacy/>
+- Support: <https://runlumi.app/apps/paintbid/support/>
 - Keyword hypotheses (unverified volume): painter, painting, quote, estimate, paint calculator, room area, bid
 - Google Play short description: Room areas to a priced painting quote, on your phone.
 
@@ -44,12 +44,15 @@ enter". No AI, photo-measuring or LiDAR claims. No competitor names, price or sa
 
 Free offline app; no account or demo login needed. To try it: tap Start on first run, tap New quote, enter a customer
 name, tap Add room and enter a length, width and height, open Rates and paint and enter your own prices, then tap Share
-PDF. No network requests, no notifications, no purchases.
+PDF. No notifications, no purchases. Anonymous usage statistics are on by default and Settings turns them off.
 
 ## Privacy label draft (to verify with a human)
 
-Data not collected. No tracking. Records are stored only on the device. The share sheet and the messages link are
-user-initiated.
+Data Not Linked to You: Usage Data (Product Interaction) and Identifiers (Device ID), purpose Analytics. Data Used to
+Track You: none. Records are stored only on the device. The app sends anonymous usage statistics (app opens, session
+length, feature counts) to our own server, not linked to the user and not used for tracking; Settings turns it off.
+The share sheet and the messages link are user-initiated. Google Play Data safety: App activity (App interactions)
+and Device or other IDs, collected, not shared, encrypted in transit, purpose Analytics.
 
 ## Screenshots
 

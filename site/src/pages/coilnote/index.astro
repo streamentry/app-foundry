@@ -1,57 +1,44 @@
 ---
-import SiteLayout from '../../layouts/SiteLayout.astro';
+import ProductPage from '../../components/product/ProductPage.astro';
 
 export const prerender = true;
 ---
 
-<SiteLayout
-  title="CoilNote — HVAC Readings Log"
+<ProductPage
+  id="coilnote"
+  title="CoilNote: Superheat and Subcooling Log for HVAC"
   description="Enter six temperatures at the unit and see superheat, subcooling and temperature split with the working, kept per unit on your phone."
-  path="/coilnote/"
 >
-  <article class="page-width document-page product-page">
-    <p class="eyebrow">Tini Apps product</p>
-    <h1>CoilNote</h1>
-    <p class="page-intro">
-      A field notebook for HVAC service readings. Type the numbers you already read at the
-      unit and CoilNote does the subtraction, showing the formula and the values it used, then
-      keeps every visit in that unit's history. No account, and your records stay on your phone.
-    </p>
+  <Fragment slot="lede">A field notebook for HVAC service readings. Type the numbers you already read at the unit and CoilNote does the subtraction, showing the formula and the values it used, then keeps every visit in that unit's history. No account, and your records stay on your phone.</Fragment>
 
-    <div class="product-facts">
-      <section>
-        <h2>The manifold, on paper</h2>
-        <p>A low-side panel and a high-side panel, like the gauge set in your hand. Suction temps give superheat; liquid temps give subcooling; return and supply air give the split.</p>
-      </section>
-      <section>
-        <h2>Always shows its working</h2>
-        <p>Each figure is a large readout with its formula and the substituted numbers underneath, so you can check it by hand in a second.</p>
-      </section>
-      <section>
-        <h2>Your targets, your history</h2>
-        <p>Set the target and tolerance for each unit from the manufacturer. Every result says within target, high, low or no target set, and the next visit starts with the last one as a baseline.</p>
-      </section>
-    </div>
-
-    <section class="prose-block">
-      <h2>Free</h2>
-      <p>
-        CoilNote is free, with no account, no purchases and no ads. Temperatures can be entered
-        in Fahrenheit or Celsius, shared as plain text, exported to CSV, backed up and restored.
-      </p>
-      <h2>What it does not do</h2>
-      <p>
-        CoilNote records the temperatures you enter and does arithmetic on them. It has no
-        pressure-temperature data, does not suggest a charge, and does not diagnose a system. The
-        targets are values you enter from the equipment manufacturer. It is not a code or
-        compliance tool and does not sync between devices. Always follow the manufacturer's
-        instructions and your own training.
-      </p>
+  <div class="product-facts">
+    <section>
+      <h2>The manifold, on paper</h2>
+      <p>A low-side panel and a high-side panel, like the gauge set in your hand. Suction temps give superheat; liquid temps give subcooling; return and supply air give the split.</p>
     </section>
+    <section>
+      <h2>Always shows its working</h2>
+      <p>Each figure is a large readout with its formula and the substituted numbers underneath, so you can check it by hand in a second.</p>
+    </section>
+    <section>
+      <h2>Your targets, your history</h2>
+      <p>Set the target and tolerance for each unit from the manufacturer. Every result says within target, high, low or no target set, and the next visit starts with the last one as a baseline.</p>
+    </section>
+  </div>
 
-    <div class="page-links">
-      <a class="button button-primary" href="/coilnote/privacy/">Privacy and data</a>
-      <a class="text-link" href="/coilnote/support/">Get help</a>
-    </div>
-  </article>
-</SiteLayout>
+  <section class="prose-block" slot="details">
+    <h2>Free</h2>
+    <p>
+      CoilNote is free, with no account, no purchases and no ads. Temperatures can be entered
+      in Fahrenheit or Celsius, shared as plain text, exported to CSV, backed up and restored.
+    </p>
+    <h2>What it does not do</h2>
+    <p>
+      CoilNote records the temperatures you enter and does arithmetic on them. It has no
+      pressure-temperature data, does not suggest a charge, and does not diagnose a system. The
+      targets are values you enter from the equipment manufacturer. It is not a code or
+      compliance tool and does not sync between devices. Always follow the manufacturer's
+      instructions and your own training.
+    </p>
+  </section>
+</ProductPage>

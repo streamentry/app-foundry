@@ -1,54 +1,41 @@
 ---
-import SiteLayout from '../../layouts/SiteLayout.astro';
+import ProductPage from '../../components/product/ProductPage.astro';
 
 export const prerender = true;
 ---
 
-<SiteLayout
-  title="IEPBinder — School Meetings, Incidents and Therapy Claims"
+<ProductPage
+  id="iepbinder"
+  title="IEPBinder: IEP Meeting, Incident and Therapy Claim Log"
   description="A three-tab binder for your child: meeting notes with dated action items, an incident log and a therapy claim tracker. Offline, with no account."
-  path="/iepbinder/"
 >
-  <article class="page-width document-page product-page">
-    <p class="eyebrow">Tini Apps product</p>
-    <h1>IEPBinder</h1>
-    <p class="page-intro">
-      A binder with tabs for a child with an IEP, a 504 plan or private therapy. Keep school meeting notes, turn what
-      was promised into action items with an owner and a due date, log incidents, and follow each therapy claim from
-      paid to reimbursed. It lives on your phone, with no account.
-    </p>
+  <Fragment slot="lede">A binder with tabs for a child with an IEP, a 504 plan or private therapy. Keep school meeting notes, turn what was promised into action items with an owner and a due date, log incidents, and follow each therapy claim from paid to reimbursed. It lives on your phone, with no account.</Fragment>
 
-    <div class="product-facts">
-      <section>
-        <h2>Meetings</h2>
-        <p>Date, type, who was there by role, your notes, and action items you can mark done or drop with a reason. Overdue ones are easy to find.</p>
-      </section>
-      <section>
-        <h2>Incidents</h2>
-        <p>When, what happened, where, who reported it and how you found out. Move each one from logged to follow-up to closed.</p>
-      </section>
-      <section>
-        <h2>Claims</h2>
-        <p>Charged, submitted, reimbursed, part paid or denied, and resubmitted. The amount still outstanding is worked out to the cent.</p>
-      </section>
-    </div>
-
-    <section class="prose-block">
-      <h2>Free</h2>
-      <p>
-        IEPBinder is free. There are no purchases, no ads and no account.
-      </p>
-      <h2>What it does not do</h2>
-      <p>
-        IEPBinder keeps your own notes and does arithmetic on amounts you type. Your notes. Not legal, educational or insurance
-        advice. It does not submit claims, look up insurers, include codes or plan rules, or explain rights. It does not sync
-        between devices.
-      </p>
+  <div class="product-facts">
+    <section>
+      <h2>Meetings</h2>
+      <p>Date, type, who was there by role, your notes, and action items you can mark done or drop with a reason. Overdue ones are easy to find.</p>
     </section>
+    <section>
+      <h2>Incidents</h2>
+      <p>When, what happened, where, who reported it and how you found out. Move each one from logged to follow-up to closed.</p>
+    </section>
+    <section>
+      <h2>Claims</h2>
+      <p>Charged, submitted, reimbursed, part paid or denied, and resubmitted. The amount still outstanding is worked out to the cent.</p>
+    </section>
+  </div>
 
-    <div class="page-links">
-      <a class="button button-primary" href="/iepbinder/privacy/">Privacy and data</a>
-      <a class="text-link" href="/iepbinder/support/">Get help</a>
-    </div>
-  </article>
-</SiteLayout>
+  <section class="prose-block" slot="details">
+    <h2>Free</h2>
+    <p>
+      IEPBinder is free. There are no purchases, no ads and no account.
+    </p>
+    <h2>What it does not do</h2>
+    <p>
+      IEPBinder keeps your own notes and does arithmetic on amounts you type. Your notes. Not legal, educational or insurance
+      advice. It does not submit claims, look up insurers, include codes or plan rules, or explain rights. It does not sync
+      between devices.
+    </p>
+  </section>
+</ProductPage>

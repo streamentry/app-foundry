@@ -1,0 +1,63 @@
+---
+/** Questions and answers, always visible so every reader and crawler gets the answers, not just the questions. */
+import type { FaqItem } from '../../data/content';
+
+interface Props {
+  items: FaqItem[];
+  title: string;
+  id?: string;
+}
+
+const { items, title, id = 'faq' } = Astro.props;
+---
+
+<section class="faq-block" aria-labelledby={`${id}-title`}>
+  <h2 id={`${id}-title`}>{title}</h2>
+  <div class="faq-items">
+    {items.map((f) => (
+      <div class="faq-item">
+        <h3>{f.q}</h3>
+        <p>{f.a}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .faq-block {
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+  }
+  .faq-block h2 {
+    margin-bottom: 1rem;
+  }
+  .faq-items {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 2.5rem;
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+  .faq-item {
+    padding-block: 1.1rem 1.2rem;
+    border-bottom: 1px solid var(--line);
+  }
+  h3 {
+    margin: 0 0 0.4rem;
+    color: var(--ink);
+    font-size: 1.04rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+  }
+  .faq-item p {
+    max-width: 68ch;
+    margin: 0;
+    color: #3f4e61;
+    line-height: 1.65;
+  }
+  @media (max-width: 760px) {
+    .faq-items {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

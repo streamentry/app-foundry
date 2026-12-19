@@ -4,13 +4,13 @@
 
 ## Context
 
-Foundry apps are offline-first, with no account and no server ([0001](../DECISIONS.md)). Some future features cannot run on the device alone: AI inference (summaries, extraction from photos, classification, natural-language search), calls that need a secret key, or shared data a human has decided an app should have. Without a default, each app would pick its own vendor, put keys in the app, or add an account system it does not need.
+Foundry apps are offline-first, with no account and no server ([0001](../DECISIONS.md)). Some future features cannot run on the device alone: hosted AI inference (summaries, extraction from photos, classification, natural-language search), calls that need a secret key, or shared data a human has decided an app should have. Without a default, each app would pick its own vendor, put keys in the app, or add an account system it does not need.
 
 ## Decision
 
 1. **Offline-first stays the default.** Add a backend only when a specific feature needs one and the app's `DESIGN.md` or README says why. The core task must still work offline; a backend feature degrades to a clear, honest state when the network or service is unavailable.
 2. **Backends are Cloudflare Workers.** TypeScript on Workers, deployed with Wrangler (already used for `site/`). Use Cloudflare storage only when the feature needs it: KV for small config, D1 for relational data, R2 for files, Durable Objects for per-key coordination. Each Worker lives in `workers/<name>/` with its own `wrangler.jsonc`, joins the npm workspaces when first created, and owns its tests.
-3. **AI inference goes through the Worker, never directly from the app.** The app calls the Worker; the Worker holds provider keys as Wrangler secrets and calls one of:
+3. **Hosted AI inference goes through the Worker.** Evaluate local processing first. On-device inference runs in the app without a Worker or provider credentials. Never upload content automatically when a local model fails. The app calls the Worker; the Worker holds provider keys as Wrangler secrets and calls one of:
    - **Cloudflare Workers AI** — first choice for small, cheap, latency-sensitive tasks (classification, embeddings, short summaries, moderation) with open models, called through the Workers AI binding.
    - **OpenRouter** — when a task needs a specific frontier model, or fallback across providers behind one OpenAI-compatible API. Restrict routing to providers whose data policy forbids training on and retaining prompts.
    - **Google Cloud Vertex AI (Gemini)** — when a task needs Gemini's capabilities (long context, strong multimodal input) or Google Cloud data-processing terms and region control.

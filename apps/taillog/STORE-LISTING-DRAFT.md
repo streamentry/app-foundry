@@ -11,8 +11,8 @@
 - Bundle / package ID: `app.runlumi.tiniapps.taillog` (availability not checked)
 - Category: Productivity (candidate; alternative Utilities)
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content)
-- Privacy policy: <https://tiniapps.runlumi.app/taillog/privacy/>
-- Support: <https://tiniapps.runlumi.app/taillog/support/>
+- Privacy policy: <https://runlumi.app/apps/taillog/privacy/>
+- Support: <https://runlumi.app/apps/taillog/support/>
 - Price: free, no in-app purchases. A human may consider a subscription later, after store analytics.
 - Keyword hypotheses (unverified volume): aircraft maintenance tracker, tach hours, hobbs, logbook, annual
   inspection reminder
@@ -36,9 +36,10 @@ to fly.
 
 ## Data safety / privacy labels
 
-- Apple: Data Not Collected. No tracking.
-- Google Play: no data collected or shared.
-- Local notifications only (no push token). No network requests.
+- Apple: Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID). Data Used to Track You: none. Collection can be turned off in Settings.
+- Google Play Data safety: App activity (App interactions) and Device or other IDs. Collected, not shared, encrypted in transit, purpose Analytics. Can be turned off in Settings.
+- Local notifications only (no push token).
+- Sends anonymous usage statistics (app opens, session length, feature counts) to our own server. Not linked to you, not used for tracking. Turn it off in Settings.
 
 ## Outstanding before submission (owner)
 

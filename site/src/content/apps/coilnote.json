@@ -1,0 +1,62 @@
+{
+  "id": "coilnote",
+  "primaryQuery": "superheat subcooling calculator",
+  "h1": "CoilNote: superheat and subcooling log for HVAC visits",
+  "answer": "CoilNote is a free field notebook for HVAC technicians that turns six temperatures you read at the unit into superheat, subcooling and temperature split. It shows the formula and the values used, keeps each unit's visit history, and works with no account. It records and calculates. It does not diagnose.",
+  "facts": {
+    "price": "Free. No ads or in-app purchases",
+    "highlight": "Superheat, subcooling and split with the working shown",
+    "export": "Plain-text share, CSV export and backup"
+  },
+  "bestFor": [
+    "Residential and light-commercial HVAC technicians who read temperatures at the unit",
+    "Techs who want each unit's last visit on hand as a baseline for the next one",
+    "Anyone who wants the subtraction shown, so it can be checked by hand",
+    "Technicians who work in bright sun or dark attics and need large readouts"
+  ],
+  "notFor": [
+    "Converting gauge pressure to saturation temperature. CoilNote has no pressure-temperature data.",
+    "Suggesting a charge or diagnosing a system. Targets are values you enter from the manufacturer."
+  ],
+  "steps": [
+    {
+      "title": "Add a unit",
+      "text": "Add a unit under its customer site, with make, model, serial, refrigerant label and your own targets."
+    },
+    {
+      "title": "Enter six temperatures",
+      "text": "Type suction and liquid saturation and line temps, plus return and supply air, on a decimal keypad."
+    },
+    {
+      "title": "Read and save",
+      "text": "See superheat, subcooling and split with their formulas, then save the visit to that unit's history."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is CoilNote free?",
+      "a": "Yes. CoilNote is free to use, with no account and no in-app purchases."
+    },
+    {
+      "q": "Does CoilNote work offline?",
+      "a": "Yes. It works offline, so you can enter readings and review history in an attic or basement with no signal."
+    },
+    {
+      "q": "Where are my records stored?",
+      "a": "On your device, in a local database. There is no cloud sync and no tracking. Files and text leave the app only when you choose a destination in the share sheet. Anonymous usage statistics are on until you turn them off in Settings."
+    },
+    {
+      "q": "Does CoilNote give saturation temperatures?",
+      "a": "No. Type the saturation temperature your gauge shows. CoilNote has no pressure-temperature data and does not convert pressures."
+    },
+    {
+      "q": "What do WITHIN TARGET, HIGH and LOW mean?",
+      "a": "They compare a figure with the target and tolerance you entered. They are not a diagnosis. With no target entered, the result says NO TARGET SET."
+    },
+    {
+      "q": "Is CoilNote available to download?",
+      "a": "CoilNote is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
+    }
+  ],
+  "related": ["ampbench", "hoistlog", "drytrace"]
+}

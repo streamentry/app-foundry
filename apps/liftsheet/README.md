@@ -23,7 +23,7 @@ and gives no legal, tax or accounting advice.
 - **Free first.** No billing library, no gate, no paywall, no subscription copy (`AGENTS.md`, free-first policy). The
   cohort report's target price of $59/month is an **unvalidated hypothesis** for a human to test after a few months of
   store analytics; it is not in the app or the store listing.
-- Offline. No account, no network requests, no analytics, no notifications, no device permissions. `expo-print` makes
+- Offline. No account, no third-party analytics, no notifications, no device permissions. The only network traffic is anonymous usage statistics (Settings switch, on by default; `docs/TELEMETRY.md`). `expo-print` makes
   the PDFs. Call and Text open the phone and messaging apps through `tel:` and `sms:` with the text ready.
 - Photos (the report's wedge) are deferred: they need a camera permission and a storage budget (trades cohort doc).
 
@@ -47,6 +47,18 @@ and gives no legal, tax or accounting advice.
 - Backup parse validates the whole file (shapes, bounds, duplicate ids, foreign keys, line-to-system links, number
   rules) with a 10 MB size cap before anything is written; restore is one transaction after confirmation.
 - CSV cells starting with `= + - @ tab CR` get a leading apostrophe; amounts are unsigned. PDF HTML escapes every string.
+
+## Recent UX improvement (2026-12-16)
+
+- Home **Open** and **Awaiting decision** board counters now toggle filters (selected counter shows a checkmark and
+  spoken selected state; tap again to show all). A header search opens a field matching number, vehicle label, plate,
+  VIN, customer or phone digits ignoring formatting. The section header reports "X of Y" in a live region, and an
+  empty result shows No matching vehicles with Clear filters.
+- Market comparison (from `DESIGN.md`): shop-management suites let advisors search a customer or plate and queue jobs
+  awaiting authorization; paper checklists have no index at all. LiftSheet keeps its inspection-first, offline model
+  but now matches that quick queue lookup with one-tap Awaiting decision and plate/VIN/customer search.
+- Pure `filterSummaries` in `src/domain/inspection.ts` covers the query and filter combinations. Simulator light/dark
+  captures and a native build are recorded in `QA.md`; physical-device timing and Android QA remain open.
 
 ## Differences from existing apps
 

@@ -16,6 +16,27 @@ advice. The report carries the line: "Generated from the cleaner's own records o
 by the phone. Not independently verified." Not in this version: photos (they need a permission and a storage and
 backup budget), GPS or geofencing, NFC check-ins, notifications.
 
+## Recent UX improvement (2026-12-16)
+
+- The **Which site?** picker is now a `FlashList` virtualised list with a search field (name, address, contact name
+  or phone digits ignoring formatting) and a scope choice: **Expected today (N)** (default) or **All sites (N)**.
+- Expected sites sort first, then by time window and name. Empty states cover no matches (Clear search), nothing
+  expected today (Show all sites) and no sites yet (Add site).
+- Pure `siteMatchesQuery` in `src/domain/sites.ts` is covered by Node tests. This removes scrolling through the
+  60-site performance-budget dataset before every visit.
+- Market comparison (based on the alternatives in `DESIGN.md`): workforce/janitorial suites let a supervisor find
+  a property by name, while texting or paper sheets have no site index at all. SweepProof stays account-free and
+  offline, but now matches that quick lookup with an expected-today default, search and a virtualised list.
+- Verified on an iPhone 17 Pro simulator (iOS 26.5, Release simulator build): home and picker captured in light and
+  dark with 6 seeded sites; picker shows Expected today (5) / All sites (6), search and expected-first window order.
+  Physical-device timing, Android emulator, VoiceOver/TalkBack and performance-dataset runs remain QA work.
+
+## Cycle improvements (2026-12-18)
+
+Area done-all with Undo, a visit result bar with a symbol legend, spoken result confirmations and a 14-day backup
+reminder; App Store listings in 37 locales plus the numbered Guideline 2.1 answers (the screens stay in English). See
+`docs/app-improve-runs/20261218-2012-sweepproof.md`.
+
 ## Launch and price
 
 Launches **free** with no billing, per the free-first policy in `AGENTS.md`. The research file's target price is an

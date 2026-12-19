@@ -67,12 +67,27 @@ unit) or skip. Empty home: chart symbol, "No results yet", Add result. One resul
 "Add another result to see a trend". No network states. A value with too many decimals is rejected inline. An
 unreadable database offers backup export before reset.
 
+**Entry checks and feedback (2026-12-17):** Under the value field the result form shows the test's last value and
+date. A value ten times or a tenth of the last one (same unit) adds one warning line, "Check the decimal point": it is
+about typing, never about health, and never blocks Save. After a save, screen readers hear "<test> <value> <unit> saved
+for <date>". Test chips carry a neutral chevron up / chevron down / minus for each test's latest change (no colour
+coding; the spoken label says "latest up"). Settings shows how old the last backup file is (warning symbol and words
+when there is none or it is over 90 days old); no notifications.
+
 **Platform differences and native components:** Native stack, modal sheets, OS date picker, `Alert` for delete, share
 sheet for PDF/CSV. Chart is drawn with `react-native-svg`; every chart has an accessible "View as table" toggle and
 an accessibility summary ("6 results, latest 5.7 %, down 0.3 since March"). Android uses Material Symbols.
 
-**Localization / RTL / dynamic-type checks:** Numbers and dates via `Intl`; comma-decimal input accepted. Time runs
-from the leading edge in RTL. At large text, axis labels thin out and the table view is offered first.
+**Localization / RTL / dynamic-type checks:** The interface is in 34 languages (2026-12-19), chosen once at launch from
+the device language (English otherwise), from the typed table in `src/i18n/`. Range words stay neutral in every
+language ("above the range you entered"), and the disclaimers keep their full meaning. Test names, units, CSV headers
+and the backup format are never translated. Numbers and dates via `Intl` in the app language; comma-decimal input
+accepted. Time runs from the leading edge in RTL; the PDF summary carries `lang` and `dir`, with values, units and
+dates isolated left to right. At large text, axis labels thin out and the table view is offered first.
+
+**Comparison ring (2026-12-19):** with a point selected, the previous result in the same unit gets a hollow ink ring
+(shape, not colour), so the comparison behind the change line is visible on the chart. No ring for a first result or
+the first after a unit change.
 
 **Usability targets:** Typing a 6-result printout takes under 2 minutes. A user can say whether a test went up or down
 since last time in under 5 seconds. The summary PDF fits on one A4 or Letter page for six tests.

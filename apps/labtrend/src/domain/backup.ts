@@ -1,3 +1,4 @@
+import { fail } from './errors.ts';
 import {
   asRecord, list, readMedication, readPerson, readResult, readSettings, readTest, str,
 } from './read.ts';
@@ -27,42 +28,42 @@ export function makeBackup(data: BackupData, now: Date): Backup {
   return { format: BACKUP_FORMAT, version: BACKUP_VERSION, exportedAt: now.toISOString(), ...data };
 }
 
-function assertUnique(values: readonly string[], label: string): void {
-  if (new Set(values).size !== values.length) throw new RangeError(`Backup has duplicate ${label}`);
+function assertUnique(values: readonly string[], kind: 'person' | 'test' | 'result' | 'medication' | 'dose'): void {
+  if (new Set(values).size !== values.length) fail('backupDuplicate', kind);
 }
 
 /** Whole-collection integrity: unique ids and every foreign key. Throws on the first problem. */
 export function assertIntegrity(d: BackupData): void {
-  if (d.persons.length < 1) throw new RangeError('Backup has no person');
-  assertUnique(d.persons.map((p) => p.id), 'person ids');
-  assertUnique(d.tests.map((t) => t.id), 'test ids');
-  assertUnique(d.results.map((r) => r.id), 'result ids');
-  assertUnique(d.medications.map((m) => m.id), 'medication ids');
-  assertUnique(d.medications.flatMap((m) => m.doses.map((x) => x.id)), 'dose ids');
+  if (d.persons.length < 1) fail('backupNoPerson');
+  assertUnique(d.persons.map((p) => p.id), 'person');
+  assertUnique(d.tests.map((t) => t.id), 'test');
+  assertUnique(d.results.map((r) => r.id), 'result');
+  assertUnique(d.medications.map((m) => m.id), 'medication');
+  assertUnique(d.medications.flatMap((m) => m.doses.map((x) => x.id)), 'dose');
   const persons = new Set(d.persons.map((p) => p.id));
   const tests = new Set(d.tests.map((t) => t.id));
-  if (d.tests.some((t) => !persons.has(t.personId))) throw new RangeError('A test refers to a missing person');
-  if (d.results.some((r) => !tests.has(r.testId))) throw new RangeError('A result refers to a missing test');
-  if (d.medications.some((m) => !persons.has(m.personId))) throw new RangeError('A medication refers to a missing person');
+  if (d.tests.some((t) => !persons.has(t.personId))) fail('testMissingPerson');
+  if (d.results.some((r) => !tests.has(r.testId))) fail('resultMissingTest');
+  if (d.medications.some((m) => !persons.has(m.personId))) fail('medMissingPerson');
 }
 
-function capped<T>(items: unknown[], max: number, read: (v: unknown) => T, label: string): T[] {
-  if (items.length > max) throw new RangeError(`Backup has too many ${label}`);
+function capped<T>(items: unknown[], max: number, read: (v: unknown) => T, kind: 'people' | 'tests' | 'results' | 'medications'): T[] {
+  if (items.length > max) fail('backupTooMany', kind);
   return items.map(read);
 }
 
 /** Parses and validates a whole backup file before anything is written. Throws a RangeError with a plain message. */
 export function parseBackup(text: string): Backup {
-  if (typeof text !== 'string' || text.length > MAX_BACKUP_CHARS) throw new RangeError('That file is too large to be a LabTrend backup');
+  if (typeof text !== 'string' || text.length > MAX_BACKUP_CHARS) fail('backupTooLarge');
   let raw: unknown;
   try {
     raw = JSON.parse(text);
   } catch {
-    throw new RangeError('That file is not a LabTrend backup');
+    fail('backupNotBackup');
   }
   const r = asRecord(raw, 'Backup');
-  if (r.format !== BACKUP_FORMAT) throw new RangeError('That file is not a LabTrend backup');
-  if (r.version !== BACKUP_VERSION) throw new RangeError('This backup was made by a different version and cannot be restored');
+  if (r.format !== BACKUP_FORMAT) fail('backupNotBackup');
+  if (r.version !== BACKUP_VERSION) fail('backupVersion');
   const data: BackupData = {
     settings: readSettings(r.settings),
     persons: capped(list(r, 'persons'), MAX_PERSONS, readPerson, 'people'),

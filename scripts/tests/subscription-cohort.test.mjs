@@ -7,8 +7,8 @@ const catalog=read('docs/ideas/ideas.json');
 const lock=read('package-lock.json');
 test('20 subscription apps match catalog, lock and unverified listing drafts',()=>{
   assert.equal(cohort.candidates.length,20);
-  assert.equal(catalog.ideas.length,120);
-  assert.equal(catalog.count,120);
+  assert.equal(catalog.ideas.length,135);
+  assert.equal(catalog.count,135);
   assert.equal(new Set(cohort.candidates.map(x=>x.title)).size,20);
   for(const [i,c] of cohort.candidates.entries()){
     assert.equal(c.id,String(101+i));

@@ -13,8 +13,8 @@ candidate only; see `docs/RELEASE.md` for the gates before any submission.
 - Price: **Free**. No purchases, no account.
 - Category: Business (candidate; alternative Productivity)
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content)
-- Privacy policy: <https://tiniapps.runlumi.app/drytrace/privacy/>
-- Support: <https://tiniapps.runlumi.app/drytrace/support/>
+- Privacy policy: <https://runlumi.app/apps/drytrace/privacy/>
+- Support: <https://runlumi.app/apps/drytrace/support/>
 - Keyword hypotheses (unverified volume): moisture, water damage, drying log, restoration, dehumidifier,
   equipment days, readings, job log
 - Google Play short description: Moisture points, daily readings and a drying log on your phone.
@@ -45,8 +45,12 @@ reminder is a local notification requested only when the switch is turned on.
 
 ## Privacy label (to confirm in App Store Connect)
 
-Data not collected. No tracking. Records stay on the device; files leave only through the share sheet when the user
-taps an export or backup button.
+Apple: Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID). Data Used to Track You: none.
+Google Play Data safety: App activity: App interactions; Device or other IDs. Collected, not shared, encrypted in
+transit, purpose Analytics. Can be turned off in Settings.
+The app sends anonymous usage statistics (app opens, session length, feature counts) to our own server. Not linked to
+you, not used for tracking. On until turned off in Settings (docs/TELEMETRY.md). Records stay on the device; files
+leave only through the share sheet when the user taps an export or backup button.
 
 ## Screenshots (TODO, from a real build in both themes)
 

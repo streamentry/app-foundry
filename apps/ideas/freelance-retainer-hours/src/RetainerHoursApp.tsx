@@ -12,6 +12,7 @@ import {
 import { LEGACY_KEY, previewLegacy, appendLegacy } from './legacy.ts';
 import { shareDocument } from './share.ts';
 import { Icon, type IconName } from '@foundry/icons';
+import { TelemetryConsentToggle, useTelemetryConsent } from '@foundry/telemetry';
 import {
   DAY,NIGHT,Button,IconAction,Badge,Card,Field,Rule,Micro,MiniPair,BalanceStrip,DurationInput,AlertLine,
   numberFace,type Colors,
@@ -94,6 +95,7 @@ function HoursForm({c,hours,minutes,onHours,onMinutes}:{c:Colors;hours:string;mi
 
 export default function RetainerHoursApp(){
   const c=useColorScheme()==='dark'?NIGHT:DAY;
+  const telemetry=useTelemetryConsent();
   const store=useLocalRecords<LedgerRecord>(STORAGE_NAMESPACE);
   const [page,setPage]=useState<Page>('home');
   const [chosen,setChosen]=useState<string|null>(null);
@@ -512,7 +514,7 @@ export default function RetainerHoursApp(){
 
       {page==='data'?<>
         <PageHeading c={c} icon="privacy" kicker="Private / recoverable" title="Your records. Your call."
-          body="No account or backend; files leave only when you share them."/>
+          body="No account or cloud backup; your records leave only when you share a file."/>
         <Card c={c}>
           <Micro c={c}>FULL PORTFOLIO EXPORTS</Micro>
           <Text style={{color:c.muted,fontSize:14,lineHeight:23}}>
@@ -563,11 +565,15 @@ export default function RetainerHoursApp(){
             Data is not application-encrypted beyond OS protections and has no automatic remote backup.
             Uninstalling or losing the device may permanently remove records.
           </Text>
+          {telemetry.available?<Text style={{color:c.muted,fontSize:14,lineHeight:24}}>
+            Entries stay on this device. Anonymous usage statistics are on until you turn them off.
+          </Text>:null}
+          <TelemetryConsentToggle p={{ink:c.ink,muted:c.muted,accent:c.primary,border:c.border,surface:c.surface}} locale="en"/>
         </Card>
       </>:null}
       <View style={{borderTopWidth:1,borderColor:c.border,paddingTop:16,gap:7}}>
         <Text style={{color:c.muted,fontSize:12,lineHeight:20}}>
-          INTERNAL RESEARCH BUILD · No automatic timers, reminders, analytics, login, cloud storage or payments.
+          INTERNAL RESEARCH BUILD · No automatic timers, reminders, login, cloud storage or payments.
           Client statements summarize your own entries and are not approved invoices, payroll or legal records.
         </Text>
       </View>

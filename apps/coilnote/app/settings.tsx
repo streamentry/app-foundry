@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Alert, Linking, StyleSheet, Text } from 'react-native';
 import Constants from 'expo-constants';
+import { TelemetryConsentToggle } from '@foundry/telemetry';
 import { deleteAllRecords } from '../src/data/repository';
 import { TEMP_UNITS, UNIT_LABEL, type TempUnit } from '../src/domain/units';
 import { pickBackup, restoreBackup, shareBackup, shareReadingsCSV } from '../src/services/files';
@@ -86,7 +87,7 @@ export default function Settings() {
         help="Readings are stored in tenths of a degree Fahrenheit. Celsius is converted for display and rounded to 0.1." />
 
       <SectionLabel>Your records</SectionLabel>
-      <Body muted>Everything stays on this device. Nothing is uploaded unless you choose where to send a file.</Body>
+      <Body muted>Your records stay on this device and are not uploaded unless you choose where to send a file. Anonymous usage statistics are on until you turn them off in Settings.</Body>
       <Button kind="quiet" label="Export readings (CSV)" disabled={busy}
         onPress={() => void run(async () => `Exported ${plural(await shareReadingsCSV(unit), 'visit', 'visits')}.`)} />
       <Button kind="quiet" label="Save a backup" disabled={busy} onPress={() => void run(async () => { await shareBackup(); return null; })} />
@@ -100,6 +101,7 @@ export default function Settings() {
         Targets are the values you enter from the equipment manufacturer. Always follow the manufacturer's instructions and
         your own training.
       </Body>
+      <TelemetryConsentToggle p={{ ink: p.ink, muted: p.muted, accent: p.accent, border: p.rule, surface: p.panel }} />
       <Button kind="quiet" label="Privacy" onPress={() => void Linking.openURL(LINKS.privacy)} />
       <Button kind="quiet" label="Support" onPress={() => void Linking.openURL(LINKS.support)} />
       <Text style={[styles.version, { color: p.muted }]}>Version {Constants.expoConfig?.version ?? '—'}</Text>

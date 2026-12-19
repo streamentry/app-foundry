@@ -25,6 +25,14 @@ for (const id of present) {
   assert.ok(expo.android.permissions.includes('com.android.vending.BILLING'), `${id}: billing permission`);
   assert.equal(expo.ios.config?.usesNonExemptEncryption, false, `${id}: export compliance`);
   assert.equal(expo.ios.privacyManifests?.NSPrivacyTracking, false, `${id}: no tracking`);
+  // Usage statistics (docs/TELEMETRY.md): product interaction and device ID, not linked, not tracking.
+  const collected = expo.ios.privacyManifests?.NSPrivacyCollectedDataTypes ?? [];
+  for (const type of ['ProductInteraction', 'DeviceID']) {
+    const entry = collected.find((c) => c.NSPrivacyCollectedDataType === `NSPrivacyCollectedDataType${type}`);
+    assert.ok(entry, `${id}: privacy manifest declares ${type}`);
+    assert.equal(entry.NSPrivacyCollectedDataTypeLinked, false, `${id}: ${type} not linked`);
+    assert.equal(entry.NSPrivacyCollectedDataTypeTracking, false, `${id}: ${type} not used for tracking`);
+  }
   for (const icon of [expo.icon, expo.android.adaptiveIcon.foregroundImage]) {
     assert.ok(existsSync(new URL(`apps/${id}/${icon.replace('./', '')}`, root)), `${id}: ${icon} exists`);
   }
@@ -36,7 +44,7 @@ for (const id of present) {
   assert.ok(state.includes(`'${bundle}.pro.monthly'`) && state.includes(`'${bundle}.pro.annual'`), `${id}: product ids match bundle`);
   assert.match(state, /freeAssetLimit:\s*1\b/, `${id}: free tier is one asset`);
   const links = read(`apps/${id}/src/links.ts`);
-  assert.ok(links.includes(`tiniapps.runlumi.app/${id}/privacy/`), `${id}: privacy link`);
+  assert.ok(links.includes(`runlumi.app/apps/${id}/privacy/`), `${id}: privacy link`);
   for (const page of ['index', 'privacy', 'support']) {
     assert.ok(existsSync(new URL(`site/src/pages/${id}/${page}.astro`, root)), `${id}: site ${page} page`);
   }

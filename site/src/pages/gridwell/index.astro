@@ -1,0 +1,42 @@
+---
+import ProductPage from '../../components/product/ProductPage.astro';
+
+export const prerender = true;
+---
+
+<ProductPage
+  id="gridwell"
+  title="Gridwell: Offline Sudoku With a Daily Puzzle, No Ads"
+  description="A calm sudoku for iPhone and iPad: a daily puzzle, four levels, pencil notes and undo. No ads, no account, no internet needed."
+>
+  <Fragment slot="lede">Sudoku with a clean grid and a pencil. Every puzzle is made on your phone and checked to have exactly one solution, so you can always solve it by logic. Free, offline, with no ads or account.</Fragment>
+
+  <div class="product-facts">
+    <section>
+      <h2>A daily puzzle</h2>
+      <p>A new medium puzzle each day, chosen from the date on your phone. It works in airplane mode.</p>
+    </section>
+    <section>
+      <h2>Four levels</h2>
+      <p>Easy, Medium, Hard and Expert, with as many new puzzles as you like.</p>
+    </section>
+    <section>
+      <h2>Pencil notes and undo</h2>
+      <p>Pencil in candidates; they clear themselves when you place a number. Undo steps back through your moves.</p>
+    </section>
+    <section>
+      <h2>Your pace</h2>
+      <p>The timer pauses when you leave. Show mistakes as you go, or turn that off for a pure solve.</p>
+    </section>
+  </div>
+
+  <section class="prose-block" slot="details">
+    <h2>Free</h2>
+    <p>Gridwell is free. It has no purchases, no ads and no account.</p>
+    <h2>What it does not do</h2>
+    <p>
+      Gridwell has no hints, solver, leaderboards or sync. Your games and times stay on the device
+      you play on.
+    </p>
+  </section>
+</ProductPage>

@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react';
 import { Alert, Linking, StyleSheet, Switch, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import Constants from 'expo-constants';
+import { TelemetryConsentToggle } from '@foundry/telemetry';
 import { deleteAllRecords } from '../src/data/repository';
+import { restorePreview } from '../src/domain/restore';
 import { pickBackup, restoreBackup, shareBackup, shareEvidenceCSV } from '../src/services/files';
 import { disableReminders, enableReminders, remindersEnabled } from '../src/services/reminders';
 import { usePro, useRecords } from '../src/state/AppState';
@@ -15,7 +17,7 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
 export default function Settings() {
   const { p } = useOakTheme();
   const pro = usePro();
-  const { refresh } = useRecords();
+  const { refresh, certs, cycles, entries } = useRecords();
   const [reminders, setReminders] = useState(false);
   const [message, setMessage] = useState<{ text: string; tone: 'info' | 'error' } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -58,9 +60,13 @@ export default function Settings() {
     void run(async () => {
       const backup = await pickBackup();
       if (!backup) return null;
+      const preview = restorePreview(
+        { certifications: certs.length, cycles: cycles.length, entries: entries.length },
+        backup,
+      );
       const confirmed = await new Promise<boolean>((resolve) => Alert.alert(
         'Replace all records?',
-        `This backup has ${plural(backup.certifications.length, 'certification', 'certifications')}, ${plural(backup.cycles.length, 'cycle', 'cycles')} and ${plural(backup.entries.length, 'credit entry', 'credit entries')}. Everything currently in CertOak will be replaced. This cannot be undone.`,
+        preview.message,
         [{ text: 'Cancel', style: 'cancel', onPress: () => resolve(false) }, { text: 'Replace', style: 'destructive', onPress: () => resolve(true) }],
         { cancelable: true, onDismiss: () => resolve(false) },
       ));
@@ -124,6 +130,7 @@ export default function Settings() {
         can't tell if credits were accepted, and is not a compliance certificate. Follow your issuer's renewal rules.
         Not affiliated with any issuer.
       </Body>
+      <TelemetryConsentToggle p={{ ink: p.ink, muted: p.muted, accent: p.signal, border: p.rule, surface: p.panel }} />
       <Button kind="quiet" icon="privacy" label="Privacy" onPress={() => void Linking.openURL(LINKS.privacy)} />
       <Button kind="quiet" icon="info" label="Support" onPress={() => void Linking.openURL(LINKS.support)} />
       <Text style={[styles.version, { color: p.muted }]}>Version {Constants.expoConfig?.version ?? '—'}</Text>

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Alert, Pressable, Text, View } from 'react-native';
 import { ErrorLine, Field, Screen, Tap, TimeField, dayKey, uniqueId, useLocalRecords, useProductTheme } from '@foundry/mobile-kit';
 import { completedToday, makeRoutine, routinesForDay, toggleRoutine, type Routine } from '../src/domain';
+import { YourData } from '../src/YourData';
 
 export default function DaylightScreen() {
   const {p}=useProductTheme('elderly-routine');
@@ -78,6 +79,7 @@ export default function DaylightScreen() {
       <Tap p={p} label={editing?'Save changes':'Add to my day'} disabled={store.loading} onPress={()=>{void save();}}/>
       {editing?<Tap p={p} label="Cancel changes" kind="quiet" onPress={()=>{setEditing(null);setTitle('');}}/>:null}
     </View>
+    <YourData p={p} />
     <Text style={{color:p.muted,fontSize:14,lineHeight:24}}>
       Designed for independence. No automatic alerts, caregiver monitoring, medical instructions or cloud access. This checklist is not a substitute for urgent care or personal support.
     </Text>

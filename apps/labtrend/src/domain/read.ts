@@ -1,34 +1,36 @@
+import type { FieldLabel } from '../i18n/types.ts';
+import { fail, failField } from './errors.ts';
 import type { DoseStep, Medication, Person, Result, Settings, Span, Test } from './types.ts';
 import { makeDoseStep, makeMedication, makePerson, makeResult, makeSettings, makeTest } from './validate.ts';
 
 /** Strict readers for unknown JSON. Each returns a validated record or throws a RangeError. */
 export type Rec = Record<string, unknown>;
 
-export function asRecord(value: unknown, label: string): Rec {
-  if (typeof value !== 'object' || value === null || Array.isArray(value)) throw new RangeError(`${label} is not valid`);
+export function asRecord(value: unknown, label: FieldLabel): Rec {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) failField('notValid', label);
   return value as Rec;
 }
 export function str(r: Rec, key: string): string {
   const v = r[key];
-  if (typeof v !== 'string') throw new RangeError(`Backup field ${key} is missing`);
+  if (typeof v !== 'string') fail('fieldMissing', key);
   return v;
 }
 export function num(r: Rec, key: string): number {
   const v = r[key];
-  if (typeof v !== 'number') throw new RangeError(`Backup field ${key} is not a number`);
+  if (typeof v !== 'number') fail('fieldNotNumber', key);
   return v;
 }
 function nullableNum(r: Rec, key: string): number | null {
-  if (!(key in r)) throw new RangeError(`Backup field ${key} is missing`);
+  if (!(key in r)) fail('fieldMissing', key);
   return r[key] === null ? null : num(r, key);
 }
 function nullableStr(r: Rec, key: string): string | null {
-  if (!(key in r)) throw new RangeError(`Backup field ${key} is missing`);
+  if (!(key in r)) fail('fieldMissing', key);
   return r[key] === null ? null : str(r, key);
 }
 export function list(r: Rec, key: string): unknown[] {
   const v = r[key];
-  if (!Array.isArray(v)) throw new RangeError('Backup is incomplete');
+  if (!Array.isArray(v)) fail('backupIncomplete');
   return v;
 }
 
@@ -69,6 +71,6 @@ export function readMedication(v: unknown): Medication {
 export function readSettings(v: unknown): Settings {
   const r = asRecord(v, 'Settings');
   const setupDone = r.setupDone;
-  if (typeof setupDone !== 'boolean') throw new RangeError('Backup field setupDone is not true or false');
+  if (typeof setupDone !== 'boolean') fail('fieldNotBoolean', 'setupDone');
   return makeSettings({ span: str(r, 'span') as Span, setupDone });
 }

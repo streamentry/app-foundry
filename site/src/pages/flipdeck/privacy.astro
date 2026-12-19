@@ -1,0 +1,61 @@
+---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Flipdeck privacy"
+  description="How Flipdeck stores your decks, cards and study history. Read what is stored, where it stays and how to delete it."
+  path="/flipdeck/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Privacy · Flipdeck</p>
+    <h1>Your cards stay on your phone.</h1>
+    <p class="updated-line">Effective 14 December 2026</p>
+
+    {!supportEmail && (
+      <aside class="draft-notice" aria-label="Publication status">
+        <strong>Pre-release notice</strong>
+        <p>The privacy contact is not set yet. This page is not ready to serve as the store privacy policy.</p>
+      </aside>
+    )}
+
+    <div class="prose-block">
+      <h2>What the app stores</h2>
+      <p>
+        The decks and cards you write, when each card is next due, the days you studied and your settings.
+        These are kept in local storage on your device. Flipdeck has no account, cloud sync, advertising or tracking, and Tini Apps does not receive the data you enter.
+      </p>
+
+      <h2>Sharing</h2>
+      <p>
+        Share deck on a deck screen sends that deck's text through your phone's share sheet, only when you tap
+        it and only to the app you choose.
+      </p>
+
+      <h2>Purchases</h2>
+      <p>Flipdeck is free. It has no purchases, and it does not use your store account.</p>
+
+      <h2>Deletion</h2>
+      <p>
+        Delete a card from its edit screen, a deck from its screen, or everything with Settings → Delete all
+        decks, after you confirm. Deleting the app removes all of its data unless your operating system keeps
+        it in a device backup.
+      </p>
+
+      <h2>Permissions</h2>
+      <p>Flipdeck asks for no permissions. It does not ask for notifications, location, contacts, camera, photos or microphone.</p>
+
+      <h2>Children</h2>
+      <p>Flipdeck is a general-audience tool. It collects no personal information from anyone, including children. The anonymous usage statistics described above are not linked to a person.</p>
+
+      <UsageStatistics appName="Flipdeck" />
+
+      <h2>Contact</h2>
+      {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </div>
+  </article>
+</SiteLayout>

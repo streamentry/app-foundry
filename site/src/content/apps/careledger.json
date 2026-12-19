@@ -1,0 +1,59 @@
+{
+  "id": "careledger",
+  "primaryQuery": "medical bill tracker",
+  "h1": "CareLedger: medical bill tracker for caregivers, with EOB matching",
+  "answer": "CareLedger is a medical bill tracker for people who manage paperwork for a parent or partner. You enter each bill and the plan's statement (the explanation of benefits), and it shows the difference in plain words. Records stay on your device, with no account.",
+  "facts": {
+    "price": "Free. No ads or in-app purchases",
+    "highlight": "Bill vs. statement difference in plain words",
+    "export": "One-page PDF per bill, CSV export, backup and restore"
+  },
+  "bestFor": [
+    "Adult children who handle medical bills for a parent",
+    "Partners who keep the paperwork for someone else's care",
+    "Caregivers who want one dated history for each bill",
+    "People who track care costs by category and by person"
+  ],
+  "notFor": [
+    "Anyone who wants advice on whether a bill is right. The app never says a bill is wrong.",
+    "Anyone who wants appeals sent for them, payments made, or insurance, billing or legal advice",
+    "Anyone who needs scanned statements read automatically or a bank linked"
+  ],
+  "steps": [
+    {
+      "title": "Add the bill",
+      "text": "Enter the provider, the dates and the amount the bill asks for. Add a first name or initials for the person it is for."
+    },
+    {
+      "title": "Type the statement",
+      "text": "Enter what the plan's statement shows: billed, plan allowed, plan paid and your share. The app states the difference in plain words."
+    },
+    {
+      "title": "Follow it through",
+      "text": "Move the bill along Received, Matched, Appeal and Closed. Record payments, work an editable appeal checklist and set your own appeal-by date."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is CareLedger free?",
+      "a": "Yes. CareLedger is free, with no ads, no in-app purchases and no account."
+    },
+    {
+      "q": "Does CareLedger work offline?",
+      "a": "Yes. Records are kept on your device and the app needs no account, so you can add bills and statements without an internet connection."
+    },
+    {
+      "q": "Does CareLedger say whether a bill is wrong?",
+      "a": "No. It does the arithmetic on the figures you type and shows a difference, for example that the bill asks for more than the statement shows. It is not medical, billing or legal advice."
+    },
+    {
+      "q": "Where is my data stored?",
+      "a": "On your phone only. Use a first name or initials, never a member number. You can share a one-page PDF of a bill, export CSV, and back up and restore. Anonymous usage statistics are on until you turn them off in Settings."
+    },
+    {
+      "q": "Is CareLedger on the App Store yet?",
+      "a": "CareLedger is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
+    }
+  ],
+  "related": ["iepbinder", "labtrend", "parentlog"]
+}

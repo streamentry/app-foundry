@@ -5,6 +5,7 @@ import {
   describeDaysLeft, describeFee, describeGauge, describePace, ENTRY_STATUS_LABELS, formatCredits, formatMoney, inCycle,
   makeBackup, makeCertification, makeCycle, makeEntry, newId, openCycle, parseBackup, parseCredits, parseMoney,
   requiredPace, startNextCycle, suggestNextCycle, summarize, toCSV,
+  categoryTotals, evidenceGaps, repeatDraft,
 } from '../src/domain/certs.ts';
 
 const cert = makeCertification({
@@ -263,4 +264,46 @@ test('backup round-trips and rejects broken links, duplicates, bad versions and 
 
 test('ids are prefixed', () => {
   assert.match(newId('cert', 1, () => 0.5), /^cert_1[0-9a-z]{6}$/);
+});
+
+test('category totals count only in-cycle entries of this cycle, in category order', () => {
+  const entries = [
+    entry('t1', '2025-03-01', 8, { category: 'webinar' }),
+    entry('t2', '2025-04-01', 4, { category: 'training' }),
+    entry('t3', '2026-01-01', 2, { category: 'training' }),
+    entry('t4', '2024-12-31', 100, { category: 'conference' }), // outside the cycle
+    makeEntry({ ...entry('t5', '2025-05-01', 40, { category: 'teaching' }), cycleId: 'y2' }), // other cycle
+  ];
+  const totals = categoryTotals(cycle, entries);
+  assert.deepEqual(totals, [
+    { category: 'training', quarters: 6 },
+    { category: 'webinar', quarters: 8 },
+  ]);
+  const sum = totals.reduce((s, t) => s + t.quarters, 0);
+  assert.equal(sum, cycleProgress(cycle, entries, '2026-06-01').loggedQuarters);
+  assert.deepEqual(categoryTotals(cycle, []), []);
+});
+
+test('repeatDraft copies reusable fields and starts a fresh logged draft', () => {
+  const source = entry('s1', '2025-03-01', 5, {
+    title: 'CISSP course', provider: 'Vendor', category: 'training', evidence: 'cert-123', note: 'kept out', status: 'submitted',
+  });
+  assert.deepEqual(repeatDraft(source, '2026-06-01'), {
+    date: '2026-06-01', title: 'CISSP course', provider: 'Vendor', category: 'training',
+    quarters: 5, evidence: '', note: '', status: 'logged',
+  });
+  assert.equal(source.status, 'submitted'); // input not mutated
+  assert.throws(() => repeatDraft(source, '2026-02-30'), RangeError);
+});
+
+test('evidence gaps treat whitespace as missing and ignore outside or other-cycle entries', () => {
+  const entries = [
+    entry('g1', '2025-03-01', 4, { evidence: '   ' }),
+    entry('g2', '2025-04-01', 8, { evidence: 'https://example.test/c/1' }),
+    entry('g3', '2025-05-01', 6, { evidence: '' }),
+    entry('g4', '2024-12-31', 40, { evidence: '' }), // outside the cycle
+    makeEntry({ ...entry('g5', '2025-06-01', 40, { evidence: '' }), cycleId: 'y2' }), // other cycle
+  ];
+  assert.deepEqual(evidenceGaps(cycle, entries), { count: 2, quarters: 10 });
+  assert.deepEqual(evidenceGaps(cycle, []), { count: 0, quarters: 0 });
 });

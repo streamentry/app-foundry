@@ -12,8 +12,8 @@
 - Category: Business (candidate; alternative Productivity)
 - Price: Free. No in-app purchases, no subscriptions, no advertising.
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content)
-- Privacy policy: <https://tiniapps.runlumi.app/bidwalk/privacy/>
-- Support: <https://tiniapps.runlumi.app/bidwalk/support/>
+- Privacy policy: <https://runlumi.app/apps/bidwalk/privacy/>
+- Support: <https://runlumi.app/apps/bidwalk/support/>
 - Keyword hypotheses (unverified volume): remodel, estimate, bid, contractor, allowance, selections
 - Google Play short description: Room-by-room remodel bids with client allowances, on your phone.
 
@@ -43,13 +43,14 @@ screenshots: TODO (human).
 ## Review notes
 
 Free offline app; no account or demo login needed. To try it: New bid, Add room (Kitchen), Add line with Allowance on,
-Record choice above the allowance, then Present bid and Record acceptance. No network requests, no notifications, no
-purchases.
+Record choice above the allowance, then Present bid and Record acceptance. No notifications, no purchases. The app
+sends anonymous usage statistics (see the privacy label).
 
 ## Privacy label draft (to verify with a human)
 
-Data not collected. No tracking. Records (including client names and addresses the user types) are stored only on the
-device. The share sheet is user-initiated.
+Apple: Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID). Data Used to Track You: none. Collection can be turned off in Settings.
+Google Play Data safety: App activity (App interactions) and Device or other IDs. Collected, not shared, encrypted in transit, purpose Analytics. Can be turned off in Settings.
+No tracking. Sends anonymous usage statistics (app opens, session length, feature counts) to our own server. Not linked to you, not used for tracking. Turn it off in Settings. Records (including client names and addresses the user types) are stored only on the device and are never part of the statistics. The share sheet is user-initiated.
 
 ## Screenshots
 

@@ -40,7 +40,7 @@ of store analytics.
 ## What is stored
 
 On the device only, in a local SQLite database: trips (place code, dates, note), rules, account nicknames and currencies,
-balance entries, exchange rates, one threshold, and two display settings. No network, no analytics, no accounts.
+balance entries, exchange rates, one threshold, and two display settings. No accounts. The app also sends anonymous usage statistics (app opens, session length, feature counts) to our own server, never your entries; Settings has an off switch (`docs/TELEMETRY.md`).
 Backup and export files are created only when the person asks and are plain JSON or CSV they control.
 
 ## Structure

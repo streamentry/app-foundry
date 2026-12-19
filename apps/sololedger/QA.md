@@ -22,6 +22,7 @@ default and the largest text size, and with reduce motion on and off. Nothing be
 - [ ] The pinned quarter shows Income, Expenses and Tax position at 0.00 with the zigzag edge.
 - [ ] Simulate an unreadable database: "Your records cannot be opened", Save copy opens the share sheet, Reset asks twice.
 - [ ] The app works in airplane mode. No network prompt appears at any point.
+- [ ] Settings shows "Share anonymous usage statistics" (only in a build with telemetry configured). It is on at first launch; turning it off survives a restart; the app works the same either way.
 
 ### Adding entries
 - [ ] Keypad: 1 2 . 5 shows 12.5; a third decimal, a second point and a tenth whole digit are ignored; delete steps back.

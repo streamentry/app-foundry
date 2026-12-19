@@ -12,8 +12,8 @@
 - Category: Business (candidate; alternative Finance)
 - Price: Free. No in-app purchases, no advertising.
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content)
-- Privacy policy: <https://tiniapps.runlumi.app/sololedger/privacy/>
-- Support: <https://tiniapps.runlumi.app/sololedger/support/>
+- Privacy policy: <https://runlumi.app/apps/sololedger/privacy/>
+- Support: <https://runlumi.app/apps/sololedger/support/>
 - Keyword hypotheses (unverified volume): cash book, sole trader, freelancer, income, expenses, vat, gst, quarter, bookkeeping, self employed
 - Google Play short description: A cash book on one tape, with the tax rates you set and quarter totals.
 
@@ -45,13 +45,17 @@ savings claims. Competitor screenshots: TODO (human).
 
 Free offline app; no account or demo login needed. To try it: choose a currency and quarter start month, optionally add a
 rate (a name and a percent you type), then Add entry, type an amount, add a description, pick a category and save. Open the
-calendar icon for quarter totals; Close quarter is available once a quarter's last day has passed. No network requests, no
+calendar icon for quarter totals; Close quarter is available once a quarter's last day has passed. Works offline. No
 notifications, no purchases.
 
 ## Privacy label draft (to verify with a human)
 
-Data not collected. No tracking. Entries (dates, descriptions, categories, amounts, payment method labels and notes), tax
-rates and quarter history are stored only on the device. The share sheet is user-initiated.
+App Store: Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID). Data Used to Track You: none.
+Google Play Data safety: App activity (App interactions) and Device or other IDs. Collected, not shared, encrypted in
+transit, purpose Analytics. Can be turned off in Settings.
+The app sends anonymous usage statistics (app opens, session length, feature counts) to our own server. Not linked to
+you, not used for tracking. Turn it off in Settings. Entries (dates, descriptions, categories, amounts, payment method
+labels and notes), tax rates and quarter history are stored only on the device. The share sheet is user-initiated.
 
 ## Screenshots
 

@@ -22,7 +22,7 @@ itself, and does not check a contract's own rules for how changes must be agreed
 - **Free first.** No billing library, no Pro gate, no paywall, no subscription copy (`AGENTS.md`, free-first policy).
   The cohort's target price of $49.99/month is an **unvalidated hypothesis** for a human to test after a few months
   of store analytics; it is not in the app or the store listing.
-- Offline. No account, no network requests, no analytics, no notifications (so no permission prompts). Uses
+- Offline. No account, no third-party analytics, no notifications (so no permission prompts). The only network traffic is anonymous usage statistics (Settings switch, on by default; `docs/TELEMETRY.md`). Uses
   `expo-print` for PDFs.
 
 ## Rules the code enforces (`src/domain/`)
@@ -43,6 +43,15 @@ itself, and does not check a contract's own rules for how changes must be agreed
   per-project number rules) before anything is written; restore is one transaction after user confirmation.
 - CSV cells starting with `= + - @ tab CR` get a leading apostrophe; amounts are unsigned with a Direction column.
 - PDF HTML escapes every interpolated string.
+
+## Recent UX improvement (2026-12-16)
+
+- Home now has **Search / Filtered** over project name, client, address and notes, with **All**, **Pending COs**
+  (draft/sent exposure) and **Changed** (approved COs) chips, a live Showing X of Y count, Clear and a No matching
+  projects state. Pure `filterProjects` in `src/domain/ledger.ts` is covered by tests.
+- Market comparison (from `DESIGN.md`): construction suites make contract records searchable, while paper pads have
+  no index; ChangeSlip stays lightweight and offline while surfacing the projects that still need a yes and letting
+  the contractor find any project by client, name, address or note across the 150-project dataset.
 
 ## Run
 

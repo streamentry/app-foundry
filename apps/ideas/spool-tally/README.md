@@ -13,7 +13,7 @@ npm run idea:start -- spool-tally
 
 ## Current scope
 
-Track spool grams remaining and reorder thresholds. Shared offline Idea Lab renderer: typed inputs, local CRUD, inventory workflow, CSV and confirmation-gated JSON export/restore. Private, local records. No account, billing, backend, telemetry or scheduled notifications.
+Track spool grams remaining and reorder thresholds. Shared offline Idea Lab renderer: typed inputs, local CRUD, inventory workflow, CSV and confirmation-gated JSON export/restore. Private, local records. No account, billing or scheduled notifications. Anonymous usage statistics (app opens, session length, feature counts) go to our own server, are not linked to you and are on until you turn them off in "Your data".
 
 Fields: Spool ID / name; Material; Color; Grams remaining; Reorder threshold (g); Storage location; Print / drying notes.
 

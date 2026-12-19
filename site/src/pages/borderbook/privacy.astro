@@ -1,4 +1,5 @@
 ---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { supportEmail } from '../../data/site';
 
@@ -7,7 +8,7 @@ export const prerender = true;
 
 <SiteLayout
   title="BorderBook privacy"
-  description="How BorderBook stores trips, rules, account nicknames and balances."
+  description="How BorderBook stores trips, rules, account nicknames and balances. Read what is stored, where it stays and how to delete it."
   path="/borderbook/privacy/"
 >
   <article class="page-width document-page">
@@ -35,7 +36,7 @@ export const prerender = true;
 
       <h2>What the app does not do</h2>
       <p>
-        BorderBook has no account, cloud sync, advertising, analytics or tracking, makes no network requests, and Tini
+        BorderBook has no account, cloud sync, advertising or tracking, and Tini
         Apps does not receive your records. It does not connect to any bank. There are no purchases.
       </p>
 
@@ -49,6 +50,8 @@ export const prerender = true;
 
       <h2>Children</h2>
       <p>BorderBook is not directed to children and does not knowingly collect information from them.</p>
+
+      <UsageStatistics appName="BorderBook" />
 
       <h2>Contact</h2>
       {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}

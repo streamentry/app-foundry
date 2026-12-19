@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon, type IconName } from '@foundry/icons';
 import { dateKey, drumDigits, fromDateKey, GRID_COLUMNS, type Meter } from '../domain/rig';
 import type { DueStatus } from '../domain/due';
+import { spokenText } from '../domain/spoken';
 import { hapticSelection } from './haptics';
 import { fonts, MAX_CONTENT_WIDTH, METER_ICON, MIN_TARGET, space, STATUS_ICON, STATUS_WORD, statusColor, useAtlasTheme } from './theme';
 
@@ -167,7 +168,7 @@ export function IndexRow({ gridRef, code, title, kicker, kindIcon, status, headl
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${title}, ${kicker}, grid ${gridRef}. ${STATUS_WORD[status].toLowerCase()}. ${headline}`}
+      accessibilityLabel={spokenText(`${title}, ${kicker}, grid ${gridRef}. ${STATUS_WORD[status].toLowerCase()}. ${headline}`)}
       accessibilityHint="Opens the component's service history"
       onPress={onPress}
       style={({ pressed }) => [styles.indexRow, { backgroundColor: pressed ? p.statusTint : p.paper, borderColor: p.rule }]}
@@ -201,7 +202,7 @@ export function MeterCard({ meter, label, value, unit, note, onPress }: {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${label}: ${value === null ? 'no reading yet' : `${value} ${unit}`}. ${note}`}
+      accessibilityLabel={spokenText(`${label}: ${value === null ? 'no reading yet' : `${value} ${unit}`}. ${note}`)}
       accessibilityHint="Opens the meter log to add a reading"
       onPress={onPress}
       style={({ pressed }) => [styles.meter, { backgroundColor: p.paper, borderColor: p.rule, opacity: pressed ? 0.85 : 1 }]}

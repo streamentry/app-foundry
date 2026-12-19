@@ -1,12 +1,17 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { router } from 'expo-router';
-import { ActivityIndicator, Platform, StyleSheet, Text, View } from 'react-native';
+import { AccessibilityInfo, ActivityIndicator, Platform, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { demoRoute } from '../src/demo';
+import { DEMO_SESSION_ID } from '../src/demoData.ts';
 import { beginSegment, finishSession, pauseSession } from '../src/data/repository';
-import { cleanClientCode, isStale, type ServiceLabel } from '../src/domain/index.ts';
+import {
+  announceFinished, announcePaused, announceStart, cleanClientCode, daySummary, isStale, sessionUnits, type ServiceLabel, type Session,
+} from '../src/domain/index.ts';
 import { useApp } from '../src/state/AppState';
 import { Banner, Body, Button, EmptyState, IconButton, Screen, SectionLabel } from '../src/ui/components';
 import { ClientCodePicker } from '../src/ui/ClientCodePicker';
+import { DaySummary } from '../src/ui/DaySummary';
 import { ErrorRecovery } from '../src/ui/ErrorRecovery';
 import { FirstRun } from '../src/ui/FirstRun';
 import { SessionRow } from '../src/ui/SessionRow';
@@ -46,23 +51,45 @@ function TodayScreen() {
   const clientCode = active?.clientCode ?? code;
   const running = active?.status === 'running' ? active.segments.find((s) => s.stoppedAt === null) : undefined;
   const added = active ? active.segments.filter((s) => !s.timed).map((s) => s.code) : [];
+  const summary = useMemo(() => daySummary(home.today, Date.now()), [home.today]);
+  const routed = useRef(false);
+
+  useEffect(() => {
+    if (routed.current) return;
+    routed.current = true;
+    const route = demoRoute();
+    if (route === 'session') router.push({ pathname: '/session/[id]', params: { id: DEMO_SESSION_ID } });
+    if (route === 'claims') router.push('/claims');
+  }, []);
 
   const pick = (label: ServiceLabel) => void run(async () => {
     await beginSegment({ clientCode: active ? active.clientCode : cleanClientCode(code), label, today });
     if (label.timed) setLastId(label.id);
     await refresh();
+    AccessibilityInfo.announceForAccessibility(announceStart(label.code, label.timed));
   });
+  const announceDone = (done: Session) => {
+    const u = sessionUnits(done, Date.now());
+    AccessibilityInfo.announceForAccessibility(announceFinished(u.timedMinutes, u.totalUnits));
+  };
   const finish = () => void run(async () => {
     if (!active) return;
     const done = await finishSession(active.id);
     await refresh();
+    announceDone(done);
     router.push({ pathname: '/session/[id]', params: { id: done.id } });
   });
-  const pause = () => void run(async () => { if (active) { await pauseSession(active.id); await refresh(); } });
+  const pause = () => void run(async () => {
+    if (!active) return;
+    await pauseSession(active.id);
+    await refresh();
+    AccessibilityInfo.announceForAccessibility(announcePaused());
+  });
   const review = () => void run(async () => {
     if (!active) return;
-    await finishSession(active.id);
+    const done = await finishSession(active.id);
     await refresh();
+    announceDone(done);
     router.push({ pathname: '/session/[id]', params: { id: active.id } });
   });
 
@@ -109,6 +136,7 @@ function TodayScreen() {
       {!active && !clientCode.trim() && labels.length > 0 ? <Body muted>Enter a client code to start.</Body> : null}
       {!active && home.today.length > 0 ? (
         <View>
+          <DaySummary summary={summary} />
           <SectionLabel icon="history">Earlier today</SectionLabel>
           {home.today.map((s) => <SessionRow key={s.id} session={s} onPress={() => router.push({ pathname: '/session/[id]', params: { id: s.id } })} />)}
         </View>

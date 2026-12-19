@@ -1,4 +1,5 @@
 ---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { supportEmail } from '../../data/site';
 
@@ -7,7 +8,7 @@ export const prerender = true;
 
 <SiteLayout
   title="AmpBench privacy"
-  description="How AmpBench stores job sheets and saved calculations."
+  description="How AmpBench stores job sheets and saved calculations. Read what is stored, where it stays and how to delete it."
   path="/ampbench/privacy/"
 >
   <article class="page-width document-page">
@@ -28,7 +29,7 @@ export const prerender = true;
         Job sheet names and notes, and the calculations you choose to save: the values you entered, the
         results, and the formula and working shown for each. These are kept in a local database on your
         device. Values you type into a calculator and do not save are not stored. AmpBench has no account,
-        cloud sync, advertising, analytics or tracking, makes no network requests, and Tini Apps does not
+        cloud sync, advertising or tracking, and Tini Apps does not
         receive your calculations.
       </p>
 
@@ -49,6 +50,8 @@ export const prerender = true;
 
       <h2>Children</h2>
       <p>AmpBench is not directed to children and does not knowingly collect information from them.</p>
+
+      <UsageStatistics appName="AmpBench" />
 
       <h2>Contact</h2>
       {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}

@@ -23,7 +23,7 @@ async function hasPermission(): Promise<boolean> {
   return granted.granted || granted.ios?.status === Notifications.IosAuthorizationStatus.PROVISIONAL;
 }
 
-/** Local only: no push tokens, server, telemetry, or background location. */
+/** Local only: no push tokens, reminder server or background location. */
 export async function syncReminders(shifts: readonly Shift[], now = new Date()): Promise<number> {
   if (!(await remindersEnabled())) return 0;
   if (!(await hasPermission())) return 0;

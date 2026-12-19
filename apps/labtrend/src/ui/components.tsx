@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon, type IconName } from '@foundry/icons';
+import { t } from '../i18n';
 import { KeyboardFill } from './KeyboardFill';
 import { MIN_TARGET, microLabel, RADIUS, space, tabular, useLabTheme } from './theme';
 import { useKeyboardVisible } from './useKeyboardVisible';
@@ -140,7 +141,7 @@ export function Banner({ text, tone = 'info', onDismiss }: { text: string; tone?
     <View accessibilityRole="alert" style={[styles.banner, { borderStartColor: color, backgroundColor: p.well }]}>
       <Icon name={tone === 'error' ? 'warning' : 'info'} size={20} color={color} />
       <Text style={[styles.bannerText, { color: p.ink }]}>{text}</Text>
-      {onDismiss ? <IconButton icon="close" well={false} label="Dismiss message" onPress={onDismiss} /> : null}
+      {onDismiss ? <IconButton icon="close" well={false} label={t.dismissMessage} onPress={onDismiss} /> : null}
     </View>
   );
 }

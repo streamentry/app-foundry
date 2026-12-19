@@ -1,0 +1,59 @@
+{
+  "id": "parentlog",
+  "primaryQuery": "co-parenting log app",
+  "h1": "ParentLog: co-parenting log for handovers, incidents and expenses",
+  "answer": "ParentLog is a private co-parenting log on one phone for parents who share care of a child. It records handovers with late minutes, incidents written as short facts, and shared expenses with a running balance. There is no account, no ads and no tracking.",
+  "facts": {
+    "price": "Free. No ads or in-app purchases",
+    "highlight": "Handover times with late minutes counted for you",
+    "export": "Dated PDF for a date range, CSV export, backup and restore"
+  },
+  "bestFor": [
+    "Separated parents who want a calm record of handovers",
+    "Parents who split child costs and want a running balance to the cent",
+    "Parents who want to write incidents as short, dated facts",
+    "Anyone who wants edits kept as visible revisions"
+  ],
+  "notFor": [
+    "Anyone who wants to message the other parent. The app has no messaging.",
+    "Anyone who needs legal advice or a record that is verified or tamper-proof",
+    "Anyone who wants a custody calculation or a default expense split"
+  ],
+  "steps": [
+    {
+      "title": "Log a handover",
+      "text": "Enter the scheduled time, the actual time, the place and the outcome. Late minutes are counted for you."
+    },
+    {
+      "title": "Add facts and costs",
+      "text": "Jot an incident as short facts, or log an expense with the other parent's share you agreed. The balance updates to the cent."
+    },
+    {
+      "title": "Review and share",
+      "text": "See the week strip and timeline. Share a dated PDF for a date range, or export every entry as CSV."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is ParentLog free?",
+      "a": "Yes. ParentLog is free, with no ads, no in-app purchases, no account and no tracking."
+    },
+    {
+      "q": "Does ParentLog work offline?",
+      "a": "Yes. Your entries stay on your phone and the app needs no account, so you can log entries without an internet connection."
+    },
+    {
+      "q": "Can I edit or delete an entry?",
+      "a": "You can edit an entry, and each change is kept as a revision. You cannot delete a single entry. You can withdraw it with a reason and it stays in the log, marked withdrawn."
+    },
+    {
+      "q": "Is ParentLog legal evidence?",
+      "a": "No. It is a personal record that you write yourself. It is a private log on one phone, it is not tamper-proof, it verifies nothing and it gives no legal advice."
+    },
+    {
+      "q": "Is ParentLog on the App Store yet?",
+      "a": "ParentLog is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
+    }
+  ],
+  "related": ["iepbinder", "careledger", "spendbook"]
+}

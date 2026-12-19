@@ -12,8 +12,8 @@ gauge app tied to one brand of probes, or notes on an invoice.
 CoilNote records what the user enters and does subtraction on it. It has **no pressure-temperature tables**, does not
 suggest a charge, does not diagnose a system and makes no claim about codes, standards or compliance. Targets are
 values the user enters from the equipment manufacturer. Result words (WITHIN TARGET, HIGH, LOW, NO TARGET SET)
-compare a figure with the user's own target and nothing more. Local-only: no account, network, analytics or
-notifications.
+compare a figure with the user's own target and nothing more. Local-only: no account, no third-party analytics or
+notifications. The only network traffic is anonymous usage statistics (Settings switch, on by default; `docs/TELEMETRY.md`).
 
 ## Launch and price hypothesis
 
@@ -40,6 +40,15 @@ months of App Store Connect and Play Console analytics. Nothing in the app depen
   numbers (a negative superheat is `-2.0`, not text).
 - Backup (`coilnote-backup` v1) is validated as a whole before any write: shapes, bounds, ids, duplicate ids, visit to
   equipment links, target consistency, size caps. Restore replaces all data in one transaction after confirmation.
+
+## Recent UX improvement (2026-12-16)
+
+- Home now has a **Find a unit** search over label, site, make, model and serial (same `matchesQuery` helper as the
+  new-check picker), keeping matching site groups, a live "Showing X of Y units" count, and a No matching units state
+  with Clear search. Tests cover filtered grouping and sorting.
+- Market comparison (from `DESIGN.md`): probe-brand gauge apps tie readings to one equipment list and invoices hold
+  no searchable service history; CoilNote keeps its per-unit history offline while making the 300-unit home list
+  searchable by the identifiers a tech already has on the nameplate.
 
 ## Design
 

@@ -12,10 +12,10 @@
 // of an App Store Connect API key with the App Manager role). See docs/PUBLISH-IOS.md.
 // With --submit it first fills in what a new app lacks and eas metadata:push cannot send, each only when unset:
 // content rights (no third-party content), a free price, availability (every territory except China) and the age
-// rating (all NONE/false, 4+). App Privacy (data usages) has no public API and must be published in App Store Connect.
+// rating (all NONE/false, 4+). App Privacy (data usages) has no public API and must be published in App Store Connect with the usage statistics label from docs/TELEMETRY.md (Data Not Linked to You: Usage Data, Identifiers), not "Data Not Collected".
 // Adapted from game-foundry tools/store_catalog/asc_submit.py. No dependencies: the ES256 JWT uses node:crypto.
 import { createPrivateKey, sign } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -114,7 +114,21 @@ const AGE_BOOLS = [
   'socialMediaAgeRestricted',
 ];
 
-async function ageDeclaration(ascAppId) {
+/** Per-app age-rating answers that differ from the NONE/false default (apps/<id>/store/age-rating.json). */
+function ageOverrides(app) {
+  const file = join(ROOT, 'apps', app, 'store', 'age-rating.json');
+  if (!existsSync(file)) return {};
+  const raw = JSON.parse(readFileSync(file, 'utf8'));
+  for (const [k, v] of Object.entries(raw)) {
+    const ok = AGE_BOOLS.includes(k)
+      ? typeof v === 'boolean'
+      : AGE_ENUMS.includes(k) && typeof v === 'string';
+    if (!ok) throw new Error(`${file}: unknown or mistyped age-rating answer ${k}`);
+  }
+  return raw;
+}
+
+async function ageDeclaration(ascAppId, overrides = {}) {
   const infos = (await asc('GET', `/v1/apps/${ascAppId}/appInfos`)).data;
   const info =
     infos.find(
@@ -125,6 +139,7 @@ async function ageDeclaration(ascAppId) {
   const want = {};
   for (const k of AGE_ENUMS) if (k in age.attributes) want[k] = 'NONE';
   for (const k of AGE_BOOLS) if (k in age.attributes) want[k] = false;
+  for (const [k, v] of Object.entries(overrides)) if (k in age.attributes) want[k] = v;
   const missing = Object.keys(want).filter((k) => age.attributes[k] !== want[k]);
   return { id: age.id, want, missing };
 }
@@ -257,7 +272,7 @@ async function plan(app) {
     const states = builds.map((b) => b.attributes.processingState).join(', ') || 'not uploaded';
     return { ok: false, msg: `build ${version} (${build}) not VALID yet (${states})` };
   }
-  const age = await ageDeclaration(ascAppId);
+  const age = await ageDeclaration(ascAppId, ageOverrides(app));
   const todo = await declarations(ascAppId);
   return {
     ok: true,
@@ -344,7 +359,9 @@ async function main(argv) {
         ...(p.rename ? [`version ${p.rename} -> ${p.version}`] : []),
         ...p.todo,
         ...(p.age.missing.length
-          ? [`${p.age.missing.length} age-rating answers (NONE/false)`]
+          ? [
+              `${p.age.missing.length} age-rating answers (NONE/false unless store/age-rating.json says otherwise)`,
+            ]
           : []),
       ];
       const intro = sets.length ? `set ${sets.join(', ')}, then ` : '';

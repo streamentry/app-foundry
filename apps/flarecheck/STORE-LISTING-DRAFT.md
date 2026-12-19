@@ -12,8 +12,8 @@
 - Category: Business (candidate; alternative Productivity)
 - Age rating: 4+ / Everyone
 - Price: Free. No in-app purchases and no ads.
-- Privacy policy: <https://tiniapps.runlumi.app/flarecheck/privacy/>
-- Support: <https://tiniapps.runlumi.app/flarecheck/support/>
+- Privacy policy: <https://runlumi.app/apps/flarecheck/privacy/>
+- Support: <https://runlumi.app/apps/flarecheck/support/>
 - Keyword hypotheses (unverified volume): inspection checklist, deficiency report, site visit log,
   walkthrough report, inspection PDF
 - Google Play short description: Walk a site, record deficiencies and share a PDF report from your phone.
@@ -39,7 +39,9 @@ intervals are what you enter. Not affiliated with any standards body.
 
 ## Privacy labels and review notes
 
-- Data collected: none. No tracking, no analytics, no network requests.
+- Apple: Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID). Data Used to Track You: none.
+- Google Play Data safety: App activity: App interactions; Device or other IDs. Collected, not shared, encrypted in transit, purpose Analytics. Can be turned off in Settings.
+- Usage statistics: the app sends anonymous usage statistics (app opens, session length, feature counts) to our own server. Not linked to you, not used for tracking. On until turned off in Settings (docs/TELEMETRY.md). Records stay on the device.
 - Notifications: local only, requested when the user turns reminders on.
 - Reviewer note: tap Add your first site, then Start inspection, mark a few items and one Deficient, Finish and make
   report, Share PDF. No demo account is needed.
