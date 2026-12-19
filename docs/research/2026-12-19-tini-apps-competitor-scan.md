@@ -45,7 +45,7 @@ Live apps: 14 of 34. Ranked first for their own query: 2. In the top ten: 4.
 
 ## acrefolio: "septic and well log"
 
-Rank: 1 of 25.
+Rank: 1 of 25. Store name: "Septic & Well Log: Acrefolio".
 
 | Listing | Price | Rating | Size MB | Updated | Languages | Ads | Account | Paid tier | Offline |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -58,7 +58,7 @@ Rank: 1 of 25.
 
 ## ampbench: "voltage drop calculator"
 
-Rank: - of 25.
+Rank: - of 25. Store name: "AmpBench: Electric Calculator".
 
 | Listing | Price | Rating | Size MB | Updated | Languages | Ads | Account | Paid tier | Offline |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -70,7 +70,7 @@ Rank: - of 25.
 
 ## beadmark: "weld inspection log"
 
-Rank: 1 of 25.
+Rank: 1 of 25. Store name: "BeadMark: Weld Inspection Log".
 
 | Listing | Price | Rating | Size MB | Updated | Languages | Ads | Account | Paid tier | Offline |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -131,7 +131,7 @@ Not live on the App Store yet.
 
 ## certoak: "IT certification renewal tracker"
 
-Rank: - of 25.
+Rank: - of 25. Store name: "IT Cert & CPE Tracker: CertOak".
 
 | Listing | Price | Rating | Size MB | Updated | Languages | Ads | Account | Paid tier | Offline |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -167,7 +167,7 @@ Not live on the App Store yet.
 
 ## coldhold: "food temperature log"
 
-Rank: 6 of 25.
+Rank: 6 of 25. Store name: "ColdHold: Food Temperature Log".
 
 | Listing | Price | Rating | Size MB | Updated | Languages | Ads | Account | Paid tier | Offline |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -204,7 +204,7 @@ Not live on the App Store yet.
 
 ## flarecheck: "fire inspection checklist app"
 
-Rank: - of 25.
+Rank: - of 25. Store name: "FlareCheck: Fire Inspection".
 
 | Listing | Price | Rating | Size MB | Updated | Languages | Ads | Account | Paid tier | Offline |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -216,7 +216,7 @@ Rank: - of 25.
 
 ## flipdeck: "offline flashcards"
 
-Rank: - of 25.
+Rank: - of 25. Store name: "Offline Flashcards: Flipdeck".
 
 | Listing | Price | Rating | Size MB | Updated | Languages | Ads | Account | Paid tier | Offline |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -228,7 +228,7 @@ Rank: - of 25.
 
 ## gridwell: "sudoku offline"
 
-Rank: - of 25.
+Rank: - of 25. Store name: "Sudoku Offline: Gridwell".
 
 | Listing | Price | Rating | Size MB | Updated | Languages | Ads | Account | Paid tier | Offline |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -252,7 +252,7 @@ Not live on the App Store yet.
 
 ## hullledger: "boat maintenance log"
 
-Rank: - of 25.
+Rank: - of 25. Store name: "Boat Maintenance: HullLedger".
 
 | Listing | Price | Rating | Size MB | Updated | Languages | Ads | Account | Paid tier | Offline |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -264,7 +264,7 @@ Rank: - of 25.
 
 ## iepbinder: "IEP meeting tracker"
 
-Rank: - of 25.
+Rank: - of 25. Store name: "IEPBinder: School & Therapy".
 
 | Listing | Price | Rating | Size MB | Updated | Languages | Ads | Account | Paid tier | Offline |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -288,7 +288,7 @@ Not live on the App Store yet.
 
 ## leafcue: "plant watering reminder"
 
-Rank: - of 25.
+Rank: - of 25. Store name: "Leafcue: Plant Watering".
 
 | Listing | Price | Rating | Size MB | Updated | Languages | Ads | Account | Paid tier | Offline |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -348,7 +348,7 @@ Not live on the App Store yet.
 
 ## rigatlas: "RV maintenance log"
 
-Rank: - of 25.
+Rank: - of 25. Store name: "RV Maintenance: RigAtlas".
 
 | Listing | Price | Rating | Size MB | Updated | Languages | Ads | Account | Paid tier | Offline |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -360,7 +360,7 @@ Rank: - of 25.
 
 ## scalerota: "reptile feeding tracker"
 
-Rank: - of 25.
+Rank: - of 25. Store name: "Reptile Tracker: ScaleRota".
 
 | Listing | Price | Rating | Size MB | Updated | Languages | Ads | Account | Paid tier | Offline |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -396,7 +396,7 @@ Not live on the App Store yet.
 
 ## stillbell: "meditation timer"
 
-Rank: 8 of 25.
+Rank: 8 of 25. Store name: "Meditation Timer: Stillbell".
 
 | Listing | Price | Rating | Size MB | Updated | Languages | Ads | Account | Paid tier | Offline |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

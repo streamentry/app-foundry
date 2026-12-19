@@ -1,12 +1,14 @@
 {
   "date": "2026-12-19",
   "country": "us",
+  "complete": true,
   "rows": [
     {
       "id": "acrefolio",
       "query": "septic and well log",
       "live": true,
       "rank": 1,
+      "ownName": "Septic & Well Log: Acrefolio",
       "ownRatings": 0,
       "own": {
         "name": "Septic & Well Log: Acrefolio",
@@ -112,6 +114,7 @@
       "query": "voltage drop calculator",
       "live": true,
       "rank": null,
+      "ownName": "AmpBench: Electric Calculator",
       "ownRatings": 0,
       "own": null,
       "others": [
@@ -202,6 +205,7 @@
       "query": "weld inspection log",
       "live": true,
       "rank": 1,
+      "ownName": "BeadMark: Weld Inspection Log",
       "ownRatings": 0,
       "own": {
         "name": "BeadMark: Weld Inspection Log",
@@ -307,6 +311,7 @@
       "query": "remodel estimate app",
       "live": false,
       "rank": null,
+      "ownName": null,
       "ownRatings": null,
       "own": null,
       "others": [
@@ -397,6 +402,7 @@
       "query": "travel day counter",
       "live": false,
       "rank": null,
+      "ownName": null,
       "ownRatings": null,
       "own": null,
       "others": [
@@ -487,6 +493,7 @@
       "query": "quote and invoice app for contractors",
       "live": false,
       "rank": null,
+      "ownName": null,
       "ownRatings": null,
       "own": null,
       "others": [
@@ -577,6 +584,7 @@
       "query": "medical bill tracker",
       "live": false,
       "rank": null,
+      "ownName": null,
       "ownRatings": null,
       "own": null,
       "others": [
@@ -667,6 +675,7 @@
       "query": "IT certification renewal tracker",
       "live": true,
       "rank": null,
+      "ownName": "IT Cert & CPE Tracker: CertOak",
       "ownRatings": 0,
       "own": null,
       "others": [
@@ -757,6 +766,7 @@
       "query": "change order app",
       "live": false,
       "rank": null,
+      "ownName": null,
       "ownRatings": null,
       "own": null,
       "others": [
@@ -847,6 +857,7 @@
       "query": "superheat subcooling calculator",
       "live": false,
       "rank": null,
+      "ownName": null,
       "ownRatings": null,
       "own": null,
       "others": [
@@ -937,6 +948,7 @@
       "query": "food temperature log",
       "live": true,
       "rank": 6,
+      "ownName": "ColdHold: Food Temperature Log",
       "ownRatings": 0,
       "own": {
         "name": "ColdHold: Food Temperature Log",
@@ -1042,6 +1054,7 @@
       "query": "desk break reminder",
       "live": false,
       "rank": null,
+      "ownName": null,
       "ownRatings": null,
       "own": null,
       "others": [
@@ -1132,6 +1145,7 @@
       "query": "water damage drying log",
       "live": false,
       "rank": null,
+      "ownName": null,
       "ownRatings": null,
       "own": null,
       "others": [
@@ -1222,6 +1236,7 @@
       "query": "fire inspection checklist app",
       "live": true,
       "rank": null,
+      "ownName": "FlareCheck: Fire Inspection",
       "ownRatings": 0,
       "own": null,
       "others": [
@@ -1312,6 +1327,7 @@
       "query": "offline flashcards",
       "live": true,
       "rank": null,
+      "ownName": "Offline Flashcards: Flipdeck",
       "ownRatings": 0,
       "own": null,
       "others": [
@@ -1402,6 +1418,7 @@
       "query": "sudoku offline",
       "live": true,
       "rank": null,
+      "ownName": "Sudoku Offline: Gridwell",
       "ownRatings": 0,
       "own": null,
       "others": [
@@ -1492,6 +1509,7 @@
       "query": "elevator maintenance log",
       "live": false,
       "rank": null,
+      "ownName": null,
       "ownRatings": null,
       "own": null,
       "others": [
@@ -1582,6 +1600,7 @@
       "query": "boat maintenance log",
       "live": true,
       "rank": null,
+      "ownName": "Boat Maintenance: HullLedger",
       "ownRatings": 0,
       "own": null,
       "others": [
@@ -1672,6 +1691,7 @@
       "query": "IEP meeting tracker",
       "live": true,
       "rank": null,
+      "ownName": "IEPBinder: School & Therapy",
       "ownRatings": 0,
       "own": null,
       "others": [
@@ -1762,6 +1782,7 @@
       "query": "lab results tracker",
       "live": false,
       "rank": null,
+      "ownName": null,
       "ownRatings": null,
       "own": null,
       "others": [
@@ -1852,6 +1873,7 @@
       "query": "plant watering reminder",
       "live": true,
       "rank": null,
+      "ownName": "Leafcue: Plant Watering",
       "ownRatings": 0,
       "own": null,
       "others": [
@@ -1942,6 +1964,7 @@
       "query": "car inspection estimate app",
       "live": false,
       "rank": null,
+      "ownName": null,
       "ownRatings": null,
       "own": null,
       "others": [
@@ -2032,6 +2055,7 @@
       "query": "painting estimate app",
       "live": false,
       "rank": null,
+      "ownName": null,
       "ownRatings": null,
       "own": null,
       "others": [
@@ -2122,6 +2146,7 @@
       "query": "co-parenting log app",
       "live": false,
       "rank": null,
+      "ownName": null,
       "ownRatings": null,
       "own": null,
       "others": [
@@ -2212,6 +2237,7 @@
       "query": "roof estimate app",
       "live": false,
       "rank": null,
+      "ownName": null,
       "ownRatings": null,
       "own": null,
       "others": [
@@ -2302,6 +2328,7 @@
       "query": "RV maintenance log",
       "live": true,
       "rank": null,
+      "ownName": "RV Maintenance: RigAtlas",
       "ownRatings": 0,
       "own": null,
       "others": [
@@ -2392,6 +2419,7 @@
       "query": "reptile feeding tracker",
       "live": true,
       "rank": null,
+      "ownName": "Reptile Tracker: ScaleRota",
       "ownRatings": 0,
       "own": null,
       "others": [
@@ -2482,6 +2510,7 @@
       "query": "cash book for freelancers",
       "live": false,
       "rank": null,
+      "ownName": null,
       "ownRatings": null,
       "own": null,
       "others": [
@@ -2572,6 +2601,7 @@
       "query": "offline expense tracker",
       "live": false,
       "rank": null,
+      "ownName": null,
       "ownRatings": null,
       "own": null,
       "others": [
@@ -2662,6 +2692,7 @@
       "query": "meditation timer",
       "live": true,
       "rank": 8,
+      "ownName": "Meditation Timer: Stillbell",
       "ownRatings": 0,
       "own": {
         "name": "Meditation Timer: Stillbell",
@@ -2767,6 +2798,7 @@
       "query": "offline unit converter",
       "live": false,
       "rank": null,
+      "ownName": null,
       "ownRatings": null,
       "own": null,
       "others": [
@@ -2857,6 +2889,7 @@
       "query": "cleaning visit log app",
       "live": false,
       "rank": null,
+      "ownName": null,
       "ownRatings": null,
       "own": null,
       "others": [
@@ -2947,6 +2980,7 @@
       "query": "aircraft maintenance tracker",
       "live": false,
       "rank": null,
+      "ownName": null,
       "ownRatings": null,
       "own": null,
       "others": [
@@ -3037,6 +3071,7 @@
       "query": "therapy unit timer",
       "live": false,
       "rank": null,
+      "ownName": null,
       "ownRatings": null,
       "own": null,
       "others": [

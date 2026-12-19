@@ -79,7 +79,7 @@ const sameSeller = (a, b) => Boolean(a && b) && a.trim().toLowerCase() === b.tri
 export function summarize(
   app,
   results,
-  { ownId = null, ownSeller = null, ownRatings = null, country = 'us' } = {},
+  { ownId = null, ownSeller = null, ownRatings = null, ownName = null, country = 'us' } = {},
 ) {
   const own = ownId ? results.find((r) => String(r.trackId) === String(ownId)) : null;
   const others = results
@@ -91,6 +91,7 @@ export function summarize(
     query: app.primaryQuery,
     live: Boolean(ownId),
     rank: ownId ? rankOf(results, ownId) : null,
+    ownName: ownId ? (own?.trackName ?? ownName) : null,
     ownRatings: ownId ? (own ? (own.userRatingCount ?? 0) : ownRatings) : null,
     own: own ? listingRow(own, country) : null,
     others,
@@ -113,9 +114,8 @@ function parseArgs(argv) {
 
 const sleep = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 
-/** Search results; throws rather than returning an empty list on a bad reply. */
-function search(term, country, { mustFind = false } = {}) {
-  const url = `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&entity=software&country=${country}&limit=${SEARCH_LIMIT}`;
+/** Results of one API call; throws rather than returning an empty list on a bad reply. */
+function fetchResults(url, label, { mustFind = false } = {}) {
   let lastError;
   for (let attempt = 1; attempt <= ATTEMPTS; attempt += 1) {
     try {
@@ -125,14 +125,27 @@ function search(term, country, { mustFind = false } = {}) {
       });
       const { results } = JSON.parse(body);
       if (!Array.isArray(results)) throw new Error('reply has no results array');
-      if (mustFind && results.length === 0) throw new Error('no results for a live app');
+      if (mustFind && results.length === 0) throw new Error('no results');
       return results;
     } catch (error) {
       lastError = error;
       if (attempt < ATTEMPTS) sleep(RETRY_MS);
     }
   }
-  throw new Error(`Search failed for "${term}": ${lastError.message}`);
+  throw new Error(`${label} failed: ${lastError.message}`);
+}
+
+function search(term, country, options) {
+  const url = `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&entity=software&country=${country}&limit=${SEARCH_LIMIT}`;
+  return fetchResults(url, `Search for "${term}"`, options);
+}
+
+/** Store names of our live apps, so the scan records them even when unranked. */
+function lookupNames(ids, country) {
+  if (ids.length === 0) return new Map();
+  const url = `https://itunes.apple.com/lookup?id=${ids.join(',')}&country=${country}`;
+  const results = fetchResults(url, 'Lookup of our apps', { mustFind: true });
+  return new Map(results.map((r) => [String(r.trackId), r.trackName]));
 }
 
 function loadApps() {
@@ -164,7 +177,7 @@ const cell = (v) =>
 const stars = (r) =>
   r.ratings ? `${r.rating === null ? '?' : r.rating.toFixed(1)} (${r.ratings})` : '0';
 
-export function toMarkdown(rows, { country, date }) {
+export function toMarkdown(rows, { country, date, total = rows.length }) {
   const live = rows.filter((r) => r.live);
   const top = live.filter((r) => r.rank === 1).length;
   const inTen = live.filter((r) => r.rank && r.rank <= 10).length;
@@ -175,6 +188,9 @@ export function toMarkdown(rows, { country, date }) {
     '',
     'Limits: the API order approximates, but is not identical to, the App Store app\'s search order. Listing text is developer-written. "says none" and "mentions" only report what a listing\'s description says about ads, accounts, paid tiers and offline use; an explicit "none" anywhere in the text wins, and a blank means it says nothing. Privacy labels and in-app purchase prices are not in the API. No app was installed or tested, so nothing here measures task performance.',
     '',
+    ...(rows.length < total
+      ? [`**Incomplete run: ${rows.length} of ${total} apps scanned.**`, '']
+      : []),
     `Live apps: ${live.length} of ${rows.length}. Ranked first for their own query: ${top}. In the top ten: ${inTen}.`,
     '',
     '| App | Query | Rank | Own ratings | Top other result (ratings) | Other results mentioning ads / paid tier |',
@@ -191,7 +207,9 @@ export function toMarkdown(rows, { country, date }) {
   for (const r of rows) {
     out.push('', `## ${cell(r.id)}: "${cell(r.query)}"`, '');
     out.push(
-      r.live ? `Rank: ${cell(r.rank)} of ${SEARCH_LIMIT}.` : 'Not live on the App Store yet.',
+      r.live
+        ? `Rank: ${cell(r.rank)} of ${SEARCH_LIMIT}. Store name: "${cell(r.ownName)}".`
+        : 'Not live on the App Store yet.',
       '',
     );
     out.push(
@@ -211,21 +229,31 @@ export function toMarkdown(rows, { country, date }) {
 function main() {
   const args = parseArgs(process.argv.slice(2));
   const apps = loadApps();
+  const date = new Date().toISOString().slice(0, 10);
+  const names = lookupNames(apps.map((a) => a.ownId).filter(Boolean), args.country);
+  fs.mkdirSync(path.dirname(args.out), { recursive: true });
+  // Written after every app, so a late failure keeps the results so far.
+  const save = (rows) => {
+    const complete = rows.length === apps.length;
+    fs.writeFileSync(
+      `${args.out}.json`,
+      `${JSON.stringify({ date, country: args.country, complete, rows }, null, 2)}\n`,
+    );
+    fs.writeFileSync(
+      `${args.out}.md`,
+      toMarkdown(rows, { country: args.country, date, total: apps.length }),
+    );
+  };
   const rows = [];
-  for (const [i, { app, ...own }] of apps.entries()) {
-    if (i > 0) sleep(DELAY_MS);
+  for (const { app, ...own } of apps) {
+    sleep(DELAY_MS);
     const results = search(app.primaryQuery, args.country, { mustFind: Boolean(own.ownId) });
-    const row = summarize(app, results, { ...own, country: args.country });
+    const ownName = own.ownId ? (names.get(own.ownId) ?? null) : null;
+    const row = summarize(app, results, { ...own, ownName, country: args.country });
     rows.push(row);
+    save(rows);
     console.log(`${app.id}: rank ${row.live ? (row.rank ?? `>${SEARCH_LIMIT}`) : 'not live'}`);
   }
-  const date = new Date().toISOString().slice(0, 10);
-  fs.mkdirSync(path.dirname(args.out), { recursive: true });
-  fs.writeFileSync(
-    `${args.out}.json`,
-    `${JSON.stringify({ date, country: args.country, rows }, null, 2)}\n`,
-  );
-  fs.writeFileSync(`${args.out}.md`, toMarkdown(rows, { country: args.country, date }));
   console.log(`Wrote ${path.relative(ROOT, args.out)}.{json,md}`);
 }
 

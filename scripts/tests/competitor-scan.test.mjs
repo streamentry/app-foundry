@@ -61,12 +61,16 @@ test('summarize excludes our seller, ignoring case, and keeps our listing', () =
   assert.equal(row.others[0].ads, 'mentions');
   assert.equal(row.others[0].url, 'https://apps.apple.com/gb/app/id10');
 
+  assert.equal(row.ownName, 'Ours');
+
   const unranked = summarize({ id: 'u', primaryQuery: 'q' }, results.slice(0, 1), {
     ownId: '99',
     ownSeller: 'Us Ltd',
     ownRatings: 3,
+    ownName: 'Looked Up',
   });
   assert.equal(unranked.rank, null);
+  assert.equal(unranked.ownName, 'Looked Up', 'lookup name when outside the results');
   assert.equal(unranked.ownRatings, 3, 'store-facts count when outside the results');
 
   const notLive = summarize({ id: 'y', primaryQuery: 'q' }, results);
@@ -91,5 +95,11 @@ test('toMarkdown counts first places and escapes table cells', () => {
   assert.match(md, /\| a \| q\/x \| 1 \| 0 \|/);
   assert.match(md, /\[A\/B x C \(ours\)\]/);
   assert.match(md, /Not live on the App Store yet\./);
+  assert.match(md, /Store name: "A\/B x C"\./);
+  assert.doesNotMatch(md, /Incomplete run/);
+  assert.match(
+    toMarkdown(rows.slice(0, 1), { country: 'us', date: '2026-12-19', total: 2 }),
+    /Incomplete run: 1 of 2 apps scanned\./,
+  );
   assert.match(md, /\| \[R\]\(https:\/\/apps\.apple\.com\/us\/app\/id2\) \| Free \| \? \(4\) \|/);
 });
