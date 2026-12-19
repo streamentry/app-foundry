@@ -49,6 +49,14 @@ and a sitemap that lists exactly the indexable pages.
 
 ## Deploy
 
+Pushes to `main` that touch `site/`, `package.json`, `package-lock.json` or the workflow deploy automatically:
+`.github/workflows/site-deploy.yml` runs `npm run site:deploy` on GitHub Actions, then smoke-tests the live hub,
+legal and app pages, the sitemap, `llms.txt`, a 404 and the `tiniapps.runlumi.app` redirect. It can also be
+started by hand (Actions → Website deploy → Run workflow). It needs the repository secrets `CLOUDFLARE_ACCOUNT_ID`
+and `CLOUDFLARE_API_TOKEN` (a token for the RunLumi account with Workers Scripts: Edit, and for the `runlumi.app`
+zone Workers Routes: Edit plus the permissions Wrangler needs for the `tiniapps.runlumi.app` custom domain).
+Without them the deploy step fails with a message saying so. Deploying by hand works as before (below).
+
 The Worker binds the custom domain `runlumi.app/apps`. The public privacy and
 support contact is committed in `src/data/contact.json`; set `PUBLIC_SUPPORT_EMAIL`
 only to override it for a build. The privacy page displays a pre-release notice if
