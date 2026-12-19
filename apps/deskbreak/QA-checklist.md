@@ -155,10 +155,10 @@ Record one row per observed result or link to a report that lists the check IDs 
 
 Submitted for review while the gates above are still open. Both stores hold approval for a manual release (App Store manual release, Play managed publishing), so nothing goes live until a person releases it.
 
-| Store | Candidate | State |
-| --- | --- | --- |
-| App Store | 1.0.0 (3), `e4b4820` | Waiting for Review, manual release. App Privacy: Data Not Collected. Not a regulated medical device. Age rating declares health/wellness topics. |
-| Google Play | 1.0.0 (4), Android-only Back fix on top of build 3 | Production, 178 countries, sent for review with managed publishing on. Content rating: Everyone / PEGI 3. Data safety: no data collected. |
+| Store       | Candidate                                          | State                                                                                                                                            |
+| ----------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| App Store   | 1.0.0 (3), `e4b4820`                               | Waiting for Review, manual release. App Privacy: Data Not Collected. Not a regulated medical device. Age rating declares health/wellness topics. |
+| Google Play | 1.0.0 (4), Android-only Back fix on top of build 3 | Production, 178 countries, sent for review with managed publishing on. Content rating: Everyone / PEGI 3. Data safety: no data collected.        |
 
 Checked on the release builds: iPhone 16 Pro Max and iPad Pro 13" simulators (light and dark), Pixel 7 emulator (light and dark). Found and fixed: Android Back during a break closed the app; it now returns home (versionCode 4).
 
@@ -167,5 +167,57 @@ Still open, required before anyone releases either build:
 - Every unchecked item above (physical devices, notifications, movement review, accessibility).
 - Performance budgets in `DESIGN.md`, measured on signed builds on physical devices.
 - Independent QA scoring above 9/10 on each rubric, and a separate reviewer.
-- Native in-app review request (AGENTS.md "Required review feature"): not implemented.
+- Native in-app review request (AGENTS.md "Required review feature"): not implemented. Added in build 4 below.
 - Native-speaker review of the 37 translated listings.
+
+## Build 4 · motion and demonstrations · 2026-12-19
+
+Candidate: 1.0.0, iOS build 4, Android versionCode 5. The version string stays 1.0.0 because 1.0.0 was never released; build 3 / versionCode 4 are replaced in review.
+
+What changed (see `DESIGN.md` "Motion and demonstrations" and `docs/market-comparison.md` "Review mining"):
+
+- 12 code-drawn animated moves, two per area, replace the six static pictures. A favorite area alternates its two moves.
+- One clock drives the figure, the live beat cue and a countdown ring; pause and resume keep the same pose and time.
+- Optional haptics at each new move, each switch of side and the end of a break.
+- Screen, button, badge and chart motion on the native driver; Reduce Motion shows still poses and fades.
+- Native review request (StoreKit / Play In-App Review) after three completed breaks on three local days, at most once per version and 120 days. Logic is unit-tested (`reviewDue`); the real sheet was not seen, because simulators and test tracks suppress or fake it.
+
+Checked on the Release simulator build (iPhone 16 Pro Max, light and dark; iPad Pro 13"):
+
+| Check                                                       | Observed         | Evidence                                              |
+| ----------------------------------------------------------- | ---------------- | ----------------------------------------------------- |
+| All 12 moves animate as cued (mirror view, holds still)     | Pass after fixes | `app-foundry-builds/deskbreak/shots/motion/m1–m9.png` |
+| Pause freezes figure, cue and ring; Resume continues        | Pass             | session screenshots                                   |
+| Swap move keeps the step time                               | Pass             | session screenshots                                   |
+| Done badge, count, 7-day chart with "days with a break"     | Pass             | `done.png`                                            |
+| Reduce Motion: still pose per beat, static home, ring steps | Pass after fix   | `rm-session2.png`, `rm-home.png`                      |
+| iPad session and home layout                                | Pass             | `ipad-home.png`                                       |
+
+Defects found and fixed before the signed build:
+
+- "Turn in your chair": the waist cue dots were hidden against the chair and the turn was too subtle. Dots moved outside the chair as a horizontal trail; turn widened.
+- "Side reach": the raised hand was clipped by the top of the card. Reach angle 170° → 158°, arm scale 0.88 → 0.8.
+- Reduce Motion: on "Back to center" the still frame landed on the idle blink, so the eyes looked closed. Eyes stay open in still frames.
+- Week chart VoiceOver label read "1 breaks". Now "1 break".
+- Guides link hint said "six movement guides". Now "twelve seated moves".
+
+Repo checks on this source: `npm run check`, `npm run lint` and `npm run doctor` exit 0; app tests 12/12. Release builds: iOS IPA 12.1 MB, Android AAB 50.8 MB (`app-foundry-builds/deskbreak/prod/`). Also checked on the Pixel 7 emulator with the signed release APK (versionCode 5): home, session motion, done screen, schedule, dark mode.
+
+Resubmitted 2026-12-19, both still held for a manual release:
+
+| Store       | Candidate | State                                                                                                                   |
+| ----------- | --------- | ----------------------------------------------------------------------------------------------------------------------- |
+| App Store   | 1.0.0 (4) | Build 3 pulled from review (developer rejected), build 4 attached, new screenshots, Waiting for Review, manual release. |
+| Google Play | 1.0.0 (5) | Production release replaces versionCode 4, 178 countries; in review with managed publishing on.                         |
+
+Independent code review of this diff (separate reviewer, 2026-12-19) found no high or medium defects. Low findings, open, to fix in the next candidate before anyone releases:
+
+- A new move can paint one frame at its start pose before jumping to its phase (`useLoop` sets the phase in an effect). Not visible in simulator testing.
+- After a step change or Resume the ring can trail the figure by up to one 200 ms tick.
+- On the very first launch the screen entrance and chart growth play the Reduce Motion variant until the OS answers.
+- Swap move can pick the move the next step will show; swapping can also fire a beat haptic.
+- If the app version were ever unknown, the once-per-version review limit would treat every build as one version.
+
+New store screenshots come from the Release simulator build (iPhone 6.9", iPad 13") and the signed release APK (Pixel 7 emulator, 1080×2160).
+
+Still open (unchanged from the list above): physical-device QA, performance budgets on signed builds, independent QA above 9/10, native-speaker review of translations. The 37 translated store descriptions still describe the earlier static guides ("six guides"), which stays true at the area level; refresh them with the next translation pass.

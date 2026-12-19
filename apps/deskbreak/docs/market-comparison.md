@@ -129,3 +129,31 @@ The evidence does not support "better than similar apps" on the core task overal
 - Which Moova and deskmo guided breaks are free.
 - Exact Moova Play IAP tiers.
 - Real-device behavior of any competitor's reminders.
+
+## Review mining (2026-12-19)
+
+Samples are small and dated where the source allowed. Sources were [JustUseApp](https://justuseapp.com/) aggregations and App Store pages; Google Play pages could not be fetched this time. Treat the counts as signals, not frequencies.
+
+| App                                                                                               | Sample                   | Repeated complaints                                                                                                          | Repeated praise                                          |
+| ------------------------------------------------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| Moova ([id1518522560](https://apps.apple.com/us/app/id1518522560))                                | 21 reviews               | "Free" but paywalled (3); about 10 stretches repeat (1); login wall (1); a randomization bug and short history (2024 review) | Guided short breaks and schedules (about 14)             |
+| Wakeout ([id1242116567](https://apps.apple.com/us/app/wakeout-1-min-moves-anywhere/id1242116567)) | about 20 of 33           | Trial and lifetime billing (7+); reminders that need turning on daily and a 4-a-day cap (5+); loud sound (2)                 | Videos and timer                                         |
+| Bend ([id1513988468](https://apps.apple.com/us/app/-/id1513988468))                               | App Store page and press | All-or-nothing streak, repetitive content, pausing resets the transition timer, no dark mode                                 | Illustrations instead of videos, beeping transition cues |
+| Stand Up! ([id828244687](https://apps.apple.com/us/app/stand-up-work-break-timer/id828244687))    | 1 review (2017)          | Quiet one-shot alarm, paid sounds                                                                                            | n/a                                                      |
+
+**What the 2026-12-19 build changes in response.**
+
+- 12 code-drawn animated moves, two per area, replace the six static pictures. A favorite area alternates its two moves between breaks.
+- A live beat cue sits beside a countdown ring. Pause and resume continue the same pose and time.
+- Optional haptic beats (a new move, a switch of side, a finished break).
+- "Days with a break" sits on the 7-day chart. There is still no streak to lose.
+- Still poses replace motion under Reduce Motion.
+- Unchanged: no paywall, ads, account or tracking.
+
+**Still behind.**
+
+- Exercise count: 12 moves against 26 free (Stiff) and 25 free of 48 (StretchPause).
+- An English-only interface.
+- No Watch app.
+- No ratings yet.
+- On-device cold launch and frame timing are not yet measured on physical hardware.

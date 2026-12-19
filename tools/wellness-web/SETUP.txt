@@ -1,0 +1,9 @@
+RunLumi • EyeRest and StandFlow • experimental desktop extensions
+
+1. Unzip into a permanent folder. Open chrome://extensions in desktop Chrome.
+2. Enable Developer mode. Click Load unpacked and choose EyeRest or StandFlow (the folder containing manifest.json). Repeat for the other app if desired.
+3. Open the extension from the puzzle menu. In Settings, click Reminders off to turn them on. Allow notifications from Chrome in your operating system.
+4. For a quick test, select Rest now in EyeRest. Switch tabs and wait 20 seconds. Verify an alert appears. Click it to return. In StandFlow, set a five-minute standing interval, start Standing and check the alert with the tab closed. Keep Chrome running.
+5. To stop alerts, reopen the app and turn reminders off. To uninstall, use Remove on chrome://extensions. Export first if you want a copy of your history.
+
+The extensions use local storage, alarms and notifications. Chrome may defer alerts during sleep or quiet hours. Each app keeps its own history separate from the standalone HTML. No medical or time-critical use.

@@ -46,6 +46,7 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] UX-04 (If this is the first release or a major workflow redesign) Observe at least five target users performing the primary task without coaching. Record actual outcomes and retest changes that affect the findings.
 - [ ] UX-05 First run, empty, loading, offline, success, and error states give a clear next action. Pending operations show progress and failures explain recovery.
 - [ ] UX-06 Back, cancel, dismiss, undo, and confirmation behave predictably. A person can recover from an accidental action without losing unrelated work.
+- [ ] UX-91 Gridwell: Pause hides the grid behind a same-size sheet (pause symbol, "Paused", Resume), hides the tools and pad, and freezes the timer until Resume; starting a new puzzle also ends the pause.
 - [ ] UX-90 Gridwell: on a new local day, a launch with yesterday's solved puzzle opens today's daily; an unfinished puzzle of any day is resumed, never replaced.
 
 ## DSN — Design and visual craft
@@ -68,6 +69,7 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] A11Y-05 Large system text, reduced motion, and system accessibility settings preserve access to every core action and result.
 - [ ] A11Y-06 Test each shipping locale for missing strings, long text, pluralization, formats, and keyboard behavior. Test right-to-left layout wherever supported.
 - [ ] A11Y-07 (If the app supports keyboard, pointer, or switch navigation) Complete the key workflows with the supported input methods and verify focus and activation.
+- [ ] A11Y-91 Gridwell: with the device in each of the 34 app languages (spot-check de, fi, ja, ar, he, ru at minimum) every label, alert and VoiceOver/TalkBack phrase is in that language with correct plurals; button labels fit at default and largest text; in Arabic and Hebrew the grid and number pad keep left-to-right order and the screen reader still reads rows and columns correctly. Statistics rows stack under the level name above 1.3× text. Native-speaker review of the translations: not yet done.
 - [ ] A11Y-90 Gridwell: at the largest text size the header (level, timer, mistakes, New, Settings) stays within the board width and every control is reachable; VoiceOver/TalkBack read the timer and best times in words.
 
 ## FUNC — Function and reliability
@@ -101,7 +103,7 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] DATA-05 (If users can delete or overwrite records) Verify confirmation, cancellation, scope of the change, and recovery where offered. Confirm unrelated data and settings survive.
 - [ ] DATA-06 Check resource and write failures relevant to the app, including low storage or interruption during a save. Preserve the last valid state and communicate the failure clearly.
 - [ ] DATA-07 (If the app makes domain-sensitive calculations) Verify precision, units, rounding, boundary values, and the app's documented business invariants against independent expected values.
-- [ ] DATA-90 Gridwell: force quit mid-puzzle and relaunch restores digits, notes, mistakes and time (within the 15 s clock flush); an unreadable saved game is left in storage and today's daily opens.
+- [ ] DATA-90 Gridwell: force quit mid-puzzle and relaunch restores digits, notes, mistakes and time (within the 15 s clock flush); an unreadable saved game is copied once to `gridwell.game.v1.unreadable` (an existing copy is never replaced) and today's daily opens.
 
 ## PERF — Performance and resources
 
