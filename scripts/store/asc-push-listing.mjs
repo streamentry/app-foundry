@@ -139,11 +139,16 @@ async function pushInfo(info, appInfo, l) {
     subtitle: l.info.subtitle,
     privacyPolicyUrl: l.info.privacyPolicyUrl,
   });
-  const [primary, secondary] = l.apple.categories ?? [];
+  // A category is an id, or (games, as in EAS metadata) [category, subcategoryOne, subcategoryTwo].
+  const [primary, secondary] = (l.apple.categories ?? []).map((c) => (Array.isArray(c) ? c : [c]));
   const cat = (id) => (id ? { data: { type: 'appCategories', id } } : { data: null });
   await patch('appInfos', appInfo.id, undefined, {
-    primaryCategory: cat(primary),
-    secondaryCategory: cat(secondary),
+    primaryCategory: cat(primary?.[0]),
+    primarySubcategoryOne: cat(primary?.[1]),
+    primarySubcategoryTwo: cat(primary?.[2]),
+    secondaryCategory: cat(secondary?.[0]),
+    secondarySubcategoryOne: cat(secondary?.[1]),
+    secondarySubcategoryTwo: cat(secondary?.[2]),
   });
 }
 
@@ -166,6 +171,7 @@ async function pushVersion(ver, l) {
     promotionalText: l.info.promoText,
     marketingUrl: l.info.marketingUrl,
     supportUrl: l.info.supportUrl,
+    ...(l.info.releaseNotes ? { whatsNew: l.info.releaseNotes } : {}),
   });
   return locId;
 }
