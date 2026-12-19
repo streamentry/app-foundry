@@ -2,6 +2,7 @@ import { memo } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { box, col, noteDigits, row, type Game } from './domain';
 import { digitText, type Ink } from './theme';
+import { t, type CellState } from './i18n';
 
 interface BoardProps {
   game: Game;
@@ -21,12 +22,12 @@ const Cell = memo(function Cell({ index, value, given, notes, isWrong, tone, cel
   const r = row(index);
   const c = col(index);
   const background = tone === 'select' ? ink.select : tone === 'same' ? ink.same : tone === 'peer' ? ink.peer : ink.sheet;
-  const state = given ? 'given' : value ? (isWrong ? 'incorrect' : 'entered') : notes ? 'notes ' + noteDigits(notes).join(' ') : 'empty';
+  const state: CellState = given ? 'given' : value ? (isWrong ? 'incorrect' : 'entered') : notes ? 'notes' : 'empty';
   return (
     <Pressable
       onPress={() => onSelect(index)}
       accessibilityRole="button"
-      accessibilityLabel={`Row ${r + 1}, column ${c + 1}, ${value ? value + ', ' : ''}${state}`}
+      accessibilityLabel={t.cell(r + 1, c + 1, value, state, state === 'notes' ? noteDigits(notes) : [])}
       accessibilityState={{ selected: tone === 'select' }}
       style={{
         width: cellSize, height: cellSize, backgroundColor: background, alignItems: 'center', justifyContent: 'center',
@@ -75,8 +76,9 @@ export function Board({ game, ink, size, selected, wrong, onSelect }: BoardProps
   };
   return (
     <View
-      accessibilityLabel="Sudoku grid"
-      style={{ width: cellSize * 9 + 4, borderWidth: 2, borderColor: ink.heavyRule, flexDirection: 'row', flexWrap: 'wrap', backgroundColor: ink.sheet }}
+      accessibilityLabel={t.grid}
+      // Rows and columns keep their reading order in right-to-left languages too.
+      style={{ direction: 'ltr', width: cellSize * 9 + 4, borderWidth: 2, borderColor: ink.heavyRule, flexDirection: 'row', flexWrap: 'wrap', backgroundColor: ink.sheet }}
     >
       {game.values.map((value, i) => (
         <Cell

@@ -1,6 +1,7 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useColorScheme } from 'react-native';
+import { t } from '../src/i18n';
 import { dark, light } from '../src/theme';
 
 export default function RootLayout() {
@@ -19,7 +20,7 @@ export default function RootLayout() {
         }}
       >
         <Stack.Screen name="index" options={{ headerShown: false, title: 'Gridwell' }} />
-        <Stack.Screen name="settings" options={{ title: 'Settings' }} />
+        <Stack.Screen name="settings" options={{ title: t.settingsTitle }} />
       </Stack>
       <StatusBar style={isDark ? 'light' : 'dark'} />
     </>

@@ -1,0 +1,68 @@
+import type { Strings } from '../types.ts';
+
+const plural = (n: number, one: string, many: string): string => `${n} ${n === 1 ? one : many}`;
+
+export const en: Strings = {
+  level: { easy: 'Easy', medium: 'Medium', hard: 'Hard', expert: 'Expert' },
+  daily: 'Daily',
+  timeLabel: (spoken) => `Time ${spoken}`,
+  mistakesCount: (n) => plural(n, 'mistake', 'mistakes'),
+  mistakesSpoken: (n) => (n === 0 ? 'No mistakes' : plural(n, 'mistake', 'mistakes')),
+  openNewPuzzle: 'Start a new puzzle',
+  closeNewPuzzle: 'Close new puzzle options',
+  openSettings: 'Settings and statistics',
+  dailyButton: 'Daily',
+  dailySpoken: "Play today's daily puzzle",
+  newLevelSpoken: (level) => `New ${level} puzzle`,
+  undo: 'Undo',
+  undoSpoken: 'Undo last move',
+  erase: 'Erase',
+  eraseSpoken: 'Erase selected square',
+  notes: 'Notes',
+  notesOn: 'Notes on',
+  notesOff: 'Notes off',
+  pause: 'Pause',
+  pauseSpoken: 'Pause the timer',
+  padKey: (digit, notesMode, left) => `${notesMode ? 'Note' : 'Enter'} ${digit}, ${left <= 0 ? 'all placed' : `${left} left`}`,
+  paused: 'Paused',
+  resume: 'Resume',
+  resumeSpoken: 'Resume the puzzle',
+  grid: 'Sudoku grid',
+  cell: (row, column, value, state, notes) => {
+    const what = state === 'notes' ? `notes ${notes.join(' ')}` : state;
+    return `Row ${row}, column ${column}, ${value ? `${value}, ` : ''}${what}`;
+  },
+  tapHint: 'Tap a square, then a number.',
+  fullButWrong: 'The grid is full but something repeats. Check rows, columns and boxes.',
+  solvedIn: (time) => `Solved in ${time}`,
+  bestFor: (level, time) => `best ${level.toLowerCase()} ${time}`,
+  newBest: 'New best',
+  newPuzzle: 'New puzzle',
+  newPuzzleSpoken: 'Start a new puzzle',
+  confirmTitle: 'Start a new puzzle?',
+  confirmBody: 'Your current puzzle and its time will be lost.',
+  keepPlaying: 'Keep playing',
+  confirmNew: 'New puzzle',
+  duration: (h, m, s) =>
+    [h ? plural(h, 'hour', 'hours') : '', m ? plural(m, 'minute', 'minutes') : '', s ? plural(s, 'second', 'seconds') : '']
+      .filter(Boolean)
+      .join(' '),
+  zeroSeconds: '0 seconds',
+  settingsTitle: 'Settings',
+  statistics: 'Statistics',
+  play: 'Play',
+  about: 'About',
+  solvedCount: (n) => `${n} solved`,
+  statsRow: (level, solved, bestSpoken) => `${level}: ${solved} solved${bestSpoken ? `, best time ${bestSpoken}` : ''}`,
+  showMistakes: 'Show mistakes',
+  showMistakesOn: 'Mark wrong numbers as you place them.',
+  showMistakesOff: 'Only numbers that repeat are marked.',
+  privacy: 'Privacy',
+  support: 'Support',
+  resetStats: 'Reset statistics',
+  resetTitle: 'Reset statistics?',
+  resetBody: 'Solve counts and best times are deleted. Your current puzzle stays.',
+  cancel: 'Cancel',
+  reset: 'Reset',
+  footer: 'No ads, no account. Everything stays on this device.',
+};

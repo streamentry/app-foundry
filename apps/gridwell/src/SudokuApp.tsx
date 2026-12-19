@@ -7,11 +7,11 @@ import { Board } from './Board';
 import { repeatCells } from './conflicts';
 import { isNewBest } from './best';
 import { launchPlan } from './launch';
-import { spokenTime, mistakesLabel } from './spoken';
+import { spokenDuration, t } from './i18n';
 import { dayKey } from './dates';
 import { DEMO_RECORDS, demoGame, demoRoute, demoShot } from './demo';
 import {
-  DIFFICULTIES, DIFFICULTY_LABEL, addElapsed, bestTime, dailySeed, digitCounts, erase, formatTime, generatePuzzle,
+  DIFFICULTIES, addElapsed, bestTime, dailySeed, digitCounts, erase, formatTime, generatePuzzle,
   newGame, placeDigit, recordFor, toggleNote, undo, wrongCells, type Difficulty,
 } from './domain';
 import { hapticSelection, hapticSuccess } from './haptics';
@@ -38,7 +38,6 @@ export function Tool({ ink, icon, label, spoken, active = false, disabled = fals
 }
 
 const randomSeed = () => 'random-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
-const mistakesText = (n: number) => `${n} ${n === 1 ? 'mistake' : 'mistakes'}`;
 
 export default function SudokuApp() {
   const ink = useColorScheme() === 'dark' ? dark : light;
@@ -51,21 +50,26 @@ export default function SudokuApp() {
   const [selected, setSelected] = useState<number | null>(null);
   const [notesMode, setNotesMode] = useState(false);
   const [picking, setPicking] = useState(false);
+  // Pause is screen state only: it hides the grid and freezes the clock; a relaunch resumes play as before.
+  const [paused, setPaused] = useState(false);
+  const pausedRef = useRef(false);
+  pausedRef.current = paused;
 
   const start = useCallback((seed: string, difficulty: Difficulty) => {
     saveGame(newGame(generatePuzzle(seed, difficulty)));
     setSelected(null);
     setNotesMode(false);
     setPicking(false);
+    setPaused(false);
   }, []);
 
   /** Starting over discards an unfinished puzzle, so ask first when there is progress to lose. */
   const confirmStart = (seed: string, difficulty: Difficulty) => {
     const current = getGame();
     if (!current || current.completedAt || current.history.length === 0) { start(seed, difficulty); return; }
-    Alert.alert('Start a new puzzle?', 'Your current puzzle and its time will be lost.', [
-      { text: 'Keep playing', style: 'cancel' },
-      { text: 'New puzzle', style: 'destructive', onPress: () => start(seed, difficulty) },
+    Alert.alert(t.confirmTitle, t.confirmBody, [
+      { text: t.keepPlaying, style: 'cancel' },
+      { text: t.confirmNew, style: 'destructive', onPress: () => start(seed, difficulty) },
     ]);
   };
 
@@ -92,7 +96,7 @@ export default function SudokuApp() {
     if (route) router.push(route);
   }, [shot, ready, router]);
 
-  // The clock runs only while this screen is in front, the app is active and the puzzle is unsolved.
+  // The clock runs only while this screen is in front, the app is active, play is not paused and the puzzle is unsolved.
   useFocusEffect(useCallback(() => {
     if (shot) return undefined;
     let last = Date.now();
@@ -100,7 +104,7 @@ export default function SudokuApp() {
     const tick = setInterval(() => {
       const now = Date.now();
       const current = getGame();
-      if (AppState.currentState === 'active' && current) {
+      if (AppState.currentState === 'active' && !pausedRef.current && current) {
         const next = addElapsed(current, now - last);
         if (next !== current) saveGame(next, ++ticks % 15 === 0);
       }
@@ -143,26 +147,26 @@ export default function SudokuApp() {
         <View style={{ width: boardSize, flexDirection: 'row', flexWrap: 'wrap', rowGap: 4, alignItems: 'flex-end', justifyContent: 'space-between', paddingTop: 8 }}>
           <View>
             <Text maxFontSizeMultiplier={1.5} style={{ color: ink.faint, fontSize: 13, fontWeight: '600', letterSpacing: 1 }}>
-              {(isDaily ? 'DAILY · ' : '') + DIFFICULTY_LABEL[game.difficulty].toUpperCase()}
+              {((isDaily ? t.daily + ' · ' : '') + t.level[game.difficulty]).toLocaleUpperCase()}
             </Text>
-            <Text maxFontSizeMultiplier={1.5} accessibilityLabel={'Time ' + spokenTime(game.elapsedMs)} style={{ color: ink.graphite, ...digitText, fontSize: 34 }}>
+            <Text maxFontSizeMultiplier={1.5} accessibilityLabel={t.timeLabel(spokenDuration(game.elapsedMs))} style={{ color: ink.graphite, ...digitText, fontSize: 34 }}>
               {formatTime(game.elapsedMs)}
             </Text>
           </View>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 2 }}>
             {settings.showMistakes ? (
-              <View accessible accessibilityLabel={mistakesLabel(game.mistakes)} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginRight: 4 }}>
+              <View accessible accessibilityLabel={t.mistakesSpoken(game.mistakes)} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginRight: 4 }}>
                 <Icon name="warning" size={16} color={game.mistakes ? ink.wrong : ink.faint} />
                 <Text maxFontSizeMultiplier={1.5} style={{ color: game.mistakes ? ink.wrong : ink.faint, fontSize: 15 }}>
-                  {compact ? String(game.mistakes) : mistakesText(game.mistakes)}
+                  {compact ? String(game.mistakes) : t.mistakesCount(game.mistakes)}
                 </Text>
               </View>
             ) : null}
-            <Pressable onPress={() => setPicking((v) => !v)} accessibilityRole="button" accessibilityLabel={picking ? 'Close new puzzle options' : 'Start a new puzzle'}
+            <Pressable onPress={() => setPicking((v) => !v)} accessibilityRole="button" accessibilityLabel={picking ? t.closeNewPuzzle : t.openNewPuzzle}
               style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}>
               <Icon name={picking ? 'close' : 'add'} size={24} color={ink.accent} />
             </Pressable>
-            <Pressable onPress={() => router.push('/settings')} accessibilityRole="button" accessibilityLabel="Settings and statistics"
+            <Pressable onPress={() => router.push('/settings')} accessibilityRole="button" accessibilityLabel={t.openSettings}
               style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}>
               <Icon name="settings" size={22} color={ink.accent} />
             </Pressable>
@@ -171,47 +175,57 @@ export default function SudokuApp() {
 
         {picking ? (
           <View style={{ width: boardSize, flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-            <Tool ink={ink} icon="calendar" label="Daily" spoken="Play today's daily puzzle" onPress={() => confirmStart(today, 'medium')} />
+            <Tool ink={ink} icon="calendar" label={t.dailyButton} spoken={t.dailySpoken} onPress={() => confirmStart(today, 'medium')} />
             {DIFFICULTIES.map((d) => (
-              <Tool key={d} ink={ink} icon="puzzle" label={DIFFICULTY_LABEL[d]} spoken={'New ' + DIFFICULTY_LABEL[d] + ' puzzle'}
+              <Tool key={d} ink={ink} icon="puzzle" label={t.level[d]} spoken={t.newLevelSpoken(t.level[d])}
                 onPress={() => confirmStart(randomSeed(), d)} />
             ))}
           </View>
         ) : null}
 
-        <Board game={game} ink={ink} size={boardSize} selected={selected} wrong={wrong} onSelect={setSelected} />
+        {paused && !done ? (
+          <View style={{ width: cellSize * 9 + 4, height: cellSize * 9 + 4, borderWidth: 2, borderColor: ink.heavyRule, backgroundColor: ink.sheet,
+            alignItems: 'center', justifyContent: 'center', gap: 12, padding: 16 }}>
+            <Icon name="pause" size={44} color={ink.faint} />
+            <Text accessibilityRole="header" style={{ color: ink.graphite, fontSize: 22, fontWeight: '700' }}>{t.paused}</Text>
+            <Tool ink={ink} icon="play" label={t.resume} spoken={t.resumeSpoken} active onPress={() => setPaused(false)} />
+          </View>
+        ) : (
+          <Board game={game} ink={ink} size={boardSize} selected={selected} wrong={wrong} onSelect={setSelected} />
+        )}
 
         {done ? (
           <View accessibilityLiveRegion="polite" style={{ width: boardSize, backgroundColor: ink.sheet, borderRadius: 16, padding: 16, gap: 6, borderWidth: 1, borderColor: ink.rule }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
               <Icon name="done" size={26} color={ink.accent} />
-              <Text accessibilityLabel={'Solved in ' + spokenTime(game.elapsedMs)} style={{ color: ink.graphite, fontSize: 22, fontWeight: '700' }}>Solved in {formatTime(game.elapsedMs)}</Text>
+              <Text accessibilityLabel={t.solvedIn(spokenDuration(game.elapsedMs))} style={{ flexShrink: 1, color: ink.graphite, fontSize: 22, fontWeight: '700' }}>{t.solvedIn(formatTime(game.elapsedMs))}</Text>
             </View>
-            <Text accessibilityLabel={mistakesLabel(game.mistakes) + (best !== null ? ', best ' + DIFFICULTY_LABEL[game.difficulty].toLowerCase() + ' ' + spokenTime(best) : '')}
+            <Text accessibilityLabel={t.mistakesSpoken(game.mistakes) + (best !== null ? ', ' + t.bestFor(t.level[game.difficulty], spokenDuration(best)) : '')}
               style={{ color: ink.faint, fontSize: 15 }}>
-              {mistakesText(game.mistakes)}
-              {best !== null ? ' · best ' + DIFFICULTY_LABEL[game.difficulty].toLowerCase() + ' ' + formatTime(best) : ''}
+              {t.mistakesCount(game.mistakes)}
+              {best !== null ? ' · ' + t.bestFor(t.level[game.difficulty], formatTime(best)) : ''}
             </Text>
             {newBest ? (
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                 <Icon name="done" size={16} color={ink.pencil} />
-                <Text style={{ color: ink.pencil, fontSize: 15, fontWeight: '700' }}>New best</Text>
+                <Text style={{ color: ink.pencil, fontSize: 15, fontWeight: '700' }}>{t.newBest}</Text>
               </View>
             ) : null}
             <View style={{ flexDirection: 'row', marginTop: 4 }}>
-              <Tool ink={ink} icon="add" label="New puzzle" spoken="Start a new puzzle" active onPress={() => setPicking(true)} />
+              <Tool ink={ink} icon="add" label={t.newPuzzle} spoken={t.newPuzzleSpoken} active onPress={() => setPicking(true)} />
             </View>
           </View>
-        ) : (
+        ) : paused ? null : (
           <>
-            <View style={{ width: boardSize, flexDirection: 'row', justifyContent: 'space-around' }}>
-              <Tool ink={ink} icon="undo" label="Undo" spoken="Undo last move" disabled={game.history.length === 0} onPress={() => saveGame(undo(game))} />
-              <Tool ink={ink} icon="erase" label="Erase" spoken="Erase selected square" disabled={selected === null || game.givens[selected] !== 0}
+            <View style={{ width: boardSize, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-around' }}>
+              <Tool ink={ink} icon="undo" label={t.undo} spoken={t.undoSpoken} disabled={game.history.length === 0} onPress={() => saveGame(undo(game))} />
+              <Tool ink={ink} icon="erase" label={t.erase} spoken={t.eraseSpoken} disabled={selected === null || game.givens[selected] !== 0}
                 onPress={() => selected !== null && saveGame(erase(game, selected))} />
-              <Tool ink={ink} icon="pencil" label="Notes" spoken={notesMode ? 'Notes on' : 'Notes off'} active={notesMode}
+              <Tool ink={ink} icon="pencil" label={t.notes} spoken={notesMode ? t.notesOn : t.notesOff} active={notesMode}
                 onPress={() => { hapticSelection(); setNotesMode((v) => !v); }} />
+              <Tool ink={ink} icon="pause" label={t.pause} spoken={t.pauseSpoken} onPress={() => { flushGame(); setPicking(false); setPaused(true); }} />
             </View>
-            <View style={{ width: boardSize, flexDirection: 'row', justifyContent: 'space-between' }}>
+            <View style={{ width: boardSize, flexDirection: 'row', direction: 'ltr', justifyContent: 'space-between' }}>
               {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => {
                 const left = 9 - (counts[d] ?? 0);
                 const finished = left <= 0;
@@ -219,7 +233,7 @@ export default function SudokuApp() {
                 return (
                   <Pressable
                     key={d} onPress={() => press(d)} disabled={off} accessibilityRole="button"
-                    accessibilityLabel={(notesMode ? 'Note ' : 'Enter ') + d + (finished ? ', all placed' : ', ' + left + ' left')}
+                    accessibilityLabel={t.padKey(d, notesMode, left)}
                     accessibilityState={{ disabled: off }}
                     style={({ pressed }) => ({
                       width: cellSize - 2, minHeight: 64, borderRadius: 12, alignItems: 'center', justifyContent: 'center',
@@ -233,8 +247,8 @@ export default function SudokuApp() {
               })}
             </View>
             {game.values.every((v) => v !== 0) ? (
-              <Text accessibilityLiveRegion="polite" style={{ color: ink.wrong, fontSize: 15 }}>The grid is full but something repeats. Check rows, columns and boxes.</Text>
-            ) : selected === null ? <Text style={{ color: ink.faint, fontSize: 15 }}>Tap a square, then a number.</Text> : null}
+              <Text accessibilityLiveRegion="polite" style={{ color: ink.wrong, fontSize: 15 }}>{t.fullButWrong}</Text>
+            ) : selected === null ? <Text style={{ color: ink.faint, fontSize: 15 }}>{t.tapHint}</Text> : null}
           </>
         )}
       </ScrollView>
