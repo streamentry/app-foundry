@@ -22,6 +22,7 @@
     "site:build": "node site/scripts/check-content.mjs && astro build --root site",
     "site:verify": "node site/scripts/check-site.mjs",
     "site:facts": "node site/scripts/fetch-store-facts.mjs",
+    "site:indexnow": "node site/scripts/indexnow.mjs",
     "site:catalog": "node site/scripts/build-catalog.mjs",
     "site:preview": "npm run site:build && wrangler dev --config site/dist/server/wrangler.json",
     "site:deploy": "node site/scripts/check-deploy.mjs && npm run site:build && npm run site:verify && node site/scripts/wrap-worker.mjs && wrangler deploy --config site/dist/server/wrangler.json",

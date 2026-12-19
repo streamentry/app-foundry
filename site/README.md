@@ -61,7 +61,9 @@ npx wrangler whoami
 npm run site:deploy
 ```
 
-`site:deploy` builds, runs `site:verify` and only then deploys. Security headers
+`site:deploy` builds, runs `site:verify` and only then deploys. After a deploy, run `npm run site:indexnow` to
+ask Bing and the other IndexNow search engines to recrawl the sitemap's pages (pass paths such as `/gridwell/`
+to submit only those). Its key file, `public/<key>.txt`, is public by design; keep it deployed. Security headers
 and image cache rules are in `public/_headers`.
 
 Do not put Cloudflare tokens in this repository. Use `wrangler login` for local
