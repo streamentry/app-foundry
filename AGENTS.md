@@ -205,6 +205,13 @@ Every game (puzzle, card, board, arcade, idle or word game, in `apps/` or `apps/
 - Never use `cjs.vn` terms or privacy pages, the legacy `tiniapps.runlumi.app` host, or Apple's standard EULA URL as an app's Terms link. The Terms page incorporates Apple's standard EULA and the Google Play terms itself.
 - A new app needs its pages in `site/src/pages/<app-id>/` deployed (`npm run site:deploy`) and returning HTTP 200 before submission. If a page an app links to does not exist, create and deploy it first.
 
+## Site deploys and IndexNow (required)
+
+- Deploy the `/apps` site only with `npm run site:deploy`, from the repository root, with the network and a Wrangler login. A bare `wrangler deploy` skips the required IndexNow step.
+- Telling IndexNow (Bing, Yandex, Seznam, Naver) which pages changed is a required part of every `/apps` deploy. `site:deploy` does it on its own: it saves the changed pages before the deploy and sends them once the live sitemap matches the build.
+- If the deploy ends with `WARNING: the deploy is live, but IndexNow was not told`, the deploy is not finished. From the same checkout, run `npm run site:indexnow` and follow its message until it reports the pages sent, then record the result with the deploy. Never delete `site/.indexnow-pending.json` to clear the warning.
+- Keep the key file `site/public/<32 hex characters>.txt` deployed and unchanged. It is public by design and limits submissions to URLs under `/apps/`. Google does not use IndexNow and reads the sitemap instead. See `site/README.md` for `--all`, single pages and `--dry-run`.
+
 ## Build output location
 
 The internal disk is small, and a full set of iOS builds fills it. Keep all local build output on the external SSD, outside the repository:
