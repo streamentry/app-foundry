@@ -1,7 +1,9 @@
 ---
 import '../styles/site.css';
-import { absolute, basePath, parentName, parentUrl, siteName, siteOrigin, supportEmail, tagline } from '../data/site';
-import { appById, appStoreUrl, schemaCategory } from '../data/catalog';
+import { absolute, basePath, parentName, parentUrl, siteName, tagline } from '../data/site';
+import { appById } from '../data/catalog';
+import { collectionOf, collections } from '../data/collections';
+import { breadcrumb, faqPage, organization, website, WEBSITE_ID, type Crumb, type JsonLd } from '../lib/schema';
 
 interface Props {
   title: string;
@@ -11,43 +13,71 @@ interface Props {
   /** Social image path under /apps. Defaults to the app's card, or the site card. */
   image?: string;
   noindex?: boolean;
+  /** Extra JSON-LD nodes for this page, such as an app, an ItemList or a FAQ. */
+  schema?: JsonLd[];
+  /** The schema.org type of the page itself. */
+  pageType?: string;
+  /** @id of the thing this page is mainly about. */
+  mainEntityId?: string;
 }
 
-const { title, description, path = '/', image, noindex = false } = Astro.props;
+const { title, description, path = '/', image, noindex = false, schema = [], pageType, mainEntityId } = Astro.props;
 const canonical = absolute(path);
 const segments = path.split('/').filter(Boolean);
 const app = segments[0] ? appById(segments[0]) : undefined;
 const isHub = segments.length === 0;
-const kind = segments[1] ?? (app ? 'product' : isHub ? 'hub' : 'page');
+const sub = app ? segments[1] : undefined;
 const ogImage = absolute(image ?? (app ? `/og/${app.id}.png` : '/og/tini-apps.png'));
 const fullTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
 
-// Render the page body once so FAQ sections can be described to search and answer engines.
+// Render the page body once so support FAQs can be described to search and answer engines.
 const body = await Astro.slots.render('default');
-const faq = kind === 'support'
-  ? [...(body.split('class="faq-list"')[1] ?? '').matchAll(/<section>\s*<h2>(.*?)<\/h2>\s*<p>(.*?)<\/p>/gs)].map((m) => ({
-      '@type': 'Question',
-      name: m[1].replace(/<[^>]+>/g, '').trim(),
-      acceptedAnswer: { '@type': 'Answer', text: m[2].replace(/<[^>]+>/g, '').trim() },
-    }))
-  : [];
+const supportFaq =
+  sub === 'support'
+    ? [...(body.split('class="faq-list"')[1] ?? '').matchAll(/<section>\s*<h2>(.*?)<\/h2>\s*<p>(.*?)<\/p>/gs)].map((m) => ({
+        q: m[1].replace(/<[^>]+>/g, '').trim(),
+        a: m[2].replace(/<[^>]+>/g, '').trim(),
+      }))
+    : [];
 
-const org = { '@type': 'Organization', '@id': `${siteOrigin}/#organization`, name: parentName, url: parentUrl, brand: { '@type': 'Brand', name: siteName } };
-const website = { '@type': 'WebSite', '@id': absolute('/') + '#website', name: siteName, url: absolute('/'), description: tagline, inLanguage: 'en', publisher: { '@id': org['@id'] } };
-const crumbs = [{ name: siteName, url: absolute('/') }, ...(app ? [{ name: app.name, url: absolute(`/${app.id}/`) }] : []), ...(app && segments[1] ? [{ name: segments[1] === 'privacy' ? 'Privacy' : 'Support', url: canonical }] : [])];
-const breadcrumb = { '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.url })) };
-const page = { '@type': kind === 'support' && faq.length ? 'FAQPage' : isHub ? 'CollectionPage' : 'WebPage', '@id': canonical + '#webpage', url: canonical, name: fullTitle, description, inLanguage: 'en', isPartOf: { '@id': website['@id'] }, primaryImageOfPage: { '@type': 'ImageObject', url: ogImage }, ...(faq.length ? { mainEntity: faq } : {}) };
-const store = app ? appStoreUrl(app) : null;
-const software = app && kind === 'product'
-  ? {
-      '@type': 'MobileApplication', '@id': canonical + '#app', name: app.title, alternateName: app.name, description: app.description.split('\n\n')[0], url: canonical,
-      image: absolute(`/icons/${app.id}.png`), applicationCategory: schemaCategory(app), operatingSystem: 'iOS', inLanguage: 'en', isAccessibleForFree: true,
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@id': org['@id'] }, keywords: app.keywords,
-      ...(store ? { installUrl: store, downloadUrl: store } : {}), ...(supportEmail ? { contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: supportEmail } } : {}),
-    }
-  : null;
-const graph = { '@context': 'https://schema.org', '@graph': [org, website, page, ...(isHub ? [] : [breadcrumb]), ...(software ? [software] : [])] };
+// Product pages bring their own breadcrumb; privacy and support pages get one here.
+const collection = app ? collectionOf(app.id) : undefined;
+const subCrumbs: Crumb[] =
+  app && sub
+    ? [
+        { name: siteName, url: absolute('/') },
+        ...(collection ? [{ name: collection.name, url: absolute(`/for/${collection.slug}/`) }] : []),
+        { name: app.name, url: absolute(`/${app.id}/`) },
+        { name: sub === 'privacy' ? 'Privacy' : 'Support', url: canonical },
+      ]
+    : [];
+
+const page: JsonLd = {
+  '@type': pageType ?? (isHub ? 'CollectionPage' : 'WebPage'),
+  '@id': `${canonical}#webpage`,
+  url: canonical,
+  name: fullTitle,
+  description,
+  inLanguage: 'en',
+  isPartOf: { '@id': WEBSITE_ID },
+  primaryImageOfPage: { '@type': 'ImageObject', url: ogImage, width: 1200, height: 630 },
+  ...(mainEntityId ? { mainEntity: { '@id': mainEntityId } } : {}),
+  ...(app && sub ? { about: { '@id': `${absolute(`/${app.id}/`)}#app` } } : {}),
+};
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    organization(),
+    website(),
+    page,
+    ...(subCrumbs.length ? [breadcrumb(subCrumbs)] : []),
+    ...(supportFaq.length ? [faqPage(canonical, supportFaq)] : []),
+    ...schema,
+  ],
+};
 const robots = noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1';
+// Escape <, U+2028 and U+2029 so no string in the data can close the script element or break parsing.
+const jsonLd = JSON.stringify(graph).replace(/[<\u2028\u2029]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
 ---
 
 <!doctype html>
@@ -59,16 +89,17 @@ const robots = noindex ? 'noindex,follow' : 'index,follow,max-image-preview:larg
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
-    <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="canonical" href={canonical} />}
     <link rel="icon" href={`${basePath}/favicon.svg`} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={`${basePath}/apple-touch-icon.png`} />
     <link rel="sitemap" type="application/xml" href={`${basePath}/sitemap.xml`} />
     <link rel="alternate" type="text/plain" href={`${basePath}/llms.txt`} title="LLM-readable site summary" />
     <meta name="theme-color" content="#f4f6f9" />
     <meta name="application-name" content={siteName} />
-    {app && store && kind === 'product' && <meta name="apple-itunes-app" content={`app-id=${app.ascAppId}`} />}
+    <meta name="author" content={parentName} />
+    {app && app.live && app.ascAppId && !sub && <meta name="apple-itunes-app" content={`app-id=${app.ascAppId}`} />}
     <meta property="og:site_name" content={siteName} />
-    <meta property="og:type" content={software ? 'website' : 'website'} />
+    <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -81,7 +112,7 @@ const robots = noindex ? 'noindex,follow' : 'index,follow,max-image-preview:larg
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <script type="application/ld+json" set:html={JSON.stringify(graph)} />
+    <script type="application/ld+json" set:html={jsonLd} />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -92,22 +123,34 @@ const robots = noindex ? 'noindex,follow' : 'index,follow,max-image-preview:larg
           <span>Tini Apps</span>
         </a>
         <nav aria-label="Main navigation">
-          <a href={`${basePath}/`}>All apps</a>
-          <a href={`${basePath}/privacy/`}>Privacy</a>
-          <a href={`${basePath}/terms/`}>Terms</a>
-          <a href={`${basePath}/support/`}>Support</a>
+          <a href={`${basePath}/`} aria-current={isHub ? 'page' : undefined}>All apps</a>
+          <a href={`${basePath}/about/`} aria-current={path === '/about/' ? 'page' : undefined}>About</a>
+          <a href={`${basePath}/support/`} aria-current={path === '/support/' ? 'page' : undefined}>Support</a>
         </nav>
       </header>
       <main id="main"><Fragment set:html={body} /></main>
       <footer class="site-footer">
-        <a class="footer-brand" href={`${basePath}/`}>Tini Apps</a>
-        <p>Small, useful tools made with care. A <a href={parentUrl}>{parentName}</a> project.</p>
-        <nav aria-label="Footer navigation">
-          <a href={`${basePath}/privacy/`}>Privacy</a>
-          <a href={`${basePath}/terms/`}>Terms</a>
-          <a href={`${basePath}/support/`}>Support</a>
-          <a href={`${basePath}/llms.txt`}>llms.txt</a>
-        </nav>
+        <div class="footer-top">
+          <div class="footer-about">
+            <a class="footer-brand" href={`${basePath}/`}>Tini Apps</a>
+            <p>Small, useful tools that work offline. No ads, no account, no tracking. A <a href={parentUrl}>{parentName}</a> project.</p>
+          </div>
+          <nav aria-label="Apps by audience" class="footer-col">
+            <h2>Apps for</h2>
+            <ul>{collections.map((c) => <li><a href={`${basePath}/for/${c.slug}/`}>{c.name}</a></li>)}</ul>
+          </nav>
+          <nav aria-label="Company and legal" class="footer-col">
+            <h2>Tini Apps</h2>
+            <ul>
+              <li><a href={`${basePath}/about/`}>About and press</a></li>
+              <li><a href={`${basePath}/privacy/`}>Privacy</a></li>
+              <li><a href={`${basePath}/terms/`}>Terms of Use</a></li>
+              <li><a href={`${basePath}/support/`}>Support</a></li>
+              <li><a href={`${basePath}/llms.txt`}>llms.txt</a></li>
+              <li><a href="https://runlumi.app/mac-apps/">RunLumi Mac apps</a></li>
+            </ul>
+          </nav>
+        </div>
       </footer>
     </div>
   </body>

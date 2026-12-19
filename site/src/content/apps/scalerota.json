@@ -1,0 +1,63 @@
+{
+  "id": "scalerota",
+  "primaryQuery": "reptile feeding tracker",
+  "h1": "ScaleRota: reptile feeding tracker and care log for keepers",
+  "answer": "ScaleRota is a reptile feeding tracker and care log for iPhone and iPad. Each animal gets a tile with one-tap Fed, Refused, Shed and Weigh buttons, plus days since the last meal and the next feeding day from your own interval. It has no account, and your records stay on your device.",
+  "facts": {
+    "price": "Free, with an optional Pro subscription",
+    "highlight": "One-tap Fed, Refused, Shed and Weigh logging with undo",
+    "export": "CSV export with Pro",
+    "reminders": "Feeding-day reminders with Pro"
+  },
+  "bestFor": [
+    "Keepers of snakes, geckos, lizards or tortoises who log at the enclosure",
+    "Hobby breeders who track feeds, sheds and weights for several animals",
+    "Anyone who wants to see refusals in a row and days between sheds",
+    "Keepers who log one-handed and want to undo a wrong tap"
+  ],
+  "notFor": [
+    "People who want veterinary, health or husbandry advice, or suggested feeding schedules",
+    "Anyone who needs records synced between devices through an account"
+  ],
+  "steps": [
+    {
+      "title": "Add an animal",
+      "text": "Give each animal a tile. Set your own feeding interval if you want a next feeding day."
+    },
+    {
+      "title": "Log in one tap",
+      "text": "Tap Fed, Refused or Shed to save an entry dated today, with undo. Tap Weigh to enter grams and optional length."
+    },
+    {
+      "title": "Review the record",
+      "text": "See days since the last meal, refusals in a row, last shed and a chart of the last 12 weigh-ins."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is ScaleRota free?",
+      "a": "ScaleRota is free to download and use. Pro is an optional subscription at $1.99 per month or $19.99 per year, and adds more animals, feeding-day reminders, CSV export and backup and restore."
+    },
+    {
+      "q": "Does ScaleRota work offline?",
+      "a": "Yes. Logging works with no internet connection, and your records stay on your device with no account."
+    },
+    {
+      "q": "Does ScaleRota give feeding or health advice?",
+      "a": "No. It is a record keeper and does not give veterinary, health or husbandry advice or suggest feeding schedules. If you are worried about your animal, contact a reptile veterinarian."
+    },
+    {
+      "q": "How is the next feeding day worked out?",
+      "a": "It adds the interval you set on the animal to the date of the last feeding entry, whether eaten or refused. With no interval there is no feeding day."
+    },
+    {
+      "q": "Can I restore records from a backup?",
+      "a": "Yes. With Pro you can back up and restore your records. Records you already logged stay available if a subscription ends."
+    },
+    {
+      "q": "Is ScaleRota on Android?",
+      "a": "ScaleRota is on the App Store for iPhone and iPad now. An Android version for Google Play is planned but not yet available."
+    }
+  ],
+  "related": ["leafcue", "spendbook", "gridwell"]
+}

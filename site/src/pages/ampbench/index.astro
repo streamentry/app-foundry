@@ -1,59 +1,46 @@
 ---
-import SiteLayout from '../../layouts/SiteLayout.astro';
+import ProductPage from '../../components/product/ProductPage.astro';
 
 export const prerender = true;
 ---
 
-<SiteLayout
-  title="AmpBench — Electrical Calculations With Working"
+<ProductPage
+  id="ampbench"
+  title="AmpBench: Voltage Drop and Ohm's Law Calculator"
   description="Ohm's law, power, voltage drop and AWG circular mils, each answer shown with its formula and working, saved to job sheets on your phone."
-  path="/ampbench/"
 >
-  <article class="page-width document-page product-page">
-    <p class="eyebrow">Tini Apps product</p>
-    <h1>AmpBench</h1>
-    <p class="page-intro">
-      Electrical calculators that show their work. Pick a calculator, enter your values, and read the
-      formula, the numbers put into it and the rounding step, so you can check the answer against a
-      hand calculation. Free, offline, with no account.
-    </p>
+  <Fragment slot="lede">Electrical calculators that show their work. Pick a calculator, enter your values, and read the formula, the numbers put into it and the rounding step, so you can check the answer against a hand calculation. Free, offline, with no account.</Fragment>
 
-    <div class="product-facts">
-      <section>
-        <h2>Ohm's law and power</h2>
-        <p>Enter any two of volts, amps, ohms and watts. The other two are worked out, with the formula for each.</p>
-      </section>
-      <section>
-        <h2>Voltage drop</h2>
-        <p>Single- or three-phase, copper or aluminium with a K constant you can edit, by size or circular mils, in feet or metres, against a percentage limit you choose.</p>
-      </section>
-      <section>
-        <h2>Circular mils and AWG</h2>
-        <p>Diameter, circular mils and area from the geometric formula for 4/0 to 40 AWG and 250 to 1000 kcmil. No tables are stored.</p>
-      </section>
-      <section>
-        <h2>Job sheets</h2>
-        <p>Save a calculation, with its working, under a named job. Share the sheet as text or CSV.</p>
-      </section>
-    </div>
-
-    <section class="prose-block">
-      <h2>Free</h2>
-      <p>
-        AmpBench is free. It has no purchases, no ads and no account.
-      </p>
-      <h2>What it does not do</h2>
-      <p>
-        AmpBench does arithmetic on the values you enter, using published physics and geometry. It has
-        no ampacity, conduit fill or box fill calculator, because those depend on licensed code tables.
-        It is not a code reference and cannot tell you whether an installation is acceptable. Check
-        results against the rules that apply to your job. Your data does not sync between devices.
-      </p>
+  <div class="product-facts">
+    <section>
+      <h2>Ohm's law and power</h2>
+      <p>Enter any two of volts, amps, ohms and watts. The other two are worked out, with the formula for each.</p>
     </section>
+    <section>
+      <h2>Voltage drop</h2>
+      <p>Single- or three-phase, copper or aluminium with a K constant you can edit, by size or circular mils, in feet or metres, against a percentage limit you choose.</p>
+    </section>
+    <section>
+      <h2>Circular mils and AWG</h2>
+      <p>Diameter, circular mils and area from the geometric formula for 4/0 to 40 AWG and 250 to 1000 kcmil. No tables are stored.</p>
+    </section>
+    <section>
+      <h2>Job sheets</h2>
+      <p>Save a calculation, with its working, under a named job. Share the sheet as text or CSV.</p>
+    </section>
+  </div>
 
-    <div class="page-links">
-      <a class="button button-primary" href="/apps/ampbench/privacy/">Privacy and data</a>
-      <a class="text-link" href="/apps/ampbench/support/">Get help</a>
-    </div>
-  </article>
-</SiteLayout>
+  <section class="prose-block" slot="details">
+    <h2>Free</h2>
+    <p>
+      AmpBench is free. It has no purchases, no ads and no account.
+    </p>
+    <h2>What it does not do</h2>
+    <p>
+      AmpBench does arithmetic on the values you enter, using published physics and geometry. It has
+      no ampacity, conduit fill or box fill calculator, because those depend on licensed code tables.
+      It is not a code reference and cannot tell you whether an installation is acceptable. Check
+      results against the rules that apply to your job. Your data does not sync between devices.
+    </p>
+  </section>
+</ProductPage>

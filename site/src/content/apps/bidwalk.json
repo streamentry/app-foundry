@@ -1,0 +1,62 @@
+{
+  "id": "bidwalk",
+  "primaryQuery": "remodel estimate app",
+  "h1": "BidWalk: a remodel estimate app that prices room by room",
+  "answer": "BidWalk is an iPhone and iPad remodel estimate app that you build by walking the house. Each room gets lines priced to the cent, and each allowance gets a gauge showing whether the client's choice is within it or over. You can share the bid as a PDF. It needs no account.",
+  "facts": {
+    "price": "Free. No ads or in-app purchases",
+    "highlight": "Allowance gauge that says within or over by how much",
+    "export": "PDF bids and CSV export"
+  },
+  "bestFor": [
+    "Remodeling contractors who walk a house and price it room by room",
+    "Contractors who track client selections against allowances",
+    "Small crews that want every total shown to the cent with its formula",
+    "Contractors who want a record of who accepted a bid, when and how"
+  ],
+  "notFor": [
+    "Anyone who wants built-in cost databases or default rates; you enter your own prices and rates",
+    "Anyone who needs legal, tax or licensing advice, or electronic signatures"
+  ],
+  "steps": [
+    {
+      "title": "Add rooms",
+      "text": "Tap New bid, then Add room. Pick a room type such as Kitchen. Reorder rooms in walk order."
+    },
+    {
+      "title": "Price each line",
+      "text": "Add lines with a description, quantity, unit and unit cost. Mark a line as an allowance and record the client's choice."
+    },
+    {
+      "title": "Present and share",
+      "text": "Add your markup, contingency and tax rates, tap Present bid, record acceptance, then share the PDF."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is BidWalk free?",
+      "a": "Yes. BidWalk is planned as a free app with no ads, no in-app purchases and no account."
+    },
+    {
+      "q": "Does BidWalk work offline?",
+      "a": "Yes. There is no account and no sign-in. Your bids are kept on your phone, so you can build an estimate at a job site with no signal."
+    },
+    {
+      "q": "Where are my bids stored?",
+      "a": "Your records stay on your device. You can share a bid or a selections sheet as a PDF, export CSV, and back up and restore."
+    },
+    {
+      "q": "Does BidWalk include prices or tax rates?",
+      "a": "No. You enter your own prices. Markup, contingency and tax rates are your own, with no defaults. BidWalk does the arithmetic in whole cents and gives no legal, tax or licensing advice."
+    },
+    {
+      "q": "Is an acceptance in BidWalk a signature?",
+      "a": "No. An acceptance record is a note of who agreed, when and how. It is not an electronic signature. An accepted bid is final in the app."
+    },
+    {
+      "q": "Is BidWalk available to download?",
+      "a": "BidWalk is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
+    }
+  ],
+  "related": ["cabquote", "paintbid", "changeslip"]
+}

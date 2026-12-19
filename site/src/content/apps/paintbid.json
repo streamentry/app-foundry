@@ -1,0 +1,63 @@
+{
+  "id": "paintbid",
+  "primaryQuery": "painting estimate app",
+  "h1": "PaintBid: a painting estimate app that prices rooms from your rates",
+  "answer": "PaintBid is a free painting estimate app for iPhone and iPad. You enter each room's length, width and height, it works out the paintable area with doors and windows deducted, and it prices the job from your own rates. Quotes are numbered and share as a PDF. There is no account, and records stay on your device.",
+  "facts": {
+    "price": "Free. No account or in-app purchases",
+    "highlight": "Room area first, then a priced quote with every formula shown",
+    "export": "PDF quotes"
+  },
+  "bestFor": [
+    "Solo painters and small crews who quote on site",
+    "Painters who measure a house in one walk and quote the same day",
+    "Anyone who prices by area, by linear measure, per door or window, or by labor hours",
+    "Painters who want to see the formula behind every figure"
+  ],
+  "notFor": [
+    "Anyone who wants built-in rates, coverage figures or regional prices. PaintBid uses only the numbers you enter.",
+    "Anyone who needs photo measuring, AI estimating or payment collection. PaintBid has none of these.",
+    "Anyone who needs legal, tax or accounting advice. An acceptance record is a note, not a signature."
+  ],
+  "steps": [
+    {
+      "title": "Add each room",
+      "text": "Enter length, width and height. Add doors and windows to deduct. The paintable area is worked out for you."
+    },
+    {
+      "title": "Set surfaces and rates",
+      "text": "Turn walls, ceiling, trim, doors and windows on or off, set the coats, and enter your rates and paint coverage and price."
+    },
+    {
+      "title": "Share the quote",
+      "text": "Check the totals, add an optional discount and tax, then share a numbered PDF quote or text a short summary."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is PaintBid free?",
+      "a": "Yes. PaintBid is free, with no account and no in-app purchases."
+    },
+    {
+      "q": "Does PaintBid work offline?",
+      "a": "Yes. PaintBid makes no network requests, so you can measure rooms and build a quote on site with no internet or signal."
+    },
+    {
+      "q": "Does PaintBid include paint prices or labor rates?",
+      "a": "No. PaintBid has no built-in rates, coverage figures or labor tables. It does arithmetic on the measurements and prices you type in."
+    },
+    {
+      "q": "Where is my data stored?",
+      "a": "Your quotes and rates stay on your device. There is no account. You can export CSV, make a backup file and restore it later."
+    },
+    {
+      "q": "Can I see how a figure was worked out?",
+      "a": "Yes. The formula for every figure is one tap away, so you can check the math against a hand calculation."
+    },
+    {
+      "q": "Is PaintBid available to download?",
+      "a": "PaintBid is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
+    }
+  ],
+  "related": ["cabquote", "bidwalk", "pitchsquare"]
+}

@@ -1,0 +1,63 @@
+{
+  "id": "taillog",
+  "primaryQuery": "aircraft maintenance tracker",
+  "h1": "TailLog: aircraft maintenance tracker by tach hours and date",
+  "answer": "TailLog is an iPhone and iPad app that helps an aircraft owner see what maintenance is coming due, by tach hours and by calendar. You enter your own intervals, and each item shows what is left, whichever limit comes first. It is free, needs no account, and keeps records on your device.",
+  "facts": {
+    "price": "Free. No ads or in-app purchases",
+    "highlight": "Items ranked by hours or days left, whichever is first",
+    "export": "CSV export of your log and items",
+    "reminders": "Optional local reminders for date-based items"
+  },
+  "bestFor": [
+    "Aircraft owners who want to see what is due next at a glance",
+    "Pilots who track annual, oil change, ELT battery and transponder dates",
+    "Owners who want a personal note of what the mechanic did and when",
+    "Anyone who tracks tach time in tenths of an hour"
+  ],
+  "notFor": [
+    "Anyone who needs the official aircraft logbook; TailLog does not replace it",
+    "Anyone who wants to know if an aircraft is legal to fly; TailLog cannot tell you"
+  ],
+  "steps": [
+    {
+      "title": "Add your aircraft",
+      "text": "Tap Add your aircraft, enter a tail number and the current tach, and keep the starter items you want."
+    },
+    {
+      "title": "Set intervals",
+      "text": "Open an item and set your own interval in hours, months or both, plus when it was last done."
+    },
+    {
+      "title": "Log maintenance",
+      "text": "Record date, tach, what was done, who did it and which items it satisfied. Those items reset."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is TailLog free?",
+      "a": "Yes. TailLog is planned as a free app with no ads, no in-app purchases and no account."
+    },
+    {
+      "q": "Does TailLog work offline?",
+      "a": "Yes. There is no account and records are kept on your phone, so you can log maintenance at the hangar or airstrip with no signal."
+    },
+    {
+      "q": "Where are my records stored?",
+      "a": "Your records stay on your device. TailLog has no account. You can export your log or items as CSV, and back up or restore your records."
+    },
+    {
+      "q": "Does TailLog replace my aircraft logbook?",
+      "a": "No. TailLog is a personal record keeper, not the official aircraft logbook. It does not connect to any authority or mechanic, and cannot tell you whether an aircraft is legal to fly."
+    },
+    {
+      "q": "Does TailLog set my maintenance intervals?",
+      "a": "No. It includes five editable starter items with no intervals imposed on you. Intervals, dates and tach readings are what you enter. Always follow your mechanic and the rules that apply to you."
+    },
+    {
+      "q": "Is TailLog available to download?",
+      "a": "TailLog is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
+    }
+  ],
+  "related": ["hullledger", "rigatlas", "hoistlog"]
+}

@@ -1,103 +1,160 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { appStoreUrl, comingApps, liveApps, type CatalogApp } from '../data/catalog';
-import { basePath, supportEmail } from '../data/site';
+import AppCard from '../components/ui/AppCard.astro';
+import Faq from '../components/ui/Faq.astro';
+import Principles from '../components/hub/Principles.astro';
+import { appById, catalog, developer, liveApps, type CatalogApp } from '../data/catalog';
+import { contentFor } from '../data/content';
+import { collections } from '../data/collections';
+import { absolute, basePath, supportEmail } from '../data/site';
+import { faqPage, itemList } from '../lib/schema';
 
 export const prerender = true;
 
+const liveFirst = (ids: string[]): CatalogApp[] =>
+  ids
+    .map(appById)
+    .filter((a) => a !== undefined)
+    .sort((a, b) => Number(b.live) - Number(a.live));
 const live = liveApps();
-const coming = comingApps();
-const card = (a: CatalogApp) => ({ a, store: appStoreUrl(a) });
+const dev = developer();
+const proApps = ['acrefolio', 'certoak', 'hullledger', 'rigatlas', 'scalerota'].map((id) => appById(id)?.name).filter(Boolean);
+
+const faq = [
+  { q: 'What is Tini Apps?', a: `Tini Apps is a family of ${catalog.length} small iPhone apps from RunLumi. Each one does a single job, such as solving sudoku, tracking expenses, logging boat service or recording weld inspections, and works without an internet connection.` },
+  { q: 'Are Tini Apps free?', a: `Yes. Every Tini App is free to download, and new apps have no ads and no in-app purchases. Five earlier record-keeping apps (${proApps.join(', ')}) offer an optional Pro subscription for extra features; their free versions stay fully usable.` },
+  { q: 'Do Tini Apps work without internet?', a: 'Yes. They are built offline first: you can open them, do the main task, save and reopen your work with Wi-Fi and cellular data turned off. Nothing needs an account.' },
+  { q: 'Do Tini Apps collect or sell my data?', a: 'No. The apps have no advertising, analytics or tracking, and they do not send what you enter to any server. Each app has its own privacy page that states exactly what it stores on your device.' },
+  { q: 'Which phones are supported?', a: `${live.length} Tini Apps are on the App Store now for iPhone and iPad. The rest are being prepared for release, and Android versions for Google Play are planned but not yet available.` },
+  { q: 'Who makes Tini Apps?', a: `Tini Apps are made by RunLumi${dev ? ` and sold on the App Store under the developer name ${dev.seller}` : ''}. You can reach the team at ${supportEmail ?? 'the support page'}.` },
+];
+
+const schema = [itemList(`${absolute('/')}#apps`, 'Tini Apps', catalog), faqPage(absolute('/'), faq)];
 ---
 
 <SiteLayout
-  title="Tini Apps: free offline apps for iPhone and Android"
-  description="Tini Apps are small, focused apps that work offline: sudoku, flashcards, a meditation timer, an expense tracker, a plant reminder and trade logs. No ads, no account, no tracking."
+  title="Tini Apps: free offline iPhone apps with no ads or account"
+  description={`${catalog.length} small iPhone apps that each do one job and work offline: sudoku, flashcards, a meditation timer, expense tracking, maintenance logs and field tools. No ads or account.`}
   path="/"
+  schema={schema}
 >
-  <section class="page-width hub-hero">
-    <p class="eyebrow">Tini Apps</p>
-    <h1>Small apps that do one job well, and work offline.</h1>
+  <section class="page-width hub-hero" aria-labelledby="hub-title">
+    <p class="eyebrow">Tini Apps by RunLumi</p>
+    <h1 id="hub-title">Small offline apps that each do one job well.</h1>
     <p class="page-intro">
-      Tini Apps is a family of iPhone and Android tools, each built for one specific job: a sudoku with no Wi-Fi,
-      a plant watering reminder, a meditation timer, an expense log, flashcards and records for the trades.
-      No ads, no account, no tracking. What you enter stays on your phone.
+      A sudoku with no Wi-Fi, flashcards for the train, a boat maintenance log, a weld inspection record. Each Tini App
+      opens straight to its task, works with no signal and keeps what you enter on your phone. No ads, no account, no
+      tracking.
     </p>
+    <p class="hub-stats"><strong>{live.length}</strong> on the App Store now <span aria-hidden="true">·</span> <strong>{catalog.length - live.length}</strong> on the way <span aria-hidden="true">·</span> free to download</p>
   </section>
 
-  <section class="page-width hub-section" aria-labelledby="live-title">
-    <h2 id="live-title">Available on the App Store</h2>
-    <ul class="app-grid">
-      {live.map(card).map(({ a, store }) => (
-        <li class="app-card">
-          <a class="app-card-main" href={`${basePath}/${a.id}/`}>
-            <img src={`${basePath}/icons/${a.id}.png`} alt="" width="64" height="64" loading="lazy" decoding="async" />
-            <span class="app-card-text">
-              <span class="app-card-name">{a.name}</span>
-              <span class="app-card-descriptor">{a.descriptor === a.name ? a.category : a.descriptor}</span>
-              <span class="app-card-tagline">{a.tagline}</span>
-            </span>
-          </a>
-          <span class="app-card-actions">
-            <a class="text-link" href={`${basePath}/${a.id}/`}>Learn more</a>
-            {store && <a class="text-link" href={store} rel="noopener">App Store</a>}
-          </span>
-        </li>
-      ))}
+  <Principles />
+
+  <nav class="page-width hub-jump" aria-label="Apps by audience">
+    <h2 class="visually-hidden">Find apps for</h2>
+    <ul>
+      {collections.map((c) => <li><a href={`#${c.slug}`}>{c.name}</a></li>)}
     </ul>
-  </section>
+  </nav>
 
-  <section class="page-width hub-section" aria-labelledby="soon-title">
-    <h2 id="soon-title">In review and coming soon</h2>
-    <ul class="app-grid">
-      {coming.map(card).map(({ a }) => (
-        <li class="app-card app-card-soon">
-          <a class="app-card-main" href={`${basePath}/${a.id}/`}>
-            <img src={`${basePath}/icons/${a.id}.png`} alt="" width="64" height="64" loading="lazy" decoding="async" />
-            <span class="app-card-text">
-              <span class="app-card-name">{a.name}</span>
-              <span class="app-card-descriptor">{a.descriptor === a.name ? a.category : a.descriptor}</span>
-              <span class="app-card-tagline">{a.tagline}</span>
-            </span>
-          </a>
-        </li>
-      ))}
-      <li class="app-card app-card-soon">
-        <a class="app-card-main" href={`${basePath}/shift-calendar/`}>
-          <span class="app-card-text">
-            <span class="app-card-name">Shift Calendar</span>
-            <span class="app-card-descriptor">Rotating schedule</span>
-            <span class="app-card-tagline">See your next shift. Offline, on your device.</span>
-          </span>
-        </a>
-      </li>
-    </ul>
-  </section>
+  {collections.map((c) => (
+    <section class="page-width hub-section" id={c.slug} aria-labelledby={`${c.slug}-title`}>
+      <div class="hub-section-head">
+        <h2 id={`${c.slug}-title`}><a href={`${basePath}/for/${c.slug}/`}>{c.name}</a></h2>
+        <a class="text-link" href={`${basePath}/for/${c.slug}/`}>How to choose</a>
+      </div>
+      <ul class="app-grid">
+        {liveFirst(c.apps).map((a) => <AppCard app={a} note={contentFor(a.id).bestFor[0]} />)}
+      </ul>
+    </section>
+  ))}
 
-  <section class="page-width hub-section" aria-labelledby="faq-title">
-    <h2 id="faq-title">Questions about Tini Apps</h2>
-    <div class="faq-list">
-      <section>
-        <h2>What is Tini Apps?</h2>
-        <p>Tini Apps is a collection of small mobile apps from RunLumi. Each one does a single job, such as solving sudoku, tracking expenses or timing meditation, and works without an internet connection.</p>
-      </section>
-      <section>
-        <h2>Are Tini Apps free?</h2>
-        <p>New Tini Apps are free, with no ads and no in-app purchases. A few older trade and maintenance logs offer an optional Pro subscription for extra features.</p>
-      </section>
-      <section>
-        <h2>Do Tini Apps work without internet?</h2>
-        <p>Yes. They are built offline first. Your data is stored on your own phone, and the apps do not need an account.</p>
-      </section>
-      <section>
-        <h2>Do Tini Apps collect or sell my data?</h2>
-        <p>No. They have no analytics, advertising or tracking, and they do not send what you enter to any server. Each app has a privacy page that states exactly what it stores.</p>
-      </section>
-      <section>
-        <h2>Which phones are supported?</h2>
-        <p>Tini Apps are made for iPhone and Android. The App Store listings are live now, and Google Play listings are on the way.</p>
-      </section>
-    </div>
+  <div class="page-width hub-faq">
+    <Faq items={faq} title="Questions about Tini Apps" />
     {supportEmail && <p class="hub-contact">Questions or feedback: <a href={`mailto:${supportEmail}`}>{supportEmail}</a></p>}
-  </section>
+  </div>
 </SiteLayout>
+
+<style>
+  .hub-hero {
+    padding-block: clamp(2.5rem, 7vw, 5rem) 1rem;
+  }
+  .hub-hero h1 {
+    max-width: 17ch;
+    margin: 0.3rem 0 1.25rem;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    line-height: 1.03;
+  }
+  .hub-stats {
+    margin: 1.5rem 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .hub-stats strong {
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .hub-jump {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    margin-top: 2.5rem;
+    padding-block: 0.5rem;
+    background: rgb(244 246 249 / 0.92);
+    backdrop-filter: blur(8px);
+  }
+  .hub-jump ul {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    list-style: none;
+    scrollbar-width: none;
+  }
+  .hub-jump a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding-inline: 1rem;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .hub-jump a:hover {
+    border-color: var(--accent);
+    color: var(--accent-dark);
+  }
+  .hub-section {
+    padding-top: clamp(2.5rem, 5vw, 3.5rem);
+    scroll-margin-top: 4.5rem;
+  }
+  .hub-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .hub-section-head h2 {
+    margin: 0;
+    font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+  }
+  .hub-section-head h2 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .hub-section-head h2 a:hover {
+    color: var(--accent-dark);
+    text-decoration: underline;
+  }
+  .hub-faq {
+    padding-block: 0 4rem;
+  }
+</style>

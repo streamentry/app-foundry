@@ -1,0 +1,64 @@
+---
+/** The four promises every Tini App makes, each with its own symbol. */
+const items = [
+  { title: 'Works offline', text: 'Open, use, save and reopen with Wi-Fi and cellular data off.', icon: 'M3 9.5a14 14 0 0 1 18 0M6.5 13a9 9 0 0 1 11 0M10 16.5a4 4 0 0 1 4 0M3 3l18 18' },
+  { title: 'No account', text: 'No sign-up, no email, no password. Open the app and start.', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 12.5-6.6M16 18h6' },
+  { title: 'No ads or tracking', text: 'No advertising, analytics or third-party trackers in any app.', icon: 'M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3zM8.5 12l2.5 2.5 4.5-5' },
+  { title: 'Your data stays home', text: 'What you enter is stored on your phone, and you choose what to share.', icon: 'M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM11 18h2' },
+];
+---
+
+<section class="page-width principles" aria-label="What every Tini App promises">
+  <ul>
+    {items.map((i) => (
+      <li>
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d={i.icon} fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <h2>{i.title}</h2>
+        <p>{i.text}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .principles ul {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--line);
+    list-style: none;
+  }
+  li {
+    padding: 1.25rem 1.25rem 1.35rem;
+    background: var(--surface);
+  }
+  svg {
+    color: var(--accent);
+  }
+  h2 {
+    margin: 0.6rem 0 0.35rem;
+    font-size: 1.02rem;
+    letter-spacing: -0.015em;
+  }
+  p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  @media (max-width: 860px) {
+    .principles ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 460px) {
+    .principles ul {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

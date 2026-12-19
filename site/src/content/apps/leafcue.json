@@ -1,0 +1,63 @@
+{
+  "id": "leafcue",
+  "primaryQuery": "plant watering reminder",
+  "h1": "Leafcue: an offline plant watering reminder for houseplants",
+  "answer": "Leafcue is a free plant watering reminder for iPhone and iPad. You add each plant with how often it likes water, and Leafcue shows which plants are thirsty today. It works offline, with no ads, no account and no tracking.",
+  "facts": {
+    "price": "Free. No ads or in-app purchases",
+    "highlight": "One-tap watering, Water all and Snooze a day",
+    "export": "Backup file to restore on a new phone",
+    "reminders": "Optional reminders on each plant's day"
+  },
+  "bestFor": [
+    "Houseplant owners who forget which plant was watered when",
+    "People with many plants in several rooms who want one list",
+    "Anyone who wants a schedule, not plant identification or a subscription",
+    "Users who want large tap targets and VoiceOver labels"
+  ],
+  "notFor": [
+    "People who want plant care advice or identification",
+    "Anyone who needs plants to sync between devices; use the backup file instead"
+  ],
+  "steps": [
+    {
+      "title": "Add your plants",
+      "text": "Name each plant, choose a room and set how many days between waterings, from 1 to 90."
+    },
+    {
+      "title": "Water in one lap",
+      "text": "The Today screen lists plants due, sorted by date. Tap to water one, or Water all. Undo a wrong tap."
+    },
+    {
+      "title": "Get reminded",
+      "text": "Turn on optional reminders for each plant's day at the hour you choose. Snooze a plant for a day if the soil is still wet."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is Leafcue free?",
+      "a": "Yes. Leafcue is free, with no ads, no account and no in-app purchases."
+    },
+    {
+      "q": "Does Leafcue work offline?",
+      "a": "Yes. Plants, schedules and reminders all work with no internet connection."
+    },
+    {
+      "q": "Does Leafcue tell me how to care for a plant?",
+      "a": "No. Schedules are your own reminders, not care advice. You decide how often each plant gets water."
+    },
+    {
+      "q": "Where are my plants stored?",
+      "a": "Your plants stay on your phone. Leafcue has no account and no tracking. You can save a backup file and restore it on a new phone."
+    },
+    {
+      "q": "Does Leafcue send reminders?",
+      "a": "Yes, if you turn them on. You get a reminder on each plant's watering day at the hour you choose. Reminders are optional."
+    },
+    {
+      "q": "Is Leafcue on Android?",
+      "a": "Leafcue is on the App Store for iPhone and iPad now. An Android version for Google Play is planned but not yet available."
+    }
+  ],
+  "related": ["scalerota", "deskbreak", "stillbell"]
+}
