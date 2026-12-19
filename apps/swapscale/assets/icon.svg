@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Swapscale icon</title>
+  <rect width="1024" height="1024" fill="#121820"/>
+  <rect x="152" y="310" width="720" height="190" rx="44" fill="#FFFFFF"/>
+  <rect x="206" y="372" width="120" height="66" rx="18" fill="#DCE2E8"/>
+  <rect x="657" y="368" width="161" height="74" rx="18" fill="#121820"/>
+  <rect x="152" y="524" width="720" height="190" rx="44" fill="#FFFFFF"/>
+  <rect x="206" y="586" width="120" height="66" rx="18" fill="#B83A0B"/>
+  <rect x="632" y="582" width="186" height="74" rx="18" fill="#B83A0B"/>
+  <circle cx="512" cy="512" r="104" fill="#B83A0B" stroke="#121820" stroke-width="22"/>
+  <path d="M482 560 V460 M454 488 L482 460 L510 488 M542 464 V564 M514 536 L542 564 L570 536" fill="none" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
