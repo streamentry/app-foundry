@@ -1,0 +1,63 @@
+name: Website deploy
+# Deploys runlumi.app/apps (Worker "tiniapps", also serving the legacy tiniapps.runlumi.app redirect)
+# from main whenever the site can have changed. Pull requests are already built and verified by ci.yml,
+# so this workflow runs only on main and by hand. It runs `npm run site:deploy`, the one definition of a
+# deploy (support-contact check, build with content checks, site:verify, worker wrap, IndexNow plan,
+# wrangler deploy, IndexNow send), then smoke-tests the live site.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/site-deploy.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: site-deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Build, verify and deploy (npm run site:deploy)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Set the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets to deploy."
+            exit 1
+          fi
+          npm run site:deploy
+      - name: Smoke-test the live site
+        run: |
+          set -euo pipefail
+          check() { # url expected-status; retries while the new version propagates
+            for attempt in 1 2 3 4 5 6; do
+              code=$(curl -s -o /dev/null -w '%{http_code}' "$1")
+              [ "$code" = "$2" ] && { echo "$1 $code"; return 0; }
+              sleep 10
+            done
+            echo "::error::$1 returned $code, expected $2"; return 1
+          }
+          check https://runlumi.app/apps/ 200
+          check https://runlumi.app/apps/privacy/ 200
+          check https://runlumi.app/apps/terms/ 200
+          check https://runlumi.app/apps/stillbell/ 200
+          check https://runlumi.app/apps/stillbell/support/ 200
+          check https://runlumi.app/apps/sitemap.xml 200
+          check https://runlumi.app/apps/llms.txt 200
+          check https://runlumi.app/apps/no-such-page/ 404
+          check https://tiniapps.runlumi.app/stillbell/ 301

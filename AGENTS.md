@@ -207,7 +207,7 @@ Every game (puzzle, card, board, arcade, idle or word game, in `apps/` or `apps/
 
 ## Site deploys and IndexNow (required)
 
-- Deploy the `/apps` site only with `npm run site:deploy`, from the repository root, with the network and a Wrangler login. A bare `wrangler deploy` skips the required IndexNow step.
+- Deploy the `/apps` site only with `npm run site:deploy`: merging to `main` runs it on GitHub Actions (`.github/workflows/site-deploy.yml`); by hand, run it from the repository root with the network and a Wrangler login. A bare `wrangler deploy` skips the required IndexNow step.
 - Telling IndexNow (Bing, Yandex, Seznam, Naver) which pages changed is a required part of every `/apps` deploy. `site:deploy` does it on its own: it saves the changed pages before the deploy and sends them once the live sitemap matches the build.
 - If the deploy ends with `WARNING: the deploy is live, but IndexNow was not told`, the deploy is not finished. From the same checkout, run `npm run site:indexnow` and follow its message until it reports the pages sent, then record the result with the deploy. Never delete `site/.indexnow-pending.json` to clear the warning.
 - Keep the key file `site/public/<32 hex characters>.txt` deployed and unchanged. It is public by design and limits submissions to URLs under `/apps/`. Google does not use IndexNow and reads the sitemap instead. See `site/README.md` for `--all`, single pages and `--dry-run`.
