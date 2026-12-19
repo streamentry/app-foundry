@@ -3,6 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
 import { Icon, type IconName } from '@foundry/icons';
 import type { Result, Test } from '../domain/index.ts';
 import { type ChipDirection, directionWords, latestDirection } from '../domain/direction.ts';
+import { t } from '../i18n';
 import { Chip } from './fields';
 import { hapticSelection } from './haptics';
 import { MIN_TARGET, RADIUS, space, useLabTheme } from './theme';
@@ -21,31 +22,31 @@ export function TestChips({ tests, results, selectedId, onSelect, onAdd }: {
 }) {
   const { p } = useLabTheme();
   const directions = useMemo(
-    () => new Map(tests.map((t) => [t.id, latestDirection(results, t.id)] as const)),
+    () => new Map(tests.map((x) => [x.id, latestDirection(results, x.id)] as const)),
     [tests, results],
   );
   return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row} accessibilityRole="radiogroup" accessibilityLabel="Tests">
-      {tests.map((t) => {
-        const d = directions.get(t.id) ?? null;
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row} accessibilityRole="radiogroup" accessibilityLabel={t.testsGroup}>
+      {tests.map((test) => {
+        const d = directions.get(test.id) ?? null;
         return (
           <Chip
-            key={t.id}
-            label={t.name}
-            on={t.id === selectedId}
-            onPress={() => onSelect(t.id)}
+            key={test.id}
+            label={test.name}
+            on={test.id === selectedId}
+            onPress={() => onSelect(test.id)}
             icon={d ? DIRECTION_ICON[d] ?? undefined : undefined}
-            accessibilityLabel={d ? `${t.name}, ${directionWords(d)}` : undefined}
+            accessibilityLabel={d ? t.testChipSpoken(test.name, directionWords(d, t)) : undefined}
           />
         );
       })}
       <Pressable
-        accessibilityRole="button" accessibilityLabel="Add a test"
+        accessibilityRole="button" accessibilityLabel={t.addTestSpoken}
         onPress={() => { hapticSelection(); onAdd(); }}
         style={[styles.add, { borderColor: p.rule, backgroundColor: p.panel }]}
       >
         <Icon name="addCircle" size={18} color={p.accent} weight="semibold" />
-        <Text style={[styles.addText, { color: p.accent }]}>Test</Text>
+        <Text style={[styles.addText, { color: p.accent }]}>{t.test}</Text>
       </Pressable>
     </ScrollView>
   );

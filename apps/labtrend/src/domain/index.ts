@@ -2,6 +2,7 @@ export * from './backup.ts';
 export * from './chart.ts';
 export * from './csv.ts';
 export * from './dates.ts';
+export * from './errors.ts';
 export * from './decimalInput.ts';
 export * from './medication.ts';
 export * from './numbers.ts';

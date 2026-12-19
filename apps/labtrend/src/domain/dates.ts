@@ -1,16 +1,18 @@
 /** Calendar dates as `YYYY-MM-DD` keys. Pure helpers, no device or locale dependencies. */
 
+import { fail } from './errors.ts';
+
 export type DateKey = string;
 
 const DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 export function assertDateKey(value: string): DateKey {
   const m = DATE_RE.exec(value);
-  if (!m) throw new RangeError('Dates must look like 2026-12-05');
+  if (!m) fail('dateFormat');
   const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
   const probe = new Date(Date.UTC(y, mo - 1, d));
   if (y < 1900 || y > 2200 || probe.getUTCFullYear() !== y || probe.getUTCMonth() !== mo - 1 || probe.getUTCDate() !== d) {
-    throw new RangeError('That date does not exist');
+    fail('dateMissing');
   }
   return value;
 }

@@ -1,6 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { Icon } from '@foundry/icons';
 import { doseOn, medicationState, type DecimalSep, type Medication } from '../domain/index.ts';
+import { t } from '../i18n';
 import { Row } from './components';
 import { dateText, valueText } from './format';
 import { MedChip } from './status';
@@ -16,14 +17,14 @@ export function MedicationRow({ medication, today, sep, onPress }: { medication:
   const { p } = useLabTheme();
   const state = medicationState(medication, today);
   const sub = [doseText(medication, today, sep), medication.schedule].filter(Boolean).join(' · ');
-  const span = medication.endDate ? `${dateText(medication.startDate)} to ${dateText(medication.endDate)}` : `Since ${dateText(medication.startDate)}`;
+  const span = medication.endDate ? t.dateRange(dateText(medication.startDate), dateText(medication.endDate)) : t.sinceDate(dateText(medication.startDate));
   return (
     <Row
       icon="medical"
       title={medication.name}
       subtitle={`${sub}. ${span}`}
-      accessibilityLabel={`${medication.name}, ${sub}, ${state === 'active' ? 'active' : 'stopped'}, ${span}`}
-      hint="Opens the medication"
+      accessibilityLabel={t.medicationSpoken(medication.name, sub, t.medStateSpoken[state], span)}
+      hint={t.medicationRowHint}
       onPress={onPress}
       trailing={<View style={styles.chip}><MedChip state={state} /><Icon name="chevronRight" size={16} color={p.muted} /></View>}
     />
