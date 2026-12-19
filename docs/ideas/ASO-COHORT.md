@@ -35,6 +35,19 @@ Status: competition was scanned; **search popularity is not yet measured**. Titl
 | 14 | days until countdown | [Orbit Countdown](../../apps/countdown-widget/README.md) | Retitle for "days until" / "countdown"; Lock Screen widgets first. |
 | 16 | score keeper | [Board Game Score Sheets (069)](../../apps/ideas/boardgame-scorepad/README.md) | Retitle for "score keeper" / "scoreboard". |
 
+## Built as store apps
+
+| Rank | Store app | Built |
+|---:|---|---|
+| 1 | [Gridwell](../../apps/gridwell/README.md) | 2026-12-14 |
+| 3 | [Flipdeck](../../apps/flipdeck/) | 2026-12-14 |
+| 4 | [Stillbell](../../apps/stillbell/) | 2026-12-15 |
+| 5 | [Spendbook](../../apps/spendbook/) | 2026-12-16 |
+| 6 | [Swapscale](../../apps/swapscale/README.md) (unit converter) | 2026-12-19, build cycle `20261219-1307` |
+
+Rank 2 (plant watering) is a promotion, not built yet. Next new build in rank order: 8, tape measure (needs AR /
+camera; the cycle may skip it for that), then 10, tally counter.
+
 ## Build order
 
 The shared renderer only logs records. Most of these apps win on an interactive core it cannot draw, so each one

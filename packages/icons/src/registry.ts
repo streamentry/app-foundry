@@ -146,6 +146,15 @@ export const ICONS = {
   stairs: { ios: 'stairs', android: 'stairs' },
   // Cleaning (SweepProof)
   broom: { ios: 'sparkles', android: 'cleaning_services' },
+  // Units (Swapscale)
+  ruler: { ios: 'ruler', android: 'straighten' },
+  area: { ios: 'square.dashed', android: 'square_foot' },
+  data: { ios: 'internaldrive', android: 'storage' },
+  pressure: { ios: 'barometer', android: 'compress' },
+  swapVertical: { ios: 'arrow.up.arrow.down', android: 'swap_vert' },
+  plusMinus: { ios: 'plus.forwardslash.minus', android: 'exposure' },
+  clearEntry: { ios: 'xmark.circle', android: 'cancel' },
+  check: { ios: 'checkmark', android: 'check' },
 } as const satisfies Record<string, PlatformSymbol>;
 
 export type IconName = keyof typeof ICONS;

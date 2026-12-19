@@ -895,5 +895,35 @@
     "bundleId": "app.runlumi.tiniapps.unitminute",
     "live": false,
     "color": "#F4F1F3"
+  },
+  {
+    "id": "swapscale",
+    "name": "Swapscale",
+    "title": "Unit Converter: Swapscale",
+    "tagline": "Every unit at once, no ads",
+    "descriptionShort": "Type once, read every unit: length, weight, cooking volumes, temperature, fuel economy and more. Offline, no ads, no account.",
+    "description": "Swapscale is a unit converter that shows the answer the moment you type, and every other unit right under it.\n\nType 1.5 cups and read 354.882 mL, 0.354882 L, 12 fl oz and 24 tbsp without picking anything else. Tap the orange disc to swap direction. Each category remembers the pair you used last.\n\n• 11 categories: length, weight, volume, temperature, area, speed, time, data, pressure, energy and fuel economy\n• US and UK cooking measures: cups, tablespoons, teaspoons, fluid ounces, pints and gallons\n• Fuel economy that converts correctly between L/100 km, km/L and US or UK mpg\n• Exact definitions: an inch is 25.4 mm, a pound is 0.45359237 kg, a US gallon is 3.785411784 L\n• A built-in keypad, so the keyboard never covers the answer\n• Your choice of 4, 6 or 10 significant digits\n• In 34 languages with your own decimal mark, light and dark appearance, large text and VoiceOver labels\n• No ads, no account, no tracking and no internet needed\n\nCurrency is not included, because exchange rates need the internet. Swapscale is free.",
+    "keywords": [
+      "metric",
+      "imperial",
+      "cooking",
+      "cups",
+      "ml",
+      "kg",
+      "lb",
+      "celsius",
+      "fahrenheit",
+      "mpg",
+      "feet",
+      "inches",
+      "offline",
+      "measure",
+      "calculator"
+    ],
+    "category": "Utilities",
+    "descriptor": "Unit Converter",
+    "bundleId": "app.runlumi.tiniapps.swapscale",
+    "live": false,
+    "color": "#EDF0F3"
   }
 ]
