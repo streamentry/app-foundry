@@ -43,6 +43,14 @@ export default function Roster() {
   // Never ask while an error banner shows or a save is running.
   useReviewAtRest(review, () => !error && !message);
   const here = useRef(true);
+  const countedToken = useRef<string | null>(null);
+  // Each quick-logged feeding counts once, when it can no longer be undone.
+  const countFeed = (u: Undoable | null) => {
+    if (!u?.feed || countedToken.current === u.token) return false;
+    countedToken.current = u.token;
+    review.completed();
+    return true;
+  };
   const calm = useRef(true);
   useEffect(() => {
     calm.current = !error && !message && !busy;
@@ -64,8 +72,7 @@ export default function Roster() {
     setMessage(null);
     try {
       const event = await quickLog(s, action);
-      // A feeding (eaten or refused) counts once it can no longer be undone.
-      if (pending?.feed) review.completed();
+      countFeed(pending);
       setPending({ token: event.id, eventId: event.id, message: `${QUICK_WORD[action]} logged for ${s.animal.name}`, feed: action !== 'shed' });
     } catch (e: unknown) {
       setMessage(e instanceof Error ? e.message : 'That entry could not be saved.');
@@ -119,10 +126,7 @@ export default function Roster() {
       footer={summaries.length ? <Button icon="add" label="Add animal" onPress={addAnimal} /> : undefined}
       overlay={pending ? (
         <UndoSnackbar token={pending.token} message={pending.message} onUndo={() => void undoPending()} onTimeout={() => {
-          if (pending.feed) {
-            review.completed();
-            review.atRest(() => here.current && calm.current);
-          }
+          if (countFeed(pending)) review.atRest(() => here.current && calm.current);
           setPending(null);
         }} />
       ) : null}

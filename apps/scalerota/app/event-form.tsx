@@ -68,7 +68,7 @@ export default function EventForm() {
       const event = build();
       await saveEvent(event);
       hapticSuccess();
-      // Only a newly logged meal that was eaten counts, never an edit, a refusal or other entry types.
+      // A newly logged feeding counts whatever the outcome; edits and other entry types do not.
       if (!existing && event.kind === 'feed') review.completed();
       await refresh();
       router.back();
