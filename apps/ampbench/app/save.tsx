@@ -11,6 +11,7 @@ import {
   type Sheet,
   type SheetSummary,
 } from '../src/domain/index.ts';
+import { review } from '../src/review';
 import { useDraft, useRecords } from '../src/state/AppState';
 import {
   Banner,
@@ -111,6 +112,7 @@ export default function SaveScreen() {
       });
       await saveCalculation(saved, newSheet);
       hapticSuccess();
+      review.completed();
       await refresh();
       setNotice(
         `Saved to ${newSheet?.name ?? summaries.find((s) => s.sheet.id === target)?.sheet.name ?? 'the job sheet'}.`,

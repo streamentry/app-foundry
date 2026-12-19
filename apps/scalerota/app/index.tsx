@@ -3,10 +3,12 @@ import { ActivityIndicator } from 'react-native';
 import type { IconName } from '@foundry/icons';
 import { router } from 'expo-router';
 import { canAddAsset } from '@foundry/pro-access';
+import { useReviewAtRest } from '@foundry/review-request';
 import {
   describeNextFeed, describeSinceMeal, formatGrams, SEX_LABELS, type AnimalSummary, type QuickAction,
 } from '../src/domain/roster';
 import { formatDayRelative } from '../src/domain/dates';
+import { review } from '../src/review';
 import { PRO_PLAN, usePro, useRecords } from '../src/state/AppState';
 import {
   AnimalTile, Banner, Body, Button, EmptyState, IconButton, LampHeader, Screen, SectionLabel, UndoSnackbar, type QuickActionSpec,
@@ -35,6 +37,7 @@ export default function Roster() {
   const { p } = useScaleTheme();
   const { loading, error, summaries, today, quickLog, undo } = useRecords();
   const pro = usePro();
+  useReviewAtRest(review);
   const [pending, setPending] = useState<Undoable | null>(null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
@@ -49,6 +52,7 @@ export default function Roster() {
     setMessage(null);
     try {
       const event = await quickLog(s, action);
+      if (action === 'fed') review.completed();
       setPending({ token: event.id, eventId: event.id, message: `${QUICK_WORD[action]} logged for ${s.animal.name}` });
     } catch (e: unknown) {
       setMessage(e instanceof Error ? e.message : 'That entry could not be saved.');

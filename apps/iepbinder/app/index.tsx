@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { useReviewAtRest } from '@foundry/review-request';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { demoTab } from '../src/demo';
+import { review } from '../src/review';
 import { useApp } from '../src/state/AppState';
 import { Screen } from '../src/ui/components';
 import { ErrorRecovery } from '../src/ui/ErrorRecovery';
@@ -25,6 +27,7 @@ function CurrentPage({ tab, goTab }: { tab: TabId; goTab: (id: TabId) => void })
 
 /** The binder: section tabs on the leading edge (a segmented control on narrow screens) and the open page beside them. */
 export default function Binder() {
+  useReviewAtRest(review);
   const app = useApp();
   const { p } = useBinderTheme();
   const insets = useSafeAreaInsets();

@@ -1,5 +1,7 @@
 import { router } from 'expo-router';
+import { useReviewAtRest } from '@foundry/review-request';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { review } from '../src/review';
 import { useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, HeaderLink, PageHeader, Row, Screen, SectionLabel } from '../src/ui/components';
 import { CalcTile } from '../src/ui/CalcTile';
@@ -9,6 +11,7 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
 
 export default function Home() {
   const { p } = useBenchTheme();
+  useReviewAtRest(review);
   const { loading, error, summaries } = useRecords();
   const recent = summaries.slice(0, 3);
   return (

@@ -150,3 +150,7 @@ Record one row per observed result or link to a report that lists the check IDs 
 | A11Y-01 | Tile custom actions (code review) | Each tile exposes activate + Fed/Refused/Shed/Weigh actions that call the same handlers; disabled while saving | Present in `AnimalTile` (code review only; VoiceOver/TalkBack not run) | `src/ui/components.tsx` |
 | UX-06, DATA-05, DATA-06 | Recovery copy before restore / Delete all (code review + headless wording) | Copy written before the destructive step; a failed write stops it; Undo validates with `parseBackup` then replaces; Discard asks first | Logic reviewed; wording and round trip unit-tested; file I/O not exercised on a device | `tests/recovery.test.mjs`, `src/services/files.ts`, `app/settings.tsx` |
 | STORE-02 | 1.0.1 listing text | Description and What's New list only shipped features; keywords ≤100 chars, no title/subtitle repeats | Keywords 99 chars; text matches this build | `store.config.js` |
+
+## Review request
+
+- [ ] Review request: completion event = a new meal logged as eaten (Fed quick-log or a new eaten feed entry), asked from the roster (home) screen after the user returns to it; never during purchase, onboarding, errors or active work. Verify fresh install (no request), third completion on a third day (request), dismissal (no retry), update within 120 days (no request), offline.

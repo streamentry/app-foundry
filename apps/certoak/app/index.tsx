@@ -1,7 +1,9 @@
 import { router } from 'expo-router';
+import { useReviewAtRest } from '@foundry/review-request';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { Icon, type IconName } from '@foundry/icons';
 import { canAddAsset } from '@foundry/pro-access';
+import { review } from '../src/review';
 import { PRO_PLAN, usePro, useRecords } from '../src/state/AppState';
 import { counterSpoken } from '../src/domain/dashboard';
 import { CertPanel } from '../src/ui/CertPanel';
@@ -21,6 +23,7 @@ function Counter({ value, label, spoken, color, icon }: { value: number; label: 
 
 export default function Dashboard() {
   const { p } = useOakTheme();
+  useReviewAtRest(review);
   const { loading, error, summaries, today } = useRecords();
   const pro = usePro();
 

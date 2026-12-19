@@ -7,6 +7,7 @@ import {
   MAX_TEXT, newId, OUTCOME_LABELS, parseCount, parseGrams, parseLengthMm, SHED_KINDS, SHED_LABELS, type CareKind,
   type CareLogEvent, type EventKind, type FeedOutcome, type ShedKind,
 } from '../src/domain/roster';
+import { review } from '../src/review';
 import { useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, Choice, DateField, Field, Screen } from '../src/ui/components';
 import { hapticSuccess } from '../src/ui/haptics';
@@ -64,8 +65,11 @@ export default function EventForm() {
     setError(null);
     try {
       setSaving(true);
-      await saveEvent(build());
+      const event = build();
+      await saveEvent(event);
       hapticSuccess();
+      // Only a newly logged meal that was eaten counts, never an edit, a refusal or other entry types.
+      if (!existing && event.kind === 'feed' && event.outcome === 'eaten') review.completed();
       await refresh();
       router.back();
     } catch (e: unknown) {

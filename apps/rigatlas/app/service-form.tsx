@@ -12,6 +12,7 @@ import {
   MAX_ODOMETER, meterObservations, newId, parseMoney, parseWhole, PERFORMER_LABELS, PERFORMERS, type Performer, type ServiceEntry,
 } from '../src/domain/rig';
 import { spokenText } from '../src/domain/spoken';
+import { review } from '../src/review';
 import { useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, Choice, DateField, Field, Screen } from '../src/ui/components';
 import { announce, hapticSuccess } from '../src/ui/haptics';
@@ -128,6 +129,8 @@ export default function ServiceForm() {
       await saveEntry(entry);
       hapticSuccess();
       announce(savedMessage('service'));
+      // Only a newly logged service counts, never an edit of an existing entry.
+      if (!existing) review.completed();
       await refresh();
       router.back();
     } catch (e: unknown) {

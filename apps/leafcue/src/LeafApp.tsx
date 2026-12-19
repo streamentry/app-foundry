@@ -10,6 +10,7 @@ import { bySchedule, daysUntil, dueLabel, needsWater, snoozePlant, statusOf, thi
 import { hapticSelection, hapticSuccess } from './haptics';
 import { niceDay } from './format';
 import { syncReminders } from './reminders';
+import { review } from './review';
 import { load, setDemo, updatePlant, useStore } from './store';
 import { SPOT_ICON, display, numeric, statusLook, useTone, type Tone } from './theme';
 import { Button, RoundButton } from './ui';
@@ -117,6 +118,8 @@ export default function LeafApp() {
   const [today, setToday] = useState(() => dayKey(new Date()));
   const [undo, setUndo] = useState<Undo | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // False as soon as the user starts another action or leaves the screen; gates the review request.
+  const idle = useRef(true);
 
   useEffect(() => {
     const shot = demoShot();
@@ -124,6 +127,7 @@ export default function LeafApp() {
   }, [router]);
   // A new day starts while the app is open or in the background.
   useFocusEffect(useCallback(() => { setToday(dayKey(new Date())); }, []));
+  useFocusEffect(useCallback(() => () => { idle.current = false; }, []));
   useEffect(() => { if (ready) void syncReminders(plants, settings.reminders, settings.hour).catch(() => undefined); }, [ready, plants, settings]);
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
 
@@ -140,32 +144,47 @@ export default function LeafApp() {
   const showUndo = (u: Undo) => {
     if (timer.current) clearTimeout(timer.current);
     setUndo(u);
-    timer.current = setTimeout(() => setUndo(null), 6000);
+    timer.current = setTimeout(() => {
+      setUndo(null);
+      // Ask only once the undo bar has gone and the user has done nothing else since watering.
+      review.atRest(() => idle.current);
+    }, 6000);
+  };
+  // One watering (or Water all) counts as one completion; the request waits until the undo bar has gone.
+  const askForReview = () => {
+    idle.current = true;
+    review.completed();
   };
   const water = (p: Plant) => {
+    idle.current = false;
     hapticSuccess();
     updatePlant(p.id, (cur) => waterPlant(cur, today));
     showUndo({ name: p.name, before: [p], verb: 'Watered' });
+    askForReview();
   };
   const waterAll = () => {
     const due = plants.filter((p) => needsWater(p, today) && !p.history.includes(today));
     if (!due.length) return;
+    idle.current = false;
     hapticSuccess();
     for (const p of due) updatePlant(p.id, (cur) => waterPlant(cur, today));
     showUndo({ name: due.length === 1 ? due[0]!.name : `${due.length} plants`, before: due, verb: 'Watered' });
+    askForReview();
   };
   const snooze = (p: Plant) => {
+    idle.current = false;
     hapticSelection();
     updatePlant(p.id, (cur) => snoozePlant(cur, today));
     showUndo({ name: p.name, before: [p], verb: 'Snoozed' });
   };
   const takeBack = () => {
     if (!undo) return;
+    idle.current = false;
     for (const p of undo.before) updatePlant(p.id, () => p);
     setUndo(null);
   };
-  const add = () => router.push('/plant');
-  const open = (p: Plant) => router.push({ pathname: '/plant', params: { id: p.id } });
+  const add = () => { idle.current = false; router.push('/plant'); };
+  const open = (p: Plant) => { idle.current = false; router.push({ pathname: '/plant', params: { id: p.id } }); };
 
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={{ flex: 1, backgroundColor: t.bg }}>
@@ -175,7 +194,7 @@ export default function LeafApp() {
           <Text accessibilityRole="header" style={{ color: t.ink, fontSize: 30, fontWeight: '800', fontFamily: display }}>Today</Text>
         </View>
         <RoundButton t={t} icon="add" label="Add plant" onPress={add} />
-        <RoundButton t={t} icon="settings" label="Settings" onPress={() => router.push('/settings')} />
+        <RoundButton t={t} icon="settings" label="Settings" onPress={() => { idle.current = false; router.push('/settings'); }} />
       </View>
       {ready && plants.length === 0 ? <Empty t={t} onAdd={add} /> : (
         <FlashList

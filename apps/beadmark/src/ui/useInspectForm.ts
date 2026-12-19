@@ -5,6 +5,7 @@ import { insertTicket } from '../data/repository';
 import {
   appendTicket, dateKey, defaultProcessFor, draftToTicket, initialDraft, newId, supersededIds, type Draft, type Result, type Ticket,
 } from '../domain';
+import { review } from '../review';
 import { useRecords } from '../state/AppState';
 import { hapticSuccess } from './haptics';
 import type { SetDraft } from './inspect-fields';
@@ -58,6 +59,7 @@ export function useInspectForm(params: InspectParams): InspectForm {
       appendTicket(data, ticket);
       await insertTicket(ticket);
       hapticSuccess();
+      review.completed();
       await refresh();
       setStamped(result);
     } catch (e: unknown) {

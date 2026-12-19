@@ -3,6 +3,7 @@ import { AccessibilityInfo, Alert } from 'react-native';
 import { router, useLocalSearchParams, usePreventRemove } from 'expo-router';
 import { deleteEntry, saveEntry } from '../src/data/repository';
 import { dateKey, formatMoney, makeEntry, newId, nextDue, parseMoney, WORK_KINDS, WORK_LABELS, type WorkKind } from '../src/domain/property';
+import { review } from '../src/review';
 import { recentContractors, savedAnnouncement, workDateError } from '../src/domain/display';
 import { useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, Choice, DateField, Field, Screen, SuggestionChips } from '../src/ui/components';
@@ -61,6 +62,7 @@ export default function ServiceForm() {
       });
       await saveEntry(entry);
       hapticSuccess();
+      if (!existing) review.completed();
       await refresh();
       const due = nextDue(system, [...entries.filter((x) => x.id !== entry.id), entry]);
       AccessibilityInfo.announceForAccessibility(savedAnnouncement('saved', due));

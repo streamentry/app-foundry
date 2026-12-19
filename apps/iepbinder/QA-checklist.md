@@ -141,6 +141,10 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] A11Y-90 VoiceOver/TalkBack hear "Done: <action>" after checking an item, "Claim marked submitted/resubmitted" and the outcome sentence after saving, and nothing after a failed save. Unit evidence: `tests/announce.test.mjs`; screen reader not run.
 - [ ] STORE-90 Ten translated App Store listings (`store-locales.cjs`: es-MX, es-ES, zh-Hans, zh-Hant, vi, ko, ar-SA, ru, pt-BR, fr-FR) each say the app is in English and for US IEP/504 meetings, keep the scope note, and pass the length checks. Native-speaker review not run.
 
+## Review request
+
+- [ ] Review request: completion event = a newly saved meeting note (app/meeting-form.tsx), asked from the Binder home screen only, never a form after returning from the saved meeting; never during purchase, onboarding, errors or active work. Verify fresh install (no request), third completion on a third day (request), dismissal (no retry), update within 120 days (no request), offline.
+
 ## App-specific evidence and notes
 
 Record one row per observed result or link to a report that lists the check IDs and devices. Record each defect, fix, and retest on its actual build.
