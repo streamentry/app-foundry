@@ -26,7 +26,7 @@
     "site:catalog": "node site/scripts/build-catalog.mjs",
     "site:preview": "npm run site:build && wrangler dev --config site/dist/server/wrangler.json",
     "site:deploy": "node site/scripts/check-deploy.mjs && npm run site:build && npm run site:verify && node site/scripts/wrap-worker.mjs && wrangler deploy --config site/dist/server/wrangler.json",
-    "check": "npm run typecheck && npm run test && npm run architecture:check && npm run idea:verify && npm run retainer:pilot:test && npm run subscription:verify && npm run store:check && npm run vertical:check && npm run release:test && npm run ui:copy",
+    "check": "npm run typecheck && npm run test && npm run architecture:check && npm run idea:verify && npm run retainer:pilot:test && npm run subscription:verify && npm run store:check && npm run vertical:check && npm run release:test && npm run ui:copy && npm run market:test",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "lint": "eslint .",
@@ -82,7 +82,9 @@
     "certoak:android": "npm run android -w @foundry/certoak",
     "scalerota:ios": "npm run ios -w @foundry/scalerota",
     "scalerota:android": "npm run android -w @foundry/scalerota",
-    "aso:scan": "node scripts/aso-keyword-scan.mjs"
+    "aso:scan": "node scripts/aso-keyword-scan.mjs",
+    "market:scan": "node scripts/competitor-scan.mjs",
+    "market:test": "node --test scripts/tests/competitor-scan.test.mjs"
   },
   "devDependencies": {
     "@astrojs/cloudflare": "14.4.10",
