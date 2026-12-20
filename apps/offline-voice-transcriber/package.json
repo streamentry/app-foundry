@@ -1,0 +1,41 @@
+{
+  "name": "@foundry/offline-voice-transcriber",
+  "private": true,
+  "version": "0.1.0",
+  "main": "expo-router/entry",
+  "scripts": {
+    "models:prepare": "node scripts/prepare-models.mjs",
+    "start": "npm run models:prepare && expo start",
+    "ios": "npm run models:prepare && expo run:ios",
+    "android": "npm run models:prepare && expo run:android",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "doctor": "expo install --check",
+    "bundle": "npm run models:prepare && expo export --platform ios --output-dir dist-ios && expo export --platform android --output-dir dist-android",
+    "eas-build-post-install": "npm run models:prepare"
+  },
+  "dependencies": {
+    "@foundry/design-system": "0.1.0",
+    "expo": "~58.1.1",
+    "expo-router": "~58.0.34",
+    "expo-status-bar": "~58.0.5",
+    "expo-linking": "~58.0.17",
+    "expo-constants": "~58.0.16",
+    "expo-file-system": "~58.0.16",
+    "expo-audio": "~58.0.12",
+    "expo-document-picker": "~58.0.5",
+    "expo-asset": "~58.0.21",
+    "expo-device": "~58.0.0",
+    "expo-sharing": "~58.0.24",
+    "expo-sqlite": "~58.0.18",
+    "whisper.rn": "0.7.4",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.30.1"
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.0",
+    "typescript": "~6.0.3"
+  }
+}
