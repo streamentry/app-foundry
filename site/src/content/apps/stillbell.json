@@ -2,7 +2,7 @@
   "id": "stillbell",
   "primaryQuery": "meditation timer",
   "h1": "Stillbell: a simple offline meditation timer with bells",
-  "answer": "Stillbell is a free meditation timer for iPhone and iPad. You pick how long to sit, press Begin, and a singing-bowl bell opens and closes the session, with optional interval bells in between. It works offline, with no ads, no account and no tracking.",
+  "answer": "Stillbell is a free meditation timer for iPhone and iPad. You pick how long to sit, press Begin, and a singing-bowl bell opens and closes the session, with optional interval bells in between. It works offline, with no ads, no account and no third-party tracking.",
   "facts": {
     "price": "Free. No ads or in-app purchases",
     "highlight": "Start, interval and end bells from 1 minute to 3 hours",

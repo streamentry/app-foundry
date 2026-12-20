@@ -43,7 +43,7 @@
     },
     {
       "q": "Where are my records stored?",
-      "a": "On your device, in a local database. There is no cloud sync and no tracking. Files and text leave the app only when you choose a destination in the share sheet. Anonymous usage statistics are on until you turn them off in Settings."
+      "a": "On your device, in a local database. There is no cloud sync and no third-party tracking. Files and text leave the app only when you choose a destination in the share sheet. Anonymous usage statistics are on until you turn them off in Settings."
     },
     {
       "q": "Does CoilNote give saturation temperatures?",

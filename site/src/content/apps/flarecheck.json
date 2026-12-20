@@ -44,7 +44,7 @@
     },
     {
       "q": "Where are my inspection records stored?",
-      "a": "On your device, in a local database. There is no cloud sync and no tracking. Reports, CSV files and backups are created only when you ask. Anonymous usage statistics are on until you turn them off in Settings."
+      "a": "On your device, in a local database. There is no cloud sync and no third-party tracking. Reports, CSV files and backups are created only when you ask. Anonymous usage statistics are on until you turn them off in Settings."
     },
     {
       "q": "Does the FlareCheck report say a building passes?",

@@ -2,7 +2,7 @@
   "id": "parentlog",
   "primaryQuery": "co-parenting log app",
   "h1": "ParentLog: co-parenting log for handovers, incidents and expenses",
-  "answer": "ParentLog is a private co-parenting log on one phone for parents who share care of a child. It records handovers with late minutes, incidents written as short facts, and shared expenses with a running balance. There is no account, no ads and no tracking.",
+  "answer": "ParentLog is a private co-parenting log on one phone for parents who share care of a child. It records handovers with late minutes, incidents written as short facts, and shared expenses with a running balance. There is no account, no ads and no third-party tracking.",
   "facts": {
     "price": "Free. No ads or in-app purchases",
     "highlight": "Handover times with late minutes counted for you",
@@ -36,7 +36,7 @@
   "faq": [
     {
       "q": "Is ParentLog free?",
-      "a": "Yes. ParentLog is free, with no ads, no in-app purchases, no account and no tracking."
+      "a": "Yes. ParentLog is free, with no ads, no in-app purchases, no account and no third-party tracking."
     },
     {
       "q": "Does ParentLog work offline?",

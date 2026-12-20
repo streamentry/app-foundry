@@ -1,2 +1,3 @@
 import {Stack} from 'expo-router';
-export default function Layout(){return <Stack screenOptions={{headerShown:false}}/>;}
+import {TelemetryProvider} from '@foundry/telemetry';
+export default function Layout(){return <TelemetryProvider><Stack screenOptions={{headerShown:false}}/></TelemetryProvider>;}

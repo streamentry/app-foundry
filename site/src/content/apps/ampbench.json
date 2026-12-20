@@ -43,7 +43,7 @@
     },
     {
       "q": "Where are my calculations stored?",
-      "a": "On your device, in a local database. There is no account, sync or tracking. Text and CSV files and backups are created only when you ask. Anonymous usage statistics are on until you turn them off in Settings."
+      "a": "On your device, in a local database. There is no account, sync or third-party tracking. Text and CSV files and backups are created only when you ask. Anonymous usage statistics are on until you turn them off in Settings."
     },
     {
       "q": "Does AmpBench show the working?",

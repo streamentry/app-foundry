@@ -24,6 +24,10 @@ const walk = (dir) =>
   );
 const pages = walk(join(root, 'apps')).filter((f) => f.endsWith('.html'));
 const problems = [];
+const sourceHeaders = readFileSync(fileURLToPath(new URL('../public/_headers', import.meta.url)), 'utf8');
+if (!sourceHeaders.includes('https://www.googletagmanager.com') || !sourceHeaders.includes('https://www.google-analytics.com')) {
+  problems.push('site CSP must allow Google Analytics script and requests');
+}
 const indexable = new Set();
 const definedIds = new Set();
 const idRefs = [];
@@ -48,6 +52,8 @@ for (const file of pages) {
   const html = readFileSync(file, 'utf8');
   const p = (msg) => problems.push(`${rel}: ${msg}`);
   const is404 = rel.endsWith('/404.html');
+  if (!html.includes('landing-analytics.js')) p('missing sitewide Google Analytics tag');
+  if (!/<main[\s\S]*class="analytics-disclosure"[\s\S]*<\/main>/.test(html)) p('missing analytics disclosure inside main');
   const h1s = html.match(/<h1[\s>]/g) ?? [];
   if (h1s.length !== 1) p(`expected one <h1>, found ${h1s.length}`);
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';

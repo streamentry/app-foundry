@@ -3,7 +3,7 @@
 Astro site for `https://runlumi.app/apps`, deployed as a Cloudflare Worker. It has
 a hub page, one page per app with privacy and support pages, audience collection
 pages under `/for/`, an About and press page, and machine-readable files for search
-engines and AI assistants (`sitemap.xml`, `llms.txt`, `llms-full.txt`). The `/apps/` landing page uses Google Analytics for page views; other pages do not load it. The site adds no forms, accounts, or advertising.
+engines and AI assistants (`sitemap.xml`, `llms.txt`, `llms-full.txt`). Every public page under `/apps/` uses Google Analytics to count visits. Configured page URLs omit query and fragment values; the site disclosure names Google. The site adds no forms, accounts, or advertising.
 
 ## Local use
 
