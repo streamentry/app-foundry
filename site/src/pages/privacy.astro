@@ -8,20 +8,18 @@ export const prerender = true;
 
 <SiteLayout
   title="Privacy across Tini Apps"
-  description="No accounts, ads or tracking. Your entries stay on your device; anonymous usage statistics can be turned off in Settings. Every app's privacy page."
+  description="How Tini Apps handles on-device entries, anonymous usage statistics, and Google Analytics on the /apps/ landing page."
   path="/privacy/"
 >
   <article class="page-width document-page">
     <p class="eyebrow">Privacy</p>
     <h1>Your entries stay on your phone.</h1>
     <p class="page-intro">
-      Tini Apps are built offline first. They have no accounts, advertising or tracking, and what you enter is
-      stored on your device. Each app sends anonymous usage statistics to our own server unless you turn them off in
-      Settings. Each app has its own privacy page with the specifics.
+      Tini Apps are built offline first. They have no accounts or advertising, and what you enter is stored on your device. Each app sends anonymous usage statistics to our server to count monthly active installs unless you turn them off in Settings. Each app has its own privacy page with details.
     </p>
     <div class="prose-block">
       <h2>What every Tini App promises</h2>
-      <p>No sign-up. No ads. No third-party analytics or trackers. No upload of your entries to Tini Apps or anyone else.</p>
+      <p>No sign-up or ads. App entries are not uploaded. First-party anonymous usage statistics are described below; the apps do not include third-party analytics SDKs or ad trackers.</p>
       <h2>Anonymous usage statistics</h2>
       <p>
         Entries stay on this device. Anonymous usage statistics are on until you turn them off in Settings. Each app
@@ -29,7 +27,7 @@ export const prerender = true;
         operating system version, phone or tablet, the language and a country that our server works out from the
         request. It never sends anything you enter, hardware or advertising IDs, your location or your contacts. The
         data goes to our own server, telemetry.runlumi.app, encrypted in transit. We do not store IP addresses or user
-        agents, do not share or sell the data, do not use it for tracking or advertising, and it is not linked to you.
+        agents. We use it to count monthly active installs by app, not for advertising or cross-company tracking. It is not linked to your name or account, and we do not share or sell it.
         Raw events are kept for about 90 days.
       </p>
       <p>
@@ -37,6 +35,8 @@ export const prerender = true;
         unsent queue and the random install ID on your device. App Store privacy answers for every app: Data Not
         Linked to You: Usage Data and Identifiers. Data Used to Track You: none.
       </p>
+      <h2>This website</h2>
+      <p>The /apps/ landing page uses Google Analytics to count visits. Google may use cookies and process device and usage data. The analytics tag is not loaded on other site pages. See <a href="https://policies.google.com/privacy">Google privacy policy</a>.</p>
       <h2>Per-app privacy pages</h2>
     </div>
     <ul class="link-list">
