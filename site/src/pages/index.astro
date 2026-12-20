@@ -24,7 +24,7 @@ const faq = [
   { q: 'What is Tini Apps?', a: `Tini Apps is a family of ${catalog.length} small iPhone apps from RunLumi. Each one does a single job, such as solving sudoku, tracking expenses, logging boat service or recording weld inspections, and works without an internet connection.` },
   { q: 'Are Tini Apps free?', a: `Yes. Every Tini App is free to download, and new apps have no ads and no in-app purchases. Five earlier record-keeping apps (${proApps.join(', ')}) offer an optional Pro subscription for extra features; their free versions stay fully usable.` },
   { q: 'Do Tini Apps work without internet?', a: 'Yes. They are built offline first: you can open them, do the main task, save and reopen your work with Wi-Fi and cellular data turned off. Nothing needs an account.' },
-  { q: 'Do Tini Apps collect or sell my data?', a: 'No. The apps have no advertising or tracking, and they do not send what you enter to any server. They send anonymous usage statistics (app opens, session length, feature counts) to our own server, which you can turn off in Settings. Each app has its own privacy page that states exactly what it stores on your device.' },
+  { q: 'Do Tini Apps upload or sell my records?', a: 'No. The apps do not send what you enter to any server. They send anonymous usage statistics (app opens, session length, feature counts) to our own server to count monthly active installs; you can turn this off in Settings. Each app has its own privacy page with details.' },
   { q: 'Which phones are supported?', a: `${live.length} Tini Apps are on the App Store now for iPhone and iPad. The rest are being prepared for release, and Android versions for Google Play are planned but not yet available.` },
   { q: 'Who makes Tini Apps?', a: `Tini Apps are made by RunLumi${dev ? ` and sold on the App Store under the developer name ${dev.seller}` : ''}. You can reach the team at ${supportEmail ?? 'the support page'}.` },
 ];
@@ -43,8 +43,8 @@ const schema = [itemList(`${absolute('/')}#apps`, 'Tini Apps', catalog), faqPage
     <h1 id="hub-title">Small offline apps that each do one job well.</h1>
     <p class="page-intro">
       A sudoku with no Wi-Fi, flashcards for the train, a boat maintenance log, a weld inspection record. Each Tini App
-      opens straight to its task, works with no signal and keeps what you enter on your phone. No ads, no account, no
-      tracking.
+      opens straight to its task, works with no signal and keeps what you enter on your phone. No ads or account.
+      Anonymous usage statistics are optional.
     </p>
     <p class="hub-stats"><strong>{live.length}</strong> on the App Store now <span aria-hidden="true">·</span> <strong>{catalog.length - live.length}</strong> on the way <span aria-hidden="true">·</span> free to download</p>
   </section>

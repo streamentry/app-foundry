@@ -99,6 +99,7 @@ const jsonLd = JSON.stringify(graph).replace(/[<\u2028\u2029]/g, (c) => `\\u${c.
     <link rel="alternate" type="text/plain" href={`${basePath}/llms.txt`} title="LLM-readable site summary" />
     <meta name="theme-color" content={isLanding ? '#f4f0e8' : '#f4f6f9'} />
     {isLanding && <link rel="preload" href={`${basePath}/fonts/geist-wght.woff2`} as="font" type="font/woff2" crossorigin />}
+    {isLanding && <script is:inline defer src={`${basePath}/landing-analytics.js`}></script>}
     <meta name="application-name" content={siteName} />
     <meta name="author" content={parentName} />
     {app && app.live && app.ascAppId && !sub && <meta name="apple-itunes-app" content={`app-id=${app.ascAppId}`} />}
@@ -137,11 +138,12 @@ const jsonLd = JSON.stringify(graph).replace(/[<\u2028\u2029]/g, (c) => `\\u${c.
         </nav>
       </header>
       <main id="main"><Fragment set:html={body} /></main>
+      {isLanding && <p>This landing page uses Google Analytics to measure visits. Google may use cookies and process device and usage data. <a href="https://policies.google.com/privacy">Google privacy policy</a>.</p>}
       <footer class="site-footer">
         <div class="footer-top">
           <div class="footer-about">
             <a class="footer-brand" href={`${basePath}/`}>Tini Apps</a>
-            <p>Small, useful tools that work offline. No ads, no account, no tracking. A <a href={parentUrl}>{parentName}</a> project.</p>
+            <p>Small, useful apps. Anonymous usage statistics help us count monthly active installs and can be turned off in Settings. A <a href={parentUrl}>{parentName}</a> project.</p>
           </div>
           <nav aria-label="Apps by audience" class="footer-col">
             <h2>Apps for</h2>
