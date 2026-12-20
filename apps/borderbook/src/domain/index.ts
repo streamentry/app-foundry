@@ -8,6 +8,7 @@ export * from './dates.ts';
 export * from './decimalInput.ts';
 export * from './money.ts';
 export * from './places.ts';
+export * from './placeNames.ts';
 export * from './plan.ts';
 export * from './report.ts';
 export * from './room.ts';
