@@ -1,5 +1,5 @@
 import {File} from 'expo-file-system';
-import {initWhisper} from 'whisper.rn';
+import {initWhisper} from 'whisper.rn/index';
 import {parseWav,mono16k} from './wav';
 import {modelPath,type Model} from './modelStore';
 import type {Segment} from './policy';
