@@ -1,5 +1,5 @@
 import {File} from 'expo-file-system';
-import {initWhisper} from 'whisper.rn/index';
+import {initWhisper} from 'whisper.rn';
 import {parseWav,mono16k} from './wav';
 import {modelPath,type Model} from './modelStore';
 import type {Segment} from './policy';
@@ -26,7 +26,7 @@ export async function transcribe(uri:string,model:Model,language:string,signal:A
       const samples=mono16k(bytes,info.channels,info.rate);
       if(signal.aborted) throw Error('Cancelled.');
       if(!samples.some(s=>Math.abs(s)>0.0005)){onProgress(100*(start+frames)/info.frames);continue;}
-      const job=context.transcribeData(samples.buffer,{language,maxThreads:4,onProgress:p=>onProgress(100*(start+frames*p/100)/info.frames)});
+      const job=context.transcribeData(samples.buffer as ArrayBuffer,{language,maxThreads:4,onProgress:p=>onProgress(100*(start+frames*p/100)/info.frames)});
       const stop=()=>{void job.stop().catch(()=>{});};
       signal.addEventListener('abort',stop,{once:true});
       try {
