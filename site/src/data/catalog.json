@@ -131,7 +131,7 @@
     ],
     "category": "Travel",
     "descriptor": "Day Counter",
-    "ascAppId": "6849541935",
+    "ascAppId": null,
     "bundleId": "app.runlumi.tiniapps.borderbook",
     "live": false,
     "color": "#F4EFE6"
@@ -646,7 +646,7 @@
     ],
     "category": "Lifestyle",
     "descriptor": "Shared Care Log",
-    "ascAppId": "6849541477",
+    "ascAppId": null,
     "bundleId": "app.runlumi.tiniapps.parentlog",
     "live": false,
     "color": "#F4F1EC"
@@ -753,7 +753,7 @@
     ],
     "category": "Business",
     "descriptor": "Income & Expenses",
-    "ascAppId": "6849541967",
+    "ascAppId": null,
     "bundleId": "app.runlumi.tiniapps.sololedger",
     "live": false,
     "color": "#F1F4EE"
@@ -842,7 +842,7 @@
     ],
     "category": "Utilities",
     "descriptor": "Unit Converter",
-    "ascAppId": "6849541234",
+    "ascAppId": null,
     "bundleId": "app.runlumi.tiniapps.swapscale",
     "live": false,
     "color": "#EDF0F3"
@@ -867,7 +867,7 @@
     ],
     "category": "Business",
     "descriptor": "Cleaning Log",
-    "ascAppId": "6849541577",
+    "ascAppId": null,
     "bundleId": "app.runlumi.tiniapps.sweepproof",
     "live": false,
     "color": "#EEF3F2"
