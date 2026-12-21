@@ -16,14 +16,14 @@ const memory=Device.totalMemory??null;
 export default function Voice(){
  const router=useRouter();
  const dark=useColorScheme()==='dark', bg=dark?'#111918':'#F8F6F0', ink=dark?'#EAF3EE':'#18352D', muted=dark?'#A6C3B8':'#456359', panel=dark?'#21342F':'#FFFFFF', accent=dark?'#79D5B5':'#176B55';
- const [selected,setSelected]=useState('auto'),[source,setSource]=useState<{uri:string;name:string}|null>(null),[lang,setLang]=useState('auto'),[text,setText]=useState(''),[original,setOriginal]=useState(''),[segments,setSegments]=useState<Segment[]>([]),[status,setStatus]=useState('Ready • no account or audio upload'),[busy,setBusy]=useState(false),[pct,setPct]=useState(0),[show,setShow]=useState(false),[reviewed,setReviewed]=useState(false),[complete,setComplete]=useState(false),[recording,setRecording]=useState(false),[revision,bump]=useState(0);
+ const [selected,setSelected]=useState('auto'),[source,setSource]=useState<{uri:string;name:string}|null>(null),[lang,setLang]=useState('auto'),[text,setText]=useState(''),[original,setOriginal]=useState(''),[segments,setSegments]=useState<Segment[]>([]),[status,setStatus]=useState('Ready • no account or audio upload'),[busy,setBusy]=useState(false),[pct,setPct]=useState(0),[show,setShow]=useState(false),[reviewed,setReviewed]=useState(false),[complete,setComplete]=useState(false),[recording,setRecording]=useState(false),[,bump]=useState(0);
  const running=useRef<AbortController|null>(null), locked=useRef(false), rec=useRef(false), audio=useRef<string|null>(null), timer=useRef<ReturnType<typeof setTimeout>|null>(null);
  const {stream}=useAudioStream({sampleRate:16000,channels:1,encoding:'int16'});
  const player=useAudioPlayer(source?.uri??null);
  const current=models.find(m=>m.id===(selected==='auto'?recommended(memory):selected)&&compatible(m.minGiB,memory)&&available(m))??models.find(m=>m.id===recommended(memory))!;
  useEffect(()=>{void Storage.getItem('voice-model').then(v=>{if(v&&models.some(m=>m.id===v))setSelected(v);}).catch(()=>{});},[]);
  const choose=(id:string)=>{setSelected(id);void Storage.setItem('voice-model',id).catch(()=>setStatus('Preference could not be saved.'));};
- const cleanSource=()=>{player.pause();if(audio.current){try{const f=new File(audio.current);if(f.exists)f.delete();}catch{} audio.current=null;}};
+ const cleanSource=()=>{player.pause();if(audio.current){try{const f=new File(audio.current);if(f.exists)f.delete();}catch{/* Temporary-file cleanup is best-effort. */} audio.current=null;}};
  const clear=()=>{cleanSource();setSource(null);setText('');setOriginal('');setSegments([]);setComplete(false);setReviewed(false);};
  const replace=(uri:string,name:string)=>{clear();audio.current=uri;setSource({uri,name});setStatus('Ready to transcribe');};
  const stopRecord=async()=>{

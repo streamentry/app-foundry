@@ -5,7 +5,9 @@ import type { ModelId } from './policy';
 export type Model = (typeof catalog)[number];
 export const models = catalog;
 const assets: Partial<Record<ModelId,number>> = {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports -- Metro statically bundles the model binary.
   tiny: require('../assets/models/ggml-tiny-q5_1.bin'),
+  // eslint-disable-next-line @typescript-eslint/no-require-imports -- Metro statically bundles the model binary.
   base: require('../assets/models/ggml-base-q5_1.bin'),
 };
 const directory=()=>new Directory(Paths.cache,'voice-models-v1');
