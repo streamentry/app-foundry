@@ -218,7 +218,7 @@ const ro: Strings = {
   supportSpoken: 'Deschide pagina de asistență',
   version: (v) => `Versiunea ${v}`,
   yourData: 'Datele dvs.',
-  staysOnDevice: 'Rămân pe acest dispozitiv. Nimic nu se încarcă dacă nu partajați un fișier.',
+  staysOnDevice: 'Înregistrările rămân pe acest dispozitiv. Statisticile de utilizare anonime sunt activate până le dezactivați din Setări.',
   noBackupYet: 'Încă nu există fișier de rezervă',
   backupMade: (date) => `Fișier de rezervă creat la ${date}`,
   backupStale: (days, date) => `Ultimul fișier de rezervă are peste ${cnt(days, 'zi', 'zile')} (${date})`,

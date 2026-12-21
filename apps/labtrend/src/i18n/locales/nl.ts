@@ -208,7 +208,7 @@ const nl: Strings = {
   supportSpoken: 'De supportpagina openen',
   version: (v) => `Versie ${v}`,
   yourData: 'Je gegevens',
-  staysOnDevice: 'Blijven op dit apparaat. Er wordt niets geüpload tenzij je een bestand deelt.',
+  staysOnDevice: 'Invoer blijft op dit apparaat. Anonieme gebruiksstatistieken staan aan totdat je ze uitzet in Instellingen.',
   noBackupYet: 'Nog geen back-upbestand',
   backupMade: (date) => `Back-upbestand gemaakt op ${date}`,
   backupStale: (days, date) => `Het laatste back-upbestand is ouder dan ${days} dagen (${date})`,

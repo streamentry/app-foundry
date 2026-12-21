@@ -208,7 +208,7 @@ const ptPT: Strings = {
   supportSpoken: 'Abrir a página de suporte',
   version: (v) => `Versão ${v}`,
   yourData: 'Os seus dados',
-  staysOnDevice: 'Ficam neste dispositivo. Nada é enviado, a menos que partilhe um ficheiro.',
+  staysOnDevice: 'Os registos ficam neste dispositivo. As estatísticas de utilização anónimas ficam ativas até as desativar nas Definições.',
   noBackupYet: 'Ainda sem ficheiro de cópia de segurança',
   backupMade: (date) => `Ficheiro de cópia de segurança criado em ${date}`,
   backupStale: (days, date) => `O último ficheiro de cópia de segurança tem mais de ${days} dias (${date})`,

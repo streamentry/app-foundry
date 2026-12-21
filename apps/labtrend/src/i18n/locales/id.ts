@@ -209,7 +209,7 @@ const id: Strings = {
   supportSpoken: 'Buka halaman bantuan',
   version: (v) => `Versi ${v}`,
   yourData: 'Data Anda',
-  staysOnDevice: 'Tetap di perangkat ini. Tidak ada yang diunggah kecuali Anda membagikan file.',
+  staysOnDevice: 'Entri tetap di perangkat ini. Statistik penggunaan anonim aktif hingga Anda mematikannya di Pengaturan.',
   noBackupYet: 'Belum ada file cadangan',
   backupMade: (date) => `File cadangan dibuat ${date}`,
   backupStale: (days, date) => `File cadangan terakhir sudah lebih dari ${days} hari (${date})`,

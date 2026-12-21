@@ -208,7 +208,7 @@ const es: Strings = {
   supportSpoken: 'Abrir la página de soporte',
   version: (v) => `Versión ${v}`,
   yourData: 'Tus datos',
-  staysOnDevice: 'Se quedan en este dispositivo. No se sube nada salvo que compartas un archivo.',
+  staysOnDevice: 'Los registros se quedan en este dispositivo. Las estadísticas de uso anónimas están activadas hasta que las desactives en Ajustes.',
   noBackupYet: 'Aún no hay copia de seguridad',
   backupMade: (date) => `Copia de seguridad creada el ${date}`,
   backupStale: (days, date) => `La última copia de seguridad tiene más de ${days} días (${date})`,

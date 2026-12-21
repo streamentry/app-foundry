@@ -210,7 +210,7 @@ const hu: Strings = {
   supportSpoken: 'A támogatási oldal megnyitása',
   version: (v) => `${v} verzió`,
   yourData: 'Az Ön adatai',
-  staysOnDevice: 'Ezen az eszközön maradnak. Semmi nem töltődik fel, amíg nem oszt meg egy fájlt.',
+  staysOnDevice: 'A bejegyzések ezen az eszközön maradnak. A névtelen használati statisztikák be vannak kapcsolva, amíg ki nem kapcsolja őket a Beállításokban.',
   noBackupYet: 'Még nincs mentésfájl',
   backupMade: (date) => `Mentésfájl készült: ${date}`,
   backupStale: (days, date) => `Az utolsó mentésfájl ${days} napnál régebbi (${date})`,

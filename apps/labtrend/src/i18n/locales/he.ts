@@ -215,7 +215,7 @@ const he: Strings = {
   supportSpoken: 'פתיחת דף התמיכה',
   version: (v) => `גרסה ${v}`,
   yourData: 'הנתונים שלך',
-  staysOnDevice: 'נשארים במכשיר הזה. דבר לא מועלה אלא אם משתפים קובץ.',
+  staysOnDevice: 'הרשומות נשארות במכשיר הזה. סטטיסטיקות שימוש אנונימיות פעילות עד שמכבים אותן בהגדרות.',
   noBackupYet: 'עדיין אין קובץ גיבוי',
   backupMade: (date) => `קובץ גיבוי נוצר ב-${date}`,
   backupStale: (days, date) => `קובץ הגיבוי האחרון ישן מ-${cnt(days, 'יום אחד', 'ימים')} (${date})`,

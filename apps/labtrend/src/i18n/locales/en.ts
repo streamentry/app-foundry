@@ -208,7 +208,7 @@ export const en: Strings = {
   supportSpoken: 'Open the support page',
   version: (v) => `Version ${v}`,
   yourData: 'Your data',
-  staysOnDevice: 'Stays on this device. Nothing uploads unless you share a file.',
+  staysOnDevice: 'Entries stay on this device. Anonymous usage statistics are on until you turn them off in Settings.',
   noBackupYet: 'No backup file yet',
   backupMade: (date) => `Backup file made ${date}`,
   backupStale: (days, date) => `Last backup file is over ${days} days old (${date})`,

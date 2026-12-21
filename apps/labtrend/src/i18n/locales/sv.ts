@@ -210,7 +210,7 @@ const sv: Strings = {
   supportSpoken: 'Öppna supportsidan',
   version: (v) => `Version ${v}`,
   yourData: 'Dina uppgifter',
-  staysOnDevice: 'Stannar på den här enheten. Inget laddas upp om du inte delar en fil.',
+  staysOnDevice: 'Poster stannar på den här enheten. Anonym användningsstatistik är på tills du stänger av den i Inställningar.',
   noBackupYet: 'Ingen säkerhetskopia ännu',
   backupMade: (date) => `Säkerhetskopia gjord ${date}`,
   backupStale: (days, date) => `Senaste säkerhetskopian är över ${days} dagar gammal (${date})`,

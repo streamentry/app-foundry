@@ -208,7 +208,7 @@ const fr: Strings = {
   supportSpoken: 'Ouvrir la page d’assistance',
   version: (v) => `Version ${v}`,
   yourData: 'Vos données',
-  staysOnDevice: 'Restent sur cet appareil. Rien n’est envoyé sauf si vous partagez un fichier.',
+  staysOnDevice: 'Les entrées restent sur cet appareil. Les statistiques d’utilisation anonymes sont actives jusqu’à ce que vous les désactiviez dans Réglages.',
   noBackupYet: 'Aucun fichier de sauvegarde',
   backupMade: (date) => `Fichier de sauvegarde créé le ${date}`,
   backupStale: (days, date) => `Le dernier fichier de sauvegarde date de plus de ${days} jours (${date})`,

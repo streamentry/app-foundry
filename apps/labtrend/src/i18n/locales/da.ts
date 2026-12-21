@@ -210,7 +210,7 @@ const da: Strings = {
   supportSpoken: 'Åbn supportsiden',
   version: (v) => `Version ${v}`,
   yourData: 'Dine data',
-  staysOnDevice: 'Bliver på denne enhed. Intet uploades, medmindre du deler en fil.',
+  staysOnDevice: 'Indtastninger bliver på denne enhed. Anonyme brugsstatistikker er slået til, indtil du slår dem fra i Indstillinger.',
   noBackupYet: 'Ingen sikkerhedskopi endnu',
   backupMade: (date) => `Sikkerhedskopi lavet ${date}`,
   backupStale: (days, date) => `Seneste sikkerhedskopi er over ${days} dage gammel (${date})`,

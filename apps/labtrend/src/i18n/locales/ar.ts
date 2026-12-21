@@ -238,7 +238,7 @@ const ar: Strings = {
   supportSpoken: 'فتح صفحة الدعم',
   version: (v) => `الإصدار ${v}`,
   yourData: 'بياناتك',
-  staysOnDevice: 'تبقى على هذا الجهاز. لا يُرفع شيء ما لم تشارك ملفًا.',
+  staysOnDevice: 'تبقى الإدخالات على هذا الجهاز. تبقى إحصاءات الاستخدام المجهولة الهوية مفعّلة حتى توقفها في الإعدادات.',
   noBackupYet: 'لا يوجد ملف نسخة احتياطية بعد',
   backupMade: (date) => `أُنشئ ملف النسخة الاحتياطية في ${date}`,
   backupStale: (days, date) => `آخر ملف نسخة احتياطية أقدم من ${cnt(days, dayForms)} (${date})`,

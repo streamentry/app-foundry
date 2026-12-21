@@ -209,7 +209,7 @@ const zhHans: Strings = {
   supportSpoken: '打开支持页面',
   version: (v) => `版本 ${v}`,
   yourData: '你的数据',
-  staysOnDevice: '数据保存在此设备上。除非你分享文件，否则不会上传。',
+  staysOnDevice: '记录保存在此设备上。除非在“设置”中关闭，否则匿名使用统计处于开启状态。',
   noBackupYet: '还没有备份文件',
   backupMade: (date) => `备份文件创建于 ${date}`,
   backupStale: (days, date) => `上次备份文件已超过 ${days} 天（${date}）`,
