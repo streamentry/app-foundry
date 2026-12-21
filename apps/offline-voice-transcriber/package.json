@@ -10,7 +10,7 @@
     "android": "npm run models:prepare && expo run:android",
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
-    "doctor": "expo install --check",
+    "doctor": "node scripts/doctor.mjs",
     "bundle": "npm run models:prepare && expo export --platform ios --output-dir dist-ios && expo export --platform android --output-dir dist-android",
     "eas-build-post-install": "npm run models:prepare"
   },
