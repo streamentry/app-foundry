@@ -209,7 +209,7 @@ const zhHant: Strings = {
   supportSpoken: '開啟支援頁面',
   version: (v) => `版本 ${v}`,
   yourData: '你的資料',
-  staysOnDevice: '資料保留在此裝置上。除非你分享檔案，否則不會上傳。',
+  staysOnDevice: '紀錄保留在此裝置上。除非在「設定」中關閉，否則匿名使用統計處於開啟狀態。',
   noBackupYet: '尚無備份檔案',
   backupMade: (date) => `備份檔案建立於 ${date}`,
   backupStale: (days, date) => `上次備份檔案已超過 ${days} 天（${date}）`,

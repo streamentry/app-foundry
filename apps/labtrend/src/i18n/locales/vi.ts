@@ -209,7 +209,7 @@ const vi: Strings = {
   supportSpoken: 'Mở trang hỗ trợ',
   version: (v) => `Phiên bản ${v}`,
   yourData: 'Dữ liệu của bạn',
-  staysOnDevice: 'Nằm trên thiết bị này. Không có gì được tải lên trừ khi bạn chia sẻ tệp.',
+  staysOnDevice: 'Dữ liệu nhập nằm trên thiết bị này. Thống kê sử dụng ẩn danh được bật cho đến khi bạn tắt trong Cài đặt.',
   noBackupYet: 'Chưa có tệp sao lưu',
   backupMade: (date) => `Tệp sao lưu tạo ngày ${date}`,
   backupStale: (days, date) => `Tệp sao lưu gần nhất đã hơn ${days} ngày (${date})`,

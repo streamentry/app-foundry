@@ -189,3 +189,13 @@ test('no language calls a result normal or abnormal', () => {
     for (const text of texts(TABLE[id])) assert.doesNotMatch(text, /normal|abnorm|anormal/i, `${id}: ${text}`);
   }
 });
+
+test('staysOnDevice discloses anonymous usage statistics across all languages', () => {
+  assert.match(en.staysOnDevice, /anonymous usage statistics/i);
+  assert.doesNotMatch(en.staysOnDevice, /nothing uploads|nothing leaves|no analytics|no network/i);
+  for (const id of LOCALES) {
+    const line = TABLE[id].staysOnDevice;
+    assert.ok(line.length >= 25, `${id}.staysOnDevice looks too short: ${line}`);
+    assert.doesNotMatch(line, /nothing uploads|nothing leaves/i, `${id}.staysOnDevice overstates: ${line}`);
+  }
+});

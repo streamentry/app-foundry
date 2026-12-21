@@ -209,7 +209,7 @@ const ja: Strings = {
   supportSpoken: 'サポートのページを開きます',
   version: (v) => `バージョン ${v}`,
   yourData: 'データ',
-  staysOnDevice: 'データはこの端末内に保存されます。ファイルを共有しない限り、アップロードされません。',
+  staysOnDevice: '入力データはこの端末に保存されます。匿名の利用統計は、設定でオフにするまで有効です。',
   noBackupYet: 'バックアップファイルはまだありません',
   backupMade: (date) => `バックアップファイル作成日：${date}`,
   backupStale: (days, date) => `最後のバックアップファイルは${days}日以上前です（${date}）`,

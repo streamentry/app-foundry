@@ -216,7 +216,7 @@ Every mobile app and game (utility, tool, puzzle, card, board, arcade, idle or w
 
 - App ID is the lowercased store identifier (for example `app.runlumi.tiniapps.<app-id>`); environment is `production` for release builds, so leave `EXPO_PUBLIC_TELEMETRY_ENV` unset. The service caps new app/environment pairs (100 a day, 1000 total) and events (20,000 per app/environment/day), so stagger large release batches.
 - App Store: Data Not Linked to You, Usage Data (Product Interaction) and Identifiers (Device ID). Play: App interactions, Device or other IDs, collected, not shared, encrypted. Neither console has an API for this; the founder enters the forms. Write the exact labels in the app's release notes and track the open republish work in the "Republish App Privacy" row of `docs/release-queue.md`.
-- **Open item.** LabTrend's `staysOnDevice` ("Stays on this device. Nothing uploads unless you share a file.") sits beside the switch and overstates. It needs new wording in all 34 files under `apps/labtrend/src/i18n/locales/`. Whenever telemetry ships in an app whose copy says "nothing leaves your device" (in-app, store, site or README), reword it from the canonical lines in `docs/TELEMETRY.md` and keep the claims that stay true.
+- Whenever telemetry ships in an app whose copy says "nothing leaves your device" (in-app, store, site or README), reword it from the canonical lines in `docs/TELEMETRY.md` and keep the claims that stay true. LabTrend's `staysOnDevice` across all 34 locales was updated to match `docs/TELEMETRY.md`.
 
 ### Do not
 

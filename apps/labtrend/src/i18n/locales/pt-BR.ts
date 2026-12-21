@@ -208,7 +208,7 @@ const ptBR: Strings = {
   supportSpoken: 'Abrir a página de suporte',
   version: (v) => `Versão ${v}`,
   yourData: 'Seus dados',
-  staysOnDevice: 'Ficam neste aparelho. Nada é enviado a menos que você compartilhe um arquivo.',
+  staysOnDevice: 'Os registros ficam neste aparelho. As estatísticas de uso anônimas ficam ativas até você desativá-las em Ajustes.',
   noBackupYet: 'Nenhum arquivo de backup ainda',
   backupMade: (date) => `Arquivo de backup criado em ${date}`,
   backupStale: (days, date) => `O último arquivo de backup tem mais de ${days} dias (${date})`,

@@ -212,7 +212,7 @@ const tr: Strings = {
   supportSpoken: 'Destek sayfasını aç',
   version: (v) => `Sürüm ${v}`,
   yourData: 'Verileriniz',
-  staysOnDevice: 'Bu cihazda kalır. Bir dosya paylaşmadıkça hiçbir şey yüklenmez.',
+  staysOnDevice: 'Kayıtlar bu cihazda kalır. Anonim kullanım istatistikleri, Ayarlar’dan kapatana kadar açıktır.',
   noBackupYet: 'Henüz yedek dosyası yok',
   backupMade: (date) => `Yedek dosyası oluşturuldu: ${date}`,
   backupStale: (days, date) => `Son yedek dosyası ${days} günden eski (${date})`,

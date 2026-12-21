@@ -209,7 +209,7 @@ const ms: Strings = {
   supportSpoken: 'Buka halaman sokongan',
   version: (v) => `Versi ${v}`,
   yourData: 'Data anda',
-  staysOnDevice: 'Kekal pada peranti ini. Tiada apa-apa dimuat naik melainkan anda berkongsi fail.',
+  staysOnDevice: 'Entri kekal pada peranti ini. Statistik penggunaan tanpa nama dihidupkan sehingga anda mematikannya dalam Tetapan.',
   noBackupYet: 'Belum ada fail sandaran',
   backupMade: (date) => `Fail sandaran dibuat ${date}`,
   backupStale: (days, date) => `Fail sandaran terakhir berusia lebih ${days} hari (${date})`,

@@ -208,7 +208,7 @@ const it: Strings = {
   supportSpoken: 'Apri la pagina di assistenza',
   version: (v) => `Versione ${v}`,
   yourData: 'I tuoi dati',
-  staysOnDevice: 'Restano su questo dispositivo. Non viene caricato nulla se non condividi un file.',
+  staysOnDevice: "Le voci restano su questo dispositivo. Le statistiche d'uso anonime sono attive finché non le disattivi nelle Impostazioni.",
   noBackupYet: 'Ancora nessun file di backup',
   backupMade: (date) => `File di backup creato il ${date}`,
   backupStale: (days, date) => `L’ultimo file di backup ha più di ${days} giorni (${date})`,

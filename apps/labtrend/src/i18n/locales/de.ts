@@ -208,7 +208,7 @@ const de: Strings = {
   supportSpoken: 'Supportseite öffnen',
   version: (v) => `Version ${v}`,
   yourData: 'Ihre Daten',
-  staysOnDevice: 'Bleiben auf diesem Gerät. Nichts wird hochgeladen, außer Sie teilen eine Datei.',
+  staysOnDevice: 'Einträge bleiben auf diesem Gerät. Anonyme Nutzungsstatistiken sind aktiviert, bis Sie sie in den Einstellungen ausschalten.',
   noBackupYet: 'Noch keine Sicherungsdatei',
   backupMade: (date) => `Sicherungsdatei erstellt am ${date}`,
   backupStale: (days, date) => `Die letzte Sicherungsdatei ist über ${days} Tage alt (${date})`,
