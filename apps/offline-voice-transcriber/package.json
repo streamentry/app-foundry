@@ -34,7 +34,8 @@
     "react-native-safe-area-context": "~5.11.1",
     "react-native-screens": "~4.30.1",
     "@foundry/telemetry": "0.1.0",
-    "expo-crypto": "~58.0.9"
+    "expo-crypto": "~58.0.9",
+    "buffer": "^6.0.3"
   },
   "devDependencies": {
     "@types/react": "~19.3.0",
