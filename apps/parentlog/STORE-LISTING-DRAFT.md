@@ -28,7 +28,7 @@ ParentLog is a private, single-phone log for parents who share care of a child. 
 - Move an expense from owed to requested to settled, disputed or waived
 - Edits are kept as revisions. Entries are never silently changed, and withdrawing one keeps it in the log with your reason
 - Share a dated PDF for a date range, or export every entry as CSV
-- Back up and restore. No account, no ads, no tracking. Your entries stay on your phone
+- Back up and restore. No account or ads. Your entries stay on your phone and are not included in anonymous usage statistics. Anonymous usage statistics (app opens, session length and feature counts) are sent to our server by default to count monthly active installs. You can turn them off in Settings.
 
 ParentLog is a personal record that you write yourself. It is a private log on one phone and is not tamper-proof. It does not give legal advice, does not message the other parent, and does not verify anything. Shares and amounts are the numbers you enter.
 

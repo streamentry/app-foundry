@@ -116,7 +116,7 @@ export default function Settings() {
       </View>
 
       <SectionLabel icon="offline">Your records</SectionLabel>
-      <Body muted>Stays on this device. Nothing uploads unless you share a file.</Body>
+      <Body muted>Your records stay on this device. Sharing a file is separate. The switch below controls anonymous usage statistics used to count monthly active installs; records are not included.</Body>
       <Button kind="quiet" icon="exportTable" label={`Export CSV${pro.isPro ? '' : ' (Pro)'}`} accessibilityLabel={`Export evidence ledger as CSV${pro.isPro ? '' : ' (Pro)'}`} disabled={busy}
         onPress={() => { if (!needPro()) void run(async () => `Exported ${plural(await shareEvidenceCSV(), 'entry', 'entries')}.`); }} />
       <Button kind="quiet" icon="backup" label={`Save backup${pro.isPro ? '' : ' (Pro)'}`} accessibilityLabel={`Save a backup${pro.isPro ? '' : ' (Pro)'}`} disabled={busy}

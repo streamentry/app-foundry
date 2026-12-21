@@ -131,7 +131,7 @@
     ],
     "category": "Travel",
     "descriptor": "Day Counter",
-    "ascAppId": null,
+    "ascAppId": "6849541935",
     "bundleId": "app.runlumi.tiniapps.borderbook",
     "live": false,
     "color": "#F4EFE6"
@@ -273,7 +273,7 @@
     "title": "ColdHold: Food Temperature Log",
     "tagline": "Fridge, freezer & hot holding",
     "descriptionShort": "Record fridge, freezer and hot-holding temperatures in two taps. Out-of-range readings need a corrective action and a recheck. Offline, no account.",
-    "description": "ColdHold is a clipboard for the walk-in door: a fast, honest temperature log for fridges, freezers, prep rails and hot holding.\n\n• Today's board shows which units are due for a check, with a thermometer scale on every row and the last reading marked on it\n• Record a temperature on a large keypad in a couple of taps; your initials are remembered on the device\n• You set each unit's limits. A reading outside them cannot be saved until you choose what you did about it from your own editable list, with a note\n• Offer yourself a recheck reminder in 30 minutes, and link the later reading as the recheck\n• Daily opening and closing checklists you define, ticked with initials and time, starting fresh every day\n• A day-by-day log of every reading, action and recheck; export CSV or share a text summary for any date range\n• Fahrenheit or Celsius, back up and restore, delete everything in Settings\n• No account, no sensors, no ads and no tracking. Your records stay on your device.\n\nColdHold is a personal log of the temperatures and actions you enter. The limits are yours, and the starting values it suggests are common references only: confirm them with your local food code. It does not read sensors, does not decide what is safe, and is not an inspection or food-safety record.",
+    "description": "ColdHold is a clipboard for the walk-in door: a fast, honest temperature log for fridges, freezers, prep rails and hot holding.\n\n• Today's board shows which units are due for a check, with a thermometer scale on every row and the last reading marked on it\n• Record a temperature on a large keypad in a couple of taps; your initials are remembered on the device\n• You set each unit's limits. A reading outside them cannot be saved until you choose what you did about it from your own editable list, with a note\n• Offer yourself a recheck reminder in 30 minutes, and link the later reading as the recheck\n• Daily opening and closing checklists you define, ticked with initials and time, starting fresh every day\n• A day-by-day log of every reading, action and recheck; export CSV or share a text summary for any date range\n• Fahrenheit or Celsius, back up and restore, delete everything in Settings\n• No account, sensors or ads. Your records stay on your device and are not included in usage statistics. Anonymous usage statistics (app opens, session length and feature counts) are sent to our server by default to count monthly active installs; turn them off in Settings.\n\nColdHold is a personal log of the temperatures and actions you enter. The limits are yours, and the starting values it suggests are common references only: confirm them with your local food code. It does not read sensors, does not decide what is safe, and is not an inspection or food-safety record.",
     "keywords": [
       "kitchen",
       "restaurant",
@@ -386,7 +386,7 @@
     "title": "Offline Flashcards: Flipdeck",
     "tagline": "Study with spaced repetition",
     "descriptionShort": "Make decks, paste a list, and study the cards that are due. Spaced repetition decides when you see each card again. No ads, no account, no internet needed.",
-    "description": "Flipdeck is flashcards that remember for you.\n\nMake a deck, add cards, and study. After each card you say how it went (Again, Good or Easy) and Flipdeck decides when you should see it again: soon if it was hard, much later if it was easy. That is spaced repetition, and it works without a connection.\n\n• Decks of cards, as many as you like\n• Add cards one by one, or paste a list: \"hola - hello\", with a preview (cards already in the deck are skipped)\n• A Today screen that counts the cards due, with your streak\n• Study mode with Again, Good and Easy, and the next interval shown\n• Undo a grade you tapped by mistake\n• A daily limit on new cards, so a big deck never floods you\n• Search a deck, edit or delete any card, rename or share a deck as plain text\n• In 34 languages, with light and dark appearance, large text and VoiceOver labels\n• No ads, no account, no tracking and no internet needed\n\nYour cards stay on your phone. Flipdeck has no ready-made content: you write the cards. Flipdeck is free.",
+    "description": "Flipdeck is flashcards that remember for you.\n\nMake a deck, add cards, and study. After each card you say how it went (Again, Good or Easy) and Flipdeck decides when you should see it again: soon if it was hard, much later if it was easy. That is spaced repetition, and it works without a connection.\n\n• Decks of cards, as many as you like\n• Add cards one by one, or paste a list: \"hola - hello\", with a preview (cards already in the deck are skipped)\n• A Today screen that counts the cards due, with your streak\n• Study mode with Again, Good and Easy, and the next interval shown\n• Undo a grade you tapped by mistake\n• A daily limit on new cards, so a big deck never floods you\n• Search a deck, edit or delete any card, rename or share a deck as plain text\n• In 34 languages, with light and dark appearance, large text and VoiceOver labels\n• No ads or account. Core use works offline. Anonymous usage statistics (app opens, session length and feature counts) are sent to our server by default to count monthly active installs; turn them off in Settings. They never include what you enter.\n\nYour cards stay on your phone. Flipdeck has no ready-made content: you write the cards. Flipdeck is free.",
     "keywords": [
       "flash",
       "card",
@@ -417,7 +417,7 @@
     "title": "Sudoku Offline: Gridwell",
     "tagline": "Daily puzzle, no ads, no Wi-Fi",
     "descriptionShort": "A calm sudoku that works anywhere: a new daily puzzle, four levels, pencil notes and undo. No ads, no account, no internet needed.",
-    "description": "Gridwell is sudoku the way it should be: a clean grid, a pencil and nothing else.\n\nEvery puzzle is made on your phone and checked to have exactly one solution, so you can solve by logic, never by guessing. A new daily puzzle waits each morning, even in airplane mode.\n\n• Daily puzzle, plus endless Easy, Medium, Hard and Expert puzzles\n• Pencil notes that clear themselves when you place a number\n• Undo, erase, and a count of how many of each number are left\n• Show mistakes as you go, or turn it off for a pure solve\n• Pause that hides the grid, a timer that stops when you leave, and best times per level\n• Your game is saved the moment you make a move\n• In 34 languages, with light and dark appearance, large tap targets and VoiceOver labels\n• No ads, no account, no tracking and no internet needed\n\nPick up where you left off on the train, on a plane or in a cabin with no signal. Gridwell is free.",
+    "description": "Gridwell is sudoku the way it should be: a clean grid, a pencil and nothing else.\n\nEvery puzzle is made on your phone and checked to have exactly one solution, so you can solve by logic, never by guessing. A new daily puzzle waits each morning, even in airplane mode.\n\n• Daily puzzle, plus endless Easy, Medium, Hard and Expert puzzles\n• Pencil notes that clear themselves when you place a number\n• Undo, erase, and a count of how many of each number are left\n• Show mistakes as you go, or turn it off for a pure solve\n• Pause that hides the grid, a timer that stops when you leave, and best times per level\n• Your game is saved the moment you make a move\n• In 34 languages, with light and dark appearance, large tap targets and VoiceOver labels\n• No ads or account. Core use works offline. Anonymous usage statistics (app opens, session length and feature counts) are sent to our server by default to count monthly active installs; turn them off in Settings. They never include what you enter.\n\nPick up where you left off on the train, on a plane or in a cabin with no signal. Gridwell is free.",
     "keywords": [
       "notes",
       "expert",
@@ -554,7 +554,7 @@
     "title": "Leafcue: Plant Watering",
     "tagline": "Watering reminder, offline",
     "descriptionShort": "See which plants are thirsty today, water with one tap and get a reminder on each plant's day. No ads, no account, no internet needed.",
-    "description": "Leafcue is the plant watering reminder that stays out of your way.\n\nAdd each plant with how often it likes water. Leafcue shows who is thirsty today, sorted by due date, so you can water in one lap of the room.\n\n• A Today screen that counts the plants that need water now\n• One tap to water a plant, or Water all for everything that is due\n• Undo, in case you tapped the wrong plant\n• Soil still wet? Snooze a plant for a day without logging a watering\n• Reminders on each plant's day, at the hour you choose (optional)\n• Water every 1 to 90 days, with quick choices for 3, 7, 14 and 30\n• Rooms for each plant, so you can find it fast\n• See your recent waterings and how often you actually water, then adopt that rhythm in one tap\n• Edit a plant's schedule, or log a day you forgot to record\n• Save a backup file and restore it on a new phone\n• Light and dark appearance, large tap targets and VoiceOver labels\n• No ads, no account, no tracking and no internet needed\n\nYour plants stay on your phone. Schedules are your own reminders, not care advice. Leafcue is free.",
+    "description": "Leafcue is the plant watering reminder that stays out of your way.\n\nAdd each plant with how often it likes water. Leafcue shows who is thirsty today, sorted by due date, so you can water in one lap of the room.\n\n• A Today screen that counts the plants that need water now\n• One tap to water a plant, or Water all for everything that is due\n• Undo, in case you tapped the wrong plant\n• Soil still wet? Snooze a plant for a day without logging a watering\n• Reminders on each plant's day, at the hour you choose (optional)\n• Water every 1 to 90 days, with quick choices for 3, 7, 14 and 30\n• Rooms for each plant, so you can find it fast\n• See your recent waterings and how often you actually water, then adopt that rhythm in one tap\n• Edit a plant's schedule, or log a day you forgot to record\n• Save a backup file and restore it on a new phone\n• Light and dark appearance, large tap targets and VoiceOver labels\n• No ads or account. Core use works offline. Anonymous usage statistics (app opens, session length and feature counts) are sent to our server by default to count monthly active installs; turn them off in Settings. They never include what you enter.\n\nYour plants stay on your phone. Schedules are your own reminders, not care advice. Leafcue is free.",
     "keywords": [
       "orchid",
       "houseplant",
@@ -634,7 +634,7 @@
     "title": "ParentLog: Shared Care Log",
     "tagline": "Handovers, incidents, expenses",
     "descriptionShort": "A calm private log for shared care. Note handovers with times, jot incidents as facts, split costs to the cent, and share a dated PDF when you choose.",
-    "description": "ParentLog is a private, single-phone log for parents who share care of a child. It keeps a calm record of handovers, incidents and shared costs.\n\n• Log a handover in seconds: scheduled time, actual time, place and outcome. Late minutes are counted for you\n• A week strip shows each day's handovers as a symbol, so a late or missed one stands out\n• Jot an incident as short facts: when, what happened, who was there and what follows\n• Log an expense, enter the other parent's share you agreed, and see a running balance to the cent\n• Move an expense from owed to requested to settled, disputed or waived\n• Edits are kept as revisions. Entries are never silently changed, and withdrawing one keeps it in the log with your reason\n• Share a dated PDF for a date range, or export every entry as CSV\n• Back up and restore. No account, no ads, no tracking. Your entries stay on your phone\n\nParentLog is a personal record that you write yourself. It is a private log on one phone and is not tamper-proof. It does not give legal advice, does not message the other parent, and does not verify anything. Shares and amounts are the numbers you enter.",
+    "description": "ParentLog is a private, single-phone log for parents who share care of a child. It keeps a calm record of handovers, incidents and shared costs.\n\n• Log a handover in seconds: scheduled time, actual time, place and outcome. Late minutes are counted for you\n• A week strip shows each day's handovers as a symbol, so a late or missed one stands out\n• Jot an incident as short facts: when, what happened, who was there and what follows\n• Log an expense, enter the other parent's share you agreed, and see a running balance to the cent\n• Move an expense from owed to requested to settled, disputed or waived\n• Edits are kept as revisions. Entries are never silently changed, and withdrawing one keeps it in the log with your reason\n• Share a dated PDF for a date range, or export every entry as CSV\n• Back up and restore. No account or ads. Your entries stay on your phone and are not included in anonymous usage statistics. Anonymous usage statistics (app opens, session length and feature counts) are sent to our server by default to count monthly active installs. You can turn them off in Settings.\n\nParentLog is a personal record that you write yourself. It is a private log on one phone and is not tamper-proof. It does not give legal advice, does not message the other parent, and does not verify anything. Shares and amounts are the numbers you enter.",
     "keywords": [
       "co-parenting",
       "handover",
@@ -646,7 +646,7 @@
     ],
     "category": "Lifestyle",
     "descriptor": "Shared Care Log",
-    "ascAppId": null,
+    "ascAppId": "6849541477",
     "bundleId": "app.runlumi.tiniapps.parentlog",
     "live": false,
     "color": "#F4F1EC"
@@ -753,7 +753,7 @@
     ],
     "category": "Business",
     "descriptor": "Income & Expenses",
-    "ascAppId": null,
+    "ascAppId": "6849541967",
     "bundleId": "app.runlumi.tiniapps.sololedger",
     "live": false,
     "color": "#F1F4EE"
@@ -764,7 +764,7 @@
     "title": "Expense Tracker: Spendbook",
     "tagline": "Budget log that works offline",
     "descriptionShort": "Log what you spend in a few taps, see where the month is going, and stay inside a budget. Works fully offline. No ads, no account, no bank login.",
-    "description": "Spendbook is a simple, private expense tracker.\n\nTap Add expense, type the amount, pick a category and save. The home screen shows how much you have spent this month, how it splits across categories, and every expense by day. Set a monthly budget and see at a glance how much is left.\n\n• Add an expense in a few taps: amount, category, date, optional note\n• Repeat a recent expense with one tap\n• This month's total, a category breakdown and a daily average\n• This month against last month, through the same day\n• An optional monthly budget with a clear status: left, close or over\n• Go back through earlier months\n• Nine currencies, with amounts kept as exact whole cents\n• Export everything as CSV, to share or open in a spreadsheet\n• Edit or delete any expense, and undo a delete for 10 seconds\n• Light and dark appearance, large tap targets and VoiceOver labels\n• No ads, no account, no bank login, no tracking and no internet needed\n\nYour expenses stay on your phone. Spendbook is a record-keeping tool, not financial advice. The app is in English. It is free.",
+    "description": "Spendbook is a simple, private expense tracker.\n\nTap Add expense, type the amount, pick a category and save. The home screen shows how much you have spent this month, how it splits across categories, and every expense by day. Set a monthly budget and see at a glance how much is left.\n\n• Add an expense in a few taps: amount, category, date, optional note\n• Repeat a recent expense with one tap\n• This month's total, a category breakdown and a daily average\n• This month against last month, through the same day\n• An optional monthly budget with a clear status: left, close or over\n• Go back through earlier months\n• Nine currencies, with amounts kept as exact whole cents\n• Export everything as CSV, to share or open in a spreadsheet\n• Edit or delete any expense, and undo a delete for 10 seconds\n• Light and dark appearance, large tap targets and VoiceOver labels\n• No ads, account or bank login. Core use works offline. Anonymous usage statistics (app opens, session length and feature counts) are sent to our server by default to count monthly active installs; turn them off in Settings. They never include what you enter.\n\nYour expenses stay on your phone. Spendbook is a record-keeping tool, not financial advice. The app is in English. It is free.",
     "keywords": [
       "expense",
       "tracker",
@@ -792,7 +792,7 @@
     "title": "Meditation Timer: Stillbell",
     "tagline": "Simple bell timer, offline",
     "descriptionShort": "Pick the minutes, press Begin, and sit. A singing-bowl bell opens and closes the session, with optional interval bells. No ads, no account, no internet needed.",
-    "description": "Stillbell is a quiet timer for sitting.\n\nPick how long, press Begin, and put the phone down. A singing-bowl bell opens the session, optional interval bells mark the time, and a last bell tells you it is over. The screen stays on while you sit, and the clock is always accurate even if you pause.\n\n• Presets from 5 to 45 minutes, or any length from 1 minute to 3 hours\n• Start, end and interval bells (every 5, 10 or 15 minutes)\n• A short settle-in countdown before the session begins\n• Pause and resume, or end early and keep the time you sat\n• Minutes today, this week and your streak, kept privately on your phone\n• A History view of the last seven days and your recent sits\n• Optional chime if the screen locks\n• Light and dark appearance, large controls and VoiceOver labels\n• No ads, no account, no tracking and no internet needed\n\nStillbell is a timer, not a medical product. It is free.",
+    "description": "Stillbell is a quiet timer for sitting.\n\nPick how long, press Begin, and put the phone down. A singing-bowl bell opens the session, optional interval bells mark the time, and a last bell tells you it is over. The screen stays on while you sit, and the clock is always accurate even if you pause.\n\n• Presets from 5 to 45 minutes, or any length from 1 minute to 3 hours\n• Start, end and interval bells (every 5, 10 or 15 minutes)\n• A short settle-in countdown before the session begins\n• Pause and resume, or end early and keep the time you sat\n• Minutes today, this week and your streak, kept privately on your phone\n• A History view of the last seven days and your recent sits\n• Optional chime if the screen locks\n• Light and dark appearance, large controls and VoiceOver labels\n• No ads or account. Core use works offline. Anonymous usage statistics (app opens, session length and feature counts) are sent to our server by default to count monthly active installs; turn them off in Settings. They never include what you enter.\n\nStillbell is a timer, not a medical product. It is free.",
     "keywords": [
       "mindfulness",
       "bell",
@@ -822,7 +822,7 @@
     "title": "Unit Converter: Swapscale",
     "tagline": "Every unit at once, no ads",
     "descriptionShort": "Type once, read every unit: length, weight, cooking volumes, temperature, fuel economy and more. Offline, no ads, no account.",
-    "description": "Swapscale is a unit converter that shows the answer the moment you type, and every other unit right under it.\n\nType 1.5 cups and read 354.882 mL, 0.354882 L, 12 fl oz and 24 tbsp without picking anything else. Tap the orange disc to swap direction. Each category remembers the pair you used last.\n\n• 11 categories: length, weight, volume, temperature, area, speed, time, data, pressure, energy and fuel economy\n• US and UK cooking measures: cups, tablespoons, teaspoons, fluid ounces, pints and gallons\n• Fuel economy that converts correctly between L/100 km, km/L and US or UK mpg\n• Exact definitions: an inch is 25.4 mm, a pound is 0.45359237 kg, a US gallon is 3.785411784 L\n• A built-in keypad, so the keyboard never covers the answer\n• Your choice of 4, 6 or 10 significant digits\n• In 34 languages with your own decimal mark, light and dark appearance, large text and VoiceOver labels\n• No ads, no account, no tracking and no internet needed\n\nCurrency is not included, because exchange rates need the internet. Swapscale is free.",
+    "description": "Swapscale is a unit converter that shows the answer the moment you type, and every other unit right under it.\n\nType 1.5 cups and read 354.882 mL, 0.354882 L, 12 fl oz and 24 tbsp without picking anything else. Tap the orange disc to swap direction. Each category remembers the pair you used last.\n\n• 11 categories: length, weight, volume, temperature, area, speed, time, data, pressure, energy and fuel economy\n• US and UK cooking measures: cups, tablespoons, teaspoons, fluid ounces, pints and gallons\n• Fuel economy that converts correctly between L/100 km, km/L and US or UK mpg\n• Exact definitions: an inch is 25.4 mm, a pound is 0.45359237 kg, a US gallon is 3.785411784 L\n• A built-in keypad, so the keyboard never covers the answer\n• Your choice of 4, 6 or 10 significant digits\n• In 34 languages with your own decimal mark, light and dark appearance, large text and VoiceOver labels\n• No ads or account. Core use works offline. Anonymous usage statistics (app opens, session length and feature counts) are sent to our server by default to count monthly active installs; turn them off in Settings. They never include what you enter.\n\nCurrency is not included, because exchange rates need the internet. Swapscale is free.",
     "keywords": [
       "metric",
       "imperial",
@@ -842,7 +842,7 @@
     ],
     "category": "Utilities",
     "descriptor": "Unit Converter",
-    "ascAppId": null,
+    "ascAppId": "6849541234",
     "bundleId": "app.runlumi.tiniapps.swapscale",
     "live": false,
     "color": "#EDF0F3"
@@ -867,7 +867,7 @@
     ],
     "category": "Business",
     "descriptor": "Cleaning Log",
-    "ascAppId": null,
+    "ascAppId": "6849541577",
     "bundleId": "app.runlumi.tiniapps.sweepproof",
     "live": false,
     "color": "#EEF3F2"

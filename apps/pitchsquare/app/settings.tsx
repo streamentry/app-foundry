@@ -73,7 +73,7 @@ export default function Settings() {
       <SettingsDefaults />
 
       <SectionLabel>Your data</SectionLabel>
-      <Body muted>Your jobs and prices stay on this device. Nothing is uploaded unless you choose where to send a file. Anonymous usage statistics are on until you turn them off in the About section.</Body>
+      <Body muted>Your jobs and prices stay on this device and are not included in anonymous usage statistics used to count monthly active installs. Statistics are on until you turn them off in the About section.</Body>
       <Button kind="quiet" label="Export jobs (CSV)" disabled={busy}
         onPress={() => void run(async () => `Exported ${plural(await shareCSV(), 'job', 'jobs')}.`)} />
       <Button kind="quiet" label="Save a backup" disabled={busy} onPress={() => void run(async () => { await shareBackup(); return null; })} />

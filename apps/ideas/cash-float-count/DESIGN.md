@@ -6,7 +6,7 @@
 
 - Job: count a cash drawer piece by piece, then compare with the POS expectation entered only after the count. The anchor is the large green "cash counted so far" figure.
 - Receipt-style saved record with dashed dividers and monospaced money; deep green on paper, with a matching night palette (contrast checked in `tests/domain.test.mjs`).
-- Honesty: a counting aid, not a certified point-of-sale or audit system; currencies are never mixed; nothing is uploaded automatically.
+- Honesty: a counting aid, not a certified point-of-sale or audit system; currencies are never mixed; cash count records are never uploaded automatically. Configured releases send anonymous usage statistics to count monthly active installs; turn them off in Settings.
 
 ## Icons
 

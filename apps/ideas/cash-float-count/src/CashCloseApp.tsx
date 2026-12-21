@@ -436,7 +436,7 @@ export default function CashCloseApp(){
         <Action c={c} kind="outline" label="Back" icon="chevronLeft" accessibilityLabel="Back to quantities"
           onPress={()=>go('count')}/>
         <Text style={{color:c.sub,fontSize:13,lineHeight:22}}>
-          Saved with piece breakdown, date, expectation and notes. Nothing is uploaded automatically.
+          Saved on this device with piece breakdown, date, expectation and notes. Records are not included in anonymous usage statistics.
         </Text>
       </>:null}
 
@@ -549,8 +549,8 @@ export default function CashCloseApp(){
 
       <View style={{paddingTop:16,borderTopColor:c.line,borderTopWidth:1,gap:8}}>
         <Text style={{color:c.sub,fontSize:12,lineHeight:20}}>
-          WORKS OFFLINE. No account, tracking, automatic backups, payroll logic, payment processing or sync.
-          {telemetry.available?' Entries stay on this device. Anonymous usage statistics are on until you turn them off.':''}
+          WORKS OFFLINE. No account, third-party ad tracking, automatic backups, payroll logic, payment processing or sync.
+          {telemetry.available?' Entries stay on this device. Anonymous usage statistics help count monthly active installs and can be turned off.':''}
           This is a counting aid, not a certified point-of-sale or audit system.
         </Text>
         <Text style={{color:c.sub,fontSize:12,lineHeight:20}}>
