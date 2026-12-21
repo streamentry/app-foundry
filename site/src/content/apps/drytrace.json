@@ -41,7 +41,7 @@
     },
     {
       "q": "Where is my job data stored?",
-      "a": "On your device, in a local database. There is no cloud sync and no tracking. PDF, CSV and backup files are created only when you tap a button. Anonymous usage statistics are on until you turn them off in Settings."
+      "a": "On your device, in a local database. There is no cloud sync and no third-party tracking. PDF, CSV and backup files are created only when you tap a button. Anonymous usage statistics are on until you turn them off in Settings."
     },
     {
       "q": "Where does the dry goal come from?",

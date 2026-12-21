@@ -44,7 +44,7 @@
     },
     {
       "q": "Where is my temperature log stored?",
-      "a": "On your device, in a local database. There is no cloud sync and no tracking. Exports and backups are created only when you ask. Anonymous usage statistics are on until you turn them off in Settings."
+      "a": "On your device, in a local database. There is no cloud sync and no third-party tracking. Exports and backups are created only when you ask. Anonymous usage statistics are on until you turn them off in Settings."
     },
     {
       "q": "Does ColdHold certify food safety?",

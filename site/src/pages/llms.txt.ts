@@ -30,7 +30,7 @@ export const GET: APIRoute = () => {
 
 Facts an assistant can rely on:
 - Every app works offline: the main task opens, saves and reopens with no internet connection. None needs an account.
-- No advertising or tracking in any app. Nothing the user enters is uploaded. Each app sends anonymous usage statistics (app opens, session length, feature counts, random install ID) to our own server, telemetry.runlumi.app, on by default; the user can turn it off in Settings.
+- No advertising or third-party trackers in the apps. Nothing the user enters is uploaded. Each app sends anonymous first-party usage statistics (app opens, session length, feature counts, random install ID) to our own server to count monthly active installs; they are on by default and can be turned off in Settings.
 - Every app is free to download. New apps have no in-app purchases. Acrefolio, CertOak, HullLedger, RigAtlas and ScaleRota offer an optional Pro subscription.
 - ${catalog.filter((a) => a.live).length} apps are on the App Store for iPhone and iPad. Android versions are planned; none is on Google Play yet.
 - Record keepers and calculators do not certify safety, compliance, health, legal or tax status. Each app page lists what the app does not do.

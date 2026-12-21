@@ -15,7 +15,7 @@ const crumbs = [
   { name: siteName, url: absolute('/') },
   { name: 'About', url },
 ];
-const boilerplate = `${siteName} is a family of small, single-purpose mobile apps from ${parentName}. Each app does one job, works without an internet connection, needs no account and carries no ads or tracking; what people enter stays on their own device. ${live.length} apps are on the App Store for iPhone and iPad, with more in preparation and Android versions planned.`;
+const boilerplate = `${siteName} is a family of small, single-purpose mobile apps from ${parentName}. Each app does one job, works without an internet connection, needs no account and carries no ads or third-party tracking; what people enter stays on their own device. ${live.length} apps are on the App Store for iPhone and iPad, with more in preparation and Android versions planned.`;
 ---
 
 <SiteLayout
@@ -51,7 +51,7 @@ const boilerplate = `${siteName} is a family of small, single-purpose mobile app
       <ul>
         <li><strong>One job, done well.</strong> Each app opens straight to its main task, with no onboarding carousel or sign-in wall.</li>
         <li><strong>Works offline.</strong> The main task works, saves and reopens with Wi-Fi and cellular data turned off.</li>
-        <li><strong>No account, ads or tracking.</strong> There is no advertising, third-party analytics or third-party tracking in any app. Each app sends anonymous usage statistics to our own server, and you can turn them off in Settings.</li>
+        <li><strong>No account or ads in the apps.</strong> The apps do not use third-party analytics SDKs or ad tracking. Each app sends anonymous usage statistics to our own server, and you can turn them off in Settings. The /apps/ website separately uses Google Analytics to count page visits.</li>
         <li><strong>Your records stay yours.</strong> What you enter is stored on your device. Exports and backups happen only when you ask.</li>
         <li><strong>Honest limits.</strong> Record keepers and calculators never claim to certify safety, compliance, health or legal status. Each app page says what the app does not do.</li>
       </ul>
@@ -98,7 +98,7 @@ const boilerplate = `${siteName} is a family of small, single-purpose mobile app
         <div><dt>Apps</dt><dd>{catalog.length} in the family, {live.length} on the App Store</dd></div>
         <div><dt>Platforms</dt><dd>iPhone and iPad now; Android planned</dd></div>
         <div><dt>Price</dt><dd>Free to download</dd></div>
-        <div><dt>Data</dt><dd>Entries stored on the device. No ads or tracking. Anonymous usage statistics, off in Settings</dd></div>
+        <div><dt>Data</dt><dd>Entries stored on the device. No ads or third-party tracking. Anonymous usage statistics, on by default and off in Settings</dd></div>
       </dl>
       <h3>Assets</h3>
       <p>

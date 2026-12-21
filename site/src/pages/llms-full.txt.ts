@@ -36,7 +36,7 @@ const section = (a: CatalogApp): string => {
       : []),
     ...(c.facts.export ? [`Export: ${c.facts.export}`] : []),
     ...(c.facts.reminders ? [`Reminders: ${c.facts.reminders}`] : []),
-    'Works offline: yes. Account: none. Ads and tracking: none. Anonymous usage statistics: on by default, off in Settings.',
+    'Works offline: yes. Account: none. Ads and third-party tracking: none. Anonymous first-party usage statistics: on by default, off in Settings.',
     `Privacy: ${absolute(`/${a.id}/privacy/`)}`,
     `Support: ${absolute(`/${a.id}/support/`)}`,
   ];

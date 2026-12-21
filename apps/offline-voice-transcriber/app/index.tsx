@@ -1,4 +1,5 @@
 import React,{useEffect,useRef,useState} from 'react';
+import {useRouter} from 'expo-router';
 import {Alert,AppState,Pressable,ScrollView,Text,TextInput,View,useColorScheme} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {useAudioStream,requestRecordingPermissionsAsync,useAudioPlayer,setAudioModeAsync} from 'expo-audio';
@@ -13,15 +14,16 @@ import {transcribe} from '../src/transcribe';
 const langs=[['auto','Auto'],['en','English'],['vi','Tiếng Việt'],['es','Español'],['fr','Français'],['de','Deutsch'],['ja','日本語'],['zh','中文'],['ko','한국어'],['pt','Português'],['hi','हिन्दी'],['id','Indonesia'],['th','ไทย'],['ar','العربية']] as const;
 const memory=Device.totalMemory??null;
 export default function Voice(){
+ const router=useRouter();
  const dark=useColorScheme()==='dark', bg=dark?'#111918':'#F8F6F0', ink=dark?'#EAF3EE':'#18352D', muted=dark?'#A6C3B8':'#456359', panel=dark?'#21342F':'#FFFFFF', accent=dark?'#79D5B5':'#176B55';
- const [selected,setSelected]=useState('auto'),[source,setSource]=useState<{uri:string;name:string}|null>(null),[lang,setLang]=useState('auto'),[text,setText]=useState(''),[original,setOriginal]=useState(''),[segments,setSegments]=useState<Segment[]>([]),[status,setStatus]=useState('Ready • no account or upload'),[busy,setBusy]=useState(false),[pct,setPct]=useState(0),[show,setShow]=useState(false),[reviewed,setReviewed]=useState(false),[complete,setComplete]=useState(false),[recording,setRecording]=useState(false),[revision,bump]=useState(0);
+ const [selected,setSelected]=useState('auto'),[source,setSource]=useState<{uri:string;name:string}|null>(null),[lang,setLang]=useState('auto'),[text,setText]=useState(''),[original,setOriginal]=useState(''),[segments,setSegments]=useState<Segment[]>([]),[status,setStatus]=useState('Ready • no account or audio upload'),[busy,setBusy]=useState(false),[pct,setPct]=useState(0),[show,setShow]=useState(false),[reviewed,setReviewed]=useState(false),[complete,setComplete]=useState(false),[recording,setRecording]=useState(false),[,bump]=useState(0);
  const running=useRef<AbortController|null>(null), locked=useRef(false), rec=useRef(false), audio=useRef<string|null>(null), timer=useRef<ReturnType<typeof setTimeout>|null>(null);
  const {stream}=useAudioStream({sampleRate:16000,channels:1,encoding:'int16'});
  const player=useAudioPlayer(source?.uri??null);
  const current=models.find(m=>m.id===(selected==='auto'?recommended(memory):selected)&&compatible(m.minGiB,memory)&&available(m))??models.find(m=>m.id===recommended(memory))!;
  useEffect(()=>{void Storage.getItem('voice-model').then(v=>{if(v&&models.some(m=>m.id===v))setSelected(v);}).catch(()=>{});},[]);
  const choose=(id:string)=>{setSelected(id);void Storage.setItem('voice-model',id).catch(()=>setStatus('Preference could not be saved.'));};
- const cleanSource=()=>{player.pause();if(audio.current){try{const f=new File(audio.current);if(f.exists)f.delete();}catch{} audio.current=null;}};
+ const cleanSource=()=>{player.pause();if(audio.current){try{const f=new File(audio.current);if(f.exists)f.delete();}catch{/* Temporary-file cleanup is best-effort. */} audio.current=null;}};
  const clear=()=>{cleanSource();setSource(null);setText('');setOriginal('');setSegments([]);setComplete(false);setReviewed(false);};
  const replace=(uri:string,name:string)=>{clear();audio.current=uri;setSource({uri,name});setStatus('Ready to transcribe');};
  const stopRecord=async()=>{
@@ -60,7 +62,7 @@ export default function Voice(){
  const label=(s:string)=><Text style={{fontSize:15,color:muted}}>{s}</Text>;
  const blocked=busy||recording;
  return <SafeAreaView style={{flex:1,backgroundColor:bg}}><ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{padding:20,gap:14,maxWidth:760,width:'100%',alignSelf:'center'}}>
- <Text style={{color:accent,fontWeight:'700',letterSpacing:1}}>ON DEVICE • NO CLOUD</Text>
+ <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:12}}><Text style={{color:accent,fontWeight:'700',letterSpacing:1}}>ON DEVICE • AUDIO STAYS HERE</Text>{button('Settings',()=>router.push('/settings'),blocked)}</View>
  <Text accessibilityRole="header" style={{fontSize:32,fontWeight:'700',color:ink}}>Offline Voice Transcriber</Text>
  {label('Record or choose a WAV you have permission to transcribe. Your recording stays on this device.')}
  <View style={{flexDirection:'row',flexWrap:'wrap',gap:10}}>{button(recording?'Stop recording':'Record voice',()=>recording?void stopRecord():void record(),busy,true)}{button('Import WAV',()=>void pick(),blocked)}{button('Clear',()=>{clear();setStatus('Ready');},blocked)}</View>

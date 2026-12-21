@@ -43,7 +43,7 @@
     },
     {
       "q": "Where are my inspections stored?",
-      "a": "On your device, in a local database. There is no cloud sync and no tracking. PDFs, CSV files and backups are created only when you ask. Anonymous usage statistics are on until you turn them off in Settings."
+      "a": "On your device, in a local database. There is no cloud sync and no third-party tracking. PDFs, CSV files and backups are created only when you ask. Anonymous usage statistics are on until you turn them off in Settings."
     },
     {
       "q": "Does LiftSheet grade the car for me?",
