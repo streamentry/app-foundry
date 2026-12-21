@@ -112,7 +112,7 @@ export default function Settings() {
       <Body muted>Reminders cover date intervals only. Mileage and hours show on the atlas page.</Body>
 
       <SectionLabel>Your records</SectionLabel>
-      <Body muted>Your records stay on this device. Nothing is uploaded unless you send a file. Anonymous usage statistics are on until you turn them off in the About section.</Body>
+      <Body muted>Your records stay on this device and are not included in anonymous usage statistics used to count monthly active installs. Statistics are on until you turn them off in the About section.</Body>
       <Button kind="quiet" icon="exportTable" label={`Export CSV${pro.isPro ? '' : ' (Pro)'}`} disabled={busy}
         onPress={() => { if (!needPro()) void run(async () => `Exported ${await shareServiceCSV()} services.`); }} />
       <Button kind="quiet" icon="backup" label={`Backup${pro.isPro ? '' : ' (Pro)'}`} accessibilityLabel="Save a backup" disabled={busy}

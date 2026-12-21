@@ -31,10 +31,10 @@ User content of any kind: records, documents, notes, names, amounts, currencies,
 
 ## Canonical wording
 
-Use this wording, translated, wherever an app describes its data. Keep claims that stay true: no ads, no account, entries stay on the device, works offline, no tracking.
+Use this wording, translated, wherever an app describes its data. Keep claims that stay true: no ads, no account, entries stay on the device, works offline, no third-party ad tracking.
 
-- **Short claim:** Sends anonymous usage statistics (app opens, session length, feature counts) to our own server. Not linked to you, not used for tracking. Turn it off in Settings.
-- **One line (footers, "Your data"):** Entries stay on this device. Anonymous usage statistics are on until you turn them off in Settings.
+- **Short claim:** Sends anonymous usage statistics (app opens, session length, feature counts) to our own server to count monthly active installs. Not linked to you, not used for tracking. Turn it off in Settings.
+- **One line (footers, "Your data"):** Entries stay on this device. Anonymous usage statistics are on to count monthly active installs until you turn them off in Settings.
 - **Settings switch:** "Share anonymous usage statistics" / "App opens, session length and feature counts. Never the content you enter." Translations for all 34 app languages ship in `packages/telemetry/src/strings.ts`.
 - **App Review notes:** added by `scripts/apple-store-metadata.cjs` (`USAGE_STATISTICS`), which also refuses listings that still say "no network requests", "no analytics", "nothing leaves your device" or "Data Not Collected".
 
