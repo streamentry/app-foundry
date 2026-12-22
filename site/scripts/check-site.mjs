@@ -1,13 +1,16 @@
 // Post-build SEO and integrity checks for the built site in site/dist/client. Run after `npm run site:build`:
 //   node site/scripts/check-site.mjs
 // Fails (exit 1) on: missing or duplicate H1, title or description out of range, missing canonical, broken JSON-LD,
-// broken internal links or images, images without alt/size, and sitemap entries that do not match indexable pages.
+// broken internal links or images, images without alt/size, pages that do not link the sister game sites, and
+// sitemap entries that do not match indexable pages.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ORIGIN = 'https://runlumi.app';
 const BASE = '/apps';
+/** Game catalogs on this origin that every page links, so people and crawlers can reach them from here. */
+const GAME_SITES = [`${ORIGIN}/webgames`, `${ORIGIN}/games/`];
 const root = fileURLToPath(new URL('../dist/client/', import.meta.url));
 const catalog = JSON.parse(
   readFileSync(fileURLToPath(new URL('../src/data/catalog.json', import.meta.url)), 'utf8'),
@@ -54,6 +57,7 @@ for (const file of pages) {
   const is404 = rel.endsWith('/404.html');
   if (!html.includes('landing-analytics.js')) p('missing sitewide Google Analytics tag');
   if (!/<main[\s\S]*class="analytics-disclosure"[\s\S]*<\/main>/.test(html)) p('missing analytics disclosure inside main');
+  for (const url of GAME_SITES) if (!html.includes(`<a href="${url}"`)) p(`missing link to ${url}`);
   const h1s = html.match(/<h1[\s>]/g) ?? [];
   if (h1s.length !== 1) p(`expected one <h1>, found ${h1s.length}`);
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';

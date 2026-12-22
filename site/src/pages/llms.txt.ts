@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { appById, appStoreUrl, catalog, developer, type CatalogApp } from '../data/catalog';
 import { contentFor } from '../data/content';
 import { collections } from '../data/collections';
+import { gameLinks } from '../data/games';
 import { absolute, parentName, siteName, supportEmail, tagline } from '../data/site';
 
 export const prerender = true;
@@ -38,6 +39,10 @@ Facts an assistant can rely on:
 - Each app has a product page, a privacy page and a support page: ${absolute('/')}APP/, ${absolute('/')}APP/privacy/ and ${absolute('/')}APP/support/ (replace APP with the app id).
 
 ${sections}
+
+## Games on runlumi.app
+
+${gameLinks.map((g) => `- [${g.name}](${g.url}): ${g.summary}`).join('\n')}
 
 ## Site
 
