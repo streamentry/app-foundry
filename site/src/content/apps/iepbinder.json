@@ -49,10 +49,6 @@
     {
       "q": "Where are my child's records stored?",
       "a": "On your device only. Each binder is identified by a first name or initials. You can share a PDF, a claims table or a CSV when you choose. Anonymous usage statistics are on until you turn them off in Settings."
-    },
-    {
-      "q": "Is IEPBinder on Android?",
-      "a": "IEPBinder is on the App Store for iPhone and iPad now. An Android version for Google Play is planned but not yet available."
     }
   ],
   "related": ["parentlog", "careledger", "labtrend"]

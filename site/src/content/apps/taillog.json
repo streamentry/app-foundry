@@ -53,10 +53,6 @@
     {
       "q": "Does TailLog set my maintenance intervals?",
       "a": "No. It includes five editable starter items with no intervals imposed on you. Intervals, dates and tach readings are what you enter. Always follow your mechanic and the rules that apply to you."
-    },
-    {
-      "q": "Is TailLog available to download?",
-      "a": "TailLog is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
     }
   ],
   "related": ["hullledger", "rigatlas", "hoistlog"]

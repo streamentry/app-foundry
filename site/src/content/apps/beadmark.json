@@ -53,10 +53,6 @@
     {
       "q": "Can I edit or delete a logged ticket?",
       "a": "No. Tickets are permanent. To fix a mistake, log a correction that references the original. The original stays on file and stops counting toward continuity."
-    },
-    {
-      "q": "Is BeadMark on Android?",
-      "a": "BeadMark is on the App Store for iPhone and iPad now. An Android version for Google Play is planned but not yet available."
     }
   ],
   "related": ["flarecheck", "liftsheet", "drytrace"]

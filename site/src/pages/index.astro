@@ -3,7 +3,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import AppCard from '../components/ui/AppCard.astro';
 import Faq from '../components/ui/Faq.astro';
 import Principles from '../components/hub/Principles.astro';
-import { appById, catalog, developer, liveApps, type CatalogApp } from '../data/catalog';
+import { androidApps, appById, catalog, developer, iosApps, liveApps, type CatalogApp } from '../data/catalog';
 import { contentFor } from '../data/content';
 import { collections } from '../data/collections';
 import { absolute, basePath, supportEmail } from '../data/site';
@@ -21,11 +21,11 @@ const dev = developer();
 const proApps = ['acrefolio', 'certoak', 'hullledger', 'rigatlas', 'scalerota'].map((id) => appById(id)?.name).filter(Boolean);
 
 const faq = [
-  { q: 'What is Tini Apps?', a: `Tini Apps is a family of ${catalog.length} small iPhone apps from RunLumi. Each one does a single job, such as solving sudoku, tracking expenses, logging boat service or recording weld inspections, and works without an internet connection.` },
+  { q: 'What is Tini Apps?', a: `Tini Apps is a family of ${catalog.length} small iPhone and Android apps from RunLumi. Each one does a single job, such as solving sudoku, tracking expenses, logging boat service or recording weld inspections, and works without an internet connection.` },
   { q: 'Are Tini Apps free?', a: `Yes. Every Tini App is free to download, and new apps have no ads and no in-app purchases. Five earlier record-keeping apps (${proApps.join(', ')}) offer an optional Pro subscription for extra features; their free versions stay fully usable.` },
   { q: 'Do Tini Apps work without internet?', a: 'Yes. They are built offline first: you can open them, do the main task, save and reopen your work with Wi-Fi and cellular data turned off. Nothing needs an account.' },
   { q: 'Do Tini Apps upload or sell my records?', a: 'No. The apps do not send what you enter to any server. They send anonymous usage statistics (app opens, session length, feature counts) to our own server to count monthly active installs; you can turn this off in Settings. Each app has its own privacy page with details.' },
-  { q: 'Which phones are supported?', a: `${live.length} Tini Apps are on the App Store now for iPhone and iPad. The rest are being prepared for release, and Android versions for Google Play are planned but not yet available.` },
+  { q: 'Which phones are supported?', a: `iPhone and Android. ${iosApps().length} Tini Apps are on the App Store and ${androidApps().length} are on Google Play now. Each app page shows both stores and says when a version is not out yet.` },
   { q: 'Who makes Tini Apps?', a: `Tini Apps are made by RunLumi${dev ? ` and sold on the App Store under the developer name ${dev.seller}` : ''}. You can reach the team at ${supportEmail ?? 'the support page'}.` },
 ];
 
@@ -33,8 +33,8 @@ const schema = [itemList(`${absolute('/')}#apps`, 'Tini Apps', catalog), faqPage
 ---
 
 <SiteLayout
-  title="Tini Apps: free offline iPhone apps with no ads or account"
-  description={`${catalog.length} small iPhone apps that each do one job and work offline: sudoku, flashcards, a meditation timer, expense tracking, maintenance logs and field tools. No ads or account.`}
+  title="Tini Apps: free offline iPhone and Android apps with no ads"
+  description={`${catalog.length} small iPhone and Android apps that each do one job offline: sudoku, flashcards, a meditation timer, expenses, maintenance logs and field tools. No ads.`}
   path="/"
   schema={schema}
 >
@@ -46,7 +46,7 @@ const schema = [itemList(`${absolute('/')}#apps`, 'Tini Apps', catalog), faqPage
       opens straight to its task, works with no signal and keeps what you enter on your phone. No ads or account.
       Anonymous usage statistics are optional.
     </p>
-    <p class="hub-stats"><strong>{live.length}</strong> on the App Store now <span aria-hidden="true">·</span> <strong>{catalog.length - live.length}</strong> on the way <span aria-hidden="true">·</span> free to download</p>
+    <p class="hub-stats"><strong>{iosApps().length}</strong> on the App Store <span aria-hidden="true">·</span> <strong>{androidApps().length}</strong> on Google Play <span aria-hidden="true">·</span> <strong>{catalog.length - live.length}</strong> on the way <span aria-hidden="true">·</span> free to download</p>
   </section>
 
   <Principles />

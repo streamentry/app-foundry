@@ -47,10 +47,6 @@
     {
       "q": "Which languages does Swapscale support?",
       "a": "Swapscale is available in 34 languages and uses the decimal mark of your phone's region."
-    },
-    {
-      "q": "Is Swapscale available to download?",
-      "a": "Swapscale is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
     }
   ],
   "related": ["spendbook", "gridwell", "flipdeck"]

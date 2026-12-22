@@ -2,7 +2,7 @@
 import '../styles/site.css';
 import lumiMark from '../assets/brand/lumi-logo.svg?raw';
 import { absolute, basePath, parentName, parentUrl, siteName, tagline } from '../data/site';
-import { appById } from '../data/catalog';
+import { appById, appStoreUrl } from '../data/catalog';
 import { collectionOf, collections } from '../data/collections';
 import { gameLinks } from '../data/games';
 import { breadcrumb, faqPage, organization, website, WEBSITE_ID, type Crumb, type JsonLd } from '../lib/schema';
@@ -103,7 +103,7 @@ const jsonLd = JSON.stringify(graph).replace(/[<\u2028\u2029]/g, (c) => `\\u${c.
     <script is:inline defer src={`${basePath}/landing-analytics.js`}></script>
     <meta name="application-name" content={siteName} />
     <meta name="author" content={parentName} />
-    {app && app.live && app.ascAppId && !sub && <meta name="apple-itunes-app" content={`app-id=${app.ascAppId}`} />}
+    {app && appStoreUrl(app) && app.ascAppId && !sub && <meta name="apple-itunes-app" content={`app-id=${app.ascAppId}`} />}
     <meta property="og:site_name" content={siteName} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />

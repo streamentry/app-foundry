@@ -53,10 +53,6 @@
     {
       "q": "Does HullLedger say whether my boat is safe or compliant?",
       "a": "No. HullLedger is a record keeper, not a safety certification, inspection or compliance tool. Intervals and expiry dates come only from you."
-    },
-    {
-      "q": "Is HullLedger on Android?",
-      "a": "HullLedger is on the App Store for iPhone and iPad now. An Android version for Google Play is planned but not yet available."
     }
   ],
   "related": ["rigatlas", "acrefolio", "hoistlog"]

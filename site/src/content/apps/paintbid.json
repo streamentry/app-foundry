@@ -53,10 +53,6 @@
     {
       "q": "Can I see how a figure was worked out?",
       "a": "Yes. The formula for every figure is one tap away, so you can check the math against a hand calculation."
-    },
-    {
-      "q": "Is PaintBid available to download?",
-      "a": "PaintBid is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
     }
   ],
   "related": ["cabquote", "bidwalk", "pitchsquare"]

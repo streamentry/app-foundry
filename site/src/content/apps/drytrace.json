@@ -50,10 +50,6 @@
     {
       "q": "Does DryTrace say when a structure is dry?",
       "a": "No. AT GOAL only means the latest reading is at or below the goal you entered. DryTrace records readings and does not declare a structure dry by any standard."
-    },
-    {
-      "q": "Is DryTrace available to download?",
-      "a": "DryTrace is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
     }
   ],
   "related": ["coldhold", "flarecheck", "hoistlog"]

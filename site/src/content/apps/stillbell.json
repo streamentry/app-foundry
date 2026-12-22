@@ -48,10 +48,6 @@
     {
       "q": "Does Stillbell keep a history?",
       "a": "Yes. It shows minutes today, this week and your streak, plus a view of the last seven days and recent sits. This is kept privately on your phone."
-    },
-    {
-      "q": "Is Stillbell on Android?",
-      "a": "Stillbell is on the App Store for iPhone and iPad now. An Android version for Google Play is planned but not yet available."
     }
   ],
   "related": ["deskbreak", "gridwell", "leafcue"]

@@ -7,8 +7,12 @@
     "sizeBytes": 40639488,
     "minimumOs": "16.4",
     "iPad": true,
-    "languages": ["English"],
-    "languageCodes": ["en"],
+    "languages": [
+      "English"
+    ],
+    "languageCodes": [
+      "en"
+    ],
     "price": 0,
     "ratingCount": 0,
     "contentRating": "4+",
@@ -47,7 +51,18 @@
       "Portuguese",
       "Spanish"
     ],
-    "languageCodes": ["de", "en", "es", "fr", "it", "ja", "ko", "nl", "pt", "zh"],
+    "languageCodes": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "it",
+      "ja",
+      "ko",
+      "nl",
+      "pt",
+      "zh"
+    ],
     "price": 0,
     "ratingCount": 0,
     "contentRating": "4+",
@@ -101,7 +116,18 @@
       "Portuguese",
       "Spanish"
     ],
-    "languageCodes": ["de", "en", "es", "fr", "it", "ja", "ko", "nl", "pt", "zh"],
+    "languageCodes": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "it",
+      "ja",
+      "ko",
+      "nl",
+      "pt",
+      "zh"
+    ],
     "price": 0,
     "ratingCount": 0,
     "contentRating": "4+",
@@ -143,8 +169,12 @@
     "sizeBytes": 41320448,
     "minimumOs": "16.4",
     "iPad": true,
-    "languages": ["English"],
-    "languageCodes": ["en"],
+    "languages": [
+      "English"
+    ],
+    "languageCodes": [
+      "en"
+    ],
     "price": 0,
     "ratingCount": 0,
     "contentRating": "4+",
@@ -158,6 +188,53 @@
       },
       {
         "src": "/shots/certoak/2.webp",
+        "width": 460,
+        "height": 999
+      }
+    ]
+  },
+  "changeslip": {
+    "storeUrl": "https://apps.apple.com/us/app/id6843360536",
+    "version": "1.0.0",
+    "released": "2026-12-20",
+    "updated": "2026-12-21",
+    "sizeBytes": 39100416,
+    "minimumOs": "16.4",
+    "iPad": true,
+    "languages": [
+      "English"
+    ],
+    "languageCodes": [
+      "en"
+    ],
+    "price": 0,
+    "ratingCount": 0,
+    "contentRating": "4+",
+    "seller": "Cloudjet Solutions Pte. Ltd.",
+    "developerUrl": "https://apps.apple.com/us/developer/cloudjet-solutions-pte-ltd/id1857847432",
+    "shots": [
+      {
+        "src": "/shots/changeslip/1.webp",
+        "width": 460,
+        "height": 999
+      },
+      {
+        "src": "/shots/changeslip/2.webp",
+        "width": 460,
+        "height": 999
+      },
+      {
+        "src": "/shots/changeslip/3.webp",
+        "width": 460,
+        "height": 999
+      },
+      {
+        "src": "/shots/changeslip/4.webp",
+        "width": 460,
+        "height": 999
+      },
+      {
+        "src": "/shots/changeslip/5.webp",
         "width": 460,
         "height": 999
       }
@@ -183,7 +260,18 @@
       "Portuguese",
       "Spanish"
     ],
-    "languageCodes": ["de", "en", "es", "fr", "it", "ja", "ko", "nl", "pt", "zh"],
+    "languageCodes": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "it",
+      "ja",
+      "ko",
+      "nl",
+      "pt",
+      "zh"
+    ],
     "price": 0,
     "ratingCount": 0,
     "contentRating": "4+",
@@ -217,6 +305,95 @@
       }
     ]
   },
+  "deskbreak": {
+    "storeUrl": "https://apps.apple.com/us/app/id6849111048",
+    "version": "1.0.0",
+    "released": "2026-12-19",
+    "updated": "2026-12-20",
+    "sizeBytes": 33353728,
+    "minimumOs": "16.4",
+    "iPad": true,
+    "languages": [
+      "English"
+    ],
+    "languageCodes": [
+      "en"
+    ],
+    "price": 0,
+    "ratingCount": 0,
+    "contentRating": "4+",
+    "seller": "Cloudjet Solutions Pte. Ltd.",
+    "developerUrl": "https://apps.apple.com/us/developer/cloudjet-solutions-pte-ltd/id1857847432",
+    "shots": [
+      {
+        "src": "/shots/deskbreak/1.webp",
+        "width": 460,
+        "height": 999
+      },
+      {
+        "src": "/shots/deskbreak/2.webp",
+        "width": 460,
+        "height": 999
+      },
+      {
+        "src": "/shots/deskbreak/3.webp",
+        "width": 460,
+        "height": 999
+      },
+      {
+        "src": "/shots/deskbreak/4.webp",
+        "width": 460,
+        "height": 999
+      }
+    ]
+  },
+  "drytrace": {
+    "storeUrl": "https://apps.apple.com/us/app/id6843359197",
+    "version": "1.0.0",
+    "released": "2026-12-20",
+    "updated": "2026-12-21",
+    "sizeBytes": 39589888,
+    "minimumOs": "16.4",
+    "iPad": true,
+    "languages": [
+      "English"
+    ],
+    "languageCodes": [
+      "en"
+    ],
+    "price": 0,
+    "ratingCount": 0,
+    "contentRating": "4+",
+    "seller": "Cloudjet Solutions Pte. Ltd.",
+    "developerUrl": "https://apps.apple.com/us/developer/cloudjet-solutions-pte-ltd/id1857847432",
+    "shots": [
+      {
+        "src": "/shots/drytrace/1.webp",
+        "width": 460,
+        "height": 999
+      },
+      {
+        "src": "/shots/drytrace/2.webp",
+        "width": 460,
+        "height": 999
+      },
+      {
+        "src": "/shots/drytrace/3.webp",
+        "width": 460,
+        "height": 999
+      },
+      {
+        "src": "/shots/drytrace/4.webp",
+        "width": 460,
+        "height": 999
+      },
+      {
+        "src": "/shots/drytrace/5.webp",
+        "width": 460,
+        "height": 999
+      }
+    ]
+  },
   "flarecheck": {
     "storeUrl": "https://apps.apple.com/us/app/id6843296289",
     "version": "1.0.0",
@@ -237,7 +414,18 @@
       "Portuguese",
       "Spanish"
     ],
-    "languageCodes": ["de", "en", "es", "fr", "it", "ja", "ko", "nl", "pt", "zh"],
+    "languageCodes": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "it",
+      "ja",
+      "ko",
+      "nl",
+      "pt",
+      "zh"
+    ],
     "price": 0,
     "ratingCount": 0,
     "contentRating": "4+",
@@ -273,14 +461,80 @@
   },
   "flipdeck": {
     "storeUrl": "https://apps.apple.com/us/app/id6846722976",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "released": "2026-12-13",
-    "updated": "2026-12-14",
-    "sizeBytes": 38458368,
+    "updated": "2026-12-20",
+    "sizeBytes": 38831104,
     "minimumOs": "16.4",
     "iPad": true,
-    "languages": ["English"],
-    "languageCodes": ["en"],
+    "languages": [
+      "Arabic",
+      "Catalan",
+      "Chinese",
+      "Croatian",
+      "Czech",
+      "Danish",
+      "Dutch",
+      "English",
+      "Finnish",
+      "French",
+      "German",
+      "Greek",
+      "Hebrew",
+      "Hindi",
+      "Hungarian",
+      "Indonesian",
+      "Italian",
+      "Japanese",
+      "Korean",
+      "Malay",
+      "Norwegian Bokmål",
+      "Polish",
+      "Portuguese",
+      "Romanian",
+      "Russian",
+      "Slovak",
+      "Spanish",
+      "Swedish",
+      "Thai",
+      "Turkish",
+      "Ukrainian",
+      "Vietnamese"
+    ],
+    "languageCodes": [
+      "ar",
+      "ca",
+      "cs",
+      "da",
+      "de",
+      "el",
+      "en",
+      "es",
+      "fi",
+      "fr",
+      "he",
+      "hi",
+      "hr",
+      "hu",
+      "id",
+      "it",
+      "ja",
+      "ko",
+      "ms",
+      "nb",
+      "nl",
+      "pl",
+      "pt",
+      "ro",
+      "ru",
+      "sk",
+      "sv",
+      "th",
+      "tr",
+      "uk",
+      "vi",
+      "zh"
+    ],
     "price": 0,
     "ratingCount": 0,
     "contentRating": "4+",
@@ -316,14 +570,80 @@
   },
   "gridwell": {
     "storeUrl": "https://apps.apple.com/us/app/id6846694038",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "released": "2026-12-13",
-    "updated": "2026-12-13",
-    "sizeBytes": 38339584,
+    "updated": "2026-12-19",
+    "sizeBytes": 38478848,
     "minimumOs": "16.4",
     "iPad": true,
-    "languages": ["English"],
-    "languageCodes": ["en"],
+    "languages": [
+      "Arabic",
+      "Catalan",
+      "Chinese",
+      "Croatian",
+      "Czech",
+      "Danish",
+      "Dutch",
+      "English",
+      "Finnish",
+      "French",
+      "German",
+      "Greek",
+      "Hebrew",
+      "Hindi",
+      "Hungarian",
+      "Indonesian",
+      "Italian",
+      "Japanese",
+      "Korean",
+      "Malay",
+      "Norwegian Bokmål",
+      "Polish",
+      "Portuguese",
+      "Romanian",
+      "Russian",
+      "Slovak",
+      "Spanish",
+      "Swedish",
+      "Thai",
+      "Turkish",
+      "Ukrainian",
+      "Vietnamese"
+    ],
+    "languageCodes": [
+      "ar",
+      "ca",
+      "cs",
+      "da",
+      "de",
+      "el",
+      "en",
+      "es",
+      "fi",
+      "fr",
+      "he",
+      "hi",
+      "hr",
+      "hu",
+      "id",
+      "it",
+      "ja",
+      "ko",
+      "ms",
+      "nb",
+      "nl",
+      "pl",
+      "pt",
+      "ro",
+      "ru",
+      "sk",
+      "sv",
+      "th",
+      "tr",
+      "uk",
+      "vi",
+      "zh"
+    ],
     "price": 0,
     "ratingCount": 0,
     "contentRating": "4+",
@@ -357,16 +677,67 @@
       }
     ]
   },
-  "hullledger": {
-    "storeUrl": "https://apps.apple.com/us/app/id6843022064",
-    "version": "1.0.1",
-    "released": "2026-12-05",
-    "updated": "2026-12-13",
-    "sizeBytes": 41521152,
+  "hoistlog": {
+    "storeUrl": "https://apps.apple.com/us/app/id6843361133",
+    "version": "1.0.0",
+    "released": "2026-12-20",
+    "updated": "2026-12-21",
+    "sizeBytes": 39230464,
     "minimumOs": "16.4",
     "iPad": true,
-    "languages": ["English"],
-    "languageCodes": ["en"],
+    "languages": [
+      "English"
+    ],
+    "languageCodes": [
+      "en"
+    ],
+    "price": 0,
+    "ratingCount": 0,
+    "contentRating": "4+",
+    "seller": "Cloudjet Solutions Pte. Ltd.",
+    "developerUrl": "https://apps.apple.com/us/developer/cloudjet-solutions-pte-ltd/id1857847432",
+    "shots": [
+      {
+        "src": "/shots/hoistlog/1.webp",
+        "width": 460,
+        "height": 999
+      },
+      {
+        "src": "/shots/hoistlog/2.webp",
+        "width": 460,
+        "height": 999
+      },
+      {
+        "src": "/shots/hoistlog/3.webp",
+        "width": 460,
+        "height": 999
+      },
+      {
+        "src": "/shots/hoistlog/4.webp",
+        "width": 460,
+        "height": 999
+      },
+      {
+        "src": "/shots/hoistlog/5.webp",
+        "width": 460,
+        "height": 999
+      }
+    ]
+  },
+  "hullledger": {
+    "storeUrl": "https://apps.apple.com/us/app/id6843022064",
+    "version": "1.0.2",
+    "released": "2026-12-05",
+    "updated": "2026-12-20",
+    "sizeBytes": 41529344,
+    "minimumOs": "16.4",
+    "iPad": true,
+    "languages": [
+      "English"
+    ],
+    "languageCodes": [
+      "en"
+    ],
     "price": 0,
     "ratingCount": 0,
     "contentRating": "4+",
@@ -393,8 +764,12 @@
     "sizeBytes": 39251968,
     "minimumOs": "16.4",
     "iPad": true,
-    "languages": ["English"],
-    "languageCodes": ["en"],
+    "languages": [
+      "English"
+    ],
+    "languageCodes": [
+      "en"
+    ],
     "price": 0,
     "ratingCount": 0,
     "contentRating": "4+",
@@ -423,6 +798,48 @@
       }
     ]
   },
+  "labtrend": {
+    "storeUrl": "https://apps.apple.com/us/app/id6848671701",
+    "version": "1.0.0",
+    "released": "2026-12-20",
+    "updated": "2026-12-21",
+    "sizeBytes": 39231488,
+    "minimumOs": "16.4",
+    "iPad": true,
+    "languages": [
+      "English"
+    ],
+    "languageCodes": [
+      "en"
+    ],
+    "price": 0,
+    "ratingCount": 0,
+    "contentRating": "4+",
+    "seller": "Cloudjet Solutions Pte. Ltd.",
+    "developerUrl": "https://apps.apple.com/us/developer/cloudjet-solutions-pte-ltd/id1857847432",
+    "shots": [
+      {
+        "src": "/shots/labtrend/1.webp",
+        "width": 460,
+        "height": 999
+      },
+      {
+        "src": "/shots/labtrend/2.webp",
+        "width": 460,
+        "height": 999
+      },
+      {
+        "src": "/shots/labtrend/3.webp",
+        "width": 460,
+        "height": 999
+      },
+      {
+        "src": "/shots/labtrend/4.webp",
+        "width": 460,
+        "height": 999
+      }
+    ]
+  },
   "leafcue": {
     "storeUrl": "https://apps.apple.com/us/app/id6846710496",
     "version": "1.0.1",
@@ -431,8 +848,12 @@
     "sizeBytes": 39132160,
     "minimumOs": "16.4",
     "iPad": true,
-    "languages": ["English"],
-    "languageCodes": ["en"],
+    "languages": [
+      "English"
+    ],
+    "languageCodes": [
+      "en"
+    ],
     "price": 0,
     "ratingCount": 0,
     "contentRating": "4+",
@@ -474,8 +895,12 @@
     "sizeBytes": 41447424,
     "minimumOs": "16.4",
     "iPad": true,
-    "languages": ["English"],
-    "languageCodes": ["en"],
+    "languages": [
+      "English"
+    ],
+    "languageCodes": [
+      "en"
+    ],
     "price": 0,
     "ratingCount": 0,
     "contentRating": "4+",
@@ -502,8 +927,12 @@
     "sizeBytes": 41410560,
     "minimumOs": "16.4",
     "iPad": true,
-    "languages": ["English"],
-    "languageCodes": ["en"],
+    "languages": [
+      "English"
+    ],
+    "languageCodes": [
+      "en"
+    ],
     "price": 0,
     "ratingCount": 0,
     "contentRating": "4+",
@@ -530,8 +959,12 @@
     "sizeBytes": 39811072,
     "minimumOs": "16.4",
     "iPad": true,
-    "languages": ["English"],
-    "languageCodes": ["en"],
+    "languages": [
+      "English"
+    ],
+    "languageCodes": [
+      "en"
+    ],
     "price": 0,
     "ratingCount": 0,
     "contentRating": "4+",
@@ -560,6 +993,95 @@
       },
       {
         "src": "/shots/stillbell/5.webp",
+        "width": 460,
+        "height": 999
+      }
+    ]
+  },
+  "taillog": {
+    "storeUrl": "https://apps.apple.com/us/app/id6843360098",
+    "version": "1.0.0",
+    "released": "2026-12-20",
+    "updated": "2026-12-21",
+    "sizeBytes": 39185408,
+    "minimumOs": "16.4",
+    "iPad": true,
+    "languages": [
+      "English"
+    ],
+    "languageCodes": [
+      "en"
+    ],
+    "price": 0,
+    "ratingCount": 0,
+    "contentRating": "4+",
+    "seller": "Cloudjet Solutions Pte. Ltd.",
+    "developerUrl": "https://apps.apple.com/us/developer/cloudjet-solutions-pte-ltd/id1857847432",
+    "shots": [
+      {
+        "src": "/shots/taillog/1.webp",
+        "width": 460,
+        "height": 999
+      },
+      {
+        "src": "/shots/taillog/2.webp",
+        "width": 460,
+        "height": 999
+      },
+      {
+        "src": "/shots/taillog/3.webp",
+        "width": 460,
+        "height": 999
+      },
+      {
+        "src": "/shots/taillog/4.webp",
+        "width": 460,
+        "height": 999
+      },
+      {
+        "src": "/shots/taillog/5.webp",
+        "width": 460,
+        "height": 999
+      }
+    ]
+  },
+  "unitminute": {
+    "storeUrl": "https://apps.apple.com/us/app/id6849240539",
+    "version": "1.0.0",
+    "released": "2026-12-19",
+    "updated": "2026-12-19",
+    "sizeBytes": 39272448,
+    "minimumOs": "16.4",
+    "iPad": true,
+    "languages": [
+      "English"
+    ],
+    "languageCodes": [
+      "en"
+    ],
+    "price": 0,
+    "ratingCount": 0,
+    "contentRating": "4+",
+    "seller": "Cloudjet Solutions Pte. Ltd.",
+    "developerUrl": "https://apps.apple.com/us/developer/cloudjet-solutions-pte-ltd/id1857847432",
+    "shots": [
+      {
+        "src": "/shots/unitminute/1.webp",
+        "width": 460,
+        "height": 999
+      },
+      {
+        "src": "/shots/unitminute/2.webp",
+        "width": 460,
+        "height": 999
+      },
+      {
+        "src": "/shots/unitminute/3.webp",
+        "width": 460,
+        "height": 999
+      },
+      {
+        "src": "/shots/unitminute/4.webp",
         "width": 460,
         "height": 999
       }

@@ -4,8 +4,8 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import AppCard from '../../components/ui/AppCard.astro';
 import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
 import Faq from '../../components/ui/Faq.astro';
-import StatusChip from '../../components/ui/StatusChip.astro';
-import { appById, type CatalogApp } from '../../data/catalog';
+import StoreLinks from '../../components/ui/StoreLinks.astro';
+import { appById, appStoreUrl, playUrl, type CatalogApp } from '../../data/catalog';
 import { contentFor } from '../../data/content';
 import { collections, type Collection } from '../../data/collections';
 import { absolute, basePath, siteName } from '../../data/site';
@@ -29,7 +29,9 @@ const crumbs = [
   { name: siteName, url: absolute('/') },
   { name: c.name, url },
 ];
-const live = apps.filter((a) => a.live);
+const onIos = apps.filter((a) => appStoreUrl(a) !== null);
+const onAndroid = apps.filter((a) => playUrl(a) !== null);
+const names = (list: CatalogApp[]): string => list.map((a) => a.name).join(', ');
 const pro = apps.filter((a) => /pro subscription/i.test(contentFor(a.id).facts.price));
 const lower = (s: string): string => s.charAt(0).toLowerCase() + s.slice(1);
 
@@ -54,11 +56,7 @@ const faq = [
   },
   {
     q: 'Can I download them now?',
-    a: live.length === apps.length
-      ? `Yes. All ${apps.length} are on the App Store for iPhone and iPad. Android versions are planned.`
-      : live.length
-        ? `${live.map((a) => a.name).join(', ')} ${live.length === 1 ? 'is' : 'are'} on the App Store for iPhone and iPad now. The others are being prepared for release. Android versions are planned.`
-        : 'Not yet. These apps are being prepared for the App Store for iPhone and iPad. Android versions are planned.',
+    a: `On the App Store for iPhone: ${names(onIos) || 'none yet'}. On Google Play for Android: ${names(onAndroid) || 'none yet'}. Each app page links the stores it is on.`,
   },
 ];
 
@@ -103,7 +101,7 @@ const schema = [itemList(`${url}#apps`, c.title, apps), breadcrumb(crumbs), faqP
               <th scope="col">Main job</th>
               <th scope="col">Stands out for</th>
               <th scope="col">Price</th>
-              <th scope="col">Status</th>
+              <th scope="col">Download</th>
             </tr>
           </thead>
           <tbody>
@@ -115,7 +113,7 @@ const schema = [itemList(`${url}#apps`, c.title, apps), breadcrumb(crumbs), faqP
                   <td>{a.tagline}</td>
                   <td>{content.facts.highlight ?? content.bestFor[0]}</td>
                   <td>{content.facts.price}</td>
-                  <td><StatusChip live={a.live} /></td>
+                  <td><StoreLinks app={a} /></td>
                 </tr>
               );
             })}

@@ -52,10 +52,6 @@
     {
       "q": "Can I export my expenses?",
       "a": "Yes. Settings has an export that makes a CSV you can share or open in a spreadsheet app."
-    },
-    {
-      "q": "Is Spendbook available to download?",
-      "a": "Spendbook is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
     }
   ],
   "related": ["swapscale", "sololedger", "changeslip"]

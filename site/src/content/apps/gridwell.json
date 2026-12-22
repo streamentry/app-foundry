@@ -47,10 +47,6 @@
     {
       "q": "Can I turn off mistake checking?",
       "a": "Yes. Turn off Show mistakes in Settings for a pure solve. Wrong numbers then look like any other entry and the mistake count is hidden."
-    },
-    {
-      "q": "Is Gridwell on Android?",
-      "a": "Gridwell is on the App Store for iPhone and iPad now. An Android version for Google Play is planned but not yet available."
     }
   ],
   "related": ["flipdeck", "stillbell", "swapscale"]

@@ -49,10 +49,6 @@
     {
       "q": "Is ParentLog legal evidence?",
       "a": "No. It is a personal record that you write yourself. It is a private log on one phone, it is not tamper-proof, it verifies nothing and it gives no legal advice."
-    },
-    {
-      "q": "Is ParentLog on the App Store yet?",
-      "a": "ParentLog is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
     }
   ],
   "related": ["iepbinder", "careledger", "spendbook"]
