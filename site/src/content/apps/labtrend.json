@@ -49,10 +49,6 @@
     {
       "q": "What happens if the unit changes between results?",
       "a": "The chart line breaks and the change is labelled. LabTrend does not convert units."
-    },
-    {
-      "q": "Is LabTrend on the App Store yet?",
-      "a": "LabTrend is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
     }
   ],
   "related": ["careledger", "parentlog", "iepbinder"]

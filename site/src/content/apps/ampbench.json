@@ -52,10 +52,6 @@
     {
       "q": "Does AmpBench include a voltage drop limit?",
       "a": "No. You enter your own percentage limit, and the result reads within or over your limit. K constants for copper and aluminum are editable starting values."
-    },
-    {
-      "q": "Is AmpBench on Android?",
-      "a": "AmpBench is on the App Store for iPhone and iPad now. An Android version for Google Play is planned but not yet available."
     }
   ],
   "related": ["coilnote", "beadmark", "hoistlog"]

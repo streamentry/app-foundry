@@ -53,10 +53,6 @@
     {
       "q": "Can I change an inspection after I finish it?",
       "a": "No. A finished inspection is read-only so the record stays as it was. Each inspection also keeps its own copy of the checklist as it was when you started."
-    },
-    {
-      "q": "Is FlareCheck on Android?",
-      "a": "FlareCheck is on the App Store for iPhone and iPad now. An Android version for Google Play is planned but not yet available."
     }
   ],
   "related": ["beadmark", "liftsheet", "coldhold"]

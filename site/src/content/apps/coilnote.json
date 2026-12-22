@@ -52,10 +52,6 @@
     {
       "q": "What do WITHIN TARGET, HIGH and LOW mean?",
       "a": "They compare a figure with the target and tolerance you entered. They are not a diagnosis. With no target entered, the result says NO TARGET SET."
-    },
-    {
-      "q": "Is CoilNote available to download?",
-      "a": "CoilNote is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
     }
   ],
   "related": ["ampbench", "hoistlog", "drytrace"]

@@ -53,10 +53,6 @@
     {
       "q": "Does Acrefolio tell me if my water is safe?",
       "a": "No. Acrefolio is a record keeper. It does not give water-safety, health or code-compliance advice. Intervals and dates come from you."
-    },
-    {
-      "q": "Is Acrefolio on Android?",
-      "a": "Acrefolio is on the App Store for iPhone and iPad now. An Android version for Google Play is planned but not yet available."
     }
   ],
   "related": ["hullledger", "rigatlas", "careledger"]

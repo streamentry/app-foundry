@@ -53,10 +53,6 @@
     {
       "q": "Can I restore records from a backup?",
       "a": "Yes. With Pro you can back up and restore your records. Records you already logged stay available if a subscription ends."
-    },
-    {
-      "q": "Is ScaleRota on Android?",
-      "a": "ScaleRota is on the App Store for iPhone and iPad now. An Android version for Google Play is planned but not yet available."
     }
   ],
   "related": ["leafcue", "spendbook", "gridwell"]

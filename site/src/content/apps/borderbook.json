@@ -48,10 +48,6 @@
     {
       "q": "Where is my travel data stored?",
       "a": "Your records stay on your device. There is no account, and BorderBook never asks for passport numbers. You can save a backup and restore it on a new phone. Anonymous usage statistics are on until you turn them off in Settings."
-    },
-    {
-      "q": "Is BorderBook available to download?",
-      "a": "BorderBook is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
     }
   ],
   "related": ["spendbook", "swapscale", "sololedger"]

@@ -49,10 +49,6 @@
     {
       "q": "Where is my data stored?",
       "a": "On your phone only. Use a first name or initials, never a member number. You can share a one-page PDF of a bill, export CSV, and back up and restore. Anonymous usage statistics are on until you turn them off in Settings."
-    },
-    {
-      "q": "Is CareLedger on the App Store yet?",
-      "a": "CareLedger is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
     }
   ],
   "related": ["iepbinder", "labtrend", "parentlog"]

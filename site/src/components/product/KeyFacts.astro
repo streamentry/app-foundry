@@ -1,5 +1,5 @@
 ---
-import { formatDate, formatSize, type CatalogApp, type StoreFacts } from '../../data/catalog';
+import { formatDate, formatSize, playUrl, type CatalogApp, type StoreFacts } from '../../data/catalog';
 import type { AppContent } from '../../data/content';
 
 interface Props {
@@ -19,12 +19,13 @@ const rows: [string, string][] = [
   ['Usage statistics', 'Anonymous, on by default, off in Settings'],
   ...(content.facts.export ? ([['Export', content.facts.export]] as [string, string][]) : []),
   ...(content.facts.reminders ? ([['Reminders', content.facts.reminders]] as [string, string][]) : []),
-  ['Platforms', facts ? `${facts.iPad ? 'iPhone and iPad' : 'iPhone'}, iOS ${facts.minimumOs} or later` : 'Coming to iPhone and iPad'],
+  ['iPhone', facts ? `${facts.iPad ? 'iPhone and iPad' : 'iPhone'}, iOS ${facts.minimumOs} or later` : 'Not on the App Store yet'],
+  ['Android', playUrl(app) ? 'On Google Play' : 'Not on Google Play yet'],
   ...(facts
     ? ([
         ['Languages', languages.length > 4 ? `${languages.length} languages, including ${languages.slice(0, 3).join(', ')}` : languages.join(', ')],
         ['Size', formatSize(facts.sizeBytes)],
-        ['Version', `${facts.version}, updated ${formatDate(facts.updated)}`],
+        ['Version', `${facts.version} on the App Store, updated ${formatDate(facts.updated)}`],
         ['Developer', facts.seller],
       ] as [string, string][])
     : []),

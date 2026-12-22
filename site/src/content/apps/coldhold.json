@@ -53,10 +53,6 @@
     {
       "q": "Can I edit or delete a reading?",
       "a": "No. Readings are kept as entered so the log stays honest. If you made a mistake, take a new reading and add a note."
-    },
-    {
-      "q": "Is ColdHold on Android?",
-      "a": "ColdHold is on the App Store for iPhone and iPad now. An Android version for Google Play is planned but not yet available."
     }
   ],
   "related": ["flarecheck", "sweepproof", "beadmark"]

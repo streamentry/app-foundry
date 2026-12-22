@@ -16,6 +16,10 @@ const catalog = JSON.parse(
   readFileSync(fileURLToPath(new URL('../src/data/catalog.json', import.meta.url)), 'utf8'),
 );
 const appIds = new Set(catalog.map((a) => a.id));
+const readData = (name) =>
+  JSON.parse(readFileSync(fileURLToPath(new URL(`../src/data/${name}`, import.meta.url)), 'utf8'));
+const appStoreFacts = readData('store-facts.json');
+const playLive = readData('play-state.json').live;
 if (!existsSync(join(root, 'apps'))) {
   console.error('No build found. Run npm run site:build first.');
   process.exit(1);
@@ -84,6 +88,15 @@ for (const file of pages) {
       const [, , id, sub] = rel.split('/');
       const isProduct = appIds.has(id) && sub === 'index.html';
       if (isProduct) {
+        // Every app page shows both stores: a link where the app is public, and "soon" where it is not.
+        const links = html.match(/<ul class="store-links store-links-large[\s\S]*?<\/ul>/)?.[0] ?? '';
+        for (const [store, url] of [
+          ['App Store', appStoreFacts[id]?.storeUrl],
+          ['Google Play', playLive[id]],
+        ]) {
+          if (url ? !links.includes(`href="${url}"`) : !links.includes(`${store}: soon`))
+            p(`store links must show ${store} ${url ?? 'as soon'}`);
+        }
         const app = of('MobileApplication');
         if (!app) p('product page without MobileApplication');
         else {

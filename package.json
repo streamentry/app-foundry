@@ -22,6 +22,7 @@
     "site:build": "node site/scripts/check-content.mjs && astro build --root site",
     "site:verify": "node site/scripts/check-site.mjs",
     "site:facts": "node site/scripts/fetch-store-facts.mjs",
+    "site:play": "node site/scripts/fetch-play-state.mjs",
     "site:indexnow": "node site/scripts/indexnow.mjs",
     "site:test": "node --test site/scripts/tests/indexnow-plan.test.mjs",
     "site:catalog": "node site/scripts/build-catalog.mjs",

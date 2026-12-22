@@ -52,10 +52,6 @@
     {
       "q": "How does LiftSheet work out totals?",
       "a": "Labor is minutes times your hourly rate divided by 60. A part is quantity times unit cost plus your markup. Each line is rounded once to the cent. Every line shows its arithmetic."
-    },
-    {
-      "q": "Is LiftSheet available to download?",
-      "a": "LiftSheet is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
     }
   ],
   "related": ["hoistlog", "beadmark", "flarecheck"]

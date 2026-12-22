@@ -52,10 +52,6 @@
     {
       "q": "Is an acceptance in BidWalk a signature?",
       "a": "No. An acceptance record is a note of who agreed, when and how. It is not an electronic signature. An accepted bid is final in the app."
-    },
-    {
-      "q": "Is BidWalk available to download?",
-      "a": "BidWalk is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
     }
   ],
   "related": ["cabquote", "paintbid", "changeslip"]

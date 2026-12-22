@@ -52,10 +52,6 @@
     {
       "q": "Can I edit a change order after I send it?",
       "a": "No. Sent, approved, rejected and void slips are locked. A correction is a new change order, and numbers are never reused, even if you delete a draft."
-    },
-    {
-      "q": "Is ChangeSlip available to download?",
-      "a": "ChangeSlip is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
     }
   ],
   "related": ["paintbid", "bidwalk", "cabquote"]
