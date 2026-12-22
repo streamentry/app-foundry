@@ -4,6 +4,7 @@ import lumiMark from '../assets/brand/lumi-logo.svg?raw';
 import { absolute, basePath, parentName, parentUrl, siteName, tagline } from '../data/site';
 import { appById } from '../data/catalog';
 import { collectionOf, collections } from '../data/collections';
+import { gameLinks } from '../data/games';
 import { breadcrumb, faqPage, organization, website, WEBSITE_ID, type Crumb, type JsonLd } from '../lib/schema';
 
 interface Props {
@@ -149,6 +150,10 @@ const jsonLd = JSON.stringify(graph).replace(/[<\u2028\u2029]/g, (c) => `\\u${c.
           <nav aria-label="Apps by audience" class="footer-col">
             <h2>Apps for</h2>
             <ul>{collections.map((c) => <li><a href={`${basePath}/for/${c.slug}/`}>{c.name}</a></li>)}</ul>
+          </nav>
+          <nav aria-label="Games" class="footer-col">
+            <h2>Games</h2>
+            <ul>{gameLinks.map((g) => <li><a href={g.url}>{g.name}</a></li>)}</ul>
           </nav>
           <nav aria-label="Company and legal" class="footer-col">
             <h2>Tini Apps</h2>

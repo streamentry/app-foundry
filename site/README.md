@@ -24,6 +24,7 @@ npm run site:preview
 | `src/data/store-facts.json` | Public App Store facts for live apps (version, size, languages, release dates, screenshots in `public/shots/`). Refresh with `npm run site:facts`, which needs network access and replaces nothing until every download succeeds. An app the lookup stops returning keeps its facts until you run it with `-- --prune`. An app counts as live once it appears here. |
 | `src/content/apps/<id>.json` | The answer-first copy for each app page: H1, a short answer, key facts, who it suits and does not suit, three steps, FAQ and related apps. |
 | `src/data/collections.ts` | The audience collections, their buying criteria and member apps. |
+| `src/data/games.ts` | Links to the sister game sites, `runlumi.app/webgames` and `runlumi.app/games`, shown in every footer and in `llms.txt`. |
 | `src/pages/<id>/index.astro` | The app's lede, feature sections and Free/Pro and limits sections, passed into `components/product/ProductPage.astro`. |
 | `src/lib/schema.ts` | JSON-LD: Organization, WebSite, MobileApplication, BreadcrumbList, FAQPage and ItemList, linked by stable `@id`s. |
 
@@ -35,7 +36,7 @@ or legal compliance, and do not name competitors.
 
 `scripts/check-site.mjs` (`npm run site:verify`) checks the built site: one H1 per
 page, title and description lengths, canonical URLs, JSON-LD that parses and links
-to defined nodes, internal links and images that resolve, image sizes and alt text,
+to defined nodes, internal links and images that resolve, a link to both game sites on every page, image sizes and alt text,
 and a sitemap that lists exactly the indexable pages.
 
 ## Adding an app
