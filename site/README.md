@@ -26,6 +26,7 @@ npm run site:preview
 | `src/content/apps/<id>.json` | The answer-first copy for each app page: H1, a short answer, key facts, who it suits and does not suit, three steps, FAQ and related apps. |
 | `src/data/collections.ts` | The audience collections, their buying criteria and member apps. |
 | `src/data/games.ts` | Links to the sister game sites, `runlumi.app/webgames` and `runlumi.app/games`, shown in every footer and in `llms.txt`. |
+| `src/data/sections.ts` | Links to the Windows, developer tool and agent skill sections, shown in every footer, on About and in `llms.txt`. `npm run site:test` checks them. |
 | `src/pages/<id>/index.astro` | The app's lede, feature sections and Free/Pro and limits sections, passed into `components/product/ProductPage.astro`. |
 | `src/lib/schema.ts` | JSON-LD: Organization, WebSite, MobileApplication, BreadcrumbList, FAQPage and ItemList, linked by stable `@id`s. |
 

@@ -5,6 +5,7 @@ import { absolute, basePath, parentName, parentUrl, siteName, tagline } from '..
 import { appById, appStoreUrl } from '../data/catalog';
 import { collectionOf, collections } from '../data/collections';
 import { gameLinks } from '../data/games';
+import { otherSections } from '../data/sections';
 import { breadcrumb, faqPage, organization, website, WEBSITE_ID, type Crumb, type JsonLd } from '../lib/schema';
 
 interface Props {
@@ -164,6 +165,7 @@ const jsonLd = JSON.stringify(graph).replace(/[<\u2028\u2029]/g, (c) => `\\u${c.
               <li><a href={`${basePath}/support/`}>Support</a></li>
               <li><a href={`${basePath}/llms.txt`}>llms.txt</a></li>
               <li><a href="https://runlumi.app/mac-apps/">RunLumi Mac apps</a></li>
+              {otherSections.map((s) => <li><a href={s.url}>{s.name}</a></li>)}
             </ul>
           </nav>
         </div>
