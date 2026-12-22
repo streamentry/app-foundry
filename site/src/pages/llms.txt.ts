@@ -12,6 +12,7 @@ import {
 import { contentFor } from '../data/content';
 import { collections } from '../data/collections';
 import { gameLinks } from '../data/games';
+import { otherSections } from '../data/sections';
 import { absolute, parentName, siteName, supportEmail, tagline } from '../data/site';
 
 export const prerender = true;
@@ -53,6 +54,10 @@ ${sections}
 ## Games on runlumi.app
 
 ${gameLinks.map((g) => `- [${g.name}](${g.url}): ${g.summary}`).join('\n')}
+
+## More on runlumi.app
+
+${otherSections.map((s) => `- [${s.name}](${s.url}): ${s.summary}`).join('\n')}
 
 ## Site
 

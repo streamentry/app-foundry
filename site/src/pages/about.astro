@@ -4,6 +4,7 @@ import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
 import { androidApps, catalog, developer, iosApps } from '../data/catalog';
 import { collections } from '../data/collections';
 import { allBrowserGames, mobileGames } from '../data/games';
+import { otherSections } from '../data/sections';
 import { absolute, basePath, parentName, parentUrl, siteName, supportEmail } from '../data/site';
 import { breadcrumb, ORG_ID } from '../lib/schema';
 
@@ -52,6 +53,10 @@ const boilerplate = `${siteName} is a family of small, single-purpose mobile app
         For a break, the same site has <a href={allBrowserGames.url}>free games that run in your browser</a> and{' '}
         <a href={mobileGames.url}>offline puzzle, card and board games</a> for phones.
       </p>
+      <p>Also on runlumi.app:</p>
+      <ul>
+        {otherSections.map((s) => <li><a href={s.url}>{s.name}</a>: {s.summary}</li>)}
+      </ul>
 
       <h2>What every app promises</h2>
       <ul>
