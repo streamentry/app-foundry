@@ -8,6 +8,19 @@ Build original, accessible mobile utilities that make a specific job easier than
 
 **Market superiority is a key criterion:** when we develop and ship an app, it must be better than similar apps in the market. Before release, identify the closest competing apps in the app stores, compare them against our candidate on the core task, design and speed, and record concrete evidence that our app is better. Do not ship an app that is only equal to or worse than its market alternatives.
 
+## Fix store rejections while you work (owner, 2026-12-22)
+
+**Required in every session that works on an app, not only release sessions.** A rejected app reaches nobody, so clearing rejections on the App Store and Google Play is part of the normal work.
+
+1. **Check both stores first.** Before choosing work, read the App Store and Google Play state of every app and compare it with [the release queue](docs/release-queue.md). On the App Store look for `REJECTED`, `METADATA_REJECTED`, `DEVELOPER_REJECTED` and unresolved review submissions; on Google Play look for rejected or removed apps and updates and for policy issues. If you cannot read a store, write "not checked" and why. Never report it as clear.
+2. **Fix them in this order.** Rejected updates to live apps, then rejected first releases, then new work. If your task names one app, fix that app's rejection and record the others in the queue.
+3. **Read the real reason.** The APIs give the state, not the message. Open App Review in App Store Connect, and the policy status and email in Play Console, in a browser that is already signed in. Record the guideline or policy, the message and the date. Never guess a reason.
+4. **Fix the cause.** Change the app, listing, screenshots, privacy answers or review notes so that the reviewer's point is no longer true, and add a check that would have caught it. Look for the same cause in the other apps and on the other store, and fix it there too. Never argue with, hide from or work around a review.
+5. **Resubmit through the normal release gates.** Follow [the release checklist](docs/RELEASE.md), with truthful answers. Do not resubmit an unchanged build with unchanged information. After a second rejection for the same reason, stop and queue it for the owner with both messages.
+6. **Record it.** Update the app's row in the release queue with the store, reason, fix, submission and new state. "Resubmitted" is not "approved".
+
+Still the owner's: signing in, passwords, 2FA codes, CAPTCHAs, payments, account-level agreements, appeals, and the physical-device recordings Apple asks for. Queue those with the exact step needed. If a task's own limits forbid store submissions, prepare the fix and queue the submission.
+
 ## Long-tail publishing and offline ASO
 
 Plan toward **500 distinct experiences across four Foundries**, including substantive activities inside suites. The provisional share here is 150 experiences. Track standalone store listings separately. Follow the [portfolio roadmap](docs/ROADMAP.md#long-tail-portfolio-plan) before selecting work, changing a title or preparing a store update. Existing approval and release requirements apply.
