@@ -8,7 +8,7 @@ import { CURRENCIES, currencyOf } from '../src/domain/money.ts';
 import { STALE_CHOICES } from '../src/domain/settings.ts';
 import { LINKS } from '../src/links.ts';
 import { pickBackup, shareBackup, shareCSV } from '../src/services/files.ts';
-import { refreshNudge, requestNudgePermission } from '../src/services/nudges.ts';
+import { clearDelivered, refreshNudge, requestNudgePermission } from '../src/services/nudges.ts';
 import { eraseBook, getSnapshot, setBook, setSettings, useBook } from '../src/store.ts';
 import { notSaved } from '../src/ui/notSaved.ts';
 import { Heading, LabelCard, Note, Stamps } from '../src/ui/kit.tsx';
@@ -44,6 +44,7 @@ export default function SettingsScreen() {
     const code = file.currency && CURRENCIES.some((c) => c.code === file.currency) ? file.currency : currency;
     const apply = (): boolean => {
       if (!setBook(file.book, code)) { notSaved(); return false; }
+      clearDelivered();
       refreshNudge();
       return true;
     };
@@ -52,7 +53,7 @@ export default function SettingsScreen() {
     Alert.alert('Replace your price book?', `The backup has ${count}. Your ${book.items.length} current ${book.items.length === 1 ? 'item' : 'items'} will be removed.`, [{ text: 'Cancel', style: 'cancel' }, { text: 'Replace', style: 'destructive', onPress: () => { apply(); } }]);
   });
   const erase = (): void => Alert.alert('Delete every item?', `${aside ? 'This includes the price book that could not be read. ' : ''}This cannot be undone. Save a backup first if you may want them again.`, [
-    { text: 'Cancel', style: 'cancel' }, { text: 'Delete all', style: 'destructive', onPress: () => { if (eraseBook()) refreshNudge(); else notSaved(); } },
+    { text: 'Cancel', style: 'cancel' }, { text: 'Delete all', style: 'destructive', onPress: () => { if (eraseBook()) { clearDelivered(); refreshNudge(); } else notSaved(); } },
   ]);
 
   return (

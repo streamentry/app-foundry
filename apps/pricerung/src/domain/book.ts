@@ -64,7 +64,8 @@ export function saveQuote(book: Book, itemId: string, quoteId: string | null, in
       return { ...item, quotes: [...item.quotes, { ...next, id: newId, at: now, history: [] }] };
     }
     const past: PastPrice = { priceMinor: old.priceMinor, pack: old.pack, yieldPct: old.yieldPct, at: old.at };
-    const history = samePrice(old, next) ? old.history : [past, ...old.history].slice(0, HISTORY_LIMIT);
+    // Another supplier's old price is not this one's history. With the price unchanged, it is a corrected name.
+    const history = samePrice(old, next) ? old.history : old.supplier !== supplier ? [] : [past, ...old.history].slice(0, HISTORY_LIMIT);
     const updated: Quote = { ...next, id: old.id, at: now, history };
     return { ...item, quotes: item.quotes.map((q) => (q.id === old.id ? updated : q)) };
   });

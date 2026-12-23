@@ -10,6 +10,8 @@ export interface Nudge extends SentNudge { readonly title: string; readonly body
 export interface NudgeInput {
   readonly book: Book; readonly prefs: NudgePrefs; readonly now: number; readonly lastOpenAt: number;
   readonly history: readonly SentNudge[]; readonly ignored: number; readonly staleDays: number;
+  /** What was scheduled before this plan. It keeps its time while it is still true. */
+  readonly pending?: SentNudge | null;
 }
 
 const DAY = 86_400_000;
@@ -26,7 +28,7 @@ export const LINES: Readonly<Record<NudgeKind, readonly { readonly title: string
     { title: 'An old price on {item}', body: '{best} won on a number that has not been checked lately.' },
     { title: '{item} may have moved', body: 'Compare the last invoice from {best} with what is in the book.' },
     { title: 'Who has {item} this week?', body: '{best} held the bottom rung last time you looked.' },
-    { title: '{item}: same price, really?', body: 'If {best} has not changed it, one tap confirms that.' },
+    { title: '{item}: same price, really?', body: 'If {best} has not changed it, open the price and save it to confirm.' },
     { title: 'Check the case, not just the price', body: '{item} from {best}: packs shrink more quietly than prices rise.' },
   ],
   close: [
@@ -72,6 +74,14 @@ function candidates(input: NudgeInput): Candidate[] {
   return out;
 }
 
+/** The scheduled reminder, if it is still true. Without this, opening the app daily would push it away for ever. */
+function kept(input: NudgeInput, all: readonly Candidate[]): Candidate | null {
+  const { pending, now, history, prefs } = input;
+  const last = history.at(-1);
+  if (!pending || pending.at <= now || (last && pending.at < last.at + GAP) || atHour(pending.at, prefs.hour) !== pending.at) return null;
+  return all.find((c) => c.kind === pending.kind && c.item.id === pending.itemId && c.from <= pending.at) ?? null;
+}
+
 /** The single next local notification, or null. It is re-planned after every change to the book. */
 export function planNudge(input: NudgeInput): Nudge | null {
   const { now, history, prefs } = input;
@@ -80,9 +90,14 @@ export function planNudge(input: NudgeInput): Nudge | null {
   const earliest = Math.max(now + DAY, last ? last.at + GAP : 0);
   // Earliest first. Among those due by then, the kind that did not go last gets its turn.
   const turn = (c: Candidate): number => (c.kind === last?.kind ? 1 : 0);
-  const [pick] = candidates(input).sort((a, b) => Math.max(a.from, earliest) - Math.max(b.from, earliest) || turn(a) - turn(b) || a.from - b.from);
-  if (!pick) return null;
-  const at = atHour(Math.max(pick.from, earliest), prefs.hour);
+  const all = candidates(input);
+  const keep = kept(input, all);
+  const [next] = [...all].sort((a, b) => Math.max(a.from, earliest) - Math.max(b.from, earliest) || turn(a) - turn(b) || a.from - b.from);
+  if (!next) return null;
+  const soonest = atHour(Math.max(next.from, earliest), prefs.hour);
+  const held = keep && input.pending && input.pending.at <= soonest ? input.pending.at : null;
+  const pick = keep && held !== null ? keep : next;
+  const at = held ?? soonest;
   if (at - input.lastOpenAt > SILENCE) return null;
   const bank = LINES[pick.kind];
   const previous = [...history].reverse().find((h) => h.kind === pick.kind);

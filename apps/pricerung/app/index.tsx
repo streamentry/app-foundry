@@ -11,7 +11,7 @@ import { currencyOf, unitMoney, type Currency } from '../src/domain/money.ts';
 import { UNITS } from '../src/domain/units.ts';
 import type { Item } from '../src/domain/types.ts';
 import { review } from '../src/review.ts';
-import { refreshNudge } from '../src/services/nudges.ts';
+import { clearDelivered, refreshNudge } from '../src/services/nudges.ts';
 import { startOver, useBook } from '../src/store.ts';
 import { ActionButton, EmptyState, IconButton, Note } from '../src/ui/kit.tsx';
 import { EDGE, RADIUS, figure, useInk } from '../src/ui/theme.ts';
@@ -31,7 +31,7 @@ export default function Items() {
       { text: 'Start new', style: 'destructive', onPress: () => {
         const result = startOver();
         if (result === 'failed') Alert.alert('That did not work', 'Free up storage, then try again.');
-        else refreshNudge();
+        else { if (result !== 'readable') clearDelivered(); refreshNudge(); }
         if (result === 'readable') Alert.alert('Your prices are back', 'They could be read this time. Nothing was set aside.');
       } },
     ]);

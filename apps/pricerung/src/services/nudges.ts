@@ -19,6 +19,17 @@ export async function requestNudgePermission(): Promise<boolean> {
 
 let queue: Promise<void> = Promise.resolve();
 
+/** Removes price checks already delivered, which name items and suppliers. Used when the whole book is replaced. */
+export function clearDelivered(): void {
+  queue = queue.then(async () => {
+    try {
+      await Notifications.dismissAllNotificationsAsync();
+    } catch {
+      // Nudges are an extra: a failure never affects the price book.
+    }
+  });
+}
+
 /** Replaces the single pending nudge with one that is true of the book right now. Never throws. */
 export function refreshNudge(opened = false): void {
   queue = queue.then(async () => {
@@ -31,7 +42,7 @@ export function refreshNudge(opened = false): void {
       await Notifications.cancelAllScheduledNotificationsAsync();
       const allowed = (settings.nudges.stale || settings.nudges.close) && (await Notifications.getPermissionsAsync()).granted;
       const lastOpenAt = opened ? now : settings.lastOpenAt || now;
-      const plan = allowed ? planNudge({ book, prefs: settings.nudges, now, lastOpenAt, history: log.history, ignored: log.ignored, staleDays: settings.staleDays }) : null;
+      const plan = allowed ? planNudge({ book, prefs: settings.nudges, now, lastOpenAt, history: log.history, ignored: log.ignored, staleDays: settings.staleDays, pending: settings.log.planned }) : null;
       if (plan) {
         await Notifications.scheduleNotificationAsync({
           content: { title: plan.title, body: plan.body, data: { itemId: plan.itemId } },

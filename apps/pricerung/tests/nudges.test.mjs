@@ -112,3 +112,38 @@ test('many old prices do not crowd out a near tie', () => {
   const now = first.at + 3_600_000;
   assert.equal(plan({ book: { items: [...old, tie] }, now, lastOpenAt: now, history: [first] }).itemId, 'tie');
 });
+
+test('opening the app every day does not push a due reminder away for ever', () => {
+  const old = book([quote('1', at(1) - 60 * DAY), { ...quote('1', at(1) - 60 * DAY), id: '2', supplier: 'S2', priceMinor: 101 }]);
+  for (const hour of [7, 9, 11, 21]) {
+    let log = EMPTY_LOG;
+    for (let day = 1; day <= 60; day++) {
+      const now = at(day, hour);
+      const pending = log.planned;
+      log = settleNudges(log, now);
+      log = { ...log, planned: plan({ book: old, now, lastOpenAt: now, history: log.history, ignored: log.ignored, pending }) };
+    }
+    assert.ok(log.history.length >= 4, `${hour}:00 gave ${log.history.length}`);
+    for (const [i, h] of log.history.entries()) if (i > 0) assert.ok(h.at - log.history[i - 1].at >= 3 * DAY);
+  }
+});
+
+test('a pending reminder is dropped once it is no longer true, or the hour changes', () => {
+  const b = book([quote('1', at(1) - 60 * DAY), quote('2', at(1) - 60 * DAY)]);
+  const pending = plan({ book: b, now: at(2, 11), lastOpenAt: at(2, 11) });
+  const later = { now: at(3, 11), lastOpenAt: at(3, 11), pending };
+  assert.equal(plan({ ...later, book: b }).at, pending.at);
+  assert.equal(new Date(plan({ ...later, book: b, prefs: { ...prefs, hour: 15 } }).at).getHours(), 15);
+  assert.ok(plan({ ...later, book: book([quote('1', at(3, 11)), quote('2', at(3, 11))]) }).at >= at(3, 11) + 14 * DAY);
+  assert.equal(plan({ ...later, book: { items: [] } }), null);
+  assert.equal(plan({ ...later, book: b, prefs: DEFAULT_NUDGES }), null);
+});
+
+test('a pending reminder never holds back one that is due sooner', () => {
+  const old = book([{ ...quote('1', at(1)), priceMinor: 1000 }, { ...quote('2', at(1)), priceMinor: 1500 }]).items[0];
+  const tie = { ...book([{ ...quote('1', at(2)), priceMinor: 1000 }, { ...quote('2', at(2)), priceMinor: 1010 }]).items[0], id: 'tie' };
+  const pending = plan({ book: { items: [old] }, now: at(1), lastOpenAt: at(1) });
+  const open = { now: at(2), lastOpenAt: at(2), pending };
+  assert.equal(plan({ ...open, book: { items: [old, tie] } }).itemId, 'tie');
+  assert.ok(plan({ ...open, book: { items: [old] }, staleDays: 7 }).at < pending.at);
+});

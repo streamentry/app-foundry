@@ -14,6 +14,15 @@ test('prices parse without float error, in either decimal style', () => {
   assert.equal(parsePrice('125.000', 0), 125000);
 });
 
+test('a price moved to another supplier does not inherit the first one\'s history', () => {
+  const start = saveQuote(addItem(EMPTY_BOOK, base, 'i1', 1), 'i1', null, { ...input, priceMinor: 1000 }, 'q1', 1);
+  const moved = saveQuote(start, 'i1', 'q1', { ...input, supplier: 'US Foods', priceMinor: 1200 }, 'x', 2);
+  assert.deepEqual(moved.items[0].quotes[0].history, []);
+  const risen = saveQuote(start, 'i1', 'q1', { ...input, priceMinor: 1200 }, 'x', 2);
+  const renamed = saveQuote(risen, 'i1', 'q1', { ...input, supplier: 'Northern', priceMinor: 1200 }, 'x', 3);
+  assert.equal(renamed.items[0].quotes[0].history.length, 1, 'a corrected name with the same price keeps its history');
+});
+
 test('small unit costs keep enough digits to tell apart', () => {
   assert.equal(formatUnit(4.12, 2), '0.0412');
   assert.equal(formatUnit(190, 2), '1.90');
