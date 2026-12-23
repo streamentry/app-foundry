@@ -13,7 +13,8 @@ Record only what was actually run. Results for each version are in the table at 
 ## Screen flows (Maestro, `.maestro/`)
 
 Install a Release build made without `EXPO_PUBLIC_DEMO_SEED` on a booted simulator or emulator, then
-`maestro test apps/coldhold/.maestro`. Each flow starts from a clean install.
+`maestro test apps/coldhold/.maestro`. Each flow starts from a clean install. Run them on the newest iOS as well as on an older
+one: iOS 26 draws a sheet's title bar over its content, and a fault that hid the last row of keys showed only there.
 
 | Flow                              | Covers                                                                                                                                  |
 | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
@@ -54,11 +55,14 @@ Performance (signed release build, iPhone SE 3rd gen and Pixel 6a, 12 units and 
 
 | Date       | Build                                                        | Device                                | Result                                                                                                                                                               |
 | ---------- | ------------------------------------------------------------ | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-12-23 | 1.1.0 (5), Release, simulator, final code                    | iPhone simulator, iOS 18.5            | Flows 01 to 12 pass (586 steps)                                                                                                                                      |
-| 2026-12-23 | 1.1.0 (2), release APK signed with the debug key, final code | Android 16 emulator, Pixel 7 profile  | Flows 01 to 12 pass (577 steps), no crash                                                                                                                            |
+| 2026-12-23 | 1.1.0 (5), Release, simulator, final code                    | iPhone 17 Pro simulator, iOS 26.5     | Flows 01 to 12 pass (591 steps). The build before the sheet fix failed in 02, 03, 04, 06, 10 and 11 |
+| 2026-12-23 | 1.1.0 (5), Release, simulator, final code                    | iPhone 16e simulator, iOS 18.5        | Flows 01 to 12 pass (593 steps) |
+| 2026-12-23 | 1.1.0 (2), release APK signed with the debug key, final code | Android 16 emulator, Pixel 7 profile  | Flows 01 to 12 pass (580 steps), no crash |
+| 2026-12-23 | 1.1.0 (5), sheet fix                                         | iPhone SE and 13 mini simulators, iOS 26.5 | Every key in view in English, in Burmese with a recheck note and on its side; at the largest text size every key can be reached by scrolling. iPhone 17e: English only |
 | 2026-12-23 | 1.1.0 (5), before the last date and icon changes             | iPhone simulator, iOS 18.5            | By hand: a tapped weekly reminder opens the log, from the Home Screen and inside the app; changing the language afterwards stays on the board                        |
 | 2026-12-23 | 1.1.0 (2), before the last date change                       | Android 16 emulator                   | By hand: dark mode; text at 200% on eight screens;a due reminder arrives with its icon, and tapping it opened the round of due units; dates read in all 70 languages |
-| 2026-12-23 | 1.1.0, screenshot build                                      | iPhone 16 Pro Max simulator, iOS 18.5 | Six screens captured in 45 languages; the top of every screen and at least one full screen looked at in each; largest text size in English                           |
+| 2026-12-23 | 1.1.0, screenshot build                                      | iPhone 17 Pro Max simulator, iOS 26.5 | Six screens captured in 45 languages with the sheet fix; all six looked at in every language, scaled down |
+| 2026-12-23 | 1.1.0, earlier screenshot build                              | iPhone 16 Pro Max simulator, iOS 18.5 | Largest text size in English                           |
 | 2026-12-23 | 1.1.0 (2) and (5), final layout | Android 16 emulator and iPhone SE simulator, iOS 18.5 | Keypad with a recheck note in Burmese at 360 x 640, 360 x 656 with buttons, 375 x 667, 360 x 740 and on its side, in Khmer at 360 x 656, on the iPhone SE in Burmese: every key fully visible, none under 48 dp or 44 pt, no letter cut off |
 | 2026-12-23 | 1.1.0 (2), final code | Android 16 emulator | Keypad with a recheck note measured at eight window sizes with gesture navigation and four with buttons: every key fully visible, none under 48 dp; the same with text at 200% on the Pixel 7 profile |
 | 2026-12-23 | 1.1.0 (2), before the keypad change | Android 16 emulator | Restore through the system file picker: a good backup restores the same records; a damaged file, one from a newer version and a file from elsewhere are refused and change nothing |

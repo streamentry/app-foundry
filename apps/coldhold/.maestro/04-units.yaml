@@ -25,7 +25,9 @@ name: Add, change and delete a unit
 - assertVisible: "every 2 h.*|.*every 2 h.*"
 
 - tapOn: Edit Soup well
+# The button counts as visible while it is still behind the Save bar, so scroll to the end.
 - scrollUntilVisible: { element: { id: delete-unit } }
+- swipe: { start: "50%,70%", end: "50%,25%" }
 - tapOn: { id: delete-unit }
 - tapOn: Delete
 - assertNotVisible: "Soup well.*"
