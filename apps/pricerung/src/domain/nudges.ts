@@ -21,7 +21,7 @@ const REPEAT = 14 * DAY;
 const SILENCE = 21 * DAY;
 const CLOSE_RATIO = 0.02;
 
-/** {item}, {best} and {next} are filled from the owner's own book. Voice: a dry, observant buyer. */
+/** {item}, {best} and {next} are filled from the owner's own book. Voice: a dry, observant buyer. Titles leave suppliers to the text: a long one would push the item off the banner. */
 export const LINES: Readonly<Record<NudgeKind, readonly { readonly title: string; readonly body: string }[]>> = {
   stale: [
     { title: '{item}: still cheapest?', body: '{best} won this one a while back. Suppliers have had time to think.' },
@@ -34,8 +34,8 @@ export const LINES: Readonly<Record<NudgeKind, readonly { readonly title: string
   close: [
     { title: '{item}: barely apart', body: '{next} is within 2% of {best}. That is a phone call, not a gap.' },
     { title: 'Almost a tie on {item}', body: '{next} could take this one from {best} with a small discount.' },
-    { title: '{next} nearly had {item}', body: 'Worth telling them how close it was to {best}.' },
-    { title: 'You have leverage on {item}', body: '{best} and {next} are within 2% of each other.' },
+    { title: '{item}: a near miss', body: '{next} almost beat {best}. Worth telling them how close it was.' },
+    { title: '{item}: you have leverage', body: '{best} and {next} are within 2% of each other.' },
     { title: '{item}: two suppliers, nearly one price', body: 'When {best} and {next} are this close, delivery day can decide it.' },
     { title: 'A narrow win on {item}', body: '{best} leads {next} by less than 2%.' },
   ],

@@ -186,3 +186,19 @@ test('a reminder that fell due while the app was open is planned again, not coun
   assert.equal(next.at, due.at + 2 * DAY, 'the usual hour, once a full day has passed');
   assert.equal(settleNudges({ ...held, planned: next }, next.at + 2 * DAY).ignored, 2, 'one that was shown and left still counts');
 });
+
+test('a long supplier name never pushes the item off the banner', () => {
+  const [item] = book([quote('1', at(1)), quote('2', at(1))]).items;
+  const named = { ...item, name: 'Eggs', quotes: item.quotes.map((q, i) => ({ ...q, priceMinor: 1000 + 10 * i, supplier: ['Sysco', 'Restaurant Depot Wholesale Club'][i] })) };
+  for (const kind of ['stale', 'close']) {
+    for (let line = 0; line < LINES[kind].length; line++) {
+      const history = line === 0 ? [] : [{ kind, line: line - 1, at: at(1), itemId: 'other' }];
+      const only = { ...prefs, stale: kind === 'stale', close: kind === 'close' };
+      const n = plan({ book: { items: [named] }, prefs: only, history });
+      assert.equal(n.line, line);
+      const seen = n.title.includes('Eggs') ? n.title : n.body;
+      assert.ok(seen.indexOf('Eggs') < 20, `${kind} ${line}: "${n.title}" names the item early`);
+      assert.ok(!n.title.includes('Depot'), `${kind} ${line}: "${n.title}" leaves suppliers to the text`);
+    }
+  }
+});
