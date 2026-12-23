@@ -1,12 +1,22 @@
-# Closes the system share sheet: its close button on iOS, back on Android.
+# Closes the system share sheet: its close button up to iOS 18, a tap above it on iOS 26, which has no such button, and
+# back on Android. The name of the shared file shows whether the share sheet is still open.
 appId: app.runlumi.tiniapps.coldhold
 ---
 - runFlow:
     when: { platform: iOS }
     commands:
-      - tapOn: { id: header.closeButton }
+      - runFlow:
+          when: { visible: { id: header.closeButton } }
+          commands:
+            - tapOn: { id: header.closeButton }
+            - waitForAnimationToEnd
+      - runFlow:
+          when: { visible: "coldhold-.*" }
+          commands:
+            - tapOn: { point: "50%,8%" }
 - runFlow:
     when: { platform: Android }
     commands:
       - back
+- extendedWaitUntil: { notVisible: "coldhold-.*", timeout: 10000 }
 - extendedWaitUntil: { visible: { id: "${BACK_TO || 'share-pdf'}" }, timeout: 10000 }

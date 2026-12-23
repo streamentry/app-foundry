@@ -9,7 +9,7 @@
 - Fifth pass: those two were sound, but 5 other defects were found and changed. Someone opening the app daily never got a price check; a price moved to another supplier showed a false rise; delivered notifications stayed after "Delete all"; the product page and one notification line claimed too much. The first two have tests. A sixth pass on those changes found 1 defect in the first (a held reminder could block one due sooner); changed, with a test, not reviewed again.
 - The 11 included a large backup the app would not restore, `2.500` g read as 2.5, and an erase that could leave set-aside data behind.
 - Storage: 18 million random steps with injected write failures, damaged data and read errors. No mismatch, and nothing left after a successful erase.
-- Site page, privacy and support pages: written, built, passing `site:verify`, and looked at in a browser at desktop and 375 px. **Not deployed**; they go live when the pull request is merged.
+- Site page, privacy and support pages: written, built, passing `site:verify`, and looked at in a browser at desktop and 375 px. Live since 2026-12-23 (200 at 21:50).
 - Android release build compiles (arm64, debug-signed, not run on any device or emulator).
 - iOS and Android JavaScript bundles build. Results for the committed code are in the pull request.
 
@@ -62,4 +62,3 @@ The final code was run as a new JavaScript bundle inside the Release app built m
 - [ ] Five target users, and the comparison with rivals on the same invoices
 - [ ] Human review of the nudge lines
 - [ ] Store screenshots: none taken. The phone used is not a size the App Store asks for
-- [ ] Deployed privacy and support pages returning 200 (not checked in this pass)
