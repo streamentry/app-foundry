@@ -1,16 +1,17 @@
 import { useState, type ReactNode } from 'react';
-import { Alert, Linking, Pressable, ScrollView, Switch, Text, View } from 'react-native';
+import { Alert, Linking, Pressable, ScrollView, Switch, View } from 'react-native';
 import Constants from 'expo-constants';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Icon, type IconName } from '@foundry/icons';
+import type { IconName } from '@foundry/icons';
 import { TelemetryConsentToggle } from '@foundry/telemetry';
 import { CURRENCIES, currencyOf } from '../src/domain/money.ts';
 import { STALE_CHOICES } from '../src/domain/settings.ts';
 import { LINKS } from '../src/links.ts';
-import { pickBackup, shareBackup, shareCSV } from '../src/services/files.ts';
+import { clearExports, pickBackup, shareBackup, shareCSV } from '../src/services/files.ts';
 import { clearDelivered, refreshNudge, requestNudgePermission } from '../src/services/nudges.ts';
 import { eraseBook, getSnapshot, setBook, setSettings, useBook } from '../src/store.ts';
 import { notSaved } from '../src/ui/notSaved.ts';
+import { Glyph, Text } from '../src/ui/type.tsx';
 import { Heading, LabelCard, Note, Stamps } from '../src/ui/kit.tsx';
 import { sides, useInk } from '../src/ui/theme.ts';
 
@@ -53,7 +54,7 @@ export default function SettingsScreen() {
     Alert.alert('Replace your price book?', `The backup has ${count}. Your ${book.items.length} current ${book.items.length === 1 ? 'item' : 'items'} will be removed.`, [{ text: 'Cancel', style: 'cancel' }, { text: 'Replace', style: 'destructive', onPress: () => { apply(); } }]);
   });
   const erase = (): void => Alert.alert('Delete every item?', `${aside ? 'This includes the price book that could not be read. ' : ''}This cannot be undone. Save a backup first if you may want them again.`, [
-    { text: 'Cancel', style: 'cancel' }, { text: 'Delete all', style: 'destructive', onPress: () => { if (eraseBook()) { clearDelivered(); refreshNudge(); } else notSaved(); } },
+    { text: 'Cancel', style: 'cancel' }, { text: 'Delete all', style: 'destructive', onPress: () => { if (eraseBook()) { clearDelivered(); refreshNudge(); void run(async () => clearExports()); } else notSaved(); } },
   ]);
 
   return (
@@ -74,7 +75,7 @@ export default function SettingsScreen() {
       <Section title="Your data">
         <LabelCard style={{ paddingVertical: 2 }}>
           <Row icon="exportTable" label="Export CSV" onPress={() => void run(() => shareCSV(book, currencyOf(currency)))} disabled={!priced || busy} />
-          <Row icon="backup" label="Save backup" onPress={() => void run(() => shareBackup(book, currency))} disabled={book.items.length === 0 || busy} />
+          <Row icon="archive" label="Save backup" onPress={() => void run(() => shareBackup(book, currency))} disabled={book.items.length === 0 || busy} />
           <Row icon="restore" label="Restore backup" onPress={() => void restore()} disabled={busy || blocked} />
           <Row icon="delete" label="Delete everything" onPress={erase} disabled={blocked || (book.items.length === 0 && unreadable === 0 && !aside)} danger last />
         </LabelCard>
@@ -101,9 +102,9 @@ function Toggle({ icon, label, value, onChange }: { icon: IconName; label: strin
   const p = useInk();
   return (
     <View style={{ minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-      <Icon name={icon} size={20} color={p.ink} />
+      <Glyph name={icon} size={20} color={p.ink} />
       <Text style={{ flex: 1, color: p.ink, fontSize: 17 }}>{label}</Text>
-      <Switch value={value} onValueChange={onChange} accessibilityLabel={label} trackColor={{ true: p.best, false: p.rule }} />
+      <Switch value={value} onValueChange={onChange} accessibilityLabel={label} style={{ alignSelf: 'center' }} trackColor={{ true: p.best, false: p.rule }} />
     </View>
   );
 }
@@ -114,9 +115,9 @@ function Row({ icon, label, onPress, disabled, danger, last, link }: { icon: Ico
   return (
     <Pressable onPress={onPress} disabled={disabled} accessibilityRole={link ? 'link' : 'button'} accessibilityState={{ disabled: Boolean(disabled) }}
       style={({ pressed }) => ({ minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: 12, opacity: disabled ? 0.45 : 1, backgroundColor: pressed ? p.press : 'transparent', borderBottomWidth: last ? 0 : 1, borderColor: p.rule })}>
-      <Icon name={icon} size={20} color={color} />
+      <Glyph name={icon} size={20} color={color} />
       <Text style={{ flex: 1, color, fontSize: 17 }}>{label}</Text>
-      {link ? <Icon name="chevronRight" size={15} color={p.muted} /> : null}
+      {link ? <Glyph name="chevronRight" size={15} color={p.muted} /> : null}
     </Pressable>
   );
 }

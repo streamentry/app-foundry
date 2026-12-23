@@ -1,20 +1,22 @@
 import { useCallback } from 'react';
-import { Alert, Pressable, Text, View } from 'react-native';
+import { Alert, Pressable, View, useWindowDimensions } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Icon } from '@foundry/icons';
 import { useReviewAtRest } from '@foundry/review-request';
 import { ageDays, ageText } from '../src/domain/age.ts';
 import { rank } from '../src/domain/compare.ts';
+import { isLargeText } from '../src/domain/growth.ts';
+import { rungTops } from '../src/domain/ladder.ts';
 import { currencyOf, unitMoney, type Currency } from '../src/domain/money.ts';
 import { UNITS } from '../src/domain/units.ts';
 import type { Item } from '../src/domain/types.ts';
 import { review } from '../src/review.ts';
 import { clearDelivered, refreshNudge } from '../src/services/nudges.ts';
 import { startOver, useBook } from '../src/store.ts';
+import { Figure, Glyph, Text } from '../src/ui/type.tsx';
 import { ActionButton, EmptyState, IconButton, Note } from '../src/ui/kit.tsx';
-import { EDGE, RADIUS, figure, useInk } from '../src/ui/theme.ts';
+import { EDGE, RADIUS, useInk } from '../src/ui/theme.ts';
 
 export default function Items() {
   const p = useInk();
@@ -47,7 +49,7 @@ export default function Items() {
   return (
     <View style={{ flex: 1, paddingTop: inset.top, paddingLeft: inset.left, paddingRight: inset.right }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', paddingLeft: 16, paddingRight: 8, paddingVertical: 6 }}>
-        <Text accessibilityRole="header" style={[{ flex: 1, color: p.ink, fontSize: 34 }, figure]}>Price book</Text>
+        <Figure accessibilityRole="header" size={34} color={p.ink} style={{ flex: 1 }}>Price book</Figure>
         {items.length > 0 ? <IconButton icon="cart" label="Order" onPress={() => router.push('/order')} /> : null}
         <IconButton icon="settings" label="Settings" onPress={() => router.push('/settings')} />
       </View>
@@ -67,32 +69,37 @@ export default function Items() {
 
 function Row({ item, currency, staleDays, now }: { item: Item; currency: Currency; staleDays: number; now: number }) {
   const p = useInk();
+  const large = isLargeText(useWindowDimensions().fontScale);
   const rungs = rank(item, 'unit');
   const top = rungs[0];
   const old = top !== undefined && ageDays(top.quote.at, now) >= staleDays;
   const unit = UNITS[item.basis];
-  const widest = rungs.at(-1)?.delta ?? 0;
+  const tops = rungTops(rungs.map((r) => r.delta), top?.value ?? 0, 47, 7);
   const label = top ? `${item.name}. Lowest ${top.quote.supplier}, ${unitMoney(currency, top.value)} per ${unit.spoken}. ${rungs.length} ${rungs.length === 1 ? 'price' : 'prices'}${old ? `, ${ageText(top.quote.at, now)}` : ''}` : `${item.name}. No prices yet`;
   return (
     <Pressable onPress={() => router.push({ pathname: '/item/[id]', params: { id: item.id } })} accessibilityRole="button" accessibilityLabel={label}
       style={({ pressed }) => ({ minHeight: 78, flexDirection: 'row', alignItems: 'center', gap: 14, marginBottom: 10, borderWidth: EDGE, borderColor: p.ink, borderRadius: RADIUS, backgroundColor: pressed ? p.press : p.label, paddingHorizontal: 12, paddingVertical: 10 })}>
-      <View style={{ width: 26, height: 52 }}>
-        <View style={{ position: 'absolute', left: 11, top: 0, bottom: 0, width: 3, backgroundColor: top ? p.ink : p.rule }} />
-        {rungs.map((r) => <View key={r.quote.id} style={{ position: 'absolute', left: 0, width: 26, height: 5, top: widest > 0 ? (r.delta / widest) * 47 : 0, backgroundColor: r.best ? p.best : p.ink }} />)}
-      </View>
-      <View style={{ flex: 1, gap: 3 }}>
-        <Text numberOfLines={2} style={{ color: p.ink, fontSize: 18, fontWeight: '800' }}>{item.name}</Text>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
-          {old ? <Icon name="clock" size={14} color={p.high} weight="bold" /> : null}
-          <Text numberOfLines={2} style={{ color: old ? p.high : p.muted, fontSize: 15, fontWeight: old ? '700' : '400', flexShrink: 1 }}>{top ? `${top.quote.supplier}${old ? `, ${ageText(top.quote.at, now)}` : ''}` : 'No prices yet'}</Text>
+      {large ? null : (
+        <View style={{ width: 26, height: 52 }}>
+          <View style={{ position: 'absolute', left: 11, top: 0, bottom: 0, width: 3, backgroundColor: top ? p.ink : p.rule }} />
+          {rungs.map((r, i) => <View key={r.quote.id} style={{ position: 'absolute', left: 0, width: 26, height: 5, top: tops[i], backgroundColor: r.best ? p.best : p.ink }} />)}
         </View>
-      </View>
-      {top ? (
-        <View style={{ alignItems: 'flex-end' }}>
-          <Text style={[{ color: p.ink, fontSize: 25 }, figure]}>{unitMoney(currency, top.value)}</Text>
-          <Text style={{ color: p.muted, fontSize: 14 }}>per {unit.label}</Text>
+      )}
+      <View style={{ flex: 1, flexDirection: large ? 'column' : 'row', alignItems: large ? 'stretch' : 'center', gap: large ? 6 : 14 }}>
+        <View style={{ flex: large ? undefined : 1, gap: 3 }}>
+          <Text numberOfLines={large ? undefined : 2} style={{ color: p.ink, fontSize: 18, fontWeight: '800' }}>{item.name}</Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+            {old ? <Glyph name="clock" size={14} color={p.high} weight="bold" /> : null}
+            <Text numberOfLines={large ? undefined : 2} style={{ color: old ? p.high : p.muted, fontSize: 15, fontWeight: old ? '700' : '400', flexShrink: 1 }}>{top ? `${top.quote.supplier}${old ? `, ${ageText(top.quote.at, now)}` : ''}` : 'No prices yet'}</Text>
+          </View>
         </View>
-      ) : <Icon name="chevronRight" size={18} color={p.muted} />}
+        {top ? (
+          <View style={{ alignItems: large ? 'flex-start' : 'flex-end' }}>
+            <Figure size={25} color={p.ink}>{unitMoney(currency, top.value)}</Figure>
+            <Text style={{ color: p.muted, fontSize: 14 }}>per {unit.label}</Text>
+          </View>
+        ) : <Glyph name="chevronRight" size={18} color={p.muted} />}
+      </View>
     </Pressable>
   );
 }

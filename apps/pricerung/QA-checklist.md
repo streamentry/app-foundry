@@ -143,6 +143,14 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 
 Record one row per observed result or link to a report that lists the check IDs and devices. Record each defect, fix, and retest on its actual build.
 
+Simulator observations only. They complete no check: every check needs the signed candidate, and most need a physical device.
+
 | Check ID | Scenario and device | Expected outcome | Observed outcome | Evidence |
 | -------- | ------------------- | ---------------- | ---------------- | -------- |
-|          |                     |                  |                  |          |
+| DSN-04 | List, item, order, settings and both forms, keyboard open; iPhone SE simulator, iOS 18.5 | Nothing hidden or clipped | Defects 1, 2 and 6 found, changed and seen again. iPad and iOS 26 not seen | `QA.md`, 2026-12-24 |
+| DSN-03 | Light and dark; iPhone SE simulator, iOS 18.5 | Readable, states distinct | As expected on the screens listed. Item form not seen in dark | `QA.md`, 2026-12-24 |
+| A11Y-05 | Largest accessibility text size; iPhone SE simulator, iOS 18.5 | Every action reachable and readable | Defect 16 found, changed and seen again. Reduced motion not checked | `QA.md`, 2026-12-24 |
+| FUNC-03 | Double tap on Save, fast typing; iPhone SE simulator, iOS 18.5 | One save, no lost letters | Defects 4 and 5 found, changed and seen again | `QA.md`, 2026-12-24 |
+| NAT-05 | Reminder: allowed, declined, tapped in background, closed, over a form; iPhone SE simulator, iOS 18.5 | Right item, no lost input | Defects 13 to 15 and 17 found, changed and seen again, with a test bundle that shortens the wait | `QA.md`, 2026-12-24 |
+| DATA-03 | Restore a backup from a file; iPhone SE simulator, iOS 18.5 | Replaced only after a question | Not verified: file storage fails on this simulator | `QA.md`, 2026-12-24 |
+| DATA-05 | Delete a price, an item, everything; iPhone SE simulator, iOS 18.5 | Confirmed first, right scope | As expected. Defect 12 found, changed, cache seen empty | `QA.md`, 2026-12-24 |

@@ -1,22 +1,24 @@
-import { useState } from 'react';
-import { Alert, ScrollView, Text, View } from 'react-native';
-import { Stack, router, useLocalSearchParams } from 'expo-router';
+import { useCallback, useRef, useState, type ComponentRef } from 'react';
+import { Alert, ScrollView, View } from 'react-native';
+import { Stack, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { answerFlips, bestBy, rank, servingCost, supplierCount, type Basis } from '../../src/domain/compare.ts';
 import { removeItem, setNeed } from '../../src/domain/book.ts';
 import { currencyOf, money, unitMoney } from '../../src/domain/money.ts';
 import { amountError, parseAmount, trimNumber } from '../../src/domain/pack.ts';
+import { isStrayTap } from '../../src/domain/tap.ts';
 import { UNITS } from '../../src/domain/units.ts';
 import { refreshNudge, requestNudgePermission } from '../../src/services/nudges.ts';
 import { getSnapshot, setBook, setSettings, useBook } from '../../src/store.ts';
 import { notSaved } from '../../src/ui/notSaved.ts';
-import { ActionButton, EmptyState, Field, IconButton, LabelCard, Note, Stamps } from '../../src/ui/kit.tsx';
+import { Figure, Text } from '../../src/ui/type.tsx';
+import { ActionButton, EmptyState, Field, Footer, IconButton, LabelCard, Note, Stamps } from '../../src/ui/kit.tsx';
 import { KeyboardFill } from '../../src/ui/KeyboardFill.tsx';
 import { Ladder } from '../../src/ui/Ladder.tsx';
-import { EDGE, figure, sides, useInk } from '../../src/ui/theme.ts';
+import { EDGE, sides, useInk } from '../../src/ui/theme.ts';
 
 export default function ItemScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, justSaved } = useLocalSearchParams<{ id: string; justSaved?: string }>();
   const p = useInk();
   const inset = useSafeAreaInsets();
   const { book, currency: code, settings } = useBook();
@@ -25,6 +27,11 @@ export default function ItemScreen() {
   // Typed text belongs to one unit; after the item changes unit, the converted amount is shown instead.
   const [typed, setTyped] = useState<{ text: string; basis: string } | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const shownAt = useRef(0);
+  // Opened from the list there is no Save to double tap, so the first tap counts at once.
+  const afterSheet = useRef(justSaved === '1');
+  const page = useRef<ComponentRef<typeof ScrollView>>(null);
+  useFocusEffect(useCallback(() => { if (afterSheet.current) shownAt.current = Date.now(); afterSheet.current = true; }, []));
   if (deleting) return null;
   if (!item) return <EmptyState icon="empty" title="This item is gone"><ActionButton icon="list" label="All items" onPress={() => router.dismissAll()} /></EmptyState>;
 
@@ -60,6 +67,8 @@ export default function ItemScreen() {
 
   const needField = (
     <Field label="Needed this order" value={needText} onChangeText={changeNeed} keyboardType="decimal-pad" placeholder="Optional" suffix={unit.label}
+      // The answer for this amount is at the top, out of sight of the field on a small phone.
+      onSubmitEditing={() => page.current?.scrollTo({ y: 0 })}
       showError={badNeed === 'separator'} error={badNeed === 'separator' ? 'Write 1000 without a comma or point.' : badNeed ? 'Use a number, like 12.' : null} />
   );
 
@@ -70,10 +79,10 @@ export default function ItemScreen() {
           <IconButton icon="edit" label="Edit item" onPress={() => router.push({ pathname: '/item-form', params: { id: item.id } })} />
           <IconButton icon="delete" label="Delete item" onPress={confirmDelete} />
         </View>) }} />
-      <ScrollView keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" contentContainerStyle={{ padding: 16, ...sides(inset), gap: 18 }}>
+      <ScrollView ref={page} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" contentContainerStyle={{ padding: 16, ...sides(inset), gap: 18 }}>
         {top ? (
           <>
-            {item.need !== null ? <Stamps name="Compare by" value={mode} onChange={setBy} choices={[{ value: 'unit', label: `Per ${unit.label}`, spoken: `Per ${unit.spoken}` }, { value: 'need', label: `For ${trimNumber(item.need)} ${unit.label}`, spoken: `Whole cases for ${trimNumber(item.need)} ${unit.spoken}` }]} /> : <Text style={[{ color: p.muted, fontSize: 20 }, figure]}>Per usable {unit.label}</Text>}
+            {item.need !== null ? <Stamps name="Compare by" value={mode} onChange={setBy} choices={[{ value: 'unit', label: `Per ${unit.label}`, spoken: `Per ${unit.spoken}` }, { value: 'need', label: `For ${trimNumber(item.need)} ${unit.label}`, spoken: `Whole cases for ${trimNumber(item.need)} ${unit.label}` }]} /> : <Figure size={20} color={p.muted}>Per usable {unit.label}</Figure>}
             {flips && forNeed ? (
               <LabelCard tone="high" style={{ gap: 4 }}>
                 <Note tone="high">{`Cheapest per ${unit.label} costs more here`}</Note>
@@ -84,7 +93,7 @@ export default function ItemScreen() {
             {item.serving && mode === 'unit' ? (
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', borderTopWidth: EDGE, borderColor: p.ink, paddingTop: 10 }}>
                 <Text style={{ color: p.ink, fontSize: 17, fontWeight: '600' }}>{`${trimNumber(item.serving.size)} ${UNITS[item.serving.unit].label} serving`}</Text>
-                <Text style={[{ color: p.ink, fontSize: 25 }, figure]}>{unitMoney(currency, servingCost(top.quote, item.serving))}</Text>
+                <Figure size={25} color={p.ink}>{unitMoney(currency, servingCost(top.quote, item.serving))}</Figure>
               </View>
             ) : null}
             {needField}
@@ -106,9 +115,9 @@ export default function ItemScreen() {
           </>
         )}
       </ScrollView>
-      <View style={{ ...sides(inset), paddingTop: 10, paddingBottom: Math.max(inset.bottom, 14), borderTopWidth: EDGE, borderColor: p.ink }}>
-        <ActionButton icon="add" label="Add price" onPress={() => openPrice()} />
-      </View>
+      <Footer>
+        <ActionButton icon="add" label="Add price" onPress={() => { if (!isStrayTap(shownAt.current, Date.now())) openPrice(); }} />
+      </Footer>
     </KeyboardFill>
   );
 }

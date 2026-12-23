@@ -1,12 +1,14 @@
-import { useEffect } from 'react';
-import { AppState, Platform } from 'react-native';
-import { Stack, router } from 'expo-router';
+import { useEffect, useRef } from 'react';
+import { Alert, AppState, Platform } from 'react-native';
+import { Stack, router, usePathname } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as Notifications from 'expo-notifications';
 import { TelemetryProvider } from '@foundry/telemetry';
-import { refreshNudge } from '../src/services/nudges.ts';
+import { FORMS, onReminderTap } from '../src/domain/nudges.ts';
+import { clearDelivered, refreshNudge } from '../src/services/nudges.ts';
 import { applyDemo } from '../src/demo.ts';
 import { getSnapshot, load } from '../src/store.ts';
+import { setBackdrop } from '../src/ui/backdrop.ts';
 import { useInk } from '../src/ui/theme.ts';
 
 /** Coarse feature events (docs/TELEMETRY.md): constant names, never content. */
@@ -18,19 +20,36 @@ if (!applyDemo()) load();
 
 export default function RootLayout() {
   const p = useInk();
+  const path = usePathname();
+  const here = useRef(path);
+  useEffect(() => { here.current = path; }, [path]);
+  const sheetOpen = FORMS.includes(path);
+  useEffect(() => setBackdrop(sheetOpen), [sheetOpen, p]);
   useEffect(() => {
-    refreshNudge(true);
-    const app = AppState.addEventListener('change', (s) => { if (s === 'active') refreshNudge(true); });
+    const opened = (): void => { clearDelivered(); refreshNudge(true); };
+    opened();
+    const app = AppState.addEventListener('change', (s) => { if (s === 'active') opened(); });
     const open = (r: Notifications.NotificationResponse | null): void => {
       const id: unknown = r?.notification.request.content.data?.itemId;
-      if (typeof id !== 'string' || !getSnapshot().book.items.some((i) => i.id === id)) return;
+      const item = getSnapshot().book.items.find((i) => i.id === id);
+      if (!item) return;
       Notifications.clearLastNotificationResponse();
-      router.push({ pathname: '/item/[id]', params: { id } });
+      const show = (): void => router.push({ pathname: '/item/[id]', params: { id: item.id } });
+      const next = onReminderTap(here.current, item.id);
+      if (next === 'open') show();
+      if (next === 'ask') {
+        Alert.alert(`Open ${item.name}?`, 'What you typed here is not saved yet.', [
+          { text: 'Keep editing', style: 'cancel' },
+          { text: 'Open', style: 'destructive', onPress: () => { router.dismissAll(); show(); } },
+        ]);
+      }
     };
     // A tap that launched the app arrives before this listener exists, so it is read once here.
     open(Notifications.getLastNotificationResponse());
     const tap = Notifications.addNotificationResponseReceivedListener(open);
-    return () => { app.remove(); tap.remove(); };
+    // Only called while the app is open, where a reminder is not shown: plan it again.
+    const held = Notifications.addNotificationReceivedListener(() => refreshNudge(false, true));
+    return () => { app.remove(); tap.remove(); held.remove(); };
   }, []);
   return (
     <TelemetryProvider events={APP_EVENTS}>
