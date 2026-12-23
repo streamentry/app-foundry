@@ -5,8 +5,12 @@ ColdHold is on the App Store since 13 December 2026 (App Store ID 6843360735). I
 ## Where the listing lives
 
 - Text: one file per App Store language in `store/listing/`; `en-US.json` is the source. `store.config.js` puts them together.
+  `store/listing-play/` has the languages only Google Play lists. `tests/listings.test.mjs` checks every file.
+- Google Play: `store/play.json` (English) and `store-locales.cjs`, both made from the same files. Play has no keyword field; the
+  keywords in `store/listing-play/` are ready for the day Apple adds those languages.
 - Screenshots: `store/shots.json` (screens and captions), made as described in `docs/PUBLISH-IOS.md`, section 3.
-- App Store language list: 39. The app itself has 70; Apple has no listing for the others.
+- Languages: the app has 71. The App Store takes 50 (all used; 11 were added on 31 March 2026). Google Play takes every app
+  language except Odia and Uzbek. Uzbek is the only one without a listing in either store.
 - Category: Productivity, then Business. Free, no in-app purchases, no ads. Age rating 4+.
 - Privacy policy: <https://runlumi.app/apps/coldhold/privacy/>. Support: <https://runlumi.app/apps/coldhold/support/>.
 

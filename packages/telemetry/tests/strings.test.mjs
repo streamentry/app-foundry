@@ -65,6 +65,7 @@ const APP_LOCALES = [
   'mr',
   'my',
   'ne',
+  'or',
   'pa',
   'si',
   'sl',

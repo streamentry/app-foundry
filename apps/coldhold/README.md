@@ -66,7 +66,7 @@ or tables are embedded.
 
 ## Languages
 
-70 languages. `src/i18n/en.ts` is the source; `src/i18n/locales/<tag>.json` holds one language each and is loaded only
+71 languages. `src/i18n/en.ts` is the source; `src/i18n/locales/<tag>.json` holds one language each and is loaded only
 when it is used. The app follows the device, or the choice in Settings > Language. `@foundry/i18n` has the plural rules and the
 contract that `tests/i18n.test.mjs` runs for every language: every key, every plural form, every placeholder. Arabic, Hebrew,
 Persian and Urdu run right to left; temperatures and the keypad stay left to right.
