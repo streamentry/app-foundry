@@ -7,7 +7,7 @@
 set -euo pipefail
 MODE=${1:?ios|android}; ID=${2:?app id}
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
-KEYS=${FOUNDRY_KEYS_DIR:-/Volumes/SANDISK-Data/app-foundry/key-backups}
+KEYS=${FOUNDRY_KEYS_DIR:-/Volumes/SANDISK-Data/runlumi/app-foundry/key-backups}
 B=${FOUNDRY_BUILD_DIR:-/Volumes/SANDISK-Data/app-foundry-builds}; OUT=$B/$ID/prod
 TEAM=7MBXZKYSY4
 mkdir -p "$OUT"
