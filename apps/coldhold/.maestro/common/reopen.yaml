@@ -1,0 +1,7 @@
+# Quits and opens the app again with its records kept.
+appId: app.runlumi.tiniapps.coldhold
+---
+- launchApp:
+    stopApp: true
+    arguments: { AppleLanguages: "(en-GB)", AppleLocale: en_GB }
+- extendedWaitUntil: { visible: { id: open-settings }, timeout: 30000 }

@@ -1,0 +1,33 @@
+appId: app.runlumi.tiniapps.coldhold
+name: Tick tasks, take a tick back and edit the list
+---
+- runFlow: common/units.yaml
+- tapOn: { id: open-checklist }
+- tapOn: { id: add-starters }
+- tapOn: { id: task-opening-0 }
+- assertVisible: Enter your initials to sign.
+- inputText: JT
+- pressKey: Enter
+- tapOn: { id: task-opening-0 }
+- assertVisible: "Walk through every unit, .*JT"
+- assertVisible: 1/3
+- tapOn: { id: task-opening-0 }
+- tapOn: Not done
+- assertVisible: 0/3
+- tapOn: { id: task-opening-1 }
+- assertVisible: 1/3
+- takeScreenshot: 05-checklist
+
+- tapOn: { id: edit-tasks }
+- tapOn: { id: opening-new }
+- inputText: Lights on
+- tapOn: { id: opening-add }
+- assertVisible: Lights on
+- tapOn: { id: opening-delete-0 }
+- tapOn: Delete
+- assertNotVisible: Walk through every unit
+- tapOn: { id: close-sheet }
+- runFlow: common/sheet-closed.yaml
+- assertVisible: "Lights on"
+- runFlow: common/back.yaml
+- assertVisible: "Checklist, 1/6"

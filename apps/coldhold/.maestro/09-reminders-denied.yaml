@@ -1,0 +1,9 @@
+appId: app.runlumi.tiniapps.coldhold
+name: With notifications refused the app says so and nothing is switched on
+---
+- runFlow: { file: common/units.yaml, env: { NOTIFICATIONS: deny } }
+- tapOn: { id: open-settings }
+- tapOn: { id: open-reminders }
+- tapOn: { id: toggle-checks }
+- assertVisible: Notifications are off for ColdHold.
+- assertNotVisible: { id: open-from }

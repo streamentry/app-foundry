@@ -1,0 +1,12 @@
+# Goes back one screen: the header button on iOS (it has no id, so by its place), the system button on Android.
+appId: app.runlumi.tiniapps.coldhold
+---
+- runFlow:
+    when: { platform: iOS }
+    commands:
+      - tapOn: { point: "5%,8%" }
+      - waitForAnimationToEnd: { timeout: 2000 }
+- runFlow:
+    when: { platform: Android }
+    commands:
+      - back

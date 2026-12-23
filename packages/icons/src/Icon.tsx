@@ -3,7 +3,7 @@ import { SymbolView, type SymbolViewProps } from 'expo-symbols';
 import { ICONS, type IconName } from './registry';
 
 /** Symbols that point along the reading direction and must flip in right-to-left layouts. */
-const DIRECTIONAL: ReadonlySet<IconName> = new Set<IconName>(['chevronRight', 'chevronLeft', 'undo']);
+const DIRECTIONAL: ReadonlySet<IconName> = new Set<IconName>(['chevronRight', 'chevronLeft', 'undo', 'skip']);
 
 export type IconWeight = 'light' | 'regular' | 'medium' | 'semibold' | 'bold';
 

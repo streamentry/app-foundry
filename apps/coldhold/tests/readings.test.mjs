@@ -6,6 +6,7 @@ import {
 import {
   applySuggestion, describeLimits, hasLimits, LIMIT_SUGGESTIONS, makeUnit,
 } from '../src/domain/units.ts';
+import { parseTempInput } from '../src/domain/temperature.ts';
 import { cleanInitials } from '../src/domain/text.ts';
 
 const NOW = new Date(2026, 11, 5, 8, 5).getTime();
@@ -36,15 +37,12 @@ test('limits of 41°F and 135°F classify the converted readings consistently', 
   assert.equal(classify(parseF('41.1'), null, maxF), 'high');
   assert.equal(classify(parseF('40.9'), null, maxF), 'ok');
   const minF = applySuggestion(LIMIT_SUGGESTIONS[2], 'F').min;
-  assert.equal(minF, 572);
+  assert.equal(minF, 572.2);
   assert.equal(classify(parseF('135.0'), minF, null), 'ok');
-  assert.equal(classify(parseF('134.0'), minF, null), 'low');
+  assert.equal(classify(parseF('134.9'), minF, null), 'low');
 });
 
-function parseF(text) {
-  const [w, f] = text.split('.');
-  return Math.round(((Number(w) * 10 + Number(f)) - 320) * 5 / 9);
-}
+const parseF = (text) => parseTempInput(text, 'F');
 
 test('units validate name, kind, limits and interval', () => {
   assert.equal(hasLimits(blank), false);
@@ -54,7 +52,7 @@ test('units validate name, kind, limits and interval', () => {
   assert.throws(() => makeUnit({ ...cooler, minTenths: 60, maxTenths: 50 }), RangeError);
   assert.doesNotThrow(() => makeUnit({ ...cooler, minTenths: 50, maxTenths: 50 }));
   assert.throws(() => makeUnit({ ...cooler, maxTenths: 3001 }), RangeError);
-  assert.throws(() => makeUnit({ ...cooler, maxTenths: 1.5 }), RangeError);
+  assert.throws(() => makeUnit({ ...cooler, maxTenths: 1.55 }), RangeError);
   assert.throws(() => makeUnit({ ...cooler, intervalHours: 0 }), RangeError);
   assert.throws(() => makeUnit({ ...cooler, intervalHours: 25 }), RangeError);
   assert.throws(() => makeUnit({ ...cooler, intervalHours: 1.5 }), RangeError);
@@ -69,7 +67,7 @@ test('limits read back in words and suggestions fill editable starting values', 
   assert.equal(describeLimits(blank, f), 'No limits set');
   assert.deepEqual(applySuggestion(LIMIT_SUGGESTIONS[0], 'C'), { min: null, max: 50 });
   assert.deepEqual(applySuggestion(LIMIT_SUGGESTIONS[1], 'C'), { min: null, max: -180 });
-  assert.deepEqual(applySuggestion(LIMIT_SUGGESTIONS[1], 'F'), { min: null, max: -178 });
+  assert.deepEqual(applySuggestion(LIMIT_SUGGESTIONS[1], 'F'), { min: null, max: -177.8 });
   assert.deepEqual(applySuggestion(LIMIT_SUGGESTIONS[2], 'C'), { min: 570, max: null });
 });
 
@@ -83,9 +81,9 @@ test('an in-range reading saves without an action and snapshots the band', () =>
 });
 
 test('an out-of-range reading cannot be saved without a corrective action', () => {
-  assert.throws(() => reading(cooler, 51), /corrective action/);
-  assert.throws(() => reading(cooler, 51, { action: '   ' }), /corrective action/);
-  assert.throws(() => reading(hot, 569), /corrective action/);
+  assert.throws(() => reading(cooler, 51), /what you did/);
+  assert.throws(() => reading(cooler, 51, { action: '   ' }), /what you did/);
+  assert.throws(() => reading(hot, 569), /what you did/);
   const ok = reading(cooler, 51, { action: 'Moved food to another unit', note: 'Door left open' });
   assert.equal(ok.status, 'high');
   assert.equal(ok.action, 'Moved food to another unit');
@@ -94,7 +92,7 @@ test('an out-of-range reading cannot be saved without a corrective action', () =
 
 test('the same rule holds when a reading is rebuilt from storage', () => {
   const base = reading(cooler, 51, { action: 'Discarded food' });
-  assert.throws(() => makeReading({ ...base, action: '' }), /corrective action/);
+  assert.throws(() => makeReading({ ...base, action: '' }), /what you did/);
   assert.throws(() => makeReading({ ...base, status: 'ok' }), /does not match/);
   assert.throws(() => makeReading({ ...reading(cooler, 40), action: 'Reheated' }), /no corrective action/);
   assert.throws(() => makeReading({ ...base, bandMin: null, bandMax: null }), RangeError);
@@ -106,8 +104,8 @@ test('a unit with no limits cannot record', () => {
   assert.throws(() => reading(blank, 38), /Set limits/);
 });
 
-test('the reading must be a plausible whole tenth', () => {
-  assert.throws(() => reading(cooler, 38.5), RangeError);
+test('the reading must be plausible and no finer than a hundredth', () => {
+  assert.throws(() => reading(cooler, 38.55), RangeError);
   assert.throws(() => reading(cooler, 3001, { action: 'Other' }), RangeError);
   assert.throws(() => reading(cooler, -601, { action: 'Other' }), RangeError);
 });
@@ -115,6 +113,8 @@ test('the reading must be a plausible whole tenth', () => {
 test('initials are required, 1 to 4 letters or digits, upper-cased', () => {
   assert.equal(cleanInitials(' jd '), 'JD');
   assert.equal(cleanInitials('a1'), 'A1');
+  assert.equal(cleanInitials('राम'), 'राम');
+  assert.equal(cleanInitials('éß'), 'ÉSS');
   assert.throws(() => cleanInitials(''), RangeError);
   assert.throws(() => cleanInitials('ABCDE'), RangeError);
   assert.throws(() => cleanInitials('J D'), RangeError);

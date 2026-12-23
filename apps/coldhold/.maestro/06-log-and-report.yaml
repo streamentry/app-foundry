@@ -1,0 +1,49 @@
+appId: app.runlumi.tiniapps.coldhold
+name: The log, one unit's history and the printed report
+---
+- runFlow: common/units.yaml
+- runFlow: common/read-4.yaml
+- runFlow: { file: common/open-unit.yaml, env: { UNIT: Fridge 2 } }
+- tapOn: { id: key-9 }
+- tapOn: { id: choose-action }
+- tapOn: { id: action-0 }
+- tapOn: { id: save-reading }
+- tapOn: { id: recheck-done }
+- runFlow: common/sheet-closed.yaml
+
+- runFlow: common/top.yaml
+- tapOn: { id: open-log }
+- assertVisible: "2 readings · 1 out of range"
+- assertVisible: { id: reading-ok }
+- tapOn: { id: filter-out }
+- assertNotVisible: { id: reading-ok }
+- assertVisible: { id: reading-out }
+- tapOn: { id: filter-open }
+- assertVisible: { id: reading-out }
+- tapOn: { id: filter-all }
+- takeScreenshot: 06-log
+
+- tapOn: { id: open-report }
+- assertVisible: "2 readings · 1 out of range"
+- tapOn: { id: kitchen }
+- inputText: Corner Kitchen
+- pressKey: Enter
+- tapOn: { id: range-custom }
+- assertVisible: { id: from }
+- tapOn: { id: range-1 }
+- tapOn: { id: share-pdf }
+- extendedWaitUntil: { visible: "coldhold-.*", timeout: 20000 }
+- takeScreenshot: 06-share-pdf
+- runFlow: common/close-share.yaml
+- tapOn: { id: close-sheet }
+- runFlow: common/sheet-closed.yaml
+- runFlow: common/back.yaml
+
+- runFlow: { file: common/open-unit.yaml, env: { UNIT: Fridge 1 } }
+- tapOn: { id: open-history }
+- assertVisible: { id: span-1 }
+- tapOn: { id: span-7 }
+- assertVisible: { id: reading-ok }
+- takeScreenshot: 06-history
+- tapOn: { id: record-now }
+- assertVisible: { id: save-reading }

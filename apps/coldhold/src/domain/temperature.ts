@@ -1,10 +1,18 @@
 /**
- * Temperatures are stored as integer tenths of a degree Celsius. Fahrenheit exists only for display and entry,
- * converted with one explicit rule: round to the nearest tenth, halves away from zero. No floats are stored.
+ * Temperatures are stored in tenths of a degree Celsius. What is typed in °C is a whole number of tenths. A tenth of a
+ * degree Fahrenheit is finer than that, so what is typed in °F keeps one more decimal (40 °F is 44.4): it is shown
+ * again exactly as typed, and 0.1 °F outside a limit is outside. Conversions work in whole hundredths and round once,
+ * halves away from zero.
  */
+
+import { tEn, UserError, type TFn } from './messages.ts';
 
 export type TempScale = 'C' | 'F';
 export const TEMP_SCALES = ['C', 'F'] as const;
+
+/** Regions that read temperatures in °F by default; everyone else starts in °C. The owner can switch in Settings. */
+const FAHRENHEIT_REGIONS: ReadonlySet<string> = new Set(['US', 'LR', 'BS', 'BZ', 'KY', 'PW']);
+export const scaleForRegion = (region: string | null): TempScale => (region !== null && FAHRENHEIT_REGIONS.has(region) ? 'F' : 'C');
 
 /** Plausible thermometer range, in tenths of a degree Celsius (-60.0 to 300.0). */
 export const MIN_TENTHS_C = -600;
@@ -21,22 +29,67 @@ function assertTenths(value: number, label: string): void {
   if (!Number.isInteger(value)) throw new RangeError(`${label} must be a whole number of tenths`);
 }
 
-/** Tenths of °C to tenths of °F: F = C × 9/5 + 32, so tenthsF = (tenthsC × 9 + 1600) / 5, rounded. */
-export function cToF(tenthsC: number): number {
-  assertTenths(tenthsC, 'Temperature');
-  return roundDiv(tenthsC * 9 + 1600, 5);
+/** Whether a value is a stored temperature: tenths of °C with one decimal at most, inside the thermometer range. */
+export function isStoredTemp(tenthsC: number): boolean {
+  return tenthsC >= MIN_TENTHS_C && tenthsC <= MAX_TENTHS_C && Math.round(tenthsC * 10) / 10 === tenthsC;
 }
 
-/** Tenths of °F to tenths of °C: C = (F − 32) × 5/9, so tenthsC = (tenthsF − 320) × 5 / 9, rounded. */
+function hundredths(tenthsC: number): number {
+  const value = Math.round(tenthsC * 10);
+  if (value / 10 !== tenthsC) throw new RangeError('Temperature must be a whole number of hundredths');
+  return value;
+}
+
+/** Never -0, which would print as "0" but fail an equality check. */
+const plain = (n: number): number => (n === 0 ? 0 : n);
+
+/** Stored tenths of °C to tenths of °F: F = C × 9/5 + 32, in hundredths of °C (h × 9 + 16000) / 50, rounded. */
+export function cToF(tenthsC: number): number {
+  return plain(roundDiv(hundredths(tenthsC) * 9 + 16_000, 50));
+}
+
+/** Tenths of °F to stored tenths of °C with one decimal: C = (F − 32) × 5/9, rounded to a hundredth of a degree. */
 export function fToC(tenthsF: number): number {
   assertTenths(tenthsF, 'Temperature');
-  const c = roundDiv((tenthsF - 320) * 5, 9);
-  return c === 0 ? 0 : c;
+  return plain(roundDiv((tenthsF - 320) * 50, 9) / 10);
 }
 
-/** Stored tenths of °C to tenths in the scale the user reads. */
+/** Stored tenths of °C to whole tenths in the scale the user reads. */
 export function toScale(tenthsC: number, scale: TempScale): number {
-  return scale === 'C' ? tenthsC : cToF(tenthsC);
+  return scale === 'C' ? plain(roundDiv(hundredths(tenthsC), 10)) : cToF(tenthsC);
+}
+
+/** Mean of stored temperatures, as a stored temperature. */
+export function meanTenths(tenths: readonly number[]): number {
+  return plain(roundDiv(tenths.reduce((sum, v) => sum + hundredths(v), 0), tenths.length) / 10);
+}
+
+/**
+ * Version 1.0.0 stored limits typed in °F as whole tenths of °C, so 40 °F became 4.4 °C and read "39.9°F". Where a whole
+ * °F explains the stored value, this returns that °F exactly; every other limit stays as it is.
+ */
+export function exactLimit(tenthsC: number | null, scale: TempScale): number | null {
+  if (tenthsC === null || scale === 'C' || !Number.isInteger(tenthsC)) return tenthsC;
+  const exact = fToC(roundDiv(cToF(tenthsC), 10) * 10);
+  return roundDiv(hundredths(exact), 10) === tenthsC ? exact : tenthsC;
+}
+
+const isWholeC = (tenthsC: number): boolean => tenthsC % 10 === 0;
+const isWholeF = (tenthsC: number): boolean => roundDiv(hundredths(fToC(roundDiv(cToF(tenthsC), 10) * 10)), 10) === tenthsC;
+
+/**
+ * The scale the limits of a 1.0.0 backup were typed in, which the file does not say. Limits are nearly always whole
+ * degrees, so whichever scale explains more of them wins; the device's scale decides a tie.
+ */
+export function backupScale(limits: readonly number[], device: TempScale): TempScale {
+  const [c, f] = [limits.filter(isWholeC).length, limits.filter(isWholeF).length];
+  if (c === f) return device;
+  return f > c ? 'F' : 'C';
+}
+
+/** A difference between two stored temperatures in whole tenths of the reader's scale; it has no 32 degree offset. */
+export function differenceIn(tenthsC: number, scale: TempScale): number {
+  return plain(Math.round(scale === 'F' ? (tenthsC * 9) / 5 : tenthsC));
 }
 
 /** Tenths in the user's scale back to stored tenths of °C. */
@@ -75,10 +128,12 @@ export function formatTemp(tenthsC: number, scale: TempScale, decimalSep: Decima
 }
 
 /** Spoken form for screen readers: "41.0 degrees Fahrenheit", negatives read as "minus". */
-export function spokenTemp(tenthsC: number, scale: TempScale, decimalSep: DecimalSep = '.'): string {
+export function spokenTemp(tenthsC: number, scale: TempScale, decimalSep: DecimalSep = '.', t: TFn = tEn): string {
   const text = formatTenths(toScale(tenthsC, scale), decimalSep);
-  const words = text.startsWith('-') ? `minus ${text.slice(1)}` : text;
-  return `${words} degrees ${scale === 'C' ? 'Celsius' : 'Fahrenheit'}`;
+  const negative = text.startsWith('-');
+  const value = negative ? text.slice(1) : text;
+  if (scale === 'C') return t(negative ? 'spoken.cNeg' : 'spoken.c', { value });
+  return t(negative ? 'spoken.fNeg' : 'spoken.f', { value });
 }
 
 const INPUT_RE = /^-?\d{1,3}(\.\d)?$/;
@@ -90,7 +145,7 @@ const INPUT_RE = /^-?\d{1,3}(\.\d)?$/;
 export function parseDisplayTenths(text: string): number | null {
   const t = text.trim().replace(/^(-?\d{1,3}),(\d)$/, '$1.$2');
   if (t === '') return null;
-  if (!INPUT_RE.test(t)) throw new RangeError('Enter a temperature like 38.5 or -18.0');
+  if (!INPUT_RE.test(t)) throw new UserError('err.tempFormat');
   const negative = t.startsWith('-');
   const [whole = '0', frac = '0'] = (negative ? t.slice(1) : t).split('.');
   const value = Number(whole) * 10 + Number(frac);
@@ -102,10 +157,26 @@ export function parseTempInput(text: string, scale: TempScale): number | null {
   const display = parseDisplayTenths(text);
   if (display === null) return null;
   const stored = fromScale(display, scale);
-  if (stored < MIN_TENTHS_C || stored > MAX_TENTHS_C) {
-    throw new RangeError('That temperature is outside the range -60 °C to 300 °C (-76 °F to 572 °F)');
-  }
+  if (!isStoredTemp(stored)) throw new UserError('err.tempRange');
   return stored;
+}
+
+/**
+ * The limit a form saves. A limit that still reads as it was shown was not edited, so it stays exactly what it was:
+ * 40 °F looks like 4.4 °C, and reading that text back would move the limit.
+ */
+export function editedLimit(stored: number | null, text: string, scale: TempScale): number | null {
+  if (stored !== null && parseDisplayTenths(text) === toScale(stored, scale)) return stored;
+  return parseTempInput(text, scale);
+}
+
+/** The temperature typed on the keypad so far, or null while it is not one. "5." is still 5. */
+export function parseEntry(text: string, scale: TempScale): number | null {
+  try {
+    return parseTempInput(text.replace(/\.$/, ''), scale);
+  } catch {
+    return null;
+  }
 }
 
 /** Keypad entry text (always "." internally) shown with the device separator. */

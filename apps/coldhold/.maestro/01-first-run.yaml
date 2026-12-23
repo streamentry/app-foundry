@@ -1,0 +1,28 @@
+appId: app.runlumi.tiniapps.coldhold
+name: First run adds the units and keeps them
+tags: [smoke]
+---
+- runFlow: common/start.yaml
+- assertVisible: Welcome
+- assertVisible: Add 3 units
+- tapOn: { id: setup-hot-plus }
+- assertVisible: Add 4 units
+- tapOn: { id: setup-fridge-minus }
+- tapOn: { id: setup-freezer-minus }
+- tapOn: { id: setup-hot-minus }
+- assertVisible: Add 1 unit
+- tapOn: { id: setup-fridge-minus }
+- assertVisible: { id: setup-add, enabled: false }
+- tapOn: { id: setup-fridge-plus }
+- tapOn: { id: setup-fridge-plus }
+- tapOn: { id: setup-freezer-plus }
+- tapOn: { id: setup-hot-plus }
+- takeScreenshot: 01-setup
+- tapOn: { id: setup-add }
+- assertVisible: 4 checks due
+- assertVisible: "Fridge 1.*"
+- assertVisible: "Fridge 2.*"
+- scrollUntilVisible: { element: "Hot holding.*" }
+- runFlow: common/reopen.yaml
+- assertVisible: 4 checks due
+- assertNotVisible: Welcome

@@ -1,10 +1,12 @@
 import type { Backup, Collections } from '../domain/backup.ts';
 import { makeItem, makeTick, type ChecklistItem, type ChecklistTick, type Phase } from '../domain/checklist.ts';
 import { makeActionOption, type ActionOption } from '../domain/corrective.ts';
+import { CLOCK_DRIFT_MS } from '../domain/board.ts';
 import type { DateKey } from '../domain/dates.ts';
 import { makeReading, type Reading, type ReadingStatus } from '../domain/readings.ts';
 import { makeUnit, type HoldUnit, type UnitKind } from '../domain/units.ts';
-import { getDB, seedActions } from './db.ts';
+import { backupScale } from '../domain/temperature.ts';
+import { getDB, restoreExactLimits, savedScale, seedActions } from './db.ts';
 import { READING_COLUMNS } from './schema.ts';
 
 type UnitRow = { id: string; name: string; kind: UnitKind; min_tenths: number | null; max_tenths: number | null; interval_hours: number };
@@ -79,24 +81,62 @@ export async function saveReading(reading: Reading): Promise<void> {
   await db.runAsync(READING_INSERT, readingParams(r));
 }
 
-/** The most recent reading for every unit, by unit id. */
-export async function latestReadings(): Promise<Map<string, Reading>> {
+/**
+ * The most recent reading for every unit, by unit id. A reading dated ahead of the clock (which was wrong then) counts
+ * only when there is no other, or when it is out of range and nobody rechecked it: a problem is never hidden.
+ */
+export async function latestReadings(now = Date.now()): Promise<Map<string, Reading>> {
   const db = await getDB();
+  // One index lookup per unit. Sorting on an expression here would read every reading for every reading.
+  const newest = (where: string) => `(SELECT r.id FROM readings r WHERE r.unit_id = units.id ${where} ORDER BY r.taken_at DESC, r.id DESC LIMIT 1)`;
+  const current = "AND (r.taken_at <= ? OR (r.status <> 'ok' AND NOT EXISTS (SELECT 1 FROM readings c WHERE c.recheck_of = r.id)))";
   const rows = await db.getAllAsync<ReadingRow>(
-    `SELECT ${READING_COLUMNS} FROM readings r WHERE r.id = (
-       SELECT id FROM readings WHERE unit_id = r.unit_id ORDER BY taken_at DESC, id DESC LIMIT 1)`,
+    `SELECT ${READING_COLUMNS} FROM readings WHERE id IN (SELECT COALESCE(${newest(current)}, ${newest('')}) FROM units)`,
+    [now + CLOCK_DRIFT_MS],
   );
   return new Map(rows.map((r) => [r.unit_id, toReading(r)]));
 }
 
-/** Readings with startMs <= taken_at < endMs, newest first, capped for list performance. */
-export async function readingsBetween(startMs: number, endMs: number, limit = 3000): Promise<Reading[]> {
+/** Every reading with startMs <= taken_at < endMs, newest first; the range is the only bound unless a limit is given. */
+export async function readingsBetween(startMs: number, endMs: number, limit = -1): Promise<Reading[]> {
   const db = await getDB();
   const rows = await db.getAllAsync<ReadingRow>(
     `SELECT ${READING_COLUMNS} FROM readings WHERE taken_at >= ? AND taken_at < ? ORDER BY taken_at DESC, id DESC LIMIT ?`,
     [startMs, endMs, limit],
   );
   return rows.map(toReading);
+}
+
+/** Readings outside the range that belong to one inside it: the recheck of an out-of-range reading, or what a recheck rechecks. */
+export async function linkedReadings(startMs: number, endMs: number): Promise<Reading[]> {
+  const db = await getDB();
+  const rows = await db.getAllAsync<ReadingRow>(
+    `WITH inside AS (SELECT id, recheck_of FROM readings WHERE taken_at >= ? AND taken_at < ?)
+     SELECT ${READING_COLUMNS} FROM readings WHERE (taken_at < ? OR taken_at >= ?)
+       AND (recheck_of IN (SELECT id FROM inside) OR id IN (SELECT recheck_of FROM inside WHERE recheck_of IS NOT NULL))`,
+    [startMs, endMs, startMs, endMs],
+  );
+  return rows.map(toReading);
+}
+
+/** Readings of one unit since a moment, newest first. */
+export async function unitReadings(unitId: string, sinceMs: number, limit = 2000): Promise<Reading[]> {
+  const db = await getDB();
+  const rows = await db.getAllAsync<ReadingRow>(
+    `SELECT ${READING_COLUMNS} FROM readings WHERE unit_id = ? AND taken_at >= ? ORDER BY taken_at DESC, id DESC LIMIT ?`,
+    [unitId, sinceMs, limit],
+  );
+  return rows.map(toReading);
+}
+
+/** The people who recorded lately, most recent first, for one-tap initials on a shared device. */
+export async function recentInitials(limit = 4): Promise<string[]> {
+  const db = await getDB();
+  const rows = await db.getAllAsync<{ initials: string }>(
+    'SELECT initials FROM (SELECT initials, taken_at FROM readings ORDER BY taken_at DESC LIMIT 400) GROUP BY initials ORDER BY MAX(taken_at) DESC LIMIT ?',
+    [limit],
+  );
+  return rows.map((r) => r.initials);
 }
 
 export async function listAllReadings(): Promise<Reading[]> {
@@ -209,6 +249,8 @@ export async function replaceAll(backup: Backup): Promise<void> {
   const db = await getDB();
   const now = Date.now();
   await db.withExclusiveTransactionAsync(async (txn) => {
+    // Links between readings are checked at the end: a recheck can be dated before its reading if the clock was changed.
+    await txn.execAsync('PRAGMA defer_foreign_keys = ON');
     await txn.runAsync('DELETE FROM checklist_ticks');
     await txn.runAsync('DELETE FROM checklist_items');
     await txn.runAsync('DELETE FROM readings');
@@ -216,11 +258,14 @@ export async function replaceAll(backup: Backup): Promise<void> {
     await txn.runAsync('DELETE FROM units');
     for (const [i, u] of backup.units.entries()) await txn.runAsync(UNIT_INSERT, unitParams(u, now + i));
     for (const [i, a] of backup.actions.entries()) await txn.runAsync('INSERT INTO actions (id, label, position) VALUES (?, ?, ?)', [a.id, a.label, i]);
-    const ordered = [...backup.readings].sort((a, b) => a.takenAt - b.takenAt);
-    for (const r of ordered) await txn.runAsync(READING_INSERT, readingParams(r));
+    for (const r of backup.readings) await txn.runAsync(READING_INSERT, readingParams(r));
     for (const [i, it] of backup.items.entries()) await txn.runAsync('INSERT INTO checklist_items (id, name, phase, position) VALUES (?, ?, ?, ?)', [it.id, it.name, it.phase, i]);
     for (const t of backup.ticks) await txn.runAsync('INSERT INTO checklist_ticks (id, item_id, date, done_at, initials) VALUES (?, ?, ?, ?, ?)', [t.id, t.itemId, t.date, t.doneAt, t.initials]);
     await txn.runAsync("INSERT INTO preferences (key, value) VALUES ('actions-seeded', 'true') ON CONFLICT(key) DO UPDATE SET value=excluded.value");
+    if (backup.version === 1) {
+      const limits = backup.units.flatMap((u) => [u.minTenths, u.maxTenths]).filter((v) => v !== null);
+      await restoreExactLimits(txn, backupScale(limits, await savedScale(txn)));
+    }
   });
 }
 

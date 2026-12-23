@@ -1,4 +1,8 @@
-/** SQLite schema for ColdHold. Temperatures are integer tenths of °C; times are epoch milliseconds. */
+/**
+ * SQLite schema for ColdHold. Temperatures are tenths of °C as `temperature.ts` stores them (SQLite keeps the extra
+ * decimal of a °F entry in an INTEGER column); times are epoch milliseconds. `db.ts` upgrades older databases.
+ */
+export const SCHEMA_VERSION = 2;
 export const SCHEMA = `
   PRAGMA journal_mode = WAL;
   PRAGMA foreign_keys = ON;
@@ -28,6 +32,7 @@ export const SCHEMA = `
   );
   CREATE INDEX IF NOT EXISTS readings_by_unit ON readings(unit_id, taken_at);
   CREATE INDEX IF NOT EXISTS readings_by_time ON readings(taken_at);
+  CREATE INDEX IF NOT EXISTS readings_by_recheck ON readings(recheck_of);
   CREATE TABLE IF NOT EXISTS actions (
     id TEXT PRIMARY KEY NOT NULL,
     label TEXT NOT NULL,
@@ -49,7 +54,6 @@ export const SCHEMA = `
   );
   CREATE INDEX IF NOT EXISTS ticks_by_date ON checklist_ticks(date);
   CREATE TABLE IF NOT EXISTS preferences (key TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL);
-  PRAGMA user_version = 1;
 `;
 
 export const READING_COLUMNS = 'id, unit_id, taken_at, tenths, initials, status, band_min, band_max, action, note, recheck_of';

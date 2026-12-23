@@ -1,42 +1,63 @@
+import { Pressable, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { BOARD_WORDS } from '../src/domain/board.ts';
-import { KIND_LABELS } from '../src/domain/units.ts';
+import { Icon } from '@foundry/icons';
+import type { UnitRow } from '../src/domain/board.ts';
+import { presetOf } from '../src/domain/presets.ts';
+import { KIND_KEYS, UNIT_KINDS } from '../src/domain/units.ts';
+import { t } from '../src/i18n';
 import { useHold } from '../src/state/AppState';
-import { Body, Button, Heading, Screen, StatusTag } from '../src/ui/components';
-import { limitsCaption } from '../src/ui/describe.ts';
-import { fonts, MIN_TARGET, space, useHoldTheme } from '../src/ui/theme.ts';
+import { Badge, Button, EmptyState, IconButton, SectionLabel } from '../src/ui/components';
+import { limitsText } from '../src/ui/describe.ts';
+import { Group } from '../src/ui/rows';
+import { Screen } from '../src/ui/Screen';
+import { fonts, presetLook, space, useHoldTheme } from '../src/ui/theme.ts';
+import type { TempScale } from '../src/domain/temperature.ts';
+import { Text } from '../src/ui/Text';
+
+function UnitLine({ row, scale }: { row: UnitRow; scale: TempScale }) {
+  const { p } = useHoldTheme();
+  const { unit } = row;
+  const meta = `${limitsText(unit, scale)} · ${t('units.every', { hours: unit.intervalHours })}`;
+  return (
+    <View style={styles.row}>
+      <Pressable testID={`history-${unit.id}`} accessibilityRole="button" accessibilityLabel={`${unit.name}, ${meta}`} accessibilityHint={t('nav.history')}
+        onPress={() => router.push({ pathname: '/history', params: { unitId: unit.id } })} style={({ pressed }) => [styles.main, { opacity: pressed ? 0.6 : 1 }]}>
+        <Badge look={presetLook(p, presetOf(unit))} />
+        <View style={styles.words}>
+          <Text style={[styles.name, { color: p.ink }]}>{unit.name}</Text>
+          <Text style={[styles.meta, { color: row.status === 'noLimits' ? p.due : p.muted }]}>{meta}</Text>
+        </View>
+        <Icon name="trend" size={20} color={p.muted} />
+      </Pressable>
+      <IconButton testID={`edit-${unit.id}`} icon="edit" label={t('units.edit', { name: unit.name })} onPress={() => router.push({ pathname: '/unit-form', params: { id: unit.id } })} />
+    </View>
+  );
+}
 
 export default function Units() {
   const { p } = useHoldTheme();
   const { board, scale } = useHold();
+  const rows = [...board].sort((a, b) => a.unit.name.localeCompare(b.unit.name));
   return (
-    <Screen footer={<Button label="Add a unit" onPress={() => router.push('/unit-form')} />}>
-      <Heading title="Units" note="Name, kind, limits and check interval for each fridge, freezer, prep rail and hot-holding unit." />
-      {board.length === 0 ? <Body muted>No units yet. Add your first fridge from the board, or tap Add a unit.</Body> : null}
-      {board.map((row) => (
-        <Pressable
-          key={row.unit.id}
-          accessibilityRole="button"
-          accessibilityLabel={`${row.unit.name}, ${KIND_LABELS[row.unit.kind]}. ${limitsCaption(row, scale)}. Every ${row.unit.intervalHours} hours. Status ${BOARD_WORDS[row.status]}. Double tap to edit.`}
-          onPress={() => router.push({ pathname: '/unit-form', params: { id: row.unit.id } })}
-          style={({ pressed }) => [styles.row, { backgroundColor: p.panel, borderColor: p.rule, opacity: pressed ? 0.85 : 1 }]}
-        >
-          <View style={{ flex: 1 }}>
-            <Text style={[styles.name, { color: p.ink }]}>{row.unit.name}</Text>
-            <Text style={[styles.meta, { color: p.muted }]}>
-              {KIND_LABELS[row.unit.kind]} · {limitsCaption(row, scale)} · every {row.unit.intervalHours} h
-            </Text>
+    <Screen testID="units" footer={<Button testID="add-unit" icon="add" label={t('unitForm.add')} onPress={() => router.push('/unit-form')} />}>
+      {rows.length === 0 ? <EmptyState look={presetLook(p, 'fridge')} title={t('units.empty')} /> : null}
+      {UNIT_KINDS.map((kind) => {
+        const own = rows.filter((r) => r.unit.kind === kind);
+        return own.length === 0 ? null : (
+          <View key={kind}>
+            <SectionLabel>{t(KIND_KEYS[kind])}</SectionLabel>
+            <Group>{own.map((r) => <UnitLine key={r.unit.id} row={r} scale={scale} />)}</Group>
           </View>
-          {row.status === 'noLimits' ? <StatusTag status="noLimits" /> : null}
-        </Pressable>
-      ))}
+        );
+      })}
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  row: { minHeight: MIN_TARGET + 24, flexDirection: 'row', alignItems: 'center', gap: space.m, borderWidth: 1, borderRadius: 12, padding: space.m, marginBottom: space.s },
-  name: { fontFamily: fonts.body, fontSize: 18, fontWeight: '700' },
-  meta: { fontFamily: fonts.body, fontSize: 14, lineHeight: 20, marginTop: 2 },
+  row: { flexDirection: 'row', alignItems: 'center', paddingEnd: space.s },
+  main: { flex: 1, minHeight: 68, flexDirection: 'row', alignItems: 'center', gap: space.m, paddingStart: space.l, paddingVertical: space.m },
+  words: { flex: 1, gap: 1 },
+  name: { fontFamily: fonts.body, fontSize: 17, lineHeight: 23, fontWeight: '600' },
+  meta: { fontFamily: fonts.body, fontSize: 14, lineHeight: 19 },
 });

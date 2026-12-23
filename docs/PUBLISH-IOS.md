@@ -63,6 +63,19 @@ The listing (title, subtitle, description, keywords, categories, URLs, review no
 `apps/<app>/store/screenshots/<displayType>/*.png` (for example `APP_IPHONE_67` at 1320×2868 and
 `APP_IPAD_PRO_3GEN_129` at 2064×2752).
 
+**Screenshots in every language** (used by ColdHold; any app with demo data can use it):
+
+```bash
+node scripts/store/capture-screenshots.mjs <app> --app <App.app> --device iphone   # then again with --device ipad
+swiftc -O scripts/store/frame-screenshots.swift -o "$TMPDIR/frame" && "$TMPDIR/frame" apps/<app>/store
+```
+
+The `.app` is a Release simulator build made with `EXPO_PUBLIC_DEMO_SEED=1`. `apps/<app>/store/shots.json` names the
+screens and holds the caption of each language. Captures go to `store/raw/`, framed pictures to `store/screenshots/`
+(English, committed) and `store/localized/<language>/` (ignored by Git, made again when needed).
+`asc-push-listing.mjs` uploads the localized set of every App Store language that has one; a language without one shows
+the English pictures. `eas metadata:push` knows only the English set.
+
 The App Review contact is personal data, so it comes from the environment and never from the repository:
 
 ```bash

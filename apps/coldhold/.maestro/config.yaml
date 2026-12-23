@@ -1,0 +1,5 @@
+# `maestro test .maestro` runs the numbered flows in order. The files in common/ are steps they share.
+flows:
+  - "*.yaml"
+executionOrder:
+  continueOnFailure: true

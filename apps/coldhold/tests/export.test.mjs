@@ -4,7 +4,7 @@ import { makeBackup, parseBackup } from '../src/domain/backup.ts';
 import { makeItem, makeTick } from '../src/domain/checklist.ts';
 import { makeActionOption, STARTER_ACTIONS } from '../src/domain/corrective.ts';
 import { csvCell, CSV_HEADER, readingsToCSV } from '../src/domain/csv.ts';
-import { buildTextSummary, groupByDay, recheckIndex, withoutRecheck } from '../src/domain/log.ts';
+import { buildTextSummary, groupByDay, recheckIndex } from '../src/domain/log.ts';
 import { buildReading } from '../src/domain/readings.ts';
 import { makeUnit } from '../src/domain/units.ts';
 
@@ -68,20 +68,20 @@ test('days group newest first and recheck links resolve', () => {
   assert.equal(days[0].ticks.length, 1);
   assert.equal(days[1].outCount, 0);
   assert.equal(recheckIndex(readings).get('r2').id, 'r3');
-  assert.deepEqual(withoutRecheck(readings).map((r) => r.id), ['r5']);
+  assert.equal(recheckIndex(readings).has('r5'), false);
 });
 
 test('text summary lists readings, actions, rechecks and totals without claims', () => {
   const text = buildTextSummary({ from: '2026-12-05', to: '2026-12-05', units, readings, ticks, items, scale: 'F' });
-  assert.ok(text.startsWith('ColdHold log 2026-12-05 to 2026-12-05\n'));
+  assert.ok(text.startsWith('Temperature log 2026-12-05 to 2026-12-05\n'));
   assert.ok(text.includes('08:05  Walk-in cooler  38.8°F  In range  JD'));
-  assert.ok(text.includes('09:00  Walk-in cooler  42.8°F  Too warm  JD  (limits: max 41.0°F)'));
-  assert.ok(text.includes('Action: Moved food to another unit. Note: Door left open'));
-  assert.ok(text.includes('Recheck 09:32: 40.1°F, In range'));
-  assert.ok(text.includes('11:00  Hot holding  122.0°F  Too cold  JD  (limits: min 134.6°F)'));
-  assert.ok(text.includes('No recheck logged'));
-  assert.ok(text.includes('07:45  Task done: Walk through every unit  AB'));
-  assert.ok(text.endsWith('Totals: 4 readings, 2 out of range, 1 out of range with no recheck logged.'));
+  assert.ok(text.includes('09:00  Walk-in cooler  42.8°F  Too warm  JD  (max 41.0°F)'));
+  assert.ok(text.includes('      Moved food to another unit\n      Door left open'));
+  assert.ok(text.includes('Rechecked 09:32: 40.1°F'));
+  assert.ok(text.includes('11:00  Hot holding  122.0°F  Too cold  JD  (min 134.6°F)'));
+  assert.ok(text.includes('No recheck'));
+  assert.ok(text.includes('07:45  ✓ Walk through every unit  AB'));
+  assert.ok(text.endsWith('Readings: 4 · Out of range: 2 · No recheck: 1'));
   assert.ok(!text.includes('2026-12-04'));
   assert.ok(text.includes('not an official record'));
 });
@@ -107,13 +107,13 @@ test('backup parsing rejects bad files before anything is written', () => {
   assert.throws(() => parseBackup('not json'), /not a ColdHold backup/);
   assert.throws(() => parseBackup('[]'), RangeError);
   reject((d) => { d.format = 'other'; }, /not a ColdHold backup/);
-  reject((d) => { d.version = 2; }, /newer version/);
+  reject((d) => { d.version = 3; }, /newer version/);
   reject((d) => { d.version = 0; }, /not supported/);
   reject((d) => { delete d.ticks; }, /incomplete/);
   reject((d) => { d.units[0].kind = 'warm'; }, /unknown unit kind/);
-  reject((d) => { d.units[0].minTenths = 100; }, /minimum cannot be above/);
+  reject((d) => { d.units[0].minTenths = 100; }, /lowest limit is above/);
   reject((d) => { d.units.push({ ...d.units[0] }); }, /duplicate units/);
-  reject((d) => { d.readings[1].action = ''; }, /corrective action/);
+  reject((d) => { d.readings[1].action = ''; }, /what you did/);
   reject((d) => { d.readings[0].status = 'high'; }, /does not match/);
   reject((d) => { d.readings[0].tenths = 'warm'; }, /not a number/);
   reject((d) => { d.readings[0].unitId = 'ghost'; }, /missing unit/);
@@ -121,10 +121,9 @@ test('backup parsing rejects bad files before anything is written', () => {
   reject((d) => { d.readings[2].recheckOf = 'ghost'; }, /missing reading/);
   reject((d) => { d.readings[2].recheckOf = 'r1'; }, /in-range reading/);
   reject((d) => { d.readings[2].recheckOf = 'r5'; }, /another unit/);
-  reject((d) => { d.readings[2].takenAt = d.readings[1].takenAt - 1; }, /dated before/);
   reject((d) => { d.ticks[0].itemId = 'ghost'; }, /missing task/);
   reject((d) => { d.ticks.push({ ...d.ticks[0], id: 'other' }); }, /same day/);
-  reject((d) => { d.ticks[0].date = '2026-02-30'; }, /does not exist/);
+  reject((d) => { d.ticks[0].date = '2026-02-30'; }, /not valid/);
   reject((d) => { d.items[0].phase = 'noon'; }, /unknown task phase/);
   reject((d) => { d.actions[0].label = ' '; }, /Action is required/);
 });

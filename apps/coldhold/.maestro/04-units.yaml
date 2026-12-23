@@ -1,0 +1,31 @@
+appId: app.runlumi.tiniapps.coldhold
+name: Add, change and delete a unit
+---
+- runFlow: common/start.yaml
+- tapOn: { id: setup-one }
+- tapOn: { id: save-unit }
+- assertVisible: Choose a type first.
+- tapOn: { id: type-freezer }
+- assertVisible: { id: limit-max, text: "-18.*" }
+- tapOn: { id: limit-max-minus }
+- assertVisible: { id: limit-max, text: "-19.*" }
+- tapOn: { id: save-unit }
+- assertVisible: "Freezer.*"
+
+- tapOn: { id: open-units }
+- tapOn: { id: add-unit }
+- tapOn: { id: type-hot }
+- tapOn: { id: unit-name }
+- inputText: Soup well
+- pressKey: Enter
+- scrollUntilVisible: { element: { id: every-2 } }
+- tapOn: { id: every-2 }
+- tapOn: { id: save-unit }
+- assertVisible: "Soup well.*"
+- assertVisible: "every 2 h.*|.*every 2 h.*"
+
+- tapOn: Edit Soup well
+- scrollUntilVisible: { element: { id: delete-unit } }
+- tapOn: { id: delete-unit }
+- tapOn: Delete
+- assertNotVisible: "Soup well.*"
