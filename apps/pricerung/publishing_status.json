@@ -1,0 +1,35 @@
+{
+  "product": "Pricerung",
+  "type": "app",
+  "bundle_id": "app.runlumi.tiniapps.pricerung",
+  "version": "1.0.0",
+  "build": "1",
+  "commit": "fcd6dc11613e7031d639a7729e377f01fa9eb49e",
+  "stage": "building",
+  "demand_validated": false,
+  "updated_at": "2026-12-23T14:04:42+07:00",
+  "stores": {
+    "app_store": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "gate_failed",
+      "reason": "Screens were never seen running: the simulator tools refused this unattended run (\"require an attended session\"). Also missing: physical-device QA, scored QA checklist, performance measurements, evidence that it beats rivals, screenshots, privacy and support pages, a signed build and release:check. Separately, new submissions by launch-factory are stopped: Apple rejected six of our games under guideline 4.3(a) spam, with a warning about removal from the Developer Program. No App Store Connect record was created or looked for.",
+      "next_action": "Run the main flow in the iOS simulator in an attended session and fix what it shows.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": null
+    },
+    "google_play": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "gate_failed",
+      "reason": "Screens were never seen running: the simulator tools refused this unattended run (\"require an attended session\"). Also missing: physical-device QA, scored QA checklist, performance measurements, evidence that it beats rivals, screenshots, privacy and support pages, a signed build and release:check. No Android build was made, only the JavaScript bundle. The same stop on new submissions applies. Play Console: not checked.",
+      "next_action": "Build and run it on Android in an attended session.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": null
+    }
+  }
+}
