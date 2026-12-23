@@ -1,0 +1,61 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Pricerung support"
+  description="Answers about packs, trim, whole cases, old prices, orders, export and backups in Pricerung."
+  path="/pricerung/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Support · Pricerung</p>
+    <h1>Help with Pricerung</h1>
+
+    <div class="faq-list">
+      <section>
+        <h2>How do I type a pack?</h2>
+        <p>As the invoice prints it: 6/5 lb is six packs of 5 lb, 4x1 gal is four gallons, 40 lb is one case of 40 lb. The line under the field reads it back so you can check it.</p>
+      </section>
+      <section>
+        <h2>Why was my pack refused?</h2>
+        <p>It could be read two ways. For half a gallon write 0.5 gal; for one pack of two gallons write 1 x 2 gal. Write 1000, not 1,000. For can sizes such as #10, use the net weight printed on the can.</p>
+      </section>
+      <section>
+        <h2>What is "usable after trim"?</h2>
+        <p>The share of the case you can use once bone, fat, peel or ice is gone. At 80%, a 40 lb case is compared as 32 lb. Leave it at 100% if nothing is lost.</p>
+      </section>
+      <section>
+        <h2>Why is the cheapest per pound not always the cheapest order?</h2>
+        <p>You buy whole cases. Enter the amount under "Needed this order" and switch to the whole-case comparison. Pricerung rounds up to full cases for each supplier and ranks what you would pay.</p>
+      </section>
+      <section>
+        <h2>Which gallon and ounce does it use?</h2>
+        <p>US gallons, quarts, pints and fluid ounces. Litres and millilitres are also available.</p>
+      </section>
+      <section>
+        <h2>Why is a price marked old?</h2>
+        <p>It has not been confirmed for the number of days chosen in Settings. Open the price, check it against the latest invoice and save it again.</p>
+      </section>
+      <section>
+        <h2>Why can't I change the currency?</h2>
+        <p>It is fixed while there are prices, because Pricerung does not convert between currencies. Choose it before you enter the first price.</p>
+      </section>
+      <section>
+        <h2>Why did a price check not arrive?</h2>
+        <p>There is at most one every few days, and only when a winning price is old or two suppliers nearly tie. They pause if you ignore them. Check that notifications are allowed for Pricerung in your device settings.</p>
+      </section>
+      <section>
+        <h2>How do I move to a new phone?</h2>
+        <p>Use Settings → Save backup, keep the file somewhere you trust, then Settings → Restore backup on the new phone. Restoring replaces the items already on that phone after you confirm.</p>
+      </section>
+    </div>
+
+    <section class="contact-block">
+      <h2>Need something else?</h2>
+      {supportEmail ? <p>Email <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </section>
+  </article>
+</SiteLayout>
