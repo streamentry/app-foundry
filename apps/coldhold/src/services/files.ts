@@ -1,5 +1,5 @@
 import { Share } from 'react-native';
-import { File, Paths } from 'expo-file-system';
+import { Directory, File, Paths } from 'expo-file-system';
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
 import {
@@ -23,13 +23,22 @@ async function assertCanShare(): Promise<void> {
   if (!(await Sharing.isAvailableAsync())) throw new UserError('err.shareUnavailable');
 }
 
+/** Runs a clean-up. The system empties the cache as well; a file it is holding must not stop an export or a delete. */
+function tidy(remove: () => void): void {
+  try {
+    remove();
+  } catch {
+    // Already gone, or in use.
+  }
+}
+
 /** Deletes the copies earlier exports left in the cache. The share sheet has handed its own copy on by then. */
 export function clearExports(): void {
-  try {
-    for (const entry of Paths.cache.list()) if (entry instanceof File && entry.name.startsWith(EXPORT_PREFIX)) entry.delete();
-  } catch {
-    // The system empties the cache as well; a file it is holding must not stop an export or a delete.
-  }
+  tidy(() => {
+    for (const entry of Paths.cache.list()) if (entry instanceof File && entry.name.startsWith(EXPORT_PREFIX)) tidy(() => entry.delete());
+  });
+  // Where expo-print makes a PDF. One stays there when the app is closed or gives up before it is shared.
+  tidy(() => new Directory(Paths.cache, 'Print').delete());
 }
 
 async function shareFile(name: string, mimeType: string, content: string, title: string): Promise<void> {
@@ -83,7 +92,8 @@ export async function shareReport(options: { from: DateKey; to: DateKey; scale: 
   const { units, items, readings, linked, ticks } = await loadRange(from, to);
   const html = buildReportHtml({ ...options, units, items, readings, linked, ticks, t, language, rtl: isRTL, formatDate: dayFull, formatTime: clock });
   // Android's PDF engine can hang without a result or an error, and the buttons would stay off for good.
-  const { uri } = await within(reportLimitMs(readings.length), Print.printToFileAsync({ html, ...PAPER, margins: MARGINS }));
+  const printing = Print.printToFileAsync({ html, ...PAPER, margins: MARGINS });
+  const { uri } = await within(reportLimitMs(readings.length), printing, (late) => new File(late.uri).delete());
   const printed = new File(uri);
   const target = new File(Paths.cache, `${EXPORT_PREFIX}${from}-to-${to}.pdf`);
   if (target.exists) target.delete();

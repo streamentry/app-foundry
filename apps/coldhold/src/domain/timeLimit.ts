@@ -8,11 +8,17 @@ export function reportLimitMs(readings: number): number {
   return REPORT_BASE_MS + readings * REPORT_MS_PER_READING;
 }
 
-/** The result of `task`, or an error once `ms` have passed. For system services that can die without an answer. */
-export function within<T>(ms: number, task: Promise<T>): Promise<T> {
+/**
+ * The result of `task`, or an error once `ms` have passed. For system services that can die without an answer. The task itself
+ * goes on after that: `discard` gets a result that comes too late, to clean up what it left.
+ */
+export function within<T>(ms: number, task: Promise<T>, discard: (late: T) => void = () => {}): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const late = new Promise<never>((_, reject) => {
-    timer = setTimeout(() => reject(new UserError('err.generic', undefined, `No answer within ${ms} ms`)), ms);
+    timer = setTimeout(() => {
+      task.then(discard).catch(() => {});
+      reject(new UserError('err.generic', undefined, `No answer within ${ms} ms`));
+    }, ms);
   });
   return Promise.race([task, late]).finally(() => clearTimeout(timer));
 }

@@ -21,6 +21,28 @@ test('an error that comes after the limit is not left unhandled', async () => {
   await new Promise((resolve) => { setTimeout(resolve, 5); });
 });
 
+test('a result that comes after the limit is handed over for cleaning up', async () => {
+  let finish = () => {};
+  const task = new Promise((resolve) => { finish = resolve; });
+  const late = [];
+  await assert.rejects(within(5, task, (uri) => late.push(uri)), UserError);
+  assert.deepEqual(late, []);
+  finish('report.pdf');
+  await new Promise((resolve) => { setTimeout(resolve, 5); });
+  assert.deepEqual(late, ['report.pdf']);
+});
+
+test('a result in time is not cleaned up, and a failing clean-up is not left unhandled', async () => {
+  const late = [];
+  await within(1000, Promise.resolve('report.pdf'), (uri) => late.push(uri));
+  assert.deepEqual(late, []);
+  let finish = () => {};
+  const task = new Promise((resolve) => { finish = resolve; });
+  await assert.rejects(within(5, task, () => { throw new Error('already gone'); }), UserError);
+  finish('report.pdf');
+  await new Promise((resolve) => { setTimeout(resolve, 5); });
+});
+
 test('a long log gets more time than a short one', () => {
   assert.equal(reportLimitMs(0), 30_000);
   assert.ok(reportLimitMs(26_280) > 4 * 60_000, 'a year of readings on a slow phone');

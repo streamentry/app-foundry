@@ -11,10 +11,11 @@
 // Writes <out>/<language>/<display type>/<name>.png (default apps/<id>/store/raw, which Git ignores). Next step:
 // scripts/store/frame-screenshots.swift. Simulators need CoreSimulator, so run this outside a sandbox.
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, readFileSync, renameSync, rmSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
+import { pngRows } from './png.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const DEVICES = {
@@ -34,8 +35,8 @@ const SETTLE_MS = 700;
 const SETTLE_TRIES = 6;
 /** On a busy Mac an app can take many seconds to draw. */
 const BLANK_TRIES = 40;
-/** One flat colour compresses to about 0.023 bytes per pixel; the emptiest real screen takes more than twice that. */
-const BLANK_BYTES_PER_PIXEL = 0.035;
+/** The status bar and the home bar show on a blank screen too, so only the part between them counts. */
+const BARS_SHARE = 0.1;
 
 const arg = (name, fallback) => {
   const i = process.argv.indexOf(`--${name}`);
@@ -60,9 +61,12 @@ export function appleLocale(language) {
   return `${code}_${region}`;
 }
 
-/** Whether a PNG shows nothing but a background: the app had not drawn yet. */
+/** Whether a capture shows nothing but one background colour between the bars: the app had not drawn yet. */
 export function looksBlank(png) {
-  return png.length / (png.readUInt32BE(16) * png.readUInt32BE(20)) < BLANK_BYTES_PER_PIXEL;
+  const { rows, pixel } = pngRows(png);
+  const bar = Math.ceil(rows.length * BARS_SHARE);
+  const middle = rows.slice(bar, rows.length - bar);
+  return middle.every((row) => row.equals(middle[0]) && row.subarray(pixel).equals(row.subarray(0, row.length - pixel)));
 }
 
 function findOrCreate({ name, model }) {
@@ -79,22 +83,36 @@ function findOrCreate({ name, model }) {
 
 /**
  * Keeps a capture only when two in a row are identical, so no push animation or half-drawn list gets through. A blank screen
- * is waited out, and never kept: it would go to the store.
+ * is waited out, and never kept: it would go to the store. `take` makes a capture, `pause` waits before the next.
  */
-async function settledScreenshot(udid, file) {
-  const probe = `${file}.probe.png`;
-  sim('io', udid, 'screenshot', '--type=png', file);
-  for (let i = 0; i < BLANK_TRIES; i += 1) {
-    await sleep(SETTLE_MS);
-    sim('io', udid, 'screenshot', '--type=png', probe);
-    const [before, now] = [readFileSync(file), readFileSync(probe)];
-    renameSync(probe, file);
-    if (looksBlank(now)) continue;
-    if (before.equals(now)) return 'settled';
-    if (i >= SETTLE_TRIES) return 'moving';
+export async function settle(take, pause) {
+  let before = null;
+  let drawn = 0;
+  for (let blank = 0; blank < BLANK_TRIES; ) {
+    const png = take();
+    if (before?.equals(png)) return { state: 'settled', png };
+    if (looksBlank(png)) {
+      before = null;
+      blank += 1;
+    } else {
+      before = png;
+      drawn += 1;
+      if (drawn > SETTLE_TRIES) return { state: 'moving', png };
+    }
+    await pause();
   }
-  rmSync(file);
-  return 'blank';
+  return { state: 'blank', png: null };
+}
+
+async function settledScreenshot(udid, file) {
+  const take = () => {
+    sim('io', udid, 'screenshot', '--type=png', file);
+    return readFileSync(file);
+  };
+  const { state, png } = await settle(take, () => sleep(SETTLE_MS));
+  if (png) writeFileSync(file, png);
+  else rmSync(file);
+  return state;
 }
 
 const NOTES = {

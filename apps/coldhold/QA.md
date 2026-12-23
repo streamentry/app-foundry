@@ -64,7 +64,7 @@ Performance (signed release build, iPhone SE 3rd gen and Pixel 6a, 12 units and 
 | 2026-12-23 | 1.1.0 (2), before the keypad change | Android 16 emulator | Restore through the system file picker: a good backup restores the same records; a damaged file, one from a newer version and a file from elsewhere are refused and change nothing |
 | 2026-12-23 | 1.1.0 (2) | Android 16 emulator at 13-inch tablet size | Board, log, settings, language, report, units, keypad, history and action list: one centred column upright; board, log and history also on its side |
 | 2026-12-23 | 1.1.0 (2), before the lone-minus fix | Android 16 emulator, TalkBack on | Board, entry sheet, an out-of-range value, its action, saving and the recheck screen done by TalkBack only: every control has a name, sensible order, disabled states spoken |
-| 2026-12-23 | 1.1.0 source                                                 | Node 24                               | 277 tests pass                                                                                                                                                       |
+| 2026-12-23 | 1.1.0 source                                                 | Node 24                               | 279 tests pass                                                                                                                                                       |
 
 Not run for 1.1.0: physical devices, VoiceOver by hand, an iPad (only the same window size on Android), a store-signed build, the
 Files picker on iOS, and a review of the translations by native speakers.
