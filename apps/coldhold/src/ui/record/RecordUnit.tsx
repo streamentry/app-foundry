@@ -9,7 +9,7 @@ import { t, tn } from '../../i18n';
 import { useHold } from '../../state/AppState';
 import { Banner, Button, EmptyState, IconButton } from '../components';
 import { Screen } from '../Screen';
-import { fonts, space, tabular, useHoldTheme } from '../theme.ts';
+import { fonts, space, tabular, useHoldTheme, useShort, useSideways } from '../theme.ts';
 import { ActionStage } from './ActionStage';
 import { EntryStage } from './EntryStage';
 import { InitialsBar } from './InitialsBar';
@@ -21,8 +21,9 @@ export interface RoundPosition { readonly index: number; readonly total: number 
 
 function Progress({ index, total }: RoundPosition) {
   const { p } = useHoldTheme();
+  const short = useShort();
   return (
-    <View style={styles.progress} accessible accessibilityRole="progressbar" accessibilityLabel={t('round.progress', { n: index + 1, total })} accessibilityValue={{ min: 0, max: total, now: index + 1 }}>
+    <View style={[styles.progress, short && styles.progressShort]} accessible accessibilityRole="progressbar" accessibilityLabel={t('round.progress', { n: index + 1, total })} accessibilityValue={{ min: 0, max: total, now: index + 1 }}>
       <View style={styles.steps}>
         {Array.from({ length: total }, (_, i) => <View key={i} style={[styles.step, { backgroundColor: i <= index ? p.accent : p.well }]} />)}
       </View>
@@ -43,6 +44,8 @@ export function RecordUnit({ unit, round, params, onNext }: {
   const { p } = useHoldTheme();
   const { today, staff } = useHold();
   const form = useRecordForm(unit, params);
+  const sideways = useSideways();
+  const short = useShort();
   const [choosing, setChoosing] = useState(form.startsOnAction && form.out);
   const [saved, setSaved] = useState<Reading | null>(null);
   const many = round.total > 1;
@@ -74,6 +77,7 @@ export function RecordUnit({ unit, round, params, onNext }: {
     if (reading) { if (isOut(reading.status)) setSaved(reading); else onNext(reading); }
   };
   const actionStage = choosing && form.out;
+  const progress = many ? <Progress {...round} /> : null;
   const primary = form.out && !actionStage
     ? <Button testID="choose-action" icon="wrench" label={t('record.chooseAction')} onPress={() => setChoosing(true)} />
     : <Button testID="save-reading" icon="save" label={t('record.save')} disabled={form.tenths === null || form.saving || (form.out && form.actionId === null)}
@@ -82,14 +86,15 @@ export function RecordUnit({ unit, round, params, onNext }: {
     <>
       {header}
       <Screen key={actionStage ? 'action' : 'entry'} fill={!actionStage} footer={(
-        <View style={styles.footer}>
+        <View style={[styles.footer, short && styles.footerShort]}>
           {form.error ? <Banner tone="error" text={form.error} onDismiss={() => form.setError(null)} /> : null}
-          <InitialsBar field={form.initials} staff={staff} />
-          {primary}
+          <View style={sideways ? styles.sign : [styles.footer, short && styles.footerShort]}>
+            <View style={sideways && styles.half}><InitialsBar field={form.initials} staff={staff} /></View>
+            <View style={sideways && styles.half}>{primary}</View>
+          </View>
         </View>
       )}>
-        {many ? <Progress {...round} /> : null}
-        {actionStage ? <ActionStage unit={unit} form={form} onEdit={() => setChoosing(false)} /> : <EntryStage unit={unit} form={form} today={today} />}
+        {actionStage ? <>{progress}<ActionStage unit={unit} form={form} onEdit={() => setChoosing(false)} /></> : <EntryStage unit={unit} form={form} today={today} progress={progress} />}
       </Screen>
     </>
   );
@@ -114,7 +119,11 @@ export function RoundDone({ readings }: { readings: readonly Reading[] }) {
 
 const styles = StyleSheet.create({
   footer: { gap: space.m },
+  footerShort: { gap: space.s },
+  sign: { flexDirection: 'row', alignItems: 'flex-end', gap: space.xl },
+  half: { flex: 1 },
   progress: { flexDirection: 'row', alignItems: 'center', gap: space.m, marginBottom: space.m },
+  progressShort: { marginBottom: space.xs },
   steps: { flex: 1, flexDirection: 'row', gap: 4 },
   step: { flex: 1, height: 5, borderRadius: 3 },
   count: { fontFamily: fonts.body, fontSize: 14, fontWeight: '600' },

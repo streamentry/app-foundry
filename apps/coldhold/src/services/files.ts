@@ -14,6 +14,7 @@ import { dayEndMs, dayStartMs, type DateKey } from '../domain/dates.ts';
 import { buildTextSummary } from '../domain/log.ts';
 import { buildReportHtml } from '../domain/report.ts';
 import type { TempScale } from '../domain/temperature.ts';
+import { reportLimitMs, within } from '../domain/timeLimit.ts';
 
 const MAX_BACKUP_BYTES = 100 * 1024 * 1024;
 const EXPORT_PREFIX = 'coldhold-';
@@ -81,7 +82,9 @@ export async function shareReport(options: { from: DateKey; to: DateKey; scale: 
   clearExports();
   const { units, items, readings, linked, ticks } = await loadRange(from, to);
   const html = buildReportHtml({ ...options, units, items, readings, linked, ticks, t, language, rtl: isRTL, formatDate: dayFull, formatTime: clock });
-  const printed = new File((await Print.printToFileAsync({ html, ...PAPER, margins: MARGINS })).uri);
+  // Android's PDF engine can hang without a result or an error, and the buttons would stay off for good.
+  const { uri } = await within(reportLimitMs(readings.length), Print.printToFileAsync({ html, ...PAPER, margins: MARGINS }));
+  const printed = new File(uri);
   const target = new File(Paths.cache, `${EXPORT_PREFIX}${from}-to-${to}.pdf`);
   if (target.exists) target.delete();
   await printed.move(target);

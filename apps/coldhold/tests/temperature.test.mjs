@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
   cToF, deviceDecimalSeparator, displayEntry, formatTemp, formatTenths, fromScale, fToC, keypadPress, MAX_TENTHS_C, MIN_TENTHS_C, parseDisplayTenths,
-  parseTempInput, roundDiv, spokenTemp, toScale,
+  parseTempInput, roundDiv, spokenEntry, spokenTemp, toScale,
 } from '../src/domain/temperature.ts';
 
 test('roundDiv rounds to nearest, halves away from zero', () => {
@@ -73,6 +73,14 @@ test('formatting uses one decimal with no float arithmetic', () => {
   assert.equal(formatTemp(-180, 'F'), '-0.4°F');
   assert.equal(spokenTemp(-180, 'C'), 'minus 18.0 degrees Celsius');
   assert.equal(spokenTemp(50, 'F'), '41.0 degrees Fahrenheit');
+});
+
+test('a value is spoken in words while it is typed, exactly as far as it was typed', () => {
+  assert.equal(spokenEntry('5', 'C'), '5 degrees Celsius');
+  assert.equal(spokenEntry('-19.5', 'C'), 'minus 19.5 degrees Celsius');
+  assert.equal(spokenEntry('-19.5', 'F', ','), 'minus 19,5 degrees Fahrenheit');
+  assert.equal(spokenEntry('', 'C'), null);
+  assert.equal(spokenEntry('-', 'C'), 'minus degrees Celsius', 'the sign is heard before the first digit');
 });
 
 test('entry text parsing is strict', () => {
