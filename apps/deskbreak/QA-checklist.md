@@ -210,6 +210,8 @@ Resubmitted 2026-12-19, both still held for a manual release:
 | App Store   | 1.0.0 (4) | Build 3 pulled from review (developer rejected), build 4 attached, new screenshots, Waiting for Review, manual release. |
 | Google Play | 1.0.0 (5) | Production release replaces versionCode 4, 178 countries; in review with managed publishing on.                         |
 
+Update 2026-12-23: 1.0.0 is live on both stores (App Store Connect `READY_FOR_SALE`; public Google Play listing). The owner switched DeskBreak to automatic release, so the next version goes live as soon as it is approved. Finish the open checks and update the App Privacy and Data safety answers before submitting it, not after.
+
 Independent code review of this diff (separate reviewer, 2026-12-19) found no high or medium defects. Low findings, open, to fix in the next candidate before anyone releases:
 
 - A new move can paint one frame at its start pose before jumping to its phase (`useLoop` sets the phase in an effect). Not visible in simulator testing.
