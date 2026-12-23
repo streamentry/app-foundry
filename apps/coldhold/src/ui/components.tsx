@@ -111,7 +111,8 @@ export function IconButton({ icon, label, onPress, tone = 'accent', filled = fal
   );
 }
 
-export function Banner({ text, tone = 'info', onDismiss }: { text: string; tone?: 'info' | 'error' | 'due'; onDismiss?: () => void }) {
+/** `spoken` replaces the text for screen readers, for temperatures in words. */
+export function Banner({ text, spoken, tone = 'info', onDismiss }: { text: string; spoken?: string; tone?: 'info' | 'error' | 'due'; onDismiss?: () => void }) {
   const { p } = useHoldTheme();
   const look = {
     info: { ink: p.accent, soft: p.coldSoft, icon: 'info' },
@@ -121,7 +122,7 @@ export function Banner({ text, tone = 'info', onDismiss }: { text: string; tone?
   return (
     <View accessibilityRole="alert" accessibilityLiveRegion="polite" style={[styles.banner, { backgroundColor: look.soft }]}>
       <Icon name={look.icon} size={20} color={look.ink} weight="semibold" />
-      <Text style={[styles.bannerText, { color: p.ink }]}>{text}</Text>
+      <Text accessibilityLabel={spoken} style={[styles.bannerText, { color: p.ink }]}>{text}</Text>
       {onDismiss ? <IconButton icon="close" tone="muted" label={t('common.dismiss')} onPress={onDismiss} /> : null}
     </View>
   );

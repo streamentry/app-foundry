@@ -50,6 +50,7 @@ export const LOADERS: Readonly<Record<Exclude<LanguageTag, 'en'>, () => Dictiona
   nb: () => require('./locales/nb.json'),
   ne: () => require('./locales/ne.json'),
   nl: () => require('./locales/nl.json'),
+  or: () => require('./locales/or.json'),
   pa: () => require('./locales/pa.json'),
   pl: () => require('./locales/pl.json'),
   'pt-BR': () => require('./locales/pt-BR.json'),

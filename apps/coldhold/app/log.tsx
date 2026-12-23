@@ -10,7 +10,7 @@ import { Banner, Button, EmptyState, IconButton, SectionLabel } from '../src/ui/
 import { Choice } from '../src/ui/forms';
 import { dayTitle } from '../src/ui/format.ts';
 import { ReadingRow } from '../src/ui/log/ReadingRow';
-import { radius, space, useHoldTheme } from '../src/ui/theme.ts';
+import { radius, space, useColumnPadding, useHoldTheme } from '../src/ui/theme.ts';
 import { useLogData } from '../src/ui/useLogData.ts';
 import { Text } from '../src/ui/Text';
 
@@ -25,6 +25,7 @@ const dayMeta = (row: Extract<LogRow, { type: 'day' }>): string => [
 
 export default function Log() {
   const { p } = useHoldTheme();
+  const padding = useColumnPadding();
   const { units, scale, today } = useHold();
   const [days, setDays] = useState(PAGE_DAYS);
   const [filter, setFilter] = useState<LogFilter>('all');
@@ -63,7 +64,7 @@ export default function Log() {
               title={t(filter === 'all' ? 'log.empty' : 'log.emptyFilter')} body={t('log.window', { days })} />
           : <ActivityIndicator style={styles.loading} accessibilityLabel={t('common.loading')} color={p.accent} />}
         ListFooterComponent={data ? <View style={styles.more}><Button testID="log-earlier" kind="quiet" icon="history" label={t('log.earlier')} onPress={() => setDays((d) => d + PAGE_DAYS)} /></View> : null}
-        contentContainerStyle={styles.content}
+        contentContainerStyle={[styles.content, padding]}
       />
     </View>
   );
@@ -76,7 +77,7 @@ function DayMeta({ text, out }: { text: string; out: boolean }) {
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
-  content: { paddingHorizontal: 20, paddingTop: space.m, paddingBottom: 48 },
+  content: { paddingTop: space.m, paddingBottom: 48 },
   day: { marginBottom: space.s },
   meta: { fontSize: 14, lineHeight: 19, marginTop: -space.s },
   line: { borderStartWidth: StyleSheet.hairlineWidth, borderEndWidth: StyleSheet.hairlineWidth, borderTopWidth: StyleSheet.hairlineWidth },

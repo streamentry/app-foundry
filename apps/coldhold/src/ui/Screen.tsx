@@ -2,7 +2,8 @@ import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { KeyboardFill } from './KeyboardFill';
-import { space, useHoldTheme } from './theme.ts';
+import { COLUMN, sideMargin } from './layout.ts';
+import { space, useHoldTheme, useShort } from './theme.ts';
 import { useKeyboardVisible } from './useKeyboardVisible.ts';
 
 /** `divided` draws a line above it, so what scrolls behind the footer does not read as part of it. */
@@ -11,7 +12,7 @@ function Footer({ children, divided }: { children: ReactNode; divided: boolean }
   const insets = useSafeAreaInsets();
   const keyboard = useKeyboardVisible();
   return (
-    <View style={[styles.footer, { paddingBottom: Math.max(keyboard ? 0 : insets.bottom, space.m), backgroundColor: p.canvas, borderTopColor: p.rule, borderTopWidth: divided ? StyleSheet.hairlineWidth : 0 }]}>
+    <View style={[styles.footer, { paddingHorizontal: sideMargin(Math.max(insets.left, insets.right)), paddingBottom: Math.max(keyboard ? 0 : insets.bottom, space.m), backgroundColor: p.canvas, borderTopColor: p.rule, borderTopWidth: divided ? StyleSheet.hairlineWidth : 0 }]}>
       <View style={[styles.column, styles.footerRow]}>{children}</View>
     </View>
   );
@@ -25,6 +26,7 @@ function Footer({ children, divided }: { children: ReactNode; divided: boolean }
 export function Screen({ children, footer, fill = false, headerless = false, testID }: { children: ReactNode; footer?: ReactNode; fill?: boolean; headerless?: boolean; testID?: string }) {
   const { p } = useHoldTheme();
   const insets = useSafeAreaInsets();
+  const tight = useShort() && fill;
   return (
     <KeyboardFill style={{ backgroundColor: p.canvas }}>
       {headerless ? <View style={{ height: insets.top }} /> : null}
@@ -33,7 +35,7 @@ export function Screen({ children, footer, fill = false, headerless = false, tes
         contentInsetAdjustmentBehavior="automatic"
         keyboardDismissMode="interactive"
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={[styles.scroll, fill && styles.fill, { paddingBottom: footer ? space.m : space.xxl + insets.bottom }]}
+        contentContainerStyle={[styles.scroll, fill && styles.fill, { paddingHorizontal: sideMargin(Math.max(insets.left, insets.right)), paddingBottom: footer ? space.m : space.xxl + insets.bottom }, tight && styles.tight]}
       >
         <View style={[styles.column, fill && styles.fill]}>{children}</View>
       </ScrollView>
@@ -43,9 +45,11 @@ export function Screen({ children, footer, fill = false, headerless = false, tes
 }
 
 const styles = StyleSheet.create({
-  scroll: { paddingHorizontal: 20, paddingTop: space.m },
+  scroll: { paddingTop: space.m },
   fill: { flexGrow: 1 },
-  column: { width: '100%', maxWidth: 720, alignSelf: 'center' },
-  footer: { paddingHorizontal: 20, paddingTop: space.m },
+  /** On a short phone the height goes to the keys: lines in Burmese or Khmer are half as tall again as in English. */
+  tight: { paddingTop: space.xs, paddingBottom: space.xs },
+  column: { width: '100%', maxWidth: COLUMN, alignSelf: 'center' },
+  footer: { paddingTop: space.m },
   footerRow: { gap: space.s },
 });

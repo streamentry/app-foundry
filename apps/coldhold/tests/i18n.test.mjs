@@ -18,8 +18,8 @@ const dictionary = (tag) => JSON.parse(readFileSync(join(root, 'src/i18n/locales
 const translator = (tag) => createTranslator(en, tag === 'en' ? null : dictionary(tag), tag);
 const TRANSLATED = LANGUAGE_TAGS.filter((tag) => tag !== 'en');
 
-test('seventy languages, each with a native name, a loader and a dictionary file', () => {
-  assert.equal(LANGUAGE_TAGS.length, 70);
+test('seventy-one languages, each with a native name, a loader and a dictionary file', () => {
+  assert.equal(LANGUAGE_TAGS.length, 71);
   assert.ok(LANGUAGE_TAGS.every((tag) => LANGUAGES[tag].trim() !== ''));
   assert.deepEqual(Object.keys(LOADERS).sort(), [...TRANSLATED].sort());
   assert.deepEqual(readdirSync(join(root, 'src/i18n/locales')).sort(), TRANSLATED.map((tag) => `${tag}.json`).sort());

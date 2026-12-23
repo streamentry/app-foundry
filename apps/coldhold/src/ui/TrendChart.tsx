@@ -1,8 +1,8 @@
-import { useState } from 'react';
 import { StyleSheet, View, type ColorValue } from 'react-native';
 import type { ChartModel } from '../domain/trend.ts';
 import { fonts, radius, space, tabular, useHoldTheme } from './theme.ts';
 import { Text } from './Text';
+import { useWidth } from './useWidth.ts';
 
 const HEIGHT = 180;
 const DOT = 8;
@@ -34,14 +34,14 @@ export function TrendChart({ model, maxLabel, minLabel, fromLabel, toLabel }: {
   model: ChartModel; maxLabel: string | null; minLabel: string | null; fromLabel: string; toLabel: string;
 }) {
   const { p } = useHoldTheme();
-  const [width, setWidth] = useState(0);
+  const { width, measured } = useWidth();
   const inner = Math.max(0, width - DOT * 2);
   const points = model.points.map((pt) => ({ ...pt, px: DOT + pt.x * inner, py: pt.y * HEIGHT }));
   const [top, bottom] = [model.bandTop * HEIGHT, model.bandBottom * HEIGHT];
   const label = [styles.label, tabular, { color: p.muted }];
   return (
     <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={styles.chart}>
-      <View onLayout={(e) => setWidth(e.nativeEvent.layout.width)} style={[styles.plot, { backgroundColor: p.well }]}>
+      <View {...measured} style={[styles.plot, { backgroundColor: p.well }]}>
         <View style={[styles.band, { top, height: bottom - top, backgroundColor: p.okSoft }]} />
         {model.bandTop > 0 ? <View style={[styles.limit, { top, backgroundColor: p.ok }]} /> : null}
         {model.bandBottom < 1 ? <View style={[styles.limit, { top: bottom, backgroundColor: p.ok }]} /> : null}

@@ -3,12 +3,13 @@ import { ActivityIndicator, FlatList, Pressable, StyleSheet, View } from 'react-
 import { Icon } from '@foundry/icons';
 import { chooseLanguage, languageChoice, t } from '../src/i18n';
 import { ENGLISH_NAMES, LANGUAGES, LANGUAGE_TAGS, type LanguageTag } from '../src/i18n/languages.ts';
-import { fonts, MIN_TARGET, radius, space, useHoldTheme } from '../src/ui/theme.ts';
+import { fonts, MIN_TARGET, radius, space, useColumnPadding, useHoldTheme } from '../src/ui/theme.ts';
 import { Text, TextInput } from '../src/ui/Text';
 
 /** Each language under its own name, so anyone on a shared device can find theirs whatever is showing now. */
 export default function Language() {
   const { p } = useHoldTheme();
+  const padding = useColumnPadding();
   const [query, setQuery] = useState('');
   const [busy, setBusy] = useState(false);
   const needle = query.trim().toLowerCase();
@@ -27,7 +28,7 @@ export default function Language() {
       contentInsetAdjustmentBehavior="automatic"
       keyboardShouldPersistTaps="handled"
       style={{ backgroundColor: p.canvas }}
-      contentContainerStyle={styles.content}
+      contentContainerStyle={[styles.content, padding]}
       ListHeaderComponent={(
         <View style={[styles.search, { backgroundColor: p.well }]}>
           {busy ? <ActivityIndicator color={p.accent} /> : <Icon name="search" size={20} color={p.muted} />}
@@ -53,7 +54,7 @@ export default function Language() {
 }
 
 const styles = StyleSheet.create({
-  content: { paddingHorizontal: 20, paddingTop: space.m, paddingBottom: 48, width: '100%', maxWidth: 760, alignSelf: 'center' },
+  content: { paddingTop: space.m, paddingBottom: 48 },
   search: { flexDirection: 'row', alignItems: 'center', gap: space.s, minHeight: MIN_TARGET + 4, paddingHorizontal: space.m, borderRadius: radius.control, marginBottom: space.s },
   input: { flex: 1, minHeight: MIN_TARGET, fontFamily: fonts.body, fontSize: 17, paddingVertical: 0 },
   row: { minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: space.m, paddingVertical: space.s, paddingHorizontal: space.xs, borderBottomWidth: StyleSheet.hairlineWidth },

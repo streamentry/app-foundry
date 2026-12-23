@@ -6,7 +6,8 @@ Record only what was actually run. Results for each version are in the table at 
 
 - `npm test -w @foundry/coldhold`: temperature conversion and rounding, keypad, band checks at exact boundaries, the
   corrective-action rule, board status and order, rounds, trends, reminder planning, checklist reset, CSV escaping, the printed
-  report, backup round trip and rejection, palette contrast, and all 70 languages (keys, plural forms, placeholders).
+  report, backup round trip and rejection, palette contrast, and all 71 languages (keys, plural forms, placeholders).
+- `tests/listings.test.mjs`: the store text of every language (fields, lengths, bullets, no claims, no wasted keywords).
 - `npm run typecheck -w @foundry/coldhold`, `npx eslint apps/coldhold`, `node scripts/check-pro-vertical-apps.mjs coldhold`.
 
 ## Screen flows (Maestro, `.maestro/`)
@@ -26,6 +27,7 @@ Install a Release build made without `EXPO_PUBLIC_DEMO_SEED` on a booted simulat
 | 08-reminders, 09-reminders-denied | the offer, switches and times, permission refused                                                                                       |
 | 10-actions-and-delete             | corrective actions, backup file, both delete questions                                                                                  |
 | 11-fahrenheit                     | a °F limit stays a whole number, 0.1 °F outside it needs an action, a value is shown as typed, renaming a unit in °C keeps its °F limit |
+| 12-sideways                       | turning the phone while typing keeps the number, every key and the main button in view on its side, action and save |
 
 ## By hand (iOS and Android, light and dark)
 
@@ -39,6 +41,8 @@ Install a Release build made without `EXPO_PUBLIC_DEMO_SEED` on a booted simulat
 - [ ] Status is readable in words with colour removed. Reduce Motion: the band marker appears in place.
 - [ ] VoiceOver and TalkBack: a unit card reads name, kind, status, last reading, limits, next check; keys have names.
 - [ ] Largest text size: the keypad is reachable, no word is broken, nothing is cut off.
+- [ ] Keypad with a recheck note in a round: every key fully visible at 375 × 667, 360 × 640, 360 × 740 and on a phone on its side,
+      also with three-button navigation (its bar is at the side then).
 - [ ] iPad and landscape: one centred column. Right to left: layouts mirror, temperatures and the band do not.
 - [ ] Long languages (German, Finnish, Tamil) fit on tiles, buttons and chips.
 
@@ -50,12 +54,17 @@ Performance (signed release build, iPhone SE 3rd gen and Pixel 6a, 12 units and 
 
 | Date       | Build                                                        | Device                                | Result                                                                                                                                                               |
 | ---------- | ------------------------------------------------------------ | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-12-23 | 1.1.0 (5), Release, simulator, final code                    | iPhone simulator, iOS 18.5            | Flows 01 to 11 pass (539 steps)                                                                                                                                      |
-| 2026-12-23 | 1.1.0 (2), release APK signed with the debug key, final code | Android 16 emulator, Pixel 7 profile  | Flows 01 to 11 pass (530 steps), no crash                                                                                                                            |
+| 2026-12-23 | 1.1.0 (5), Release, simulator, final code                    | iPhone simulator, iOS 18.5            | Flows 01 to 12 pass (586 steps)                                                                                                                                      |
+| 2026-12-23 | 1.1.0 (2), release APK signed with the debug key, final code | Android 16 emulator, Pixel 7 profile  | Flows 01 to 12 pass (577 steps), no crash                                                                                                                            |
 | 2026-12-23 | 1.1.0 (5), before the last date and icon changes             | iPhone simulator, iOS 18.5            | By hand: a tapped weekly reminder opens the log, from the Home Screen and inside the app; changing the language afterwards stays on the board                        |
 | 2026-12-23 | 1.1.0 (2), before the last date change                       | Android 16 emulator                   | By hand: dark mode; text at 200% on eight screens;a due reminder arrives with its icon, and tapping it opened the round of due units; dates read in all 70 languages |
-| 2026-12-23 | 1.1.0, screenshot build                                      | iPhone 16 Pro Max simulator, iOS 18.5 | Six screens captured in 34 languages; the top of every screen and at least one full screen looked at in each; largest text size in English                           |
-| 2026-12-23 | 1.1.0 source                                                 | Node 24                               | 181 tests pass                                                                                                                                                       |
+| 2026-12-23 | 1.1.0, screenshot build                                      | iPhone 16 Pro Max simulator, iOS 18.5 | Six screens captured in 45 languages; the top of every screen and at least one full screen looked at in each; largest text size in English                           |
+| 2026-12-23 | 1.1.0 (2) and (5), final layout | Android 16 emulator and iPhone SE simulator, iOS 18.5 | Keypad with a recheck note in Burmese at 360 x 640, 360 x 656 with buttons, 375 x 667, 360 x 740 and on its side, in Khmer at 360 x 656, on the iPhone SE in Burmese: every key fully visible, none under 48 dp or 44 pt, no letter cut off |
+| 2026-12-23 | 1.1.0 (2), final code | Android 16 emulator | Keypad with a recheck note measured at eight window sizes with gesture navigation and four with buttons: every key fully visible, none under 48 dp; the same with text at 200% on the Pixel 7 profile |
+| 2026-12-23 | 1.1.0 (2), before the keypad change | Android 16 emulator | Restore through the system file picker: a good backup restores the same records; a damaged file, one from a newer version and a file from elsewhere are refused and change nothing |
+| 2026-12-23 | 1.1.0 (2) | Android 16 emulator at 13-inch tablet size | Board, log, settings, language, report, units, keypad, history and action list: one centred column upright; board, log and history also on its side |
+| 2026-12-23 | 1.1.0 (2), before the lone-minus fix | Android 16 emulator, TalkBack on | Board, entry sheet, an out-of-range value, its action, saving and the recheck screen done by TalkBack only: every control has a name, sensible order, disabled states spoken |
+| 2026-12-23 | 1.1.0 source                                                 | Node 24                               | 279 tests pass                                                                                                                                                       |
 
-Not run for 1.1.0: physical devices, VoiceOver and TalkBack by hand, iPad, a store-signed build, restore through the system file picker, and a
-review of the translations by native speakers.
+Not run for 1.1.0: physical devices, VoiceOver by hand, an iPad (only the same window size on Android), a store-signed build, the
+Files picker on iOS, and a review of the translations by native speakers.

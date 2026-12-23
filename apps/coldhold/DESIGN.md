@@ -39,8 +39,9 @@ cannot record.
 Storage: temperatures are tenths of °C internally, with one more decimal for values typed in °F, so they are shown again exactly as typed. Due =
 last reading time + interval, and the board recomputes on app focus.
 
-**Typography / type scales / number treatment:** Very large keypad digits (34pt) and a 56pt value display, both
-tabular. System sans.
+**Typography / type scales / number treatment:** Large keypad digits (30pt) and a 68pt value display (52 or 40pt on short
+screens), both tabular. System sans. Thai, Burmese, Khmer, Arabic and Indian scripts use the line height of their own font: a fixed one
+cuts off their marks. `src/ui/Text.tsx` does this for every text.
 
 **Semantic light + dark palettes:** Ice and ember.
 - Light: canvas `#EEF3F8`, panel `#FFFFFF`, well `#DEE7F0`, ink `#101B26`, muted `#475665`, rule `#C2CEDA`,
@@ -48,8 +49,8 @@ tabular. System sans.
 - Dark: canvas `#0A1119`, panel `#121C27`, well `#1A2634`, ink `#E8EFF6`, muted `#A6B4C2`, rule `#2B3A4B`,
   cold `#82BCEB`, hot `#FFA27E`, ok `#7FD19A`, out `#FF9C9C`, due `#FFBA73`, accent `#82BCEB`, onAccent `#061424`.
 
-**Shape / spacing / density:** Full-width unit rows, 72pt tall, with an embedded 8pt band scale. Keypad keys are 72pt
-squares with 12pt corners.
+**Shape / spacing / density:** Full-width unit rows, 72pt tall, with an embedded 8pt band scale. Keypad keys fill the
+width, up to 62pt tall with 14pt corners, and never shorter than a full touch target (44pt on iOS, 48dp on Android).
 
 **Art direction, image roles, and sources:** None. The icon is an original thermometer bulb split blue/ember (SVG
 in-repo).
@@ -64,9 +65,15 @@ units sort first.
 **Platform differences and native components:** iOS form sheet with detents, an Android bottom-sheet-styled modal,
 local notifications for rechecks and the share sheet.
 
-**Localization / RTL / dynamic-type checks:** 70 languages, four right to left. Rows wrap their value under the label when
+**Localization / RTL / dynamic-type checks:** 71 languages, four right to left. Rows wrap their value under the label when
 both do not fit; tiles and cards stack at large text sizes, so words are never broken. The keypad keeps its order in RTL (digits are LTR). Large text keeps the
 keypad on screen by shrinking the spacing first.
+
+**Screen sizes and rotation:** Content is one centred column of at most 720pt, clear of a camera cutout or navigation bar at the
+side. Every key stays in view while typing, also with a recheck note: the keys take the free height first, and short screens
+(under 730pt between the system bars) use a smaller number, tighter gaps and one line for the note. Under 610pt, such as 360 x 640, the note also takes the place of the
+coloured band, whose message is in the words above it. A phone on its side shows
+the reading beside the keys, in three rows with 1 to 9 in their usual places. Turning the phone keeps what was typed.
 
 **Usability targets:** A new staff member records a reading in under 10 seconds unaided. An out-of-range reading
 always has an action.

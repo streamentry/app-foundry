@@ -1,8 +1,10 @@
 import { Platform, useColorScheme, useWindowDimensions, type TextStyle } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { DARK, LIGHT, type HoldPalette } from './palette.ts';
 import type { IconName } from '@foundry/icons';
 import type { BoardStatus } from '../domain/board.ts';
 import type { Preset } from '../domain/presets.ts';
+import { columnPadding, isShort, isSideways } from './layout.ts';
 
 export type { HoldPalette } from './palette.ts';
 
@@ -24,10 +26,31 @@ export function useHoldTheme(): { p: HoldPalette; dark: boolean } {
   return { p: dark ? DARK : LIGHT, dark };
 }
 
-/** Compact layouts (short screens or large text) shrink spacing before anything leaves the screen. */
-export function useCompact(): boolean {
-  const { height, fontScale } = useWindowDimensions();
-  return height < 700 || fontScale > 1.3;
+/** Short screens tighten the reading so every key stays in view. With large text the sheet scrolls instead. */
+export function useShort(): boolean {
+  const usable = useUsableHeight();
+  const stacked = useStacked();
+  return isShort(usable) && !stacked;
+}
+
+/** Window height between the status bar and the navigation bar or home indicator. */
+export function useUsableHeight(): number {
+  const { height } = useWindowDimensions();
+  const { top, bottom } = useSafeAreaInsets();
+  return height - top - bottom;
+}
+
+/** Side padding for a full-width list, so its rows line up with the column of every other screen. */
+export function useColumnPadding(): { paddingHorizontal: number } {
+  const { width } = useWindowDimensions();
+  const { left, right } = useSafeAreaInsets();
+  return { paddingHorizontal: columnPadding(width, Math.max(left, right)) };
+}
+
+/** Two columns on a phone turned sideways. With large text one column scrolls instead. */
+export function useSideways(): boolean {
+  const { width, height, fontScale } = useWindowDimensions();
+  return isSideways(width, height) && fontScale <= 1.3;
 }
 
 /** For labels in narrow tiles: a single word shrinks to fit instead of breaking in the middle, several words take two lines. */

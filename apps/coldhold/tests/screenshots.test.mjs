@@ -105,7 +105,7 @@ test('route prefill converts °C to the display scale and ignores invalid values
 test('shots.json has a caption for every language with a store listing', () => {
   const shots = read('shots.json');
   const languages = new Set(listings.map(languageOf));
-  assert.equal(listings.length, 39);
+  assert.equal(listings.length, 50);
   assert.ok(!languages.has(undefined));
   assert.equal(new Set(shots.map((s) => s.name)).size, 6);
   assert.ok(shots.some((s) => s.appearance === 'dark'));
