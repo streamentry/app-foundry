@@ -43,7 +43,7 @@ Estimate add a price item in the price list and add it as a line.
 
 Apple: Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID). Data Used to Track You: none. Collection can be turned off in Settings.
 Google Play Data safety: App activity (App interactions) and Device or other IDs. Collected, not shared, encrypted in transit, purpose Analytics. Can be turned off in Settings.
-No third-party analytics and no tracking. Sends anonymous usage statistics (app opens, session length, feature counts) to our own server. Not linked to you, not used for tracking. Turn it off in Settings. Jobs and prices stay in a local database. Files leave the device only when the user shares a PDF, CSV or backup.
+No third-party analytics or ad tracking. Sends anonymous usage statistics (app opens, session length, feature counts) to our own server to count monthly active installs. Not linked to you, not used for tracking. Turn it off in Settings. Jobs and prices stay in a local database. Files leave the device only when the user shares a PDF, CSV or backup.
 
 ## Assets still needed
 

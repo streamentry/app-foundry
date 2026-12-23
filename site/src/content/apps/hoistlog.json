@@ -41,7 +41,7 @@
     },
     {
       "q": "Where are my records stored?",
-      "a": "On your device, in a local database. There is no cloud sync and no tracking. CSV and backup files are created only when you ask. Anonymous usage statistics are on until you turn them off in Settings."
+      "a": "On your device, in a local database. There is no cloud sync and no third-party tracking. CSV and backup files are created only when you ask. Anonymous usage statistics are on until you turn them off in Settings."
     },
     {
       "q": "Where do the task names and intervals come from?",
@@ -50,10 +50,6 @@
     {
       "q": "Does HoistLog decide if a unit is safe?",
       "a": "No. The red-tagged flag only records how you described a finding. HoistLog is not an inspection, code-compliance or safety tool."
-    },
-    {
-      "q": "Is HoistLog available to download?",
-      "a": "HoistLog is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
     }
   ],
   "related": ["liftsheet", "coilnote", "flarecheck"]

@@ -50,7 +50,7 @@ sends anonymous usage statistics (see the privacy label).
 
 Apple: Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID). Data Used to Track You: none. Collection can be turned off in Settings.
 Google Play Data safety: App activity (App interactions) and Device or other IDs. Collected, not shared, encrypted in transit, purpose Analytics. Can be turned off in Settings.
-No tracking. Sends anonymous usage statistics (app opens, session length, feature counts) to our own server. Not linked to you, not used for tracking. Turn it off in Settings. Records (including client names and addresses the user types) are stored only on the device and are never part of the statistics. The share sheet is user-initiated.
+No third-party analytics or ad tracking. Sends anonymous usage statistics (app opens, session length, feature counts) to our own server to count monthly active installs. Not linked to you, not used for tracking. Turn it off in Settings. Records (including client names and addresses the user types) are stored only on the device and are never part of the statistics. The share sheet is user-initiated.
 
 ## Screenshots
 

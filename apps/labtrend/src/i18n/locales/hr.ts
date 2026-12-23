@@ -218,7 +218,7 @@ const hr: Strings = {
   supportSpoken: 'Otvori stranicu podrške',
   version: (v) => `Verzija ${v}`,
   yourData: 'Vaši podaci',
-  staysOnDevice: 'Ostaje na ovom uređaju. Ništa se ne šalje dok ne podijelite datoteku.',
+  staysOnDevice: 'Unosi ostaju na ovom uređaju. Anonimna statistika korištenja uključena je dok je ne isključite u Postavkama.',
   noBackupYet: 'Još nema datoteke sigurnosne kopije',
   backupMade: (date) => `Datoteka sigurnosne kopije izrađena ${date}`,
   backupStale: (days, date) => `Zadnja datoteka sigurnosne kopije starija je od ${days} ${form(days, 'dana', 'dana', 'dana')} (${date})`,

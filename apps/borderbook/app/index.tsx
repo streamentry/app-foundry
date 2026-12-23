@@ -5,6 +5,7 @@ import { FlashList } from '@shopify/flash-list';
 import { Icon } from '@foundry/icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { placesUsed, roomFrom, sortTrips, type Trip } from '../src/domain/index.ts';
+import { useDemoRoute } from '../src/demo';
 import { useApp } from '../src/state/AppState';
 import { Button, EmptyState, IconButton, Screen, SectionLabel } from '../src/ui/components';
 import { ErrorRecovery } from '../src/ui/ErrorRecovery';
@@ -41,6 +42,7 @@ export default function Home() {
     () => new Map(records.rules.map((r) => [r.id, roomFrom(r, records.trips, today, today)])),
     [records.rules, records.trips, today],
   );
+  useDemoRoute(!app.loading && records.settings.setupDone);
 
   if (app.loading) {
     return <View style={[styles.center, { backgroundColor: p.canvas }]}><ActivityIndicator accessibilityLabel="Opening your records" color={p.accent} /></View>;

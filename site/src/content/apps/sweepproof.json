@@ -53,10 +53,6 @@
     {
       "q": "Where is my data stored?",
       "a": "Your sites, visits and reports stay on your device. There is no account. You can export CSV, make a backup file and restore it later. Anonymous usage statistics are on until you turn them off in Settings."
-    },
-    {
-      "q": "Is SweepProof available to download?",
-      "a": "SweepProof is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
     }
   ],
   "related": ["drytrace", "flarecheck", "coldhold"]

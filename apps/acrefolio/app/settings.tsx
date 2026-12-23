@@ -116,7 +116,7 @@ export default function Settings() {
       </View>
 
       <SectionLabel>Your records</SectionLabel>
-      <Body muted>Stays on this device. Nothing is uploaded unless you send a file.</Body>
+      <Body muted>Your records stay on this device. Sharing a file is separate. The switch below controls anonymous usage statistics used to count monthly active installs; records are not included.</Body>
       <Button kind="quiet" icon="exportTable" label={`Export CSV${pro.isPro ? '' : ' (Pro)'}`} disabled={busy}
         onPress={() => { if (!needPro()) void run(async () => `Exported ${await shareServiceCSV()} services.`); }} />
       <Button kind="quiet" icon="backup" label={`Backup${pro.isPro ? '' : ' (Pro)'}`} accessibilityLabel="Save a backup" disabled={busy}

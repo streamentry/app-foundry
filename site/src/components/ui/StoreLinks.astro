@@ -1,0 +1,85 @@
+---
+/**
+ * App Store and Google Play for one app, always both. A store the app is public on is a link; the other one says
+ * "soon" in plain text, so nothing links to a page that does not exist.
+ */
+import { appStoreUrl, playUrl, type CatalogApp } from '../../data/catalog';
+
+interface Props {
+  app: CatalogApp;
+  /** Large buttons for the product page, or small links for cards and tables. */
+  size?: 'large' | 'small';
+}
+
+const { app, size = 'small' } = Astro.props;
+const stores = [
+  { name: 'App Store', device: 'iPhone', url: appStoreUrl(app) },
+  { name: 'Google Play', device: 'Android', url: playUrl(app) },
+];
+---
+
+<ul class:list={['store-links', `store-links-${size}`]} aria-label={`Get ${app.name}`}>
+  {stores.map((s) => (
+    <li>
+      {s.url ? (
+        <a class:list={size === 'large' ? ['button', 'button-primary', 'store-link'] : ['text-link', 'store-link']} href={s.url} rel="noopener" aria-label={`${app.name} for ${s.device} on ${s.name === 'App Store' ? 'the App Store' : s.name}`}>
+          {size === 'large' && <span class="store-device">{s.device}</span>}
+          {s.name}
+        </a>
+      ) : (
+        <span class="store-soon">
+          {size === 'large' && <span class="store-device">{s.device}</span>}
+          {s.name}: soon
+        </span>
+      )}
+    </li>
+  ))}
+</ul>
+
+<style>
+  .store-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .store-links-small {
+    font-size: 0.9rem;
+  }
+  .store-links-small .store-link,
+  .store-links-small .store-soon {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+  .store-soon {
+    color: var(--muted);
+  }
+  .store-links-large {
+    gap: 0.75rem;
+  }
+  .store-links-large .store-link,
+  .store-links-large .store-soon {
+    display: inline-flex;
+    min-height: 3.4rem;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.1rem;
+    border-radius: 14px;
+    padding: 0.5rem 1.3rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .store-links-large .store-soon {
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .store-device {
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+</style>

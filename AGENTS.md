@@ -8,6 +8,19 @@ Build original, accessible mobile utilities that make a specific job easier than
 
 **Market superiority is a key criterion:** when we develop and ship an app, it must be better than similar apps in the market. Before release, identify the closest competing apps in the app stores, compare them against our candidate on the core task, design and speed, and record concrete evidence that our app is better. Do not ship an app that is only equal to or worse than its market alternatives.
 
+## Fix store rejections while you work (owner, 2026-12-22)
+
+**Required in every session that works on an app, not only release sessions.** A rejected app reaches nobody, so clearing rejections on the App Store and Google Play is part of the normal work.
+
+1. **Check both stores first.** Before choosing work, read the App Store and Google Play state of every app and compare it with [the release queue](docs/release-queue.md). On the App Store look for `REJECTED`, `METADATA_REJECTED`, `DEVELOPER_REJECTED` and unresolved review submissions; on Google Play look for rejected or removed apps and updates and for policy issues. If you cannot read a store, write "not checked" and why. Never report it as clear.
+2. **Fix them in this order.** Rejected updates to live apps, then rejected first releases, then new work. If your task names one app, fix that app's rejection and record the others in the queue.
+3. **Read the real reason.** The APIs give the state, not the message. Open App Review in App Store Connect, and the policy status and email in Play Console, in a browser that is already signed in. Record the guideline or policy, the message and the date. Never guess a reason.
+4. **Fix the cause.** Change the app, listing, screenshots, privacy answers or review notes so that the reviewer's point is no longer true, and add a check that would have caught it. Look for the same cause in the other apps and on the other store, and fix it there too. Never argue with, hide from or work around a review.
+5. **Resubmit through the normal release gates.** Follow [the release checklist](docs/RELEASE.md), with truthful answers. Do not resubmit an unchanged build with unchanged information. After a second rejection for the same reason, stop and queue it for the owner with both messages.
+6. **Record it.** Update the app's row in the release queue with the store, reason, fix, submission and new state. "Resubmitted" is not "approved".
+
+Still the owner's: signing in, passwords, 2FA codes, CAPTCHAs, payments, account-level agreements, appeals, and the physical-device recordings Apple asks for. Queue those with the exact step needed. If a task's own limits forbid store submissions, prepare the fix and queue the submission.
+
 ## Long-tail publishing and offline ASO
 
 Plan toward **500 distinct experiences across four Foundries**, including substantive activities inside suites. The provisional share here is 150 experiences. Track standalone store listings separately. Follow the [portfolio roadmap](docs/ROADMAP.md#long-tail-portfolio-plan) before selecting work, changing a title or preparing a store update. Existing approval and release requirements apply.
@@ -170,28 +183,60 @@ Screens must not be walls of text and bare text boxes. Show the user's data and 
 - **Accessibility still wins.** Icons never carry meaning alone for status: pair them with a label or color-independent shape. Decorative icons are hidden from screen readers. Icons scale with Dynamic Type/font scale and keep 3:1 contrast against their background.
 - **Review gate.** Before a UI change is done, capture the main screens in light and dark. Fail the review if a screen has a button label over three words (other than a confirmation), a text-only empty state, a list row without a leading visual, paragraph copy on a task screen, or an action without an icon where the set has one.
 
-## Game nudges: a required feature of every game
+## Clever return nudges: a required feature of every mobile app and game
 
-Every game (puzzle, card, board, arcade, idle or word game, in `apps/` or `apps/ideas/`) ships with notification nudges that give players a real reason to come back. Nudges are a core feature, designed with the same care as the gameplay, not a late add-on. A game without a designed nudge system is not release-ready.
+Every mobile app and game (utility, tool, puzzle, card, board, arcade, idle or word game, in `apps/` or `apps/ideas/`) ships with **clever, smart, authentic — and, where it fits the product, unconventional — nudges** designed to bring users back naturally every few days. Nudges are a core product feature, designed with the same craft as the primary workflow or gameplay, not a late add-on. A mobile app or game without a designed return-nudge system is not release-ready.
 
-- **Smart.** Each nudge is tied to real game state: today's unplayed daily puzzle, a streak that ends tonight, a game left unfinished, a personal best that is close, a new level unlocked. Never send a generic "We miss you!" with nothing behind it. Timing follows the player's own habits (the hour they usually play) and stays out of quiet hours.
-- **Authentic, funny, cool.** Copy is handwritten by a person with a voice that belongs to that game, set down in the app's `DESIGN.md` (voice, do and don't, sample lines). It is specific, short and a little witty. No AI slop: no filler like "Ready for a brain boost?", no stacked emoji, no corporate cheer, no fake urgency, no guilt or shame ("Your streak is dying!"), no invented scarcity and no repeated copy. Keep a varied pool per trigger (at least six lines for each) and never repeat a line twice in a row. Read the lines aloud; if they sound like a template, rewrite them.
-- **Respectful.** Local notifications only (see Security and architecture: no push server, no token, no tracking to measure them). Ask for permission at the point of need, after the player has finished a first game and with a one-line reason, never at launch. Provide a Settings control for each nudge type and the time of day, a hard cap (at most one a day, fewer when the player is inactive), automatic back-off after ignored nudges, and a full stop after a few weeks of silence. Cancel a pending nudge as soon as it is no longer true. Never use notifications for ads or other apps.
-- **Testable.** Keep the scheduling in a pure module (inputs: game state, now, last-played times, settings, history; outputs: which nudge, when, which line). Unit-test the caps, quiet hours, back-off, cancellation and line rotation. Build the demo state used for store screenshots without scheduling anything.
-- **Disclosed.** Set `reminders: true` in `store.config.js`, describe the nudges in the review notes ("local notifications, requested only after the first game, turn off in Settings"), and keep privacy copy accurate: no game data leaves the device, only the anonymous usage statistics in `docs/TELEMETRY.md`.
-- **Evidence.** Before release, record the trigger list, the sample copy for each, and a screenshot of the Settings controls in the QA checklist, and have the reviewer confirm the copy reads as authentic, not generated.
+- **Clever and unconventional, never generic.** Go beyond plain reminders or "Come back!" alerts. Look for a genuinely smart, product-native hook that makes the user smile, get curious, or appreciate the app's timing: a surprising insight from their own saved data, an unexpected mini-check-in, a crisp pattern notice, a quiet "odd detail" they left open, a seasonal or calendar-aware prompt, or an inventive angle unique to that app or game. Every nudge must still tie to real local state (today's unplayed daily puzzle, a streak that ends tonight, an unfinished task or game, a personal best within reach, a newly unlocked level, an overdue maintenance check, a trend worth noticing, or a scheduled follow-up).
+- **Cadence: every few days, smartly timed.** Aim to earn a natural return every few days (for example every 2–5 days when there is something genuinely worth reopening for, or on the user's real habit schedule). Timing follows the user's own habits (the hour they usually open the app) and stays out of quiet hours.
+- **Authentic, witty, cool — zero AI slop.** Copy is handwritten by a person with a voice that belongs to that app or game, documented in the app's `DESIGN.md` (voice, clever nudge concepts, do/don't, and sample lines). It is specific, short, grounded, and a little witty or unexpected. Banned: filler like "Ready for a brain boost?", "We miss you!", stacked emoji, corporate cheer, fake urgency, guilt or shame ("Your streak is dying!"), invented scarcity, fake social activity, and repeated copy. Keep a varied pool per trigger (at least six lines for each) and never repeat a line twice in a row. Read the lines aloud; if they sound like a template, rewrite them.
+- **Respectful and private.** Local notifications only (see Security and architecture: no push server, no token, no tracking to measure them). Ask for permission at the point of need—after the user completes a first meaningful task or game, with a one-line reason—never at launch. Provide a Settings control for each nudge type and preferred time of day, a hard cap (at most one a day, typically spaced every few days, and fewer when inactive), automatic back-off after ignored nudges, and a full stop after a few weeks of silence. Cancel a pending nudge as soon as it is no longer true. Never use notifications for ads or other apps.
+- **Testable.** Keep the scheduling in a pure module (inputs: app/game state, now, last-used times, settings, history; outputs: which nudge, when, which line). Unit-test the caps, every-few-days spacing, quiet hours, back-off, cancellation and line rotation. Build the demo state used for store screenshots without scheduling anything.
+- **Disclosed.** Set `reminders: true` in `store.config.js`, describe the nudges in the review notes ("local notifications, requested only after the first completed task/game, turn off in Settings"), and keep privacy copy accurate: no app or game data leaves the device, only the anonymous usage statistics in `docs/TELEMETRY.md`.
+- **Evidence.** Before release, record the nudge concept (including what makes it clever or unconventional), trigger list, sample copy for each trigger, and a screenshot of the Settings controls in the QA checklist, and have the reviewer confirm the copy reads as authentic and genuinely compelling, not generated.
 
 ## Usage telemetry (mandatory)
 
-**Owner decision, 2026-12-19** ([ADR 0004](docs/adrs/0004-default-on-usage-telemetry.md), [docs/TELEMETRY.md](docs/TELEMETRY.md)): every app sends anonymous usage statistics so that we can see repeat use. This replaces the earlier "no in-app analytics" rule.
+**Owner decision, 2026-12-19** ([ADR 0004](docs/adrs/0004-default-on-usage-telemetry.md), [docs/TELEMETRY.md](docs/TELEMETRY.md)): every app sends anonymous usage statistics so that we can see repeat use. This replaces the earlier "no in-app analytics" rule. The checklist shared by all our product repos is <https://github.com/RunLumi/telemetry/blob/main/docs/ADOPTING.md>; this section is the app-foundry version of it.
 
-- **Every app includes `@foundry/telemetry`**, in `apps/` and `apps/ideas/`, including prototypes and every new app. Wire it when you create the app, before any other feature: run `npm run telemetry:wire -- apps/<app-id>`, `npm install`, wrap the root layout in `<TelemetryProvider>` and put `<TelemetryConsentToggle>` (or a control built on `useTelemetryConsent()`) in Settings. Apps on the shared Idea Lab renderer get both from `packages/idea-engine`. `npm run telemetry:check` (part of `npm run check`) fails for any app without the dependency, the provider, the switch or the privacy manifest entries.
+### Policy
+
 - **On by default, with a Settings switch.** "Share anonymous usage statistics" is on until the person turns it off. Off wipes the queue and install ID, cancels sends and stays off. Never hide, bury or nag about the switch, and never re-enable it.
-- **Only allowlisted coarse events.** Lifecycle events from the package plus coarse feature events registered in `events`, with property keys from the package allowlist and constant values. **Never content**: no record text, names, amounts, dates typed by a person, search text, file names, hardware or advertising IDs, location or contacts.
-- **No third-party analytics.** No Firebase Analytics, Amplitude, Segment, Mixpanel, PostHog, Sentry, attribution or ad SDKs. The guard test lists them.
-- **One app ID per app** (the shared iOS bundle ID / Android package) and environment `production` only for release builds. The service caps new app/environment pairs (100 a day, 1000 total) and events (20,000 per app/environment/day).
-- **Privacy and store text must match.** Privacy pages, store listings in every locale, review notes, App Store privacy answers ("Data Not Linked to You: Usage Data, Identifiers"), Play Data safety, `NSPrivacyCollectedDataTypes` and in-app text use the canonical wording in `docs/TELEMETRY.md`. Never claim "no analytics", "no network requests", "nothing leaves your device" or "Data Not Collected". Keep the claims that stay true: no ads, no required account, no upload of user content, works offline.
-- **Release builds carry the configuration.** `scripts/store/local-build.sh` reads `TELEMETRY_ENDPOINT`, `TELEMETRY_KEY`, `TELEMETRY_KID` and refuses to build without them; EAS builds use the `EXPO_PUBLIC_TELEMETRY_*` EAS environment variables. Never print or commit a key. `expo-crypto` is native, so a new native build is needed before telemetry works on device.
+- **No configuration, no telemetry.** A build without endpoint and key reads, writes and sends nothing, and the switch is hidden. Only allowlisted lifecycle and coarse feature events leave the device, never content.
+
+### Wire a new app (in `apps/` and `apps/ideas/`, before any other feature)
+
+1. `npm run telemetry:wire -- apps/<app-id>` (or `apps/ideas/<id>`; `-- --all` does every app). It is idempotent and edits only `package.json` (adds `@foundry/telemetry`, `expo-crypto`, `expo-sqlite`, `expo-constants`) and `app.json` (iOS privacy manifest: Product Interaction and Device ID, not linked, no tracking). It does not touch code. Then `npm install`.
+2. Wrap the root (`app/_layout.tsx` or `App.tsx`) in `<TelemetryProvider>`. Pass `events={APP_EVENTS}` (a module constant) only for coarse feature events; unlisted names are dropped. Call `useTrack()` with constant property values only.
+3. Put `<TelemetryConsentToggle p={palette} locale={appLocale} />` in Settings, next to the app's own "Your data" text (or build a control on `useTelemetryConsent()`). The title and caption for all 34 languages live in `packages/telemetry/src/strings.ts`. The app passes only its language tag as `locale` (device language, then English, if omitted). Do not add per-app copies of the strings.
+4. Apps on the shared Idea Lab renderer (`<IdeaApp>` from `packages/idea-engine`) get the provider and the switch from the engine, so only step 1 and `npm install` apply.
+5. Keep one app ID: the iOS bundle ID equals the Android package, or set `extra.telemetry.appId`. Do not block `android.permission.INTERNET`. `expo-crypto` is native, so a new native build is needed before telemetry works on a device.
+
+### Build configuration
+
+- Three variables carry it: `TELEMETRY_ENDPOINT` (origin only, `https://telemetry.runlumi.app`), `TELEMETRY_KEY` (shared ingestion key, base64url) and `TELEMETRY_KID` (default `v1`). Metro inlines `EXPO_PUBLIC_TELEMETRY_*` copies at bundle time. `scripts/telemetry-env.mjs` maps and validates them without printing (`--check`, `--shell`, `--github-env`). All unset means unconfigured; half-set or malformed fails.
+- **Local store builds** (`scripts/store/local-build.sh ios|android <app-id>`, how apps ship today) clear any `EXPO_PUBLIC_TELEMETRY_*`, load the git-ignored env file if there is one, then validate. With nothing set it stops with `TELEMETRY CONFIG MISSING`; with bad values, `TELEMETRY CONFIG INVALID`. `FOUNDRY_TELEMETRY=off` builds without configuration and that build sends nothing. Never use it for a store build.
+- **EAS builds** read EAS environment variables named `EXPO_PUBLIC_TELEMETRY_ENDPOINT`, `_KEY` and `_KID` in the `production` environment only, not GitHub secrets.
+- **GitHub secrets** `TELEMETRY_*` feed only the CI step "Check telemetry build config" (`.github/workflows/ci.yml`), which validates them. No workflow builds store binaries, so a release build is always local or EAS.
+- Preview, emulator and test runs must not get the real key. `release:check` needs `telemetry` evidence: the signed build carries the configuration, and labels and text match `docs/TELEMETRY.md`.
+
+### Checks
+
+- `npm run telemetry:check` (also in `npm run check` and CI; needs no `npm install`) tests every app for the dependencies, no banned analytics SDK, one app ID, INTERNET not blocked, the privacy manifest, the provider and the switch, plus the env mapping. Run it after wiring; it names the missing step.
+- `npm test -w @foundry/telemetry` tests the package (after `npm ci`). `npm run release:test` covers `scripts/apple-store-metadata.cjs`, which adds the review-note wording (`USAGE_STATISTICS`) and refuses listings that say "no network requests", "no analytics", "nothing leaves your device" or "Data Not Collected".
+
+### Store labels and copy
+
+- App ID is the lowercased store identifier (for example `app.runlumi.tiniapps.<app-id>`); environment is `production` for release builds, so leave `EXPO_PUBLIC_TELEMETRY_ENV` unset. The service caps new app/environment pairs (100 a day, 1000 total) and events (20,000 per app/environment/day), so stagger large release batches.
+- App Store: Data Not Linked to You, Usage Data (Product Interaction) and Identifiers (Device ID). Play: App interactions, Device or other IDs, collected, not shared, encrypted. Neither console has an API for this; the founder enters the forms. Write the exact labels in the app's release notes and track the open republish work in the "Republish App Privacy" row of `docs/release-queue.md`.
+- Whenever telemetry ships in an app whose copy says "nothing leaves your device" (in-app, store, site or README), reword it from the canonical lines in `docs/TELEMETRY.md` and keep the claims that stay true. LabTrend's `staysOnDevice` across all 34 locales was updated to match `docs/TELEMETRY.md`.
+
+### Do not
+
+- Print, log, commit or paste a telemetry value, or read the owner's key backup folders or env file. If a value is missing, stop and ask.
+- Send an event outside the allowlist, add `track(anything)`, or add a third-party analytics SDK, without the owner's approval.
+- Bypass the package age guard (use `npm` scripts and local binaries, not `npx`). Ask the owner.
+- Call telemetry done without stating what you did not verify: physical devices, signed builds, a real send to the live service, store form entry, native review of translations.
 
 ## App performance and release quality
 

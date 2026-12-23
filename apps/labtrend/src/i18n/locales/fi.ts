@@ -211,7 +211,7 @@ const fi: Strings = {
   supportSpoken: 'Avaa tukisivu',
   version: (v) => `Versio ${v}`,
   yourData: 'Tietosi',
-  staysOnDevice: 'Pysyy tällä laitteella. Mitään ei lähetetä, ellet jaa tiedostoa.',
+  staysOnDevice: 'Merkinnät pysyvät tällä laitteella. Nimettömät käyttötilastot ovat päällä, kunnes poistat ne käytöstä Asetuksissa.',
   noBackupYet: 'Ei vielä varmuuskopiota',
   backupMade: (date) => `Varmuuskopio tehty ${date}`,
   backupStale: (days, date) => `Viimeisin varmuuskopio on yli ${days} päivän ikäinen (${date})`,

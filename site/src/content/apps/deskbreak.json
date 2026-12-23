@@ -2,7 +2,7 @@
   "id": "deskbreak",
   "primaryQuery": "desk break reminder",
   "h1": "DeskBreak: desk break reminders with guided seated stretches",
-  "answer": "DeskBreak is a desk break reminder app for iPhone and iPad with short guided breaks you take from your chair. Tap Start break and follow one gentle movement at a time, then set quiet reminders for your work hours. It works offline, with no account, ads or tracking.",
+  "answer": "DeskBreak is a desk break reminder app for iPhone and iPad with short guided breaks you take from your chair. Tap Start break and follow one gentle movement at a time, then set quiet reminders for your work hours. It works offline, with no account, ads or third-party tracking.",
   "facts": {
     "price": "Free. No ads or in-app purchases",
     "highlight": "One-tap meeting pause and lunch mute for reminders",
@@ -35,7 +35,7 @@
   "faq": [
     {
       "q": "Is DeskBreak free?",
-      "a": "Yes. DeskBreak is free, with no ads, no account, no tracking and no in-app purchases."
+      "a": "Yes. DeskBreak is free, with no ads, no account, no third-party tracking and no in-app purchases."
     },
     {
       "q": "Does DeskBreak work offline?",
@@ -47,11 +47,7 @@
     },
     {
       "q": "Where is my data stored?",
-      "a": "Your settings and break times stay on your device. DeskBreak has no account and no tracking. Anonymous usage statistics are on until you turn them off in Settings."
-    },
-    {
-      "q": "Is DeskBreak available to download?",
-      "a": "DeskBreak is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
+      "a": "Your settings and break times stay on your device. DeskBreak has no account and no third-party tracking. Anonymous usage statistics are on until you turn them off in Settings."
     }
   ],
   "related": ["stillbell", "leafcue", "gridwell"]

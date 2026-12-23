@@ -13,6 +13,7 @@ import {
   appStoreUrl,
   factsFor,
   keywordList,
+  playUrl,
   schemaCategory,
   type CatalogApp,
   developer,
@@ -88,7 +89,7 @@ export const faqPage = (pageUrl: string, items: FaqItem[]): JsonLd => ({
   })),
 });
 
-/** A full MobileApplication node built only from catalog data, the app's own content and public App Store facts. */
+/** A full MobileApplication node built only from catalog data, the app's own content and public store data. */
 export const mobileApplication = (
   a: CatalogApp,
   content: AppContent,
@@ -96,7 +97,12 @@ export const mobileApplication = (
 ): JsonLd => {
   const url = absolute(`/${a.id}/`);
   const facts = factsFor(a);
-  const store = appStoreUrl(a);
+  const android = playUrl(a);
+  const stores = [appStoreUrl(a), android].filter((s): s is string => s !== null);
+  const systems = [
+    ...(facts || !android ? [facts ? `iOS ${facts.minimumOs} or later` : 'iOS'] : []),
+    ...(android ? ['Android'] : []),
+  ];
   return {
     '@type': 'MobileApplication',
     '@id': appNodeId(a),
@@ -109,7 +115,7 @@ export const mobileApplication = (
     image: absolute(`/icons/${a.id}.png`),
     applicationCategory: schemaCategory(a),
     applicationSubCategory: a.category,
-    operatingSystem: facts ? `iOS ${facts.minimumOs} or later` : 'iOS',
+    operatingSystem: systems.join(', '),
     ...(facts ? { availableOnDevice: facts.iPad ? 'iPhone, iPad' : 'iPhone' } : {}),
     isAccessibleForFree: true,
     publisher: { '@id': ORG_ID },
@@ -132,18 +138,18 @@ export const mobileApplication = (
         }
       : {}),
     // Only apps on sale get an Offer: an app that is not out yet has nothing to buy or pre-order.
-    ...(store
+    ...(stores.length
       ? {
-          offers: {
+          offers: stores.map((url) => ({
             '@type': 'Offer',
             price: '0',
             priceCurrency: 'USD',
             availability: 'https://schema.org/InStock',
-            url: store,
-          },
-          installUrl: store,
-          downloadUrl: store,
-          sameAs: [store],
+            url,
+          })),
+          installUrl: stores[0],
+          downloadUrl: stores[0],
+          sameAs: stores,
         }
       : {}),
   };

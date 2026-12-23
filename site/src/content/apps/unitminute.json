@@ -49,10 +49,6 @@
     {
       "q": "What client information does UnitMinute store?",
       "a": "Only a short client code, such as JD-04. It never stores a name, date of birth or diagnosis. Your entries stay on your device unless you share a PDF or CSV."
-    },
-    {
-      "q": "Is UnitMinute on the App Store yet?",
-      "a": "UnitMinute is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
     }
   ],
   "related": ["certoak", "sololedger", "careledger"]

@@ -65,7 +65,7 @@ export default function Settings() {
       {message ? <Banner tone={message.tone} text={message.text} onDismiss={() => setMessage(null)} /> : null}
 
       <SectionLabel>Your records</SectionLabel>
-      <Body muted>Records stay on this device. Nothing is uploaded unless you choose where to send a file. Anonymous usage statistics are on until you turn them off in the About section.</Body>
+      <Body muted>Records stay on this device and are not included in anonymous usage statistics used to count monthly active installs. Statistics are on until you turn them off in the About section.</Body>
       <Button kind="quiet" label="Export CSV" hint="Saves all calculations as a CSV file" disabled={busy}
         onPress={() => void run(async () => `Exported ${plural(await shareAllCSV(), 'calculation', 'calculations')}.`)} />
       <Button kind="quiet" label="Save a backup" disabled={busy} onPress={() => void run(async () => { await shareBackup(); return null; })} />

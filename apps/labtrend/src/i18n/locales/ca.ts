@@ -208,7 +208,7 @@ const ca: Strings = {
   supportSpoken: 'Obre la pàgina d’assistència',
   version: (v) => `Versió ${v}`,
   yourData: 'Les teves dades',
-  staysOnDevice: 'Es queden en aquest dispositiu. No es puja res tret que comparteixis un fitxer.',
+  staysOnDevice: "Les entrades es queden en aquest dispositiu. Les estadístiques d'ús anònimes estan actives fins que les desactivis a Ajustos.",
   noBackupYet: 'Encara no hi ha cap còpia de seguretat',
   backupMade: (date) => `Fitxer de còpia de seguretat creat el ${date}`,
   backupStale: (days, date) => `L’última còpia de seguretat té més de ${days} dies (${date})`,

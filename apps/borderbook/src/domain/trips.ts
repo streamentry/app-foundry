@@ -55,6 +55,18 @@ export function endTripOn(trip: Trip, date: DateKey): Trip {
   return { ...trip, exit: date };
 }
 
+/** The calendar span of a trip as one sentence, or null when the dates are out of order. Not a rule count: travel-day modes do not apply. */
+export function tripSpanText(trip: Pick<Trip, 'entry' | 'exit' | 'planned'>, today: DateKey): string | null {
+  if (trip.exit !== null && toEpochDay(trip.exit) < toEpochDay(trip.entry)) return null;
+  if (trip.exit === null) {
+    if (trip.planned || toEpochDay(today) < toEpochDay(trip.entry)) return null;
+    const soFar = inclusiveDays(trip.entry, today);
+    return `${soFar} ${soFar === 1 ? 'day' : 'days'} so far, through today`;
+  }
+  const n = inclusiveDays(trip.entry, trip.exit);
+  return n === 1 ? '1 calendar day: entry and exit on the same date' : `${n} calendar days, entry and exit dates included`;
+}
+
 /** The exit date the picker starts on when "Still there" is switched off: today, unless the trip has not begun yet. */
 export function defaultExit(entry: DateKey, today: DateKey): DateKey {
   return toEpochDay(today) >= toEpochDay(entry) ? today : entry;

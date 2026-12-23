@@ -5,6 +5,7 @@ import {
   factsFor,
   formatDate,
   formatSize,
+  playUrl,
   type CatalogApp,
 } from '../data/catalog';
 import { contentFor } from '../data/content';
@@ -16,27 +17,25 @@ export const prerender = true;
 const section = (a: CatalogApp): string => {
   const c = contentFor(a.id);
   const facts = factsFor(a);
-  const store = appStoreUrl(a);
   const collection = collectionOf(a.id);
   const meta = [
     `URL: ${absolute(`/${a.id}/`)}`,
     `For: ${collection?.name ?? a.category}`,
     `Category: ${a.category}`,
     `Price: ${c.facts.price}`,
-    store ? `App Store: ${store}` : 'Status: not available to download yet',
-    facts
-      ? `Platforms: ${facts.iPad ? 'iPhone and iPad' : 'iPhone'}, iOS ${facts.minimumOs} or later`
-      : 'Platforms: planned for iPhone and iPad',
+    `App Store (iPhone): ${appStoreUrl(a) ?? 'not yet'}`,
+    `Google Play (Android): ${playUrl(a) ?? 'not yet'}`,
     ...(facts
       ? [
-          `Version: ${facts.version}, updated ${formatDate(facts.updated)}`,
+          `Requires: iOS ${facts.minimumOs} or later${facts.iPad ? ', iPhone and iPad' : ''}`,
+          `Version on the App Store: ${facts.version}, updated ${formatDate(facts.updated)}`,
           `Size: ${formatSize(facts.sizeBytes)}`,
           `Languages: ${facts.languages.join(', ')}`,
         ]
       : []),
     ...(c.facts.export ? [`Export: ${c.facts.export}`] : []),
     ...(c.facts.reminders ? [`Reminders: ${c.facts.reminders}`] : []),
-    'Works offline: yes. Account: none. Ads and tracking: none. Anonymous usage statistics: on by default, off in Settings.',
+    'Works offline: yes. Account: none. Ads and third-party tracking: none. Anonymous first-party usage statistics: on by default, off in Settings.',
     `Privacy: ${absolute(`/${a.id}/privacy/`)}`,
     `Support: ${absolute(`/${a.id}/support/`)}`,
   ];

@@ -210,7 +210,7 @@ const nb: Strings = {
   supportSpoken: 'Åpne støttesiden',
   version: (v) => `Versjon ${v}`,
   yourData: 'Dataene dine',
-  staysOnDevice: 'Blir på denne enheten. Ingenting lastes opp med mindre du deler en fil.',
+  staysOnDevice: 'Oppføringer blir på denne enheten. Anonym bruksstatistikk er på til du slår den av i Innstillinger.',
   noBackupYet: 'Ingen sikkerhetskopi ennå',
   backupMade: (date) => `Sikkerhetskopi laget ${date}`,
   backupStale: (days, date) => `Siste sikkerhetskopi er over ${days} dager gammel (${date})`,

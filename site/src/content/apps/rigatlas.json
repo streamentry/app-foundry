@@ -53,10 +53,6 @@
     {
       "q": "Does RigAtlas tell me what service my rig needs?",
       "a": "No. Intervals come from you and your manuals. RigAtlas does not provide manufacturer schedules, read manuals, or declare a rig roadworthy or safe."
-    },
-    {
-      "q": "Is RigAtlas on Android?",
-      "a": "RigAtlas is on the App Store for iPhone and iPad now. An Android version for Google Play is planned but not yet available."
     }
   ],
   "related": ["hullledger", "acrefolio", "taillog"]

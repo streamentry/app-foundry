@@ -8,7 +8,7 @@ export const basePath = '/apps';
 export const legacyOrigin = 'https://tiniapps.runlumi.app';
 export const parentName = 'RunLumi';
 export const parentUrl = 'https://runlumi.app/';
-export const tagline = 'Small, useful, offline-first apps for iPhone and iPad. No ads, no account, no tracking.';
+export const tagline = 'Small offline-first apps for iPhone and Android. No ads or accounts. Anonymous usage statistics are optional.';
 /** Public privacy and support contact. PUBLIC_SUPPORT_EMAIL overrides the committed value. */
 export const supportEmail: string | null = import.meta.env.PUBLIC_SUPPORT_EMAIL?.trim() || contact.supportEmail.trim() || null;
 

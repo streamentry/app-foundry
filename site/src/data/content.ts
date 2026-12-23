@@ -1,3 +1,5 @@
+import { appById, availability } from './catalog';
+
 /** Per-app decision content (src/content/apps/<id>.json). Rules: site/scripts/check-content.mjs. */
 export interface FaqItem {
   q: string;
@@ -34,6 +36,12 @@ const byId = new Map<string, AppContent>(
   }),
 );
 
+/** Where the app can be downloaded, built from store data so it cannot go stale in the content files. */
+const availabilityFaq = (id: string): FaqItem[] => {
+  const app = appById(id);
+  return app ? [{ q: `Is ${app.name} on iPhone and Android?`, a: availability(app) }] : [];
+};
+
 /** The decision content for an app. Every catalog app must have one, so a missing file fails the build. */
 export const contentFor = (id: string): AppContent => {
   const content = byId.get(id);
@@ -41,5 +49,5 @@ export const contentFor = (id: string): AppContent => {
     throw new Error(
       `Missing site/src/content/apps/${id}.json (run node site/scripts/check-content.mjs)`,
     );
-  return content;
+  return { ...content, faq: [...content.faq, ...availabilityFaq(id)] };
 };

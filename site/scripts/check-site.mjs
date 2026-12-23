@@ -1,18 +1,25 @@
 // Post-build SEO and integrity checks for the built site in site/dist/client. Run after `npm run site:build`:
 //   node site/scripts/check-site.mjs
 // Fails (exit 1) on: missing or duplicate H1, title or description out of range, missing canonical, broken JSON-LD,
-// broken internal links or images, images without alt/size, and sitemap entries that do not match indexable pages.
+// broken internal links or images, images without alt/size, pages that do not link the sister game sites, and
+// sitemap entries that do not match indexable pages.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ORIGIN = 'https://runlumi.app';
 const BASE = '/apps';
+/** Game catalogs on this origin that every page links, so people and crawlers can reach them from here. */
+const GAME_SITES = [`${ORIGIN}/webgames`, `${ORIGIN}/games/`];
 const root = fileURLToPath(new URL('../dist/client/', import.meta.url));
 const catalog = JSON.parse(
   readFileSync(fileURLToPath(new URL('../src/data/catalog.json', import.meta.url)), 'utf8'),
 );
 const appIds = new Set(catalog.map((a) => a.id));
+const readData = (name) =>
+  JSON.parse(readFileSync(fileURLToPath(new URL(`../src/data/${name}`, import.meta.url)), 'utf8'));
+const appStoreFacts = readData('store-facts.json');
+const playLive = readData('play-state.json').live;
 if (!existsSync(join(root, 'apps'))) {
   console.error('No build found. Run npm run site:build first.');
   process.exit(1);
@@ -24,6 +31,10 @@ const walk = (dir) =>
   );
 const pages = walk(join(root, 'apps')).filter((f) => f.endsWith('.html'));
 const problems = [];
+const sourceHeaders = readFileSync(fileURLToPath(new URL('../public/_headers', import.meta.url)), 'utf8');
+if (!sourceHeaders.includes('https://www.googletagmanager.com') || !sourceHeaders.includes('https://www.google-analytics.com')) {
+  problems.push('site CSP must allow Google Analytics script and requests');
+}
 const indexable = new Set();
 const definedIds = new Set();
 const idRefs = [];
@@ -48,6 +59,9 @@ for (const file of pages) {
   const html = readFileSync(file, 'utf8');
   const p = (msg) => problems.push(`${rel}: ${msg}`);
   const is404 = rel.endsWith('/404.html');
+  if (!html.includes('landing-analytics.js')) p('missing sitewide Google Analytics tag');
+  if (!/<main[\s\S]*class="analytics-disclosure"[\s\S]*<\/main>/.test(html)) p('missing analytics disclosure inside main');
+  for (const url of GAME_SITES) if (!html.includes(`<a href="${url}"`)) p(`missing link to ${url}`);
   const h1s = html.match(/<h1[\s>]/g) ?? [];
   if (h1s.length !== 1) p(`expected one <h1>, found ${h1s.length}`);
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
@@ -74,6 +88,15 @@ for (const file of pages) {
       const [, , id, sub] = rel.split('/');
       const isProduct = appIds.has(id) && sub === 'index.html';
       if (isProduct) {
+        // Every app page shows both stores: a link where the app is public, and "soon" where it is not.
+        const links = html.match(/<ul class="store-links store-links-large[\s\S]*?<\/ul>/)?.[0] ?? '';
+        for (const [store, url] of [
+          ['App Store', appStoreFacts[id]?.storeUrl],
+          ['Google Play', playLive[id]],
+        ]) {
+          if (url ? !links.includes(`href="${url}"`) : !links.includes(`${store}: soon`))
+            p(`store links must show ${store} ${url ?? 'as soon'}`);
+        }
         const app = of('MobileApplication');
         if (!app) p('product page without MobileApplication');
         else {

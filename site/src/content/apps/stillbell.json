@@ -2,7 +2,7 @@
   "id": "stillbell",
   "primaryQuery": "meditation timer",
   "h1": "Stillbell: a simple offline meditation timer with bells",
-  "answer": "Stillbell is a free meditation timer for iPhone and iPad. You pick how long to sit, press Begin, and a singing-bowl bell opens and closes the session, with optional interval bells in between. It works offline, with no ads, no account and no tracking.",
+  "answer": "Stillbell is a free meditation timer for iPhone and iPad. You pick how long to sit, press Begin, and a singing-bowl bell opens and closes the session, with optional interval bells in between. It works offline, with no ads, no account and no third-party tracking.",
   "facts": {
     "price": "Free. No ads or in-app purchases",
     "highlight": "Start, interval and end bells from 1 minute to 3 hours",
@@ -48,10 +48,6 @@
     {
       "q": "Does Stillbell keep a history?",
       "a": "Yes. It shows minutes today, this week and your streak, plus a view of the last seven days and recent sits. This is kept privately on your phone."
-    },
-    {
-      "q": "Is Stillbell on Android?",
-      "a": "Stillbell is on the App Store for iPhone and iPad now. An Android version for Google Play is planned but not yet available."
     }
   ],
   "related": ["deskbreak", "gridwell", "leafcue"]

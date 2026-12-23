@@ -1,4 +1,4 @@
-import { formatAmount, PLACE_CODES, RULE_STATE_LABELS, TRAVEL_MODE_LABELS, WINDOW_LABELS, type Rule } from '../domain/index.ts';
+import { englishPlaceName, formatAmount, PLACE_CODES, RULE_STATE_LABELS, TRAVEL_MODE_LABELS, WINDOW_LABELS, type Rule } from '../domain/index.ts';
 
 /** "$1,234.50" in the account's currency. Display follows the device; storage and CSV keep ".". */
 export const money = (minor: number, currency: string): string => formatAmount(minor, currency);
@@ -8,7 +8,10 @@ export const plural = (n: number, one: string, many: string): string => `${n} ${
 let names: Intl.DisplayNames | null | undefined;
 const cache = new Map<string, string>();
 
-/** The device's name for a place code, or the code itself where Intl.DisplayNames is unavailable. */
+/**
+ * The device's name for a place code. Hermes (iOS) has no Intl.DisplayNames and returns the code,
+ * so the bundled English table fills in whenever the device gives back nothing better.
+ */
 export function placeName(code: string): string {
   const hit = cache.get(code);
   if (hit) return hit;
@@ -17,6 +20,7 @@ export function placeName(code: string): string {
   }
   let name = code;
   try { name = names?.of(code) ?? code; } catch { name = code; }
+  if (name === code) name = englishPlaceName(code);
   cache.set(code, name);
   return name;
 }

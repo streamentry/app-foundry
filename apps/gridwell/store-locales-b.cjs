@@ -1,6 +1,6 @@
 // Translated App Store listings for Gridwell, part B, written natively on 2026-12-19 (not word for word) and checked
 // against the English listing in store.config.js. Native-speaker review is still pending. The app UI is translated into
-// these languages. Same limits as English: offline, no ads, no account, no tracking; no "best" or health claims.
+// these languages. Same limits as English: offline, no ads, no account; no "best" or health claims.
 
 /** Joins intro, bullets and closing into one description. */
 function d(intro, bullets, closing) {
@@ -25,7 +25,7 @@ module.exports = {
         '盤面を隠す一時停止、アプリを離れると止まるタイマー、レベルごとの自己ベスト',
         '手を打った瞬間にゲームを自動保存',
         '34言語対応。ライト/ダーク表示、大きなタップ領域、VoiceOverラベルにも対応',
-        '広告なし、アカウント不要、トラッキングなし、通信不要',
+        '広告なし、アカウント不要',
       ],
       '電車の中でも、飛行機でも、電波の届かない山小屋でも、続きからすぐ再開。Gridwellは無料です。',
     ),
@@ -47,7 +47,7 @@ module.exports = {
         '격자를 가리는 일시정지, 앱을 떠나면 멈추는 타이머, 난이도별 최고 기록',
         '한 수를 두는 순간 게임이 저장됩니다',
         '34개 언어, 라이트 및 다크 모드, 큰 터치 영역, VoiceOver 레이블 지원',
-        '광고 없음, 계정 없음, 추적 없음, 인터넷 불필요',
+        '광고와 계정이 필요 없습니다',
       ],
       '기차에서도, 비행기에서도, 신호 없는 오두막에서도 하던 곳에서 바로 이어 하세요. Gridwell은 무료입니다.',
     ),
@@ -91,7 +91,7 @@ module.exports = {
         '暫停時隱藏棋盤，離開時計時自動停止，並記錄各難度的最佳時間',
         '每下一步，遊戲立即儲存',
         '支援 34 種語言，淺色與深色外觀，大型點按區域，以及 VoiceOver 標籤',
-        '沒有廣告，不需帳號，不追蹤，不用上網',
+        '沒有廣告，也不需要帳號',
       ],
       '在火車上、飛機上、沒有訊號的山中小屋裡，都能從上次的進度繼續。Gridwell 免費。',
     ),

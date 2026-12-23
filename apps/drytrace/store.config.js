@@ -28,4 +28,7 @@ module.exports = appleMetadata({
     '',
     'DryTrace is a personal record keeper. Readings, goals and dates are what you enter from your own meter. It does not measure moisture, set drying goals or judge a structure, and it is not an inspection, standards or insurance document.',
   ].join('\n'),
+  purpose: 'DryTrace logs daily moisture readings at marked points on a water-damage job, shows each point\'s status against its dry goal and a drying curve, and shares a report. It replaces paper moisture maps.',
+  audience: 'water-damage restoration technicians.',
+  regulated: 'not applicable. DryTrace records the technician\'s own meter readings and goals; it does not connect to meters or certify that a structure is dry.',
 });

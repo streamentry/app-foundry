@@ -41,7 +41,7 @@
     },
     {
       "q": "Where is my job data stored?",
-      "a": "On your device, in a local database. There is no cloud sync and no tracking. PDF, CSV and backup files are created only when you tap a button. Anonymous usage statistics are on until you turn them off in Settings."
+      "a": "On your device, in a local database. There is no cloud sync and no third-party tracking. PDF, CSV and backup files are created only when you tap a button. Anonymous usage statistics are on until you turn them off in Settings."
     },
     {
       "q": "Where does the dry goal come from?",
@@ -50,10 +50,6 @@
     {
       "q": "Does DryTrace say when a structure is dry?",
       "a": "No. AT GOAL only means the latest reading is at or below the goal you entered. DryTrace records readings and does not declare a structure dry by any standard."
-    },
-    {
-      "q": "Is DryTrace available to download?",
-      "a": "DryTrace is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
     }
   ],
   "related": ["coldhold", "flarecheck", "hoistlog"]

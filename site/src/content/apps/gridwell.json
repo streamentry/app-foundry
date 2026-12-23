@@ -2,7 +2,7 @@
   "id": "gridwell",
   "primaryQuery": "sudoku offline",
   "h1": "Gridwell: offline sudoku with a daily puzzle and no ads",
-  "answer": "Gridwell is a free sudoku app for iPhone and iPad that works with no internet connection. It makes every puzzle on your phone, checks that each one has exactly one solution, and gives you a new daily puzzle even in airplane mode. There are no ads, no account and no tracking.",
+  "answer": "Gridwell is a free sudoku app for iPhone and iPad that works with no internet connection. It makes every puzzle on your phone, checks that each one has exactly one solution, and gives you a new daily puzzle even in airplane mode. There are no ads, no account and no third-party tracking.",
   "facts": {
     "price": "Free. No ads or in-app purchases",
     "highlight": "Daily puzzle plus Easy, Medium, Hard and Expert"
@@ -47,10 +47,6 @@
     {
       "q": "Can I turn off mistake checking?",
       "a": "Yes. Turn off Show mistakes in Settings for a pure solve. Wrong numbers then look like any other entry and the mistake count is hidden."
-    },
-    {
-      "q": "Is Gridwell on Android?",
-      "a": "Gridwell is on the App Store for iPhone and iPad now. An Android version for Google Play is planned but not yet available."
     }
   ],
   "related": ["flipdeck", "stillbell", "swapscale"]

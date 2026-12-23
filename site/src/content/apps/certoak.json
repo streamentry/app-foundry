@@ -50,10 +50,6 @@
     {
       "q": "Does CertOak connect to my certification body?",
       "a": "No. It does not connect to any certification body, cannot tell you whether credits were accepted and is not a compliance certificate. Requirements, dates and credit amounts are what you enter. It is not affiliated with any issuer."
-    },
-    {
-      "q": "Is CertOak on Android?",
-      "a": "CertOak is on the App Store for iPhone and iPad now. An Android version for Google Play is planned but not yet available."
     }
   ],
   "related": ["unitminute", "sololedger", "flipdeck"]

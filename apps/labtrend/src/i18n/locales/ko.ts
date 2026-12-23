@@ -209,7 +209,7 @@ const ko: Strings = {
   supportSpoken: '지원 페이지 열기',
   version: (v) => `버전 ${v}`,
   yourData: '내 데이터',
-  staysOnDevice: '이 기기에만 저장돼요. 파일을 공유하지 않는 한 업로드되지 않아요.',
+  staysOnDevice: '입력한 기록은 이 기기에만 저장돼요. 익명 사용 통계는 설정에서 끌 때까지 켜져 있어요.',
   noBackupYet: '아직 백업 파일이 없어요',
   backupMade: (date) => `백업 파일 생성: ${date}`,
   backupStale: (days, date) => `마지막 백업 파일이 ${days}일 넘게 지났어요 (${date})`,

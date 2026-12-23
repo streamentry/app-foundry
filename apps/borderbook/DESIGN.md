@@ -30,7 +30,9 @@ user typed, their rules labelled "you set this", inclusive counting stated in wo
    there; open trips count through today), note. Trips may not overlap in the same place; overlapping places on one
    date (travel days) are allowed and both are counted only if the rule's counting mode says so. An open trip's form
    offers End today (one tap, exit = today, same overlap check); turning off Still there starts the exit picker on
-   today. After a successful save, VoiceOver/TalkBack hears "Trip saved. <rule>: n left." for up to three changed
+   today. Under the dates one muted line with the `calendar` symbol states the calendar span as the dates change
+   ("12 calendar days, entry and exit dates included"; open trips "n days so far, through today"), a span, not a rule
+   count. After a successful save, VoiceOver/TalkBack hears "Trip saved. <rule>: n left." for up to three changed
    rules.
 3. Rule (all user-entered, none shipped): name, places (one or more), limit in days, window type: ROLLING (N days
    ending today: [today − (N − 1), today]), CALENDAR_YEAR, or FIXED (start and end dates, inclusive); travel-day mode:

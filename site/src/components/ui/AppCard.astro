@@ -1,6 +1,6 @@
 ---
-import StatusChip from './StatusChip.astro';
-import { appStoreUrl, type CatalogApp } from '../../data/catalog';
+import StoreLinks from './StoreLinks.astro';
+import { type CatalogApp } from '../../data/catalog';
 import { basePath } from '../../data/site';
 
 interface Props {
@@ -12,7 +12,6 @@ interface Props {
 
 const { app, note, headingLevel = 'h3' } = Astro.props;
 const Heading = headingLevel;
-const store = appStoreUrl(app);
 const descriptor = app.descriptor === app.name ? app.category : app.descriptor;
 ---
 
@@ -27,8 +26,7 @@ const descriptor = app.descriptor === app.name ? app.category : app.descriptor;
     </span>
   </a>
   <span class="app-card-actions">
-    <StatusChip live={app.live} />
-    {store && <a class="text-link app-card-store" href={store} rel="noopener" aria-label={`${app.name} on the App Store`}>Get the app</a>}
+    <StoreLinks app={app} />
   </span>
 </li>
 
@@ -62,9 +60,6 @@ const descriptor = app.descriptor === app.name ? app.category : app.descriptor;
     align-items: center;
     justify-content: space-between;
     min-height: 44px;
-  }
-  .app-card-store {
-    font-size: 0.9rem;
   }
   @media (prefers-reduced-motion: reduce) {
     .app-card,

@@ -43,7 +43,7 @@
     },
     {
       "q": "Where are my records stored?",
-      "a": "On your device, in a local database. There is no cloud sync and no tracking. Files and text leave the app only when you choose a destination in the share sheet. Anonymous usage statistics are on until you turn them off in Settings."
+      "a": "On your device, in a local database. There is no cloud sync and no third-party tracking. Files and text leave the app only when you choose a destination in the share sheet. Anonymous usage statistics are on until you turn them off in Settings."
     },
     {
       "q": "Does CoilNote give saturation temperatures?",
@@ -52,10 +52,6 @@
     {
       "q": "What do WITHIN TARGET, HIGH and LOW mean?",
       "a": "They compare a figure with the target and tolerance you entered. They are not a diagnosis. With no target entered, the result says NO TARGET SET."
-    },
-    {
-      "q": "Is CoilNote available to download?",
-      "a": "CoilNote is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
     }
   ],
   "related": ["ampbench", "hoistlog", "drytrace"]

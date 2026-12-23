@@ -96,7 +96,7 @@ export default function Settings() {
       />
 
       <SectionLabel>Your records</SectionLabel>
-      <Body muted>Your records stay on this device. Nothing is uploaded unless you choose where to send a file. Anonymous usage statistics are on until you turn them off in the About section.</Body>
+      <Body muted>Your records stay on this device and are not included in anonymous usage statistics used to count monthly active installs. Statistics are on until you turn them off in the About section.</Body>
       <Button kind="quiet" label="Export log CSV" hint="Saves the maintenance log as a CSV file" disabled={busy}
         onPress={() => void run(async () => `Exported ${plural(await shareLogCSV(), 'entry', 'entries')}.`)} />
       <Button kind="quiet" label="Export items CSV" hint="Saves items and due dates as a CSV file" disabled={busy}

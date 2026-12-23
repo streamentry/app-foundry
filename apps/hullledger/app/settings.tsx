@@ -116,7 +116,7 @@ export default function Settings() {
       </Body>
 
       <SectionLabel icon="offline">Your records</SectionLabel>
-      <Body muted>Your records stay on this device. Nothing uploads unless you share a file. Anonymous usage statistics are on until you turn them off in the About section.</Body>
+      <Body muted>Your records stay on this device and are not included in anonymous usage statistics used to count monthly active installs. Statistics are on until you turn them off in the About section.</Body>
       <View style={styles.stamp} accessible accessibilityLabel={backupAgeText(lastBackup, today)}>
         <Icon name="backup" size={16} color={p.muted} />
         <Text style={[styles.stampText, { color: p.muted }]}>{backupAgeText(lastBackup, today)}</Text>

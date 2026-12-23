@@ -218,7 +218,7 @@ const pl: Strings = {
   supportSpoken: 'Otwórz stronę pomocy',
   version: (v) => `Wersja ${v}`,
   yourData: 'Twoje dane',
-  staysOnDevice: 'Zostają na tym urządzeniu. Nic nie jest wysyłane, dopóki nie udostępnisz pliku.',
+  staysOnDevice: 'Wpisy zostają na tym urządzeniu. Anonimowe statystyki użycia są włączone, dopóki nie wyłączysz ich w Ustawieniach.',
   noBackupYet: 'Brak pliku kopii zapasowej',
   backupMade: (date) => `Plik kopii zapasowej z ${date}`,
   backupStale: (days, date) => `Ostatni plik kopii zapasowej ma ponad ${days} dni (${date})`,

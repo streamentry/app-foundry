@@ -2,8 +2,10 @@
 import '../styles/site.css';
 import lumiMark from '../assets/brand/lumi-logo.svg?raw';
 import { absolute, basePath, parentName, parentUrl, siteName, tagline } from '../data/site';
-import { appById } from '../data/catalog';
+import { appById, appStoreUrl } from '../data/catalog';
 import { collectionOf, collections } from '../data/collections';
+import { gameLinks } from '../data/games';
+import { otherSections } from '../data/sections';
 import { breadcrumb, faqPage, organization, website, WEBSITE_ID, type Crumb, type JsonLd } from '../lib/schema';
 
 interface Props {
@@ -99,9 +101,10 @@ const jsonLd = JSON.stringify(graph).replace(/[<\u2028\u2029]/g, (c) => `\\u${c.
     <link rel="alternate" type="text/plain" href={`${basePath}/llms.txt`} title="LLM-readable site summary" />
     <meta name="theme-color" content={isLanding ? '#f4f0e8' : '#f4f6f9'} />
     {isLanding && <link rel="preload" href={`${basePath}/fonts/geist-wght.woff2`} as="font" type="font/woff2" crossorigin />}
+    <script is:inline defer src={`${basePath}/landing-analytics.js`}></script>
     <meta name="application-name" content={siteName} />
     <meta name="author" content={parentName} />
-    {app && app.live && app.ascAppId && !sub && <meta name="apple-itunes-app" content={`app-id=${app.ascAppId}`} />}
+    {app && appStoreUrl(app) && app.ascAppId && !sub && <meta name="apple-itunes-app" content={`app-id=${app.ascAppId}`} />}
     <meta property="og:site_name" content={siteName} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
@@ -136,16 +139,22 @@ const jsonLd = JSON.stringify(graph).replace(/[<\u2028\u2029]/g, (c) => `\\u${c.
           <a href={`${basePath}/support/`} aria-current={path === '/support/' ? 'page' : undefined}>Support</a>
         </nav>
       </header>
-      <main id="main"><Fragment set:html={body} /></main>
+      <main id="main"><Fragment set:html={body} />
+        <p class="analytics-disclosure">This site uses Google Analytics on every page to count visits. Page URLs are sent without query or fragment values. Google may use cookies and process device and usage data. <a href="https://policies.google.com/privacy">Google privacy policy</a>.</p>
+      </main>
       <footer class="site-footer">
         <div class="footer-top">
           <div class="footer-about">
             <a class="footer-brand" href={`${basePath}/`}>Tini Apps</a>
-            <p>Small, useful tools that work offline. No ads, no account, no tracking. A <a href={parentUrl}>{parentName}</a> project.</p>
+            <p>Small, useful apps. Anonymous usage statistics help us count monthly active installs and can be turned off in Settings. A <a href={parentUrl}>{parentName}</a> project.</p>
           </div>
           <nav aria-label="Apps by audience" class="footer-col">
             <h2>Apps for</h2>
             <ul>{collections.map((c) => <li><a href={`${basePath}/for/${c.slug}/`}>{c.name}</a></li>)}</ul>
+          </nav>
+          <nav aria-label="Games" class="footer-col">
+            <h2>Games</h2>
+            <ul>{gameLinks.map((g) => <li><a href={g.url}>{g.name}</a></li>)}</ul>
           </nav>
           <nav aria-label="Company and legal" class="footer-col">
             <h2>Tini Apps</h2>
@@ -156,6 +165,7 @@ const jsonLd = JSON.stringify(graph).replace(/[<\u2028\u2029]/g, (c) => `\\u${c.
               <li><a href={`${basePath}/support/`}>Support</a></li>
               <li><a href={`${basePath}/llms.txt`}>llms.txt</a></li>
               <li><a href="https://runlumi.app/mac-apps/">RunLumi Mac apps</a></li>
+              {otherSections.map((s) => <li><a href={s.url}>{s.name}</a></li>)}
             </ul>
           </nav>
         </div>

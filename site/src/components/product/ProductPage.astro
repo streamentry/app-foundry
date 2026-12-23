@@ -7,10 +7,10 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import Breadcrumbs from '../ui/Breadcrumbs.astro';
 import AppCard from '../ui/AppCard.astro';
 import Faq from '../ui/Faq.astro';
-import StatusChip from '../ui/StatusChip.astro';
+import StoreLinks from '../ui/StoreLinks.astro';
 import KeyFacts from './KeyFacts.astro';
 import Screenshots from './Screenshots.astro';
-import { appById, appStoreUrl, factsFor } from '../../data/catalog';
+import { appById, availability, factsFor } from '../../data/catalog';
 import { contentFor } from '../../data/content';
 import { collectionOf } from '../../data/collections';
 import { absolute, basePath, siteName } from '../../data/site';
@@ -27,7 +27,6 @@ const app = appById(id);
 if (!app) throw new Error(`ProductPage: no catalog app "${id}"`);
 const content = contentFor(id);
 const facts = factsFor(app);
-const store = appStoreUrl(app);
 const collection = collectionOf(id);
 const related = content.related.map(appById).filter((a) => a !== undefined);
 const url = absolute(`/${id}/`);
@@ -42,7 +41,6 @@ const crumbs = [
 const featuresHtml = Astro.slots.has('default') ? await Astro.slots.render('default') : '';
 const features = [...featuresHtml.matchAll(/<h2[^>]*>(.*?)<\/h2>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').trim());
 const schema = [mobileApplication(app, content, features), breadcrumb(crumbs), faqPage(url, content.faq)];
-const platform = facts ? (facts.iPad ? 'iPhone and iPad' : 'iPhone') : 'iPhone and iPad';
 ---
 
 <SiteLayout title={title} description={description} path={`/${id}/`} schema={schema} pageType="ItemPage" mainEntityId={`${url}#app`}>
@@ -56,17 +54,8 @@ const platform = facts ? (facts.iPad ? 'iPhone and iPad' : 'iPhone') : 'iPhone a
         <h1>{content.h1}</h1>
         <p class="page-intro"><slot name="lede" /></p>
         <div class="product-cta">
-          {store ? (
-            <a class="button button-primary button-store" href={store} rel="noopener">
-              <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 3v10m0 0l-4-4m4 4l4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              Get it free
-            </a>
-          ) : (
-            <StatusChip live={false} />
-          )}
-          <p class="product-cta-meta">
-            {store ? `Free on the App Store for ${platform}` : `Not available to download yet. Planned for ${platform}; Android to follow.`}
-          </p>
+          <StoreLinks app={app} size="large" />
+          <p class="product-cta-meta">{app.live ? 'Free to download' : availability(app)}</p>
         </div>
       </div>
     </header>
@@ -160,14 +149,6 @@ const platform = facts ? (facts.iPad ? 'iPhone and iPad' : 'iPhone') : 'iPhone a
     align-items: center;
     gap: 0.75rem 1.1rem;
     margin-top: 1.75rem;
-  }
-  .button-store {
-    gap: 0.5rem;
-    padding-inline: 1.3rem 1.45rem;
-    box-shadow: 0 8px 20px rgb(49 95 230 / 0.28);
-  }
-  .button-store:active {
-    transform: translateY(1px);
   }
   .product-cta-meta {
     margin: 0;

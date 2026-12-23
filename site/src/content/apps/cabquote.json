@@ -52,10 +52,6 @@
     {
       "q": "Does CabQuote take payments?",
       "a": "No. Deposits and payments are records you enter. The app does not collect or move money. An acceptance record is a note of what the customer said, not an electronic signature."
-    },
-    {
-      "q": "Is CabQuote available to download?",
-      "a": "CabQuote is being prepared for the App Store and is not available to download yet. It will run on iPhone and iPad; an Android version is planned."
     }
   ],
   "related": ["bidwalk", "paintbid", "changeslip"]

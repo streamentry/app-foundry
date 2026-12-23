@@ -1,26 +1,29 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
-import { catalog, developer, liveApps } from '../data/catalog';
+import { androidApps, catalog, developer, iosApps } from '../data/catalog';
 import { collections } from '../data/collections';
+import { allBrowserGames, mobileGames } from '../data/games';
+import { otherSections } from '../data/sections';
 import { absolute, basePath, parentName, parentUrl, siteName, supportEmail } from '../data/site';
 import { breadcrumb, ORG_ID } from '../lib/schema';
 
 export const prerender = true;
 
 const dev = developer();
-const live = liveApps();
+const ios = iosApps().length;
+const android = androidApps().length;
 const url = absolute('/about/');
 const crumbs = [
   { name: siteName, url: absolute('/') },
   { name: 'About', url },
 ];
-const boilerplate = `${siteName} is a family of small, single-purpose mobile apps from ${parentName}. Each app does one job, works without an internet connection, needs no account and carries no ads or tracking; what people enter stays on their own device. ${live.length} apps are on the App Store for iPhone and iPad, with more in preparation and Android versions planned.`;
+const boilerplate = `${siteName} is a family of small, single-purpose mobile apps from ${parentName}. Each app does one job, works without an internet connection, needs no account and carries no ads or third-party tracking; what people enter stays on their own device. ${ios} apps are on the App Store for iPhone and ${android} are on Google Play for Android, with more in preparation.`;
 ---
 
 <SiteLayout
   title="About Tini Apps: who makes them and how they are built"
-  description="Tini Apps are small offline iPhone apps from RunLumi. How we choose what to build, the checks every release must pass, our privacy and pricing rules, and a press kit."
+  description="Tini Apps are small offline iPhone and Android apps from RunLumi. How we choose what to build, release checks, privacy and pricing rules, and a press kit."
   path="/about/"
   pageType="AboutPage"
   mainEntityId={ORG_ID}
@@ -46,12 +49,20 @@ const boilerplate = `${siteName} is a family of small, single-purpose mobile app
         {parentName} also makes <a href="https://runlumi.app/mac-apps/">Mac apps that work offline</a>, built on the same
         promises.
       </p>
+      <p>
+        For a break, the same site has <a href={allBrowserGames.url}>free games that run in your browser</a> and{' '}
+        <a href={mobileGames.url}>offline puzzle, card and board games</a> for phones.
+      </p>
+      <p>Also on runlumi.app:</p>
+      <ul>
+        {otherSections.map((s) => <li><a href={s.url}>{s.name}</a>: {s.summary}</li>)}
+      </ul>
 
       <h2>What every app promises</h2>
       <ul>
         <li><strong>One job, done well.</strong> Each app opens straight to its main task, with no onboarding carousel or sign-in wall.</li>
         <li><strong>Works offline.</strong> The main task works, saves and reopens with Wi-Fi and cellular data turned off.</li>
-        <li><strong>No account, ads or tracking.</strong> There is no advertising, third-party analytics or third-party tracking in any app. Each app sends anonymous usage statistics to our own server, and you can turn them off in Settings.</li>
+        <li><strong>No account or ads in the apps.</strong> The apps do not use third-party analytics SDKs or ad tracking. Each app sends anonymous usage statistics to our own server, and you can turn them off in Settings. The /apps/ website separately uses Google Analytics to count page visits.</li>
         <li><strong>Your records stay yours.</strong> What you enter is stored on your device. Exports and backups happen only when you ask.</li>
         <li><strong>Honest limits.</strong> Record keepers and calculators never claim to certify safety, compliance, health or legal status. Each app page says what the app does not do.</li>
       </ul>
@@ -77,7 +88,7 @@ const boilerplate = `${siteName} is a family of small, single-purpose mobile app
       <p>
         New Tini Apps are free, with no ads and no in-app purchases. Five earlier record-keeping apps offer an optional
         Pro subscription for extras such as more records, reminders and export; their free versions remain useful on
-        their own. Prices are always shown in the App Store before you buy.
+        their own. Prices are always shown in the store before you buy.
       </p>
 
       <h2>Find an app</h2>
@@ -95,10 +106,10 @@ const boilerplate = `${siteName} is a family of small, single-purpose mobile app
       <dl class="press-facts">
         <div><dt>Maker</dt><dd>{parentName}</dd></div>
         {dev && <div><dt>App Store developer</dt><dd>{dev.seller}</dd></div>}
-        <div><dt>Apps</dt><dd>{catalog.length} in the family, {live.length} on the App Store</dd></div>
-        <div><dt>Platforms</dt><dd>iPhone and iPad now; Android planned</dd></div>
+        <div><dt>Apps</dt><dd>{catalog.length} in the family, {ios} on the App Store, {android} on Google Play</dd></div>
+        <div><dt>Platforms</dt><dd>iPhone and Android; each app page shows which stores it is on</dd></div>
         <div><dt>Price</dt><dd>Free to download</dd></div>
-        <div><dt>Data</dt><dd>Entries stored on the device. No ads or tracking. Anonymous usage statistics, off in Settings</dd></div>
+        <div><dt>Data</dt><dd>Entries stored on the device. No ads or third-party tracking. Anonymous usage statistics, on by default and off in Settings</dd></div>
       </dl>
       <h3>Assets</h3>
       <p>

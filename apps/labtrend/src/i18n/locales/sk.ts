@@ -216,7 +216,7 @@ const sk: Strings = {
   supportSpoken: 'Otvoriť stránku podpory',
   version: (v) => `Verzia ${v}`,
   yourData: 'Vaše údaje',
-  staysOnDevice: 'Zostávajú v tomto zariadení. Nič sa nenahráva, kým súbor nezdieľate.',
+  staysOnDevice: 'Záznamy zostávajú v tomto zariadení. Anonymné štatistiky používania sú zapnuté, kým ich nevypnete v Nastaveniach.',
   noBackupYet: 'Zatiaľ žiadny súbor zálohy',
   backupMade: (date) => `Súbor zálohy vytvorený ${date}`,
   backupStale: (days, date) => `Posledný súbor zálohy je starší ako ${days} dní (${date})`,
