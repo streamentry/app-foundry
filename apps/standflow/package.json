@@ -35,7 +35,8 @@
     "install": {
       "exclude": [
         "expo",
-        "expo-notifications"
+        "expo-notifications",
+        "expo-sqlite"
       ]
     }
   }

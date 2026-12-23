@@ -40,7 +40,10 @@
     "install": {
       "exclude": [
         "expo",
-        "expo-router"
+        "expo-router",
+        "expo-linking",
+        "expo-sharing",
+        "expo-sqlite"
       ]
     }
   }

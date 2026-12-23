@@ -45,7 +45,10 @@
       "exclude": [
         "expo",
         "expo-router",
-        "expo-notifications"
+        "expo-notifications",
+        "expo-linking",
+        "expo-sharing",
+        "expo-sqlite"
       ]
     }
   }
