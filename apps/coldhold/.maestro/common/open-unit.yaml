@@ -1,0 +1,6 @@
+# Opens the record sheet of the unit called ${UNIT} from the board.
+appId: app.runlumi.tiniapps.coldhold
+---
+- scrollUntilVisible: { element: { text: "${UNIT}, (Cold|Hot), .*" }, centerElement: true }
+- tapOn: "${UNIT}, (Cold|Hot), .*"
+- extendedWaitUntil: { visible: { id: key-1 }, timeout: 10000 }

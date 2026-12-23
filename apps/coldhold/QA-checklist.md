@@ -77,7 +77,7 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] FUNC-05 (If the app uses dates, reminders, or schedules) Exercise boundary dates, locale/calendar formatting, timezone changes, daylight saving, and schedule edits and cancellation where supported.
 - [ ] FUNC-06 Exercise minimum, typical, and demanding amounts of data. Check empty, single-record, and populated behavior. Record crashes, hangs, and unhandled errors as defects.
 - [ ] FUNC-07 Test every fixed defect with its reproduction steps and run the adjacent regression flows. Verify the result after relaunch when the fix affects persisted state.
-- [ ] FUNC-90 Temperature bands at exact boundaries: a reading exactly on the maximum is IN RANGE and 0.1 above is OUT OF RANGE, in both °C and °F; conversions round correctly (41 °F is 5 °C); the keypad allows ± toggle, one decimal, three whole digits and backspace.
+- [ ] FUNC-90 Temperature bands at exact boundaries: a reading exactly on the maximum is IN RANGE and 0.1 above is OUT OF RANGE, in both °C and °F (134.9 °F is below 135 °F); a value typed in °F is shown again exactly as typed (40 °F, not 39.9 °F); conversions round correctly (41 °F is 5 °C); the keypad allows ± toggle, one decimal, three whole digits and backspace.
 - [ ] FUNC-91 Corrective action rule: an out-of-range reading cannot be saved until an action is chosen (and with an empty action list the panel says to add one); the unit stays OUT OF RANGE until an in-range reading, which is then shown as the recheck.
 - [ ] FUNC-92 Board order is out of range, due now, set limits, OK with Cold above Hot; interval 1 h returns a unit to DUE NOW on app focus after an hour; units with no limit cannot record; status is always a word.
 
@@ -102,6 +102,7 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] DATA-06 Check resource and write failures relevant to the app, including low storage or interruption during a save. Preserve the last valid state and communicate the failure clearly.
 - [ ] DATA-07 (If the app makes domain-sensitive calculations) Verify precision, units, rounding, boundary values, and the app's documented business invariants against independent expected values.
 - [ ] DATA-90 Backup, Delete all (two confirmations; starter corrective actions return, initials removed, pending recheck reminders cancelled) and Restore round-trip units, readings, rechecks, tasks and ticks; a malformed or edited file is rejected with no change.
+- [ ] DATA-92 Update from 1.0.0 with data: units, readings, tasks, ticks, scale and initials are all there, and a 40 °F limit saved by 1.0.0 reads 40.0 °F. Readings are unchanged.
 - [ ] DATA-91 CSV export for a date range and all readings neutralises a note such as `=1+1` and keeps −18.0 numeric; the text summary reads correctly and states it is not an official record; the checklist resets after midnight and un-ticking asks first.
 
 ## PERF — Performance and resources

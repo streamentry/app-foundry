@@ -1,15 +1,23 @@
 import { MAX_MOMENT_MS, MIN_MOMENT_MS } from './dates.ts';
-import { MAX_TENTHS_C, MIN_TENTHS_C } from './temperature.ts';
+import { isStoredTemp } from './temperature.ts';
+import { UserError, type MessageKey } from './messages.ts';
 import { cleanInitials, cleanText, MAX_NAME, MAX_TEXT } from './text.ts';
 import { hasLimits, type HoldUnit } from './units.ts';
 
 export const READING_STATUSES = ['ok', 'low', 'high'] as const;
 export type ReadingStatus = (typeof READING_STATUSES)[number];
 
+/** English words; used for CSV, which stays English. The UI translates through READING_STATUS_KEYS. */
 export const STATUS_WORDS: Readonly<Record<ReadingStatus, string>> = {
   ok: 'In range',
   low: 'Too cold',
   high: 'Too warm',
+};
+
+export const READING_STATUS_KEYS: Readonly<Record<ReadingStatus, MessageKey>> = {
+  ok: 'reading.status.ok',
+  low: 'reading.status.low',
+  high: 'reading.status.high',
 };
 
 /** Minutes after an out-of-range reading at which the recheck reminder fires. */
@@ -24,7 +32,7 @@ export interface Reading {
   readonly unitId: string;
   /** Epoch milliseconds, stamped by the device when saved. */
   readonly takenAt: number;
-  /** Integer tenths of °C. */
+  /** Tenths of °C as `temperature.ts` stores them. */
   readonly tenths: number;
   readonly initials: string;
   readonly status: ReadingStatus;
@@ -49,32 +57,30 @@ export function isOut(status: ReadingStatus): boolean {
 }
 
 function assertTenths(tenths: number): void {
-  if (!Number.isInteger(tenths) || tenths < MIN_TENTHS_C || tenths > MAX_TENTHS_C) {
-    throw new RangeError('The reading must be a whole number of tenths between -60.0 and 300.0 °C');
-  }
+  if (!isStoredTemp(tenths)) throw new UserError('err.badReading', undefined, 'The reading must be between -60 and 300 °C, to a hundredth of a degree at most');
 }
 
 /** Validates the invariants of a stored reading, including the corrective action rule. */
 export function makeReading(input: Reading): Reading {
   assertTenths(input.tenths);
   if (!Number.isInteger(input.takenAt) || input.takenAt < MIN_MOMENT_MS || input.takenAt > MAX_MOMENT_MS) {
-    throw new RangeError('The reading time is not valid');
+    throw new UserError('err.badReading', undefined, 'The reading time is not valid');
   }
   for (const side of [input.bandMin, input.bandMax]) {
     if (side !== null) assertTenths(side);
   }
-  if (input.bandMin === null && input.bandMax === null) throw new RangeError('A reading needs a unit with limits set');
-  if (!READING_STATUSES.includes(input.status)) throw new RangeError('Reading status is not valid');
+  if (input.bandMin === null && input.bandMax === null) throw new UserError('err.badReading', undefined, 'A reading needs a unit with limits set');
+  if (!READING_STATUSES.includes(input.status)) throw new UserError('err.badReading', undefined, 'Reading status is not valid');
   if (classify(input.tenths, input.bandMin, input.bandMax) !== input.status) {
-    throw new RangeError('Reading status does not match its temperature and band');
+    throw new UserError('err.badReading', undefined, 'Reading status does not match its temperature and band');
   }
-  const action = cleanText(input.action, MAX_NAME, 'Corrective action');
-  if (isOut(input.status) && action === '') throw new RangeError('An out-of-range reading needs a corrective action');
-  if (!isOut(input.status) && action !== '') throw new RangeError('An in-range reading carries no corrective action');
-  if (input.recheckOf === input.id) throw new RangeError('A reading cannot recheck itself');
+  const action = cleanText(input.action, MAX_NAME, 'noun.action');
+  if (isOut(input.status) && action === '') throw new UserError('err.needAction');
+  if (!isOut(input.status) && action !== '') throw new UserError('err.badReading', undefined, 'An in-range reading carries no corrective action');
+  if (input.recheckOf === input.id) throw new UserError('err.badReading', undefined, 'A reading cannot recheck itself');
   return {
-    id: cleanText(input.id, 80, 'Reading id', true),
-    unitId: cleanText(input.unitId, 80, 'Unit id', true),
+    id: cleanText(input.id, 80, 'noun.id', true),
+    unitId: cleanText(input.unitId, 80, 'noun.id', true),
     takenAt: input.takenAt,
     tenths: input.tenths,
     initials: cleanInitials(input.initials),
@@ -82,8 +88,8 @@ export function makeReading(input: Reading): Reading {
     bandMin: input.bandMin,
     bandMax: input.bandMax,
     action,
-    note: cleanText(input.note, MAX_TEXT, 'Note'),
-    recheckOf: input.recheckOf === null ? null : cleanText(input.recheckOf, 80, 'Recheck link', true),
+    note: cleanText(input.note, MAX_TEXT, 'noun.note'),
+    recheckOf: input.recheckOf === null ? null : cleanText(input.recheckOf, 80, 'noun.id', true),
   };
 }
 
@@ -104,7 +110,7 @@ export interface NewReading {
  */
 export function buildReading(input: NewReading): Reading {
   const { unit } = input;
-  if (!hasLimits(unit)) throw new RangeError(`Set limits for ${unit.name} before recording a reading`);
+  if (!hasLimits(unit)) throw new UserError('err.setLimitsFirst', { name: unit.name });
   assertTenths(input.tenths);
   const status = classify(input.tenths, unit.minTenths, unit.maxTenths);
   return makeReading({

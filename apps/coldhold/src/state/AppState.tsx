@@ -1,31 +1,26 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { AppState as RNAppState } from 'react-native';
 import {
-  getPreference, latestReadings, listActions, listItems, listUnits, setPreference, ticksBetween,
+  getPreference, latestReadings, listActions, listItems, listUnits, recentInitials, saveItems, saveReading, saveTick, saveUnits, setPreference, ticksBetween,
 } from '../data/repository.ts';
+import { seedDemoIfEmpty } from '../demo/seed.ts';
 import { buildBoard, countStatuses, type BoardCounts, type UnitRow } from '../domain/board.ts';
 import type { ChecklistItem, ChecklistTick } from '../domain/checklist.ts';
 import type { ActionOption } from '../domain/corrective.ts';
 import { dateKey, type DateKey } from '../domain/dates.ts';
 import type { Reading } from '../domain/readings.ts';
-import type { TempScale } from '../domain/temperature.ts';
-import { cleanInitials } from '../domain/text.ts';
+import { scaleForRegion, type TempScale } from '../domain/temperature.ts';
+import { cleanInitials, cleanText, MAX_NAME } from '../domain/text.ts';
 import type { HoldUnit } from '../domain/units.ts';
+import { parseReminderSettings, type ReminderSettings } from '../domain/reminderSettings.ts';
+import { errorText, region, t } from '../i18n';
+import { syncReminders } from '../services/plannedReminders.ts';
 
 const MINUTE = 60_000;
 const PREF_SCALE = 'scale';
 const PREF_INITIALS = 'initials';
-/** Regions that read temperatures in °F by default; everyone else starts in °C. The owner can switch in Settings. */
-const FAHRENHEIT_REGIONS = new Set(['US', 'LR', 'BS', 'BZ', 'KY', 'PW']);
-
-function defaultScale(): TempScale {
-  try {
-    const region = new Intl.NumberFormat().resolvedOptions().locale.split('-').pop()?.toUpperCase() ?? '';
-    return FAHRENHEIT_REGIONS.has(region) ? 'F' : 'C';
-  } catch {
-    return 'C';
-  }
-}
+const PREF_KITCHEN = 'kitchen';
+const PREF_REMINDERS = 'reminders';
 
 interface Hold {
   readonly loading: boolean;
@@ -40,12 +35,21 @@ interface Hold {
   readonly counts: BoardCounts;
   readonly scale: TempScale;
   readonly initials: string;
+  /** Initials used on recent readings, most recent first. */
+  readonly staff: readonly string[];
+  /** Name printed on reports; empty until set. */
+  readonly kitchen: string;
+  readonly reminders: ReminderSettings;
+  /** False until reminders have been switched on or declined once. */
+  readonly remindersAsked: boolean;
   /** Current time, refreshed on app focus and every minute while the app is active. */
   readonly now: number;
   readonly today: DateKey;
   refresh: () => Promise<void>;
   setScale: (scale: TempScale) => Promise<void>;
   setInitials: (initials: string) => Promise<void>;
+  setKitchen: (name: string) => Promise<void>;
+  setReminders: (settings: ReminderSettings) => Promise<void>;
 }
 
 const HoldContext = createContext<Hold | null>(null);
@@ -56,19 +60,33 @@ interface Loaded {
   readonly items: ChecklistItem[];
   readonly ticks: ChecklistTick[];
   readonly latest: Map<string, Reading>;
-  readonly scale: TempScale | null;
+  readonly savedScale: TempScale | null;
   readonly initials: string;
+  readonly staff: string[];
+  readonly kitchen: string;
+  readonly reminders: ReminderSettings;
+  readonly remindersAsked: boolean;
 }
 
 async function loadAll(today: DateKey): Promise<Loaded> {
-  const [units, actions, items, ticks, latest, savedScale, savedInitials] = await Promise.all([
-    listUnits(), listActions(), listItems(), ticksBetween(today, today), latestReadings(),
-    getPreference(PREF_SCALE), getPreference(PREF_INITIALS),
+  const [units, actions, items, ticks, latest, staff, scale, initials, kitchen, reminders] = await Promise.all([
+    listUnits(), listActions(), listItems(), ticksBetween(today, today), latestReadings(), recentInitials(),
+    getPreference(PREF_SCALE), getPreference(PREF_INITIALS), getPreference(PREF_KITCHEN), getPreference(PREF_REMINDERS),
   ]);
-  return { units, actions, items, ticks, latest, scale: savedScale === 'C' || savedScale === 'F' ? savedScale : null, initials: savedInitials ?? '' };
+  return {
+    units, actions, items, ticks, latest, staff,
+    savedScale: scale === 'C' || scale === 'F' ? scale : null,
+    initials: initials ?? '',
+    kitchen: kitchen ?? '',
+    reminders: parseReminderSettings(reminders),
+    remindersAsked: reminders !== null,
+  };
 }
 
-const EMPTY: Loaded = { units: [], actions: [], items: [], ticks: [], latest: new Map(), scale: null, initials: '' };
+const EMPTY: Loaded = {
+  units: [], actions: [], items: [], ticks: [], latest: new Map(), staff: [], savedScale: null, initials: '', kitchen: '',
+  reminders: parseReminderSettings(null), remindersAsked: true,
+};
 
 /** Refreshes on app focus and ticks once a minute while the app is active, so DUE NOW appears without a restart. */
 function useClock(refresh: () => Promise<void>, setNow: (ms: number) => void): void {
@@ -86,21 +104,21 @@ function useClock(refresh: () => Promise<void>, setNow: (ms: number) => void): v
 
 export function AppStateProvider({ children }: { children: ReactNode }) {
   const [data, setData] = useState<Loaded>(EMPTY);
-  const [scale, setScaleState] = useState<TempScale>(defaultScale);
-  const [initials, setInitialsState] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [now, setNow] = useState(() => Date.now());
 
   const refresh = useCallback(async () => {
     try {
+      if (process.env.EXPO_PUBLIC_DEMO_SEED === '1') {
+        await seedDemoIfEmpty({ listUnits, saveUnits, saveReading, saveItems, saveTick, setPreference }, t, new Date(), scaleForRegion(region));
+      }
       const loaded = await loadAll(dateKey(new Date()));
       setData(loaded);
-      if (loaded.scale) setScaleState(loaded.scale);
-      setInitialsState(loaded.initials);
       setError(null);
+      void syncReminders(loaded);
     } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : 'Your records could not be opened.');
+      setError(errorText(e, 'err.openRecords'));
     } finally {
       setLoading(false);
       setNow(Date.now());
@@ -110,24 +128,37 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   useEffect(() => { void refresh(); }, [refresh]);
   useClock(refresh, setNow);
 
-  const setScale = useCallback(async (next: TempScale) => {
-    setScaleState(next);
-    await setPreference(PREF_SCALE, next);
+  const setScale = useCallback(async (savedScale: TempScale) => {
+    setData((d) => ({ ...d, savedScale }));
+    await setPreference(PREF_SCALE, savedScale);
   }, []);
 
   const setInitials = useCallback(async (value: string) => {
-    const clean = cleanInitials(value);
-    setInitialsState(clean);
-    await setPreference(PREF_INITIALS, clean);
+    const initials = cleanInitials(value);
+    setData((d) => ({ ...d, initials }));
+    await setPreference(PREF_INITIALS, initials);
   }, []);
 
+  const setKitchen = useCallback(async (value: string) => {
+    const kitchen = cleanText(value, MAX_NAME, 'noun.kitchen');
+    setData((d) => ({ ...d, kitchen }));
+    await setPreference(PREF_KITCHEN, kitchen);
+  }, []);
+
+  const setReminders = useCallback(async (reminders: ReminderSettings) => {
+    setData((d) => ({ ...d, reminders, remindersAsked: true }));
+    await setPreference(PREF_REMINDERS, JSON.stringify(reminders));
+    await refresh();
+  }, [refresh]);
+
   const value = useMemo<Hold>(() => {
-    const board = buildBoard(data.units, data.latest, now);
+    const { savedScale, ...records } = data;
+    const board = buildBoard(records.units, records.latest, now);
     return {
-      loading, error, ...data, board, counts: countStatuses(board), scale, initials, now,
-      today: dateKey(new Date(now)), refresh, setScale, setInitials,
+      loading, error, ...records, board, counts: countStatuses(board), scale: savedScale ?? scaleForRegion(region), now,
+      today: dateKey(new Date(now)), refresh, setScale, setInitials, setKitchen, setReminders,
     };
-  }, [loading, error, data, scale, initials, now, refresh, setScale, setInitials]);
+  }, [loading, error, data, now, refresh, setScale, setInitials, setKitchen, setReminders]);
 
   return <HoldContext.Provider value={value}>{children}</HoldContext.Provider>;
 }

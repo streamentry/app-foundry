@@ -1,0 +1,6 @@
+# Two fridges and a freezer, added from the first screen.
+appId: app.runlumi.tiniapps.coldhold
+---
+- runFlow: start.yaml
+- tapOn: { id: setup-add }
+- extendedWaitUntil: { visible: { id: start-round }, timeout: 10000 }

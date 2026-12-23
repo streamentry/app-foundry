@@ -6,8 +6,8 @@
  * meaning (`delete`, `export`), never for a glyph, so the same action always looks
  * the same across apps and each platform keeps its native shape language.
  *
- * Add a name here before using a new icon. `tests/registry.test.mjs` checks every
- * entry against the real SF Symbols and Material Symbols name lists.
+ * Add a name here before using a new icon, then run `npm run glyphs`. `tests/registry.test.mjs`
+ * checks every entry against the real SF Symbols and Material Symbols name lists.
  */
 export interface PlatformSymbol {
   /** SF Symbols name, e.g. `trash`. Prefer the outline form; use `.fill` for selected or primary states. */
@@ -25,6 +25,7 @@ export const ICONS = {
   share: { ios: 'square.and.arrow.up', android: 'share' },
   exportTable: { ios: 'tablecells', android: 'table_view' },
   backup: { ios: 'externaldrive.badge.checkmark', android: 'backup' },
+  archive: { ios: 'archivebox', android: 'archive' },
   restore: { ios: 'clock.arrow.circlepath', android: 'restore' },
   search: { ios: 'magnifyingglass', android: 'search' },
   settings: { ios: 'gearshape', android: 'settings' },
@@ -155,6 +156,12 @@ export const ICONS = {
   plusMinus: { ios: 'plus.forwardslash.minus', android: 'exposure' },
   clearEntry: { ios: 'xmark.circle', android: 'cancel' },
   check: { ios: 'checkmark', android: 'check' },
+  // Temperature logs (ColdHold)
+  snowflake: { ios: 'snowflake', android: 'ac_unit' },
+  trend: { ios: 'chart.xyaxis.line', android: 'show_chart' },
+  language: { ios: 'globe', android: 'language' },
+  print: { ios: 'printer', android: 'print' },
+  skip: { ios: 'forward.end', android: 'skip_next' },
 } as const satisfies Record<string, PlatformSymbol>;
 
 export type IconName = keyof typeof ICONS;

@@ -1,15 +1,16 @@
 import { MS_PER_HOUR } from './dates.ts';
+import type { MessageKey } from './messages.ts';
 import { isOut, type Reading } from './readings.ts';
 import { hasLimits, type HoldUnit } from './units.ts';
 
 export type BoardStatus = 'out' | 'due' | 'noLimits' | 'ok';
 
 /** Status always appears as words; colour only reinforces it. */
-export const BOARD_WORDS: Readonly<Record<BoardStatus, string>> = {
-  out: 'OUT OF RANGE',
-  due: 'DUE NOW',
-  noLimits: 'SET LIMITS',
-  ok: 'OK',
+export const BOARD_STATUS_KEYS: Readonly<Record<BoardStatus, MessageKey>> = {
+  out: 'board.status.out',
+  due: 'board.status.due',
+  noLimits: 'board.status.noLimits',
+  ok: 'board.status.ok',
 };
 
 const ORDER: Readonly<Record<BoardStatus, number>> = { out: 0, due: 1, noLimits: 2, ok: 3 };
@@ -27,10 +28,13 @@ export function dueAt(unit: Pick<HoldUnit, 'intervalHours'>, last: Pick<Reading,
   return last.takenAt + unit.intervalHours * MS_PER_HOUR;
 }
 
+/** A reading may be this far ahead of the clock. Further ahead, the clock was wrong and the reading proves nothing about now. */
+export const CLOCK_DRIFT_MS = 5 * 60_000;
+
 export function boardStatus(unit: HoldUnit, last: Reading | null, now: number): BoardStatus {
   if (!hasLimits(unit)) return 'noLimits';
   if (last && isOut(last.status)) return 'out';
-  if (!last || now >= dueAt(unit, last)) return 'due';
+  if (!last || now >= dueAt(unit, last) || last.takenAt > now + CLOCK_DRIFT_MS) return 'due';
   return 'ok';
 }
 

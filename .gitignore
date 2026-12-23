@@ -126,6 +126,10 @@ test-results/
 ._*
 Thumbs.db
 
+# Simulator captures and translated App Store screenshots (scripts/store/capture-screenshots.mjs)
+apps/*/store/raw/
+apps/*/store/localized/
+
 # Staging folder of site/scripts/fetch-store-facts.mjs
 site/.store-facts-staging/
 # Pages site/scripts/indexnow.mjs still has to send after a deploy

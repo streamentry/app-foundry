@@ -1,13 +1,13 @@
 # ColdHold — product-specific design brief
 
-Status: engineering-candidate brief, 2026-12-05. Statements are **assumptions** until five target users are observed.
+Status: 1.1.0 brief, 2026-12-23 (first draft 2026-12-05). Statements are **assumptions** until five target users are observed.
 
 **Audience / accessibility needs:** Owners, managers and shift leads of small restaurants, cafés and food trucks who
 must record fridge, freezer and hot-holding temperatures several times a day and show the log to an inspector. Staff
 change often, so the app needs zero-learning entry, very large targets and clear out-of-range prompts.
 
-**One job the first screen must accomplish:** Show today's board: which units are due a check now, and record a
-temperature in two taps.
+**One job the first screen must accomplish:** Say in one sentence what needs attention, and start the round that deals
+with it.
 
 **Current alternative, point of improvement, and competitor screenshots:** Clipboard sheets on the walk-in door, or
 sensor subscriptions with hardware. ColdHold makes the clipboard faster and more honest. Out-of-range readings
@@ -18,20 +18,25 @@ horizontal scale with the last reading marked on it, so "in range" is visible sp
 endure is user-set limits, a corrective action that cannot be skipped, and initials on every entry.
 
 **Distinct content hierarchy / primary action flow:**
-1. Today board: units grouped as Cold (fridges, freezers, walk-ins, prep rails) and Hot (hot holding), each with its
-   band, last reading and time, and status (DUE NOW / OK / OUT OF RANGE). Tapping a unit opens a big keypad sheet.
-2. Record (sheet): a large keypad with a value in tenths and a ± key, initials (remembered per device), and save.
-   If the value is out of the unit's band: "Out of range — what did you do?" Choose a corrective action from an
-   editable list (starter: adjusted thermostat, moved food to another unit, discarded food, reheated, called for
-   service, other) plus a note. Then offer "Recheck in 30 min" (schedules a local reminder if permitted) and link the
-   later reading as the recheck.
-3. Daily checklist: opening and closing tasks (user-defined), each ticked with initials and time, resetting daily
-   by local date.
-4. Log: by day, with every reading and action. Export CSV and share a text summary for a date range.
-5. Units: name, kind (cold/hot), min and max in tenths in the display unit, check interval in hours. Starter units
-   have **no limits** until set. Suggestion chips such as "41°F / 5°C max for cold holding" are labelled "common
-   reference — confirm with your local food code".
-Storage: temperatures are integer tenths of °C internally, converted for °F display with explicit rounding. Due =
+1. Today board: one headline (units out of range, checks due, or all in range) with a bar showing the split and one
+   button, Start round. Under it three doors (Checklist, Log, Units), then a card per unit, Cold before Hot: name, last
+   reading, band with the reading marked, status in words, limits or next check.
+2. Round and record (sheet): one unit at a time with progress. A large keypad with tenths and a ± key, the band, the last
+   reading, initials remembered on the device with recent colleagues one tap away. A reading outside the band turns the main button
+   into Choose action; the list of actions replaces the keypad, with a note. After saving: a reminder to recheck in 30
+   minutes, and the later reading is linked as the recheck. The round ends with what was read and what is still out.
+3. Unit history: a chart with the limits drawn in, lowest, average, highest and out-of-range count, then the readings.
+4. Log: by day, filtered by out of range or missing recheck. Shared as a PDF to print and sign, CSV or text.
+5. Checklist: opening and closing tasks (user-defined), each ticked with initials and time, resetting daily by local date.
+6. Units: type, name, limits in the display unit, check interval.
+7. Settings: kitchen name, initials, scale, reminders, corrective actions, language, backup, delete.
+
+**Decision, 2026-12-23: reference limits are filled in.** The first version left new units without limits until the owner set
+them. Typing 5.0 for every fridge was the slowest part of the first run, so the setup now shows each type's common reference limit
+beside its count and says to confirm it with the local food code. Tapping Add is that confirmation. A unit saved without limits still
+cannot record.
+
+Storage: temperatures are tenths of °C internally, with one more decimal for values typed in °F, so they are shown again exactly as typed. Due =
 last reading time + interval, and the board recomputes on app focus.
 
 **Typography / type scales / number treatment:** Very large keypad digits (34pt) and a 56pt value display, both
@@ -49,17 +54,18 @@ squares with 12pt corners.
 **Art direction, image roles, and sources:** None. The icon is an original thermometer bulb split blue/ember (SVG
 in-repo).
 
-**Motion and reduced-motion equivalent:** After saving, the reading marker moves to its position on the band in
-200ms. With reduced motion it appears in place.
+**Motion and reduced-motion equivalent:** After saving, the reading marker slides to its place on the
+band in 200 ms. With Reduce Motion on it appears in place. Everything else is a system sheet or push transition.
 
-**First run, empty, loading, success, offline, error and recovery states:** First run is "Add your first fridge" with
-limits required before the first reading. A unit without limits cannot record and prompts the user to set them. Due
+**First run, empty, loading, success, offline, error and recovery states:** First run asks how many fridges, freezers and hot units there are and adds
+them in one tap; "Add one myself" opens the form. A unit without limits cannot record and prompts the user to set them. Due
 units sort first.
 
 **Platform differences and native components:** iOS form sheet with detents, an Android bottom-sheet-styled modal,
 local notifications for rechecks and the share sheet.
 
-**Localization / RTL / dynamic-type checks:** The keypad keeps its order in RTL (digits are LTR). Large text keeps the
+**Localization / RTL / dynamic-type checks:** 70 languages, four right to left. Rows wrap their value under the label when
+both do not fit; tiles and cards stack at large text sizes, so words are never broken. The keypad keeps its order in RTL (digits are LTR). Large text keeps the
 keypad on screen by shrinking the spacing first.
 
 **Usability targets:** A new staff member records a reading in under 10 seconds unaided. An out-of-range reading

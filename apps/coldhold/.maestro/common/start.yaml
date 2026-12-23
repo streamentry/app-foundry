@@ -1,0 +1,8 @@
+# A fresh install in British English: Celsius, 24-hour clock, no records.
+appId: app.runlumi.tiniapps.coldhold
+---
+- launchApp:
+    clearState: true
+    permissions: { notifications: "${NOTIFICATIONS || 'allow'}" }
+    arguments: { AppleLanguages: "(en-GB)", AppleLocale: en_GB }
+- extendedWaitUntil: { visible: { id: setup-add }, timeout: 30000 }

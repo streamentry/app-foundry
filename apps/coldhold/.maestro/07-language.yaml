@@ -1,0 +1,42 @@
+appId: app.runlumi.tiniapps.coldhold
+name: Change the scale, the kitchen name and the language, right to left included
+---
+- runFlow: common/units.yaml
+- runFlow: common/read-4.yaml
+- tapOn: { id: open-settings }
+- tapOn: { id: set-kitchen }
+- inputText: Corner Kitchen
+- pressKey: Enter
+- tapOn: { id: scale-F }
+- runFlow: common/back.yaml
+- scrollUntilVisible: { element: "Fridge 1.*39\\.2 degrees Fahrenheit.*" }
+- runFlow: common/top.yaml
+
+- tapOn: { id: open-settings }
+- assertVisible: { id: set-kitchen, text: Corner Kitchen }
+- tapOn: { id: open-language }
+- tapOn: { id: language-search }
+- inputText: german
+- tapOn: { id: language-de }
+- extendedWaitUntil: { visible: { id: open-settings }, timeout: 20000 }
+- assertVisible: Heute
+- assertVisible: "(Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag), .*"
+- takeScreenshot: 07-german
+- scrollUntilVisible: { element: "Fridge 1.*" }
+- runFlow: common/top.yaml
+
+- tapOn: { id: open-settings }
+- tapOn: { id: open-language }
+- tapOn: { id: language-search }
+- inputText: arabic
+- tapOn: { id: language-ar }
+- extendedWaitUntil: { visible: { id: open-settings }, timeout: 20000 }
+- assertNotVisible: Heute
+- takeScreenshot: 07-arabic
+
+- runFlow: common/reopen.yaml
+- assertNotVisible: Today
+- tapOn: { id: open-settings }
+- tapOn: { id: open-language }
+- tapOn: { id: language-device }
+- extendedWaitUntil: { visible: Today, timeout: 20000 }

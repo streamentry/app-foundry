@@ -1,10 +1,13 @@
+import { tEn, UserError, type MessageKey, type TFn } from './messages.ts';
 import { cleanText, MAX_NAME } from './text.ts';
-import { fromScale, MAX_TENTHS_C, MIN_TENTHS_C, type TempScale } from './temperature.ts';
+import { fromScale, isStoredTemp, type TempScale } from './temperature.ts';
 
 export const UNIT_KINDS = ['cold', 'hot'] as const;
 export type UnitKind = (typeof UNIT_KINDS)[number];
 
+/** English names; used for CSV, which stays English. The UI translates through KIND_KEYS. */
 export const KIND_LABELS: Readonly<Record<UnitKind, string>> = { cold: 'Cold', hot: 'Hot' };
+export const KIND_KEYS: Readonly<Record<UnitKind, MessageKey>> = { cold: 'kind.cold', hot: 'kind.hot' };
 
 export const MAX_UNITS = 60;
 export const MIN_INTERVAL_HOURS = 1;
@@ -13,7 +16,7 @@ export const DEFAULT_INTERVAL_HOURS = 4;
 
 /**
  * One fridge, freezer, walk-in, prep rail or hot-holding unit. The owner sets the limits; a unit with no limits
- * cannot record a reading. Limits are inclusive integer tenths of °C and either side may be left open.
+ * cannot record a reading. Limits are inclusive, in tenths of °C, and either side may be left open.
  */
 export interface HoldUnit {
   readonly id: string;
@@ -24,25 +27,22 @@ export interface HoldUnit {
   readonly intervalHours: number;
 }
 
-function limit(value: number | null, label: string): number | null {
-  if (value === null) return null;
-  if (!Number.isInteger(value) || value < MIN_TENTHS_C || value > MAX_TENTHS_C) {
-    throw new RangeError(`${label} limit must be a whole number of tenths between -60.0 and 300.0 °C`);
-  }
+function limit(value: number | null): number | null {
+  if (value !== null && !isStoredTemp(value)) throw new UserError('err.tempRange');
   return value;
 }
 
 export function makeUnit(input: HoldUnit): HoldUnit {
-  if (!UNIT_KINDS.includes(input.kind)) throw new RangeError('Unit kind must be cold or hot');
-  const minTenths = limit(input.minTenths, 'Minimum');
-  const maxTenths = limit(input.maxTenths, 'Maximum');
-  if (minTenths !== null && maxTenths !== null && minTenths > maxTenths) throw new RangeError('The minimum cannot be above the maximum');
+  if (!UNIT_KINDS.includes(input.kind)) throw new UserError('err.generic', undefined, 'Unit kind must be cold or hot');
+  const minTenths = limit(input.minTenths);
+  const maxTenths = limit(input.maxTenths);
+  if (minTenths !== null && maxTenths !== null && minTenths > maxTenths) throw new UserError('err.minAboveMax');
   if (!Number.isInteger(input.intervalHours) || input.intervalHours < MIN_INTERVAL_HOURS || input.intervalHours > MAX_INTERVAL_HOURS) {
-    throw new RangeError(`Check interval must be a whole number of hours from ${MIN_INTERVAL_HOURS} to ${MAX_INTERVAL_HOURS}`);
+    throw new UserError('err.interval', { min: MIN_INTERVAL_HOURS, max: MAX_INTERVAL_HOURS });
   }
   return {
-    id: cleanText(input.id, 80, 'Unit id', true),
-    name: cleanText(input.name, MAX_NAME, 'Unit name', true),
+    id: cleanText(input.id, 80, 'noun.id', true),
+    name: cleanText(input.name, MAX_NAME, 'noun.unitName', true),
     kind: input.kind,
     minTenths,
     maxTenths,
@@ -55,15 +55,16 @@ export function hasLimits(unit: Pick<HoldUnit, 'minTenths' | 'maxTenths'>): bool
 }
 
 /** "max 41.0°F", "min 135.0°F" or "38.0°F to 41.0°F"; callers format each side in the user's scale. */
-export function describeLimits(unit: Pick<HoldUnit, 'minTenths' | 'maxTenths'>, format: (tenthsC: number) => string): string {
+export function describeLimits(unit: Pick<HoldUnit, 'minTenths' | 'maxTenths'>, format: (tenthsC: number) => string, t: TFn = tEn): string {
   const { minTenths: lo, maxTenths: hi } = unit;
-  if (lo !== null && hi !== null) return `${format(lo)} to ${format(hi)}`;
-  if (hi !== null) return `max ${format(hi)}`;
-  if (lo !== null) return `min ${format(lo)}`;
-  return 'No limits set';
+  if (lo !== null && hi !== null) return t('limits.range', { min: format(lo), max: format(hi) });
+  if (hi !== null) return t('limits.max', { value: format(hi) });
+  if (lo !== null) return t('limits.min', { value: format(lo) });
+  return t('limits.none');
 }
 
 export interface LimitSuggestion {
+  /** English description, for tests and reviewers; screens show the limit itself. */
   readonly label: string;
   readonly kind: UnitKind;
   /** Display-scale tenths for each scale, so the chip fills whole numbers in the scale the user reads. */
@@ -78,8 +79,6 @@ export const LIMIT_SUGGESTIONS: readonly LimitSuggestion[] = [
   { label: '135°F / 57°C min for hot holding', kind: 'hot', min: { C: 570, F: 1350 }, max: null },
 ];
 
-export const SUGGESTION_CAPTION = 'Common reference — confirm with your local food code.';
-
 /** Stored tenths of °C a suggestion produces when applied in the given scale. */
 export function applySuggestion(s: LimitSuggestion, scale: TempScale): { min: number | null; max: number | null } {
   return {
@@ -87,15 +86,6 @@ export function applySuggestion(s: LimitSuggestion, scale: TempScale): { min: nu
     max: s.max ? fromScale(s.max[scale], scale) : null,
   };
 }
-
-export interface StarterUnit { readonly name: string; readonly kind: UnitKind }
-
-/** Names only. Starter units carry no limits until the owner sets them. */
-export const STARTER_UNITS: readonly StarterUnit[] = [
-  { name: 'Walk-in cooler', kind: 'cold' },
-  { name: 'Reach-in freezer', kind: 'cold' },
-  { name: 'Hot holding', kind: 'hot' },
-];
 
 /** Sort key keeping Cold before Hot, then by name. */
 export function compareUnits(a: HoldUnit, b: HoldUnit): number {

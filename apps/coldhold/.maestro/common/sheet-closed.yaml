@@ -1,0 +1,5 @@
+# Waits until a sheet has slid away; taps are ignored while it does.
+appId: app.runlumi.tiniapps.coldhold
+---
+- extendedWaitUntil: { notVisible: { id: close-sheet }, timeout: 10000 }
+- waitForAnimationToEnd: { timeout: 2000 }

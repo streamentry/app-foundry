@@ -1,10 +1,11 @@
-import { assertDateKey, type DateKey } from './dates.ts';
+import { assertDateKey, MAX_MOMENT_MS, MIN_MOMENT_MS, type DateKey } from './dates.ts';
+import { UserError, type MessageKey } from './messages.ts';
 import { cleanInitials, cleanText, MAX_NAME } from './text.ts';
 
 export const PHASES = ['opening', 'closing'] as const;
 export type Phase = (typeof PHASES)[number];
 
-export const PHASE_LABELS: Readonly<Record<Phase, string>> = { opening: 'Opening', closing: 'Closing' };
+export const PHASE_KEYS: Readonly<Record<Phase, MessageKey>> = { opening: 'phase.opening', closing: 'phase.closing' };
 
 export const MAX_ITEMS = 60;
 
@@ -25,15 +26,15 @@ export interface ChecklistTick {
 }
 
 export function makeItem(input: ChecklistItem): ChecklistItem {
-  if (!PHASES.includes(input.phase)) throw new RangeError('Checklist phase must be opening or closing');
-  return { id: cleanText(input.id, 80, 'Task id', true), name: cleanText(input.name, MAX_NAME, 'Task name', true), phase: input.phase };
+  if (!PHASES.includes(input.phase)) throw new UserError('err.generic', undefined, 'Checklist phase must be opening or closing');
+  return { id: cleanText(input.id, 80, 'noun.id', true), name: cleanText(input.name, MAX_NAME, 'noun.taskName', true), phase: input.phase };
 }
 
 export function makeTick(input: ChecklistTick): ChecklistTick {
-  if (!Number.isInteger(input.doneAt) || input.doneAt <= 0) throw new RangeError('The tick time is not valid');
+  if (!Number.isInteger(input.doneAt) || input.doneAt < MIN_MOMENT_MS || input.doneAt > MAX_MOMENT_MS) throw new UserError('err.generic', undefined, 'The tick time is not valid');
   return {
-    id: cleanText(input.id, 80, 'Tick id', true),
-    itemId: cleanText(input.itemId, 80, 'Task id', true),
+    id: cleanText(input.id, 80, 'noun.id', true),
+    itemId: cleanText(input.itemId, 80, 'noun.id', true),
     date: assertDateKey(input.date),
     doneAt: input.doneAt,
     initials: cleanInitials(input.initials),
@@ -41,13 +42,13 @@ export function makeTick(input: ChecklistTick): ChecklistTick {
 }
 
 /** Editable generic starting headings. They are not a required or complete list. */
-export const STARTER_TASKS: readonly { readonly name: string; readonly phase: Phase }[] = [
-  { name: 'Walk through every unit', phase: 'opening' },
-  { name: 'Thermometer cleaned and working', phase: 'opening' },
-  { name: 'Hand-wash stations stocked', phase: 'opening' },
-  { name: 'Units closed and latched', phase: 'closing' },
-  { name: 'Food covered and labelled', phase: 'closing' },
-  { name: 'Surfaces cleaned', phase: 'closing' },
+export const STARTER_TASKS: readonly { readonly name: string; readonly key: MessageKey; readonly phase: Phase }[] = [
+  { name: 'Walk through every unit', key: 'starter.task.walk', phase: 'opening' },
+  { name: 'Thermometer cleaned and working', key: 'starter.task.thermometer', phase: 'opening' },
+  { name: 'Hand-wash stations stocked', key: 'starter.task.handwash', phase: 'opening' },
+  { name: 'Units closed and latched', key: 'starter.task.latched', phase: 'closing' },
+  { name: 'Food covered and labelled', key: 'starter.task.covered', phase: 'closing' },
+  { name: 'Surfaces cleaned', key: 'starter.task.surfaces', phase: 'closing' },
 ];
 
 export interface TaskRow { readonly item: ChecklistItem; readonly tick: ChecklistTick | null }
@@ -61,8 +62,4 @@ export function dayChecklist(items: readonly ChecklistItem[], ticks: readonly Ch
     const rows = items.filter((i) => i.phase === phase).map((item): TaskRow => ({ item, tick: byItem.get(item.id) ?? null }));
     return { phase, rows, done: rows.filter((r) => r.tick !== null).length };
   });
-}
-
-export function progressText(section: Pick<PhaseSection, 'rows' | 'done'>): string {
-  return `${section.done} of ${section.rows.length} done`;
 }

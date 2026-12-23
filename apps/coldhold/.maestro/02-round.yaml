@@ -1,0 +1,58 @@
+appId: app.runlumi.tiniapps.coldhold
+name: A round with a good reading, a bad one and a skipped unit
+tags: [smoke]
+---
+- runFlow: common/units.yaml
+- tapOn: { id: start-round }
+- assertVisible: "Unit 1 of 3"
+
+# Nothing can be saved without a temperature, and the sheet says who has to sign.
+- assertVisible: { id: save-reading, enabled: false }
+# A freezer reading starts below zero.
+- tapOn: { id: key-2 }
+- tapOn: { id: key-0 }
+- assertVisible: In range
+- tapOn: { id: save-reading }
+- assertVisible: Enter your initials to sign.
+- inputText: MR
+- pressKey: Enter
+- tapOn: { id: save-reading }
+
+# Over the limit: an action is required before saving.
+- assertVisible: "Unit 2 of 3"
+- tapOn: { id: key-1 }
+- tapOn: { id: key-2 }
+- assertVisible: Too warm
+- assertNotVisible: { id: save-reading }
+- tapOn: { id: choose-action }
+- assertVisible: What did you do?
+- assertVisible: { id: save-reading, enabled: false }
+- tapOn: { id: action-1 }
+- tapOn: { id: note }
+- inputText: Told Sam
+- pressKey: Enter
+- takeScreenshot: 02-action
+- tapOn: { id: save-reading }
+- assertVisible: Saved. Recheck it soon.
+- tapOn: { id: remind-recheck }
+- assertVisible: "Reminder set for .*"
+- tapOn: { id: recheck-done }
+
+- assertVisible: "Unit 3 of 3"
+- tapOn: { id: skip-unit }
+- assertVisible: Round done
+- assertVisible: "2 readings · 1 out of range"
+- tapOn: { id: round-done }
+- runFlow: common/sheet-closed.yaml
+- assertVisible: 1 unit out of range
+- scrollUntilVisible: { element: "Fridge 1, Cold, Out of range, .*12\\.0 degrees Celsius.*" }
+
+# The recheck inside the limits closes it.
+- runFlow: { file: common/open-unit.yaml, env: { UNIT: Fridge 1 } }
+- assertVisible: "Recheck of .*MR"
+- tapOn: { id: key-3 }
+- tapOn: { id: save-reading }
+- runFlow: common/sheet-closed.yaml
+- runFlow: common/top.yaml
+- assertNotVisible: 1 unit out of range
+- assertVisible: 1 check due

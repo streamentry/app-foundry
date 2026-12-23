@@ -1,45 +1,28 @@
-# ColdHold store listing draft
+# ColdHold store listing
 
-**Status: draft. Name, keywords and identifier availability are not verified. Not submitted.**
+ColdHold is on the App Store since 13 December 2026 (App Store ID 6843360735). It is not on Google Play.
 
-## Identity
+## Where the listing lives
 
-- Publisher: Tini Apps
-- Home-screen name: ColdHold
-- App Store name: **ColdHold: Kitchen Temp Log** (26 characters)
-- Subtitle: Fridge, freezer & hot hold log (30 characters)
-- Bundle / package ID: `app.runlumi.tiniapps.coldhold` (availability not checked)
-- Category: Productivity (candidate; alternative Business)
-- Price: **Free**, no in-app purchases, no ads
-- Age rating: 4+ / Everyone (no user-generated sharing, no web content)
-- Privacy policy: <https://runlumi.app/apps/coldhold/privacy/>
-- Support: <https://runlumi.app/apps/coldhold/support/>
-- Keyword hypotheses (unverified volume): temperature log, fridge, freezer, kitchen, restaurant, hot holding, walk-in,
-  checklist, corrective action
-- Google Play short description: Log fridge, freezer and hot-holding temperatures, with required corrective actions.
+- Text: one file per App Store language in `store/listing/`; `en-US.json` is the source. `store.config.js` puts them together.
+- Screenshots: `store/shots.json` (screens and captions), made as described in `docs/PUBLISH-IOS.md`, section 3.
+- App Store language list: 39. The app itself has 70; Apple has no listing for the others.
+- Category: Productivity, then Business. Free, no in-app purchases, no ads. Age rating 4+.
+- Privacy policy: <https://runlumi.app/apps/coldhold/privacy/>. Support: <https://runlumi.app/apps/coldhold/support/>.
 
-## Description draft
+## What the text may say
 
-The same text as `store.config.js`. Truthfulness rules for this listing:
+- It is a log of what the user enters. Limits are the user's; suggested values are common references to confirm with the local
+  food code.
+- No claim of inspection readiness, health-code compliance, HACCP, certification, or sensor or IoT features.
+- No mention of subscriptions, Pro or purchases.
+- Reminders are local notifications. No push token.
 
-- It is a personal log of what the user enters. Limits are the user's; suggested values are common references to confirm
-  with the local food code.
-- Do not claim inspection readiness, health-code compliance, HACCP, certification, or sensor or IoT features.
-- Do not mention subscriptions, Pro, or purchases.
-- Recheck reminders are local notifications on the device only.
+## Privacy labels
 
-## Data safety / privacy labels
-
-- Apple: Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID). Data Used to Track You: none.
-- Google Play Data safety: App activity: App interactions; Device or other IDs. Collected, not shared, encrypted in transit, purpose Analytics. Can be turned off in Settings.
-- Usage statistics: the app sends anonymous usage statistics (app opens, session length, feature counts) to our own server. Not linked to you, not used for tracking. On until turned off in Settings (docs/TELEMETRY.md). Records stay on the device.
-- Notifications: local only; permission requested when the user taps "Recheck in 30 min". No push token.
-- Files leave the device only when the user exports and picks a destination in the share sheet.
-
-## Outstanding before submission (owner)
-
-- [ ] Trademark and name search for "ColdHold".
-- [ ] Screenshots (6.9" iPhone, 13" iPad, Android phone) from a real build with generic sample units.
-- [ ] Device QA in `QA.md`, including VoiceOver/TalkBack, largest text, RTL and a notification run.
-- [ ] Deploy the ColdHold pages (`npm run site:deploy`).
-- [ ] Owner approval of icon and listing copy. No store product, price or subscription is configured for this free launch.
+- Apple: Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID), purpose Analytics. Data Used to
+  Track You: none.
+- Google Play Data safety: App interactions; Device or other IDs. Collected, not shared, encrypted in transit, purpose
+  Analytics. Can be turned off in Settings.
+- Usage statistics are anonymous counts (app opens, session length, features used), on until turned off in Settings
+  (`docs/TELEMETRY.md`). Records stay on the device. Files leave it only when the user exports one and picks where it goes.

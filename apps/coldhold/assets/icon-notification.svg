@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <title>ColdHold notification icon: Android uses only the shape, so it is white on nothing</title>
+  <mask id="glass">
+    <rect width="96" height="96" fill="#fff"/>
+    <rect x="34" y="16" width="12" height="52" rx="6" fill="#000"/>
+    <circle cx="40" cy="66" r="14" fill="#000"/>
+  </mask>
+  <g fill="#fff">
+    <g mask="url(#glass)">
+      <rect x="26" y="8" width="28" height="64" rx="14"/>
+      <circle cx="40" cy="66" r="22"/>
+    </g>
+    <circle cx="40" cy="66" r="9"/>
+    <rect x="37" y="34" width="6" height="32" rx="3"/>
+    <rect x="62" y="16" width="20" height="8" rx="4"/>
+    <rect x="62" y="31" width="14" height="8" rx="4"/>
+    <rect x="62" y="46" width="20" height="8" rx="4"/>
+  </g>
+</svg>

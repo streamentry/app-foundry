@@ -1,166 +1,174 @@
 import type { ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useKeyboardVisible } from './useKeyboardVisible';
-import { BOARD_WORDS, type BoardStatus } from '../domain/board.ts';
-import { fonts, MIN_TARGET, space, statusColor, tabular, useHoldTheme } from './theme.ts';
-import { KeyboardFill } from './KeyboardFill';
-
-function ScreenFooter({ footer, inFlow = false }: { footer: ReactNode; inFlow?: boolean }) {
-  const { p } = useHoldTheme();
-  const insets = useSafeAreaInsets();
-  const keyboardVisible = useKeyboardVisible();
-  return (
-    <View style={[styles.footer, inFlow && styles.footerFlow, { paddingBottom: (keyboardVisible ? 0 : insets.bottom) + space.m, backgroundColor: p.canvas, borderTopColor: p.rule }]}>
-      <View style={styles.column}>{footer}</View>
-    </View>
-  );
-}
-
-export function Screen({ children, footer }: { children: ReactNode; footer?: ReactNode }) {
-  const { p } = useHoldTheme();
-  const insets = useSafeAreaInsets();
-  return (
-    <KeyboardFill style={{ flex: 1, backgroundColor: p.canvas }}>
-      <ScrollView
-        contentInsetAdjustmentBehavior="automatic"
-        keyboardDismissMode="interactive"
-        keyboardShouldPersistTaps="handled"
-        contentContainerStyle={[styles.scroll, { paddingBottom: footer ? space.l : 40 + insets.bottom }]}
-      >
-        <View style={styles.column}>{children}</View>
-      </ScrollView>
-      {footer ? <ScreenFooter footer={footer} inFlow /> : null}
-    </KeyboardFill>
-  );
-}
-
-/** Two-tone rule, ice then ember: the thermometer bulb split, used once under each screen title. */
-export function SplitRule() {
-  const { p } = useHoldTheme();
-  return (
-    <View style={styles.rule} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      <View style={[styles.ruleCold, { backgroundColor: p.cold }]} />
-      <View style={[styles.ruleHot, { backgroundColor: p.hot }]} />
-    </View>
-  );
-}
+import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Icon, type IconName } from '@foundry/icons';
+import { BOARD_STATUS_KEYS, type BoardStatus } from '../domain/board.ts';
+import { t } from '../i18n';
+import { fonts, MIN_TARGET, radius, space, statusLook, useHoldTheme, type StatusLook } from './theme.ts';
+import { Text } from './Text';
 
 export function Heading({ eyebrow, title, note, right }: { eyebrow?: string; title: string; note?: string; right?: ReactNode }) {
   const { p } = useHoldTheme();
   return (
     <View style={styles.header}>
       <View style={styles.headerRow}>
-        <View style={{ flex: 1 }}>
-          {eyebrow ? <Text style={[styles.eyebrow, tabular, { color: p.muted }]}>{eyebrow}</Text> : null}
+        <View style={styles.flex}>
+          {eyebrow ? <Text style={[styles.eyebrow, { color: p.muted }]}>{eyebrow}</Text> : null}
           <Text accessibilityRole="header" style={[styles.title, { color: p.ink }]}>{title}</Text>
         </View>
         {right}
       </View>
       {note ? <Text style={[styles.note, { color: p.muted }]}>{note}</Text> : null}
-      <SplitRule />
     </View>
   );
 }
 
-export function SectionLabel({ children, right }: { children: string; right?: ReactNode }) {
+export function SectionLabel({ children, icon, right }: { children: string; icon?: StatusLook; right?: string }) {
   const { p } = useHoldTheme();
   return (
     <View style={styles.sectionRow}>
-      <Text accessibilityRole="header" style={[styles.section, { color: p.ink }]}>{children}</Text>
-      {right}
+      {icon ? <Icon name={icon.icon} size={18} color={icon.ink} weight="semibold" /> : null}
+      <Text accessibilityRole="header" style={[styles.section, styles.flex, { color: p.ink }]}>{children}</Text>
+      {right ? <Text style={[styles.sectionRight, { color: p.muted }]}>{right}</Text> : null}
     </View>
   );
 }
 
-/** Status in words with a solid indicator bar; colour is never the only signal. */
-export function StatusTag({ status, word }: { status: BoardStatus; word?: string }) {
+/** Status as a symbol and a word on a quiet fill; colour is never the only signal. */
+export function StatusChip({ status, word, large = false }: { status: BoardStatus; word?: string; large?: boolean }) {
   const { p } = useHoldTheme();
-  const c = statusColor(p, status);
+  const look = statusLook(p, status);
   return (
-    <View style={[styles.tag, { borderColor: c }]}>
-      <View style={[styles.tagBar, { backgroundColor: c }]} />
-      <Text style={[styles.tagText, { color: c }]}>{word ?? BOARD_WORDS[status]}</Text>
+    <View style={[styles.chip, large && styles.chipLarge, { backgroundColor: look.soft }]}>
+      <Icon name={look.icon} size={large ? 18 : 14} color={look.ink} weight="bold" />
+      <Text style={[styles.chipText, large && styles.chipTextLarge, { color: look.ink }]}>{word ?? t(BOARD_STATUS_KEYS[status])}</Text>
     </View>
   );
 }
 
-export function Button({ label, onPress, kind = 'primary', disabled = false, hint }: {
-  label: string; onPress: () => void; kind?: 'primary' | 'quiet' | 'danger'; disabled?: boolean; hint?: string;
-}) {
+/** A symbol in a softly filled square: the mark of a unit, a settings row or an empty state. */
+export function Badge({ look, size = 40 }: { look: StatusLook; size?: number }) {
+  return (
+    <View style={[styles.badge, { width: size, height: size, borderRadius: size * 0.3, backgroundColor: look.soft }]}>
+      <Icon name={look.icon} size={size * 0.55} color={look.ink} weight="semibold" />
+    </View>
+  );
+}
+
+export function Card({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
   const { p } = useHoldTheme();
-  const bg = kind === 'primary' ? p.accent : 'transparent';
-  const fg = kind === 'primary' ? p.onAccent : kind === 'danger' ? p.out : p.ink;
-  const border = kind === 'primary' ? p.accent : kind === 'danger' ? p.out : p.rule;
+  return <View style={[styles.card, { backgroundColor: p.panel, borderColor: p.rule }, style]}>{children}</View>;
+}
+
+export interface ButtonProps {
+  label: string; onPress: () => void; icon?: IconName; kind?: 'primary' | 'quiet' | 'danger'; disabled?: boolean; hint?: string; testID?: string;
+  style?: StyleProp<ViewStyle>;
+}
+
+export function Button({ label, onPress, icon, kind = 'primary', disabled = false, hint, testID, style }: ButtonProps) {
+  const { p } = useHoldTheme();
+  const look = {
+    primary: { bg: p.accent, fg: p.onAccent },
+    quiet: { bg: p.well, fg: p.ink },
+    danger: { bg: p.outSoft, fg: p.out },
+  }[kind];
+  const off = disabled && kind === 'primary';
   return (
     <Pressable
+      testID={testID}
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityHint={hint}
       accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={onPress}
-      style={({ pressed }) => [styles.button, { backgroundColor: bg, borderColor: border, opacity: disabled ? 0.45 : pressed ? 0.8 : 1 }]}
+      style={({ pressed }) => [styles.button, { backgroundColor: off ? p.well : look.bg, opacity: disabled && !off ? 0.5 : pressed ? 0.8 : 1 }, style]}
     >
-      <Text style={[styles.buttonText, { color: fg }]}>{label}</Text>
+      {icon ? <Icon name={icon} size={20} color={off ? p.muted : look.fg} weight="semibold" /> : null}
+      <Text style={[styles.buttonText, { color: off ? p.muted : look.fg }]}>{label}</Text>
     </Pressable>
   );
 }
 
-export function Banner({ text, tone = 'info', onDismiss }: { text: string; tone?: 'info' | 'error'; onDismiss?: () => void }) {
+/** A symbol-only control with a spoken name and a full touch target. */
+export function IconButton({ icon, label, onPress, tone = 'accent', filled = false, hint, disabled = false, testID }: {
+  icon: IconName; label: string; onPress: () => void; tone?: 'accent' | 'ink' | 'muted' | 'danger'; filled?: boolean; hint?: string; disabled?: boolean; testID?: string;
+}) {
   const { p } = useHoldTheme();
-  const c = tone === 'error' ? p.out : p.ink;
+  const color = { accent: p.accent, ink: p.ink, muted: p.muted, danger: p.out }[tone];
   return (
-    <View accessibilityRole="alert" style={[styles.banner, { borderStartColor: tone === 'error' ? p.out : p.accent, backgroundColor: p.well }]}>
-      <Text style={[styles.bannerText, { color: c }]}>{text}</Text>
-      {onDismiss ? (
-        <Pressable accessibilityRole="button" accessibilityLabel="Dismiss message" onPress={onDismiss} style={styles.small}>
-          <Text style={[styles.smallText, { color: c }]}>Dismiss</Text>
-        </Pressable>
-      ) : null}
+    <Pressable
+      testID={testID}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityHint={hint}
+      accessibilityState={{ disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      style={({ pressed }) => [styles.iconButton, filled && { backgroundColor: p.well }, { opacity: disabled ? 0.35 : pressed ? 0.6 : 1 }]}
+    >
+      <Icon name={icon} size={22} color={color} weight="medium" />
+    </Pressable>
+  );
+}
+
+export function Banner({ text, tone = 'info', onDismiss }: { text: string; tone?: 'info' | 'error' | 'due'; onDismiss?: () => void }) {
+  const { p } = useHoldTheme();
+  const look = {
+    info: { ink: p.accent, soft: p.coldSoft, icon: 'info' },
+    error: { ink: p.out, soft: p.outSoft, icon: 'warning' },
+    due: { ink: p.due, soft: p.dueSoft, icon: 'clock' },
+  }[tone] as StatusLook;
+  return (
+    <View accessibilityRole="alert" accessibilityLiveRegion="polite" style={[styles.banner, { backgroundColor: look.soft }]}>
+      <Icon name={look.icon} size={20} color={look.ink} weight="semibold" />
+      <Text style={[styles.bannerText, { color: p.ink }]}>{text}</Text>
+      {onDismiss ? <IconButton icon="close" tone="muted" label={t('common.dismiss')} onPress={onDismiss} /> : null}
     </View>
   );
 }
 
-export function Body({ children, muted = false }: { children: ReactNode; muted?: boolean }) {
+export function Body({ children, muted = false, center = false }: { children: ReactNode; muted?: boolean; center?: boolean }) {
   const { p } = useHoldTheme();
-  return <Text style={[styles.body, { color: muted ? p.muted : p.ink }]}>{children}</Text>;
+  return <Text style={[styles.body, { color: muted ? p.muted : p.ink }, center && styles.center]}>{children}</Text>;
 }
 
-export function HeaderLink({ label, onPress, hint }: { label: string; onPress: () => void; hint?: string }) {
+/** A designed empty screen: symbol, one line, one sentence and the action that fills it. */
+export function EmptyState({ look, title, body, children }: { look: StatusLook; title: string; body?: string; children?: ReactNode }) {
   const { p } = useHoldTheme();
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityHint={hint} onPress={onPress} style={styles.headerLink}>
-      <Text style={[styles.headerLinkText, { color: p.accent }]}>{label}</Text>
-    </Pressable>
+    <View style={styles.empty}>
+      <Badge look={look} size={72} />
+      <Text accessibilityRole="header" style={[styles.emptyTitle, { color: p.ink }]}>{title}</Text>
+      {body ? <Body muted center>{body}</Body> : null}
+      {children ? <View style={styles.emptyActions}>{children}</View> : null}
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  scroll: { paddingHorizontal: 20, paddingTop: space.l },
-  column: { width: '100%', maxWidth: 720, alignSelf: 'center' },
-  footer: { position: 'absolute', start: 0, end: 0, bottom: 0, paddingHorizontal: 20, paddingTop: space.m, borderTopWidth: StyleSheet.hairlineWidth },
-  footerFlow: { position: 'relative' },
-  header: { marginBottom: space.xl },
-  headerRow: { flexDirection: 'row', alignItems: 'flex-end', gap: space.m },
-  eyebrow: { fontFamily: fonts.body, fontSize: 14, fontWeight: '600', marginBottom: space.xs },
-  title: { fontFamily: fonts.body, fontSize: 34, lineHeight: 40, fontWeight: '800', letterSpacing: -0.6 },
-  note: { fontFamily: fonts.body, fontSize: 16, lineHeight: 23, marginTop: space.s },
-  rule: { flexDirection: 'row', height: 4, marginTop: space.l, borderRadius: 2, overflow: 'hidden' },
-  ruleCold: { flex: 3 },
-  ruleHot: { flex: 1 },
-  sectionRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', marginTop: space.xl, marginBottom: space.m },
-  section: { fontFamily: fonts.body, fontSize: 20, fontWeight: '800', letterSpacing: -0.2 },
-  tag: { flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderRadius: 4, overflow: 'hidden', alignSelf: 'flex-start' },
-  tagBar: { width: 5, alignSelf: 'stretch' },
-  tagText: { fontFamily: fonts.body, fontSize: 13, fontWeight: '800', letterSpacing: 0.8, paddingHorizontal: 7, paddingVertical: 3 },
-  button: { minHeight: MIN_TARGET + 8, borderRadius: 12, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.l, paddingVertical: space.s, marginTop: space.s },
-  buttonText: { fontFamily: fonts.body, fontSize: 18, fontWeight: '700', textAlign: 'center' },
-  banner: { borderStartWidth: 4, borderRadius: 4, padding: space.m, marginBottom: space.l, flexDirection: 'row', alignItems: 'center', gap: space.s },
-  bannerText: { flex: 1, fontFamily: fonts.body, fontSize: 15, lineHeight: 21 },
-  small: { minHeight: MIN_TARGET, minWidth: MIN_TARGET, justifyContent: 'center', alignItems: 'center', paddingHorizontal: space.s },
-  smallText: { fontFamily: fonts.body, fontSize: 15, fontWeight: '600' },
-  body: { fontFamily: fonts.body, fontSize: 16, lineHeight: 23, marginBottom: space.s },
-  headerLink: { minHeight: MIN_TARGET, minWidth: MIN_TARGET, justifyContent: 'center', alignItems: 'flex-end' },
-  headerLinkText: { fontFamily: fonts.body, fontSize: 17, fontWeight: '600' },
+  flex: { flex: 1 },
+  center: { textAlign: 'center' },
+  header: { marginBottom: space.l },
+  headerRow: { flexDirection: 'row', alignItems: 'center', gap: space.m },
+  eyebrow: { fontFamily: fonts.body, fontSize: 15, fontWeight: '600', marginBottom: 2 },
+  title: { fontFamily: fonts.body, fontSize: 34, lineHeight: 41, fontWeight: '800', letterSpacing: -0.5 },
+  note: { fontFamily: fonts.body, fontSize: 16, lineHeight: 22, marginTop: space.xs },
+  sectionRow: { flexDirection: 'row', alignItems: 'center', gap: space.s, marginTop: space.xl, marginBottom: space.s + 2 },
+  section: { fontFamily: fonts.body, fontSize: 20, lineHeight: 26, fontWeight: '700', letterSpacing: -0.2 },
+  sectionRight: { fontFamily: fonts.body, fontSize: 15, fontVariant: ['tabular-nums'] },
+  chip: { flexDirection: 'row', alignItems: 'center', gap: 5, borderRadius: radius.chip, paddingHorizontal: space.s, paddingVertical: space.xs, alignSelf: 'flex-start', flexShrink: 1 },
+  chipLarge: { gap: space.s, paddingHorizontal: space.m, paddingVertical: 7, borderRadius: 999 },
+  chipText: { fontFamily: fonts.body, fontSize: 14, fontWeight: '700', flexShrink: 1 },
+  chipTextLarge: { fontSize: 17 },
+  badge: { alignItems: 'center', justifyContent: 'center' },
+  card: { borderWidth: StyleSheet.hairlineWidth, borderRadius: radius.card, padding: space.l, marginBottom: space.m },
+  button: { minHeight: 54, borderRadius: radius.control, flexDirection: 'row', gap: space.s, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.l, paddingVertical: space.s },
+  buttonText: { fontFamily: fonts.body, fontSize: 18, fontWeight: '700', textAlign: 'center', flexShrink: 1 },
+  iconButton: { minWidth: MIN_TARGET, minHeight: MIN_TARGET, borderRadius: MIN_TARGET / 2, alignItems: 'center', justifyContent: 'center' },
+  banner: { borderRadius: radius.control, paddingHorizontal: space.m, paddingVertical: space.m, marginBottom: space.m, flexDirection: 'row', alignItems: 'center', gap: space.m },
+  bannerText: { flex: 1, fontFamily: fonts.body, fontSize: 15, lineHeight: 21, fontWeight: '500' },
+  body: { fontFamily: fonts.body, fontSize: 16, lineHeight: 23 },
+  empty: { alignItems: 'center', paddingVertical: space.xxl, paddingHorizontal: space.l, gap: space.s },
+  emptyTitle: { fontFamily: fonts.body, fontSize: 22, lineHeight: 28, fontWeight: '700', textAlign: 'center', marginTop: space.s },
+  emptyActions: { alignSelf: 'stretch', gap: space.s, marginTop: space.l },
 });

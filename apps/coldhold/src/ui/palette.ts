@@ -16,6 +16,12 @@ export interface HoldPalette {
   readonly ok: string;
   readonly out: string;
   readonly due: string;
+  /** Quiet fills behind symbols and status chips; the matching strong colour is always readable on them. */
+  readonly coldSoft: string;
+  readonly hotSoft: string;
+  readonly okSoft: string;
+  readonly outSoft: string;
+  readonly dueSoft: string;
   readonly accent: string;
   readonly onAccent: string;
 }
@@ -32,6 +38,11 @@ export const LIGHT: HoldPalette = {
   ok: '#1E6B3A',
   out: '#AE2328',
   due: '#8A4B00',
+  coldSoft: '#DCEAF6',
+  hotSoft: '#FBE7DE',
+  okSoft: '#DDF0E3',
+  outSoft: '#FBE3E4',
+  dueSoft: '#FBEAD3',
   accent: '#0F5B8F',
   onAccent: '#FFFFFF',
 };
@@ -48,6 +59,11 @@ export const DARK: HoldPalette = {
   ok: '#7FD19A',
   out: '#FF9C9C',
   due: '#FFBA73',
+  coldSoft: '#152C40',
+  hotSoft: '#3A2219',
+  okSoft: '#163121',
+  outSoft: '#3D1D21',
+  dueSoft: '#382810',
   accent: '#82BCEB',
   onAccent: '#061424',
 };

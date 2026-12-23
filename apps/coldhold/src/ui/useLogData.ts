@@ -3,6 +3,7 @@ import { useFocusEffect } from 'expo-router';
 import { readingsBetween, ticksBetween } from '../data/repository.ts';
 import type { ChecklistTick } from '../domain/checklist.ts';
 import { addDays, dateKey, dayEndMs, dayStartMs } from '../domain/dates.ts';
+import { errorText } from '../i18n';
 import type { Reading } from '../domain/readings.ts';
 
 export interface LogData { readonly readings: Reading[]; readonly ticks: ChecklistTick[] }
@@ -15,9 +16,9 @@ export function useLogData(days: number): { data: LogData | null; error: string 
     let active = true;
     const today = dateKey(new Date());
     const start = addDays(today, -(days - 1));
-    Promise.all([readingsBetween(dayStartMs(start), dayEndMs(today), 6000), ticksBetween(start, today)])
+    Promise.all([readingsBetween(dayStartMs(start), dayEndMs(today)), ticksBetween(start, today)])
       .then(([readings, ticks]) => { if (active) setData({ readings, ticks }); })
-      .catch((e: unknown) => { if (active) setError(e instanceof Error ? e.message : 'The log could not be opened.'); });
+      .catch((e: unknown) => { if (active) setError(errorText(e, 'err.openLog')); });
     return () => { active = false; };
   }, [days]));
   return { data, error };

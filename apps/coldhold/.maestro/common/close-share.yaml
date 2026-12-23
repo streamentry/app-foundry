@@ -1,0 +1,12 @@
+# Closes the system share sheet: its close button on iOS, back on Android.
+appId: app.runlumi.tiniapps.coldhold
+---
+- runFlow:
+    when: { platform: iOS }
+    commands:
+      - tapOn: { id: header.closeButton }
+- runFlow:
+    when: { platform: Android }
+    commands:
+      - back
+- extendedWaitUntil: { visible: { id: "${BACK_TO || 'share-pdf'}" }, timeout: 10000 }

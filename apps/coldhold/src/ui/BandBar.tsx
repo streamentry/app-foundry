@@ -5,13 +5,12 @@ import { useReduceMotion } from './motion.ts';
 import { useHoldTheme } from './theme.ts';
 
 const BAR_HEIGHT = 8;
-const MARKER_WIDTH = 4;
-const MARKER_HEIGHT = 18;
+const MARKER = 16;
 const SLIDE_MS = 200;
 
 /**
- * The thermometer on a unit row: the allowed band as a green segment on a recessed track, with the last reading
- * marked on it. The marker slides to its place in 200 ms on the compositor (transform), or appears in place
+ * The thermometer on a unit card and in the record sheet: the allowed band as a green segment on a recessed track,
+ * with the reading as a bead on it. The marker slides to its place in 200 ms on the compositor (transform), or appears in place
  * when the system asks for reduced motion. The scale always reads low to high, left to right, in every locale.
  * It is decorative; the row's text states the reading, limits and status in words.
  */
@@ -25,7 +24,7 @@ export function BandBar({ scale, tenths, status }: { scale: BandScale; tenths: n
 
   useEffect(() => {
     if (width === 0 || fraction === null) return;
-    const target = fraction * width - MARKER_WIDTH / 2;
+    const target = fraction * width - MARKER / 2;
     if (!placed.current || reduce) {
       x.setValue(target);
       placed.current = true;
@@ -65,8 +64,8 @@ export function BandBar({ scale, tenths, status }: { scale: BandScale; tenths: n
 }
 
 const styles = StyleSheet.create({
-  wrap: { height: MARKER_HEIGHT, justifyContent: 'center', direction: 'ltr' },
+  wrap: { height: MARKER, justifyContent: 'center', direction: 'ltr' },
   track: { height: BAR_HEIGHT, borderRadius: BAR_HEIGHT / 2, overflow: 'hidden' },
-  band: { position: 'absolute', top: 0, bottom: 0, opacity: 0.85 },
-  marker: { position: 'absolute', left: 0, top: 0, width: MARKER_WIDTH, height: MARKER_HEIGHT, borderRadius: 2, borderWidth: 1 },
+  band: { position: 'absolute', top: 0, bottom: 0, opacity: 0.55 },
+  marker: { position: 'absolute', left: 0, top: 0, width: MARKER, height: MARKER, borderRadius: MARKER / 2, borderWidth: 3 },
 });

@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import {
   bandScale, boardStatus, buildBoard, countStatuses, dueAt, groupByKind, markerFraction,
 } from '../src/domain/board.ts';
-import { dayChecklist, makeItem, makeTick, progressText } from '../src/domain/checklist.ts';
+import { dayChecklist, makeItem, makeTick } from '../src/domain/checklist.ts';
 import { dayEndMs, dayStartMs, dateKey, addDays, daysBetween, assertDateKey, formatClock, MS_PER_HOUR } from '../src/domain/dates.ts';
 import { buildReading } from '../src/domain/readings.ts';
 import { makeUnit } from '../src/domain/units.ts';
@@ -88,7 +88,6 @@ test('checklist resets by local date and counts progress per phase', () => {
   const today = dayChecklist(items, ticks, '2026-12-05');
   assert.equal(today[0].phase, 'opening');
   assert.equal(today[0].done, 1);
-  assert.equal(progressText(today[0]), '1 of 2 done');
   assert.equal(today[1].done, 1);
   assert.equal(dayChecklist(items, ticks, '2026-12-06')[0].done, 0);
   assert.equal(dayChecklist(items, ticks, '2026-12-04')[0].done, 1);
