@@ -8,7 +8,7 @@
 // Reads the same source as push-listings.sh: apps/<id>/store.config.js (apple.*) and
 // apps/<id>/store/screenshots/<displayType>/*.png. Sets, for en-US: name, subtitle, privacy URL, description,
 // keywords, promotional text, marketing and support URLs, categories, copyright, release type, the App Review
-// details and the screenshots (each set is replaced). Every other locale in apple.info (from the app's
+// details and the screenshots (a set that differs is replaced). Every other locale in apple.info (from the app's
 // store-locales.cjs) gets its own name, subtitle, privacy URL, description, keywords, promotional text and URLs;
 // and its own screenshots from store/localized/<language>/<displayType>/ when they were made there with
 // capture-screenshots.mjs and frame-screenshots.swift, the en-US ones otherwise. The ASC key and the review contact come from the
@@ -43,9 +43,15 @@ function token() {
   return `${head}.${body}.${b64url(sig)}`;
 }
 
+// A token lasts 1100 seconds and a listing with many languages takes longer, so a new one is made in time.
+const TOKEN_RENEW_MS = 900_000;
 let cachedToken = '';
+let tokenMadeAt = 0;
 async function asc(method, path, body) {
-  cachedToken ||= token();
+  if (!cachedToken || Date.now() - tokenMadeAt > TOKEN_RENEW_MS) {
+    cachedToken = token();
+    tokenMadeAt = Date.now();
+  }
   const res = await fetch(API + path, {
     method,
     headers: { Authorization: `Bearer ${cachedToken}`, 'Content-Type': 'application/json' },
@@ -294,6 +300,16 @@ async function uploadShot(setId, file) {
   await patch('appScreenshots', made.data.id, { uploaded: true, sourceFileChecksum: md5 });
 }
 
+/** True when the set already holds exactly these files, in this order and processed; then a repeated run skips it. */
+const holdsFiles = (uploaded, files) =>
+  uploaded.length === files.length &&
+  uploaded.every(
+    ({ attributes }, i) =>
+      attributes.assetDeliveryState?.state === 'COMPLETE' &&
+      attributes.sourceFileChecksum ===
+        createHash('md5').update(readFileSync(files[i])).digest('hex'),
+  );
+
 async function pushShots(locId, shots) {
   const sets = (await asc('GET', `/v1/appStoreVersionLocalizations/${locId}/appScreenshotSets`))
     .data;
@@ -301,6 +317,10 @@ async function pushShots(locId, shots) {
     let set = sets.find((s) => s.attributes.screenshotDisplayType === type);
     if (set) {
       const old = (await asc('GET', `/v1/appScreenshotSets/${set.id}/appScreenshots`)).data;
+      if (holdsFiles(old, files)) {
+        console.log(`  ${type}: ${files.length} screenshots, already there`);
+        continue;
+      }
       for (const s of old) await asc('DELETE', `/v1/appScreenshots/${s.id}`);
     } else {
       set = (
