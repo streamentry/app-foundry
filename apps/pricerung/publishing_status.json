@@ -4,29 +4,29 @@
   "bundle_id": "app.runlumi.tiniapps.pricerung",
   "version": "1.0.0",
   "build": "1",
-  "commit": "64a78386112d7ac83ed04822cae31cde0643d53c",
+  "commit": "b3931d3b4a8b3bcd7051077c00a65e4905dd118a",
   "stage": "building",
   "demand_validated": false,
-  "updated_at": "2026-12-23T16:48:33+07:00",
+  "updated_at": "2026-12-23T20:02:52+07:00",
   "stores": {
     "app_store": {
       "status": "blocked",
       "published": false,
       "store_id": null,
       "reason_code": "gate_failed",
-      "reason": "Screens were never seen running: the simulator tools refused two unattended runs (\"Mobile simulator tools require an attended session, and nobody is at this one.\"). Also missing: physical-device QA, scored QA checklist, performance measurements, evidence that it beats rivals, screenshots, deployed privacy and support pages (written, waiting for the pull request to merge), a signed build and release:check. Separately, new submissions by launch-factory are stopped: Apple rejected six of our games under guideline 4.3(a) spam, with a warning about removal from the Developer Program. App Store Connect API read at 16:34 on 2026-12-23: no app record exists for this product, and none was created.",
+      "reason": "Screens were never seen running: the simulator tools refused three unattended runs (\"Mobile simulator tools require an attended session, and nobody is at this one.\"). Also missing: physical-device QA, scored QA checklist, performance measurements, evidence that it beats rivals, screenshots, deployed privacy and support pages (written, waiting for the pull request to merge), a signed build and release:check. Separately, new submissions by launch-factory are stopped: Apple rejected six of our games under guideline 4.3(a) spam, with a warning about removal from the Developer Program. App Store Connect API read at 19:33 on 2026-12-23: no app record exists for this product, and none was created.",
       "next_action": "Run the main flow in the iOS simulator in an attended session and fix what it shows.",
       "owner_action_required": true,
       "retry_after": null,
-      "checked_at": "2026-12-23T16:34:00+07:00"
+      "checked_at": "2026-12-23T19:33:36+07:00"
     },
     "google_play": {
       "status": "blocked",
       "published": false,
       "store_id": null,
       "reason_code": "gate_failed",
-      "reason": "Screens were never seen running: the simulator tools refused two unattended runs (\"Mobile simulator tools require an attended session, and nobody is at this one.\"). Also missing: physical-device QA, scored QA checklist, performance measurements, evidence that it beats rivals, screenshots, deployed privacy and support pages (written, waiting for the pull request to merge), a signed build and release:check. No Android build was made, only the JavaScript bundle. The same stop on new submissions applies. Play Console: not checked.",
-      "next_action": "Build and run it on Android in an attended session.",
+      "reason": "Screens were never seen running: the simulator tools refused three unattended runs (\"Mobile simulator tools require an attended session, and nobody is at this one.\"). Also missing: physical-device QA, scored QA checklist, performance measurements, evidence that it beats rivals, screenshots, deployed privacy and support pages (written, waiting for the pull request to merge), a signed build and release:check. The Android release build compiles (arm64, debug-signed) but was not run on any device or emulator. The same stop on new submissions applies. Play Console: not checked.",
+      "next_action": "Run the Android build on a phone or emulator in an attended session.",
       "owner_action_required": true,
       "retry_after": null,
       "checked_at": null
