@@ -7,7 +7,6 @@
     "icon": "./assets/icon.png",
     "orientation": "default",
     "userInterfaceStyle": "automatic",
-    "backgroundColor": "#EEF3F8",
     "experiments": {
       "typedRoutes": true
     },
