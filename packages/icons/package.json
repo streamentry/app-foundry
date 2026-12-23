@@ -9,6 +9,7 @@
     "./registry": "./src/registry.ts"
   },
   "scripts": {
+    "glyphs": "node --experimental-strip-types scripts/glyphs.mjs",
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test tests/*.test.mjs"
   },

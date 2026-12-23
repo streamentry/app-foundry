@@ -1,0 +1,5 @@
+# Scrolls the board to its top, where the tiles and Settings are.
+appId: app.runlumi.tiniapps.coldhold
+---
+- scrollUntilVisible: { element: { id: open-settings }, direction: UP }
+- waitForAnimationToEnd: { timeout: 2000 }

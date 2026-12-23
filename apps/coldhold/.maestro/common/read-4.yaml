@@ -1,0 +1,12 @@
+# Fridge 1 at 4.0 °C, signed MR. Ends at the top of the board.
+appId: app.runlumi.tiniapps.coldhold
+---
+- runFlow: { file: open-unit.yaml, env: { UNIT: Fridge 1 } }
+- tapOn: { id: key-4 }
+- tapOn: { id: initials }
+- inputText: MR
+- pressKey: Enter
+- tapOn: { id: save-reading }
+- runFlow: sheet-closed.yaml
+- scrollUntilVisible: { element: "Fridge 1, Cold, OK, .*4\\.0 degrees Celsius.*" }
+- runFlow: top.yaml

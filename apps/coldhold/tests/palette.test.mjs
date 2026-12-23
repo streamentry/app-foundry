@@ -19,6 +19,10 @@ for (const [name, p] of [['light', LIGHT], ['dark', DARK]]) {
         assert.ok(contrast(fg, bg) >= 4.5, `${name}: ${fg} on ${bg} = ${contrast(fg, bg).toFixed(2)}`);
       }
     }
+    for (const [fg, soft] of [[p.cold, p.coldSoft], [p.hot, p.hotSoft], [p.ok, p.okSoft], [p.out, p.outSoft], [p.due, p.dueSoft]]) {
+      assert.ok(contrast(fg, soft) >= 4.5, `${name}: ${fg} on ${soft} = ${contrast(fg, soft).toFixed(2)}`);
+      assert.ok(contrast(p.ink, soft) >= 7, `${name}: ink on ${soft}`);
+    }
     assert.ok(contrast(p.onAccent, p.accent) >= 4.5, `${name}: button text on accent`);
   });
 

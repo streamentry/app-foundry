@@ -30,18 +30,19 @@ test('Celsius tenths convert to Fahrenheit tenths with explicit rounding', () =>
   assert.equal(cToF(3), 325); // 32.54 rounds to 32.5
   assert.equal(cToF(-400), -400); // -40 is the same on both scales
   assert.equal(cToF(1000), 2120); // boiling
-  assert.throws(() => cToF(1.5), RangeError);
+  assert.equal(cToF(44.4), 400); // 4.44 C, how 40 F is stored
+  assert.throws(() => cToF(1.55), RangeError);
 });
 
-test('Fahrenheit tenths convert to Celsius tenths with explicit rounding', () => {
+test('Fahrenheit tenths convert to hundredths of a degree Celsius with explicit rounding', () => {
   assert.equal(fToC(410), 50);
-  assert.equal(fToC(411), 51); // 50.56 rounds up
-  assert.equal(fToC(409), 49); // 49.44 rounds down
-  assert.equal(fToC(1350), 572); // 572.2
+  assert.equal(fToC(411), 50.6); // 50.56 rounds up
+  assert.equal(fToC(409), 49.4); // 49.44 rounds down
+  assert.equal(fToC(1350), 572.2);
   assert.equal(fToC(320), 0);
-  assert.equal(fToC(0), -178); // -177.78
-  assert.equal(fToC(-1), -178); // -178.33
-  assert.equal(fToC(1), -177); // -177.22
+  assert.equal(fToC(0), -177.8); // -177.78
+  assert.equal(fToC(-1), -178.3); // -178.33
+  assert.equal(fToC(1), -177.2); // -177.22
   assert.equal(fToC(-400), -400);
   assert.equal(Object.is(fToC(320), -0), false);
   assert.throws(() => fToC(0.5), RangeError);
@@ -90,7 +91,7 @@ test('entry text parsing is strict', () => {
 
 test('parseTempInput converts to Celsius tenths and enforces the thermometer range', () => {
   assert.equal(parseTempInput('41', 'F'), 50);
-  assert.equal(parseTempInput('41.1', 'F'), 51);
+  assert.equal(parseTempInput('41.1', 'F'), 50.6);
   assert.equal(parseTempInput('5', 'C'), 50);
   assert.equal(parseTempInput('-18', 'C'), -180);
   assert.equal(parseTempInput('300', 'C'), MAX_TENTHS_C);

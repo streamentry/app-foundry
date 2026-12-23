@@ -1,0 +1,23 @@
+appId: app.runlumi.tiniapps.coldhold
+name: The keypad takes negative numbers, corrects mistakes and refuses impossible ones
+---
+- runFlow: common/units.yaml
+- runFlow: { file: common/open-unit.yaml, env: { UNIT: Freezer } }
+# A freezer reading starts below zero, one decimal at most.
+- tapOn: { id: key-1 }
+- tapOn: { id: key-9 }
+- tapOn: { id: key-point }
+- tapOn: { id: key-5 }
+- tapOn: { id: key-7 }
+- assertVisible: { id: readout, text: ".*−19\\.5.*" }
+- tapOn: { id: key-back }
+- tapOn: { id: key-back }
+- tapOn: { id: key-back }
+- tapOn: { id: key-8 }
+- assertVisible: { id: readout, text: ".*−18.*" }
+- assertVisible: { id: save-reading }
+- tapOn: { id: key-sign }
+- assertVisible: Too warm
+- tapOn: { id: close-sheet }
+- runFlow: common/sheet-closed.yaml
+- assertVisible: 3 checks due

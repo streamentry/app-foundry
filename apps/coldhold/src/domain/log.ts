@@ -1,6 +1,7 @@
 import type { ChecklistItem, ChecklistTick } from './checklist.ts';
 import { dateKey, formatClock, type DateKey } from './dates.ts';
-import { compareNewestFirst, isOut, STATUS_WORDS, type Reading } from './readings.ts';
+import { tEn, type TFn } from './messages.ts';
+import { compareNewestFirst, isOut, READING_STATUS_KEYS, type Reading } from './readings.ts';
 import { formatTemp, type TempScale } from './temperature.ts';
 import { describeLimits, type HoldUnit } from './units.ts';
 
@@ -43,54 +44,59 @@ export function recheckIndex(readings: readonly Reading[]): Map<string, Reading>
   return index;
 }
 
-/** Out-of-range readings in the set with no logged recheck. */
-export function withoutRecheck(readings: readonly Reading[]): Reading[] {
-  const index = recheckIndex(readings);
-  return readings.filter((r) => isOut(r.status) && !index.has(r.id));
-}
-
 export interface SummaryInput {
   readonly from: DateKey;
   readonly to: DateKey;
   readonly units: readonly HoldUnit[];
   readonly readings: readonly Reading[];
+  /** Rechecks logged after the range, so its last readings are not reported as unchecked. */
+  readonly linked?: readonly Reading[];
   readonly ticks: readonly ChecklistTick[];
   readonly items: readonly ChecklistItem[];
   readonly scale: TempScale;
+  /** Translator for the report words; English when omitted. Numbers and dates keep the stored format. */
+  readonly t?: TFn;
 }
 
-function readingLines(r: Reading, input: SummaryInput, recheck: Reading | undefined): string[] {
+function readingLines(r: Reading, input: SummaryInput, recheck: Reading | undefined, t: TFn): string[] {
   const unit = input.units.find((u) => u.id === r.unitId);
-  const fmt = (t: number) => formatTemp(t, input.scale);
-  const limits = describeLimits({ minTenths: r.bandMin, maxTenths: r.bandMax }, fmt);
-  const head = `  ${formatClock(r.takenAt)}  ${unit?.name ?? 'Unit removed'}  ${fmt(r.tenths)}  ${STATUS_WORDS[r.status]}  ${r.initials}`;
-  const lines = [isOut(r.status) ? `${head}  (limits: ${limits})` : head];
-  if (isOut(r.status)) lines.push(`      Action: ${r.action}${r.note ? `. Note: ${r.note}` : ''}`);
-  else if (r.note) lines.push(`      Note: ${r.note}`);
-  if (isOut(r.status)) {
-    lines.push(recheck ? `      Recheck ${formatClock(recheck.takenAt)}: ${fmt(recheck.tenths)}, ${STATUS_WORDS[recheck.status]}` : '      No recheck logged');
+  const fmt = (tenths: number) => formatTemp(tenths, input.scale);
+  const limits = describeLimits({ minTenths: r.bandMin, maxTenths: r.bandMax }, fmt, t);
+  const out = isOut(r.status);
+  const head = `  ${formatClock(r.takenAt)}  ${unit?.name ?? t('log.unitRemoved')}  ${fmt(r.tenths)}  ${t(READING_STATUS_KEYS[r.status])}  ${r.initials}`;
+  const lines = [out ? `${head}  (${limits})` : head];
+  if (out) lines.push(`      ${r.action}`);
+  if (r.note) lines.push(`      ${r.note}`);
+  if (out) {
+    lines.push(recheck
+      ? `      ${t('log.rechecked', { time: formatClock(recheck.takenAt), temp: fmt(recheck.tenths) })}`
+      : `      ${t('log.noRecheck')}`);
   }
   return lines;
 }
 
 /** Plain-text summary of a date range for the share sheet. It lists what was entered; it makes no compliance claim. */
 export function buildTextSummary(input: SummaryInput): string {
+  const t = input.t ?? tEn;
   const inRange = (key: DateKey) => key >= input.from && key <= input.to;
   const readings = input.readings.filter((r) => inRange(dateKey(new Date(r.takenAt))));
-  const ticks = input.ticks.filter((t) => inRange(t.date));
-  const recheck = recheckIndex(input.readings);
+  const ticks = input.ticks.filter((tick) => inRange(tick.date));
+  const recheck = recheckIndex([...input.readings, ...(input.linked ?? [])]);
   const itemName = new Map(input.items.map((i) => [i.id, i.name]));
   const lines = [
-    `ColdHold log ${input.from} to ${input.to}`,
-    `Temperatures in °${input.scale}. Entered by staff on this device; not an official record.`,
+    t('summary.title', { from: input.from, to: input.to }),
+    t('report.foot'),
   ];
   for (const day of groupByDay(readings, ticks).reverse()) {
     lines.push('', day.date);
-    for (const r of [...day.readings].reverse()) lines.push(...readingLines(r, input, recheck.get(r.id)));
-    for (const t of day.ticks) lines.push(`  ${formatClock(t.doneAt)}  Task done: ${itemName.get(t.itemId) ?? 'Task removed'}  ${t.initials}`);
+    for (const r of [...day.readings].reverse()) lines.push(...readingLines(r, input, recheck.get(r.id), t));
+    for (const tick of day.ticks) {
+      const task = `✓ ${itemName.get(tick.itemId) ?? t('summary.taskRemoved')}`;
+      lines.push(`  ${formatClock(tick.doneAt)}  ${task}  ${tick.initials}`);
+    }
   }
   const out = readings.filter((r) => isOut(r.status));
   const open = out.filter((r) => !recheck.has(r.id));
-  lines.push('', `Totals: ${readings.length} readings, ${out.length} out of range, ${open.length} out of range with no recheck logged.`);
+  lines.push('', `${t('history.readings')}: ${readings.length} · ${t('board.status.out')}: ${out.length} · ${t('log.noRecheck')}: ${open.length}`);
   return lines.join('\n');
 }

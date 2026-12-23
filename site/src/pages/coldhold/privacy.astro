@@ -14,7 +14,7 @@ export const prerender = true;
   <article class="page-width document-page">
     <p class="eyebrow">Privacy · ColdHold</p>
     <h1>Your temperature log stays on your phone.</h1>
-    <p class="updated-line">Effective 5 December 2026</p>
+    <p class="updated-line">Effective 23 December 2026</p>
 
     {!supportEmail && (
       <aside class="draft-notice" aria-label="Publication status">
@@ -28,7 +28,8 @@ export const prerender = true;
       <p>
         The names, kinds, limits and check intervals of your units; every temperature reading with its time,
         initials, status, corrective action and note; your list of corrective actions; your checklist tasks and the
-        initials and time of each tick; and your preferences (temperature scale and your initials). These are kept in
+        initials and time of each tick; and your preferences (temperature scale, language, reminder settings, your initials and, if you enter it, the kitchen name for
+        reports). These are kept in
         a local database on your device. ColdHold has no account, cloud sync, advertising or third-party tracking, and
         Tini Apps does not receive your records.
       </p>
@@ -38,14 +39,14 @@ export const prerender = true;
 
       <h2>Reminders</h2>
       <p>
-        If you tap "Recheck in 30 min" after an out-of-range reading, the app asks for notification permission and
-        schedules one local notification on the device. It shows the unit name and a reminder to take another reading.
-        No push token is created or sent anywhere. If you decline, the app keeps working.
+        Reminders are off until you turn one on: a recheck 30 minutes after an out-of-range reading, checks that are due,
+        follow-ups, or a weekly summary. The app then asks for notification permission and schedules local
+        notifications on the device. They can show unit names, a temperature and counts of readings. No push token is created or sent anywhere. If you decline, the app keeps working.
       </p>
 
       <h2>Export, backup and deletion</h2>
       <p>
-        CSV exports, text summaries and backup files are created only when you ask, and passed to the system share
+        PDF reports, CSV exports, text summaries and backup files are created only when you ask, and passed to the system share
         sheet; the destination you choose may keep its own copy. Restoring a backup replaces your current records after
         you confirm. Settings → Delete all records removes everything from the app, including your initials, after two
         confirmations. Deleting the app removes its data unless your operating system keeps it in a device backup.

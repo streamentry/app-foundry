@@ -3,17 +3,19 @@
  * Day arithmetic is done on UTC day numbers so daylight-saving transitions never add or lose a day.
  */
 
+import { UserError } from './messages.ts';
+
 export type DateKey = string;
 
 const DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 export function assertDateKey(value: string): DateKey {
   const m = DATE_RE.exec(value);
-  if (!m) throw new RangeError('Dates must look like 2026-12-04');
+  if (!m) throw new UserError('err.date');
   const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
   const probe = new Date(Date.UTC(y, mo - 1, d));
   if (y < 1900 || y > 2200 || probe.getUTCFullYear() !== y || probe.getUTCMonth() !== mo - 1 || probe.getUTCDate() !== d) {
-    throw new RangeError('That date does not exist');
+    throw new UserError('err.date');
   }
   return value;
 }

@@ -1,0 +1,35 @@
+appId: app.runlumi.tiniapps.coldhold
+name: Edit the corrective actions, save a backup, then delete everything
+---
+- runFlow: common/units.yaml
+- runFlow: common/read-4.yaml
+- tapOn: { id: open-settings }
+- tapOn: { id: open-actions }
+- tapOn: { id: action-new }
+- inputText: Iced the fish
+- tapOn: { id: action-add }
+- assertVisible: Iced the fish
+- tapOn: { id: action-edit-0 }
+- eraseText
+- inputText: Turned it down
+- tapOn: { id: action-save }
+- assertVisible: Turned it down
+- runFlow: common/back.yaml
+
+- tapOn: { id: backup }
+- extendedWaitUntil: { visible: "coldhold-.*", timeout: 20000 }
+- runFlow: { file: common/close-share.yaml, env: { BACK_TO: backup } }
+
+- tapOn: { id: delete-all }
+- tapOn: Continue
+- tapOn: Keep my records
+- runFlow: common/back.yaml
+- scrollUntilVisible: { element: "Fridge 1.*" }
+- runFlow: common/top.yaml
+- tapOn: { id: open-settings }
+- tapOn: { id: delete-all }
+- tapOn: Continue
+- tapOn: Delete everything
+- assertVisible: All records deleted.
+- runFlow: common/back.yaml
+- assertVisible: Welcome

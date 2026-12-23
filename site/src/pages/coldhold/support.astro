@@ -7,7 +7,7 @@ export const prerender = true;
 
 <SiteLayout
   title="ColdHold support"
-  description="Answers about limits, corrective actions, rechecks, checklists, export and backups in ColdHold."
+  description="Answers about rounds, limits, corrective actions, rechecks, reminders, export, languages and backups in ColdHold."
   path="/coldhold/support/"
 >
   <article class="page-width document-page">
@@ -17,7 +17,11 @@ export const prerender = true;
     <div class="faq-list">
       <section>
         <h2>Where do the limits come from?</h2>
-        <p>From you. Enter the minimum and/or maximum you work to. The suggestion chips are common reference values offered as a starting point: confirm them with your local food code. A reading exactly on a limit counts as in range.</p>
+        <p>From you. When you pick a type, the app fills in a common reference value as a starting point: confirm it with your local food code, or change it to the minimum and maximum you work to. A reading exactly on a limit counts as in range.</p>
+      </section>
+      <section>
+        <h2>What is a round?</h2>
+        <p>One walk past every unit that needs a check. Tap Start round, type the temperature, save, and the next unit opens. You can skip a unit; it stays due.</p>
       </section>
       <section>
         <h2>Why can't I record on a unit?</h2>
@@ -25,19 +29,19 @@ export const prerender = true;
       </section>
       <section>
         <h2>Why do I have to pick a corrective action?</h2>
-        <p>Any reading outside the unit's limits needs an action from your list before it can be saved, so the log always shows what was done. Edit the list under Settings → Corrective actions.</p>
+        <p>Any reading outside the unit's limits needs an action from your list before it can be saved, so the log always shows what was done. Edit the list in Settings.</p>
       </section>
       <section>
         <h2>How do rechecks work?</h2>
         <p>After an out-of-range reading you can set a reminder for 30 minutes later. The unit stays "Out of range" until you save a reading inside the limits; that reading is linked as the recheck and shown in the log.</p>
       </section>
       <section>
-        <h2>Why did the recheck reminder not arrive?</h2>
-        <p>Reminders are local and best effort. Check that notifications are allowed for ColdHold in your device settings, and use your own timer if they are off.</p>
+        <h2>Why did a reminder not arrive?</h2>
+        <p>Reminders come from your device and are best effort. Check that they are on under Settings → Reminders, that the kitchen hours there are right, and that notifications are allowed for ColdHold in your device settings.</p>
       </section>
       <section>
         <h2>Fahrenheit or Celsius?</h2>
-        <p>Choose in Settings. Readings are stored to 0.1 °C and converted for display, rounded to the nearest 0.1 °F. Because of that, a limit and a reading in °F are compared to the nearest 0.1 °C.</p>
+        <p>Choose in Settings. From version 1.1.0 a temperature is kept exactly as you typed it in either scale, and 0.1 degree outside a limit counts as outside. Switching the scale converts what is shown to the nearest 0.1 degree.</p>
       </section>
       <section>
         <h2>Can I edit or delete a reading?</h2>
@@ -45,7 +49,11 @@ export const prerender = true;
       </section>
       <section>
         <h2>How do I give an inspector or manager my log?</h2>
-        <p>Open Log, choose the dates, and export a CSV or share a text summary. ColdHold only lists what was entered; it does not certify anything.</p>
+        <p>Open Log, tap the share button, choose the dates and share the PDF. It lists every reading with its action and recheck and has a line to sign. CSV and plain text are there too. ColdHold only lists what was entered; it does not certify anything.</p>
+      </section>
+      <section>
+        <h2>How do I change the language?</h2>
+        <p>ColdHold follows your device. To use another of its 70 languages, open Settings → Language. Names and notes you typed stay as you typed them.</p>
       </section>
       <section>
         <h2>How do I move to a new phone?</h2>

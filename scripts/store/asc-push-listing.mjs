@@ -10,7 +10,8 @@
 // keywords, promotional text, marketing and support URLs, categories, copyright, release type, the App Review
 // details and the screenshots (each set is replaced). Every other locale in apple.info (from the app's
 // store-locales.cjs) gets its own name, subtitle, privacy URL, description, keywords, promotional text and URLs;
-// translated listings reuse the en-US screenshots. The ASC key and the review contact come from the
+// and its own screenshots from store/localized/<language>/<displayType>/ when they were made there with
+// capture-screenshots.mjs and frame-screenshots.swift, the en-US ones otherwise. The ASC key and the review contact come from the
 // environment (ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_PATH, ASC_REVIEW_*), never the repo. See docs/PUBLISH-IOS.md.
 import { createHash, createPrivateKey, sign } from 'node:crypto';
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
@@ -60,6 +61,19 @@ const patch = (type, id, attributes, relationships) =>
     data: { type, id, attributes, ...(relationships && { relationships }) },
   });
 
+/** The PNG files in <folder>/<display type>/, in name order. */
+function shotsIn(folder) {
+  if (!existsSync(folder)) return [];
+  const types = readdirSync(folder).filter((type) => type.startsWith('APP_'));
+  return types.sort().map((type) => ({
+    type,
+    files: readdirSync(join(folder, type))
+      .filter((f) => f.endsWith('.png'))
+      .sort()
+      .map((f) => join(folder, type, f)),
+  }));
+}
+
 function loadListing(app) {
   const dir = join(ROOT, 'apps', app);
   const req = createRequire(join(dir, 'package.json'));
@@ -68,19 +82,16 @@ function loadListing(app) {
   const info = apple.info[LOCALE];
   const ascAppId = JSON.parse(readFileSync(join(dir, 'eas.json'), 'utf8')).submit.production.ios
     .ascAppId;
-  const shotsDir = join(dir, 'store', 'screenshots');
-  const shots = existsSync(shotsDir)
-    ? readdirSync(shotsDir)
-        .sort()
-        .map((type) => ({
-          type,
-          files: readdirSync(join(shotsDir, type))
-            .filter((f) => f.endsWith('.png'))
-            .sort()
-            .map((f) => join(shotsDir, type, f)),
-        }))
-    : [];
-  return { dir, ascAppId: String(ascAppId), apple, info, shots };
+  const shots = shotsIn(join(dir, 'store', 'screenshots'));
+  // Translated screenshots, when scripts/store/frame-screenshots.swift has made them (Git ignores the folder).
+  const localized = {};
+  for (const locale of Object.keys(apple.info).filter((l) => l !== LOCALE)) {
+    const folder = [locale, locale === 'no' ? 'nb' : locale.split('-')[0]]
+      .map((language) => join(dir, 'store', 'localized', language))
+      .find((f) => existsSync(f));
+    if (folder) localized[locale] = shotsIn(folder);
+  }
+  return { dir, ascAppId: String(ascAppId), apple, info, shots, localized };
 }
 
 async function openVersion(ascAppId) {
@@ -219,6 +230,22 @@ async function pushLocales(ver, appInfo, l) {
   return locales;
 }
 
+/** Replaces the screenshots of every translated listing that has its own; the rest show the en-US ones. */
+async function pushLocalizedShots(ver, localized) {
+  for (const [locale, shots] of Object.entries(localized)) {
+    const locId = await localization(
+      `/v1/appStoreVersions/${ver.id}/appStoreVersionLocalizations`,
+      'appStoreVersionLocalizations',
+      'appStoreVersion',
+      'appStoreVersions',
+      ver.id,
+      locale,
+    );
+    console.log(` ${locale}`);
+    await pushShots(locId, shots);
+  }
+}
+
 async function pushReview(ver, review) {
   const attributes = {
     contactFirstName: review.firstName,
@@ -304,12 +331,12 @@ async function main(argv) {
   const appInfo = await editableAppInfo(l.ascAppId);
   const shotCount = l.shots.map((s) => `${s.type}×${s.files.length}`).join(', ');
   const localeCount = Object.keys(l.apple.info).length - 1;
-  const what = `"${l.info.title}" on ${ver.attributes.versionString}, categories ${l.apple.categories}, ${localeCount} translated listings, review details, ${shotCount}`;
+  const what = `"${l.info.title}" on ${ver.attributes.versionString}, categories ${l.apple.categories}, ${localeCount} translated listings (${Object.keys(l.localized).length} with their own screenshots), review details, ${shotCount}`;
   if (!push) {
     console.log(`${app}: DRY RUN would set ${what}`);
     return;
   }
-  for (const s of l.shots) {
+  for (const s of [l.shots, ...Object.values(l.localized)].flat()) {
     for (const f of s.files) if (!statSync(f).size) throw new Error(`empty screenshot ${f}`);
   }
   await pushInfo(l.info, appInfo, l);
@@ -321,6 +348,7 @@ async function main(argv) {
   await pushReview(ver, l.apple.review);
   console.log(`${app}: App Review details set`);
   await pushShots(locId, l.shots);
+  await pushLocalizedShots(ver, l.localized);
   console.log(`${app}: listing pushed`);
 }
 

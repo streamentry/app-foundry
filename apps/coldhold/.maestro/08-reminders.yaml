@@ -1,0 +1,25 @@
+appId: app.runlumi.tiniapps.coldhold
+name: Reminders are off until chosen and stay as set
+---
+- runFlow: common/units.yaml
+- runFlow: common/read-4.yaml
+- assertVisible: Never miss a check
+- tapOn: { id: offer-later }
+- assertNotVisible: Never miss a check
+- tapOn: { id: open-settings }
+- assertVisible: Reminders, Off
+- tapOn: { id: open-reminders }
+- assertNotVisible: { id: open-from }
+- tapOn: { id: toggle-checks }
+- assertVisible: { id: open-from }
+- tapOn: { id: toggle-weekly }
+- assertVisible: { id: followup-time }
+- takeScreenshot: 08-reminders
+- runFlow: common/reopen.yaml
+- assertNotVisible: Never miss a check
+- tapOn: { id: open-settings }
+- assertVisible: Reminders, On
+- tapOn: { id: open-reminders }
+- assertVisible: { id: open-from }
+- tapOn: { id: toggle-checks }
+- assertNotVisible: { id: open-from }

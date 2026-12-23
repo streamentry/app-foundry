@@ -1,0 +1,20 @@
+{
+  "title": "ColdHold: Food Temperature Log",
+  "subtitle": "Fridge, freezer & hot holding",
+  "promoText": "Check every fridge, freezer and hot cabinet in one round. Out of range? Note what you did and recheck. Share the log as a PDF. Works offline, no account.",
+  "keywords": [
+    "kitchen",
+    "restaurant",
+    "takeaway",
+    "coolroom",
+    "cafe",
+    "chef",
+    "checklist",
+    "probe",
+    "thermometer",
+    "catering",
+    "pdf"
+  ],
+  "description": "ColdHold is the temperature log for your kitchen: fridges, freezers and hot holding, checked in one quick round.\n\n• Start a round and go from unit to unit: type the temperature, sign with your initials, next\n• Today's board shows what is out of range, what is due and what is fine, in words and colour\n• You set the limits. A reading outside them cannot be saved until you note what you did about it\n• Get a reminder to recheck, and see the recheck next to the first reading\n• See the last 24 hours, 7 days or 30 days of each unit on a chart, with its limits drawn in\n• Share any dates as a clean PDF with a line to sign, or as CSV or plain text\n• Tick off opening and closing checklists with initials and time\n• Turn on reminders for checks that are due, inside your opening hours\n• Celsius or Fahrenheit, 70 languages, light and dark, large text\n• Back up, restore or delete everything in Settings\n\nNo account and no ads. Your records stay on your device and are not part of the usage statistics. ColdHold sends anonymous usage statistics (app opens, session length and feature counts) to our server by default; you can turn them off in Settings.\n\nColdHold is a log of what you enter. The limits are yours, and the suggested ones are common references to confirm with your local food safety rules. It reads no sensors, does not decide what is safe, and is not an official food safety record.",
+  "releaseNotes": "• Start a round and check every unit, one after another\n• A new board: what is out of range, what is due, what is fine\n• A chart for each unit over 24 hours, 7 days or 30 days\n• Share your log as a PDF, ready to print and sign\n• Reminders when checks are due\n• Add all your units in one step\n• Now in 70 languages"
+}

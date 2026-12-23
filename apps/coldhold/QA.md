@@ -1,62 +1,61 @@
 # ColdHold QA
 
-Record only what was actually run. Screenshots go in `qa/`.
+Record only what was actually run. Results for each version are in the table at the end.
 
 ## Automated (run before every build)
 
-- `npm test -w @foundry/coldhold` — temperature conversion and rounding, keypad, band checks at exact boundaries,
-  the corrective-action rule, board status and sort, checklist reset, CSV escaping, text summary, backup round trip and
-  rejection, palette contrast.
+- `npm test -w @foundry/coldhold`: temperature conversion and rounding, keypad, band checks at exact boundaries, the
+  corrective-action rule, board status and order, rounds, trends, reminder planning, checklist reset, CSV escaping, the printed
+  report, backup round trip and rejection, palette contrast, and all 70 languages (keys, plural forms, placeholders).
 - `npm run typecheck -w @foundry/coldhold`, `npx eslint apps/coldhold`, `node scripts/check-pro-vertical-apps.mjs coldhold`.
 
-## Device checklist (iOS + Android, light + dark)
+## Screen flows (Maestro, `.maestro/`)
 
-First run and empty
-- [ ] Clean install shows "Add your first fridge"; no crash with an empty database; the starter corrective actions exist
-      under Settings, Corrective actions.
-- [ ] "Add starter units" adds three units with SET LIMITS; tapping one opens its form; recording is impossible until a limit is set.
-- [ ] Add a unit: name, Cold/Hot, tap the "41°F / 5°C max" chip (fills 41.0 in °F or 5.0 in °C), interval, save.
+Install a Release build made without `EXPO_PUBLIC_DEMO_SEED` on a booted simulator or emulator, then
+`maestro test apps/coldhold/.maestro`. Each flow starts from a clean install.
 
-Recording
-- [ ] Tap a unit: keypad sheet opens; two taps plus digits records a reading; initials are remembered next time.
-- [ ] Keypad: ± toggles sign, one decimal only, three whole digits, backspace; digits keep order in an RTL language.
-- [ ] Reading exactly on the maximum is IN RANGE; 0.1 above is not (check in both °C and °F).
-- [ ] Out-of-range: panel "Out of range — what did you do?" appears; Save stays disabled until an action is chosen; note optional.
-- [ ] With the action list emptied, an out-of-range reading cannot be saved and the panel says to add an action.
-- [ ] After saving out-of-range: "Recheck in 30 min" offered; permission asked only now; on deny the message says so and the app still works.
-- [ ] Granted: notification arrives after about 30 min (or set the system clock); tapping opens the app. Unit shows OUT OF RANGE until an in-range reading; that reading shows as the recheck in the log; the pending reminder is cancelled.
-- [ ] Marker slides to its place in 200 ms after a save; with Reduce Motion on it appears in place.
+| Flow                              | Covers                                                                                                                                  |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| 01-first-run                      | counting units, the disabled button at zero, records kept after a restart                                                               |
+| 02-round                          | a round: good reading, missing initials, out of range with action and note, recheck reminder, skip, summary, recheck closes it          |
+| 03-keypad                         | sign, one decimal, too many digits, backspace, leaving without saving                                                                   |
+| 04-units                          | type required, reference limit, stepping a limit, own name and interval, delete                                                         |
+| 05-checklist                      | example tasks, tick, untick, add and delete a task                                                                                      |
+| 06-log-and-report                 | filters, report sheet, PDF, unit history                                                                                                |
+| 07-language                       | scale, kitchen name, German with a German date, Arabic (right to left), back to the device language                                     |
+| 08-reminders, 09-reminders-denied | the offer, switches and times, permission refused                                                                                       |
+| 10-actions-and-delete             | corrective actions, backup file, both delete questions                                                                                  |
+| 11-fahrenheit                     | a °F limit stays a whole number, 0.1 °F outside it needs an action, a value is shown as typed, renaming a unit in °C keeps its °F limit |
 
-Board
-- [ ] Never-read unit is DUE NOW; after saving it is OK; set interval 1 h and wait or move the clock: it returns to DUE NOW on app focus.
-- [ ] Order: out of range, due now, set limits, OK; Cold above Hot.
-- [ ] Status is always readable as words with colour removed (grayscale / Increase Contrast).
+## By hand (iOS and Android, light and dark)
 
-Checklist, log, units
-- [ ] Add starter tasks; tick with initials and time; tapping a done task asks before un-ticking; all tasks start unticked after midnight.
-- [ ] Edit tasks: rename, remove (confirmed), add per phase.
-- [ ] Log shows days newest first with actions, notes and recheck lines; "Show 14 earlier days" loads more; empty state is honest.
-- [ ] Export CSV for a date range and all readings: opens the share sheet; in a spreadsheet a note like `=1+1` shows as text and −18.0 is a number.
-- [ ] Share a text summary: message reads correctly, states it is not an official record.
-- [ ] Delete a unit: confirmation states how many readings go with it.
-
-Settings and data
-- [ ] Switch °C/°F: board, record sheet, unit form and log all follow; limits keep their meaning.
-- [ ] Backup, delete all (two confirmations), restore round-trips units, readings, rechecks, tasks and ticks; a malformed or edited file is rejected with nothing changed.
-- [ ] Delete all removes initials and cancels pending recheck reminders, and the starter corrective actions return.
-- [ ] Privacy and Support links open the Tini Apps pages.
-
-Accessibility and layout
-- [ ] VoiceOver / TalkBack: each board row reads name, kind, status word, last reading, limits and next check; keypad keys have names; the value display reads the number; the band bar is skipped.
-- [ ] Largest Dynamic Type / font scale: the keypad stays on screen (spacing shrinks first), no clipped readings.
-- [ ] 44pt / 48dp targets on keys, chips, rows and links; iPad and landscape keep the column at most 720pt wide.
-- [ ] RTL (Arabic or Hebrew): start/end layouts mirror; the band scale still reads low to high; digits stay left to right.
+- [ ] A reading exactly on the maximum is in range; 0.1 above is not (in °C and °F).
+- [ ] With the action list emptied, an out-of-range reading cannot be saved and the sheet says to add an action.
+- [ ] A recheck reminder arrives after 30 minutes; tapping it opens that unit. A reading inside the limits cancels it.
+- [ ] A unit checked an interval ago is due again when the app comes to the front. Tasks start unticked after midnight.
+- [ ] The PDF: no row or heading splits across pages; actions sit under their reading; Letter in the US, A4 elsewhere.
+- [ ] CSV in a spreadsheet: a note like `=1+1` shows as text and −18.0 is a number.
+- [ ] Backup, delete all, restore gives back units, readings, rechecks, tasks and ticks. A damaged file changes nothing.
+- [ ] Status is readable in words with colour removed. Reduce Motion: the band marker appears in place.
+- [ ] VoiceOver and TalkBack: a unit card reads name, kind, status, last reading, limits, next check; keys have names.
+- [ ] Largest text size: the keypad is reachable, no word is broken, nothing is cut off.
+- [ ] iPad and landscape: one centred column. Right to left: layouts mirror, temperatures and the band do not.
+- [ ] Long languages (German, Finnish, Tamil) fit on tiles, buttons and chips.
 
 Performance (signed release build, iPhone SE 3rd gen and Pixel 6a, 12 units and about 26,000 readings)
-- [ ] Cold start to first usable board, tap-to-feedback, slow frames, peak memory and download size against the budgets in `DESIGN.md`.
+
+- [ ] Cold start, tap to feedback, slow frames, peak memory and download size against the budgets in `DESIGN.md`.
 
 ## Results
 
-| Date | Build | Device | Result |
-| --- | --- | --- | --- |
-| — | — | — | No device run yet. Automated tests only. |
+| Date       | Build                                                        | Device                                | Result                                                                                                                                                               |
+| ---------- | ------------------------------------------------------------ | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-23 | 1.1.0 (5), Release, simulator, final code                    | iPhone simulator, iOS 18.5            | Flows 01 to 11 pass (539 steps)                                                                                                                                      |
+| 2026-12-23 | 1.1.0 (2), release APK signed with the debug key, final code | Android 16 emulator, Pixel 7 profile  | Flows 01 to 11 pass (530 steps), no crash                                                                                                                            |
+| 2026-12-23 | 1.1.0 (5), before the last date and icon changes             | iPhone simulator, iOS 18.5            | By hand: a tapped weekly reminder opens the log, from the Home Screen and inside the app; changing the language afterwards stays on the board                        |
+| 2026-12-23 | 1.1.0 (2), before the last date change                       | Android 16 emulator                   | By hand: dark mode; text at 200% on eight screens;a due reminder arrives with its icon, and tapping it opened the round of due units; dates read in all 70 languages |
+| 2026-12-23 | 1.1.0, screenshot build                                      | iPhone 16 Pro Max simulator, iOS 18.5 | Six screens captured in 34 languages; the top of every screen and at least one full screen looked at in each; largest text size in English                           |
+| 2026-12-23 | 1.1.0 source                                                 | Node 24                               | 181 tests pass                                                                                                                                                       |
+
+Not run for 1.1.0: physical devices, VoiceOver and TalkBack by hand, iPad, a store-signed build, restore through the system file picker, and a
+review of the translations by native speakers.
