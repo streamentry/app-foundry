@@ -32,6 +32,10 @@ const DEVICES = {
 const SEED_MS = 6000;
 const SETTLE_MS = 700;
 const SETTLE_TRIES = 6;
+/** On a busy Mac an app can take many seconds to draw. */
+const BLANK_TRIES = 40;
+/** One flat colour compresses to about 0.023 bytes per pixel; the emptiest real screen takes more than twice that. */
+const BLANK_BYTES_PER_PIXEL = 0.035;
 
 const arg = (name, fallback) => {
   const i = process.argv.indexOf(`--${name}`);
@@ -56,6 +60,11 @@ export function appleLocale(language) {
   return `${code}_${region}`;
 }
 
+/** Whether a PNG shows nothing but a background: the app had not drawn yet. */
+export function looksBlank(png) {
+  return png.length / (png.readUInt32BE(16) * png.readUInt32BE(20)) < BLANK_BYTES_PER_PIXEL;
+}
+
 function findOrCreate({ name, model }) {
   const { devices } = JSON.parse(sim('list', 'devices', 'available', '-j'));
   const found = Object.values(devices)
@@ -68,19 +77,31 @@ function findOrCreate({ name, model }) {
   return sim('create', name, model, runtime.identifier).trim();
 }
 
-/** Keeps a capture only when two in a row are identical, so no push animation or half-drawn list gets through. */
+/**
+ * Keeps a capture only when two in a row are identical, so no push animation or half-drawn list gets through. A blank screen
+ * is waited out, and never kept: it would go to the store.
+ */
 async function settledScreenshot(udid, file) {
   const probe = `${file}.probe.png`;
   sim('io', udid, 'screenshot', '--type=png', file);
-  for (let i = 0; i < SETTLE_TRIES; i += 1) {
+  for (let i = 0; i < BLANK_TRIES; i += 1) {
     await sleep(SETTLE_MS);
     sim('io', udid, 'screenshot', '--type=png', probe);
-    const same = readFileSync(file).equals(readFileSync(probe));
+    const [before, now] = [readFileSync(file), readFileSync(probe)];
     renameSync(probe, file);
-    if (same) return true;
+    if (looksBlank(now)) continue;
+    if (before.equals(now)) return 'settled';
+    if (i >= SETTLE_TRIES) return 'moving';
   }
-  return false;
+  rmSync(file);
+  return 'blank';
 }
+
+const NOTES = {
+  settled: '',
+  moving: ' WARNING: the screen kept changing',
+  blank: ' ERROR: the screen stayed blank, no picture kept',
+};
 
 async function captureLanguage({ udid, bundleId, appPath, shots, language, folder, ipad }) {
   rmSync(folder, { recursive: true, force: true });
@@ -104,7 +125,8 @@ async function captureLanguage({ udid, bundleId, appPath, shots, language, folde
     sim(...launch, '-DemoRoute', shot.path);
     await sleep(shot.waitMs ?? 4500);
     const settled = await settledScreenshot(udid, join(folder, `${shot.name}.png`));
-    console.log(`${language} ${shot.name}${settled ? '' : ' WARNING: the screen kept changing'}`);
+    console.log(`${language} ${shot.name}${NOTES[settled]}`);
+    if (settled === 'blank') process.exitCode = 1;
   }
 }
 

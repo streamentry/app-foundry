@@ -129,7 +129,15 @@ export function formatTemp(tenthsC: number, scale: TempScale, decimalSep: Decima
 
 /** Spoken form for screen readers: "41.0 degrees Fahrenheit", negatives read as "minus". */
 export function spokenTemp(tenthsC: number, scale: TempScale, decimalSep: DecimalSep = '.', t: TFn = tEn): string {
-  const text = formatTenths(toScale(tenthsC, scale), decimalSep);
+  return inWords(formatTenths(toScale(tenthsC, scale), decimalSep), scale, t);
+}
+
+/** Spoken form of keypad entry text, as far as it was typed: a sign alone is "minus degrees Celsius". Null when empty. */
+export function spokenEntry(text: string, scale: TempScale, decimalSep: DecimalSep = '.', t: TFn = tEn): string | null {
+  return text ? inWords(displayEntry(text, decimalSep), scale, t).replace(/\s+/g, ' ').trim() : null;
+}
+
+function inWords(text: string, scale: TempScale, t: TFn): string {
   const negative = text.startsWith('-');
   const value = negative ? text.slice(1) : text;
   if (scale === 'C') return t(negative ? 'spoken.cNeg' : 'spoken.c', { value });

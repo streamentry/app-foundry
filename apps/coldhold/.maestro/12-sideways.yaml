@@ -1,0 +1,34 @@
+appId: app.runlumi.tiniapps.coldhold
+name: A round with the phone turned while typing, reading and keys in view together
+---
+- runFlow: common/units.yaml
+- tapOn: { id: start-round }
+- extendedWaitUntil: { visible: { id: key-1 }, timeout: 10000 }
+- tapOn: { id: key-1 }
+# Turning the phone keeps the sheet open and the number that was typed.
+- setOrientation: LANDSCAPE_LEFT
+- extendedWaitUntil: { visible: { id: readout, text: ".*(−|minus )1(\\D.*)?" }, timeout: 10000 }
+- assertVisible: { id: key-0 }
+- assertVisible: { id: key-point }
+- assertVisible: { id: key-sign }
+- assertVisible: { id: choose-action }
+- takeScreenshot: 12-sideways
+- setOrientation: PORTRAIT
+- extendedWaitUntil: { visible: { id: readout, text: ".*(−|minus )1(\\D.*)?" }, timeout: 10000 }
+- setOrientation: LANDSCAPE_LEFT
+- tapOn: { id: key-0 }
+- assertVisible: { id: readout, text: ".*(−|minus )10(\\D.*)?" }
+- tapOn: { id: key-back }
+- assertVisible: Too warm
+- tapOn: { id: initials }
+- inputText: MR
+- pressKey: Enter
+- tapOn: { id: choose-action }
+- tapOn: { id: action-0 }
+- setOrientation: PORTRAIT
+- tapOn: { id: save-reading }
+- extendedWaitUntil: { visible: { id: recheck-done }, timeout: 10000 }
+- setOrientation: LANDSCAPE_LEFT
+- assertVisible: { id: recheck-done }
+- setOrientation: PORTRAIT
+- assertVisible: { id: recheck-done }

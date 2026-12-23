@@ -197,7 +197,7 @@ const styles = StyleSheet.create({
   multiline: { minHeight: 88, paddingTop: space.m, textAlignVertical: 'top' },
   help: { fontFamily: fonts.body, fontSize: 14, lineHeight: 20, marginTop: space.xs + 2 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s },
-  chip: { minHeight: MIN_TARGET, flexDirection: 'row', gap: 6, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.l, paddingVertical: space.s, borderRadius: radius.control },
+  chip: { minHeight: MIN_TARGET, minWidth: MIN_TARGET, flexDirection: 'row', gap: 6, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.l, paddingVertical: space.s, borderRadius: radius.control },
   chipText: { fontFamily: fonts.body, fontSize: 16, fontWeight: '600', flexShrink: 1 },
   stepper: { flexDirection: 'row', alignItems: 'center', borderRadius: MIN_TARGET / 2 },
   stepValue: { minWidth: 32, textAlign: 'center', fontFamily: fonts.figure, fontSize: 20, fontWeight: '700' },

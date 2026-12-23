@@ -1,6 +1,7 @@
-# A fresh install in British English: Celsius, 24-hour clock, no records.
+# A fresh install in British English: Celsius, 24-hour clock, no records. Upright, however the last flow ended.
 appId: app.runlumi.tiniapps.coldhold
 ---
+- setOrientation: PORTRAIT
 - launchApp:
     clearState: true
     permissions: { notifications: "${NOTIFICATIONS || 'allow'}" }

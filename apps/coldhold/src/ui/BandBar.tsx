@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
-import { Animated, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+import { useEffect, useRef } from 'react';
+import { Animated, StyleSheet, View } from 'react-native';
 import { markerFraction, type BandScale, type BoardStatus } from '../domain/board.ts';
 import { useReduceMotion } from './motion.ts';
 import { useHoldTheme } from './theme.ts';
+import { useWidth } from './useWidth.ts';
 
 const BAR_HEIGHT = 8;
 const MARKER = 16;
@@ -17,7 +18,7 @@ const SLIDE_MS = 200;
 export function BandBar({ scale, tenths, status }: { scale: BandScale; tenths: number | null; status: BoardStatus }) {
   const { p } = useHoldTheme();
   const reduce = useReduceMotion();
-  const [width, setWidth] = useState(0);
+  const { width, measured } = useWidth();
   const x = useRef(new Animated.Value(0)).current;
   const placed = useRef(false);
   const fraction = tenths === null ? null : markerFraction(scale, tenths);
@@ -33,11 +34,10 @@ export function BandBar({ scale, tenths, status }: { scale: BandScale; tenths: n
     Animated.timing(x, { toValue: target, duration: SLIDE_MS, useNativeDriver: true }).start();
   }, [fraction, width, reduce, x]);
 
-  const onLayout = (e: LayoutChangeEvent) => setWidth(e.nativeEvent.layout.width);
   return (
     <View
       style={styles.wrap}
-      onLayout={onLayout}
+      {...measured}
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
