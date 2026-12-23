@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { rank, unitCost, casesFor, bestBy, answerFlips, servingCost, priceChange } from '../src/domain/compare.ts';
+import { rank, unitCost, casesFor, bestBy, answerFlips, servingCost, priceChange, supplierCount } from '../src/domain/compare.ts';
 
 const q = (id, supplier, priceMinor, count, size, unit, yieldPct = 100) => ({ id, supplier, priceMinor, pack: { count, size, unit }, yieldPct, at: 0, history: [] });
 const item = (quotes, extra = {}) => ({ id: 'i', name: 'Chicken', dim: 'weight', basis: 'lb', need: null, serving: null, quotes, createdAt: 0, ...extra });
@@ -57,4 +57,10 @@ test('serving cost and price change', () => {
 test('no quotes: no winner', () => {
   assert.deepEqual(rank(item([]), 'unit'), []);
   assert.equal(bestBy(item([]), 'unit'), null);
+});
+
+test('two packs from one supplier are not two suppliers', () => {
+  const one = [q('a', 'A', 100, 1, 10, 'lb'), q('b', 'A', 200, 1, 25, 'lb')];
+  assert.equal(supplierCount(item(one)), 1);
+  assert.equal(supplierCount(item([...one, q('c', 'B', 100, 1, 10, 'lb')])), 2);
 });

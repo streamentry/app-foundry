@@ -31,7 +31,7 @@ test('an unreadable index blocks every write until the owner sets it aside', () 
     assert.equal(s.blocked, true, bad);
     assert.equal(v.save(addItem(EMPTY_BOOK, base, 'new', 1), 'USD'), false);
     assert.deepEqual(d.data, before);
-    assert.equal(v.setAside(), true);
+    assert.equal(v.setAside('USD'), 'aside');
     assert.equal(d.data.get(`${INDEX}.unreadable`), bad);
     assert.equal(v.save(EMPTY_BOOK, 'USD'), true);
   }
@@ -124,9 +124,9 @@ test('a failed save cleans up after itself, and a crash is swept at the next lau
 test('data set aside survives launches and a second set-aside; erase removes everything', () => {
   const d = seeded();
   const itemKeys = [...d.data.keys()].filter((k) => k.includes('.item.'));
-  for (const bad of ['first', 'second']) { d.data.set(INDEX, bad); assert.ok(open(d).v.setAside()); assert.ok(createVault(d).load().blocked); }
-  const { v } = open(d);
-  assert.ok(v.setAside());
+  for (const bad of ['first', 'second']) { d.data.set(INDEX, bad); assert.equal(open(d).v.setAside('USD'), 'aside'); }
+  const { v, s } = open(d);
+  assert.deepEqual([s.blocked, s.aside], [false, true]);
   assert.ok(v.save(EMPTY_BOOK, 'USD'));
   open(d);
   const kept = [...d.data].filter(([k]) => k.includes('unreadable')).map(([, x]) => x);
@@ -143,4 +143,46 @@ test('erase clears items that could not be read', () => {
   assert.equal(s.lost, 1);
   assert.ok(v.erase('VND'));
   assert.deepEqual([v.lostCount(), open(d).s.lost, d.data.size], [0, 0, 1]);
+});
+
+test('starting new lasts without a save, and a failed start changes nothing', () => {
+  const d = seeded();
+  d.data.set(INDEX, 'bad');
+  const { v } = open(d);
+  d.failAt = d.writes + 2;
+  assert.equal(v.setAside('EUR'), 'failed');
+  assert.equal(v.save(EMPTY_BOOK, 'EUR'), false);
+  assert.equal(d.data.get(INDEX), 'bad');
+  d.failAt = Infinity;
+  assert.equal(v.setAside('EUR'), 'aside');
+  assert.equal([...d.data.keys()].filter((k) => k.includes('unreadable')).length, 1, 'one copy, not one per try');
+  const { s } = open(d);
+  assert.deepEqual([s.blocked, s.book, s.currency], [false, EMPTY_BOOK, 'EUR']);
+});
+
+test('a book that is readable after all is not set aside', () => {
+  const d = seeded();
+  const get = d.get;
+  d.get = () => { throw new Error('busy'); };
+  const { v } = open(d);
+  d.get = get;
+  assert.equal(v.setAside('USD'), 'readable');
+  assert.deepEqual([v.load().book, d.data.has(`${INDEX}.unreadable`)], [three, false]);
+  assert.ok(v.save(three, 'VND'));
+});
+
+test('erase stopped at any write leaves nothing behind once it reports success', () => {
+  for (let n = 1; n <= 8; n++) {
+    const d = seeded();
+    d.data.set(INDEX, 'bad');
+    assert.equal(open(d).v.setAside('USD'), 'aside');
+    const { v } = open(d);
+    assert.ok(v.save(addItem(EMPTY_BOOK, base, 'new', 1), 'USD'));
+    d.failAt = d.writes + n;
+    const said = v.erase('USD');
+    d.failAt = Infinity;
+    const { s } = open(d);
+    if (said) assert.deepEqual([[...d.data.keys()], s.aside], [[INDEX], false], `write ${n}`);
+    else assert.equal(s.book.items.length, 1, `write ${n}`);
+  }
 });

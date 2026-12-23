@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { Alert, ScrollView, Text, View } from 'react-native';
 import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { answerFlips, bestBy, rank, servingCost, type Basis } from '../../src/domain/compare.ts';
+import { answerFlips, bestBy, rank, servingCost, supplierCount, type Basis } from '../../src/domain/compare.ts';
 import { removeItem, setNeed } from '../../src/domain/book.ts';
 import { currencyOf, money, unitMoney } from '../../src/domain/money.ts';
-import { hasTwoReadings, parseAmount, trimNumber } from '../../src/domain/pack.ts';
+import { amountError, parseAmount, trimNumber } from '../../src/domain/pack.ts';
 import { UNITS } from '../../src/domain/units.ts';
 import { refreshNudge, requestNudgePermission } from '../../src/services/nudges.ts';
 import { getSnapshot, setBook, setSettings, useBook } from '../../src/store.ts';
@@ -13,7 +13,7 @@ import { notSaved } from '../../src/ui/notSaved.ts';
 import { ActionButton, EmptyState, Field, IconButton, LabelCard, Note, Stamps } from '../../src/ui/kit.tsx';
 import { KeyboardFill } from '../../src/ui/KeyboardFill.tsx';
 import { Ladder } from '../../src/ui/Ladder.tsx';
-import { EDGE, figure, useInk } from '../../src/ui/theme.ts';
+import { EDGE, figure, sides, useInk } from '../../src/ui/theme.ts';
 
 export default function ItemScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -36,11 +36,12 @@ export default function ItemScreen() {
   const forNeed = bestBy(item, 'need');
   const top = rungs[0];
   const needText = typed?.basis === item.basis ? typed.text : item.need === null ? '' : trimNumber(item.need);
-  const badNeed = needText.trim() !== '' && parseAmount(needText) === null;
+  // Only typed text is judged: a converted amount such as 453.592 g is exact, not a thousand.
+  const badNeed = typed?.basis === item.basis ? amountError(needText, item.basis) : null;
 
   const changeNeed = (text: string): void => {
     setTyped({ text, basis: item.basis });
-    const next = parseAmount(text);
+    const next = parseAmount(text, item.basis);
     // Text that is not a clear number means no need: keeping the last valid prefix would turn "1,000" into 1.
     if (next !== item.need && !setBook(setNeed(getSnapshot().book, item.id, next))) notSaved();
   };
@@ -57,6 +58,11 @@ export default function ItemScreen() {
   };
   const openPrice = (quoteId?: string): void => router.push({ pathname: '/price-form', params: quoteId ? { itemId: item.id, quoteId } : { itemId: item.id } });
 
+  const needField = (
+    <Field label="Needed this order" value={needText} onChangeText={changeNeed} keyboardType="decimal-pad" placeholder="Optional" suffix={unit.label}
+      showError={badNeed === 'separator'} error={badNeed === 'separator' ? 'Write 1000 without a comma or point.' : badNeed ? 'Use a number, like 12.' : null} />
+  );
+
   return (
     <KeyboardFill>
       <Stack.Screen options={{ title: item.name, headerRight: () => (
@@ -64,7 +70,7 @@ export default function ItemScreen() {
           <IconButton icon="edit" label="Edit item" onPress={() => router.push({ pathname: '/item-form', params: { id: item.id } })} />
           <IconButton icon="delete" label="Delete item" onPress={confirmDelete} />
         </View>) }} />
-      <ScrollView keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" contentContainerStyle={{ padding: 16, gap: 18 }}>
+      <ScrollView keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" contentContainerStyle={{ padding: 16, ...sides(inset), gap: 18 }}>
         {top ? (
           <>
             {item.need !== null ? <Stamps name="Compare by" value={mode} onChange={setBy} choices={[{ value: 'unit', label: `Per ${unit.label}`, spoken: `Per ${unit.spoken}` }, { value: 'need', label: `For ${trimNumber(item.need)} ${unit.label}`, spoken: `Whole cases for ${trimNumber(item.need)} ${unit.spoken}` }]} /> : <Text style={[{ color: p.muted, fontSize: 20 }, figure]}>Per usable {unit.label}</Text>}
@@ -81,9 +87,8 @@ export default function ItemScreen() {
                 <Text style={[{ color: p.ink, fontSize: 25 }, figure]}>{unitMoney(currency, servingCost(top.quote, item.serving))}</Text>
               </View>
             ) : null}
-            <Field label="Needed this order" value={needText} onChangeText={changeNeed} keyboardType="decimal-pad" placeholder="Optional" suffix={unit.label}
-              showError={hasTwoReadings(needText)} error={badNeed ? (hasTwoReadings(needText) ? 'Write 1000 without a comma or point.' : 'Use a number, like 12.') : null} />
-            {!settings.nudgeAsked && item.quotes.length >= 2 ? (
+            {needField}
+            {!settings.nudgeAsked && supplierCount(item) >= 2 ? (
               <LabelCard style={{ gap: 12 }}>
                 <Text style={{ color: p.ink, fontSize: 17, fontWeight: '700' }}>Get price checks?</Text>
                 <Text style={{ color: p.muted, fontSize: 15 }}>When a winning price is old, or two suppliers nearly tie.</Text>
@@ -94,9 +99,14 @@ export default function ItemScreen() {
               </LabelCard>
             ) : null}
           </>
-        ) : <EmptyState icon="tag" title="Add the first case price" />}
+        ) : (
+          <>
+            <EmptyState icon="tag" title="Add the first case price" />
+            {item.need !== null || typed !== null ? needField : null}
+          </>
+        )}
       </ScrollView>
-      <View style={{ paddingHorizontal: 16, paddingTop: 10, paddingBottom: Math.max(inset.bottom, 14), borderTopWidth: EDGE, borderColor: p.ink }}>
+      <View style={{ ...sides(inset), paddingTop: 10, paddingBottom: Math.max(inset.bottom, 14), borderTopWidth: EDGE, borderColor: p.ink }}>
         <ActionButton icon="add" label="Add price" onPress={() => openPrice()} />
       </View>
     </KeyboardFill>

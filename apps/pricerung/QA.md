@@ -5,13 +5,15 @@
 ## Done
 
 - Unit tests for packs, prices, ranking, whole cases, orders, storage, backup, CSV, nudges, settings and contrast.
-- Two passes by a separate reviewer agent, code only. The first found 22 defects, the second 14 more. All were changed, with tests where the logic is testable. The second set of fixes has not been reviewed again.
-- Storage: the reviewer ran 45,000 random sequences with injected write failures on the version before the last fixes and found no lost data. The cleanup and erase code added after that is covered by unit tests only.
+- Four passes by a separate reviewer agent, code only: 22, 14, 11 and 2 defects. All were changed, with tests where the logic is testable. The fourth pass approved the fixes for the 11. The last two fixes (nudge turns, planning a nudge after recovery) were not reviewed again.
+- The 11 included a large backup the app would not restore, `2.500` g read as 2.5, and an erase that could leave set-aside data behind.
+- Storage: 18 million random steps with injected write failures, damaged data and read errors. No mismatch, and nothing left after a successful erase.
+- Site page, privacy and support pages: written, built, passing `site:verify`, and looked at in a browser at desktop and 375 px. **Not deployed**; they go live when the pull request is merged.
 - iOS and Android JavaScript bundles build. Results for the committed code are in the pull request.
 
 ## Not done
 
-The simulator tools refused this unattended run ("require an attended session"), and no other route was used.
+The simulator tools refused both unattended runs (13:31 and 16:31) ("require an attended session"), and no other route was used.
 
 - [ ] Look at every screen: light, dark, small phone, large text, iPad
 - [ ] Main flow by hand: add item, two prices, need, order, share, backup, restore
@@ -23,4 +25,5 @@ The simulator tools refused this unattended run ("require an attended session"),
 - [ ] Five target users, and the comparison with rivals on the same invoices
 - [ ] Human review of the nudge lines
 - [ ] Store screenshots
-- [ ] Privacy and support pages under `site/src/pages/pricerung/`
+- [ ] Deployed privacy and support pages returning 200
+- [ ] Double tap on Save, landscape insets, and restoring a very large backup on a phone

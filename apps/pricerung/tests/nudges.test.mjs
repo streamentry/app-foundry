@@ -78,3 +78,37 @@ test('a near tie needs two different suppliers and a real difference', () => {
   assert.equal(plan({ prefs: only, book: pair('S9', 102) }), null);
   assert.equal(plan({ prefs: only, book: pair('S9', 101) }).kind, 'close');
 });
+
+test('one item cannot hold every nudge: the same one waits two weeks', () => {
+  const items = [
+    { ...book([quote('1', at(1) - 20 * DAY), quote('2', at(1) - 20 * DAY)]).items[0], id: 'old', name: 'Old' },
+    { ...book([{ ...quote('1', at(1)), priceMinor: 1000 }, { ...quote('2', at(1)), priceMinor: 1010 }]).items[0], id: 'tie', name: 'Tie' },
+  ];
+  let history = [];
+  let now = at(6);
+  const seen = [];
+  for (let i = 0; i < 6; i++) {
+    const n = plan({ book: { items }, now, lastOpenAt: now, history });
+    seen.push(n);
+    history = [...history, { kind: n.kind, line: n.line, at: n.at, itemId: n.itemId }];
+    now = n.at + 3_600_000;
+  }
+  assert.ok(seen.some((n) => n.kind === 'close') && seen.some((n) => n.itemId === 'old'));
+  for (const [i, a] of seen.entries()) for (const b of seen.slice(i + 1)) if (a.kind === b.kind && a.itemId === b.itemId) assert.ok(b.at - a.at >= 14 * DAY);
+});
+
+test('names are copied into a line exactly', () => {
+  for (const name of ['Value $$ beef', "Beef $' x", '{best} oil']) {
+    const b = book([quote('1', at(1)), quote('2', at(1))]);
+    assert.equal(plan({ book: { items: [{ ...b.items[0], name }] } }).title, `${name}: is S1 still cheapest?`);
+  }
+});
+
+test('many old prices do not crowd out a near tie', () => {
+  const old = Array.from({ length: 30 }, (_, n) => ({ ...book([quote('1', at(1) - 40 * DAY), quote('2', at(1) - 40 * DAY)]).items[0], id: `o${n}` }));
+  const tie = { ...book([{ ...quote('1', at(5)), priceMinor: 1000 }, { ...quote('2', at(5)), priceMinor: 1010 }]).items[0], id: 'tie' };
+  const first = plan({ book: { items: [...old, tie] }, now: at(8), lastOpenAt: at(8) });
+  assert.equal(first.kind, 'stale');
+  const now = first.at + 3_600_000;
+  assert.equal(plan({ book: { items: [...old, tie] }, now, lastOpenAt: now, history: [first] }).itemId, 'tie');
+});

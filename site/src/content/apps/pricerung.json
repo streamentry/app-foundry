@@ -1,0 +1,58 @@
+{
+  "id": "pricerung",
+  "primaryQuery": "supplier price comparison",
+  "h1": "Pricerung: supplier case prices compared per usable pound",
+  "answer": "Pricerung is a free price book for iPhone, iPad and Android, for small restaurants, cafes, caterers and food trucks that buy by the case. Type the pack as the invoice prints it, and it compares suppliers per usable pound, kilo, gallon or piece. It works offline with no account.",
+  "facts": {
+    "price": "Free. No ads or in-app purchases",
+    "highlight": "Counts whole cases for the amount you need",
+    "export": "CSV price list, order as text and a backup file",
+    "reminders": "Optional price checks, off until you turn them on"
+  },
+  "bestFor": [
+    "Owner-operators and chefs who buy the same item from two or more suppliers",
+    "Buyers comparing packs that never match, such as 6/5 lb against 40 lb",
+    "Kitchens where trim changes what a case really costs"
+  ],
+  "notFor": [
+    "Placing orders. It writes an order you can share, but does not send it to a supplier.",
+    "Inventory, recipe costing or several people editing one price list."
+  ],
+  "steps": [
+    {
+      "title": "Add an item",
+      "text": "Name it and choose weight, volume or count, and the unit you want prices compared in."
+    },
+    {
+      "title": "Enter each price",
+      "text": "Type the supplier, the pack as printed and the case price. Set the usable share if some is trimmed away."
+    },
+    {
+      "title": "Set what you need",
+      "text": "Enter the amount for this order. Pricerung rounds up to whole cases and shows which supplier costs less."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is Pricerung free?",
+      "a": "Yes. Pricerung is free, with no ads, no subscriptions, no in-app purchases and no account."
+    },
+    {
+      "q": "Does Pricerung work offline?",
+      "a": "Yes. Adding prices, comparing suppliers and building an order all work with no internet or signal."
+    },
+    {
+      "q": "Why can a higher price per pound be the cheaper order?",
+      "a": "Suppliers sell whole cases. If you need 12 lb, one 40 lb case at $76 costs more than two 10 lb cases at $22 each, even though the big case is cheaper per pound."
+    },
+    {
+      "q": "Where are my prices stored?",
+      "a": "On your device. There is no cloud sync and no third-party tracking. Exports and backups are created only when you ask. Anonymous usage statistics are on until you turn them off in Settings."
+    },
+    {
+      "q": "Does the total include tax and delivery?",
+      "a": "No. Totals are the case prices you typed, before tax, delivery charges and any order minimum."
+    }
+  ],
+  "related": ["coldhold", "swapscale", "sweepproof"]
+}

@@ -5,6 +5,8 @@ import type { Book, Item, Pack, PastPrice, Quote, Serving } from './types.ts';
 
 const APP = 'pricerung';
 const VERSION = 1;
+/** Above the size of a completely full book, so a backup the app saves is one it can restore. */
+export const MAX_BACKUP_BYTES = 160 * 1024 * 1024;
 /** Above any price or converted amount the forms accept. */
 const MAX_VALUE = MAX_PRICE_MINOR;
 type Raw = Record<string, unknown>;
@@ -65,6 +67,9 @@ export function parseItem(v: unknown): Item {
 export function makeBackup(book: Book, now: Date): { app: string; version: number; exportedAt: string; book: Book } {
   return { app: APP, version: VERSION, exportedAt: now.toISOString(), book };
 }
+
+/** The backup file. Compact: indenting it nearly triples a large book. */
+export const backupText = (book: Book, currency: string, now: Date): string => JSON.stringify({ ...makeBackup(book, now), currency });
 
 /** Checks the whole file before anything is replaced; throws RangeError with a readable reason. */
 export function parseBackup(raw: string): Book {

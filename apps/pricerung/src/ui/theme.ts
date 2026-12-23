@@ -12,3 +12,6 @@ export const figure: TextStyle = {
 };
 export const RADIUS = 5;
 export const EDGE = 2;
+
+/** Side padding that keeps content clear of the notch in landscape. */
+export const sides = (inset: { readonly left: number; readonly right: number }) => ({ paddingLeft: 16 + inset.left, paddingRight: 16 + inset.right });

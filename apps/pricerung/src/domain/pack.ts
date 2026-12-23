@@ -29,12 +29,13 @@ const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
 const looksLikeFraction = (n: number, d: number): boolean => [2, 3, 4, 8, 16].includes(d) && n < d && gcd(n, d) === 1;
 /** "1,250" and "1.000" are a thousand-odd to one reader and one-odd to another. */
 export const hasTwoReadings = (s: string): boolean => /^[1-9]\d{0,2}(,\d{3})+$|^[1-9]\d{0,2}(\.000)+$/.test(s.trim());
-/** In grams and millilitres "1.250" is far more often 1250; in kilos, litres and pounds it is one and a quarter. */
-const looksGrouped = (s: string, unit: UnitId): boolean => (unit === 'g' || unit === 'ml') && /^[1-9]\d{0,2}(\.\d{3})+$/.test(s);
+const GROUPED = /^[1-9]\d{0,2}(\.\d{3})+$/;
+/** For grams, millilitres and counts "1.250" is far more often 1250; in kilos, litres and pounds it is one and a quarter. */
+const looksGrouped = (s: string, unit: UnitId): boolean => ['g', 'ml', 'each', 'dozen'].includes(unit) && (GROUPED.test(s) || GROUPED.test(String(toNumber(s))));
 const MAX_COUNT = 10_000;
 const MAX_SIZE = 1_000_000;
-/** A need of MAX_SIZE gallons shown in millilitres still fits. */
-const MAX_AMOUNT = 10_000_000_000;
+/** Largest need or serving, shared by the forms and the reader of saved data. MAX_SIZE gallons in millilitres still fits. */
+export const MAX_AMOUNT = 10_000_000_000;
 const MIN_SIZE = 0.0001;
 
 /** Accepts a decimal point or a decimal comma. */
@@ -96,10 +97,17 @@ export function describePack(pack: Pack): string {
 /** The pack as form text, exact, so opening and saving a price changes nothing. */
 export const packText = (pack: Pack): string => `${pack.count > 1 ? `${pack.count} x ` : ''}${pack.size} ${UNITS[pack.unit].label}`;
 
-/** A typed amount (need, serving size): null when empty, zero or not a number. */
-export function parseAmount(text: string): number | null {
+/** Why a typed amount is refused; null when it is fine or empty. */
+export function amountError(text: string, unit: UnitId): 'separator' | 'number' | null {
   const s = text.trim();
-  if (!/^\d*[.,]?\d+$/.test(s) || hasTwoReadings(s)) return null;
+  if (s === '' || parseAmount(s, unit) !== null) return null;
+  return hasTwoReadings(s) || looksGrouped(s, unit) ? 'separator' : 'number';
+}
+
+/** A typed amount (need, serving size): null when empty, zero, not a number or with two readings in this unit. */
+export function parseAmount(text: string, unit: UnitId): number | null {
+  const s = text.trim();
+  if (!/^\d*[.,]?\d+$/.test(s) || hasTwoReadings(s) || looksGrouped(s, unit)) return null;
   const n = toNumber(s);
   return Number.isFinite(n) && n > 0 && n <= MAX_AMOUNT ? n : null;
 }

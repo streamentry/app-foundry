@@ -31,7 +31,7 @@
 **Return nudges.** Off until the owner accepts an offer shown after the first two-supplier comparison. Voice: a dry, observant buyer; no exclamation marks.
 - *Old winner:* the lowest price has not been confirmed for the chosen number of days. "Check the case, not just the price. Chicken thighs from Harbor Provisions: packs shrink more quietly than prices rise."
 - *Near tie:* two suppliers within 2%. "Chicken thighs: barely apart. That is a phone call, not a gap." This is the unusual one: it gives the owner something to negotiate with.
-- Only one is ever pending. At least three days apart, 8:00 to 20:00, nothing after 21 days of silence, paused after two ignored. Copy is an agent draft: **human review pending**.
+- Only one is ever pending. At least three days apart, the same reminder about the same item at most every 14 days, the two kinds taking turns when both are due, 8:00 to 20:00, nothing after 21 days of silence, paused after two ignored. Copy is an agent draft: **human review pending**.
 
 **Platform differences:** iOS form sheets; Android modals.
 

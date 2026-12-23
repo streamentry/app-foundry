@@ -18,7 +18,12 @@ export interface Loaded {
   readonly lost: number;
   /** The index could not be read. Nothing is written until `setAside`. */
   readonly blocked: boolean;
+  /** An unreadable book was set aside earlier and is still on disk. */
+  readonly aside: boolean;
 }
+
+/** `readable`: the book can be read after all; load again. `failed`: nothing changed for the owner. */
+export type SetAside = 'aside' | 'readable' | 'failed';
 
 interface Entry { readonly id: string; readonly key: string }
 interface Index { readonly rev: number; readonly currency: string; readonly entries: readonly Entry[] }
@@ -62,15 +67,18 @@ export function createVault(kv: KV) {
     } catch { /* nothing depends on it */ }
   };
 
+  const hasAside = (): boolean => { try { return kv.keys().some((k) => k.startsWith(ASIDE)); } catch { return false; } };
+
   return {
     load(): Loaded {
+      blocked = false;
       try {
         const raw = kv.get(INDEX);
-        if (raw === null) return { book: EMPTY_BOOK, currency: null, lost: 0, blocked: false };
+        if (raw === null) return { book: EMPTY_BOOK, currency: null, lost: 0, blocked: false, aside: hasAside() };
         index = parseIndex(raw);
       } catch {
         blocked = true;
-        return { book: EMPTY_BOOK, currency: null, lost: 0, blocked: true };
+        return { book: EMPTY_BOOK, currency: null, lost: 0, blocked: true, aside: hasAside() };
       }
       const items: Item[] = [];
       const missing: Entry[] = [];
@@ -80,7 +88,7 @@ export function createVault(kv: KV) {
       saved = new Map(items.map((i) => [i.id, i]));
       lost = missing;
       sweep();
-      return { book: { items }, currency: index.currency, lost: lost.length, blocked: false };
+      return { book: { items }, currency: index.currency, lost: lost.length, blocked: false, aside: hasAside() };
     },
 
     /** False when nothing changed on disk; the caller must not show the new book as saved. */
@@ -121,31 +129,43 @@ export function createVault(kv: KV) {
     erase(currency: string): boolean {
       if (blocked) return false;
       const next: Index = { rev: index.rev + 1, currency, entries: [] };
-      try { kv.set(INDEX, JSON.stringify(next)); } catch { return false; }
+      try {
+        // Set-aside copies go first: while one exists, the sweep keeps every item it might refer to.
+        for (const k of kv.keys()) if (k.startsWith(ASIDE)) kv.remove(k);
+        kv.set(INDEX, JSON.stringify(next));
+      } catch {
+        return false;
+      }
       index = next;
       saved = new Map();
       lost = [];
-      try { discard(kv.keys().filter((k) => k.startsWith(ITEM) || k.startsWith(ASIDE))); } catch { /* swept later */ }
+      try { discard(kv.keys().filter((k) => k.startsWith(ITEM))); } catch { /* swept at the next launch */ }
       return true;
     },
 
     /** How many unreadable items remain set aside. */
     lostCount: (): number => lost.length,
 
-    /** Keeps a copy of the unreadable index, then allows a fresh start. Item data stays on disk. */
-    setAside(): boolean {
+    /** Keeps a copy of the unreadable index, then saves an empty book. Item data stays on disk. */
+    setAside(currency: string): SetAside {
       try {
         const raw = kv.get(INDEX);
-        const name = kv.get(ASIDE) === null ? ASIDE : `${ASIDE}.${Date.now()}.${kv.keys().length}`;
-        if (raw !== null) kv.set(name, raw);
+        try {
+          if (raw !== null) parseIndex(raw);
+          return 'readable';
+        } catch { /* still unreadable: set it aside */ }
+        const keys = kv.keys();
+        if (!keys.some((k) => k.startsWith(ASIDE) && kv.get(k) === raw)) kv.set(kv.get(ASIDE) === null ? ASIDE : `${ASIDE}.${Date.now()}.${keys.length}`, raw!);
         // Start above any earlier revision so new keys cannot collide with the data left behind.
-        index = { rev: Date.now(), currency: '', entries: [] };
+        const next: Index = { rev: Date.now(), currency, entries: [] };
+        kv.set(INDEX, JSON.stringify(next));
+        index = next;
         saved = new Map();
         lost = [];
         blocked = false;
-        return true;
+        return 'aside';
       } catch {
-        return false;
+        return 'failed';
       }
     },
   };

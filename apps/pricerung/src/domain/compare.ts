@@ -47,6 +47,9 @@ export function rank(item: Item, by: Basis): readonly Rung[] {
   });
 }
 
+/** Different suppliers with a price: two packs from one supplier are not a comparison. */
+export const supplierCount = (item: Item): number => new Set(item.quotes.map((q) => q.supplier)).size;
+
 export const bestBy = (item: Item, by: Basis): Rung | null => rank(item, by)[0] ?? null;
 
 /** True when the cheapest per unit is not the cheapest way to buy the amount needed. */

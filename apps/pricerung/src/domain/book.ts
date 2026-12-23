@@ -1,3 +1,4 @@
+import { MAX_AMOUNT } from './pack.ts';
 import { UNITS } from './units.ts';
 import type { Book, Item, ItemInput, PastPrice, Quote, QuoteInput } from './types.ts';
 
@@ -13,6 +14,8 @@ function checked(input: ItemInput): ItemInput {
   const name = clean(input.name);
   if (!name) throw new RangeError('Name the item.');
   if (UNITS[input.basis].dim !== input.dim) throw new RangeError('That unit does not fit this item.');
+  // Saved data above the limit could not be read back.
+  if (input.need !== null && input.need > MAX_AMOUNT) throw new RangeError('The amount needed is too large in this unit.');
   return { name, dim: input.dim, basis: input.basis, need: input.need, serving: input.serving };
 }
 

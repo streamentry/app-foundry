@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { parsePrice, formatUnit } from '../src/domain/money.ts';
-import { makeBackup, parseBackup } from '../src/domain/backup.ts';
+import { MAX_BACKUP_BYTES, backupText, makeBackup, parseBackup } from '../src/domain/backup.ts';
 import { toCSV } from '../src/domain/csv.ts';
-import { EMPTY_BOOK, addItem, saveQuote, removeQuote, removeItem, updateItem, HISTORY_LIMIT } from '../src/domain/book.ts';
+import { EMPTY_BOOK, addItem, saveQuote, removeQuote, removeItem, updateItem, HISTORY_LIMIT, MAX_ITEMS, MAX_QUOTES, MAX_NAME } from '../src/domain/book.ts';
 
 const base = { name: 'Butter', dim: 'weight', basis: 'lb', need: null, serving: null };
 const input = { supplier: 'North', priceMinor: 9000, pack: { count: 36, size: 1, unit: 'lb' }, yieldPct: 100 };
@@ -95,4 +95,32 @@ test('currencies without cents keep close unit prices apart', () => {
   assert.equal(formatUnit(11.6, 0), '11.6');
   assert.equal(formatUnit(125000, 0), '125,000');
   assert.equal(formatUnit(1234.5, 2), '12.35');
+});
+
+test('the largest book the app can hold still makes a backup it can restore', () => {
+  const past = { priceMinor: 9_999_999_999, pack: { count: 10_000, size: 123456.7890123, unit: 'floz' }, yieldPct: 100, at: 1_798_018_592_393 };
+  const wide = '\u20ab'.repeat(MAX_NAME);
+  const quotes = Array.from({ length: MAX_QUOTES }, (_, n) => ({ ...past, id: `${n}`.padStart(36, '0'), supplier: wide, history: Array.from({ length: HISTORY_LIMIT }, () => past) }));
+  const item = { name: wide, dim: 'volume', basis: 'floz', need: 1234567890.123, serving: { size: 1.5, unit: 'floz' }, id: '0'.repeat(36), createdAt: 1_798_018_592_393, quotes };
+  assert.ok(Buffer.byteLength(backupText({ items: [item] }, 'USD', new Date(0))) * MAX_ITEMS < MAX_BACKUP_BYTES);
+  const text = backupText({ items: [item] }, 'VND', new Date(0));
+  assert.equal(parseBackup(text).items[0].quotes.length, MAX_QUOTES);
+  assert.equal(JSON.parse(text).currency, 'VND');
+});
+
+test('a unit change that makes the amount unreadable is refused', () => {
+  const b = addItem(EMPTY_BOOK, { ...base, need: 30_000_000 }, 'i1', 1);
+  assert.throws(() => updateItem(b, 'i1', { ...base, basis: 'g', need: 30_000_000 * 453.59237 }), RangeError);
+});
+
+test('CSV unit costs keep the digits that separate suppliers', () => {
+  const kg = { count: 1, size: 25, unit: 'kg' };
+  let b = addItem(EMPTY_BOOK, { ...base, basis: 'g' }, 'i1', 1);
+  b = saveQuote(b, 'i1', null, { ...input, supplier: 'A', priceMinor: 1500, pack: kg }, 'q1', 1);
+  b = saveQuote(b, 'i1', null, { ...input, supplier: 'B', priceMinor: 1510, pack: kg }, 'q2', 1);
+  assert.match(toCSV(b, 'USD', 2), /"0.0006"[\s\S]*"0.000604"/);
+  const dong = saveQuote(addItem(EMPTY_BOOK, { ...base, basis: 'g' }, 'i1', 1), 'i1', null, { ...input, priceMinor: 400, pack: { count: 1, size: 1000, unit: 'kg' } }, 'q1', 1);
+  assert.match(toCSV(dong, 'VND', 0), /"0.0004"/);
+  const large = saveQuote(addItem(EMPTY_BOOK, base, 'i1', 1), 'i1', null, { ...input, priceMinor: 1_234_567_00, pack: { count: 1, size: 1, unit: 'lb' } }, 'q1', 1);
+  assert.match(toCSV(large, 'USD', 2), /"1234567.00"/, 'no grouping marks');
 });

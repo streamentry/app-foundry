@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Alert, ScrollView, Text, View } from 'react-native';
 import { randomUUID } from 'expo-crypto';
 import { Stack, router, useLocalSearchParams } from 'expo-router';
@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTrack } from '@foundry/telemetry';
 import { ageText } from '../src/domain/age.ts';
 import { MAX_NAME, removeQuote, saveQuote, supplierNames } from '../src/domain/book.ts';
-import { unitCost } from '../src/domain/compare.ts';
+import { supplierCount, unitCost } from '../src/domain/compare.ts';
 import { currencyOf, formatMinor, money, parsePrice, unitMoney } from '../src/domain/money.ts';
 import { PACK_HELP, describePack, packText, packTotal, parsePack, trimNumber, withUnit } from '../src/domain/pack.ts';
 import { UNITS, unitsOf } from '../src/domain/units.ts';
@@ -17,7 +17,7 @@ import { getSnapshot, setBook, useBook } from '../src/store.ts';
 import { notSaved } from '../src/ui/notSaved.ts';
 import { ActionButton, EmptyState, Field, Heading, Note, Stamps } from '../src/ui/kit.tsx';
 import { KeyboardFill } from '../src/ui/KeyboardFill.tsx';
-import { EDGE, figure, useInk } from '../src/ui/theme.ts';
+import { EDGE, figure, sides, useInk } from '../src/ui/theme.ts';
 
 const YIELDS = [100, 95, 90, 85, 80, 75, 70, 60, 50] as const;
 
@@ -35,6 +35,7 @@ export default function PriceForm() {
   const [price, setPrice] = useState(quote ? formatMinor(quote.priceMinor, currency.decimals) : '');
   const [yieldPct, setYield] = useState(quote?.yieldPct ?? 100);
   const [tried, setTried] = useState(false);
+  const done = useRef(false);
   if (!item) return <EmptyState icon="empty" title="This item is gone" />;
 
   const read = parsePack(pack, item.dim);
@@ -48,16 +49,19 @@ export default function PriceForm() {
 
   const save = (): void => {
     setTried(true);
-    if (!read.ok || minor === null || !name) return;
+    // The sheet is still closing: a second tap must not add the price twice.
+    if (done.current || !read.ok || minor === null || !name) return;
     try {
       if (!setBook(saveQuote(getSnapshot().book, item.id, quote?.id ?? null, { supplier: name, priceMinor: minor, pack: read.pack, yieldPct }, randomUUID(), Date.now()))) { notSaved(); return; }
     } catch (e) {
       Alert.alert('Not saved', e instanceof Error ? e.message : 'Try again.');
       return;
     }
+    done.current = true;
     saved();
     track('feature_used', { feature: 'price_saved' });
-    if (others > 0) review.completed();
+    const after = getSnapshot().book.items.find((i) => i.id === item.id);
+    if (after && supplierCount(after) >= 2) review.completed();
     refreshNudge();
     router.back();
   };
@@ -72,7 +76,7 @@ export default function PriceForm() {
   return (
     <KeyboardFill>
       <Stack.Screen options={{ title: item.name }} />
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, gap: 20 }}>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, ...sides(inset), gap: 20 }}>
         <View style={{ gap: 8 }}>
           <Field label="Supplier" value={supplier} onChangeText={(v) => { setTried(false); setSupplier(v); }} autoCapitalize="words" maxLength={MAX_NAME} placeholder="Name"
             error={name || !tried ? null : 'Name the supplier.'} showError={tried} />
@@ -104,7 +108,7 @@ export default function PriceForm() {
         ) : null}
         {quote ? <ActionButton kind="plain" danger icon="delete" label="Delete price" onPress={remove} /> : null}
       </ScrollView>
-      <View style={{ gap: 10, paddingHorizontal: 16, paddingTop: 10, paddingBottom: Math.max(inset.bottom, 14), borderTopWidth: EDGE, borderColor: p.ink, backgroundColor: p.ground }}>
+      <View style={{ gap: 10, ...sides(inset), paddingTop: 10, paddingBottom: Math.max(inset.bottom, 14), borderTopWidth: EDGE, borderColor: p.ink, backgroundColor: p.ground }}>
         {cost !== null ? (
           <View accessible accessibilityLiveRegion="polite" style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', columnGap: 12 }}>
             <Text style={[{ color: p.ink, fontSize: 30 }, figure]}>{unitMoney(currency, cost)} per {UNITS[item.basis].label}</Text>

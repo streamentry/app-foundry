@@ -47,6 +47,15 @@ export function formatUnit(minor: number, decimals: 0 | 2): string {
   return kept ? `${group(whole!)}.${kept}` : group(whole!);
 }
 
+/** Cost per unit for a spreadsheet: six significant digits, no grouping marks. */
+export function plainUnit(minor: number, decimals: 0 | 2): string {
+  const value = minor / 10 ** decimals;
+  const places = Math.min(15, Math.max(decimals, 5 - Math.floor(Math.log10(value))));
+  const [whole, part = ''] = value.toFixed(places).split('.');
+  const kept = part.replace(/0+$/, '').padEnd(decimals, '0');
+  return kept ? `${whole}.${kept}` : whole!;
+}
+
 const withSymbol = (c: Currency, text: string): string => (c.after ? `${text} ${c.symbol}` : `${c.symbol}${text}`);
 export const money = (c: Currency, minor: number): string => withSymbol(c, formatMinor(minor, c.decimals));
 export const unitMoney = (c: Currency, minor: number): string => withSymbol(c, formatUnit(minor, c.decimals));

@@ -1,5 +1,6 @@
 import { dayKey } from './age.ts';
 import { unitCost } from './compare.ts';
+import { plainUnit } from './money.ts';
 import { describePack } from './pack.ts';
 import { UNITS } from './units.ts';
 import type { Book } from './types.ts';
@@ -18,7 +19,7 @@ export function toCSV(book: Book, currency: string, decimals: 0 | 2): string {
     for (const q of item.quotes) {
       rows.push([
         item.name, q.supplier, describePack(q.pack), (q.priceMinor / 10 ** decimals).toFixed(decimals), currency, q.yieldPct,
-        UNITS[item.basis].label, (unitCost(q, item.basis) / 10 ** decimals).toFixed(decimals + 3), dayKey(q.at),
+        UNITS[item.basis].label, plainUnit(unitCost(q, item.basis), decimals), dayKey(q.at),
       ]);
     }
   }

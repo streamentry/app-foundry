@@ -28,7 +28,7 @@ const num = (v: unknown, min: number, max: number, or: number): number => (typeo
 function sent(v: unknown): SentNudge | null {
   const s = obj(v);
   if (s.kind !== 'stale' && s.kind !== 'close') return null;
-  return { kind: s.kind, line: Math.trunc(num(s.line, 0, LINES[s.kind].length - 1, 0)), at: num(s.at, 0, 1e15, 0) };
+  return { kind: s.kind, line: Math.trunc(num(s.line, 0, LINES[s.kind].length - 1, 0)), at: num(s.at, 0, 1e15, 0), itemId: typeof s.itemId === 'string' ? s.itemId : '' };
 }
 
 /** Settings are preferences: anything unreadable falls back to its own default instead of blocking the app. */
@@ -40,14 +40,14 @@ export function parseSettings(raw: string | null): AppSettings {
   const log = obj(s.log);
   const planned = obj(log.planned);
   const base = sent(planned);
-  const { itemId, title, body } = planned;
+  const { title, body } = planned;
   return {
     staleDays: STALE_CHOICES.find((d) => d === s.staleDays) ?? 14,
     nudges: { stale: n.stale === true, close: n.close === true, hour: num(n.hour, 8, 20, 10) },
     nudgeAsked: s.nudgeAsked === true,
     lastOpenAt: num(s.lastOpenAt, 0, 1e15, 0),
     log: {
-      planned: base && typeof itemId === 'string' && typeof title === 'string' && typeof body === 'string' ? { ...base, itemId, title, body } : null,
+      planned: base && base.itemId !== '' && typeof title === 'string' && typeof body === 'string' ? { ...base, title, body } : null,
       history: Array.isArray(log.history) ? log.history.map(sent).filter((x): x is SentNudge => x !== null).slice(-20) : [],
       ignored: Math.trunc(num(log.ignored, 0, 99, 0)),
     },

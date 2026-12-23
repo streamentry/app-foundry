@@ -1,0 +1,41 @@
+---
+import ProductPage from '../../components/product/ProductPage.astro';
+
+export const prerender = true;
+---
+
+<ProductPage
+  id="pricerung"
+  title="Pricerung: Compare Supplier Case Prices"
+  description="Compare supplier case prices per usable pound, kilo, gallon or piece, with trim and whole cases counted. Free, offline, no account."
+>
+  <Fragment slot="lede">Two invoices, two pack sizes, one question: which case is cheaper? Type each pack the way it is printed and see your suppliers on a ladder, cheapest at the top, on your phone and with no account.</Fragment>
+
+  <div class="product-facts">
+    <section>
+      <h2>Packs as printed</h2>
+      <p>Type 6/5 lb, 4x1 gal or 15 dozen and the app reads it back in words. Text that could mean two things, such as 1/2 gal, is refused with a short fix instead of guessed.</p>
+    </section>
+    <section>
+      <h2>A ladder drawn to scale</h2>
+      <p>The gap between two suppliers on screen follows the gap in price, so a near tie looks like one. Each price shows its age, and a rise since last time is marked, including when only the case got smaller.</p>
+    </section>
+    <section>
+      <h2>Whole cases, not averages</h2>
+      <p>Enter the amount you need and the usable share after trim. Pricerung rounds up to full cases, then builds an order by supplier that you can share as text.</p>
+    </section>
+  </div>
+
+  <section class="prose-block" slot="details">
+    <h2>Free</h2>
+    <p>
+      Pricerung is free. There are no purchases, no ads and no account. The prices you enter stay on your device unless
+      you share them.
+    </p>
+    <h2>What it does not do</h2>
+    <p>
+      Pricerung does arithmetic on prices you type. It does not read invoices, look up supplier prices, send orders or
+      take payments. Totals are before tax, delivery and order minimums. It does not sync between devices.
+    </p>
+  </section>
+</ProductPage>

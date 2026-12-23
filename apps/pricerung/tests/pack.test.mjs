@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { UNITS } from '../src/domain/units.ts';
-import { parsePack, packTotal, describePack, packText, parseAmount, hasTwoReadings, withUnit } from '../src/domain/pack.ts';
+import { parsePack, packTotal, describePack, packText, parseAmount, hasTwoReadings, withUnit, amountError } from '../src/domain/pack.ts';
 
 const ok = (text, dim) => { const r = parsePack(text, dim); assert.ok(r.ok, `${text}: ${r.ok ? '' : r.error}`); return r.pack; };
 const bad = (text, dim) => { const r = parsePack(text, dim); assert.equal(r.ok, false, `${text} should be refused`); return r.error; };
@@ -70,9 +70,9 @@ test('total and echo', () => {
 });
 
 test('amounts and unit chips', () => {
-  for (const [t, want] of [['12', 12], ['2.5', 2.5], ['2,5', 2.5], ['.5', 0.5], ['1,000', null], ['', null], ['0', null], ['-1', null], ['1e3', null], ['x', null]]) assert.equal(parseAmount(t), want, t);
+  for (const [t, want] of [['12', 12], ['2.5', 2.5], ['2,5', 2.5], ['.5', 0.5], ['1,000', null], ['', null], ['0', null], ['-1', null], ['1e3', null], ['x', null]]) assert.equal(parseAmount(t, 'lb'), want, t);
   assert.equal(bad('2.500 ml', 'volume'), 'separator');
-  assert.equal(parseAmount('1135623.535'), 1135623.535, 'a converted need can be shown and kept');
+  assert.equal(parseAmount('1135623.535', 'ml'), 1135623.535, 'a converted need can be shown and kept');
   assert.equal(hasTwoReadings('1,000'), true);
   assert.equal(hasTwoReadings('1,00'), false);
   assert.equal(withUnit('6/5', 'lb'), '6/5 lb');
@@ -87,4 +87,16 @@ test('reopening a saved pack never changes it', () => {
   for (const pack of [{ count: 160, size: 0.0625, unit: 'lb' }, { count: 1, size: 13.625, unit: 'lb' }, { count: 6, size: 1000, unit: 'g' }, { count: 1, size: 1.0005, unit: 'kg' }]) {
     assert.deepEqual(ok(packText(pack), UNITS[pack.unit].dim), pack);
   }
+});
+
+test('an amount in small or counted units is refused when it could be thousands', () => {
+  for (const [t, u] of [['2.500', 'g'], ['1.500', 'ml'], ['1.250', 'each'], ['1.250', 'dozen'], ['1.1250', 'g'], ['1,000', 'lb']]) {
+    assert.equal(parseAmount(t, u), null, `${t} ${u}`);
+    assert.equal(amountError(t, u), 'separator', `${t} ${u}`);
+  }
+  assert.equal(parseAmount('1.125', 'kg'), 1.125);
+  assert.equal(parseAmount('0.125', 'g'), 0.125);
+  assert.deepEqual(['', '12', 'x'].map((t) => amountError(t, 'g')), [null, null, 'number']);
+  assert.equal(bad('1.250 ct', 'count'), 'separator');
+  assert.equal(bad('1.1250 g', 'weight'), 'separator', 'or it could not be reopened');
 });

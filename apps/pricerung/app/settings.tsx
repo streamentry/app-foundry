@@ -12,7 +12,7 @@ import { refreshNudge, requestNudgePermission } from '../src/services/nudges.ts'
 import { eraseBook, getSnapshot, setBook, setSettings, useBook } from '../src/store.ts';
 import { notSaved } from '../src/ui/notSaved.ts';
 import { Heading, LabelCard, Note, Stamps } from '../src/ui/kit.tsx';
-import { useInk } from '../src/ui/theme.ts';
+import { sides, useInk } from '../src/ui/theme.ts';
 
 const HOURS = [8, 10, 14, 17, 20] as const;
 const hourLabel = (h: number): string => `${h % 12 === 0 ? 12 : h % 12} ${h < 12 ? 'am' : 'pm'}`;
@@ -20,7 +20,7 @@ const hourLabel = (h: number): string => `${h % 12 === 0 ? 12 : h % 12} ${h < 12
 export default function SettingsScreen() {
   const p = useInk();
   const inset = useSafeAreaInsets();
-  const { book, currency, settings, blocked, unreadable } = useBook();
+  const { book, currency, settings, blocked, unreadable, aside } = useBook();
   const [busy, setBusy] = useState(false);
   const priced = book.items.some((i) => i.quotes.length > 0);
 
@@ -51,12 +51,12 @@ export default function SettingsScreen() {
     if (book.items.length === 0) { if (apply()) Alert.alert('Restored', count); return; }
     Alert.alert('Replace your price book?', `The backup has ${count}. Your ${book.items.length} current ${book.items.length === 1 ? 'item' : 'items'} will be removed.`, [{ text: 'Cancel', style: 'cancel' }, { text: 'Replace', style: 'destructive', onPress: () => { apply(); } }]);
   });
-  const erase = (): void => Alert.alert('Delete every item?', 'This cannot be undone. Save a backup first if you may want them again.', [
+  const erase = (): void => Alert.alert('Delete every item?', `${aside ? 'This includes the price book that could not be read. ' : ''}This cannot be undone. Save a backup first if you may want them again.`, [
     { text: 'Cancel', style: 'cancel' }, { text: 'Delete all', style: 'destructive', onPress: () => { if (eraseBook()) refreshNudge(); else notSaved(); } },
   ]);
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: inset.bottom + 24, gap: 26 }}>
+    <ScrollView contentContainerStyle={{ padding: 16, ...sides(inset), paddingBottom: inset.bottom + 24, gap: 26 }}>
       <Section title="Currency">
         {priced ? <Note tone="muted">{`${currency}. Fixed while there are prices.`}</Note> : <Stamps name="Currency" value={currency} onChange={(c) => { if (!setBook(book, c)) notSaved(); }} choices={CURRENCIES.map((c) => ({ value: c.code, label: c.code }))} />}
       </Section>
@@ -75,7 +75,7 @@ export default function SettingsScreen() {
           <Row icon="exportTable" label="Export CSV" onPress={() => void run(() => shareCSV(book, currencyOf(currency)))} disabled={!priced || busy} />
           <Row icon="backup" label="Save backup" onPress={() => void run(() => shareBackup(book, currency))} disabled={book.items.length === 0 || busy} />
           <Row icon="restore" label="Restore backup" onPress={() => void restore()} disabled={busy || blocked} />
-          <Row icon="delete" label="Delete everything" onPress={erase} disabled={blocked || (book.items.length === 0 && unreadable === 0)} danger last />
+          <Row icon="delete" label="Delete everything" onPress={erase} disabled={blocked || (book.items.length === 0 && unreadable === 0 && !aside)} danger last />
         </LabelCard>
         <Text style={{ color: p.muted, fontSize: 14 }}>Prices stay on this device unless you share them.</Text>
       </Section>

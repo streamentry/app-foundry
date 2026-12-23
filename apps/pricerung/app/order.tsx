@@ -9,7 +9,7 @@ import { describePack } from '../src/domain/pack.ts';
 import { shareText } from '../src/services/files.ts';
 import { useBook } from '../src/store.ts';
 import { ActionButton, EmptyState, IconButton, LabelCard, Note } from '../src/ui/kit.tsx';
-import { EDGE, figure, useInk } from '../src/ui/theme.ts';
+import { EDGE, figure, sides, useInk } from '../src/ui/theme.ts';
 
 export default function OrderScreen() {
   const p = useInk();
@@ -34,7 +34,7 @@ export default function OrderScreen() {
   const [cheapest] = compared;
   return (
     <View style={{ flex: 1 }}>
-      <ScrollView contentContainerStyle={{ padding: 16, gap: 16 }}>
+      <ScrollView contentContainerStyle={{ padding: 16, ...sides(inset), gap: 16 }}>
         <View style={{ gap: 6 }}>
           <Text style={[{ color: p.ink, fontSize: 52 }, figure]}>{show(order.total)}</Text>
           {order.saving !== null && cheapest ? (
@@ -67,7 +67,7 @@ export default function OrderScreen() {
         ))}
         <Text style={{ color: p.muted, fontSize: 14 }}>Before tax, delivery and order minimums.</Text>
       </ScrollView>
-      <View style={{ paddingHorizontal: 16, paddingTop: 10, paddingBottom: Math.max(inset.bottom, 14), borderTopWidth: EDGE, borderColor: p.ink }}>
+      <View style={{ ...sides(inset), paddingTop: 10, paddingBottom: Math.max(inset.bottom, 14), borderTopWidth: EDGE, borderColor: p.ink }}>
         <ActionButton icon="share" label="Share order" onPress={() => share()} />
       </View>
     </View>

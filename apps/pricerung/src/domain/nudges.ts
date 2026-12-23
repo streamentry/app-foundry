@@ -5,8 +5,8 @@ export type NudgeKind = 'stale' | 'close';
 export interface NudgePrefs { readonly stale: boolean; readonly close: boolean; /** Local hour, clamped to 8 to 20. */ readonly hour: number }
 export const DEFAULT_NUDGES: NudgePrefs = { stale: false, close: false, hour: 10 };
 
-export interface SentNudge { readonly kind: NudgeKind; readonly line: number; readonly at: number }
-export interface Nudge extends SentNudge { readonly itemId: string; readonly title: string; readonly body: string }
+export interface SentNudge { readonly kind: NudgeKind; readonly line: number; readonly at: number; readonly itemId: string }
+export interface Nudge extends SentNudge { readonly title: string; readonly body: string }
 export interface NudgeInput {
   readonly book: Book; readonly prefs: NudgePrefs; readonly now: number; readonly lastOpenAt: number;
   readonly history: readonly SentNudge[]; readonly ignored: number; readonly staleDays: number;
@@ -14,6 +14,8 @@ export interface NudgeInput {
 
 const DAY = 86_400_000;
 const GAP = 3 * DAY;
+/** The same reminder about the same item waits this long, so one item cannot hold every turn. */
+const REPEAT = 14 * DAY;
 const SILENCE = 21 * DAY;
 const CLOSE_RATIO = 0.02;
 
@@ -55,15 +57,19 @@ interface Candidate { readonly kind: NudgeKind; readonly item: Item; readonly fr
 
 function candidates(input: NudgeInput): Candidate[] {
   const out: Candidate[] = [];
+  const add = (kind: NudgeKind, item: Item, from: number): void => {
+    const sent = input.history.filter((h) => h.kind === kind && h.itemId === item.id).at(-1);
+    out.push({ kind, item, from: sent ? Math.max(from, sent.at + REPEAT) : from });
+  };
   for (const item of input.book.items) {
     const pair = leaders(item);
     if (!pair) continue;
     const [first, second] = pair;
-    if (input.prefs.stale) out.push({ kind: 'stale', item, from: first.quote.at + input.staleDays * DAY });
+    if (input.prefs.stale) add('stale', item, first.quote.at + input.staleDays * DAY);
     const fresh = Math.max(first.quote.at, second.quote.at);
-    if (input.prefs.close && second.delta > 0 && second.delta / first.value < CLOSE_RATIO - 1e-9) out.push({ kind: 'close', item, from: fresh + 2 * DAY });
+    if (input.prefs.close && second.delta > 0 && second.delta / first.value < CLOSE_RATIO - 1e-9) add('close', item, fresh + 2 * DAY);
   }
-  return out.sort((a, b) => a.from - b.from);
+  return out;
 }
 
 /** The single next local notification, or null. It is re-planned after every change to the book. */
@@ -72,7 +78,9 @@ export function planNudge(input: NudgeInput): Nudge | null {
   if (input.ignored >= 2 || now - input.lastOpenAt > SILENCE) return null;
   const last = history.at(-1);
   const earliest = Math.max(now + DAY, last ? last.at + GAP : 0);
-  const pick = candidates(input)[0];
+  // Earliest first. Among those due by then, the kind that did not go last gets its turn.
+  const turn = (c: Candidate): number => (c.kind === last?.kind ? 1 : 0);
+  const [pick] = candidates(input).sort((a, b) => Math.max(a.from, earliest) - Math.max(b.from, earliest) || turn(a) - turn(b) || a.from - b.from);
   if (!pick) return null;
   const at = atHour(Math.max(pick.from, earliest), prefs.hour);
   if (at - input.lastOpenAt > SILENCE) return null;
@@ -80,7 +88,9 @@ export function planNudge(input: NudgeInput): Nudge | null {
   const previous = [...history].reverse().find((h) => h.kind === pick.kind);
   const line = previous ? (previous.line + 1) % bank.length : 0;
   const [first, second] = leaders(pick.item)!;
-  const fill = (s: string): string => s.replaceAll('{item}', pick.item.name).replaceAll('{best}', first.quote.supplier).replaceAll('{next}', second.quote.supplier);
+  const names: Readonly<Record<string, string>> = { item: pick.item.name, best: first.quote.supplier, next: second.quote.supplier };
+  // One pass, so a name that contains "$" or "{best}" is copied as it is.
+  const fill = (s: string): string => s.replace(/\{(item|best|next)\}/g, (_, key: string) => names[key]!);
   return { kind: pick.kind, line, at, itemId: pick.item.id, title: fill(bank[line]!.title), body: fill(bank[line]!.body) };
 }
 
@@ -95,6 +105,6 @@ export function settleNudges(log: NudgeLog, now: number): NudgeLog {
   // Two ignored in a row pause nudges; a visit two weeks later starts afresh.
   const ignored = log.ignored >= 2 && last && now - last.at > PAUSE ? 0 : log.ignored;
   if (!log.planned || log.planned.at > now) return { ...log, ignored, planned: null };
-  const { kind, line, at } = log.planned;
-  return { planned: null, history: [...log.history, { kind, line, at }].slice(-20), ignored: now - at > NOTICED ? ignored + 1 : 0 };
+  const { kind, line, at, itemId } = log.planned;
+  return { planned: null, history: [...log.history, { kind, line, at, itemId }].slice(-20), ignored: now - at > NOTICED ? ignored + 1 : 0 };
 }
