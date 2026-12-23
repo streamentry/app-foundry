@@ -94,13 +94,31 @@ const PLAY_LANGUAGE = {
   ca: 'ca',
   hr: 'hr',
   sk: 'sk',
+  ru: 'ru-RU',
+  'bn-BD': 'bn-BD',
+  'gu-IN': 'gu',
+  'kn-IN': 'kn-IN',
+  'ml-IN': 'ml-IN',
+  'mr-IN': 'mr-IN',
+  'pa-IN': 'pa',
+  'sl-SI': 'sl',
+  'ta-IN': 'ta-IN',
+  'te-IN': 'te-IN',
+  'ur-PK': 'ur',
 };
+/** Languages Google Play lists and the App Store does not; store-locales.cjs names these by their Play code. */
+const PLAY_ONLY = new Set(
+  (
+    'af am az-AZ be bg et eu-ES fa fil gl-ES hy-AM is-IS ka-GE kk km-KH ky-KG lo-LA lt lv mk-MK mn-MN my-MM ' +
+    'ne-NP rm si-LK sq sr sw'
+  ).split(' '),
+);
 const localesFile = join(root, 'apps', appId, 'store-locales.cjs');
 const translated = [];
 if (existsSync(localesFile)) {
   for (const [locale, l] of Object.entries(createRequire(import.meta.url)(localesFile))) {
     if (!l.playTitle) continue;
-    const language = PLAY_LANGUAGE[locale];
+    const language = PLAY_LANGUAGE[locale] ?? (PLAY_ONLY.has(locale) ? locale : undefined);
     if (!language) fail(`store-locales.cjs: no Play language code for ${locale}`);
     const entry = {
       language,
