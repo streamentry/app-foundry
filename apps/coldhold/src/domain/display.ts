@@ -13,7 +13,10 @@ export interface DisplaySettings {
 }
 
 /** Code points of zero in the digit sets a locale may use by default. */
-const ZEROS = [0x660, 0x6f0, 0x966, 0x9e6, 0xa66, 0xae6, 0xbe6, 0xc66, 0xce6, 0xd66, 0xe50, 0xed0, 0x1040, 0x17e0] as const;
+const ZEROS = [
+  0x660, 0x6f0, 0x966, 0x9e6, 0xa66, 0xae6, 0xbe6, 0xc66, 0xce6, 0xd66, 0xe50, 0xed0, 0x1040,
+  0x17e0,
+] as const;
 
 export function latinDigits(text: string): string {
   return text.replace(/\p{Nd}/gu, (ch) => {
@@ -23,13 +26,34 @@ export function latinDigits(text: string): string {
   });
 }
 
+const resolvedTag = (tag: string): string => new Intl.DateTimeFormat(tag).resolvedOptions().locale;
+
+/**
+ * The locale to format with. For a pair that is not in its list, such as "de-GB", Android ignores the language as well and
+ * uses the device's own locale. So the region stays only when the engine confirms the whole tag.
+ */
+export function usableLocale(
+  locale: string,
+  resolve: (tag: string) => string = resolvedTag,
+): string {
+  try {
+    if (resolve(locale) === locale) return locale;
+  } catch {
+    // An engine that refuses the tag is treated like one that does not know it.
+  }
+  return locale.replace(/-(?:[A-Z]{2}|\d{3})$/, '');
+}
+
+const usable = new Map<string, string>();
 const cache = new Map<string, Intl.DateTimeFormat>();
 
 function format(locale: string, options: Intl.DateTimeFormatOptions, date: Date): string {
   const key = `${locale}|${JSON.stringify(options)}`;
   let formatter = cache.get(key);
   if (!formatter) {
-    formatter = new Intl.DateTimeFormat(`${locale}-u-ca-gregory-nu-latn`, options);
+    const tag = usable.get(locale) ?? usableLocale(locale);
+    usable.set(locale, tag);
+    formatter = new Intl.DateTimeFormat(`${tag}-u-ca-gregory-nu-latn`, options);
     cache.set(key, formatter);
   }
   return latinDigits(formatter.format(date));
@@ -38,7 +62,8 @@ function format(locale: string, options: Intl.DateTimeFormatOptions, date: Date)
 /** "2:05 PM" or "14:05", following the device's clock setting. */
 export function clockText(ms: number, { locale, hour24 }: DisplaySettings): string {
   const d = new Date(ms);
-  if (hour24) return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  if (hour24)
+    return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
   return format(locale, { hour: 'numeric', minute: '2-digit', hour12: true }, d);
 }
 
@@ -55,7 +80,11 @@ export function longDate(key: DateKey, { locale }: DisplaySettings): string {
 /** "Wed, Dec 23", with the year when it is not the current one. */
 export function shortDate(key: DateKey, today: DateKey, { locale }: DisplaySettings): string {
   const year = key.slice(0, 4) === today.slice(0, 4) ? {} : { year: 'numeric' as const };
-  return format(locale, { weekday: 'short', month: 'short', day: 'numeric', ...year }, fromDateKey(key));
+  return format(
+    locale,
+    { weekday: 'short', month: 'short', day: 'numeric', ...year },
+    fromDateKey(key),
+  );
 }
 
 /** "Dec 23, 2026", for reports and date fields. */

@@ -6,8 +6,8 @@
  * meaning (`delete`, `export`), never for a glyph, so the same action always looks
  * the same across apps and each platform keeps its native shape language.
  *
- * Add a name here before using a new icon. `tests/registry.test.mjs` checks every
- * entry against the real SF Symbols and Material Symbols name lists.
+ * Add a name here before using a new icon, then run `npm run glyphs`. `tests/registry.test.mjs`
+ * checks every entry against the real SF Symbols and Material Symbols name lists.
  */
 export interface PlatformSymbol {
   /** SF Symbols name, e.g. `trash`. Prefer the outline form; use `.fill` for selected or primary states. */

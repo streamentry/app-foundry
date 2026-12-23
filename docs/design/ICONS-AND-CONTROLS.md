@@ -6,7 +6,7 @@ Foundry apps are tools people use with one hand, often mid-task. A screen of pla
 
 - Use **`@foundry/icons`** and nothing else. It renders the platform's own symbols through `expo-symbols`: **SF Symbols on iOS, Material Symbols on Android**. People already know these shapes from the system and from Apple's and Google's own apps, and they follow the platform's weight and optical sizing.
 - Ask for meaning, not a glyph: `<Icon name="delete" … />`, `<IconButton icon="edit" … />`. The registry in `packages/icons/src/registry.ts` maps each name to both platforms, so one action looks the same in every Foundry app.
-- Need a symbol that is not in the registry? Add a name there with both platform names. `npm test -w @foundry/icons` checks every entry against the real SF Symbols and Material Symbols lists.
+- Need a symbol that is not in the registry? Add a name there with both platform names and run `npm run glyphs -w @foundry/icons`. `npm test -w @foundry/icons` checks every entry against the real SF Symbols and Material Symbols lists.
 - Do not add another icon library or custom PNG/SVG icons for standard actions, and never use emoji or text glyphs (`+`, `←`, `→`, `✓`, `×`) as icons. Original illustration and brand art are separate (see the app's `DESIGN.md` and the imagery rules in `docs/design/`).
 
 ## Rules

@@ -22,7 +22,7 @@ Install a Release build made without `EXPO_PUBLIC_DEMO_SEED` on a booted simulat
 | 04-units                          | type required, reference limit, stepping a limit, own name and interval, delete                                                         |
 | 05-checklist                      | example tasks, tick, untick, add and delete a task                                                                                      |
 | 06-log-and-report                 | filters, report sheet, PDF, unit history                                                                                                |
-| 07-language                       | scale, kitchen name, German, Arabic (right to left), back to the device language                                                        |
+| 07-language                       | scale, kitchen name, German with a German date, Arabic (right to left), back to the device language                                     |
 | 08-reminders, 09-reminders-denied | the offer, switches and times, permission refused                                                                                       |
 | 10-actions-and-delete             | corrective actions, backup file, both delete questions                                                                                  |
 | 11-fahrenheit                     | a °F limit stays a whole number, 0.1 °F outside it needs an action, a value is shown as typed, renaming a unit in °C keeps its °F limit |
@@ -48,12 +48,14 @@ Performance (signed release build, iPhone SE 3rd gen and Pixel 6a, 12 units and 
 
 ## Results
 
-| Date       | Build                         | Device                                | Result                                                                                                                                        |
-| ---------- | ----------------------------- | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-12-23 | 1.1.0 (5), Release, simulator | iPhone simulator, iOS 18.5            | Flows 01 to 11 pass (538 steps)                                                                                                               |
-| 2026-12-23 | same                          | same                                  | By hand: a tapped weekly reminder opens the log, from the Home Screen and inside the app; changing the language afterwards stays on the board |
-| 2026-12-23 | 1.1.0, screenshot build       | iPhone 16 Pro Max simulator, iOS 18.5 | Six screens captured in 34 languages; the top of every screen and at least one full screen looked at in each; largest text size in English    |
-| 2026-12-23 | 1.1.0 source                  | Node 24                               | 176 tests pass; 96% of lines in the files the tests load                                                                                      |
+| Date       | Build                                                        | Device                                | Result                                                                                                                                                               |
+| ---------- | ------------------------------------------------------------ | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-23 | 1.1.0 (5), Release, simulator, final code                    | iPhone simulator, iOS 18.5            | Flows 01 to 11 pass (539 steps)                                                                                                                                      |
+| 2026-12-23 | 1.1.0 (2), release APK signed with the debug key, final code | Android 16 emulator, Pixel 7 profile  | Flows 01 to 11 pass (530 steps), no crash                                                                                                                            |
+| 2026-12-23 | 1.1.0 (5), before the last date and icon changes             | iPhone simulator, iOS 18.5            | By hand: a tapped weekly reminder opens the log, from the Home Screen and inside the app; changing the language afterwards stays on the board                        |
+| 2026-12-23 | 1.1.0 (2), before the last date change                       | Android 16 emulator                   | By hand: dark mode; text at 200% on eight screens;a due reminder arrives with its icon, and tapping it opened the round of due units; dates read in all 70 languages |
+| 2026-12-23 | 1.1.0, screenshot build                                      | iPhone 16 Pro Max simulator, iOS 18.5 | Six screens captured in 34 languages; the top of every screen and at least one full screen looked at in each; largest text size in English                           |
+| 2026-12-23 | 1.1.0 source                                                 | Node 24                               | 181 tests pass                                                                                                                                                       |
 
-Not run for 1.1.0: physical devices, VoiceOver and TalkBack by hand, iPad, Android (only the JavaScript bundle was built), restore
-through the system file picker, and a review of the translations by native speakers.
+Not run for 1.1.0: physical devices, VoiceOver and TalkBack by hand, iPad, a store-signed build, restore through the system file picker, and a
+review of the translations by native speakers.

@@ -20,6 +20,7 @@ name: Change the scale, the kitchen name and the language, right to left include
 - tapOn: { id: language-de }
 - extendedWaitUntil: { visible: { id: open-settings }, timeout: 20000 }
 - assertVisible: Heute
+- assertVisible: "(Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag), .*"
 - takeScreenshot: 07-german
 - scrollUntilVisible: { element: "Fridge 1.*" }
 - runFlow: common/top.yaml

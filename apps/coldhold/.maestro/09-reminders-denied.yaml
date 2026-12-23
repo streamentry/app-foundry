@@ -5,5 +5,10 @@ name: With notifications refused the app says so and nothing is switched on
 - tapOn: { id: open-settings }
 - tapOn: { id: open-reminders }
 - tapOn: { id: toggle-checks }
+# Android still asks after Maestro refused; iOS does not.
+- runFlow:
+    when: { platform: Android }
+    commands:
+      - tapOn: "Don.t allow"
 - assertVisible: Notifications are off for ColdHold.
 - assertNotVisible: { id: open-from }
