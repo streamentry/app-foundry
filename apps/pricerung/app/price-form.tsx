@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Alert, ScrollView, Text, View } from 'react-native';
+import { Alert, ScrollView, View } from 'react-native';
 import { randomUUID } from 'expo-crypto';
 import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -15,9 +15,10 @@ import { review } from '../src/review.ts';
 import { refreshNudge } from '../src/services/nudges.ts';
 import { getSnapshot, setBook, useBook } from '../src/store.ts';
 import { notSaved } from '../src/ui/notSaved.ts';
-import { ActionButton, EmptyState, Field, Heading, Note, Stamps } from '../src/ui/kit.tsx';
+import { Figure, Text } from '../src/ui/type.tsx';
+import { ActionButton, EmptyState, Field, Footer, Heading, Note, Stamps } from '../src/ui/kit.tsx';
 import { KeyboardFill } from '../src/ui/KeyboardFill.tsx';
-import { EDGE, figure, sides, useInk } from '../src/ui/theme.ts';
+import { EDGE, sides, useInk } from '../src/ui/theme.ts';
 
 const YIELDS = [100, 95, 90, 85, 80, 75, 70, 60, 50] as const;
 
@@ -67,7 +68,7 @@ export default function PriceForm() {
   };
   const remove = (): void => {
     if (!quote) return;
-    Alert.alert(`Delete ${quote.supplier}'s price?`, 'Its earlier prices go too.', [
+    Alert.alert(`Delete the price from ${quote.supplier}?`, 'Its earlier prices go too.', [
       { text: 'Cancel', style: 'cancel' },
       { text: 'Delete', style: 'destructive', onPress: () => { if (!setBook(removeQuote(getSnapshot().book, item.id, quote.id))) { notSaved(); return; } refreshNudge(); router.back(); } },
     ]);
@@ -76,7 +77,7 @@ export default function PriceForm() {
   return (
     <KeyboardFill>
       <Stack.Screen options={{ title: item.name }} />
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, ...sides(inset), gap: 20 }}>
+      <ScrollView contentInsetAdjustmentBehavior="automatic" keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, ...sides(inset), gap: 20 }}>
         <View style={{ gap: 8 }}>
           <Field label="Supplier" value={supplier} onChangeText={(v) => { setTried(false); setSupplier(v); }} autoCapitalize="words" maxLength={MAX_NAME} placeholder="Name"
             error={name || !tried ? null : 'Name the supplier.'} showError={tried} />
@@ -84,7 +85,7 @@ export default function PriceForm() {
         </View>
         <View style={{ gap: 8 }}>
           <Field label="Pack, as printed" value={pack} onChangeText={(v) => { setTried(false); setPack(v); }} autoCapitalize="none" keyboardType="numbers-and-punctuation" maxLength={40} big
-            placeholder={item.dim === 'weight' ? '6/5 lb' : item.dim === 'volume' ? '4/1 gal' : '15 dozen'}
+            placeholder={item.dim === 'weight' ? 'e.g. 6/5 lb' : item.dim === 'volume' ? 'e.g. 4/1 gal' : 'e.g. 15 dozen'}
             note={read.ok ? `${describePack(read.pack)} = ${trimNumber(packTotal(read.pack, item.basis))} ${UNITS[item.basis].label} in the case` : null}
             error={read.ok || (pack === '' && !tried) ? null : PACK_HELP[read.error]} showError={tried} />
           <Stamps name="Unit" value={read.ok ? read.pack.unit : null} onChange={(u) => setPack(withUnit(pack, u))} choices={unitsOf(item.dim).map((u) => ({ value: u, label: UNITS[u].label, spoken: UNITS[u].spoken }))} />
@@ -101,22 +102,21 @@ export default function PriceForm() {
             {quote.history.map((h) => (
               <View key={h.at} accessible style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', columnGap: 12 }}>
                 <Text style={{ color: p.muted, fontSize: 16 }}>{ageText(h.at, Date.now())}, {describePack(h.pack)} at {money(currency, h.priceMinor)}</Text>
-                <Text style={[{ color: p.ink, fontSize: 19 }, figure]}>{unitMoney(currency, unitCost(h, item.basis))}</Text>
+                <Figure size={19} color={p.ink}>{unitMoney(currency, unitCost(h, item.basis))}</Figure>
               </View>
             ))}
           </View>
         ) : null}
         {quote ? <ActionButton kind="plain" danger icon="delete" label="Delete price" onPress={remove} /> : null}
       </ScrollView>
-      <View style={{ gap: 10, ...sides(inset), paddingTop: 10, paddingBottom: Math.max(inset.bottom, 14), borderTopWidth: EDGE, borderColor: p.ink, backgroundColor: p.ground }}>
-        {cost !== null ? (
-          <View accessible accessibilityLiveRegion="polite" style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', columnGap: 12 }}>
-            <Text style={[{ color: p.ink, fontSize: 30 }, figure]}>{unitMoney(currency, cost)} per {UNITS[item.basis].label}</Text>
-            {others > 0 ? <Note tone={cheaper === 0 ? 'best' : 'muted'}>{cheaper === 0 ? 'Lowest' : `${cheaper} cheaper`}</Note> : null}
-          </View>
-        ) : null}
+      <Footer live={cost !== null ? (
+        <View accessible accessibilityLiveRegion="polite" style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', columnGap: 12 }}>
+          <Figure size={30} color={p.ink} numberOfLines={1} adjustsFontSizeToFit>{unitMoney(currency, cost)} per {UNITS[item.basis].label}</Figure>
+          {others > 0 ? <Note tone={cheaper === 0 ? 'best' : 'muted'}>{cheaper === 0 ? 'Lowest' : `${cheaper} cheaper`}</Note> : null}
+        </View>
+      ) : null}>
         <ActionButton icon="save" label="Save" disabled={!ready && !tried && pack === '' && price === '' && name === ''} onPress={() => { tick(); save(); }} />
-      </View>
+      </Footer>
     </KeyboardFill>
   );
 }

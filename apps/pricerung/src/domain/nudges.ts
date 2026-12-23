@@ -24,8 +24,8 @@ const CLOSE_RATIO = 0.02;
 /** {item}, {best} and {next} are filled from the owner's own book. Voice: a dry, observant buyer. */
 export const LINES: Readonly<Record<NudgeKind, readonly { readonly title: string; readonly body: string }[]>> = {
   stale: [
-    { title: '{item}: is {best} still cheapest?', body: 'That price was confirmed a while back. Suppliers have had time to think.' },
-    { title: 'An old price on {item}', body: '{best} won on a number that has not been checked lately.' },
+    { title: '{item}: still cheapest?', body: '{best} won this one a while back. Suppliers have had time to think.' },
+    { title: 'An old price on {item}', body: '{best} is still in first place on a number nobody has checked lately.' },
     { title: '{item} may have moved', body: 'Compare the last invoice from {best} with what is in the book.' },
     { title: 'Who has {item} this week?', body: '{best} held the bottom rung last time you looked.' },
     { title: '{item}: same price, really?', body: 'If {best} has not changed it, open the price and save it to confirm.' },
@@ -82,6 +82,20 @@ function kept(input: NudgeInput, all: readonly Candidate[]): Candidate | null {
   return all.find((c) => c.kind === pending.kind && c.item.id === pending.itemId && c.from <= pending.at) ?? null;
 }
 
+const TITLE_NAME = 24;
+/** Shorter than this, the part before a comma is only a category: "Beef" does not say which beef. */
+const TELLING_NAME = 8;
+/** A banner title is one line: a long item name ends at its comma or a word, so the question after it can still be read. */
+function brief(name: string): string {
+  const letters = [...name];
+  if (letters.length <= TITLE_NAME) return name;
+  const [main] = name.split(',');
+  if (main && [...main].length <= TITLE_NAME && [...main].length >= TELLING_NAME) return main;
+  const cut = letters.slice(0, TITLE_NAME - 1).join('');
+  const word = cut.lastIndexOf(' ');
+  return `${(word > 0 ? cut.slice(0, word) : cut).replace(/[\s,.;:-]+$/, '')}…`;
+}
+
 /** The single next local notification, or null. It is re-planned after every change to the book. */
 export function planNudge(input: NudgeInput): Nudge | null {
   const { now, history, prefs } = input;
@@ -105,8 +119,12 @@ export function planNudge(input: NudgeInput): Nudge | null {
   const [first, second] = leaders(pick.item)!;
   const names: Readonly<Record<string, string>> = { item: pick.item.name, best: first.quote.supplier, next: second.quote.supplier };
   // One pass, so a name that contains "$" or "{best}" is copied as it is.
-  const fill = (s: string): string => s.replace(/\{(item|best|next)\}/g, (_, key: string) => names[key]!);
-  return { kind: pick.kind, line, at, itemId: pick.item.id, title: fill(bank[line]!.title), body: fill(bank[line]!.body) };
+  const fill = (s: string, values = names): string => s.replace(/\{(item|best|next)\}/g, (_, key: string) => values[key]!);
+  const { title, body } = bank[line]!;
+  const short = brief(pick.item.name);
+  // Two items can share a shortened name, so the text then says which one it is.
+  const full = short !== pick.item.name && !body.includes('{item}') ? `${pick.item.name}. ` : '';
+  return { kind: pick.kind, line, at, itemId: pick.item.id, title: fill(title, { ...names, item: short }), body: full + fill(body) };
 }
 
 export interface NudgeLog { readonly planned: Nudge | null; readonly history: readonly SentNudge[]; readonly ignored: number }
@@ -114,12 +132,22 @@ export const EMPTY_LOG: NudgeLog = { planned: null, history: [], ignored: 0 };
 const NOTICED = DAY;
 const PAUSE = 14 * DAY;
 
-/** Called on opening and before every re-plan: decides whether the planned nudge went out and whether it was ignored. */
-export function settleNudges(log: NudgeLog, now: number): NudgeLog {
+/**
+ * Called on opening and before every re-plan: decides whether the planned nudge went out and whether it was ignored.
+ * `held` means it fell due over the open app, which shows none: nobody saw it, so it is neither sent nor ignored.
+ */
+export function settleNudges(log: NudgeLog, now: number, held = false): NudgeLog {
   const last = log.history.at(-1);
   // Two ignored in a row pause nudges; a visit two weeks later starts afresh.
   const ignored = log.ignored >= 2 && last && now - last.at > PAUSE ? 0 : log.ignored;
-  if (!log.planned || log.planned.at > now) return { ...log, ignored, planned: null };
+  if (held || !log.planned || log.planned.at > now) return { ...log, ignored, planned: null };
   const { kind, line, at, itemId } = log.planned;
   return { planned: null, history: [...log.history, { kind, line, at, itemId }].slice(-20), ignored: now - at > NOTICED ? ignored + 1 : 0 };
 }
+
+/** Screens shown as a sheet over another one, with input that is not saved yet. */
+export const FORMS: readonly string[] = ['/item-form', '/price-form'];
+
+/** What a tapped reminder does from where the owner is: a form may hold unsaved input, so it asks first. */
+export const onReminderTap = (path: string, itemId: string): 'open' | 'ask' | 'stay' =>
+  FORMS.includes(path) ? 'ask' : path === `/item/${itemId}` ? 'stay' : 'open';

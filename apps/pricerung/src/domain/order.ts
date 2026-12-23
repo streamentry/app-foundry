@@ -10,8 +10,6 @@ export interface Order {
   readonly total: number;
   /** Buying every priced item from one supplier: complete suppliers first, then cheapest. */
   readonly single: readonly SingleSupplier[];
-  /** Saved by splitting, against the cheapest supplier that carries everything; null when none does. */
-  readonly saving: number | null;
   readonly unpriced: readonly string[];
 }
 
@@ -38,8 +36,17 @@ export function buildOrder(items: Book['items']): Order {
     })
     .sort((a, b) => a.missing - b.missing || a.total - b.total || a.supplier.localeCompare(b.supplier));
   const total = sum(lines);
-  const full = single.find((s) => s.missing === 0);
-  return { groups, total, single, saving: full ? full.total - total : null, unpriced: needed.filter((i) => i.quotes.length === 0).map((i) => i.name) };
+  return { groups, total, single, unpriced: needed.filter((i) => i.quotes.length === 0).map((i) => i.name) };
+}
+
+/**
+ * The cheapest supplier with every item, to compare the order with. An order that all goes to one supplier is compared
+ * with the next one: "Mill alone costs the same" says nothing when the order is Mill alone. Null when there is no rival.
+ */
+export function rivalOf(order: Order): { readonly supplier: string; readonly saving: number } | null {
+  const only = order.groups.length === 1 ? order.groups[0]!.supplier : null;
+  const rival = order.single.find((s) => s.missing === 0 && s.supplier !== only);
+  return rival ? { supplier: rival.supplier, saving: rival.total - order.total } : null;
 }
 
 /** Plain text for one supplier or the whole order, ready to paste into a message. */

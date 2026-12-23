@@ -5,6 +5,11 @@ import { getSnapshot, setSettings } from '../store.ts';
 
 const CHANNEL = 'price-checks';
 
+// A price check brings the owner back. Over the open app it would only cover the price being checked.
+Notifications.setNotificationHandler({
+  handleNotification: () => Promise.resolve({ shouldShowBanner: false, shouldShowList: false, shouldPlaySound: false, shouldSetBadge: false }),
+});
+
 export async function requestNudgePermission(): Promise<boolean> {
   try {
     if (Platform.OS === 'android') {
@@ -19,7 +24,7 @@ export async function requestNudgePermission(): Promise<boolean> {
 
 let queue: Promise<void> = Promise.resolve();
 
-/** Removes price checks already delivered, which name items and suppliers. Used when the whole book is replaced. */
+/** Removes price checks already delivered. Used on opening, when they have done their job, and when the book is replaced. */
 export function clearDelivered(): void {
   queue = queue.then(async () => {
     try {
@@ -30,15 +35,18 @@ export function clearDelivered(): void {
   });
 }
 
-/** Replaces the single pending nudge with one that is true of the book right now. Never throws. */
-export function refreshNudge(opened = false): void {
+/**
+ * Replaces the single pending nudge with one that is true of the book right now. Never throws.
+ * `held`: the pending one has just fallen due over the open app and was not shown.
+ */
+export function refreshNudge(opened = false, held = false): void {
   queue = queue.then(async () => {
     try {
       const { settings, book, ready } = getSnapshot();
       if (!ready) return;
       const now = Date.now();
       // Settle first every time: one may have gone out while the app was open.
-      const log = settleNudges(settings.log, now);
+      const log = settleNudges(settings.log, now, held);
       await Notifications.cancelAllScheduledNotificationsAsync();
       const allowed = (settings.nudges.stale || settings.nudges.close) && (await Notifications.getPermissionsAsync()).granted;
       const lastOpenAt = opened ? now : settings.lastOpenAt || now;

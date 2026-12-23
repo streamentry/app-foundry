@@ -21,6 +21,10 @@ import {
  * KeyboardAvoidingView under-pads there, and in a sheet whose field autofocuses before layout settles.)
  * Android: modals are full screen and the window may already be resized for the keyboard, so the
  * overlap is measured from the view's on-screen bottom. A resized window gives 0.
+ *
+ * The empty first child matters. In an iOS form sheet, react-native-screens follows first children down to
+ * a scroll view and forces it to the height of the whole sheet, so its end stays behind the footer and the
+ * keyboard and cannot be scrolled into view.
  */
 export function KeyboardFill({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
   const ref = useRef<ComponentRef<typeof View>>(null);
@@ -59,6 +63,7 @@ export function KeyboardFill({ children, style }: { children: ReactNode; style?:
 
   return (
     <View ref={ref} collapsable={false} style={[styles.fill, style, { paddingBottom: inset }]}>
+      <View collapsable={false} />
       {children}
     </View>
   );

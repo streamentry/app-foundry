@@ -7,15 +7,15 @@
   "commit": "b3931d3b4a8b3bcd7051077c00a65e4905dd118a",
   "stage": "building",
   "demand_validated": false,
-  "updated_at": "2026-12-23T20:02:52+07:00",
+  "updated_at": "2026-12-24T00:35:00+07:00",
   "stores": {
     "app_store": {
       "status": "blocked",
       "published": false,
       "store_id": null,
       "reason_code": "gate_failed",
-      "reason": "Screens were never seen running: the simulator tools refused three unattended runs (\"Mobile simulator tools require an attended session, and nobody is at this one.\"). Also missing: physical-device QA, scored QA checklist, performance measurements, evidence that it beats rivals, screenshots, deployed privacy and support pages (written, waiting for the pull request to merge), a signed build and release:check. Separately, new submissions by launch-factory are stopped: Apple rejected six of our games under guideline 4.3(a) spam, with a warning about removal from the Developer Program. App Store Connect API read at 19:33 on 2026-12-23: no app record exists for this product, and none was created.",
-      "next_action": "Run the main flow in the iOS simulator in an attended session and fix what it shows.",
+      "reason": "Seen running for the first time on 2026-12-24, on one simulator (iPhone SE, iOS 18.5); 17 defects were found and changed, see QA.md. Not yet seen: iPad, iOS 26, and restoring a backup from a file. Also missing: physical-device QA, scored QA checklist, performance measurements, evidence that it beats rivals, five target users, human review of the reminder lines, screenshots, a check that the privacy and support pages are live, a signed build and release:check. Separately, new submissions by launch-factory are stopped: Apple rejected six of our games under guideline 4.3(a) spam, with a warning about removal from the Developer Program. App Store Connect API read at 19:33 on 2026-12-23: no app record exists for this product, and none was created.",
+      "next_action": "Approve the iPhone 17 Pro and iPad simulators, then check both, including saving a backup to Files and restoring it.",
       "owner_action_required": true,
       "retry_after": null,
       "checked_at": "2026-12-23T19:33:36+07:00"
@@ -25,7 +25,7 @@
       "published": false,
       "store_id": null,
       "reason_code": "gate_failed",
-      "reason": "Screens were never seen running: the simulator tools refused three unattended runs (\"Mobile simulator tools require an attended session, and nobody is at this one.\"). Also missing: physical-device QA, scored QA checklist, performance measurements, evidence that it beats rivals, screenshots, deployed privacy and support pages (written, waiting for the pull request to merge), a signed build and release:check. The Android release build compiles (arm64, debug-signed) but was not run on any device or emulator. The same stop on new submissions applies. Play Console: not checked.",
+      "reason": "Never seen running on Android: the release build compiled on 2026-12-23 (arm64, debug-signed) but was not run on any device or emulator, and the changes of 2026-12-24 were seen on iOS only. Also missing: physical-device QA, scored QA checklist, performance measurements, evidence that it beats rivals, five target users, human review of the reminder lines, screenshots, a check that the privacy and support pages are live, a signed build and release:check. The same stop on new submissions applies. Play Console: not checked.",
       "next_action": "Run the Android build on a phone or emulator in an attended session.",
       "owner_action_required": true,
       "retry_after": null,

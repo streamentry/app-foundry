@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { planNudge, settleNudges, EMPTY_LOG, LINES, DEFAULT_NUDGES } from '../src/domain/nudges.ts';
+import { planNudge, settleNudges, EMPTY_LOG, LINES, DEFAULT_NUDGES, onReminderTap } from '../src/domain/nudges.ts';
 
 const DAY = 86_400_000;
 const at = (d, h = 10) => new Date(2026, 11, d, h).getTime();
@@ -100,7 +100,7 @@ test('one item cannot hold every nudge: the same one waits two weeks', () => {
 test('names are copied into a line exactly', () => {
   for (const name of ['Value $$ beef', "Beef $' x", '{best} oil']) {
     const b = book([quote('1', at(1)), quote('2', at(1))]);
-    assert.equal(plan({ book: { items: [{ ...b.items[0], name }] } }).title, `${name}: is S1 still cheapest?`);
+    assert.equal(plan({ book: { items: [{ ...b.items[0], name }] } }).title, `${name}: still cheapest?`);
   }
 });
 
@@ -146,4 +146,43 @@ test('a pending reminder never holds back one that is due sooner', () => {
   const open = { now: at(2), lastOpenAt: at(2), pending };
   assert.equal(plan({ ...open, book: { items: [old, tie] } }).itemId, 'tie');
   assert.ok(plan({ ...open, book: { items: [old] }, staleDays: 7 }).at < pending.at);
+});
+
+test('a long item name does not push the question off the banner', () => {
+  const b = book([quote('1', at(1)), quote('2', at(1))]);
+  const title = (name) => plan({ book: { items: [{ ...b.items[0], name }] } }).title;
+  assert.equal(title('Chicken thighs, boneless skinless jumbo'), 'Chicken thighs: still cheapest?');
+  assert.equal(title('Extra virgin olive oil from Crete'), 'Extra virgin olive oil…: still cheapest?');
+  assert.equal(title('Mozzarella low moisture'), 'Mozzarella low moisture: still cheapest?');
+  assert.equal(title('Beef, ground chuck 80/20 fresh'), 'Beef, ground chuck…: still cheapest?', 'a bare category does not say which item');
+  assert.equal(title('Bánhmìbaguettefrozenparbakedlarge'), 'Bánhmìbaguettefrozenpar…: still cheapest?');
+});
+
+test('a tapped reminder never stacks on a form or opens the same item twice', () => {
+  assert.equal(onReminderTap('/', 'a'), 'open');
+  assert.equal(onReminderTap('/item/b', 'a'), 'open');
+  assert.equal(onReminderTap('/item/a', 'a'), 'stay');
+  assert.equal(onReminderTap('/item-form', 'a'), 'ask');
+  assert.equal(onReminderTap('/price-form', 'a'), 'ask');
+});
+
+test('a reminder with a shortened name gives the full one in its text', () => {
+  const body = (name, line) => {
+    const named = { items: [{ ...book([quote('1', at(1)), quote('2', at(1))]).items[0], name }] };
+    const history = line === 0 ? [] : [{ kind: 'stale', line: line - 1, at: at(1), itemId: 'other' }];
+    return plan({ book: named, prefs: { ...prefs, close: false }, history }).body;
+  };
+  const long = 'Chicken thighs, boneless skinless jumbo';
+  for (let line = 0; line < LINES.stale.length; line++) assert.equal(body(long, line).split(long).length, 2, `line ${line} names it once`);
+  assert.ok(!body('Butter', 0).includes('Butter'), 'a short name is already in the title');
+});
+
+test('a reminder that fell due while the app was open is planned again, not counted as sent or ignored', () => {
+  const due = plan();
+  const now = due.at + 1000;
+  const held = settleNudges({ planned: due, history: [], ignored: 1 }, now, true);
+  assert.deepEqual(held, { planned: null, history: [], ignored: 1 });
+  const next = plan({ now, lastOpenAt: due.at, history: held.history, ignored: held.ignored, pending: due });
+  assert.equal(next.at, due.at + 2 * DAY, 'the usual hour, once a full day has passed');
+  assert.equal(settleNudges({ ...held, planned: next }, next.at + 2 * DAY).ignored, 2, 'one that was shown and left still counts');
 });

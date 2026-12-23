@@ -1,12 +1,12 @@
-import { Pressable, Text, View } from 'react-native';
-import { Icon } from '@foundry/icons';
+import { Pressable, View } from 'react-native';
 import type { Rung } from '../domain/compare.ts';
 import { priceChange } from '../domain/compare.ts';
 import { ageDays, ageText } from '../domain/age.ts';
 import { unitMoney, money, type Currency } from '../domain/money.ts';
 import { describePack } from '../domain/pack.ts';
 import { rungGap } from '../domain/ladder.ts';
-import { EDGE, RADIUS, figure, useInk } from './theme.ts';
+import { Figure, Glyph, Text } from './type.tsx';
+import { EDGE, RADIUS, useInk } from './theme.ts';
 
 interface LadderProps {
   readonly rungs: readonly Rung[];
@@ -42,21 +42,21 @@ export function Ladder({ rungs, by, currency, unitLabel, staleDays, now, onOpen 
           moved !== null ? `${moved > 0 ? 'up' : 'down'} ${percent(moved)}` : '', old ? ageText(quote.at, now) : '',
         ].filter(Boolean).join(', ');
         return (
-          <View key={quote.id} style={{ flexDirection: 'row', paddingTop: i === 0 ? 0 : rungGap(r.delta - (rungs[i - 1]?.delta ?? 0), widest) }}>
-            <View style={{ position: 'absolute', left: 10, top: i === 0 ? 34 : 0, bottom: i === rungs.length - 1 ? undefined : 0, height: i === rungs.length - 1 && i > 0 ? rungGap(r.delta - (rungs[i - 1]?.delta ?? 0), widest) + 34 : undefined, width: 4, backgroundColor: p.ink }} />
+          <View key={quote.id} style={{ flexDirection: 'row', paddingTop: i === 0 ? 0 : rungGap(r.delta - (rungs[i - 1]?.delta ?? 0), widest, low) }}>
+            <View style={{ position: 'absolute', left: 10, top: i === 0 ? 34 : 0, bottom: i === rungs.length - 1 ? undefined : 0, height: i === rungs.length - 1 && i > 0 ? rungGap(r.delta - (rungs[i - 1]?.delta ?? 0), widest, low) + 34 : undefined, width: 4, backgroundColor: p.ink }} />
             <View style={{ width: 34, paddingTop: 32 }}><View style={{ marginLeft: 2, width: 32, height: 5, backgroundColor: r.best ? p.best : p.ink }} /></View>
             <Pressable onPress={() => onOpen(quote.id)} accessibilityRole="button" accessibilityLabel={spoken} accessibilityHint="Opens this price"
               style={({ pressed }) => ({ flex: 1, minHeight: 70, borderWidth: r.best ? 3 : EDGE, borderColor: r.best ? p.best : p.ink, borderRadius: RADIUS, backgroundColor: pressed ? p.press : r.best ? p.bestWash : p.label, paddingHorizontal: 13, paddingVertical: 10, gap: 5 })}>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', columnGap: 12 }}>
                 <Text style={{ color: p.ink, fontSize: 18, fontWeight: '800', flexShrink: 1 }}>{quote.supplier}</Text>
-                <Text style={[{ color: r.best ? p.best : p.ink, fontSize: r.best ? 31 : 25 }, figure]}>{show(r.value)}</Text>
+                <Figure size={r.best ? 31 : 25} color={r.best ? p.best : p.ink}>{show(r.value)}</Figure>
               </View>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', columnGap: 12, rowGap: 3 }}>
                 <Text style={{ color: p.muted, fontSize: 15, flexShrink: 1 }}>
                   {cases ? `${cases} of ` : ''}{describePack(quote.pack)}{by === 'unit' ? ` at ${money(currency, quote.priceMinor)}` : ''}{quote.yieldPct < 100 ? `, ${quote.yieldPct}% usable` : ''}
                 </Text>
                 {difference ? <Text style={{ color: p.ink, fontSize: 15, fontWeight: '700' }}>{difference}</Text>
-                  : <View style={{ flexDirection: 'row', gap: 4, alignItems: 'center' }}><Icon name="done" size={15} color={p.best} /><Text style={{ color: p.best, fontSize: 15, fontWeight: '700' }}>Lowest</Text></View>}
+                  : <View style={{ flexDirection: 'row', gap: 4, alignItems: 'center' }}><Glyph name="done" size={15} color={p.best} /><Text style={{ color: p.best, fontSize: 15, fontWeight: '700' }}>Lowest</Text></View>}
               </View>
               {old || moved !== null ? (
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
@@ -75,7 +75,7 @@ export function Ladder({ rungs, by, currency, unitLabel, staleDays, now, onOpen 
 function Flag({ icon, tone, text }: { icon: 'chevronUp' | 'chevronDown' | 'clock'; tone: string; text: string }) {
   return (
     <View style={{ flexDirection: 'row', gap: 4, alignItems: 'center' }}>
-      <Icon name={icon} size={14} color={tone} weight="bold" />
+      <Glyph name={icon} size={14} color={tone} weight="bold" />
       <Text style={{ color: tone, fontSize: 14, fontWeight: '700' }}>{text}</Text>
     </View>
   );

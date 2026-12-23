@@ -8,13 +8,13 @@
 
 **Current alternative, point of improvement:** A spreadsheet or calculator beside the invoices. See `BRIEF.md`. Competitor captures: not taken.
 
-**Design thesis:** *A ladder drawn to scale.* Suppliers hang on one rail with the cheapest at the top. The drop to the next rung is proportional to the price difference, so a near tie looks like a near tie. The proportional ladder should endure; colors and type may change.
+**Design thesis:** *A ladder drawn to scale.* Suppliers hang on one rail with the cheapest at the top. The drop to the next rung is proportional to the price difference, so a near tie looks like a near tie. Every item uses the same scale, up to 25%; a ladder with a wider gap is squeezed to fit. The proportional ladder should endure; colors and type may change.
 
 **Hierarchy / flow:** 1. Price book: item, mini ladder, winner, unit price. 2. Item: full ladder, "per lb" or "for 12 lb", amount needed. 3. Price sheet: supplier, pack as printed, case price, usable share, with the result live above Save. 4. Order: whole cases by supplier, total, and the saving against buying everything from one supplier.
 
 **Unconventional choice:** The pack is typed as printed (`6/5 lb`) and echoed back in words. Text with two common readings (`9/1/2 gal`, `1,250 kg`) is refused with the fix, because a wrong pack corrupts every later number.
 
-**Typography:** Avenir Next Condensed Bold (iOS) and the system condensed face (Android) for figures, like print on a carton. System sans for the rest. No font files.
+**Typography:** Avenir Next Condensed Bold (iOS) and the system condensed face (Android) for figures, like print on a carton. System sans for the rest. No font files. Text follows the phone's text size to at least twice its own and stops at 40 pt, figures at 56 pt, so the order of importance holds; at the accessibility sizes rows stack and Save waits for the keyboard to close (`src/domain/growth.ts`).
 
 **Palettes:** Warm paper, black print; green only for the lowest rung, rust only for old or risen prices. Values in `src/ui/palette.ts`; `tests/palette.test.mjs` holds every text pair to 4.5:1 in both themes.
 
@@ -31,7 +31,7 @@
 **Return nudges.** Off until the owner accepts an offer shown after the first two-supplier comparison. Voice: a dry, observant buyer; no exclamation marks.
 - *Old winner:* the lowest price has not been confirmed for the chosen number of days. "Check the case, not just the price. Chicken thighs from Harbor Provisions: packs shrink more quietly than prices rise."
 - *Near tie:* two suppliers within 2%. "Chicken thighs: barely apart. That is a phone call, not a gap." This is the unusual one: it gives the owner something to negotiate with.
-- Only one is ever pending. At least three days apart, the same reminder about the same item at most every 14 days, the two kinds taking turns when both are due, 8:00 to 20:00, nothing after 21 days of silence, paused after two ignored. A reminder that is already scheduled keeps its time while it is still true, so opening the app daily does not put it off. Copy is an agent draft: **human review pending**.
+- A tapped reminder over a half-filled form asks before leaving it. Nothing is shown while the app is open (one that falls due then is planned again), a shortened item name is given in full in the text, and opening the app clears what was delivered. Only one is ever pending. At least three days apart, the same reminder about the same item at most every 14 days, the two kinds taking turns when both are due, 8:00 to 20:00, nothing after 21 days of silence, paused after two ignored. A reminder that is already scheduled keeps its time while it is still true, so opening the app daily does not put it off. Copy is an agent draft: **human review pending**.
 
 **Platform differences:** iOS form sheets; Android modals.
 
