@@ -23,6 +23,8 @@ name: Edit the corrective actions, save a backup, then delete everything
 - tapOn: { id: delete-all }
 - tapOn: Continue
 - tapOn: Keep my records
+# Back would go to the dialog while it is still closing.
+- extendedWaitUntil: { notVisible: Keep my records, timeout: 5000 }
 - runFlow: common/back.yaml
 - scrollUntilVisible: { element: "Fridge 1.*" }
 - runFlow: common/top.yaml
