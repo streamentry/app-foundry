@@ -20,8 +20,8 @@ score.
 
 ## Not done
 
-- **No JavaScript bundle was exported.** The session's permission check refused `expo export`, so nothing shows yet that
-  Metro can bundle the app. Do this first.
+- **JavaScript bundles export (2026-12-24, 18:50, head `65fc499c`).** `expo export` for iOS and Android ended with exit 0;
+  output and logs are in `/Volumes/SSD/app-foundry-builds/skeinlot/`. This shows that Metro bundles the app, not that it runs.
 - **The app has never run.** No simulator, emulator or device. Nobody has seen a screen, in any theme or text size.
   Everything said about layout is an intention.
 - The repository-wide `doctor` was not run, only this app's.
