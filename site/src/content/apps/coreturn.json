@@ -7,7 +7,7 @@
     "price": "Free, with no account and nothing to buy",
     "highlight": "A returned core stays open until you see the credit",
     "export": "Statement as text, all cores as CSV, backup file",
-    "reminders": "Off until you say yes, one every few days at most"
+    "reminders": "Off until you say yes, never more than one a day"
   },
   "bestFor": [
     "Mobile mechanics with old parts riding in the van",
