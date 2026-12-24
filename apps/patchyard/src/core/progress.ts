@@ -54,6 +54,41 @@ export function toggleCut(
   };
 }
 
+export type SaveCheck =
+  | { readonly kind: 'deleted' }
+  | {
+      readonly kind: 'ready';
+      readonly plan: Plan;
+      /** Ticks that the edit makes untrue. */
+      readonly lost: number;
+      /** The saved plan was edited since this editor opened it, and saving replaces that edit. */
+      readonly newer: boolean;
+    };
+
+/**
+ * What saving a draft would write. An editor can stay open under other screens, so the ticks come from the plan as it
+ * is saved now, not from the one the editor was `opened` with.
+ */
+export function prepareSave(opened: Plan, draft: Plan, stored: Plan | undefined): SaveCheck {
+  if (!stored) return { kind: 'deleted' };
+  // A fabric this editor has never seen can share an id with one the draft added by itself.
+  const shared = (id: string): boolean =>
+    opened.fabrics.some((f) => f.id === id) && draft.fabrics.some((f) => f.id === id);
+  const { plan } = keepTrueTicks({
+    ...draft,
+    cut: stored.cut.filter((k) => shared(k.slice(0, k.indexOf(':')))),
+    finished: stored.finished.filter(shared),
+    lastCutAt: stored.lastCutAt,
+    nextFabric: Math.max(draft.nextFabric, stored.nextFabric),
+  });
+  return {
+    kind: 'ready',
+    plan,
+    lost: stored.cut.length - plan.cut.length,
+    newer: stored.updatedAt !== opened.updatedAt,
+  };
+}
+
 /** After an edit: drops ticks whose line no longer exists as it was cut. */
 export function keepTrueTicks(plan: Plan): { readonly plan: Plan; readonly lost: number } {
   const keys = new Set(workOut(plan).fabrics.flatMap((f) => f.lines.map((l) => l.key)));

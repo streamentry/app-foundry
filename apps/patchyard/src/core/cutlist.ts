@@ -18,6 +18,13 @@ export type Use =
   | 'border'
   | 'binding';
 
+export interface LongPiece {
+  readonly place: 'sides' | 'ends' | 'rows';
+  readonly count: number;
+  /** Seams included. */
+  readonly length: number;
+}
+
 /** One thing to do with the rotary cutter: cut `strips` strips this wide, then cut them into pieces. */
 export interface CutLine {
   /** Changes whenever the size or a count changes, so a tick never outlives the cut it stood for. */
@@ -28,6 +35,8 @@ export interface CutLine {
   /** Length of each sub-cut; null when the strips stay long (strip sets, borders, binding). */
   readonly each: number | null;
   readonly perStrip: number;
+  /** Long pieces to cut once the strips are joined end to end; empty for every other line. */
+  readonly lengths: readonly LongPiece[];
   readonly pieces: number;
   /** What a sewn triangle unit must measure, seams included. */
   readonly trimTo: number | null;
@@ -166,8 +175,10 @@ function edgesFor(plan: Plan, g: Layout): readonly LongStrips[] {
     total: number,
     loss: number,
     pieces: number,
+    lengths: readonly LongPiece[],
   ): void => {
-    out.push({ use, fabric, stripWidth, pieces, strips: joinedStrips(total, usable, loss) });
+    const strips = joinedStrips(total, usable, loss);
+    out.push({ use, fabric, stripWidth, pieces, lengths, strips });
   };
   if (border.width > 0) {
     // Sides first, then top and bottom across the full width.
@@ -178,6 +189,10 @@ function edgesFor(plan: Plan, g: Layout): readonly LongStrips[] {
       2 * (g.innerHeight + pair) + 2 * (g.width + pair),
       pair,
       4,
+      [
+        { place: 'sides', count: 2, length: g.innerHeight + pair },
+        { place: 'ends', count: 2, length: g.width + pair },
+      ],
     );
   }
   if (sash.width > 0 && g.down > 1)
@@ -188,6 +203,7 @@ function edgesFor(plan: Plan, g: Layout): readonly LongStrips[] {
       (g.down - 1) * (g.innerWidth + pair),
       pair,
       g.down - 1,
+      [{ place: 'rows', count: g.down - 1, length: g.innerWidth + pair }],
     );
   if (binding.width > 0) {
     // A diagonal join uses up the width of the strip.
@@ -198,13 +214,17 @@ function edgesFor(plan: Plan, g: Layout): readonly LongStrips[] {
       2 * (g.width + g.height) + MEASURES[plan.system].bindingExtra,
       binding.width,
       1,
+      [],
     );
   }
   return out;
 }
 
-const keyOf = (fabric: string, l: Omit<CutLine, 'key' | 'perStrip' | 'trimTo'>): string =>
-  `${fabric}:${l.uses.join('+')}:${l.strips}x${l.stripWidth}:${l.each ?? 'long'}:${l.pieces}`;
+/** Starts with the fabric's id, which `prepareSave` relies on. */
+const keyOf = (fabric: string, l: Omit<CutLine, 'key' | 'perStrip' | 'trimTo'>): string => {
+  const long = l.lengths.map((p) => `${p.count}x${p.length}`).join('+') || 'long';
+  return `${fabric}:${l.uses.join('+')}:${l.strips}x${l.stripWidth}:${l.each ?? long}:${l.pieces}`;
+};
 
 function squareLines(plan: Plan, fabric: string, squares: readonly Squares[]): readonly CutLine[] {
   const sizes = [...new Set(squares.filter((s) => s.fabric === fabric).map((s) => s.size))];
@@ -216,6 +236,7 @@ function squareLines(plan: Plan, fabric: string, squares: readonly Squares[]): r
       strips: stripsFor(pieces, size, plan.usable),
       stripWidth: size,
       each: size,
+      lengths: [],
       pieces,
     };
     return {
@@ -238,6 +259,7 @@ function longLines(fabric: string, strips: readonly LongStrips[]): readonly CutL
       strips: sum((s) => s.strips),
       stripWidth: same[0]!.stripWidth,
       each: null,
+      lengths: same.flatMap((s) => s.lengths),
       pieces: sum((s) => s.pieces),
     };
     return { ...line, key: keyOf(fabric, line), perStrip: 1, trimTo: null };
@@ -251,6 +273,7 @@ const stripsOfSet = (s: StripSet): readonly LongStrips[] =>
     fabric,
     stripWidth: s.stripWidth,
     strips: s.sets,
+    lengths: [],
     pieces: s.segments,
   }));
 
@@ -264,6 +287,7 @@ function sashPieces(plan: Plan, fabric: string, g: Layout): readonly CutLine[] {
     strips: stripsFor(pieces, each, usable),
     stripWidth: sash.width + pair,
     each,
+    lengths: [],
     pieces,
   };
   return [{ ...line, key: keyOf(fabric, line), perStrip: perStrip(usable, each), trimTo: null }];

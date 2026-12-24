@@ -10,7 +10,8 @@ export const NUDGE_KINDS: readonly NudgeKind[] = ['cut', 'shop'];
 export interface NudgePrefs {
   readonly cut: boolean;
   readonly shop: boolean;
-  readonly hour: number;
+  /** Null follows the hour the app is usually opened. */
+  readonly hour: number | null;
 }
 export interface SentNudge {
   readonly kind: NudgeKind;
@@ -31,12 +32,13 @@ export const EMPTY_LOG: NudgeLog = { planned: [], history: [], ignored: 0 };
 
 const DAY = 86_400_000;
 const GAP = 3 * DAY;
-const REPEAT = 14 * DAY;
 const SILENCE = 21 * DAY;
 /** Days after the last visit, so the gaps are 3, 5 and 9 days. */
 const OFFSETS = [3, 8, 17] as const;
 const TIRED = 3;
 const TIRED_OFFSETS = [7] as const;
+/** Without a chosen hour or a habit. */
+const DEFAULT_HOUR = 10;
 export const EARLIEST_HOUR = 8;
 export const LATEST_HOUR = 20;
 const SATURDAY = 6;
@@ -108,6 +110,33 @@ export const LINES: Readonly<
     },
   ],
 };
+
+export const MAX_VISITS = 14;
+/** A habit needs this many days with an opening, and at least two of them close together. */
+const HABIT_DAYS = 3;
+const HOURS_A_DAY = 24;
+
+/** Remembers the first opening of each day. */
+export function recordVisit(visits: readonly number[], now: number): readonly number[] {
+  const last = visits.at(-1);
+  if (last !== undefined && new Date(last).toDateString() === new Date(now).toDateString())
+    return visits;
+  return [...visits, now].slice(-MAX_VISITS);
+}
+
+/** The local hour with most openings within an hour of it, or null when there is no habit yet. */
+export function usualHour(visits: readonly number[]): number | null {
+  if (visits.length < HABIT_DAYS) return null;
+  const hours = visits.map((v) => new Date(v).getHours());
+  const apart = (a: number, b: number): number =>
+    Math.min(Math.abs(a - b), HOURS_A_DAY - Math.abs(a - b));
+  const near = (h: number, reach: number): number =>
+    hours.filter((x) => apart(x, h) <= reach).length;
+  const best = hours.reduce((a, b) =>
+    (near(b, 1) - near(a, 1) || near(b, 0) - near(a, 0)) > 0 ? b : a,
+  );
+  return near(best, 1) >= 2 ? best : null;
+}
 
 /** The chosen hour on this day, or the next day when it has passed. Never in quiet hours. */
 function atHour(ms: number, hour: number): number {
@@ -195,15 +224,19 @@ function write(reason: Reason, line: number, at: number): Nudge {
 export interface NudgeInput {
   readonly plans: readonly Plan[];
   readonly prefs: NudgePrefs;
-  /** The visit this is planned on. */ readonly now: number;
+  /** The visit this is planned on. */
+  readonly now: number;
   readonly log: NudgeLog;
+  /** Recent openings, for the usual hour. */
+  readonly visits?: readonly number[];
 }
 
 /**
  * Everything to schedule until the next visit. Called on every visit and after every change, with the previous plan
  * cancelled first, so a reminder can only be about something that is still true.
  */
-export function planNudges({ plans, prefs, now, log }: NudgeInput): readonly Nudge[] {
+export function planNudges({ plans, prefs, now, log, visits = [] }: NudgeInput): readonly Nudge[] {
+  const hour = prefs.hour ?? usualHour(visits) ?? DEFAULT_HOUR;
   const reasons = [...plans]
     .sort((x, y) => (y.lastCutAt ?? y.updatedAt) - (x.lastCutAt ?? x.updatedAt))
     .map(reasonFor)
@@ -217,14 +250,15 @@ export function planNudges({ plans, prefs, now, log }: NudgeInput): readonly Nud
     const earliest = Math.max(now + offset * DAY, before ? before.at + GAP : 0);
     const options = reasons
       .map((reason) => {
-        const said = last((n) => n.kind === reason.kind && n.planId === reason.plan.id);
-        const day = atHour(Math.max(earliest, said ? said.at + REPEAT : 0), prefs.hour);
-        return { reason, at: reason.kind === 'shop' ? onSaturday(day) : day };
+        const said = last((n) => n.kind === reason.kind && n.planId === reason.plan.id)?.at ?? 0;
+        const day = atHour(earliest, hour);
+        return { reason, said, at: reason.kind === 'shop' ? onSaturday(day) : day };
       })
       .filter((o) => o.at <= now + SILENCE);
-    // The reason that did not go last gets its turn; then the soonest; then the most recent plan.
+    // The reason that did not go last gets its turn; then the soonest; then the plan mentioned longest ago; then the
+    // most recent plan.
     const turn = (o: { reason: Reason }): number => (o.reason.kind === before?.kind ? 1 : 0);
-    const [pick] = options.sort((x, y) => turn(x) - turn(y) || x.at - y.at);
+    const [pick] = options.sort((x, y) => turn(x) - turn(y) || x.at - y.at || x.said - y.said);
     if (!pick) break;
     const previous = last((n) => n.kind === pick.reason.kind);
     out.push(

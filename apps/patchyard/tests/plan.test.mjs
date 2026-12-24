@@ -78,6 +78,24 @@ test('fabrics: ids are not reused, swatches differ, and there is a limit', () =>
   assert.equal(ids.size, MAX_FABRICS);
 });
 
+test('the id of a removed fabric is never given to another one', () => {
+  let p = plan();
+  const seen = new Set(p.fabrics.map((f) => f.id));
+  for (let i = 0; i < 40; i++) {
+    p = addFabric(p);
+    const id = p.fabrics.at(-1).id;
+    assert.ok(!seen.has(id), id);
+    seen.add(id);
+    // It must hold across a restart too.
+    p = removeFabric(parsePlan(JSON.parse(JSON.stringify(p))), id);
+  }
+});
+
+test('a plan whose next fabric id is already in use is refused', () => {
+  const good = JSON.parse(JSON.stringify(addFabric(plan())));
+  assert.throws(() => parsePlan({ ...good, nextFabric: 2 }), RangeError);
+});
+
 test('removing a fabric gives its places to another one, and the last fabric stays', () => {
   const p = { ...plan(), sash: { width: 32, fabric: 'b' } };
   const q = removeFabric(p, 'b');

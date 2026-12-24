@@ -1,7 +1,14 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { workOut } from '../src/core/cutlist.ts';
-import { EMPTY_LOG, LINES, planNudges, settleNudges } from '../src/core/nudges.ts';
+import {
+  EMPTY_LOG,
+  LINES,
+  planNudges,
+  recordVisit,
+  settleNudges,
+  usualHour,
+} from '../src/core/nudges.ts';
 import { newPlan } from '../src/core/plan.ts';
 import { toggleCut } from '../src/core/progress.ts';
 
@@ -67,6 +74,54 @@ test('a shopping reminder moved to Saturday pushes the next one back', () => {
   );
 });
 
+/** One opening a day at these hours, the last one yesterday. */
+const opened = (hours) =>
+  hours.map((h, i) => new Date(2026, 11, 14 - hours.length + i, h, 20).getTime());
+
+test('without a chosen hour the usual opening hour is used, else 10', () => {
+  const auto = { ...ON, hour: null };
+  const hourOf = (visits) => new Date(run({ prefs: auto, visits })[0].at).getHours();
+  assert.equal(hourOf([]), 10);
+  assert.equal(hourOf(opened([19, 19])), 10, 'two days are not a habit');
+  assert.equal(hourOf(opened([19, 9, 19, 19])), 19);
+  // Someone who quilts at 23:00 is reminded at the edge of the quiet hours.
+  assert.equal(hourOf(opened([23, 23, 23])), 20);
+  // A chosen hour wins.
+  assert.equal(new Date(run({ prefs: ON, visits: opened([19, 19, 19]) })[0].at).getHours(), 10);
+});
+
+test('the usual hour is the one with most openings close to it', () => {
+  // 18, 19 and 20 support each other; the two at 9 do not outvote them.
+  assert.equal(usualHour(opened([9, 18, 9, 19, 20])), 19);
+  assert.equal(usualHour(opened([9, 14, 20])), null, 'no two agree');
+  // Around midnight the hours are neighbours.
+  assert.equal(usualHour(opened([23, 0, 23])), 23);
+});
+
+test('one opening a day is remembered, for two weeks', () => {
+  const noon = new Date(2026, 11, 1, 12).getTime();
+  const once = recordVisit([], noon);
+  assert.deepEqual(recordVisit(once, noon + 3_600_000), once);
+  let visits = [];
+  for (let d = 0; d < 40; d++) visits = recordVisit(visits, new Date(2026, 9, 1 + d, 12).getTime());
+  assert.equal(visits.length, 14);
+  assert.equal(new Date(visits.at(-1)).getDate(), 9);
+});
+
+test('one part-cut quilt is mentioned on days 3, 8 and 17: gaps of 3, 5 and 9 days', () => {
+  const out = run({ plans: [begun()], prefs: { ...ON, hour: 19 } });
+  assert.deepEqual(
+    out.map((n) => new Date(n.at).getDate()),
+    [17, 22, 31],
+  );
+  assert.equal(new Set(out.map((n) => n.line)).size, 3);
+});
+
+test('with several quilts the one mentioned longest ago goes first', () => {
+  const ids = run({ plans: [begun('x'), begun('y'), begun('z')] }).map((n) => n.planId);
+  assert.equal(new Set(ids).size, 3);
+});
+
 test('the chosen hour is used and quiet hours win over a bad setting', () => {
   for (const [hour, want] of [
     [17, 17],
@@ -114,17 +169,6 @@ test('at least six lines each, all different, all filled, none shouting', () => 
 test('no line twice in a row, within a plan of three or after an earlier one', () => {
   const out = run({ plans: [begun('x'), begun('y'), begun('z')] });
   assert.equal(new Set(out.map((n) => n.line)).size, 3);
-});
-
-test('one plan is not mentioned for the same reason twice within 14 days', () => {
-  const out = run({ plans: [begun()] });
-  const same = out.filter((n) => n.kind === 'cut');
-  same.slice(1).forEach((n, i) => assert.ok(n.at - same[i].at >= 14 * DAY));
-  const [later] = run({
-    plans: [begun()],
-    log: { ...EMPTY_LOG, history: [{ kind: 'cut', line: 0, at: NOW - 2 * DAY, planId: 'b' }] },
-  });
-  assert.ok(later.at >= NOW + 12 * DAY);
 });
 
 test('both reasons take turns', () => {

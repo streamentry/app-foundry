@@ -4,6 +4,7 @@ import { Stack, router, useLocalSearchParams, usePreventRemove } from 'expo-rout
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { IconName } from '@foundry/icons';
 import { useTrack } from '@foundry/telemetry';
+import { MAX_PLANS, roomFor } from '../src/core/backup.ts';
 import { MAX_PER } from '../src/core/block.ts';
 import { layOut } from '../src/core/layout.ts';
 import {
@@ -29,9 +30,9 @@ import {
   type Edge,
   type Plan,
 } from '../src/core/plan.ts';
-import { keepTrueTicks } from '../src/core/progress.ts';
+import { keepTrueTicks, prepareSave } from '../src/core/progress.ts';
 import { textLimit } from '../src/core/scale.ts';
-import { overText } from '../src/core/words.ts';
+import { counted, overText } from '../src/core/words.ts';
 import { notSaved, succeeded } from '../src/feedback.ts';
 import { refreshNudges } from '../src/services/nudges.ts';
 import { getSnapshot, newId, planById, savePlan, systemOf } from '../src/store.ts';
@@ -50,6 +51,11 @@ import {
 import { QuiltMat } from '../src/ui/Quilt.tsx';
 import { FabricPicker } from '../src/ui/Swatch.tsx';
 import { usePalette, useSides } from '../src/ui/theme.ts';
+
+/** Where the editor goes once the guard against losing changes is off. `asked` repeats what the quilter did. */
+type Leaving =
+  | { readonly to: 'nowhere' | 'asked' | 'back' | 'list' }
+  | { readonly to: 'new' | 'copy'; readonly id: string };
 
 type Change = (edit: (p: Plan) => Plan) => void;
 interface Part {
@@ -72,18 +78,18 @@ export default function Editor() {
   const [saved] = useState(() => planById(id));
   const [first] = useState(() => saved ?? startPlan());
   const [draft, setDraft] = useState(first);
-  const [leaving, setLeaving] = useState<'no' | 'saved' | 'dropped'>('no');
+  const [leaving, setLeaving] = useState<Leaving>({ to: 'nowhere' });
   const change: Change = (edit) => setDraft(edit);
   const problem = problemOf(draft);
 
-  usePreventRemove(draft !== first && leaving === 'no', ({ repeat }) => {
+  usePreventRemove(draft !== first && leaving.to === 'nowhere', ({ repeat }) => {
     Alert.alert('Discard your changes?', undefined, [
       { text: 'Keep editing', style: 'cancel' },
       {
         text: 'Discard',
         style: 'destructive',
         onPress: () => {
-          setLeaving('dropped');
+          setLeaving({ to: 'asked' });
           repeat();
         },
       },
@@ -91,12 +97,26 @@ export default function Editor() {
   });
   // Leaves only after the guard above has been switched off.
   useEffect(() => {
-    if (leaving !== 'saved') return;
-    if (saved) router.back();
-    else router.replace({ pathname: '/plan/[id]', params: { id: draft.id } });
-  }, [leaving, saved, draft.id]);
+    if (leaving.to === 'back') router.back();
+    if (leaving.to === 'list') router.dismissTo('/');
+    if (leaving.to === 'new')
+      router.replace({ pathname: '/plan/[id]', params: { id: leaving.id } });
+    if (leaving.to === 'copy') {
+      // The screens below still belong to the plan that was deleted.
+      router.dismissTo('/');
+      router.push({ pathname: '/plan/[id]', params: { id: leaving.id } });
+    }
+  }, [leaving]);
 
-  const write = (plan: Plan): void => {
+  const write = (plan: Plan, next: Leaving): void => {
+    const adds = !planById(plan.id);
+    if (adds && roomFor(getSnapshot().plans.length) === 0) {
+      Alert.alert(
+        'No room for another plan',
+        `Patchyard holds ${MAX_PLANS} plans. Delete one first.`,
+      );
+      return;
+    }
     if (!savePlan({ ...plan, updatedAt: Date.now() })) {
       notSaved();
       return;
@@ -104,22 +124,48 @@ export default function Editor() {
     succeeded();
     track('feature_used', { feature: 'plan_saved' });
     refreshNudges();
-    setLeaving('saved');
+    setLeaving(next);
   };
-  const save = (): void => {
-    const { plan, lost } = keepTrueTicks(draft);
-    if (lost === 0) {
-      write(plan);
+  const saveAsNew = (): void => {
+    const now = Date.now();
+    const copy = { ...keepTrueTicks(draft).plan, id: newId(), createdAt: now };
+    write(copy, { to: 'copy', id: copy.id });
+  };
+  const offerNew = (): void =>
+    Alert.alert('This plan was deleted', 'Save your changes as a new plan, or drop them?', [
+      { text: 'Keep editing', style: 'cancel' },
+      { text: 'Discard', style: 'destructive', onPress: () => setLeaving({ to: 'list' }) },
+      { text: 'Save as new', onPress: saveAsNew },
+    ]);
+  /** `agreed` is the warning the quilter said yes to. If the saved plan changed meanwhile, the new one is shown. */
+  const save = (agreed: string | null): void => {
+    if (!saved) {
+      write(draft, { to: 'new', id: draft.id });
       return;
     }
-    Alert.alert(
-      `${lost} ${lost === 1 ? 'cut no longer matches' : 'cuts no longer match'}`,
-      'Those lines changed size or number and will be unticked.',
-      [
-        { text: 'Keep editing', style: 'cancel' },
-        { text: 'Save', onPress: () => write(plan) },
-      ],
-    );
+    const check = prepareSave(first, draft, planById(saved.id));
+    if (check.kind === 'deleted') {
+      offerNew();
+      return;
+    }
+    const warning = [
+      check.newer
+        ? 'This plan was changed elsewhere since you opened it. Saving replaces that.'
+        : '',
+      check.lost > 0
+        ? `${counted(check.lost, 'cut')} no longer ${check.lost === 1 ? 'matches' : 'match'} and will be unticked.`
+        : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
+    if (warning === '' || warning === agreed) {
+      write(check.plan, { to: 'back' });
+      return;
+    }
+    Alert.alert('Save anyway?', warning, [
+      { text: 'Keep editing', style: 'cancel' },
+      { text: 'Save', onPress: () => save(warning) },
+    ]);
   };
 
   const width = window.width - 2 * sides.paddingStart;
@@ -192,7 +238,7 @@ export default function Editor() {
           icon="save"
           label="Save plan"
           disabled={problem !== null}
-          onPress={save}
+          onPress={() => save(null)}
         />
       </View>
     </View>

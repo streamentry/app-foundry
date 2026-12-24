@@ -1,6 +1,6 @@
 import { Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
-import { planNudges, settleNudges } from '../core/nudges.ts';
+import { planNudges, recordVisit, settleNudges } from '../core/nudges.ts';
 import { getSnapshot, isDemo, saveSettings } from '../store.ts';
 
 const CHANNEL = 'quilt-reminders';
@@ -47,13 +47,17 @@ export function refreshNudges(visit = false): void {
       await Notifications.cancelAllScheduledNotificationsAsync();
       if (visit) await Notifications.dismissAllNotificationsAsync();
       const now = Date.now();
-      const { plans, settings } = getSnapshot();
+      const { plans, settings, settingsReadable } = getSnapshot();
+      // Without the real settings nobody can say what was agreed to, so nothing is scheduled or written.
+      if (!settingsReadable) return;
+      const visits = visit ? recordVisit(settings.visits, now) : settings.visits;
       const log = settleNudges(settings.log, now);
       const wanted = settings.nudges.cut || settings.nudges.shop;
       const allowed = wanted && (await Notifications.getPermissionsAsync()).granted;
-      const nudges = allowed ? planNudges({ plans, prefs: settings.nudges, now, log }) : [];
+      const nudges = allowed ? planNudges({ plans, prefs: settings.nudges, now, log, visits }) : [];
       // Saved before scheduling, so one that was scheduled is never missing from the log.
       saveSettings({
+        visits,
         log: {
           ...log,
           planned: nudges.map(({ kind, line, at, planId }) => ({ kind, line, at, planId })),

@@ -1,5 +1,5 @@
 import { UNITS } from './block.ts';
-import type { CutLine, CutPlan, StripSet, Use } from './cutlist.ts';
+import type { CutLine, CutPlan, LongPiece, StripSet, Use } from './cutlist.ts';
 import { areaText, fabricText, sizeText, type System } from './measure.ts';
 import type { Plan } from './plan.ts';
 
@@ -9,13 +9,18 @@ const PURPOSE: Readonly<Record<Use, string>> = {
   triangles: 'triangles',
   goose: 'geese',
   sky: 'goose corners',
-  sash: 'sashing',
+  sash: 'sashing between blocks',
   four: 'four-patches',
   nine: 'nine-patches',
   rails: 'rails',
   rows: 'sashing between rows',
   border: 'border',
   binding: 'binding',
+};
+const PLACE: Readonly<Record<LongPiece['place'], string>> = {
+  sides: 'the sides',
+  ends: 'top and bottom',
+  rows: 'sashing between rows',
 };
 export const counted = (n: number, one: string, many = `${one}s`): string =>
   `${n} ${n === 1 ? one : many}`;
@@ -31,6 +36,13 @@ export const cutTitle = (
 /** What happens to the strips once they are cut. */
 export function cutDetail(line: CutLine, system: System): string {
   const purpose = line.uses.map((u) => PURPOSE[u]).join(' and ');
+  if (line.lengths.length > 0) {
+    const long = line.lengths.map(
+      (l) =>
+        `${counted(l.count, 'piece')} ${sizeText(l.length, system)} long for ${PLACE[l.place]}`,
+    );
+    return `Join end to end, then cut ${long.join(' and ')}`;
+  }
   if (line.each === null) {
     const set = line.uses.some((u) => u === 'four' || u === 'nine' || u === 'rails');
     return set ? `Keep long, sew into sets for ${purpose}` : `Join for the ${purpose}`;

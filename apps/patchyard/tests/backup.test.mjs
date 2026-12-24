@@ -1,6 +1,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { backupText, parseBackup, plansToAdd } from '../src/core/backup.ts';
+import {
+  MAX_BACKUP_BYTES,
+  MAX_PLANS,
+  backupText,
+  parseBackup,
+  plansToAdd,
+  roomFor,
+} from '../src/core/backup.ts';
 import { applyTemplate, newPlan } from '../src/core/plan.ts';
 
 const one = newPlan('in', 'p1', 'One', 1);
@@ -33,6 +40,28 @@ test('anything that is not a whole, valid backup is refused', () => {
   for (const [why, raw] of Object.entries(bad))
     assert.throws(() => parseBackup(raw), RangeError, why);
   assert.throws(() => parseBackup(JSON.stringify({ ...doc, format: 2 })), /newer version/);
+});
+
+test('as many plans as the app holds can be backed up and restored, and no more', () => {
+  const many = (n) =>
+    Array.from({ length: n }, (_, i) => ({
+      ...two,
+      id: `x${i}`,
+      cut: Array.from({ length: 50 }, (_, k) => `${k}:${'k'.repeat(60)}`),
+    }));
+  const full = backupText(many(MAX_PLANS), new Date(0));
+  assert.ok(new TextEncoder().encode(full).length <= MAX_BACKUP_BYTES);
+  assert.equal(parseBackup(full).length, MAX_PLANS);
+  assert.throws(() => backupText(many(MAX_PLANS + 1), new Date(0)), /500 plans/);
+  const over = JSON.stringify({ ...JSON.parse(text), plans: many(MAX_PLANS + 1) });
+  assert.throws(() => parseBackup(over), /500 plans/);
+});
+
+test('new and restored plans are only taken while there is room', () => {
+  assert.deepEqual(
+    [roomFor(0), roomFor(MAX_PLANS - 1), roomFor(MAX_PLANS), roomFor(MAX_PLANS + 5)],
+    [MAX_PLANS, 1, 0, 0],
+  );
 });
 
 test('restoring adds and never replaces', () => {

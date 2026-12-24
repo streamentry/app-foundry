@@ -40,6 +40,7 @@ const SWATCH_NAMES: Readonly<Record<Swatch, string>> = {
 export const swatchName = (s: Swatch): string => SWATCH_NAMES[s];
 
 export interface Fabric {
+  /** a, b, c and so on. Never given to another fabric of the plan, because ticks belong to an id. */
   readonly id: string;
   readonly name: string;
   readonly swatch: Swatch;
@@ -59,6 +60,8 @@ export interface Plan {
   readonly size: QuiltSize;
   readonly block: Block;
   readonly fabrics: readonly Fabric[];
+  /** How many fabric ids this plan has ever used. */
+  readonly nextFabric: number;
   readonly sash: Edge;
   readonly border: Edge;
   readonly binding: Edge;
@@ -81,7 +84,17 @@ export const MAX_FABRICS = 6;
 export const MAX_BLOCKS = 30;
 export const MAX_NAME = 40;
 export const SPARES: readonly number[] = [0, 5, 10];
-const FABRIC_IDS = ['a', 'b', 'c', 'd', 'e', 'f'] as const;
+
+const LETTERS = 26;
+const FABRIC_ID = /^[a-z]{1,3}$/;
+const MOST_FABRIC_IDS = LETTERS + LETTERS ** 2 + LETTERS ** 3;
+/** 0 is a, 25 is z, 26 is aa, as columns are named in a spreadsheet. */
+function fabricId(n: number): string {
+  const last = String.fromCharCode(97 + (n % LETTERS));
+  return n < LETTERS ? last : fabricId(Math.floor(n / LETTERS) - 1) + last;
+}
+const fabricIndex = (id: string): number =>
+  [...id].reduce((n, c) => (n + 1) * LETTERS + c.charCodeAt(0) - 97, -1);
 
 export interface Template {
   readonly id: string;
@@ -228,6 +241,7 @@ export function newPlan(system: System, id: string, name: string, now: number): 
     size: d.size,
     block: { size: d.block, per: first.per, cells: first.cells },
     fabrics: [fabricOf('a', 'indigo'), fabricOf('b', 'cream')],
+    nextFabric: 2,
     sash: { width: 0, fabric: 'a' },
     border: { width: 0, fabric: 'a' },
     binding: { width: d.binding, fabric: 'a' },
@@ -261,10 +275,13 @@ export function problemOf(plan: Plan): Problem | null {
 }
 
 export function addFabric(plan: Plan): Plan {
-  if (plan.fabrics.length >= MAX_FABRICS) return plan;
-  const id = FABRIC_IDS.find((i) => !plan.fabrics.some((f) => f.id === i))!;
+  if (plan.fabrics.length >= MAX_FABRICS || plan.nextFabric >= MOST_FABRIC_IDS) return plan;
   const swatch = SWATCHES.find((s) => !plan.fabrics.some((f) => f.swatch === s))!;
-  return { ...plan, fabrics: [...plan.fabrics, fabricOf(id, swatch)] };
+  return {
+    ...plan,
+    fabrics: [...plan.fabrics, fabricOf(fabricId(plan.nextFabric), swatch)],
+    nextFabric: plan.nextFabric + 1,
+  };
 }
 
 /** Its places go to the first fabric that is left. The last fabric cannot be removed. */
@@ -305,7 +322,11 @@ export function applyTemplate(plan: Plan, id: string): Plan {
       ...template.cells.flatMap((c) => c.fabrics.map((f) => RAILS.findIndex((r) => r === f))),
     ) + 1;
   let next = plan;
-  while (next.fabrics.length < needed) next = addFabric(next);
+  while (next.fabrics.length < needed) {
+    const more = addFabric(next);
+    if (more === next) return plan;
+    next = more;
+  }
   const real = (f: string): string => next.fabrics[RAILS.findIndex((r) => r === f)]!.id;
   const cells = template.cells.map((c) => ({ ...c, fabrics: c.fabrics.map(real) }));
   return settleBlock({ ...next, block: { size: next.block.size, per: template.per, cells } });
@@ -411,7 +432,7 @@ function readFabrics(v: unknown): readonly Fabric[] {
   const fabrics = listOf(v, MAX_FABRICS, 'fabrics').map((raw): Fabric => {
     const f = fieldsOf(raw, 'fabric');
     return {
-      id: oneOf<string>(f.id, FABRIC_IDS, 'fabric id'),
+      id: typeof f.id === 'string' && FABRIC_ID.test(f.id) ? f.id : fail('fabric id'),
       name: textOf(f.name, NAME_LIMIT, 'fabric name'),
       swatch: oneOf(f.swatch, SWATCHES, 'swatch'),
     };
@@ -446,6 +467,12 @@ export function parsePlan(value: unknown): Plan {
     size: readSize(f.size, system),
     block: readBlock(f.block, system, ids),
     fabrics,
+    nextFabric: whole(
+      f.nextFabric,
+      Math.max(...ids.map(fabricIndex)) + 1,
+      MOST_FABRIC_IDS,
+      'fabric count',
+    ),
     sash: edge(f.sash, 'sashing'),
     border: edge(f.border, 'border'),
     binding: {

@@ -3,7 +3,12 @@ import { randomUUID } from 'expo-crypto';
 import Storage from 'expo-sqlite/kv-store';
 import type { System } from './core/measure.ts';
 import type { Plan } from './core/plan.ts';
-import { DEFAULT_SETTINGS, parseSettings, systemForTag, type Settings } from './core/settings.ts';
+import {
+  DEFAULT_SETTINGS,
+  createSettingsFile,
+  systemForTag,
+  type Settings,
+} from './core/settings.ts';
 import { createShelf } from './core/shelf.ts';
 import { demoPlans } from './demo.ts';
 
@@ -20,27 +25,35 @@ const shelf = createShelf({
   },
 });
 
+const settingsFile = createSettingsFile({
+  get: () => Storage.getItemSync(SETTINGS),
+  set: (v) => {
+    Storage.setItemSync(SETTINGS, v);
+  },
+});
+
 export interface Snapshot {
   /** Always what is saved. A change that cannot be written is refused, not shown. */
   readonly plans: readonly Plan[];
   readonly unreadable: number;
   readonly blocked: boolean;
   readonly settings: Settings;
+  /** False when saved settings are out of reach. Defaults are used and nothing is written over them. */
+  readonly settingsReadable: boolean;
 }
 
-let snap: Snapshot = { plans: [], unreadable: 0, blocked: false, settings: DEFAULT_SETTINGS };
+let snap: Snapshot = {
+  plans: [],
+  unreadable: 0,
+  blocked: false,
+  settings: DEFAULT_SETTINGS,
+  settingsReadable: true,
+};
 let loaded = false;
 const listeners = new Set<() => void>();
 const show = (next: Partial<Snapshot>): void => {
   snap = { ...snap, ...next };
   for (const l of listeners) l();
-};
-const readSettings = (): Settings => {
-  try {
-    return parseSettings(Storage.getItemSync(SETTINGS));
-  } catch {
-    return DEFAULT_SETTINGS;
-  }
 };
 
 export const isDemo = (): boolean => DEMO;
@@ -57,7 +70,10 @@ export function load(): void {
     show({ plans: demoPlans(Date.now()), settings: { ...DEFAULT_SETTINGS, nudgeAsked: true } });
   else reload();
 }
-export const reload = (): void => show({ ...shelf.open(), settings: readSettings() });
+export function reload(): void {
+  const { settings, readable } = settingsFile.read();
+  show({ ...shelf.open(), settings, settingsReadable: readable });
+}
 
 const newestFirst = (plans: readonly Plan[]): readonly Plan[] =>
   [...plans].sort((x, y) => y.updatedAt - x.updatedAt);
@@ -95,11 +111,7 @@ export function saveSettings(change: Partial<Settings>): void {
   show({ settings: { ...snap.settings, ...change } });
   if (DEMO) return;
   // Preferences only: if the write fails, the earlier choice is back at the next launch.
-  try {
-    Storage.setItemSync(SETTINGS, JSON.stringify(snap.settings));
-  } catch {
-    /* see above */
-  }
+  settingsFile.write(snap.settings);
 }
 
 const deviceTag = (): string => {

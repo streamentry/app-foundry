@@ -43,7 +43,7 @@ function PlanView({ plan }: { plan: Plan }) {
   const sides = useSides();
   const window = useWindowDimensions();
   const track = useTrack();
-  const { settings } = useStore();
+  const { settings, settingsReadable } = useStore();
   const lastTap = useRef(0);
   const result = useMemo(() => workOut(plan), [plan]);
   const cloth = useMemo(() => clothOf(plan.fabrics), [plan.fabrics]);
@@ -54,8 +54,10 @@ function PlanView({ plan }: { plan: Plan }) {
 
   const toggle = (key: string): void => {
     const now = Date.now();
-    // Read again, because two taps can arrive before the screen is drawn.
-    const { plan: changed, finishedFabric } = toggleCut(planById(plan.id) ?? plan, key, now);
+    // Read again, because two taps can arrive before the screen is drawn. A deleted plan is not brought back.
+    const current = planById(plan.id);
+    if (!current) return;
+    const { plan: changed, finishedFabric } = toggleCut(current, key, now);
     if (!savePlan(changed)) {
       notSaved();
       return;
@@ -131,7 +133,9 @@ function PlanView({ plan }: { plan: Plan }) {
           {over ? <Note icon="ruler">{over}</Note> : null}
         </View>
         <Shopping plan={plan} result={result} />
-        {settings.nudgeAsked || tallyOf(plan, result).cut === 0 ? null : <ReminderOffer />}
+        {!settingsReadable || settings.nudgeAsked || tallyOf(plan, result).cut === 0 ? null : (
+          <ReminderOffer />
+        )}
         {result.fabrics.map((f) => (
           <Panel key={f.fabric.id} style={{ gap: 6 }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingBottom: 4 }}>
@@ -281,7 +285,7 @@ function ReminderOffer() {
   const p = usePalette();
   const accept = async (): Promise<void> => {
     const allowed = await allowNudges();
-    saveSettings({ nudgeAsked: true, nudges: { cut: allowed, shop: allowed, hour: 10 } });
+    saveSettings({ nudgeAsked: true, nudges: { cut: allowed, shop: allowed, hour: null } });
     refreshNudges();
     if (!allowed)
       Alert.alert('Notifications are off', 'You can allow them in the phone’s settings.', [

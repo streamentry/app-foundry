@@ -4,6 +4,7 @@ import {
   EMPTY_LOG,
   LATEST_HOUR,
   LINES,
+  MAX_VISITS,
   NUDGE_KINDS,
   type NudgeLog,
   type NudgePrefs,
@@ -16,12 +17,15 @@ export interface Settings {
   readonly nudges: NudgePrefs;
   /** The reminder offer was answered. */
   readonly nudgeAsked: boolean;
+  /** When the app was first opened on recent days, to find the usual hour. */
+  readonly visits: readonly number[];
   readonly log: NudgeLog;
 }
 export const DEFAULT_SETTINGS: Settings = {
   system: null,
-  nudges: { cut: false, shop: false, hour: 10 },
+  nudges: { cut: false, shop: false, hour: null },
   nudgeAsked: false,
+  visits: [],
   log: EMPTY_LOG,
 };
 
@@ -50,6 +54,38 @@ function sentOf(v: unknown): readonly SentNudge[] {
   });
 }
 
+/** Where the settings are kept. Each call is atomic on its own. */
+export interface SettingsDrawer {
+  get(): string | null;
+  set(value: string): void;
+}
+
+/** Writes only after a successful read, so defaults can never replace settings that are merely out of reach. */
+export function createSettingsFile(drawer: SettingsDrawer) {
+  let readable = false;
+  return {
+    read(): { readonly settings: Settings; readonly readable: boolean } {
+      try {
+        const settings = parseSettings(drawer.get());
+        readable = true;
+        return { settings, readable };
+      } catch {
+        readable = false;
+        return { settings: DEFAULT_SETTINGS, readable };
+      }
+    },
+    write(settings: Settings): boolean {
+      if (!readable) return false;
+      try {
+        drawer.set(JSON.stringify(settings));
+        return true;
+      } catch {
+        return false;
+      }
+    },
+  };
+}
+
 /** Preferences only: whatever cannot be read goes back to its default, and reminders default to off. */
 export function parseSettings(raw: string | null): Settings {
   let value: unknown = null;
@@ -72,6 +108,7 @@ export function parseSettings(raw: string | null): Settings {
           : DEFAULT_SETTINGS.nudges.hour,
     },
     nudgeAsked: f.nudgeAsked === true,
+    visits: Array.isArray(f.visits) ? f.visits.filter(isCount).slice(-MAX_VISITS) : [],
     log: {
       ignored: isCount(log.ignored) ? log.ignored : 0,
       history: sentOf(log.history),

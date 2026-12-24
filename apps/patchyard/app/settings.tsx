@@ -3,7 +3,7 @@ import { Alert, Linking, ScrollView } from 'react-native';
 import Constants from 'expo-constants';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { TelemetryConsentToggle } from '@foundry/telemetry';
-import { plansToAdd } from '../src/core/backup.ts';
+import { MAX_PLANS, plansToAdd, roomFor } from '../src/core/backup.ts';
 import type { System } from '../src/core/measure.ts';
 import type { NudgeKind } from '../src/core/nudges.ts';
 import { counted } from '../src/core/words.ts';
@@ -16,13 +16,25 @@ import {
   deleteAll,
   getSnapshot,
   newId,
+  reload,
   saveSettings,
   systemOf,
   useStore,
 } from '../src/store.ts';
-import { Heading, LinkRow, Options, Panel, SwitchRow, Txt } from '../src/ui/kit.tsx';
+import {
+  ActionButton,
+  Heading,
+  LinkRow,
+  Note,
+  Options,
+  Panel,
+  SwitchRow,
+  Txt,
+} from '../src/ui/kit.tsx';
 import { usePalette, useSides } from '../src/ui/theme.ts';
 
+/** Follows the hour the app is usually opened. */
+const USUAL = 'usual';
 const HOURS = [8, 10, 13, 17, 20] as const;
 const hourText = (h: number): string =>
   new Date(2026, 0, 1, h).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
@@ -34,7 +46,7 @@ export default function SettingsScreen() {
   const p = usePalette();
   const sides = useSides();
   const inset = useSafeAreaInsets();
-  const { plans, unreadable, blocked, settings } = useStore();
+  const { plans, unreadable, blocked, settings, settingsReadable } = useStore();
   const [busy, setBusy] = useState(false);
   const { nudges } = settings;
 
@@ -73,6 +85,14 @@ export default function SettingsScreen() {
       Alert.alert('Nothing to add', 'Every plan in this backup is already here.');
       return;
     }
+    const room = roomFor(getSnapshot().plans.length);
+    if (add.length > room) {
+      Alert.alert(
+        'Not enough room',
+        `Patchyard holds ${MAX_PLANS} plans. This backup adds ${add.length} and there is room for ${room}. Nothing was restored.`,
+      );
+      return;
+    }
     if (!addPlans(add)) {
       notSaved();
       return;
@@ -106,51 +126,78 @@ export default function SettingsScreen() {
     <ScrollView
       contentContainerStyle={{ ...sides, paddingTop: 4, paddingBottom: inset.bottom + 24, gap: 16 }}
     >
-      <Panel>
-        <Heading>New plans use</Heading>
-        <Options<System>
-          name="Units for new plans"
-          value={systemOf(settings)}
-          options={[
-            { value: 'in', label: 'Inches' },
-            { value: 'cm', label: 'Centimeters' },
-          ]}
-          onChange={(system) => saveSettings({ system })}
-        />
-      </Panel>
-      <Panel style={{ gap: 8 }}>
-        <Heading>Reminders</Heading>
-        <SwitchRow
-          icon="cut"
-          label="The next cut on a quilt I started"
-          value={nudges.cut}
-          onChange={(on) => {
-            void setNudge('cut', on);
-          }}
-        />
-        <SwitchRow
-          icon="cart"
-          label="What to buy, on a Saturday"
-          value={nudges.shop}
-          onChange={(on) => {
-            void setNudge('shop', on);
-          }}
-        />
-        {nudges.cut || nudges.shop ? (
-          <Options
-            name="Time of day"
-            value={nudges.hour}
-            options={HOURS.map((h) => ({ value: h as number, label: hourText(h) }))}
-            onChange={(hour) => {
-              saveSettings({ nudges: { ...nudges, hour } });
+      {settingsReadable ? null : (
+        <Panel>
+          <Note icon="warning" tone="alert">
+            Your settings could not be read. Nothing was changed.
+          </Note>
+          <ActionButton
+            icon="restore"
+            label="Try again"
+            onPress={() => {
+              reload();
               refreshNudges();
             }}
+            style={{ backgroundColor: p.ground, alignSelf: 'flex-start' }}
           />
-        ) : null}
-        <Txt size={14} tone="soft">
-          Days apart, and fewer if you ignore them.
-        </Txt>
-      </Panel>
+        </Panel>
+      )}
+      {settingsReadable ? (
+        <>
+          <Panel>
+            <Heading>New plans use</Heading>
+            <Options<System>
+              name="Units for new plans"
+              value={systemOf(settings)}
+              options={[
+                { value: 'in', label: 'Inches' },
+                { value: 'cm', label: 'Centimeters' },
+              ]}
+              onChange={(system) => saveSettings({ system })}
+            />
+          </Panel>
+          <Panel style={{ gap: 8 }}>
+            <Heading>Reminders</Heading>
+            <SwitchRow
+              icon="cut"
+              label="The next cut on a quilt I started"
+              value={nudges.cut}
+              onChange={(on) => {
+                void setNudge('cut', on);
+              }}
+            />
+            <SwitchRow
+              icon="cart"
+              label="What to buy, on a Saturday"
+              value={nudges.shop}
+              onChange={(on) => {
+                void setNudge('shop', on);
+              }}
+            />
+            {nudges.cut || nudges.shop ? (
+              <Options<string | number>
+                name="Time of day"
+                value={nudges.hour ?? USUAL}
+                options={[
+                  {
+                    value: USUAL,
+                    label: 'Usual time',
+                    spoken: 'The time you usually open the app',
+                  },
+                  ...HOURS.map((h) => ({ value: h, label: hourText(h) })),
+                ]}
+                onChange={(h) => {
+                  saveSettings({ nudges: { ...nudges, hour: typeof h === 'number' ? h : null } });
+                  refreshNudges();
+                }}
+              />
+            ) : null}
+            <Txt size={14} tone="soft">
+              Days apart, and fewer if you ignore them.
+            </Txt>
+          </Panel>
+        </>
+      ) : null}
       <Panel style={{ gap: 4 }}>
         <Heading>Your data</Heading>
         <LinkRow

@@ -14,6 +14,42 @@ test('a line is an instruction: strips first, then what to cut from them', () =>
   assert.equal(cutDetail(binding, 'in'), 'Join for the binding');
 });
 
+test('borders and sashing say how long each piece must be', () => {
+  // 4 x 4 blocks of 12 in, 2 in sashing, 6 in border. Inside the border: 4 x 12 + 3 x 2 = 54 in, + 1/2 in = 54 1/2 in.
+  // Top and bottom run across both side borders: 54 + 12 = 66 in, + 1/2 in = 66 1/2 in.
+  const p = {
+    ...plan(),
+    size: { kind: 'grid', across: 4, down: 4 },
+    sash: { width: 32, fabric: 'b' },
+    border: { width: 96, fabric: 'a' },
+  };
+  const r = workOut(p);
+  const detail = (use) =>
+    cutDetail(
+      r.fabrics.flatMap((f) => f.lines).find((l) => l.uses.includes(use)),
+      'in',
+    );
+  assert.equal(
+    detail('border'),
+    'Join end to end, then cut 2 pieces 54 1/2 in long for the sides and 2 pieces 66 1/2 in long for top and bottom',
+  );
+  assert.equal(
+    detail('rows'),
+    'Join end to end, then cut 3 pieces 54 1/2 in long for sashing between rows',
+  );
+  assert.equal(
+    detail('sash'),
+    '12 pieces of 2 1/2 × 12 1/2 in for sashing between blocks, 3 per strip',
+  );
+  const text = planText(p, r);
+  for (const part of [
+    '54 1/2 in long for the sides',
+    '66 1/2 in long for top and bottom',
+    '3 pieces 54 1/2 in long',
+  ])
+    assert.ok(text.includes(part), part);
+});
+
 test('one strip is one strip', () => {
   const p = applyTemplate(
     { ...plan(), size: { kind: 'grid', across: 1, down: 1 }, binding: { width: 0, fabric: 'a' } },

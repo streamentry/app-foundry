@@ -1,8 +1,15 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { workOut } from '../src/core/cutlist.ts';
-import { newPlan } from '../src/core/plan.ts';
-import { keepTrueTicks, lastCut, nextCut, tallyOf, toggleCut } from '../src/core/progress.ts';
+import { addFabric, applyTemplate, newPlan, removeFabric } from '../src/core/plan.ts';
+import {
+  keepTrueTicks,
+  lastCut,
+  nextCut,
+  prepareSave,
+  tallyOf,
+  toggleCut,
+} from '../src/core/progress.ts';
 
 // Default plan: fabric a has two lines (squares, binding), fabric b one.
 const plan = () => newPlan('in', 'p', 'Porch quilt', 0);
@@ -51,6 +58,54 @@ test('finishing a fabric counts once, however often it is unticked and ticked ag
   assert.equal(off.finishedFabric, false);
   assert.equal(toggleCut(off.plan, a2, 4).finishedFabric, false);
   assert.equal(toggleCut(two.plan, b1, 5).finishedFabric, true);
+});
+
+test('a fabric added after one was removed does not inherit its ticks', () => {
+  const p = applyTemplate(plan(), 'rails');
+  const third = workOut(p).fabrics[2];
+  const ticked = third.lines.reduce((q, l) => toggleCut(q, l.key, 1).plan, p);
+  const swapped = applyTemplate(addFabric(removeFabric(ticked, third.fabric.id)), 'rails');
+  const { plan: kept, lost } = keepTrueTicks(swapped);
+  assert.deepEqual([kept.cut, lost], [[], third.lines.length]);
+});
+
+test('saving an edit keeps ticks made after the editor was opened', () => {
+  const opened = plan();
+  const [first, second] = keys(opened);
+  const stored = cutAll(opened, [first, second]);
+  const r = prepareSave(opened, { ...opened, name: 'Renamed' }, stored);
+  assert.deepEqual([r.kind, r.lost, r.newer], ['ready', 0, false]);
+  assert.deepEqual([r.plan.name, r.plan.cut, r.plan.lastCutAt], ['Renamed', [first, second], 2]);
+  assert.deepEqual(r.plan.finished, stored.finished);
+  // The same rule as for any edit: a tick on a line the draft changes is lost and counted.
+  const wide = prepareSave(
+    opened,
+    { ...opened, binding: { ...opened.binding, width: 48 } },
+    stored,
+  );
+  assert.deepEqual([wide.plan.cut, wide.lost], [[first], 1]);
+});
+
+test('unticking after the editor was opened is kept too', () => {
+  const stored = plan();
+  const opened = cutAll(stored, [keys(stored)[0]]);
+  assert.deepEqual(prepareSave(opened, { ...opened, name: 'x' }, stored).plan.cut, []);
+});
+
+test('a plan that was deleted is not saved over nothing', () => {
+  assert.deepEqual(prepareSave(plan(), plan(), undefined), { kind: 'deleted' });
+});
+
+test('a plan edited elsewhere since is reported, and its new fabrics do not pass on their ticks', () => {
+  const opened = plan();
+  const other = applyTemplate(opened, 'rails');
+  const third = workOut(other).fabrics[2];
+  const stored = { ...toggleCut(other, third.lines[0].key, 5).plan, updatedAt: 9 };
+  // The old editor adds its own third fabric, which gets the same id.
+  const draft = applyTemplate(opened, 'rails');
+  const r = prepareSave(opened, draft, stored);
+  assert.deepEqual([r.kind, r.newer, r.plan.cut, r.lost], ['ready', true, [], 1]);
+  assert.ok(r.plan.nextFabric >= stored.nextFabric);
 });
 
 test('an edit keeps ticks only on lines that did not change, and says how many were lost', () => {

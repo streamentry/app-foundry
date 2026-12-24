@@ -2,11 +2,17 @@ import { parsePlan, type Plan } from './plan.ts';
 
 const APP = 'patchyard';
 const FORMAT = 1;
+/** The most plans the app holds, so that whatever is saved also fits in a backup and comes back from it. */
 export const MAX_PLANS = 500;
-export const MAX_BACKUP_BYTES = 5_000_000;
+export const MAX_BACKUP_BYTES = 20_000_000;
 
-export const backupText = (plans: readonly Plan[], now: Date): string =>
-  JSON.stringify({ app: APP, format: FORMAT, savedAt: now.toISOString(), plans }, null, 1);
+/** How many more plans can be saved. */
+export const roomFor = (saved: number): number => Math.max(0, MAX_PLANS - saved);
+
+export function backupText(plans: readonly Plan[], now: Date): string {
+  if (plans.length > MAX_PLANS) throw new RangeError(`A backup holds up to ${MAX_PLANS} plans.`);
+  return JSON.stringify({ app: APP, format: FORMAT, savedAt: now.toISOString(), plans });
+}
 
 /** Checks the whole file before returning anything. The messages are shown to the quilter. */
 export function parseBackup(text: string): readonly Plan[] {
@@ -20,8 +26,10 @@ export function parseBackup(text: string): readonly Plan[] {
     throw new RangeError('This file is not a Patchyard backup.');
   if (typeof doc.format === 'number' && doc.format > FORMAT)
     throw new RangeError('This backup was made by a newer version. Update Patchyard first.');
-  if (doc.format !== FORMAT || !Array.isArray(doc.plans) || doc.plans.length > MAX_PLANS)
+  if (doc.format !== FORMAT || !Array.isArray(doc.plans))
     throw new RangeError('This backup is damaged. Nothing was restored.');
+  if (doc.plans.length > MAX_PLANS)
+    throw new RangeError(`This backup has more than ${MAX_PLANS} plans. Nothing was restored.`);
   let plans: readonly Plan[];
   try {
     plans = doc.plans.map(parsePlan);
