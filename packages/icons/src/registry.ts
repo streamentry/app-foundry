@@ -166,6 +166,10 @@ export const ICONS = {
   outbound: { ios: 'arrow.up.right', android: 'north_east' },
   inbound: { ios: 'arrow.down.left', android: 'south_west' },
   becomes: { ios: 'arrow.forward', android: 'arrow_forward' },
+  // Cutting tests (Cutweigh)
+  cut: { ios: 'scissors', android: 'content_cut' },
+  byproduct: { ios: 'arrow.triangle.2.circlepath', android: 'autorenew' },
+  again: { ios: 'repeat', android: 'repeat' },
 } as const satisfies Record<string, PlatformSymbol>;
 
 export type IconName = keyof typeof ICONS;
