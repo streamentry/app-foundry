@@ -21,7 +21,7 @@ rank,queue,family,reference,working_title,next_step,existing_path,target_user,co
 20,Shortlist,Professional,Q26-A03,Catering portion calculator,Explore concept,,Caterers,Scale portions into a shopping list by event,catering portion calculator,coldhold,,,Scale two event menus and compare missed ingredients with a spreadsheet.
 21,Research,Professional,AF-010,Repair Job Ledger,Review project,apps/ideas/service-warranty-jobs,Repair technicians,"Record work, parts and follow-up",repair job tracker,liftsheet,,,
 22,Research,Home,AF-026,Moving Box Inventory,Review project,apps/ideas/moving-box-inventory,Moving households,Find items by box number,moving box inventory app,,,,
-23,Research,Professional,Q26-A06,Farm harvest log,Explore concept,,Market gardeners,Link harvested weights to beds and sales lots,farm harvest log,,,,
+23,Research,Professional,Q26-A06,Farm harvest log,Finish build and device checks,apps/furrowlot,Market gardeners,Link harvested weights to beds and sales lots,farm harvest log,,,,
 24,Research,Hobbies and animals,AF-112,Chicken Egg Tracker: HenTally,Review project,apps/ideas/hen-tally,Backyard chicken and hobby flock keepers,Record daily egg counts and optional expense notes,chicken egg tracker,scalerota,,,
 25,Research,Personal,AF-087,Trip Cost Split Notebook,Review project,apps/ideas/shared-cost-split-offline,Travel groups,Settle manual shared expenses,group travel expenses split,,bill splitter,6,
 26,Research,Professional,Q26-A07,Shelf expiry tracker,Explore concept,,Small grocers,Queue batches by date and log markdowns,shelf expiry tracker,coldhold,,,

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="-256 -256 1536 1536">
+  <title>Furrowlot icon</title>
+  <g>
+    <rect x="168" y="232" width="688" height="140" rx="16" fill="#E9DCC8"/>
+    <path d="M184 232h424v140H184a16 16 0 0 1-16-16V248a16 16 0 0 1 16-16z" fill="#5FA85A"/>
+    <path d="M168 279h688M168 325h688" stroke="#22180F" stroke-opacity=".38" stroke-width="7"/>
+    <rect x="168" y="442" width="520" height="140" rx="16" fill="#E9DCC8"/>
+    <path d="M184 442h196v140H184a16 16 0 0 1-16-16V458a16 16 0 0 1 16-16z" fill="#5FA85A"/>
+    <path d="M168 489h520M168 535h520" stroke="#22180F" stroke-opacity=".38" stroke-width="7"/>
+    <rect x="168" y="652" width="372" height="140" rx="16" fill="#E9DCC8"/>
+    <path d="M184 652h280v140H184a16 16 0 0 1-16-16V668a16 16 0 0 1 16-16z" fill="#5FA85A"/>
+    <path d="M168 699h372M168 745h372" stroke="#22180F" stroke-opacity=".38" stroke-width="7"/>
+  </g>
+  <g transform="rotate(-14 760 690)">
+    <path d="M640 628h180a16 16 0 0 1 16 16v92a16 16 0 0 1-16 16H640l-50-62z" fill="#F2B866"/>
+    <circle cx="640" cy="690" r="17" fill="#22180F"/>
+    <path d="M690 668h104M690 712h72" stroke="#22180F" stroke-width="14" stroke-linecap="round"/>
+  </g>
+</svg>

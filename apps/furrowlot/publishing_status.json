@@ -1,0 +1,35 @@
+{
+  "product": "Furrowlot",
+  "type": "app",
+  "bundle_id": "app.runlumi.tiniapps.furrowlot",
+  "version": "1.0.0",
+  "build": "1",
+  "commit": null,
+  "stage": "building",
+  "demand_validated": false,
+  "updated_at": "2026-12-24T11:10:00+07:00",
+  "stores": {
+    "app_store": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "gate_failed",
+      "reason": "No record exists; not created. Release gates without evidence: no simulator or device run (the simulator tool refuses scheduled sessions), no screenshots, no signed build, release:check not run, competitor comparison not done, no independent QA scores. Separately, all launch-factory submissions are stopped since Apple's 4.3(a) rejection of Billable for Mac on 2026-12-23, until the owner lifts the stop.",
+      "next_action": "In a session the owner starts by hand, run the app on iPhone and iPad simulators and fix what is seen.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": null
+    },
+    "google_play": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "gate_failed",
+      "reason": "Play Console not checked. No native Android build; never run on an emulator or device; no screenshots, no signed build, release:check not run, competitor comparison not done. Separately, all launch-factory submissions are stopped since Apple's 4.3(a) rejection of Billable for Mac on 2026-12-23, until the owner lifts the stop.",
+      "next_action": "After the iPhone run, build and run the Android app on an emulator in an attended session.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": null
+    }
+  }
+}
