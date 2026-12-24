@@ -4,21 +4,21 @@
   "bundle_id": "app.runlumi.tiniapps.patchyard",
   "version": "1.0.0",
   "build": "1",
-  "commit": "281b9835",
+  "commit": "d5ed0b78",
   "stage": "building",
   "demand_validated": false,
-  "updated_at": "2026-12-24T19:20:00+07:00",
+  "updated_at": "2026-12-24T20:42:00+07:00",
   "stores": {
     "app_store": {
-      "status": "blocked",
+      "status": "uploaded",
       "published": false,
-      "store_id": null,
+      "store_id": "6851716341",
       "reason_code": "gate_failed",
-      "reason": "Never seen running: the session that built it was not allowed to use a simulator, emulator or phone. Missing: any screen check, physical-device QA, scored QA checklist, performance measurements, evidence that it beats rivals (none was installed), five target users, human review of the reminder lines, a second review of the review fixes, screenshots, a signed build, deployed site pages, languages other than English and release:check. No App Store Connect record for this bundle ID was looked up or created. Submissions of new products by launch-factory are also stopped until the owner responds: Apple rejected Billable for Mac under 4.3(a) on 2026-12-23; it was still REJECTED when the App Store Connect API was read on 2026-12-24 at 18:32 (143 apps, 20 waiting for review, 12 rejected). Apple's answer to the appeal of 08:42 was not read in this run: App Store Connect asked for a sign-in.",
-      "next_action": "Run the app on an iPhone and an iPad simulator in an attended session and fix what is found.",
+      "reason": "Uploaded for TestFlight only, at the owner's request (\"submit all\", 2026-12-24 evening): App Store Connect record created, signed build 1.0.0 (1) made from d5ed0b78 with scripts/store/local-build.sh and uploaded at 20:31; Apple lists it as VALID (API read 20:40). Not submitted for review. Still missing for a submission: any run on a simulator or device (this session is not allowed to use one), screenshots, listing text and App Privacy answers in App Store Connect, deployed privacy and support pages, scored QA checklist, performance figures, a rival comparison on a phone, release:check. Apple's 4.3(a) rejection of Billable for Mac is still open (appeal of 08:42 unanswered at 20:25).",
+      "next_action": "The owner runs build 1 from TestFlight on an iPhone; then a session the owner starts by hand takes screenshots and submits.",
       "owner_action_required": true,
       "retry_after": null,
-      "checked_at": null
+      "checked_at": "2026-12-24T20:40:17+07:00"
     },
     "google_play": {
       "status": "blocked",
