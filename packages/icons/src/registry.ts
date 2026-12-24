@@ -166,6 +166,20 @@ export const ICONS = {
   outbound: { ios: 'arrow.up.right', android: 'north_east' },
   inbound: { ios: 'arrow.down.left', android: 'south_west' },
   becomes: { ios: 'arrow.forward', android: 'arrow_forward' },
+  // Sprinkler yards (Zoneflag). The four arrows move a flag on a photo, so they never flip.
+  flag: { ios: 'flag.fill', android: 'flag' },
+  walk: { ios: 'figure.walk', android: 'directions_walk' },
+  sprinkler: { ios: 'sprinkler.and.droplets', android: 'sprinkler' },
+  valve: { ios: 'spigot', android: 'faucet' },
+  pipe: { ios: 'pipe.and.drop', android: 'plumbing' },
+  cable: { ios: 'cable.connector', android: 'cable' },
+  sketch: { ios: 'square.grid.3x3', android: 'grid_4x4' },
+  library: { ios: 'photo.on.rectangle', android: 'photo_library' },
+  checklist: { ios: 'checklist', android: 'checklist' },
+  moveUp: { ios: 'arrow.up', android: 'arrow_upward' },
+  moveDown: { ios: 'arrow.down', android: 'arrow_downward' },
+  moveLeft: { ios: 'arrow.left', android: 'arrow_back' },
+  moveRight: { ios: 'arrow.right', android: 'arrow_forward' },
 } as const satisfies Record<string, PlatformSymbol>;
 
 export type IconName = keyof typeof ICONS;
