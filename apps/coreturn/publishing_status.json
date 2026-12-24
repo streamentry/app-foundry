@@ -4,10 +4,10 @@
   "bundle_id": "app.runlumi.tiniapps.coreturn",
   "version": "1.0.0",
   "build": "1",
-  "commit": "pending",
+  "commit": "b50a0f84",
   "stage": "building",
   "demand_validated": false,
-  "updated_at": "2026-12-25T01:10:00+07:00",
+  "updated_at": "2026-12-25T01:16:00+07:00",
   "stores": {
     "app_store": {
       "status": "blocked",
