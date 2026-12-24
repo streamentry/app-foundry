@@ -1,0 +1,90 @@
+---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Skeinlot privacy"
+  description="Where Skeinlot keeps your yarn stash, what a backup, CSV or shopping list contains, what shows on a lock screen, and the statistics we receive."
+  path="/skeinlot/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Skeinlot · Privacy</p>
+    <h1>Your stash stays yours</h1>
+    <p class="updated-line">Effective December 24, 2026</p>
+
+    {!supportEmail && (
+      <aside class="draft-notice" aria-label="Publication status">
+        <strong>Pre-release notice</strong>
+        <p>The privacy contact is not set yet. This page is not ready to serve as the store privacy policy.</p>
+      </aside>
+    )}
+
+    <div class="prose-block">
+      <h2>In short</h2>
+      <p>
+        Yarns, dye lots, places, projects and notes are stored on your device. Skeinlot has no account and we have no
+        copy. We do receive anonymous usage statistics, which you can switch off.
+      </p>
+
+      <h2>What is kept on the device</h2>
+      <p>
+        The current stash and your settings, and a few things the app notes for itself:
+      </p>
+      <ul>
+        <li>for the nudges, the hours you usually open it and which nudges were shown;</li>
+        <li>the day of your last backup;</li>
+        <li>for the rating prompt, how many tasks you finished, on which recent days, and when it last asked;</li>
+        <li>for the usage statistics, your choice, a random install ID and the events not sent yet.</li>
+      </ul>
+      <p>
+        It also keeps the last few versions of the stash, so that a damaged one can be
+        replaced. Something you delete can therefore remain in those versions until you have made about five more
+        changes. A version that could not be read is kept until you delete the app. If your phone makes device backups,
+        they may include all of this.
+      </p>
+
+      <h2>What you can send, and what is in it</h2>
+      <table>
+        <thead>
+          <tr><th scope="col">You send</th><th scope="col">It contains</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Shopping list, as text or CSV</td><td>Project names, yarns, colors, dye lots and amounts to buy</td></tr>
+          <tr><td>Yarn list as CSV</td><td>Yarns, colors, dye lots, amounts, places and lengths, without projects or notes</td></tr>
+          <tr><td>Backup</td><td>Everything, with notes and settings. The file is not encrypted</td></tr>
+          <tr><td>Copy of a damaged stash</td><td>The saved data as it is, which can include notes</td></tr>
+        </tbody>
+      </table>
+      <p>
+        You choose where each one goes in your phone's share sheet. For a file, the app first writes a temporary copy.
+        On iPhone and iPad it is removed when the share sheet closes; on Android at your next export, after a restore,
+        or when the app starts again.
+      </p>
+
+      <h2>On your lock screen</h2>
+      <p>
+        If you allow nudges, they name the yarn and often the project. That matters if the project is a present for
+        somebody who sees your phone. They are scheduled by the device itself, with no push service, and can be turned
+        off in Settings.
+      </p>
+
+      <UsageStatistics appName="Skeinlot" />
+
+      <h2>Deleting</h2>
+      <p>
+        You can delete lots, yarns and projects one at a time. Deleting the app removes everything it stored on the
+        device. Files and messages you sent stay where you sent them.
+      </p>
+
+      <h2>Children</h2>
+      <p>Skeinlot is made for a general audience and does not knowingly collect information from children.</p>
+
+      <h2>Questions</h2>
+      {supportEmail ? <p>Write to <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </div>
+  </article>
+</SiteLayout>

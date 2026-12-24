@@ -1,0 +1,58 @@
+{
+  "id": "skeinlot",
+  "primaryQuery": "yarn stash tracker",
+  "h1": "Skeinlot: a yarn stash tracker that thinks in dye lots",
+  "answer": "Skeinlot is a free yarn stash tracker for iPhone, iPad and Android that answers one question before you cast on: does a single dye lot cover this project? If it does, you hold the skeins. If not, it says how many to buy, and of which lot. It works offline and without an account.",
+  "facts": {
+    "price": "Free. No ads, nothing to buy in the app",
+    "highlight": "Checks one dye lot against what the pattern asks for",
+    "export": "Yarn list and shopping list as CSV, backup file",
+    "reminders": "Occasional nudges, only if you ask for them"
+  },
+  "bestFor": [
+    "Knitters and crocheters who plan from a stash of more than a few bags",
+    "Garments, where a change of dye lot shows",
+    "Anyone who has promised the same skeins to two projects"
+  ],
+  "notFor": [
+    "Scanning labels, importing from Ravelry or storing photos and patterns.",
+    "Counting rows, or keeping one stash on several devices at once."
+  ],
+  "steps": [
+    {
+      "title": "Shelve a yarn",
+      "text": "Name, color and dye lot from the label, then touch as many skeins as you have."
+    },
+    {
+      "title": "Ask for a project",
+      "text": "Choose the yarn and the amount in the pattern. The answer names the lot or says what is missing."
+    },
+    {
+      "title": "Hold or buy",
+      "text": "Hold the skeins so that nothing else counts on them, or take the shopping list to the shop."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is Skeinlot free?",
+      "a": "Yes, all of it, including the backup and the CSV lists. There are no ads and no purchases."
+    },
+    {
+      "q": "Can I use it in a shop with no signal?",
+      "a": "Yes. The stash, the lot check and the shopping list are on your phone and need no internet connection."
+    },
+    {
+      "q": "What if I lost the label?",
+      "a": "Turn on Label lost. The yarn stays a lot of its own. It can cover a project if there is enough of it, but Skeinlot never tells you to buy more of it, because nobody could match it."
+    },
+    {
+      "q": "Can I mix dye lots on purpose?",
+      "a": "Yes. Turn off One dye lot only for that yarn in the project. Skeinlot then uses up the smallest lots first."
+    },
+    {
+      "q": "Does it count part skeins?",
+      "a": "Yes, to a tenth of a skein. Amounts to buy are always rounded up to whole skeins."
+    }
+  ],
+  "related": ["leafcue", "flipdeck"]
+}
