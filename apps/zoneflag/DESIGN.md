@@ -166,40 +166,40 @@ The pools, written by hand, in `src/nudge/lines.ts`:
 
 Open problem
 
-1. "{Head} is still {trouble}" / "Marked {ago}, {view}. The flag is where you left it."
-2. "Station {no} has a loose end" / "One head {trouble}, {view}. Ten minutes and a trowel, usually."
-3. "About that head by the {view}" / "Station {no}, {trouble}, {ago}. It has not fixed itself."
-4. "{ago}: {trouble}" / "Station {no}, {view}. Fix it or take the mark off."
-5. "Bring the flat screwdriver" / "Station {no} still has a head {trouble}, {view}."
-6. "The lawn remembers" / "So does the map: station {no}, {trouble}, {view}."
-7. "Before the next mowing" / "{Head}, {view}, is down as {trouble}."
+1. "{Thing} is still {trouble}" / "Marked {ago}. {Place}, where you left the flag."
+2. "A loose end: {place}" / "{Thing}, {trouble}. Worth taking the trowel along."
+3. "It has not fixed itself" / "{Thing}, {trouble}, marked {ago}."
+4. "{Ago}: {trouble}" / "{Thing}, {place}. Fix it or take the mark off."
+5. "Bring the flat screwdriver" / "{Thing} is still {trouble}. {Place}."
+6. "The lawn forgets, the map does not" / "{Thing}, {trouble}, {place}."
+7. "Before the next mowing" / "{Thing} is down as {trouble}. {Place}."
 
 Your date
 
-1. "Today is the day you wrote down" / "{Task}. The list is short."
+1. "Today is the day you wrote down" / "{Task}. {Left} on the list."
 2. "{Task}, says your own handwriting" / "You picked this date. The list is where you left it."
 3. "Controller door open?" / "{Task} is on for today, by your own calendar."
-4. "{Task} today" / "{left} to tick off, in the order you walk them."
+4. "{Task} today" / "{Left} to tick off, in the order you walk them."
 5. "You asked for this one" / "{Task}, on the date you chose."
-6. "Boots first, then the list" / "{Task} is down for today. {left} on it."
+6. "Boots first, then the list" / "{Task} is down for today. {Left} on it."
 
 Never walked
 
-1. "Station {no} is a rumor" / "It has a key on the map and no flags. One run of water settles it."
+1. "Station {no} is a rumor" / "It has a key on the map and no walk yet. One run of water settles it."
 2. "What does station {no} water?" / "Nobody has walked it yet. Turn it on and look."
 3. "One number without a place" / "Station {no}. A walk takes about as long as the station runs."
-4. "{count} still dark" / "Station {no} would be next, if you are out there anyway."
+4. "{Count} still dark" / "Station {no} would be next, if you are out there anyway."
 5. "Somebody wired station {no}" / "The map does not know to what. Turn it on once and find out."
 6. "Station {no}, sight unseen" / "Next time it runs, take the phone along."
 
 Bare view
 
-1. "{View}, no flags" / "Nice picture. Nothing sprinkles in it yet."
-2. "Nothing stands in {view}" / "Is it really dry back there, or just not walked?"
-3. "{View} is still only a photo" / "Pick a station that waters it and walk."
+1. "{View}: no flags" / "Nice picture. Nothing sprinkles in it yet."
+2. "Nothing stands in this one: {view}" / "Is it really dry there, or just not walked?"
+3. "Still only a photo" / "{View}. Pick a station that waters it and walk."
 4. "A picture without a flag" / "{View}. Even the shut-off would be a start."
-5. "Heads hide well in {view}" / "Not one is marked so far. Water brings them up."
-6. "{View}, taken {ago}" / "The picture is there. The flags are not."
+5. "Heads hide well" / "{View}: not one is marked so far. Water brings them up."
+6. "Taken {ago}, still empty" / "{View}. The picture is there. The flags are not."
 
 Rules: between 8:00 and 20:00 at the hour chosen in Settings; at most one a day; at least three days between two that are not
 the owner's own date; each one that is not followed by opening the app within a day doubles that gap (3, 6, 12 days); after
