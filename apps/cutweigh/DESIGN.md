@@ -13,8 +13,7 @@ that forgive a wet thumb, as little typing as possible, and no status that depen
 ## Job and success
 
 "What did this piece really cost me, and which price loses money?" Success: a ten-line test is entered in under two
-minutes, the first weight within 20 seconds of a cold start, and a weight that was missed or misread shows on the
-ticket before the knife is put away. None of this has been measured.
+minutes, the first weight within 20 seconds of a cold start, and a tub that was not weighed is still in the balance before the knife is put away. A misread weight only changes the remainder: it shows when the rest is weighed and does not match. None of this has been measured.
 
 ## Thesis: the ticket must balance
 
@@ -43,15 +42,15 @@ of them, so that it is always the same piece of meat.
 - **Costs.** By weight or by value; for each cut its price, break-even and margin; the target margin.
 - **Price.** The number pad again, for one shelf price after the other.
 - **Reuse.** New weight and cost in, expected weights and break-even prices out.
-- **Item.** All tests of one item: yield bars over time, suppliers, best and worst.
+- **Item.** All tests of one item: yield bars over time, suppliers, best and worst. Yield is the weight of the cuts over the weight in; cuts and by-products together stand beside it on the ticket. A price never moves a yield.
 - **Start** (name, weight in, cost, supplier, date) and **Settings**.
 
 ## Primary interaction
 
 Weigh. Tap a name, type the weight, tap **Next**. The pad stays up, the line drops into the bar, the balance falls, and
-the next name is one tap away. Names are chips: first the ones this item had last time and is still missing, then the
+the next name is one tap away. When nothing is left, Close appears here too. Names are chips: first the ones this item had last time and is still missing, then the
 user's other names, then a short general list (Loin, Shoulder, Trim, Bone, Fat). There are no yield tables and no
-suggested yields; every number is the user's own weight. The line just weighed can be taken back beside the pad.
+suggested yields; every number is the user's own weight. The line weighed last on this visit can be taken back beside the balance; older ones are deleted from their own page, after a question. The first figure typed replaces an old weight, and a clear key empties the entry. A new name can be cancelled, and the weight typed so far is still there.
 
 ## Composition
 
@@ -68,7 +67,7 @@ Figures and names are in a slab serif, the lettering of price boards: Rockwell B
 and whose ten figures have the same width (measured on the macOS copy of the font: 0.63 em, the 7 within 0.001 em). Android has no slab
 serif, so it uses the system sans in bold with tabular figures. Sentences and small print are in the system text face.
 No font file is shipped. Sizes: 48 weight on the pad, 40 balance, 28 page title, 21 names and figures on a line, 16
-text, 14 small print. Text follows the system size. Lines stack above 1.35 times. The two readouts stop growing at 1.4
+text, 14 small print. Text follows the system size. Lines stack above 1.35 times. Where the screen is under 680 pt high or text is that large, Weigh shrinks the bar and the balance; the counter scrolls if even that is not enough, so no key is out of reach. The two readouts stop growing at 1.4
 times and shrink to fit one line, because they are already the largest thing on the page; pad keys stop at 1.6 times.
 
 ## Color (semantic, light and dark)
@@ -117,17 +116,14 @@ there. One success haptic when a line or a test is saved, none on errors, a ligh
 
 ## Important states
 
-Empty book; open ticket with nothing weighed; weight left; balance at zero; more out than in; closed with loss; closed
-with too much out; a cut without a price; all prices zero; by-products worth more than the cost; no cut at all; a price
-under break-even; two currencies for one item (cost is not compared); only one test of an item; a test that cannot be
+Empty book; open ticket with nothing weighed; weight left; balance at zero; more out than in; closed with loss; closed with too much out (left out of best, worst, trend and suppliers, and marked); a cut without a price; all prices zero; by-products worth more than the cost; no cut at all; a price under break-even (by weight only: by value all parts share one margin); two currencies for one item (cost is not compared); only one test of an item; a test that cannot be
 reused; one saved test that cannot be read (it is kept, counted and can be sent out); storage that does not open; data
 from a newer version; a full phone; a refused restore; nudges blocked by the phone.
 
 ## Platform differences
 
 iOS: native stack with swipe back, SF Symbols, Rockwell, system alerts. Android: system back, Material Symbols, bold
-Roboto, edge to edge. The date is chosen with day steps and a Today button, not a calendar: a test is almost always
-from today or yesterday, and wet hands do not hit calendar days. Backup files open through each system's own picker.
+Roboto, edge to edge. The date has day steps and a Today button, because a test is almost always from today or yesterday, and the phone's own calendar for a day further back. Backup files open through each system's own picker.
 
 ## Large text, screen readers, right to left
 
@@ -152,7 +148,7 @@ with a switch, and one time of day:
   Forequarter: 4.2 kg still on the block."
 - **Numbers gone stale**: the newest test of an item is older than the number of weeks set. "Same price, older beef.
   Lamb shoulder was last tested 9 weeks ago."
-- **Under break-even**: in the newest test of an item a cut sells for less than it costs. "Shin is selling under its
+- **Under break-even**: in the newest test of an item a cut sells for less than it costs by weight. With By value chosen there is none. "Shin is selling under its
   own cost. 9.50 on the board, 10.42 on the ticket."
 
 What makes them more than reminders: each is a sum from the user's own book that does not come out. Rules: 08:00 to

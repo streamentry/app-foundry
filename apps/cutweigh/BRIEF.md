@@ -27,7 +27,7 @@ Two searches for a phone app that runs a cutting test ("yield test" / "cutting t
 
 ## Our measurable advantage (hypothesis, not tested against anything)
 
-1. **The ticket balances while you cut.** After every weight the app shows what is still on the block, in grams. A missing or misread weight shows at once, not at the desk.
+1. **The ticket balances while you cut.** After every weight the app shows what is still on the block, in grams. A tub that was not weighed is still in that figure at the end. A misread weight only changes the remainder; it is found when the rest is put on the scale and compared.
 2. **Real cost per cut, two ways.** Spread the cost by weight (after crediting trim and bones at their value) or by sales value, and see for each cut the break-even price and the margin at the shelf price.
 3. **Reuse a test.** Price a new delivery of the same item from a saved test: new weight and cost in, expected kilograms and break-even price per cut out.
 4. **Works in the cold room.** No account, no connection, saved on the phone, a sheet as text and a CSV out.

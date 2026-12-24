@@ -153,8 +153,8 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] CW-04 (FUNC) Tap Next, Save and Start weighing twice quickly: one line is written, one page closes.
 - [ ] CW-05 (FUNC) Weigh more than is left: the warning, the post in the bar and the ticket agree, and closing says so.
 - [ ] CW-06 (FUNC) Close with 0 g, with loss, and with too much out. The question names the right weight each time.
-- [ ] CW-07 (FUNC) Work through the shoulder of the product page by hand: yield 85.0%, 11.00 per kg, 24.1% on the roast.
-- [ ] CW-08 (FUNC) The same with the unit set to pounds, checked against a calculator.
+- [ ] CW-07 (FUNC) Work through the shoulder of the product page by hand: cuts 70.0%, with bones 85.0%, 11.00 per kg, 24.1% on the roast.
+- [ ] CW-08 (FUNC) The same with the unit set to pounds, checked against a calculator, and a ten-line pound ticket that balances on paper shows nothing left.
 - [ ] CW-09 (FUNC) By value with one cut unpriced, all prices zero, and by-products worth more than the cost: a sentence, no number.
 - [ ] CW-10 (FUNC) Reuse a closed test: expected weights add up to the new weight, and Start weighing offers the old names first.
 - [ ] CW-11 (FUNC) A price changed on one tub of a cut changes on all tubs of it.
@@ -179,6 +179,12 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] CW-30 (STORE) The nudge lines read as written by a person (reviewer other than the writer).
 - [ ] CW-31 (STORE) The rating prompt comes on the Book, after the third closed test on a third day, and never on another page.
 - [ ] CW-32 (PERF) 500 tests of ten lines: cold start, scrolling and Next within the budgets of `DESIGN.md`.
+- [ ] CW-33 (A11Y) Weigh on a 320 x 568 screen: a name chip, the readout and every key are in reach, also after the first line and with the warning about too much weight.
+- [ ] CW-34 (FUNC) New name, then Cancel: the pad is back with the weight typed before. The same with the Android keyboard open, which covers none of the controls.
+- [ ] CW-35 (FUNC) Take back: two quick taps remove one line. The bin on Change line asks first.
+- [ ] CW-36 (FUNC) Change line: the first figure replaces the old weight, the clear key empties it, and leaving with a typed figure asks.
+- [ ] CW-37 (NAT) The calendar on Test details opens and closes on both systems, and no day after today can be chosen.
+- [ ] CW-38 (NAT) Say yes to nudges and no to the phone: the ticket says what happened and leads to the phone settings.
 
 ## App-specific evidence and notes
 

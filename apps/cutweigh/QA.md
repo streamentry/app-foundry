@@ -1,11 +1,11 @@
 # Cutweigh: what was checked and what was not
 
 2026-12-24, branch `launch/20261224-cutweigh`. **Built in code. The app has never run. Not release-ready, not submitted.**
-`QA-checklist.md` is the master plus CW-01 to CW-32. No case is ticked and no rubric has a score.
+`QA-checklist.md` is the master plus CW-01 to CW-38. No case is ticked and no rubric has a score.
 
 ## Ran, on the finished tree
 
-- App tests: 97, all pass. They cover the sums and rounding, both cost methods, the reasons given in place of a number,
+- App tests: 113, all pass. They cover the sums and rounding, both cost methods, the reasons given in place of a number,
   reuse, comparison, sheet, CSV, backup and refusals, nudge rules and lines, wording, contrast and the listing. The real
   storage, action, file and notification code runs in Node over a stand-in for the phone with a real SQLite.
 - Type check of the app: no findings. Repository `npm run check` and `npm run lint`: exit 0.
@@ -16,8 +16,8 @@
 - Icon and launch picture were looked at as pictures, not on a phone.
 
 **Written before the code and seen to fail:** the domain tests, the storage and service tests, the contrast and wording
-tests (all of these failed because the modules did not exist yet), and seven tests for the review findings, which failed
-on their assertions or on a missing module. The components and pages have no tests of their own.
+tests (all of these failed because the modules did not exist yet), seven tests for the first review and 16 for the
+second, which failed on their assertions or on a missing function. The components and pages have no tests of their own.
 
 ## Not done
 
@@ -53,6 +53,61 @@ not been reviewed again.
 10. A fast double tap could write or close twice. The rule is tested; its use on the pages is not.
 11. The chosen line on Shelf price was not announced.
 
+## Second review
+
+An independent reviewer read the code after those fixes. 20,000 random kilogram tickets came out right, and backup, CSV
+and nudge limits held. The findings are below with what was done. The fixes were checked by tests, types, lint and
+bundles, and **nobody has reviewed them or seen them on a screen**. "Test first" means that a test failed before the fix;
+"page only" means that no automatic test covers it.
+
+High:
+
+1. **Pounds did not balance** (1.00 + 1.00 lb was more than 2.00 lb). Fixed at the root, test first: a weight is now kept
+   as it was typed, in grams for a kg test and in hundredths of a pound for an lb test, and nothing is converted. 600
+   random balanced tickets, half in pounds, leave nothing in the figures, bar, reuse, nudges, sheet, CSV and backup.
+   The field is now called `weight`. The backup and storage format stays at version 1, because no version was ever
+   released; a file with the old field is refused.
+2. New name had no way out. It has Cancel, and the weight typed before is still there. Page only.
+3. A double tap on undo removed two lines, and the bin did not ask. Undo is offered only for the line added last on this
+   visit and works once per tap; the bin asks. The rule for double taps is tested, its use here is page only.
+
+Medium:
+
+4. Changing a line: the first figure replaces the old weight, and Weigh and Shelf price have a clear key. Page only.
+5. Small phones and large text: below 680 pt or above 1.35 times, Weigh has a thinner bar and a smaller balance; the undo
+   row left the counter; the growth of the readout, its label, the balance and the warning is capped; the counter scrolls
+   in portrait too. By arithmetic a full row of names is visible at 320 x 568 with normal text. **At the largest text on
+   that screen the names are only partly visible or have to be scrolled to.** Not seen on any screen (CW-16, CW-33).
+6. The listing said that both views show which cuts sell under cost. Now only By weight does, in the listing, the site
+   catalog, the sheet, the Costs page and the nudge, which does not fire while By value is chosen. Test first.
+7. A ticket with more out than in was ranked. It is kept and marked, and left out of best, worst, trend, suppliers and the
+   change since last time. It names no price as too low either. Test first; how the pages say it is page only.
+8. Weigh and Shelf price ask before a typed entry is lost. Page only.
+9. New test offers items and suppliers from the book. The names and prices of the last test follow from the item. Test
+   first for the lists.
+10. The weight in of a closed test could be changed. It is refused and the field is locked. Test first.
+11. Weigh now rises with the keyboard on Android the same way as the other pages. Page only, not seen.
+
+Low:
+
+12. Tubs of one cut could have different prices. A new or renamed tub takes the price that is there, and a backup with
+    split prices is refused. Test first.
+13. A cut has a price above zero or none. Zero or the clear key takes the price away; a backup with a cut at zero is
+    refused. The reason "every price is zero" is gone, because it can no longer happen. Test first.
+14. One test is the subject of a nudge at most once in 30 days, whatever the kind. Test first.
+15. No rating prompt while the front page shows a warning. Test first for the rule.
+16. (a) A yes that the phone refuses is answered on the ticket, with a way to the phone settings: page only. (b) Prices are
+    spoken "per kilogram" on Ticket, Costs, Reuse and Item: page only. (c) The result lines have symbols: page only.
+    (d) The day can also be chosen in the system's calendar. The package was already in the repository at this version,
+    so nothing new was downloaded; page only. (e) The first answer about reduced motion reaches the pages: page only.
+    (f) Arabic-Indic, Persian, Devanagari, Bengali, Thai and full-width figures are read, test first; other scripts are
+    not. (g) Yield is weight alone: cuts over weight in, and cuts with by-products beside it. "Cost per saleable unit" is
+    now cost per unit of cut. Test first. (h) The size limit is 48 MB and the fullest book in a three-byte script is about
+    38 MB. Test first. Opening a file that large on a phone was not tried.
+
+Also done: the claim that a wrong weight is noticed was reworded in the listing, the site, `BRIEF.md` and `DESIGN.md`, and
+Weigh offers Close when nothing is left on the block.
+
 ## Open points
 
 1. **Launch picture package.** `expo-splash-screen` is new to this repository. Expo asks for 58.0.16, published on
@@ -69,12 +124,16 @@ not been reviewed again.
    21:00 until the app is opened.
 7. A damaged test can be sent out but not repaired in the app.
 8. If the phone cannot open the storage at all, the only ways on are Try again and a new install with a backup.
-9. A rounded figure can hide a small change: weights in pounds show hundredths, the app keeps grams.
+9. A wrong weight that is smaller than what is left only changes the remainder. The app cannot tell; putting the rest on the
+   scale can.
+10. Pounds are typed to the hundredth. A scale that shows ounces or thousandths has to be converted or rounded by hand.
+11. With By value chosen there is no nudge about prices, also when the whole piece sells for less than it cost. The Costs
+    page says so.
 
 ## Files that follow a sibling
 
-Share of 8-token sequences that also occur in Skeinlot, the sibling closest in code: 15.3% overall, before the review
-fixes. The others were 6.8 to 10.4%.
+Share of 8-token sequences that also occur in Skeinlot, the sibling closest in code: 15.3% overall, before the
+fixes of both reviews and not measured again. The others were 6.8 to 10.4%.
 
 | File                                                        | Follows  | Share   |
 | ----------------------------------------------------------- | -------- | ------- |
