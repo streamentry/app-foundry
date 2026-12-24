@@ -762,6 +762,34 @@
     "color": "#FBF0DA"
   },
   {
+    "id": "shelfdue",
+    "name": "Shelfdue",
+    "title": "Shelfdue: Shelf Expiry Tracker",
+    "tagline": "Date checks and markdown log",
+    "descriptionShort": "Log each batch with its date and count. See what to mark down and what to pull, shelf by shelf.",
+    "description": "Which batches need a markdown today, and which must come off the shelf? Shelfdue keeps that for a small grocery, corner shop, deli or farm shop.\n\nAdd a batch: pick the product, type the date from the pack as four digits and enter the count. The year is worked out. Each product has its own number of days before the date when the first markdown is due. The final markdown is due in the last quarter of that time, and no later than the day before the date. A batch past its date is listed to pull.\n\n• Walk: today's jobs by shelf section, in walking order.\n• On each batch: mark down, keep the price, mark sold out or pull.\n• Shelf: every open batch in date order, with a six-week chart of units.\n• Losses: units and value pulled each month, markdowns given (upper bound), and the products you keep pulling.\n• CSV export of batches and actions, and a backup file you can save and restore.\n• Optional notifications about your own log, at most one a day.\n• Free. No ads, account or purchases. What you enter stays on your device. Anonymous usage statistics (app opens, session length and feature counts) are sent to our server by default; turn them off in Settings. They never include what you enter.\n\nShelfdue is your shop's own notebook. It is not a food-safety, HACCP or stock-control system and does not decide whether food is safe to sell. Dates are what you typed from the pack.",
+    "keywords": [
+      "grocery",
+      "date",
+      "check",
+      "expiry",
+      "markdown",
+      "batch",
+      "shop",
+      "deli",
+      "waste",
+      "shelf",
+      "offline",
+      "csv"
+    ],
+    "category": "Business",
+    "descriptor": "Shelf Expiry Tracker",
+    "ascAppId": null,
+    "bundleId": "app.runlumi.tiniapps.shelfdue",
+    "live": false,
+    "color": "#EEF0F2"
+  },
+  {
     "id": "sololedger",
     "name": "SoloLedger",
     "title": "SoloLedger: Income & Expenses",

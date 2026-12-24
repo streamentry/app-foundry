@@ -1,0 +1,42 @@
+---
+import ProductPage from '../../components/product/ProductPage.astro';
+
+export const prerender = true;
+---
+
+<ProductPage
+  id="shelfdue"
+  title="Shelfdue: Shelf Expiry Tracker and Markdown Log"
+  description="Log each batch with its date and count. See what to mark down and what to pull, shelf by shelf. For small shops. Free, offline, no account."
+>
+  <Fragment slot="lede">Which yoghurts need a sticker this morning, and which should already be off the shelf? Shelfdue lists them shelf by shelf, from the dates you typed.</Fragment>
+
+  <div class="product-facts">
+    <section>
+      <h2>A date in four digits</h2>
+      <p>Pick the product, type the date from the pack on a number pad and enter the count. The app works out the year.</p>
+    </section>
+    <section>
+      <h2>Today's walk</h2>
+      <p>Jobs are grouped by shelf section in walking order: First markdown, Final markdown and Pull. Mark down, keep the price, mark sold out or pull.</p>
+    </section>
+    <section>
+      <h2>What expiry cost</h2>
+      <p>Each month shows the units and value you pulled, and the markdowns you gave. Order less lists the products you keep pulling: two or more batches and a quarter of what you stocked in the last 60 days.</p>
+    </section>
+  </div>
+
+  <section class="prose-block" slot="details">
+    <h2>Free</h2>
+    <p>
+      Shelfdue is free, CSV export and backup included. There are no purchases, no ads and no account. What you enter
+      stays on your device unless you share it. Anonymous usage statistics are sent by default; you can turn them off
+      in Settings.
+    </p>
+    <h2>What it does not do</h2>
+    <p>
+      Shelfdue is your shop's own notebook. It is not a food-safety, HACCP or stock-control system and does not decide
+      whether food is safe to sell. Dates are what you typed from the pack.
+    </p>
+  </section>
+</ProductPage>

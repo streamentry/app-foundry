@@ -24,7 +24,7 @@ rank,queue,family,reference,working_title,next_step,existing_path,target_user,co
 23,Research,Professional,Q26-A06,Farm harvest log,Explore concept,,Market gardeners,Link harvested weights to beds and sales lots,farm harvest log,,,,
 24,Research,Hobbies and animals,AF-112,Chicken Egg Tracker: HenTally,Review project,apps/ideas/hen-tally,Backyard chicken and hobby flock keepers,Record daily egg counts and optional expense notes,chicken egg tracker,scalerota,,,
 25,Research,Personal,AF-087,Trip Cost Split Notebook,Review project,apps/ideas/shared-cost-split-offline,Travel groups,Settle manual shared expenses,group travel expenses split,,bill splitter,6,
-26,Research,Professional,Q26-A07,Shelf expiry tracker,Explore concept,,Small grocers,Queue batches by date and log markdowns,shelf expiry tracker,coldhold,,,
+26,Research,Professional,Q26-A07,Shelf expiry tracker,Finish build and device checks,apps/shelfdue,Small grocers,Queue batches by date and log markdowns,shelf expiry tracker,coldhold,,,
 27,Research,Family and care,AF-119,School Calendar: BellInbox,Review project,apps/ideas/bell-inbox,Parents with recurring school admin,Manually turn messages into dated action items,school calendar organizer for parents,,,,
 28,Research,Home,Q26-B01,Rental property maintenance log,Explore concept,,Landlords,"Group tenant requests, repair visits and costs by unit",rental property maintenance log,acrefolio,,,
 29,Research,Hobbies and animals,Q26-C01,Bee hive inspection log,Explore concept,,Beekeepers,Compare brood observations and dated hive changes,bee hive inspection log,,,,

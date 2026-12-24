@@ -1,0 +1,62 @@
+{
+  "id": "shelfdue",
+  "primaryQuery": "shelf expiry tracker",
+  "h1": "Shelfdue: a shelf expiry tracker with a markdown log",
+  "answer": "Shelfdue is a free shelf expiry tracker for iPhone, iPad and Android, made for small grocers, corner shops, delis and farm shops. Log each batch with its date and count. Each day it lists what to mark down and what to pull, shelf by shelf. It works offline with no account.",
+  "facts": {
+    "price": "Free. No ads or in-app purchases",
+    "highlight": "A daily walk list of markdowns and pulls by shelf",
+    "export": "Batch CSV, action CSV and a backup file",
+    "reminders": "Optional, asked after your first closed batch"
+  },
+  "bestFor": [
+    "Owners and staff of small grocery and corner shops",
+    "Delis and farm shops that date-check by hand",
+    "Anyone who wants to see what expiry cost each month"
+  ],
+  "notFor": [
+    "Food-safety or HACCP records. It does not decide whether food is safe to sell.",
+    "Stock control, ordering, tills or several devices sharing one log."
+  ],
+  "steps": [
+    {
+      "title": "Add a batch",
+      "text": "Pick the product, type the date from the pack as four digits and enter the count. The app works out the year."
+    },
+    {
+      "title": "Walk the shelves",
+      "text": "The Walk tab groups today's jobs by shelf section, in walking order: First markdown, Final markdown and Pull."
+    },
+    {
+      "title": "Record what happened",
+      "text": "Mark down, keep the price, mark sold out or pull. Losses adds it up by month."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is Shelfdue free?",
+      "a": "Yes. Shelfdue is free, CSV export and backup included, with no ads, no subscriptions, no in-app purchases and no account."
+    },
+    {
+      "q": "Does Shelfdue work offline?",
+      "a": "Yes. Adding batches, the walk list, the shelf view and the losses totals work with no internet connection."
+    },
+    {
+      "q": "When is a markdown due?",
+      "a": "Each product has a number of days before its date when the first markdown is due. The final markdown is due in the last quarter of that time, and no later than the day before the date. A batch past its date is listed to pull."
+    },
+    {
+      "q": "What does the Losses tab show?",
+      "a": "For each month: units and value pulled, the value of markdowns given as an upper bound, and the markdowns given. Order less lists products pulled from two or more batches, for a quarter or more of what was stocked, in the last 60 days."
+    },
+    {
+      "q": "Where is my log stored?",
+      "a": "Everything you enter stays on your device. Exports and backups are made only when you ask. Anonymous usage statistics are sent by default until you turn them off in Settings; they never include what you enter."
+    },
+    {
+      "q": "Does it tell me whether food is safe to sell?",
+      "a": "No. Shelfdue is your shop's own notebook. It is not a food-safety, HACCP or stock-control system. Dates are what you typed from the pack."
+    }
+  ],
+  "related": ["coldhold", "pricerung"]
+}
