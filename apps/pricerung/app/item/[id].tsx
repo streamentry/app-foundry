@@ -8,6 +8,7 @@ import { currencyOf, money, unitMoney } from '../../src/domain/money.ts';
 import { amountError, parseAmount, trimNumber } from '../../src/domain/pack.ts';
 import { isStrayTap } from '../../src/domain/tap.ts';
 import { UNITS } from '../../src/domain/units.ts';
+import { clearExports } from '../../src/services/files.ts';
 import { refreshNudge, requestNudgePermission } from '../../src/services/nudges.ts';
 import { getSnapshot, setBook, setSettings, useBook } from '../../src/store.ts';
 import { notSaved } from '../../src/ui/notSaved.ts';
@@ -52,9 +53,13 @@ export default function ItemScreen() {
     // Text that is not a clear number means no need: keeping the last valid prefix would turn "1,000" into 1.
     if (next !== item.need && !setBook(setNeed(getSnapshot().book, item.id, next))) notSaved();
   };
+  // A file made for sharing earlier still holds the deleted item.
+  const forgetExports = (): void => {
+    try { clearExports(); } catch { Alert.alert('An exported copy was not removed', 'It stays in the app until you export again.'); }
+  };
   const confirmDelete = (): void => Alert.alert(`Delete ${item.name}?`, `This removes the item and its ${item.quotes.length} ${item.quotes.length === 1 ? 'price' : 'prices'}.`, [
     { text: 'Cancel', style: 'cancel' },
-    { text: 'Delete', style: 'destructive', onPress: () => { setDeleting(true); if (!setBook(removeItem(getSnapshot().book, item.id))) { setDeleting(false); notSaved(); return; } router.back(); refreshNudge(); } },
+    { text: 'Delete', style: 'destructive', onPress: () => { setDeleting(true); if (!setBook(removeItem(getSnapshot().book, item.id))) { setDeleting(false); notSaved(); return; } router.back(); refreshNudge(); forgetExports(); } },
   ]);
   const answerNudge = async (yes: boolean): Promise<void> => {
     const on = yes && (await requestNudgePermission());

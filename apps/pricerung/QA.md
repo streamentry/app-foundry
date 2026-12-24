@@ -46,7 +46,10 @@ iPhone SE (iOS 18.5), Release build. Only what was looked at is listed.
 | 16 | At the largest text size one title filled half the screen, words broke mid-word, and the keyboard left no room for the field | test, seen |
 | 17 | A reminder due while the app was open was lost and could count as ignored | test, seen |
 
-A separate reviewer agent read the changes (code only) and found 17, plus four smaller points, all changed: shortened reminder titles could make two items look the same (test); a replaced book's exported copy stayed in the cache, and so did iOS's copy of a picked backup (not seen working, because restore could not be run); the double-tap guard also ignored a quick first tap on an item opened from the list (seen: a double tap on Save for a new item still stays on its page); one test did not check what its name said. These last changes were not reviewed again.
+A separate reviewer agent read the changes (code only) and found 17, plus four smaller points, all changed: shortened reminder titles could make two items look the same (test); a replaced book's exported copy stayed in the cache, and so did iOS's copy of a picked backup (not seen working, because restore could not be run); the double-tap guard also ignored a quick first tap on an item opened from the list (seen: a double tap on Save for a new item still stays on its page); one test did not check what its name said. A second review of these last changes (2026-12-24, code only) found two more, both changed:
+
+- A long supplier name in a reminder title pushed the item off the banner. Titles now name the item first and leave suppliers to the text (test).
+- Deleting items one by one left an exported copy in the cache, and "Delete everything" was then disabled. Deleting an item now removes exported copies (not seen running).
 
 The final code was run as a new JavaScript bundle inside the Release app built minutes earlier; no native code changed between them.
 
