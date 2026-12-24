@@ -1,5 +1,6 @@
 import { View } from 'react-native';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
+import type { IconName } from '@foundry/icons';
 import { useTrack } from '@foundry/telemetry';
 import { figures, shareOf } from '../src/domain/figures.ts';
 import { itemKey } from '../src/domain/items.ts';
@@ -8,10 +9,10 @@ import { spokenWeight } from '../src/domain/spoken.ts';
 import { withUnit, writeMoney, writePercent } from '../src/domain/typed.ts';
 import type { Line, Test } from '../src/domain/types.ts';
 import { WHY } from '../src/domain/why.ts';
-import { closeTicket, reopenTicket } from '../src/state/act.ts';
+import { reopenTicket } from '../src/state/act.ts';
 import { useLedger } from '../src/state/ledger.ts';
 import { shareText } from '../src/services/text.ts';
-import { ask, tell } from '../src/ui/ask.ts';
+import { tell } from '../src/ui/ask.ts';
 import { BlockBar } from '../src/ui/BlockBar.tsx';
 import { longDay } from '../src/ui/dates.ts';
 import { KIND_ICON } from '../src/ui/kinds.ts';
@@ -21,25 +22,29 @@ import { IconButton, SlabButton } from '../src/ui/press.tsx';
 import { Say } from '../src/ui/Say.tsx';
 import { Gone } from '../src/views/Gone.tsx';
 import { NudgeQuestion } from '../src/views/NudgeQuestion.tsx';
-import { CONFIRM, DO, KIND, SETTINGS, SPOKEN, TICKET } from '../src/words.ts';
+import { useCloseTicket } from '../src/views/useCloseTicket.ts';
+import { DO, KIND, SETTINGS, SPOKEN, TICKET } from '../src/words.ts';
 
 function TicketLine({ line, test }: { line: Line; test: Test }) {
   const { unit, money, id } = test;
-  const share = writePercent(shareOf(line.grams, test.grams));
+  const share = writePercent(shareOf(line.weight, test.weight));
   const price =
     line.kind === 'waste'
       ? null
       : line.price === null
         ? TICKET.noPrice
-        : `${writeMoney(line.price, money)}${TICKET.each(unit)}`;
-  const below = [KIND[line.kind], share, price].filter((t) => t !== null).join(' · ');
+        : writeMoney(line.price, money);
+  const join = (end: string | null): string =>
+    [KIND[line.kind], share, end].filter((t) => t !== null).join(' · ');
+  const below = join(price && line.price !== null ? `${price}${TICKET.each(unit)}` : price);
+  const aloud = join(price && line.price !== null ? `${price} ${SPOKEN.per[unit]}` : price);
   const open = test.status === 'open';
   return (
     <Leader
       icon={KIND_ICON[line.kind]}
       name={line.name.trim()}
-      figure={withUnit(line.grams, unit)}
-      spoken={`${line.name}, ${spokenWeight(line.grams, unit)}. ${below}`}
+      figure={withUnit(line.weight, unit)}
+      spoken={`${line.name}, ${spokenWeight(line.weight, unit)}. ${aloud}`}
       below={
         <Say as="small" color="soft">
           {below}
@@ -83,24 +88,35 @@ function Balance({ test }: { test: Test }) {
 }
 
 function Outcome({ test }: { test: Test }) {
-  const { yield: share, costPerSaleable } = figures(test);
-  if (!share.ok) return null;
-  const cost = costPerSaleable.ok
-    ? writeMoney(costPerSaleable.value, test.money)
-    : WHY[costPerSaleable.why];
-  const per = TICKET.perSaleable(test.unit);
-  const name = test.status === 'open' ? TICKET.soFar : TICKET.yield;
+  const { yield: cuts, used, costPerCut } = figures(test);
+  if (!cuts.ok || !used.ok) return null;
+  const share = (icon: IconName, name: string, tenths: number) => (
+    <Leader
+      icon={icon}
+      name={name}
+      figure={writePercent(tenths)}
+      spoken={`${name}: ${writePercent(tenths)}`}
+    />
+  );
+  const per = TICKET.perCut(test.unit);
   return (
     <>
-      <Leader
-        name={name}
-        figure={writePercent(share.value)}
-        spoken={`${name} ${writePercent(share.value)}`}
-      />
-      {costPerSaleable.ok ? (
-        <Leader name={per} figure={cost} spoken={`${per}: ${cost}`} />
+      {share('cut', test.status === 'open' ? TICKET.soFar : TICKET.yield, cuts.value)}
+      {used.value === cuts.value ? null : share('byproduct', TICKET.used, used.value)}
+      {costPerCut.ok ? (
+        <Leader
+          icon="money"
+          name={per}
+          figure={writeMoney(costPerCut.value, test.money)}
+          spoken={`${per}: ${writeMoney(costPerCut.value, test.money)}. ${TICKET.perCutNote}`}
+          below={
+            <Say as="small" color="soft">
+              {TICKET.perCutNote}
+            </Say>
+          }
+        />
       ) : (
-        <Remark icon="info">{cost}</Remark>
+        <Remark icon="info">{WHY[costPerCut.why]}</Remark>
       )}
     </>
   );
@@ -110,20 +126,11 @@ function Ticket({ test }: { test: Test }) {
   const { settings } = useLedger();
   const track = useTrack();
   const { id, unit } = test;
-  const { left, over } = figures(test);
+  const { left } = figures(test);
   const open = test.status === 'open';
   const go = (pathname: '/weigh' | '/costs' | '/reuse' | '/start') => (): void =>
     router.push({ pathname, params: { id } });
-  const close = (): void => {
-    const body = over
-      ? CONFIRM.closeOver(withUnit(-left, unit))
-      : left === 0
-        ? CONFIRM.closeEven
-        : CONFIRM.closeLeft(withUnit(left, unit), writePercent(shareOf(left, test.grams)));
-    ask(CONFIRM.close, body, DO.close, () => {
-      if (closeTicket(id)) track('feature_used', { feature: 'test_closed' });
-    });
-  };
+  const close = useCloseTicket(test);
   const share = async (): Promise<void> => {
     if (await shareText(sheetOf(test, settings.method)))
       track('feature_used', { feature: 'sheet' });
@@ -203,8 +210,8 @@ function Ticket({ test }: { test: Test }) {
         <Leader
           icon="inbound"
           name={TICKET.in}
-          figure={withUnit(test.grams, unit)}
-          spoken={`${TICKET.in}: ${spokenWeight(test.grams, unit)}, ${writeMoney(test.cost, test.money)}`}
+          figure={withUnit(test.weight, unit)}
+          spoken={`${TICKET.in}: ${spokenWeight(test.weight, unit)}, ${writeMoney(test.cost, test.money)}`}
           below={
             <Say as="small" color="soft">
               {writeMoney(test.cost, test.money)}

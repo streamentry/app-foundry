@@ -14,7 +14,7 @@ import { useColors } from '../src/ui/look.ts';
 import { Inset, Rule } from '../src/ui/Page.tsx';
 import { Say } from '../src/ui/Say.tsx';
 import { Gone } from '../src/views/Gone.tsx';
-import { ITEM, TICKET } from '../src/words.ts';
+import { ITEM, SPOKEN, TICKET } from '../src/words.ts';
 
 /** With its sign, because it is a change: +1.2 or -0.4. */
 const signed = (text: string, n: number): string => (n > 0 ? `+${text}` : text);
@@ -34,10 +34,11 @@ function costText(cost: HistoryRow['cost'], { unit, money }: Look): string {
 /** One test: its yield as a bar against the whole piece, and what changed since the one before. */
 function TestLine({ row, mark, look }: { row: HistoryRow; mark: string | null; look: Look }) {
   const colors = useColors();
-  const { test, change } = row;
+  const { test, change, faulty } = row;
   const tenths = row.yield.ok ? row.yield.value : 0;
   const day = shortDay(test.date);
   const cost = costText(row.cost, look);
+  const costAloud = cost.replace(TICKET.each(look.unit), ` ${SPOKEN.per[look.unit]}`);
   const moved = change
     ? [
         points(change.yield),
@@ -47,12 +48,14 @@ function TestLine({ row, mark, look }: { row: HistoryRow; mark: string | null; l
       ]
         .filter((t) => t !== null)
         .join(' · ')
-    : ITEM.first;
+    : faulty
+      ? ITEM.faulty
+      : ITEM.first;
   const who = [day, test.supplier.trim()].filter((t) => t !== '').join(' · ');
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${who}. ${TICKET.yield} ${writePercent(tenths)}, ${cost}. ${mark ?? ''} ${moved} ${change ? ITEM.before : ''}`}
+      accessibilityLabel={`${who}. ${TICKET.yield} ${writePercent(tenths)}, ${faulty ? '' : costAloud}. ${mark ?? ''} ${moved} ${change ? ITEM.before : ''}`}
       onPress={() => router.push({ pathname: '/test', params: { id: test.id } })}
       style={({ pressed }) => ({ backgroundColor: pressed ? colors.sheet : undefined })}
     >
@@ -61,6 +64,7 @@ function TestLine({ row, mark, look }: { row: HistoryRow; mark: string | null; l
           <Say as="line" style={{ flexGrow: 1 }}>
             {writePercent(tenths)}
           </Say>
+          {faulty ? <Icon name="warning" size={16} color={colors.ink} /> : null}
           {mark ? (
             <>
               <Icon
@@ -92,7 +96,7 @@ function TestLine({ row, mark, look }: { row: HistoryRow; mark: string | null; l
           />
         </View>
         <Say as="small" color="soft" style={{ marginBottom: 12 }}>
-          {`${cost} · ${moved}`}
+          {faulty ? moved : `${cost} · ${moved}`}
         </Say>
         <Rule />
       </Inset>
@@ -137,7 +141,9 @@ export default function ItemPage() {
     [tests, key],
   );
   const { rows, suppliers, best, worst } = history;
-  const newest = rows[0];
+  // The page speaks for the newest test that can be compared.
+  const sound = rows.find((r) => !r.faulty);
+  const newest = sound ?? rows[0];
   if (!newest) return <Gone />;
   const look: Look = { unit: newest.test.unit, money: newest.test.money };
   const share = newest.yield.ok ? writePercent(newest.yield.value) : '';
@@ -157,8 +163,14 @@ export default function ItemPage() {
             <Say as="title" accessibilityRole="header">
               {newest.test.item.trim()}
             </Say>
-            <Say as="balance">{share}</Say>
-            <Say color="soft">{TICKET.yield}</Say>
+            {sound ? (
+              <>
+                <Say as="balance">{share}</Say>
+                <Say color="soft">{TICKET.yield}</Say>
+              </>
+            ) : (
+              <Remark icon="warning">{ITEM.noneSound}</Remark>
+            )}
             {newest.change ? (
               <Remark icon="trend">{`${points(newest.change.yield)} ${ITEM.before}`}</Remark>
             ) : null}

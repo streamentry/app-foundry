@@ -23,7 +23,7 @@ import { Inset, Page, Rule } from '../src/ui/Page.tsx';
 import { Dial, Either, SlabButton } from '../src/ui/press.tsx';
 import { Say } from '../src/ui/Say.tsx';
 import { Gone } from '../src/views/Gone.tsx';
-import { COSTS, DO, TICKET } from '../src/words.ts';
+import { COSTS, DO, SPOKEN, TICKET } from '../src/words.ts';
 
 const METHODS = [
   { value: 'weight', label: COSTS.method.weight, icon: 'scale' },
@@ -52,17 +52,16 @@ function CostLine({
   under: boolean;
   below: string;
 }) {
-  const price =
-    line.price === null
-      ? TICKET.noPrice
-      : `${writeMoney(line.price, test.money)}${TICKET.each(test.unit)}`;
+  const amount = line.price === null ? TICKET.noPrice : writeMoney(line.price, test.money);
+  const price = line.price === null ? amount : `${amount}${TICKET.each(test.unit)}`;
+  const aloud = line.price === null ? amount : `${amount} ${SPOKEN.per[test.unit]}`;
   const state = under ? `${COSTS.under}. ` : '';
   return (
     <Leader
       icon={KIND_ICON[line.kind]}
       name={line.name.trim()}
       figure={price}
-      spoken={`${line.name}: ${price}. ${state}${below}`}
+      spoken={`${line.name}: ${aloud}. ${state}${below.replaceAll(TICKET.each(test.unit), ` ${SPOKEN.per[test.unit]}`)}`}
       onPress={() => router.push({ pathname: '/price', params: { id: test.id, line: line.id } })}
       below={
         <>
@@ -91,7 +90,7 @@ function WeightView({ test, value }: { test: Test; value: ByWeight }) {
           below={
             margin === null
               ? COSTS.noPrice
-              : `${COSTS.marginOf} ${writePercent(margin)} · ${withUnit(line.grams, unit)}`
+              : `${COSTS.marginOf} ${writePercent(margin)} · ${withUnit(line.weight, unit)}`
           }
         />
       ))}
@@ -103,7 +102,7 @@ function WeightView({ test, value }: { test: Test; value: ByWeight }) {
             test={test}
             line={line}
             under={false}
-            below={`${COSTS.credit} · ${withUnit(line.grams, unit)}`}
+            below={`${COSTS.credit} · ${withUnit(line.weight, unit)}`}
           />
         ))}
     </>
@@ -117,13 +116,13 @@ function ValueView({ test, value }: { test: Test; value: ByValue }) {
       <Headline figure={writePercent(value.margin)} label={COSTS.margin} />
       {value.margin < 0 ? <Remark under icon="warning" title={COSTS.loses} /> : null}
       <Rule heavy />
-      {value.parts.map(({ line, breakEven, under }) => (
+      {value.parts.map(({ line, breakEven }) => (
         <CostLine
           key={line.id}
           test={test}
           line={line}
-          under={under}
-          below={`${COSTS.breakEven} ${writeMoney(breakEven, money)}${TICKET.each(unit)} · ${withUnit(line.grams, unit)}`}
+          under={false}
+          below={`${COSTS.breakEven} ${writeMoney(breakEven, money)}${TICKET.each(unit)} · ${withUnit(line.weight, unit)}`}
         />
       ))}
     </>
@@ -133,15 +132,19 @@ function ValueView({ test, value }: { test: Test; value: ByValue }) {
 /** What the wanted margin asks of the prices. */
 function Target({ test }: { test: Test }) {
   const { method, target } = useLedger().settings;
-  const say = (label: string, figure: string) => (
-    <Leader icon="money" name={label} figure={figure} spoken={`${label} ${figure}`} />
+  const say = (label: string, figure: string, aloud = figure) => (
+    <Leader icon="money" name={label} figure={figure} spoken={`${label} ${aloud}`} />
   );
   const answer = (): ReactNode => {
     if (method === 'weight') {
       const needed = neededPrices(test, target);
       if (!needed.ok) return <Remark icon="info">{WHY[needed.why]}</Remark>;
       const price = writeMoney(needed.value[0]?.price ?? 0, test.money);
-      return say(COSTS.needs, `${price}${TICKET.each(test.unit)}`);
+      return say(
+        COSTS.needs,
+        `${price}${TICKET.each(test.unit)}`,
+        `${price} ${SPOKEN.per[test.unit]}`,
+      );
     }
     const move = neededMove(test, target);
     if (!move.ok) return <Remark icon="info">{WHY[move.why]}</Remark>;

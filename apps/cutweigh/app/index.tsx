@@ -9,7 +9,7 @@ import { bookOf, type Item } from '../src/domain/items.ts';
 import { spokenWeight } from '../src/domain/spoken.ts';
 import { withUnit, writePercent } from '../src/domain/typed.ts';
 import type { Test } from '../src/domain/types.ts';
-import { useLedger } from '../src/state/ledger.ts';
+import { isCalm, useLedger } from '../src/state/ledger.ts';
 import { review } from '../src/state/review.ts';
 import { BlockBar, EmptyBar } from '../src/ui/BlockBar.tsx';
 import { shortDay } from '../src/ui/dates.ts';
@@ -53,19 +53,21 @@ function OpenTicket({ test }: { test: Test }) {
   );
 }
 
-function ItemLine({ item: { key, name, closed } }: { item: Item }) {
+function ItemLine({ item: { key, name, closed, sound } }: { item: Item }) {
   const colors = useColors();
   const large = useLargeText();
-  const yields = closed.slice(0, 5).flatMap((t) => {
+  const yields = sound.slice(0, 5).flatMap((t) => {
     const y = figures(t).yield;
     return y.ok ? [y.value] : [];
   });
-  const newest = writePercent(yields[0] ?? 0);
-  const day = shortDay(closed[0]?.date ?? '');
+  const [latest] = yields;
+  const newest = latest === undefined ? '–' : writePercent(latest);
+  const what = latest === undefined ? BOOK.faulty : BOOK.yield;
+  const day = shortDay((sound[0] ?? closed[0])?.date ?? '');
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${name}. ${BOOK.yield} ${newest}, ${day}. ${BOOK.tests(closed.length)}`}
+      accessibilityLabel={`${name}. ${what} ${latest === undefined ? '' : newest}, ${day}. ${BOOK.tests(closed.length)}`}
       onPress={() => router.push({ pathname: '/item', params: { key } })}
       style={({ pressed }) => ({ backgroundColor: pressed ? colors.sheet : undefined })}
     >
@@ -91,7 +93,7 @@ function ItemLine({ item: { key, name, closed } }: { item: Item }) {
           <View style={{ alignItems: large ? 'flex-start' : 'flex-end' }}>
             <Say as="line">{newest}</Say>
             <Say as="small" color="soft">
-              {BOOK.yield}
+              {what}
             </Say>
           </View>
         </View>
@@ -153,7 +155,7 @@ export default function BookPage() {
   const sideways = useSideways();
   const { tests } = useLedger();
   const { open, items } = useMemo(() => bookOf(tests), [tests]);
-  useReviewAtRest(review);
+  useReviewAtRest(review, isCalm);
   const [first] = open;
   const start = (): void => router.push('/start');
   return (

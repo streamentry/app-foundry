@@ -8,7 +8,7 @@ import { spokenWeight } from '../src/domain/spoken.ts';
 import { readMoney, readWeight, withUnit, writeMoney } from '../src/domain/typed.ts';
 import type { Line, Test } from '../src/domain/types.ts';
 import { WHY } from '../src/domain/why.ts';
-import { newId, saveTest, today } from '../src/state/act.ts';
+import { newId, startTest, today } from '../src/state/act.ts';
 import { useLedger } from '../src/state/ledger.ts';
 import { useStay } from '../src/ui/ask.ts';
 import { BlockBar } from '../src/ui/BlockBar.tsx';
@@ -21,27 +21,25 @@ import { SlabButton } from '../src/ui/press.tsx';
 import { Say } from '../src/ui/Say.tsx';
 import { useLatch } from '../src/ui/useLatch.ts';
 import { Gone } from '../src/views/Gone.tsx';
-import { COSTS, DO, REUSE, START, TICKET } from '../src/words.ts';
+import { COSTS, DO, REUSE, SPOKEN, START, TICKET } from '../src/words.ts';
 
 /** Expected weights, and what each cut has to fetch to pay for the new delivery. */
 function Expectation({ expected: { test, loss } }: { expected: Expected }) {
   const { method } = useLedger().settings;
   const { unit, money } = test;
-  const weight = byWeight(test);
+  const evenly = byWeight(test);
   const value = byValue(test);
-  const said = method === 'weight' ? weight : value;
+  const said = method === 'weight' ? evenly : value;
   const evenOf = (line: Line): string | null => {
     const minor =
       method === 'weight'
-        ? weight.ok && line.kind === 'cut'
-          ? weight.value.perUnit
+        ? evenly.ok && line.kind === 'cut'
+          ? evenly.value.perUnit
           : null
         : value.ok
           ? (value.value.parts.find((p) => p.line.id === line.id)?.breakEven ?? null)
           : null;
-    return minor === null
-      ? null
-      : `${COSTS.breakEven} ${writeMoney(minor, money)}${TICKET.each(unit)}`;
+    return minor === null ? null : `${COSTS.breakEven} ${writeMoney(minor, money)}`;
   };
   return (
     <>
@@ -57,12 +55,12 @@ function Expectation({ expected: { test, loss } }: { expected: Expected }) {
             key={line.id}
             icon={KIND_ICON[line.kind]}
             name={line.name.trim()}
-            figure={withUnit(line.grams, unit)}
-            spoken={`${line.name}: ${spokenWeight(line.grams, unit)}. ${even ?? ''}`}
+            figure={withUnit(line.weight, unit)}
+            spoken={`${line.name}: ${spokenWeight(line.weight, unit)}. ${even === null ? '' : `${even} ${SPOKEN.per[unit]}`}`}
             below={
               even ? (
                 <Say as="small" color="soft">
-                  {even}
+                  {`${even}${TICKET.each(unit)}`}
                 </Say>
               ) : undefined
             }
@@ -83,16 +81,16 @@ function Expectation({ expected: { test, loss } }: { expected: Expected }) {
 function NewDelivery({ old }: { old: Test }) {
   const track = useTrack();
   const [id] = useState(newId);
-  const [weight, setWeight] = useState('');
+  const [typedWeight, setTypedWeight] = useState('');
   const [cost, setCost] = useState('');
-  const letGo = useStay(weight !== '' || cost !== '');
+  const letGo = useStay(typedWeight !== '' || cost !== '');
   const { unit, money } = old;
-  const grams = readWeight(weight, unit);
+  const weight = readWeight(typedWeight, unit);
   const amount = readMoney(cost, money);
-  const ready = typeof grams === 'number' && typeof amount === 'number';
+  const ready = typeof weight === 'number' && typeof amount === 'number';
   // Shown before anything is typed too, because an open or overweight test can never be reused.
-  const possible = reuse(old, old.grams, old.cost);
-  const expected = ready ? reuse(old, grams, amount) : null;
+  const possible = reuse(old, old.weight, old.cost);
+  const expected = ready ? reuse(old, weight, amount) : null;
   const once = useLatch();
   const begin = (): Outcome => {
     if (!ready || !possible.ok) return 'refused';
@@ -102,7 +100,7 @@ function NewDelivery({ old }: { old: Test }) {
       item: old.item,
       supplier: old.supplier,
       date: day,
-      grams,
+      weight,
       cost: amount,
       unit,
       money,
@@ -113,7 +111,7 @@ function NewDelivery({ old }: { old: Test }) {
       lines: [],
       createdAt: Date.now(),
     };
-    if (!saveTest(next)) return 'refused';
+    if (!startTest(next)) return 'refused';
     track('feature_used', { feature: 'test_reused' });
     letGo();
     router.replace({ pathname: '/weigh', params: { id } });
@@ -143,9 +141,9 @@ function NewDelivery({ old }: { old: Test }) {
           icon="scale"
           label={REUSE.weight}
           after={unit}
-          value={weight}
-          onChangeText={setWeight}
-          wrong={grams === undefined ? START.badWeight(unit) : null}
+          value={typedWeight}
+          onChangeText={setTypedWeight}
+          wrong={weight === undefined ? START.badWeight(unit) : null}
         />
         <Entry
           figures
