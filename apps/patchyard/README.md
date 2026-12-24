@@ -51,4 +51,6 @@ Choices that change the amounts, all covered by worked examples in `tests/`:
 - Refuse a block whose pieces are finer than 1/8 in or 1 mm, and offer sizes that work.
 - A tick belongs to one exact line. If the line changes, the tick goes, and the app says so first.
 - Check a whole backup before adding anything. Restoring adds plans and never replaces one.
+- Never give a removed fabric's id to another fabric. Never write settings that were not read first.
+- Save an edit against the plan as it is stored now (`prepareSave`), never over it blindly.
 - Keep plans that cannot be read, count them, and never write over them.

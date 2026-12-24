@@ -37,9 +37,9 @@
 
 **Motion:** system transitions only, and nothing moves by itself, so reduced motion needs no alternative.
 
-**States:** no plans; a block that does not split; a size that needs too many blocks; everything cut; a plan that cannot be read (kept and counted); storage that cannot be read (nothing is written, retry offered); a refused save (said, and the screen keeps what is saved); a rejected backup (nothing changes); unsaved edits (asked before leaving).
+**States:** no plans; a block that does not split; a size that needs too many blocks; everything cut; a plan that cannot be read (kept and counted); plans or settings that cannot be read from storage (nothing is written over them, retry offered); a plan deleted while its editor was open (save as new, or discard); 500 plans, the most the app and a backup hold; a refused save (said, and the screen keeps what is saved); a rejected backup (nothing changes); unsaved edits (asked before leaving).
 
-**Editing after cutting:** a tick belongs to the exact line it was made on. If an edit changes the size or count of a line, that line loses its tick and the app says how many did, because the cloth no longer matches.
+**Editing after cutting:** a tick belongs to the exact line it was made on, and to that fabric: the letter of a removed fabric is not used again in the plan. Saving an edit keeps ticks made while the editor was open. If an edit changes the size or count of a line, that line loses its tick and the app says how many did, because the cloth no longer matches.
 
 ## Return nudges
 
@@ -50,7 +50,7 @@ Off until the quilter accepts an offer shown on a plan after the first cut is ti
 - **Next cut** (`cut`): a plan with some lines ticked and some not. "Next up on Porch quilt: 4 strips of Indigo, 2 1/2 in wide. One album side, maybe less."
 - **Shop list** (`shop`): a saved plan with nothing cut yet. It waits for a Saturday and carries the exact amount to buy, so the notification is useful in the shop even if it is never tapped. That is the unusual one. "Porch quilt needs 2 yd of Indigo. Now it is written down where you will see it."
 
-**Rules** (`src/core/nudges.ts`): first one at least three days after the last visit, then wider gaps (3, 5, 9 days); at most three pending; at most one a day; 8:00 to 20:00 only; after three ignored in a row, a single one after seven days; nothing later than 21 days after the last visit. Every visit and every change cancels what is pending and plans again from the saved plans, so a finished or deleted plan is never mentioned. Eight lines for each kind, never the same line twice in a row. Copy is an agent draft: **human review pending**.
+**Rules** (`src/core/nudges.ts`): on days 3, 8 and 17 after the last visit, so the gaps are 3, 5 and 9 days, each at the first reminder hour after that many full days; shop reminders move on to the next Saturday, and the one after keeps at least three days' distance; one part-cut quilt may be named each time, with another line, and with several quilts they take turns; the hour is the one chosen in Settings, or else the hour the app is usually opened (at least three days of openings, two of them within an hour of each other, from the last 14 days of use), or else 10:00; at most three pending; at most one a day; 8:00 to 20:00 only; after three ignored in a row, a single one after seven days; nothing later than 21 days after the last visit. Every visit and every change cancels what is pending and plans again from the saved plans, so a finished or deleted plan is never mentioned. Eight lines for each kind, never the same line twice in a row. Copy is an agent draft: **human review pending**.
 
 ## Differences from the closest Foundry apps
 
