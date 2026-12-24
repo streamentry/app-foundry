@@ -17,6 +17,7 @@
     "@foundry/icons": "0.1.0",
     "@foundry/review-request": "0.1.0",
     "@foundry/telemetry": "0.1.0",
+    "@react-native-community/datetimepicker": "9.2.1",
     "@shopify/flash-list": "2.3.3",
     "expo": "~58.1.3",
     "expo-constants": "~58.0.16",

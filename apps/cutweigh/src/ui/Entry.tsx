@@ -36,7 +36,7 @@ export function Entry({
           paddingHorizontal: 12,
           minHeight: SIZE.wet,
           borderRadius: SIZE.corner,
-          backgroundColor: colors.sheet,
+          backgroundColor: input.editable === false ? undefined : colors.sheet,
           borderBottomWidth: 2,
           borderBottomColor: wrong ? colors.ink : colors.soft,
         }}

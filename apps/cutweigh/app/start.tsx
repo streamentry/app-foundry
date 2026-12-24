@@ -1,12 +1,14 @@
 import { useMemo, useState } from 'react';
-import { View } from 'react-native';
+import { Platform, Pressable, useColorScheme, View } from 'react-native';
+import DateTimePicker, { type DateTimePickerEvent } from '@react-native-community/datetimepicker';
+import { Icon } from '@foundry/icons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { LONGEST } from '../src/domain/check.ts';
-import { addDays, type Day } from '../src/domain/days.ts';
+import { addDays, atHour, dayOf, type Day } from '../src/domain/days.ts';
 import { inTotal, perUnit } from '../src/domain/figures.ts';
 import { itemKey } from '../src/domain/items.ts';
 import type { Outcome } from '../src/domain/latch.ts';
-import { newestFirst } from '../src/domain/order.ts';
+import { knownItems, knownSuppliers } from '../src/domain/names.ts';
 import {
   readMoney,
   readWeight,
@@ -15,11 +17,12 @@ import {
   writeWeight,
 } from '../src/domain/typed.ts';
 import type { Test, Unit } from '../src/domain/types.ts';
-import { deleteTest, newId, saveTest, today } from '../src/state/act.ts';
+import { deleteTest, editTest, newId, startTest, today } from '../src/state/act.ts';
 import { useLedger } from '../src/state/ledger.ts';
 import { ask, useStay } from '../src/ui/ask.ts';
 import { weekDay } from '../src/ui/dates.ts';
 import { Entry } from '../src/ui/Entry.tsx';
+import { SIZE, useColors } from '../src/ui/look.ts';
 import { Inset, Page } from '../src/ui/Page.tsx';
 import { Dial, Either, IconButton, SlabButton } from '../src/ui/press.tsx';
 import { Say } from '../src/ui/Say.tsx';
@@ -36,8 +39,19 @@ type Spread = 'total' | 'each';
 /** A year is far more than anybody catches up on. */
 const OLDEST = 365;
 
+/** The day with a step to each side, and the phone's own calendar for a day further back. */
 function DayDial({ day, onChange }: { day: Day; onChange: (day: Day) => void }) {
+  const colors = useColors();
+  const dark = useColorScheme() === 'dark';
+  const [open, setOpen] = useState(false);
   const now = today();
+  const first = addDays(now, -OLDEST);
+  const noon = (d: Day): Date => new Date(atHour(d, 12));
+  const picked = (event: DateTimePickerEvent, at?: Date): void => {
+    // Android shows a dialog of its own, which has closed by now.
+    if (Platform.OS === 'android') setOpen(false);
+    if (event.type === 'set' && at) onChange(dayOf(at));
+  };
   return (
     <View style={{ gap: 2 }}>
       <Say as="small" color="soft">
@@ -47,13 +61,68 @@ function DayDial({ day, onChange }: { day: Day; onChange: (day: Day) => void }) 
         <Dial
           label={START.date}
           value={weekDay(day)}
-          less={day > addDays(now, -OLDEST) ? () => onChange(addDays(day, -1)) : null}
+          less={day > first ? () => onChange(addDays(day, -1)) : null}
           more={day < now ? () => onChange(addDays(day, 1)) : null}
         />
+        <IconButton icon="calendar" label={SPOKEN.pickDay} onPress={() => setOpen(!open)} />
         {day === now ? null : (
           <SlabButton make="plain" label={DO.today} icon="today" onPress={() => onChange(now)} />
         )}
       </View>
+      {open ? (
+        <DateTimePicker
+          mode="date"
+          value={noon(day)}
+          minimumDate={noon(first)}
+          maximumDate={noon(now)}
+          display={Platform.OS === 'ios' ? 'inline' : 'default'}
+          themeVariant={dark ? 'dark' : 'light'}
+          accentColor={colors.oxblood}
+          onChange={picked}
+        />
+      ) : null}
+    </View>
+  );
+}
+
+/** Names from the book, to tap instead of typing them a second way. */
+function Known({
+  names,
+  onChoose,
+}: {
+  names: readonly string[];
+  onChoose: (name: string) => void;
+}) {
+  const colors = useColors();
+  if (names.length === 0) return null;
+  return (
+    <View
+      accessibilityLabel={START.known}
+      style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: -10 }}
+    >
+      {names.map((name) => (
+        <Pressable
+          key={name}
+          accessibilityRole="button"
+          accessibilityLabel={name}
+          onPress={() => onChoose(name)}
+          style={({ pressed }) => ({
+            minHeight: SIZE.touch,
+            maxWidth: '100%',
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: 8,
+            paddingHorizontal: 12,
+            paddingVertical: 6,
+            borderRadius: SIZE.corner,
+            backgroundColor: colors.sheet,
+            opacity: pressed ? 0.7 : 1,
+          })}
+        >
+          <Icon name="history" size={16} color={colors.soft} />
+          <Say style={{ flexShrink: 1 }}>{name}</Say>
+        </Pressable>
+      ))}
     </View>
   );
 }
@@ -64,7 +133,7 @@ function Form({ old }: { old: Test | null }) {
   const [unit, setUnit] = useState<Unit>(old?.unit ?? settings.unit);
   const money = old?.money ?? settings.money;
   const [item, setItem] = useState(old?.item ?? '');
-  const [weight, setWeight] = useState(old ? writeWeight(old.grams, old.unit) : '');
+  const [typedWeight, setTypedWeight] = useState(old ? writeWeight(old.weight, old.unit) : '');
   const [cost, setCost] = useState(old ? writeAmount(old.cost, money) : '');
   const [spread, setSpread] = useState<Spread>('total');
   const [supplier, setSupplier] = useState(old?.supplier ?? '');
@@ -80,47 +149,52 @@ function Form({ old }: { old: Test | null }) {
       set(value);
     };
 
-  // An untouched weight keeps its exact grams, also where the unit shows fewer figures.
-  const grams =
-    old && weight === writeWeight(old.grams, old.unit) ? old.grams : readWeight(weight, unit);
+  const weight = readWeight(typedWeight, unit);
+  // Weights move only while a ticket is open.
+  const locked = old?.status === 'closed';
   const typed = readMoney(cost, money);
   const known = typed !== null && typed !== undefined;
-  const total = known && spread === 'each' ? (grams ? inTotal(typed, grams, unit) : null) : typed;
+  const total = known && spread === 'each' ? (weight ? inTotal(typed, weight, unit) : null) : typed;
   const other =
-    grams && known
+    weight && known
       ? spread === 'total'
-        ? `${writeMoney(perUnit(typed, grams, unit), money)}/${unit}`
-        : writeMoney(inTotal(typed, grams, unit), money)
+        ? `${writeMoney(perUnit(typed, weight, unit), money)}/${unit}`
+        : writeMoney(inTotal(typed, weight, unit), money)
       : null;
-  const usual = useMemo(() => {
-    const last = newestFirst(tests).find((t) => itemKey(t.item) === itemKey(item));
-    return last?.supplier.trim() ?? '';
-  }, [tests, item]);
+  const items = useMemo(() => (old ? [] : knownItems(tests, item)), [old, tests, item]);
+  // The supplier of last time comes first, then the others.
+  const suppliers = useMemo(() => {
+    const same = tests.filter((t) => itemKey(t.item) === itemKey(item));
+    const all = [...knownSuppliers(same, supplier), ...knownSuppliers(tests, supplier)];
+    return [...new Set(all)].slice(0, 6);
+  }, [tests, item, supplier]);
 
   const once = useLatch();
   const save = (): Outcome => {
     setTried(true);
-    if (item.trim() === '' || !grams || total === null || total === undefined) return 'refused';
-    const base = old ?? {
-      money,
-      status: 'open',
-      closedOn: null,
-      touchedOn: day,
-      lines: [],
-      createdAt: Date.now(),
-    };
-    const next: Test = {
-      ...base,
-      id,
-      unit,
-      grams,
+    if (item.trim() === '' || !weight || total === null || total === undefined) return 'refused';
+    const details = {
+      weight,
       cost: total,
       item: item.trim(),
       supplier: supplier.trim(),
       date: day,
       note: note.trim(),
     };
-    if (!saveTest(next)) return 'refused';
+    const saved = old
+      ? editTest(id, details)
+      : startTest({
+          ...details,
+          id,
+          unit,
+          money,
+          status: 'open',
+          closedOn: null,
+          touchedOn: day,
+          lines: [],
+          createdAt: Date.now(),
+        });
+    if (!saved) return 'refused';
     letGo();
     if (old) router.back();
     else router.replace({ pathname: '/weigh', params: { id } });
@@ -168,14 +242,17 @@ function Form({ old }: { old: Test | null }) {
           autoFocus={!old}
           wrong={tried && item.trim() === '' ? START.badItem : null}
         />
+        <Known names={items} onChoose={edit(setItem)} />
         <Entry
           figures
           icon="scale"
           label={START.weight}
           after={unit}
-          value={weight}
-          onChangeText={edit(setWeight)}
-          wrong={grams === undefined || (tried && grams === null) ? START.badWeight(unit) : null}
+          value={typedWeight}
+          onChangeText={edit(setTypedWeight)}
+          editable={!locked}
+          note={locked ? START.closedWeight : null}
+          wrong={weight === undefined || (tried && weight === null) ? START.badWeight(unit) : null}
         />
         {old ? null : (
           <Either label={START.unit} options={UNITS} value={unit} onChange={edit(setUnit)} />
@@ -202,11 +279,12 @@ function Form({ old }: { old: Test | null }) {
         <Entry
           icon="truck"
           label={START.supplier}
-          placeholder={usual || START.optional}
+          placeholder={START.optional}
           value={supplier}
           onChangeText={edit(setSupplier)}
           maxLength={LONGEST.name}
         />
+        <Known names={suppliers} onChoose={edit(setSupplier)} />
         <DayDial day={day} onChange={edit(setDay)} />
         <Entry
           multiline
