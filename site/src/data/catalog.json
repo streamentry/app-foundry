@@ -444,6 +444,34 @@
     "color": "#F4F0E6"
   },
   {
+    "id": "hatchpar",
+    "name": "Hatchpar",
+    "title": "Hatchpar: Food Truck Prep List",
+    "tagline": "How much to make tomorrow",
+    "descriptionShort": "A prep list that works out how much to make from your own days, including the days something ran out.",
+    "description": "How much should you make for tomorrow? Hatchpar works it out from your own days.\n\nPlan a day with a pitch and the customers you expect. Every item on your menu becomes a pan that shows what is on hand and what is still to make, rounded up to your batch size. Tick pans as you go.\n\nWhen the day ends, note what was left and what ran out, and when. An item that was gone by one o'clock was wanted by the afternoon too, so Hatchpar counts that in the next list. A simple average of what you used would leave you short again.\n\n• Learns per pitch, so the market and the brewery get different lists.\n• Carries kept leftovers into the next day, within the limit you set.\n• Shows why it suggests each amount. Change any number.\n• See what you threw away in the last 30 days.\n• Share the list as text, export CSV, save and restore a backup.\n• No ads or account. Core use works offline. Anonymous usage statistics (app opens, session length and feature counts) are sent to our server by default to count monthly active installs; turn them off in Settings. They never include what you enter.\n\nEstimates assume customers arrive evenly through the service. Hatchpar gives no food safety advice. It is free.",
+    "keywords": [
+      "par",
+      "kitchen",
+      "market",
+      "stall",
+      "catering",
+      "leftovers",
+      "waste",
+      "sold",
+      "out",
+      "offline",
+      "batch",
+      "chef"
+    ],
+    "category": "Business",
+    "descriptor": "Food Truck Prep List",
+    "ascAppId": null,
+    "bundleId": "app.runlumi.tiniapps.hatchpar",
+    "live": false,
+    "color": "#E9EDEF"
+  },
+  {
     "id": "hoistlog",
     "name": "HoistLog",
     "title": "HoistLog: Elevator Maintenance",
