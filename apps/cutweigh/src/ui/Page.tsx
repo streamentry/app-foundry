@@ -10,41 +10,42 @@ export function Counter({ children }: { children: ReactNode }) {
   const colors = useColors();
   const sideways = useSideways();
   const { bottom, left, right } = useSafeAreaInsets();
-  const room = { paddingTop: 10, paddingBottom: Math.max(10, bottom), gap: 8 };
-  const edges = { paddingStart: 10 + (sideways ? 0 : left), paddingEnd: 10 + right };
-  if (!sideways)
-    return <View style={[{ backgroundColor: colors.counter }, room, edges]}>{children}</View>;
-  // A short screen may not hold it all, so here it can scroll.
+  // It takes the room it needs. On a screen too small for that it scrolls, so that no key is ever out of reach.
   return (
     <ScrollView
+      bounces={false}
       keyboardShouldPersistTaps="handled"
-      style={{ backgroundColor: colors.counter, width: SIDE_COUNTER + right, flexGrow: 0 }}
-      contentContainerStyle={[{ flexGrow: 1, justifyContent: 'flex-end' }, room, edges]}
+      style={{
+        backgroundColor: colors.counter,
+        width: sideways ? SIDE_COUNTER + right : undefined,
+        flexGrow: 0,
+        flexShrink: 1,
+      }}
+      contentContainerStyle={{
+        flexGrow: 1,
+        justifyContent: 'flex-end',
+        gap: 8,
+        paddingTop: 10,
+        paddingBottom: Math.max(10, bottom),
+        paddingStart: 10 + (sideways ? 0 : left),
+        paddingEnd: 10 + right,
+      }}
     >
       {children}
     </ScrollView>
   );
 }
 
-/** Two actions side by side, the main one wider. They wrap when the text is large. */
-export function Pair({ children }: { children: ReactNode }) {
-  return <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>{children}</View>;
-}
+/** Least height of the paper above a counter: the bar, and a line under it. */
+export const LEAST_PAPER = 96;
 
-/** Paper above, counter below. The counter rises with the keyboard, measured from where the page really begins. */
-export function Page({
-  counter,
-  fixed,
-  children,
-}: {
-  counter?: ReactNode;
-  /** Stays in place above the part that scrolls: the block bar. */
-  fixed?: ReactNode;
-  children: ReactNode;
-}) {
+/**
+ * The ground of a page: paper, with everything on it rising with the keyboard on both systems. How far is measured from
+ * where the page really begins.
+ */
+export function Ground({ children }: { children: ReactNode }) {
   const colors = useColors();
   const sideways = useSideways();
-  const { bottom } = useSafeAreaInsets();
   const frame = useRef<ComponentRef<typeof View>>(null);
   const [top, setTop] = useState(0);
   return (
@@ -58,19 +59,43 @@ export function Page({
         keyboardVerticalOffset={top}
         style={{ flex: 1, flexDirection: sideways ? 'row' : 'column' }}
       >
-        <View style={{ flex: 1 }}>
-          {fixed}
-          <ScrollView
-            keyboardShouldPersistTaps="handled"
-            keyboardDismissMode="interactive"
-            contentContainerStyle={{ paddingBottom: (counter ? 0 : bottom) + 28 }}
-          >
-            {children}
-          </ScrollView>
-        </View>
-        {counter ? <Counter>{counter}</Counter> : null}
+        {children}
       </KeyboardAvoidingView>
     </View>
+  );
+}
+
+/** Two actions side by side, the main one wider. They wrap when the text is large. */
+export function Pair({ children }: { children: ReactNode }) {
+  return <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>{children}</View>;
+}
+
+/** Paper above, counter below. */
+export function Page({
+  counter,
+  fixed,
+  children,
+}: {
+  counter?: ReactNode;
+  /** Stays in place above the part that scrolls: the block bar. */
+  fixed?: ReactNode;
+  children: ReactNode;
+}) {
+  const { bottom } = useSafeAreaInsets();
+  return (
+    <Ground>
+      <View style={{ flex: 1, minHeight: LEAST_PAPER }}>
+        {fixed}
+        <ScrollView
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="interactive"
+          contentContainerStyle={{ paddingBottom: (counter ? 0 : bottom) + 28 }}
+        >
+          {children}
+        </ScrollView>
+      </View>
+      {counter ? <Counter>{counter}</Counter> : null}
+    </Ground>
   );
 }
 

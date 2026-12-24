@@ -4,6 +4,7 @@ import * as Haptics from 'expo-haptics';
 import { Icon } from '@foundry/icons';
 import { press } from '../domain/typed.ts';
 import { DO, SPOKEN } from '../words.ts';
+import { IconButton } from './press.tsx';
 import { SLAB, Say } from './Say.tsx';
 import { SIZE, useColors, useSideways } from './look.ts';
 
@@ -129,46 +130,55 @@ export function Pad({
   );
 }
 
-/** What is typed, above the pad: a name on one side, the figure and its unit on the other. */
+/** What is typed, above the pad: a name on one side, the figure and its unit on the other, and a key to clear it. */
 export function Readout({
   name,
   text,
   unit,
   spoken,
+  clear,
+  onClear,
 }: {
   name: string;
   text: string;
   unit: string;
   spoken: string;
+  /** What the clear key does, as it is read out. */
+  clear: string;
+  /** Null when there is nothing to clear. */
+  onClear: (() => void) | null;
 }) {
   return (
-    <View
-      accessible
-      accessibilityLiveRegion="polite"
-      accessibilityLabel={spoken}
-      style={{
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: 10,
-        minHeight: 58,
-        paddingHorizontal: 6,
-      }}
-    >
-      <Say
-        as="action"
-        color="haze"
-        numberOfLines={2}
-        maxFontSizeMultiplier={1.6}
-        style={{ flex: 1 }}
+    <View style={{ flexDirection: 'row', alignItems: 'center', minHeight: 58 }}>
+      <View
+        accessible
+        accessibilityLiveRegion="polite"
+        accessibilityLabel={spoken}
+        style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, paddingStart: 6 }}
       >
-        {name}
-      </Say>
-      <Say as="readout" color="chalk" style={{ flexShrink: 1 }}>
-        {text === '' ? '0' : text}
-      </Say>
-      <Say as="action" color="haze" maxFontSizeMultiplier={1.6}>
-        {unit}
-      </Say>
+        <Say
+          as="action"
+          color="haze"
+          numberOfLines={2}
+          maxFontSizeMultiplier={1.4}
+          style={{ flex: 1 }}
+        >
+          {name}
+        </Say>
+        <Say as="readout" color="chalk" style={{ flexShrink: 1 }}>
+          {text === '' ? '0' : text}
+        </Say>
+        <Say as="action" color="haze" maxFontSizeMultiplier={1.4}>
+          {unit}
+        </Say>
+      </View>
+      <IconButton
+        icon="clearEntry"
+        color="chalk"
+        label={clear}
+        disabled={onClear === null}
+        onPress={() => onClear?.()}
+      />
     </View>
   );
 }

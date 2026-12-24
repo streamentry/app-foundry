@@ -4,23 +4,21 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { byValue, byWeight } from '../src/domain/costs.ts';
 import { merged } from '../src/domain/figures.ts';
 import type { Outcome } from '../src/domain/latch.ts';
-import { nameKey } from '../src/domain/names.ts';
+import { lineKey } from '../src/domain/names.ts';
 import { readMoney, withUnit, writeAmount, writeMoney } from '../src/domain/typed.ts';
 import type { Line, Test } from '../src/domain/types.ts';
 import { setPrice } from '../src/state/act.ts';
 import { useLedger } from '../src/state/ledger.ts';
+import { useStay } from '../src/ui/ask.ts';
 import { BlockBar } from '../src/ui/BlockBar.tsx';
 import { KIND_ICON } from '../src/ui/kinds.ts';
 import { Leader } from '../src/ui/Leader.tsx';
-import { useColors, useSideways } from '../src/ui/look.ts';
-import { Counter, Inset } from '../src/ui/Page.tsx';
+import { Counter, Ground, Inset, LEAST_PAPER } from '../src/ui/Page.tsx';
 import { Pad, Readout } from '../src/ui/Pad.tsx';
 import { Say } from '../src/ui/Say.tsx';
 import { useLatch } from '../src/ui/useLatch.ts';
 import { Gone } from '../src/views/Gone.tsx';
 import { DO, KIND, PRICE, SPOKEN, TICKET } from '../src/words.ts';
-
-const keyOf = (l: Line): string => `${l.kind} ${nameKey(l.name)}`;
 
 function breakEvenOf(test: Test, line: Line, method: 'weight' | 'value'): number | null {
   if (method === 'weight') {
@@ -29,28 +27,27 @@ function breakEvenOf(test: Test, line: Line, method: 'weight' | 'value'): number
   }
   const v = byValue(test);
   return v.ok
-    ? (v.value.parts.find((p) => keyOf(p.line) === keyOf(line))?.breakEven ?? null)
+    ? (v.value.parts.find((p) => lineKey(p.line) === lineKey(line))?.breakEven ?? null)
     : null;
 }
 
 function PriceBoard({ test, first }: { test: Test; first: string | undefined }) {
-  const colors = useColors();
-  const sideways = useSideways();
   const { settings } = useLedger();
   const { id, unit, money } = test;
   const lines = merged(test).lines.filter((l) => l.kind !== 'waste');
   const [at, setAt] = useState(() => {
     const asked = lines.find((l) => l.id === first) ?? lines.find((l) => l.price === null);
-    return asked ? keyOf(asked) : lines[0] ? keyOf(lines[0]) : '';
+    return asked ? lineKey(asked) : lines[0] ? lineKey(lines[0]) : '';
   });
   const [text, setText] = useState('');
+  const letGo = useStay(text !== '');
   const once = useLatch();
-  const line = lines.find((l) => keyOf(l) === at);
+  const line = lines.find((l) => lineKey(l) === at);
   if (!line) return <Gone />;
   const price = readMoney(text, money);
   const even = breakEvenOf(test, line, settings.method);
   const go = (to: Line): void => {
-    setAt(keyOf(to));
+    setAt(lineKey(to));
     setText('');
   };
   const done = (): Outcome => {
@@ -64,15 +61,17 @@ function PriceBoard({ test, first }: { test: Test; first: string | undefined }) 
       go(next);
       return 'stays';
     }
+    letGo();
     router.back();
     return 'left';
   };
+  // First what is typed, then the price that is saved.
+  const clear =
+    text !== '' ? () => setText('') : line.price ? () => setPrice(id, line.id, null) : null;
   const now = line.price === null ? '' : writeAmount(line.price, money);
   return (
-    <View
-      style={{ flex: 1, flexDirection: sideways ? 'row' : 'column', backgroundColor: colors.paper }}
-    >
-      <View style={{ flex: 1 }}>
+    <Ground>
+      <View style={{ flex: 1, minHeight: LEAST_PAPER }}>
         <BlockBar test={test} height={28} />
         <ScrollView contentContainerStyle={{ paddingBottom: 20 }}>
           <Inset top={6} gap={0}>
@@ -81,7 +80,7 @@ function PriceBoard({ test, first }: { test: Test; first: string | undefined }) 
               const here = l === line;
               return (
                 <Leader
-                  key={keyOf(l)}
+                  key={lineKey(l)}
                   icon={here ? 'chevronRight' : KIND_ICON[l.kind]}
                   selected={here}
                   name={l.name.trim()}
@@ -89,7 +88,7 @@ function PriceBoard({ test, first }: { test: Test; first: string | undefined }) 
                   spoken={`${l.name}, ${KIND[l.kind]}: ${figure}`}
                   below={
                     <Say as="small" color="soft">
-                      {withUnit(l.grams, unit)}
+                      {withUnit(l.weight, unit)}
                     </Say>
                   }
                   onPress={() => go(l)}
@@ -101,7 +100,7 @@ function PriceBoard({ test, first }: { test: Test; first: string | undefined }) 
       </View>
       <Counter>
         {even === null ? null : (
-          <Say as="small" color="haze" style={{ paddingHorizontal: 6 }}>
+          <Say as="small" color="haze" maxFontSizeMultiplier={1.4} style={{ paddingHorizontal: 6 }}>
             {PRICE.breakEven(`${writeMoney(even, money)}${TICKET.each(unit)}`)}
           </Say>
         )}
@@ -110,6 +109,8 @@ function PriceBoard({ test, first }: { test: Test; first: string | undefined }) 
           text={text === '' ? now : text}
           unit={`${money.symbol}${TICKET.each(unit)}`}
           spoken={`${line.name}: ${text || now || SPOKEN.empty} ${money.symbol} ${SPOKEN.per[unit]}`}
+          clear={text === '' ? SPOKEN.clearPrice(line.name) : SPOKEN.clear}
+          onClear={clear}
         />
         <Pad
           text={text}
@@ -121,7 +122,7 @@ function PriceBoard({ test, first }: { test: Test; first: string | undefined }) 
           onDone={() => once(done)}
         />
       </Counter>
-    </View>
+    </Ground>
   );
 }
 

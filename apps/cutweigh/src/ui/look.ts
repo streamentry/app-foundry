@@ -14,18 +14,24 @@ export function useSideways(): boolean {
 /** At large text sizes, what stood side by side goes under each other. */
 export const useLargeText = (): boolean => useWindowDimensions().fontScale > 1.35;
 
+/** Little room: a small phone, or large text on any. The page for weighing then keeps to the essentials. */
+export function useTight(): boolean {
+  const { height, fontScale } = useWindowDimensions();
+  return height < 680 || fontScale > 1.35;
+}
+
 let reduced = false;
-AccessibilityInfo.isReduceMotionEnabled().then(
-  (on) => {
-    reduced = on;
-  },
-  () => undefined,
-);
+const told = new Set<() => void>();
+function setReduced(on: boolean): void {
+  if (on === reduced) return;
+  reduced = on;
+  told.forEach((tell) => tell());
+}
+// The first answer comes later than the first page, so it is announced like any change.
+AccessibilityInfo.isReduceMotionEnabled().then(setReduced, () => undefined);
+AccessibilityInfo.addEventListener('reduceMotionChanged', setReduced);
 const watch = (tell: () => void): (() => void) => {
-  const change = AccessibilityInfo.addEventListener('reduceMotionChanged', (on) => {
-    reduced = on;
-    tell();
-  });
-  return () => change.remove();
+  told.add(tell);
+  return () => told.delete(tell);
 };
 export const useReducedMotion = (): boolean => useSyncExternalStore(watch, () => reduced);

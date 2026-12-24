@@ -6,22 +6,24 @@ import { lastPrice } from '../src/domain/book.ts';
 import { LONGEST } from '../src/domain/check.ts';
 import { figures } from '../src/domain/figures.ts';
 import type { Outcome } from '../src/domain/latch.ts';
-import { nameKey, suggest, type Name } from '../src/domain/names.ts';
+import { lineKey, suggest, type Name } from '../src/domain/names.ts';
 import { spokenWeight } from '../src/domain/spoken.ts';
 import { PLACES, readWeight, withUnit, writeWeight } from '../src/domain/typed.ts';
-import { KINDS, type Line, type LineKind, type Test } from '../src/domain/types.ts';
+import { KINDS, type Line, type Test } from '../src/domain/types.ts';
 import { newId, removeLine, saveLine, weigh } from '../src/state/act.ts';
 import { useLedger } from '../src/state/ledger.ts';
+import { ask, useStay } from '../src/ui/ask.ts';
 import { BlockBar } from '../src/ui/BlockBar.tsx';
 import { KIND_ICON } from '../src/ui/kinds.ts';
-import { SIZE, useColors, useSideways } from '../src/ui/look.ts';
-import { Counter, Inset } from '../src/ui/Page.tsx';
+import { SIZE, useColors, useTight } from '../src/ui/look.ts';
+import { Counter, Ground, Inset, LEAST_PAPER, Pair } from '../src/ui/Page.tsx';
 import { Pad, Readout } from '../src/ui/Pad.tsx';
 import { Either, IconButton, SlabButton } from '../src/ui/press.tsx';
 import { Say } from '../src/ui/Say.tsx';
 import { useLatch } from '../src/ui/useLatch.ts';
 import { Gone } from '../src/views/Gone.tsx';
-import { DO, KIND, SPOKEN, TICKET, WEIGH } from '../src/words.ts';
+import { useCloseTicket } from '../src/views/useCloseTicket.ts';
+import { CONFIRM, DO, KIND, SPOKEN, TICKET, WEIGH } from '../src/words.ts';
 
 const KIND_OPTIONS = KINDS.map((kind) => ({
   value: kind,
@@ -71,13 +73,22 @@ function NameSlab({
   );
 }
 
-/** A name nobody has used yet, and what kind of thing it is. */
-function NewName({ start, onDone }: { start: Name; onDone: (name: Name) => void }) {
+/** A name nobody has used yet, and what kind of thing it is. The weight typed so far waits behind it. */
+function NewName({
+  draft,
+  onDraft,
+  onDone,
+  onCancel,
+}: {
+  draft: Name;
+  onDraft: (draft: Name) => void;
+  onDone: (name: Name) => void;
+  onCancel: () => void;
+}) {
   const colors = useColors();
-  const [name, setName] = useState(start.name);
-  const [kind, setKind] = useState<LineKind>(start.kind);
+  const empty = draft.name.trim() === '';
   const done = (): void => {
-    if (name.trim() !== '') onDone({ name: name.trim(), kind });
+    if (!empty) onDone({ ...draft, name: draft.name.trim() });
   };
   return (
     <View style={{ gap: 10 }}>
@@ -86,8 +97,8 @@ function NewName({ start, onDone }: { start: Name; onDone: (name: Name) => void 
         accessibilityLabel={WEIGH.name}
         placeholder={WEIGH.name}
         placeholderTextColor={colors.soft}
-        value={name}
-        onChangeText={setName}
+        value={draft.name}
+        onChangeText={(name) => onDraft({ ...draft, name })}
         maxLength={LONGEST.name}
         returnKeyType="done"
         onSubmitEditing={done}
@@ -101,20 +112,22 @@ function NewName({ start, onDone }: { start: Name; onDone: (name: Name) => void 
           borderBottomColor: colors.ink,
         }}
       />
-      <Either label={WEIGH.kind} options={KIND_OPTIONS} value={kind} onChange={setKind} />
-      <SlabButton
-        make="plain"
-        label={DO.add}
-        icon="check"
-        disabled={name.trim() === ''}
-        onPress={done}
+      <Either
+        label={WEIGH.kind}
+        options={KIND_OPTIONS}
+        value={draft.kind}
+        onChange={(kind) => onDraft({ ...draft, kind })}
       />
+      <Pair>
+        <SlabButton make="plain" label={DO.cancel} icon="close" onPress={onCancel} />
+        <SlabButton make="plain" label={DO.add} icon="check" disabled={empty} onPress={done} />
+      </Pair>
     </View>
   );
 }
 
-/** What the scale should still find. While weighing this is the largest figure on the paper. */
-function StillThere({ test }: { test: Test }) {
+/** What the scale should still find. While weighing this is the largest figure on the paper, where there is room. */
+function StillThere({ test, tight }: { test: Test; tight: boolean }) {
   const colors = useColors();
   const { left, over } = figures(test);
   const label = over ? TICKET.over : left === 0 ? TICKET.balanced : TICKET.left;
@@ -123,13 +136,21 @@ function StillThere({ test }: { test: Test }) {
       accessible
       accessibilityLiveRegion="polite"
       accessibilityLabel={`${label}: ${spokenWeight(Math.abs(left), test.unit)}`}
+      style={{ flex: 1 }}
     >
-      <Say as="balance">{withUnit(Math.abs(left), test.unit)}</Say>
+      <Say as={tight ? 'line' : 'balance'} maxFontSizeMultiplier={1.4}>
+        {withUnit(Math.abs(left), test.unit)}
+      </Say>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
         {over || left === 0 ? (
           <Icon name={over ? 'warning' : 'done'} size={16} color={colors.ink} />
         ) : null}
-        <Say as="small" color={over ? 'ink' : 'soft'}>
+        <Say
+          as="small"
+          color={over ? 'ink' : 'soft'}
+          maxFontSizeMultiplier={1.4}
+          style={{ flexShrink: 1 }}
+        >
           {label}
         </Say>
       </View>
@@ -137,72 +158,75 @@ function StillThere({ test }: { test: Test }) {
   );
 }
 
-/** The line that was just weighed, and the way to take it back. */
-function JustWeighed({ line, test }: { line: Line; test: Test }) {
-  const text = WEIGH.weighed(line.name, withUnit(line.grams, test.unit));
-  return (
-    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-      <Say as="small" color="haze" numberOfLines={1} style={{ flex: 1, paddingStart: 6 }}>
-        {text}
-      </Say>
-      <IconButton
-        icon="undo"
-        color="chalk"
-        label={SPOKEN.undo(text)}
-        onPress={() => removeLine(test.id, line.id)}
-      />
-    </View>
-  );
-}
-
 function Scale({ test, old }: { test: Test; old: Line | null }) {
   const colors = useColors();
-  const sideways = useSideways();
+  const tight = useTight();
   const { tests } = useLedger();
   const { id, unit } = test;
   const [name, setName] = useState<Name | null>(old);
-  const [text, setText] = useState(old ? writeWeight(old.grams, unit) : '');
-  const [naming, setNaming] = useState(false);
+  const [text, setText] = useState('');
+  const [draft, setDraft] = useState<Name | null>(null);
   const [lineId, setLineId] = useState(() => old?.id ?? newId());
+  /** The line weighed last on this visit. Only that one can be taken back without a question. */
+  const [justAdded, setJustAdded] = useState<string | null>(null);
   const names = useMemo(() => suggest(tests, test), [tests, test]);
-  const same = (n: Name): boolean =>
-    name !== null && n.kind === name.kind && nameKey(n.name) === nameKey(name.name);
+  const same = (n: Name): boolean => name !== null && lineKey(n) === lineKey(name);
   // A name that was typed just now is not in the book yet.
   const shown = name && !names.some(same) ? [{ ...name, used: false }, ...names] : names;
 
-  const grams = old && text === writeWeight(old.grams, unit) ? old.grams : readWeight(text, unit);
-  const ready = name !== null && typeof grams === 'number';
-  const room = figures(test).left + (old?.grams ?? 0);
+  // While a line is changed its weight stands there until the first figure is typed.
+  const weight = old && text === '' ? old.weight : readWeight(text, unit);
+  const ready = name !== null && typeof weight === 'number';
+  const { left } = figures(test);
+  const room = left + (old?.weight ?? 0);
+  const renamed = old !== null && !same(old);
+  const letGo = useStay(text !== '' || renamed || (draft?.name ?? '').trim() !== '');
   const once = useLatch();
+  const askToClose = useCloseTicket(test);
+
   const done = (): Outcome => {
-    if (name === null || typeof grams !== 'number') return 'refused';
-    const kept = old && same(old);
-    const price = kept ? old.price : lastPrice(tests, test, name.name, name.kind);
-    const line: Line = { id: lineId, kind: name.kind, name: name.name, grams, price };
+    if (name === null || typeof weight !== 'number') return 'refused';
+    const price = old && same(old) ? old.price : lastPrice(tests, test, name.name, name.kind);
+    const line: Line = { id: lineId, kind: name.kind, name: name.name, weight, price };
     if (!(old ? saveLine(id, line) : weigh(id, line))) return 'refused';
     if (old) {
+      letGo();
       router.back();
       return 'left';
     }
+    setJustAdded(lineId);
     setLineId(newId());
     setName(null);
     setText('');
     return 'stays';
   };
-  const remove = (line: Line) => (): Outcome => {
+  const takeBack = (line: Line) => (): Outcome => {
     if (!removeLine(id, line.id)) return 'refused';
-    router.back();
-    return 'left';
+    setJustAdded(null);
+    return 'stays';
   };
-  const last = old ? undefined : test.lines.at(-1);
-  const choose = (n: Name) => (): void => {
-    setNaming(false);
+  const remove = (line: Line) => (): void =>
+    ask(
+      CONFIRM.removeLine(line.name),
+      CONFIRM.removeLineBody(withUnit(line.weight, unit)),
+      CONFIRM.removeYes,
+      () => {
+        if (!removeLine(id, line.id)) return;
+        letGo();
+        router.back();
+      },
+      true,
+    );
+  const last = test.lines.find((l) => l.id === justAdded);
+  const lastText = last ? WEIGH.weighed(last.name, withUnit(last.weight, unit)) : '';
+  const choose = (n: Name): void => {
+    setDraft(null);
     setName({ name: n.name, kind: n.kind });
   };
+  const figure = text === '' && old ? writeWeight(old.weight, unit) : text;
+  const label = name?.name ?? WEIGH.choose;
   return (
-    <View
-      style={{ flex: 1, flexDirection: sideways ? 'row' : 'column', backgroundColor: colors.paper }}
-    >
+    <Ground>
       <Stack.Screen
         options={{
           title: old ? WEIGH.editTitle : test.item,
@@ -210,26 +234,46 @@ function Scale({ test, old }: { test: Test; old: Line | null }) {
             ? () => (
                 <IconButton
                   icon="delete"
-                  label={SPOKEN.undo(old.name)}
-                  onPress={() => once(remove(old))}
+                  label={SPOKEN.removeLine(old.name)}
+                  onPress={remove(old)}
                 />
               )
             : undefined,
         }}
       />
-      <View style={{ flex: 1 }}>
-        <BlockBar test={test} />
+      <View style={{ flex: 1, minHeight: LEAST_PAPER }}>
+        <BlockBar test={test} height={tight ? 28 : 48} />
         <ScrollView
           keyboardShouldPersistTaps="handled"
-          automaticallyAdjustKeyboardInsets
           contentContainerStyle={{ paddingBottom: 20 }}
         >
-          <Inset top={8} gap={12}>
-            <StillThere test={test} />
-            {naming ? (
+          <Inset top={tight ? 2 : 8} gap={tight ? 4 : 12}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              <StillThere test={test} tight={tight} />
+              {last ? (
+                <>
+                  {tight ? null : (
+                    <Say as="small" color="soft" style={{ flexShrink: 1, textAlign: 'right' }}>
+                      {lastText}
+                    </Say>
+                  )}
+                  <IconButton
+                    icon="undo"
+                    label={SPOKEN.undo(lastText)}
+                    onPress={() => once(takeBack(last))}
+                  />
+                </>
+              ) : null}
+            </View>
+            {left === 0 && !old && text === '' && draft === null ? (
+              <SlabButton make="plain" label={DO.close} icon="check" onPress={askToClose} />
+            ) : null}
+            {draft ? (
               <NewName
-                start={old && name ? name : { name: '', kind: 'cut' }}
-                onDone={(n) => choose(n)()}
+                draft={draft}
+                onDraft={setDraft}
+                onDone={choose}
+                onCancel={() => setDraft(null)}
               />
             ) : (
               <View
@@ -239,40 +283,41 @@ function Scale({ test, old }: { test: Test; old: Line | null }) {
               >
                 {shown.map((n) => (
                   <NameSlab
-                    key={`${n.kind} ${nameKey(n.name)}`}
+                    key={lineKey(n)}
                     name={n}
                     used={n.used}
                     chosen={same(n)}
-                    onPress={choose(n)}
+                    onPress={() => choose(n)}
                   />
                 ))}
                 <SlabButton
                   make="plain"
                   label={SPOKEN.newName}
                   icon="add"
-                  onPress={() => setNaming(true)}
+                  onPress={() => setDraft(old && name ? { ...name } : { name: '', kind: 'cut' })}
                 />
               </View>
             )}
           </Inset>
         </ScrollView>
       </View>
-      {naming ? null : (
+      {draft ? null : (
         <Counter>
-          {last && !sideways ? <JustWeighed line={last} test={test} /> : null}
-          {typeof grams === 'number' && grams > room ? (
+          {typeof weight === 'number' && weight > room ? (
             <View style={{ flexDirection: 'row', gap: 8, paddingHorizontal: 6 }}>
               <Icon name="warning" size={18} color={colors.chalk} />
-              <Say as="small" color="chalk" style={{ flex: 1 }}>
+              <Say as="small" color="chalk" maxFontSizeMultiplier={1.2} style={{ flex: 1 }}>
                 {WEIGH.tooMuch}
               </Say>
             </View>
           ) : null}
           <Readout
-            name={name?.name ?? WEIGH.choose}
-            text={text}
+            name={label}
+            text={figure}
             unit={unit}
-            spoken={`${name?.name ?? WEIGH.choose} ${text === '' ? SPOKEN.empty : `${text} ${SPOKEN.units[unit]}`}`}
+            spoken={`${label} ${figure === '' ? SPOKEN.empty : `${figure} ${SPOKEN.units[unit]}`}`}
+            clear={SPOKEN.clear}
+            onClear={text === '' ? null : () => setText('')}
           />
           <Pad
             text={text}
@@ -280,12 +325,12 @@ function Scale({ test, old }: { test: Test; old: Line | null }) {
             onChange={setText}
             ready={ready}
             action={old ? DO.save : DO.next}
-            spoken={old ? DO.save : `${DO.next}: ${name?.name ?? WEIGH.choose}`}
+            spoken={old ? DO.save : `${DO.next}: ${label}`}
             onDone={() => once(done)}
           />
         </Counter>
       )}
-    </View>
+    </Ground>
   );
 }
 
