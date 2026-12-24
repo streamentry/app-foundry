@@ -1,0 +1,62 @@
+---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Patchyard privacy"
+  description="What Patchyard stores about your quilt plans, where it stays, which anonymous statistics are sent and how to delete everything."
+  path="/patchyard/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Privacy · Patchyard</p>
+    <h1>Your quilt plans stay on your device.</h1>
+    <p class="updated-line">Effective 24 December 2026</p>
+
+    {!supportEmail && (
+      <aside class="draft-notice" aria-label="Publication status">
+        <strong>Pre-release notice</strong>
+        <p>The privacy contact is not set yet. This page is not ready to serve as the store privacy policy.</p>
+      </aside>
+    )}
+
+    <div class="prose-block">
+      <h2>What the app stores</h2>
+      <p>
+        The plans you make: their names, sizes, blocks, fabric names and colors, and which strips you marked as cut, with
+        the time of the last one. Also your settings, and which reminders were scheduled. This is kept in a local database
+        on your device. Patchyard has no account, cloud sync, advertising or third-party tracking, and Tini Apps does not
+        receive your plans.
+      </p>
+
+      <h2>Reminders</h2>
+      <p>
+        Reminders are off until you turn them on, and the app asks for notification permission only then. They are
+        scheduled on the device and no push token is created. They can show a plan name, a fabric name and a size on your
+        lock screen. If you decline, everything else keeps working.
+      </p>
+
+      <h2>Sharing, backup and deletion</h2>
+      <p>
+        A shared list, text export or backup file is made only when you ask and is handed to your device's share sheet.
+        Whatever you choose there may keep its own copy. Restoring a backup adds plans and does not replace the ones you
+        have. You can delete one plan, or all of them in Settings → Delete all plans. That also removes export files the
+        app made; your settings stay. Deleting the app removes its data, unless your device keeps it in its own backup.
+      </p>
+
+      <h2>Purchases</h2>
+      <p>Patchyard is free. It sells nothing and handles no payment details.</p>
+
+      <h2>Children</h2>
+      <p>Patchyard is not directed to children and does not knowingly collect information from them.</p>
+
+      <UsageStatistics appName="Patchyard" />
+
+      <h2>Contact</h2>
+      {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </div>
+  </article>
+</SiteLayout>

@@ -1,0 +1,35 @@
+{
+  "product": "Patchyard",
+  "type": "app",
+  "bundle_id": "app.runlumi.tiniapps.patchyard",
+  "version": "1.0.0",
+  "build": "1",
+  "commit": null,
+  "stage": "building",
+  "demand_validated": false,
+  "updated_at": "2026-12-24T19:30:00+07:00",
+  "stores": {
+    "app_store": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "gate_failed",
+      "reason": "Never seen running: the session that built it was not allowed to use a simulator, emulator or phone. Missing: any screen check, physical-device QA, scored QA checklist, performance measurements, evidence that it beats rivals, five target users, human review of the reminder lines, screenshots, a signed build, deployed site pages and release:check. App Store Connect: not checked.",
+      "next_action": "Run the app on an iPhone and an iPad simulator in an attended session and fix what is found.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": null
+    },
+    "google_play": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "gate_failed",
+      "reason": "Never seen running, and no native Android build was made. Missing: the same evidence as for the App Store. Play Console: not checked.",
+      "next_action": "Make an Android build and run it on an emulator or phone in an attended session.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": null
+    }
+  }
+}

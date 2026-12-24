@@ -1,0 +1,61 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Patchyard support"
+  description="Help with block sizes, seam allowance, strips, fabric amounts, backing, ticks and backups in Patchyard."
+  path="/patchyard/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Support · Patchyard</p>
+    <h1>Help with Patchyard</h1>
+
+    <div class="faq-list">
+      <section>
+        <h2>Why is my quilt not exactly the size I asked for?</h2>
+        <p>Only whole blocks are used, so the app picks the number that comes nearest and tells you the difference. Change the block size, sashing or border to get closer, or choose "By blocks" to set the count yourself.</p>
+      </section>
+      <section>
+        <h2>Why does it say a block does not split evenly?</h2>
+        <p>Its pieces would be finer than an eighth of an inch, or a millimeter. A nine-patch in a 10 in block, for example, needs patches of 3 1/3 in. Tap one of the sizes offered below the warning.</p>
+      </section>
+      <section>
+        <h2>How are the cut sizes worked out?</h2>
+        <p>With a 1/4 in seam: squares are the finished size plus 1/2 in. Half-square triangles are made two at a time from squares 7/8 in larger. Flying geese are made four at a time from one square 1 1/4 in larger than the goose is wide and four squares 7/8 in larger than it is high. Other seams, and metric plans, use the same geometry with your own seam, rounded up.</p>
+      </section>
+      <section>
+        <h2>What does "Cut triangles large, then trim" do?</h2>
+        <p>It adds a little to the squares for triangles and flying geese so you can trim the sewn units. The list shows the size a sewn triangle unit must measure.</p>
+      </section>
+      <section>
+        <h2>What is in the amount to buy?</h2>
+        <p>The width of all strips of that fabric, plus the spare you chose, rounded up to 1/8 yd or 10 cm. It includes sashing, border and binding cut from that fabric. It does not allow for shrinkage, or for matching a print. Backing is listed by itself, with 4 in or 10 cm extra on every side, without the spare.</p>
+      </section>
+      <section>
+        <h2>Which fabric width should I choose?</h2>
+        <p>Measure between the selvedges, without them. Quilting cotton is often 40 to 44 in, or 100 to 110 cm.</p>
+      </section>
+      <section>
+        <h2>Why did some ticks disappear after an edit?</h2>
+        <p>A tick belongs to one exact cut. If the size or number of that cut changes, the fabric you cut no longer matches, so the line is open again. The app tells you before saving.</p>
+      </section>
+      <section>
+        <h2>Can I change a plan from inches to centimeters?</h2>
+        <p>No. Converted sizes do not fit a ruler, so units are chosen when a plan is made. Make a new plan in the other unit.</p>
+      </section>
+      <section>
+        <h2>How do I move my plans to another phone?</h2>
+        <p>Settings → Save backup, send the file to the other phone, then Settings → Restore backup there. Restoring only adds plans.</p>
+      </section>
+    </div>
+
+    <section class="contact-block">
+      <h2>Need something else?</h2>
+      {supportEmail ? <p>Email <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </section>
+  </article>
+</SiteLayout>
