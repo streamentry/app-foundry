@@ -1,0 +1,69 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Shelfdue support"
+  description="Answers about adding batches, typing dates, markdowns and pulls, corrections, CSV export, backups, notifications and deleting data in Shelfdue."
+  path="/shelfdue/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Support · Shelfdue</p>
+    <h1>Help with Shelfdue</h1>
+
+    <div class="faq-list">
+      <section>
+        <h2>How do I add a batch and type its date?</h2>
+        <p>Add a batch, pick the product, then type the date on the pack as four digits on the number pad. The app works out the year and shows the full date with its weekday; check it against the pack. Four digits give the next time that day comes round, or a day in the last 30 days. For a date eleven months or more away, add the year as two or four more digits. A date that has already passed asks you to confirm. Enter the count and save.</p>
+      </section>
+      <section>
+        <h2>What do First markdown, Final markdown and Pull mean?</h2>
+        <p>First markdown is due a set number of days before the date. Final markdown is due in the last quarter of that time, and no later than the day before the date. Pull means the batch is past its date and should come off the shelf.</p>
+      </section>
+      <section>
+        <h2>How are the days set for each product?</h2>
+        <p>Every product has its own number of days before the date when the first markdown is due. To change it, open Shop setup from the Walk tab and tap the product. A product with 8 days, for example, has its first markdown due 8 days before the date and its final markdown in about the last 2 days.</p>
+      </section>
+      <section>
+        <h2>What can I do with a batch on the list?</h2>
+        <p>Mark down: choose a percent and confirm the units left. Keep price: skip this step. Sold out: close the batch. Pull: write off the units.</p>
+      </section>
+      <section>
+        <h2>How do I correct a wrong date or count?</h2>
+        <p>Open the batch from the Walk or Shelf tab, tap Correct and change the date, the count it started with or the price. A closed batch is listed in the Losses tab under Closed this month; open it there to undo its last entry, then correct it. Then check the Walk tab, because the jobs follow the date.</p>
+      </section>
+      <section>
+        <h2>How do I export a CSV?</h2>
+        <p>Open the Losses tab and scroll to Records. Batches sheet has one row per batch; Entries sheet has one row per markdown, kept price, sold-out or pull. Your phone's share sheet opens so you can send the file where you want it.</p>
+      </section>
+      <section>
+        <h2>How do I move to a new phone?</h2>
+        <p>On the old phone, open Settings and tap Save a backup, then put the file somewhere you can reach from the new phone. Install Shelfdue on the new phone, open Settings and tap Restore a backup. Restoring replaces whatever is in the app on that phone. The backup holds the log and your price format. Date order, suggested per cents and note switches are set again on the new phone. Keep the old phone as it is until you have checked the log.</p>
+      </section>
+      <section>
+        <h2>How do I turn off notifications?</h2>
+        <p>Settings has a switch for each of the three kinds of note. Turn off the ones you do not want. You can also block notifications for Shelfdue in your device settings.</p>
+      </section>
+      <section>
+        <h2>How do I turn off usage statistics?</h2>
+        <p>Open Settings and switch off Share anonymous usage statistics. The app works the same with it off.</p>
+      </section>
+      <section>
+        <h2>How do I delete everything?</h2>
+        <p>Open Settings, choose Delete everything and confirm. This cannot be undone, so save a backup first if you may want the log again. Files you already exported are yours to delete.</p>
+      </section>
+      <section>
+        <h2>Does Shelfdue decide whether food is safe to sell?</h2>
+        <p>No. It is your shop's own notebook, not a food-safety, HACCP or stock-control system. Dates are what you typed from the pack.</p>
+      </section>
+    </div>
+
+    <section class="contact-block">
+      <h2>Need something else?</h2>
+      {supportEmail ? <p>Email <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </section>
+  </article>
+</SiteLayout>

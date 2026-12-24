@@ -1,0 +1,41 @@
+---
+import ProductPage from '../../components/product/ProductPage.astro';
+
+export const prerender = true;
+---
+
+<ProductPage
+  id="furrowlot"
+  title="Furrowlot: Farm Harvest Log by Bed and Lot"
+  description="Weigh crates at the wash table, record which bed they came from, and see where every lot went. For market gardens. Free, offline, no account."
+>
+  <Fragment slot="lede">Friday's carrots went to the cafe. Which bed were they from, and how much of that lot is still in the cooler? Furrowlot answers from the wash table, without a signal.</Fragment>
+
+  <div class="product-facts">
+    <section>
+      <h2>Type what the scale shows</h2>
+      <p>Large keys, made for wet hands. Furrowlot takes off the weight of the crates and shows the net before you save. The next crate keeps the same crop and bed.</p>
+    </section>
+    <section>
+      <h2>Every crate joins a lot</h2>
+      <p>One crop, one harvest day, one short code to write on the crate, such as CAR-0715. A lot shows its beds, its crates and where each part went. It cannot send more than it weighs.</p>
+    </section>
+    <section>
+      <h2>The field from above</h2>
+      <p>Each bed is a strip drawn to its length and filled by its weight per metre or foot this season. A short bed that out-yields a long one shows at a glance.</p>
+    </section>
+  </div>
+
+  <section class="prose-block" slot="details">
+    <h2>Free</h2>
+    <p>
+      Furrowlot is free, CSV export and backup included. There are no purchases, no ads and no account. Your log stays
+      on your device unless you share it.
+    </p>
+    <h2>What it does not do</h2>
+    <p>
+      Furrowlot is your own notebook. It is not a certified traceability, food-safety or organic record system, and it
+      does not print labels, read a scale, plan plantings or take orders. It does not sync between devices.
+    </p>
+  </section>
+</ProductPage>

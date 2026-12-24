@@ -1,0 +1,62 @@
+---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Shelfdue privacy"
+  description="How Shelfdue stores your products, batches, dates and markdowns. Read what is stored, where it stays, what is sent and how to delete it."
+  path="/shelfdue/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Privacy · Shelfdue</p>
+    <h1>Your shelf log stays on your device.</h1>
+    <p class="updated-line">Effective 24 December 2026</p>
+
+    {!supportEmail && (
+      <aside class="draft-notice" aria-label="Publication status">
+        <strong>Pre-release notice</strong>
+        <p>The privacy contact is not set yet. This page is not ready to serve as the store privacy policy.</p>
+      </aside>
+    )}
+
+    <div class="prose-block">
+      <h2>What the app stores</h2>
+      <p>
+        Your products and the number of days before the date when their first markdown is due; your shelf sections; each
+        batch with its date and count; every markdown, kept price, sold-out and pull you record, with units and values;
+        and your settings. These are kept on your device. Shelfdue has no account, cloud sync, advertising or
+        third-party tracking, and Tini Apps does not receive your log.
+      </p>
+
+      <h2>Purchases</h2>
+      <p>Shelfdue is free. It has no purchases, no subscriptions and no payment details of any kind.</p>
+
+      <h2>Notifications</h2>
+      <p>
+        Notifications are optional. The app asks after your first batch is closed, or when you turn a note on in Settings, and you can turn them off in
+        Settings. They are local notifications about your own log, scheduled on the device, at most one a day. They may
+        be visible on your lock screen. No push token is created or sent anywhere. If you decline, the app keeps working.
+      </p>
+
+      <h2>Export, backup and deletion</h2>
+      <p>
+        CSV exports and backup files are created only when you ask. The place you send them may keep its own copy.
+        Restoring a backup puts its contents back into the app. Settings → Delete everything removes your log from the
+        app. Files you exported or saved elsewhere are not removed by the app. Deleting the app removes its data unless
+        your operating system keeps it in a device backup.
+      </p>
+
+      <h2>Children</h2>
+      <p>Shelfdue is not directed to children and does not knowingly collect information from them.</p>
+
+      <UsageStatistics appName="Shelfdue" />
+
+      <h2>Contact</h2>
+      {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </div>
+  </article>
+</SiteLayout>
