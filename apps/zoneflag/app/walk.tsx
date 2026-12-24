@@ -14,6 +14,7 @@ import { IconButton, MainButton, PickChip, SideButton } from '../src/ui/press.ts
 import { Sheet } from '../src/ui/Sheet.tsx';
 import { Type } from '../src/ui/Type.tsx';
 import { usePins } from '../src/ui/usePins.ts';
+import { useOnce } from '../src/ui/useOnce.ts';
 import { useToday } from '../src/ui/useToday.ts';
 import { YardPicture } from '../src/ui/YardPicture.tsx';
 import { addStation, moveFlag, nextNumber } from '../src/yard/change.ts';
@@ -24,6 +25,7 @@ import {
   beginWalk,
   finishWalk,
   hollow,
+  howToEnd,
   seen,
   setKind,
   showView,
@@ -163,25 +165,30 @@ function Walking({ station, from }: { station: string; from: string }) {
   );
   const { pins, plates } = usePins(yard, walk.view, station, tapped);
 
-  const end = (missing: boolean): void => {
-    const state = { yard: now().yard, walk: latest.current };
-    const left = hollow(state).length;
-    if (!change((y) => finishWalk({ yard: y, walk: latest.current }, today, missing))) return;
-    nodHand();
-    review.completed();
-    track('feature_used', { feature: 'walk_done' });
-    setMissed(left);
-  };
+  const once = useOnce();
+  const end = (missing: boolean): void =>
+    once(() => {
+      const left = hollow({ yard: now().yard, walk: latest.current }).length;
+      const saved = change((y) => finishWalk({ yard: y, walk: latest.current }, today, missing));
+      if (!saved) return false;
+      nodHand();
+      // A look at a dead station is no finished task to ask a review for.
+      if (latest.current.steps.length > 0) review.completed();
+      track('feature_used', { feature: 'walk_done' });
+      setMissed(left);
+      return true;
+    });
   const finish = (): void => {
     const left = hollow({ yard: now().yard, walk: latest.current });
-    if (latest.current.steps.length === 0) {
+    const how = howToEnd({ yard: now().yard, walk: latest.current });
+    if (how === 'nothing') {
       Alert.alert('No flags in this walk', 'Tap the picture where a head comes up.', [
         { text: 'Keep walking', style: 'cancel' },
         { text: 'Leave', onPress: () => router.back() },
       ]);
       return;
     }
-    if (left.length === 0) return end(false);
+    if (how === 'finish') return end(false);
     const where = [...new Set(left.map((h) => viewName(yard, h.at.view)))].join(', ');
     Alert.alert(
       `${many(left.length, 'flag')} not tapped`,

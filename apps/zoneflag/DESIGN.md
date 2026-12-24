@@ -54,7 +54,7 @@ flag drops there with a tick in the hand. The count grows in the corner. **Undo*
 and move the picture, one finger moves it when it is zoomed. A long press picks a flag up to move it. The kind of head
 (spray, rotor, drip, bubbler) is a chip that stays set for the next taps, not a question for each head.
 
-On a **second walk** the old flags stand there hollow. A tap on one fills it: seen. At the end the app names those that
+On a **second walk** the old flags stand there hollow. A tap on one fills it: seen. A tapped head that was marked as not popping up loses that mark. At the end the app names those that
 stayed hollow and asks whether to mark them as not popping up. So the second walk is an inspection, with the same thumb.
 
 Every tap is saved at once. A walk that is cut short loses nothing.
@@ -166,7 +166,7 @@ The pools, written by hand, in `src/nudge/lines.ts`:
 
 Open problem
 
-1. "{Thing} is still {trouble}" / "Marked {ago}. {Place}, where you left the flag."
+1. "{Thing} is still {trouble}" / "Marked {ago}. {Place}."
 2. "A loose end: {place}" / "{Thing}, {trouble}. Worth taking the trowel along."
 3. "It has not fixed itself" / "{Thing}, {trouble}, marked {ago}."
 4. "{Ago}: {trouble}" / "{Thing}, {place}. Fix it or take the mark off."
@@ -194,12 +194,12 @@ Never walked
 
 Bare view
 
-1. "{View}: no flags" / "Nice picture. Nothing sprinkles in it yet."
+1. "{View}: no flags" / "Nice {sheet}. Nothing sprinkles in it yet."
 2. "Nothing stands in this one: {view}" / "Is it really dry there, or just not walked?"
-3. "Still only a photo" / "{View}. Pick a station that waters it and walk."
-4. "A picture without a flag" / "{View}. Even the shut-off would be a start."
+3. "Still only a {sheet}" / "{View}. Pick a station that waters it and walk."
+4. "A {sheet} without a flag" / "{View}. Even the shut-off would be a start."
 5. "Heads hide well" / "{View}: not one is marked so far. Water brings them up."
-6. "Taken {ago}, still empty" / "{View}. The picture is there. The flags are not."
+6. "Added {ago}, still empty" / "{View}. The {sheet} is there. The flags are not."
 
 Rules: between 8:00 and 20:00 at the hour chosen in Settings; at most one a day; at least three days between two that are not
 the owner's own date; each one that is not followed by opening the app within a day doubles that gap (3, 6, 12 days); after

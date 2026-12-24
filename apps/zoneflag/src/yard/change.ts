@@ -7,6 +7,7 @@ import {
   type Day,
   type Head,
   type Part,
+  type Picture,
   type Place,
   type Repair,
   type Station,
@@ -129,25 +130,36 @@ const known = (y: Yard, station: string): void =>
     'gone',
   );
 
+/** A picture belongs to one view or one card. Two owners would lose it together, and `checkYard` refuses such a yard. */
+const ownPicture = (y: Yard, picture: Picture | null, owner: string): void =>
+  need(
+    picture === null ||
+      (!y.views.some((v) => v.id !== owner && v.picture?.file === picture.file) &&
+        !y.parts.some((p) => p.id !== owner && p.photo?.file === picture.file)),
+    'double_id',
+  );
+
 // Views
 
 export function addView(y: Yard, view: View): Yard {
   room(y.views.length, LIMITS.views);
   fresh(y, view.id);
+  ownPicture(y, view.picture, view.id);
   return { ...y, views: [...y.views, { ...view, name: said(view.name, LIMITS.name) }] };
 }
-export const editView = (
+export function editView(
   y: Yard,
   id: string,
   patch: Partial<Pick<View, 'name' | 'picture'>>,
-): Yard => ({
-  ...y,
-  views: swap(y.views, id, (v) => ({
+): Yard {
+  ownPicture(y, patch.picture ?? null, id);
+  const views = swap(y.views, id, (v) => ({
     ...v,
     ...patch,
-    ...(patch.name === undefined ? {} : { name: said(patch.name, LIMITS.name) }),
-  })),
-});
+    name: patch.name === undefined ? v.name : said(patch.name, LIMITS.name),
+  }));
+  return { ...y, views };
+}
 
 /** Repairs of heads that go are kept with their station: the pipe is still the same. */
 function dropHeads(y: Yard, goes: (head: Head) => boolean): Yard {
@@ -282,6 +294,7 @@ const goodTape = (tape: Tape | null): Tape | null => {
 };
 /** Adds a part or replaces the one with the same id. */
 export function savePart(y: Yard, part: Part): Yard {
+  ownPicture(y, part.photo, part.id);
   goodLength(part.between);
   goodLength(part.depth);
   part.serves.forEach((id) => known(y, id));

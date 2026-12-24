@@ -12,6 +12,8 @@ import { useLook } from '../src/ui/look.ts';
 import { Chips, MainButton, PickChip, SideButton } from '../src/ui/press.tsx';
 import { Group, NotHere, Sheet } from '../src/ui/Sheet.tsx';
 import { Type } from '../src/ui/Type.tsx';
+import { showYard } from '../src/ui/showYard.ts';
+import { useOnce } from '../src/ui/useOnce.ts';
 import { useToday } from '../src/ui/useToday.ts';
 import { useUnsaved } from '../src/ui/useUnsaved.ts';
 import { addView, editView, LIMITS, removeView } from '../src/yard/change.ts';
@@ -50,17 +52,19 @@ function ViewForm({ view }: { view: YardView | null }) {
     if (picture !== null && swapped) dropPictures([picture.file]);
     setPicture(got);
   };
-  const save = (): void => {
-    const newId = freshId();
+  const [newId] = useState(freshId);
+  const once = useOnce();
+  const save = (): boolean => {
     const done = change((y) =>
       view === null
         ? addView(y, { id: newId, name, picture, addedOn: today })
         : editView(y, view.id, { name, picture }),
     );
-    if (!done) return;
+    if (!done) return false;
     letGo();
-    if (view === null) router.dismissTo({ pathname: '/', params: { view: newId } });
+    if (view === null) showYard({ view: newId });
     else router.back();
+    return true;
   };
   const remove = (): void => {
     if (view === null) return;
@@ -83,7 +87,12 @@ function ViewForm({ view }: { view: YardView | null }) {
   return (
     <Sheet
       foot={
-        <MainButton icon="save" label="Save view" off={busy || name.trim() === ''} onPress={save} />
+        <MainButton
+          icon="save"
+          label="Save view"
+          off={busy || name.trim() === ''}
+          onPress={() => once(save)}
+        />
       }
     >
       <Stack.Screen options={{ title: view === null ? 'New view' : 'View' }} />

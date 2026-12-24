@@ -6,7 +6,7 @@ import { UNREAD } from '../yard/say.ts';
 import type { Length, Read, System, TapeFields } from '../yard/tape.ts';
 import { sayLength } from '../yard/tape.ts';
 import type { Day } from '../yard/types.ts';
-import { FINGER, useLook } from './look.ts';
+import { FINGER, useLargeType, useLook } from './look.ts';
 import { IconButton, PickChip } from './press.tsx';
 import { Type } from './Type.tsx';
 
@@ -16,12 +16,20 @@ export function Write({
   wrong,
   end,
   lines = 1,
+  beside = false,
   ...input
-}: TextInputProps & { name: string; wrong?: string | null; end?: ReactNode; lines?: number }) {
+}: TextInputProps & {
+  name: string;
+  wrong?: string | null;
+  end?: ReactNode;
+  lines?: number;
+  /** Shares a row with something else and takes the room that is left. */
+  beside?: boolean;
+}) {
   const look = useLook();
   const [here, setHere] = useState(false);
   return (
-    <View style={{ gap: 5, flex: 1 }}>
+    <View style={{ gap: 5, ...(beside ? { flex: 1 } : null) }}>
       <Type cut="small" hue="soft" accessibilityElementsHidden importantForAccessibility="no">
         {name}
       </Type>
@@ -52,6 +60,7 @@ export function Write({
           }}
           style={{
             flex: 1,
+            minWidth: 0,
             minHeight: lines > 1 ? 26 * lines : FINGER - 4,
             paddingHorizontal: 13,
             paddingVertical: lines > 1 ? 11 : 6,
@@ -75,6 +84,7 @@ export function Write({
   );
 }
 
+const INCH_KEYS = Platform.OS === 'ios' ? 'numbers-and-punctuation' : 'default';
 const FRACTIONS = ['1/4', '1/2', '3/4'] as const;
 
 /** A length as it stands on the tape. Says what it understood while it is written, or why it did not. */
@@ -96,6 +106,7 @@ export function Reading({
   const whole = fields.inches.trim().split(' ')[0] ?? '';
   const inches = whole.includes('/') ? '' : whole;
   const part = FRACTIONS.find((f) => fields.inches.endsWith(f));
+  const large = useLargeType();
   const keys = { keyboardType: 'decimal-pad', maxLength: 9 } as const;
   return (
     <View style={{ gap: 8 }}>
@@ -109,8 +120,9 @@ export function Reading({
         />
       ) : (
         <>
-          <View style={{ flexDirection: 'row', gap: 10 }}>
+          <View style={{ flexDirection: large ? 'column' : 'row', gap: 10 }}>
             <Write
+              beside={!large}
               name={name}
               value={fields.feet}
               onChangeText={(feet) => onChange({ ...fields, feet })}
@@ -119,12 +131,15 @@ export function Reading({
               {...keys}
             />
             <Write
-              name=" "
+              beside={!large}
+              name="and inches"
               value={fields.inches}
               onChangeText={(text) => onChange({ ...fields, inches: text })}
               end="in"
               accessibilityLabel={`${name}, inches`}
               {...keys}
+              // Sixteenths need a slash and a space, which number pads do not have.
+              keyboardType={INCH_KEYS}
             />
           </View>
           <View style={{ flexDirection: 'row', gap: 8 }}>

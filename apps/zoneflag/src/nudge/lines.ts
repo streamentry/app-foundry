@@ -6,7 +6,7 @@ export type Values = Readonly<Record<string, string>>;
 
 export const LINES: Readonly<Record<NudgeKind, readonly Line[]>> = {
   trouble: [
-    ['{Thing} is still {trouble}', 'Marked {ago}. {Place}, where you left the flag.'],
+    ['{Thing} is still {trouble}', 'Marked {ago}. {Place}.'],
     ['A loose end: {place}', '{Thing}, {trouble}. Worth taking the trowel along.'],
     ['It has not fixed itself', '{Thing}, {trouble}, marked {ago}.'],
     ['{Ago}: {trouble}', '{Thing}, {place}. Fix it or take the mark off.'],
@@ -34,12 +34,12 @@ export const LINES: Readonly<Record<NudgeKind, readonly Line[]>> = {
     ['Station {no}, sight unseen', 'Next time it runs, take the phone along.'],
   ],
   bare: [
-    ['{View}: no flags', 'Nice picture. Nothing sprinkles in it yet.'],
+    ['{View}: no flags', 'Nice {sheet}. Nothing sprinkles in it yet.'],
     ['Nothing stands in this one: {view}', 'Is it really dry there, or just not walked?'],
-    ['Still only a photo', '{View}. Pick a station that waters it and walk.'],
-    ['A picture without a flag', '{View}. Even the shut-off would be a start.'],
+    ['Still only a {sheet}', '{View}. Pick a station that waters it and walk.'],
+    ['A {sheet} without a flag', '{View}. Even the shut-off would be a start.'],
     ['Heads hide well', '{View}: not one is marked so far. Water brings them up.'],
-    ['Taken {ago}, still empty', '{View}. The picture is there. The flags are not.'],
+    ['Added {ago}, still empty', '{View}. The {sheet} is there. The flags are not.'],
   ],
 };
 

@@ -202,7 +202,7 @@ test('every pool has six lines or more, all different, and every gap is filled',
     },
     season: { task: 'Winterizing', left: '1 thing' },
     unwalked: { no: '5', count: '1 station' },
-    bare: { view: 'Side strip', ago: '9 days ago' },
+    bare: { view: 'Side strip', sheet: 'picture', ago: '9 days ago' },
   };
   for (const [kind, lines] of Object.entries(LINES)) {
     assert.ok(lines.length >= 6, kind);

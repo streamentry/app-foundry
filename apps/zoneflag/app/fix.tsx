@@ -8,10 +8,11 @@ import { useKept } from '../src/keep/store.ts';
 import { change, nodHand } from '../src/phone/act.ts';
 import { review } from '../src/phone/review.ts';
 import { DayPick, Write } from '../src/ui/fields.tsx';
-import { useLook } from '../src/ui/look.ts';
+import { useLargeType, useLook } from '../src/ui/look.ts';
 import { Chips, MainButton, PickChip, SwitchRow } from '../src/ui/press.tsx';
 import { Group, NotHere, Sheet } from '../src/ui/Sheet.tsx';
 import { Type } from '../src/ui/Type.tsx';
+import { useOnce } from '../src/ui/useOnce.ts';
 import { useToday } from '../src/ui/useToday.ts';
 import { useUnsaved } from '../src/ui/useUnsaved.ts';
 import { LIMITS, logRepair, troubleOf } from '../src/yard/change.ts';
@@ -39,6 +40,7 @@ export default function FixPage() {
 
 function FixForm({ about }: { about: About }) {
   const look = useLook();
+  const large = useLargeType();
   const today = useToday();
   const track = useTrack();
   const { yard } = useKept();
@@ -53,15 +55,17 @@ function FixForm({ about }: { about: About }) {
   const letGo = useUnsaved(did !== '' || part !== '' || cost !== '');
   const read = readCost(cost);
 
-  const save = (): void => {
-    if (!read.ok) return;
+  const once = useOnce();
+  const save = (): boolean => {
+    if (!read.ok) return false;
     const entry = { id, on, about, did, part, cost: read.cost };
-    if (!change((y) => logRepair(y, entry, closes))) return;
+    if (!change((y) => logRepair(y, entry, closes))) return false;
     nodHand();
     if (closes) review.completed();
     track('feature_used', { feature: 'repair_logged' });
     letGo();
     router.back();
+    return true;
   };
   return (
     <Sheet
@@ -70,7 +74,7 @@ function FixForm({ about }: { about: About }) {
           icon="save"
           label="Save repair"
           off={did.trim() === '' || !read.ok}
-          onPress={save}
+          onPress={() => once(save)}
         />
       }
     >
@@ -108,8 +112,9 @@ function FixForm({ about }: { about: About }) {
       <Group name="When" bare>
         <DayPick day={on} none="Today" most={today} onPick={setOn} />
       </Group>
-      <View style={{ flexDirection: 'row', gap: 12 }}>
+      <View style={{ flexDirection: large ? 'column' : 'row', gap: 12 }}>
         <Write
+          beside={!large}
           name="Part, optional"
           value={part}
           onChangeText={setPart}
@@ -117,6 +122,7 @@ function FixForm({ about }: { about: About }) {
           placeholder="4 in pop-up"
         />
         <Write
+          beside={!large}
           name="Cost, optional"
           value={cost}
           onChangeText={setCost}

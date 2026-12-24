@@ -9,6 +9,7 @@ import { useLook } from '../src/ui/look.ts';
 import { Chips, IconButton, MainButton, PickChip, Row, SideButton } from '../src/ui/press.tsx';
 import { newestFirst, RepairRow } from '../src/ui/RepairRow.tsx';
 import { Group, NotHere, Sheet } from '../src/ui/Sheet.tsx';
+import { showYard } from '../src/ui/showYard.ts';
 import { TwoTapes } from '../src/ui/TwoTapes.tsx';
 import { Type } from '../src/ui/Type.tsx';
 import { useToday } from '../src/ui/useToday.ts';
@@ -133,7 +134,7 @@ function Nudger({ id, at }: { id: string; at: Place }) {
   );
 }
 
-const showOn = (view: string): void => router.dismissTo({ pathname: '/', params: { view } });
+const showOn = (view: string): void => showYard({ view });
 
 function HeadPage({ head }: { head: Head }) {
   const look = useLook();

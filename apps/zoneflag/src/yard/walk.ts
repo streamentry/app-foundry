@@ -1,4 +1,4 @@
-import { addHead, mark, removeHead, walked } from './change.ts';
+import { addHead, mark, removeHead, unmark, walked } from './change.ts';
 import type { Spot } from './spot.ts';
 import type { Day, Head, HeadKind, Yard } from './types.ts';
 
@@ -63,9 +63,20 @@ export function undo({ yard, walk }: Walking): Walking {
   };
 }
 
-/** Dates the station. `missing` marks the flags without a tap as not popping up, except where a problem is known already. */
+/** What Done leads to: nothing was found or known, some flags had no tap, or all is clear. */
+export function howToEnd(state: Walking): 'nothing' | 'ask' | 'finish' {
+  if (hollow(state).length > 0) return 'ask';
+  return state.walk.steps.length === 0 ? 'nothing' : 'finish';
+}
+
+/**
+ * Dates the station. A head that was tapped has come up, so an old "not popping up" ends. `missing` puts that mark on the
+ * flags without a tap, except where a problem is known already.
+ */
 export function finishWalk(state: Walking, today: Day, missing: boolean): Yard {
-  const done = walked(state.yard, state.walk.station, today);
+  const tapped = new Set(seen(state.walk));
+  const up = state.yard.heads.filter((h) => tapped.has(h.id) && h.trouble?.what === 'notup');
+  const done = up.reduce((y, h) => unmark(y, h.id), walked(state.yard, state.walk.station, today));
   if (!missing) return done;
   return hollow(state)
     .filter((h) => h.trouble === null)

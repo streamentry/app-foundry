@@ -10,6 +10,7 @@ import { now, open, useKept } from '../src/keep/store.ts';
 import { tidyAlbum } from '../src/phone/act.ts';
 import { visited } from '../src/phone/bell.ts';
 import { clearTray } from '../src/phone/send.ts';
+import { showYard } from '../src/ui/showYard.ts';
 import { ShutDoor } from '../src/ui/ShutDoor.tsx';
 import { useLook, useStill } from '../src/ui/look.ts';
 
@@ -35,9 +36,8 @@ function follow(tap: Notifications.NotificationResponse | null, path: string): v
   if (kind === 'season') router.navigate({ pathname: '/season', params: { kind: about } });
   if (kind === 'trouble' && (has(heads) || has(parts)))
     router.navigate({ pathname: '/flag', params: { id: about } });
-  if (kind === 'unwalked' && has(stations))
-    router.dismissTo({ pathname: '/', params: { station: about } });
-  if (kind === 'bare' && has(views)) router.dismissTo({ pathname: '/', params: { view: about } });
+  if (kind === 'unwalked' && has(stations)) showYard({ station: about });
+  if (kind === 'bare' && has(views)) showYard({ view: about });
 }
 
 export default function Frame() {

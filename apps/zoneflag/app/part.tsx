@@ -13,6 +13,7 @@ import { Chips, MainButton, PickChip, SideButton } from '../src/ui/press.tsx';
 import { Group, NotHere, Sheet } from '../src/ui/Sheet.tsx';
 import { TwoTapes } from '../src/ui/TwoTapes.tsx';
 import { Type } from '../src/ui/Type.tsx';
+import { useOnce } from '../src/ui/useOnce.ts';
 import { useToday } from '../src/ui/useToday.ts';
 import { useUnsaved } from '../src/ui/useUnsaved.ts';
 import { LIMITS, savePart } from '../src/yard/change.ts';
@@ -107,12 +108,14 @@ function PartForm({ part, view }: { part: Part | null; view: string | null }) {
     setTouched(true);
     setPhoto(got);
   };
-  const save = (): void => {
-    if (!change((y) => savePart(y, made))) return;
+  const once = useOnce();
+  const save = (): boolean => {
+    if (!change((y) => savePart(y, made))) return false;
     nodHand();
     track('feature_used', { feature: 'card_saved' });
     letGo();
     router.back();
+    return true;
   };
   return (
     <Sheet
@@ -121,7 +124,7 @@ function PartForm({ part, view }: { part: Part | null; view: string | null }) {
           icon="save"
           label="Save card"
           off={busy || !readable || !meets}
-          onPress={save}
+          onPress={() => once(save)}
         />
       }
     >
@@ -129,6 +132,7 @@ function PartForm({ part, view }: { part: Part | null; view: string | null }) {
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
         <PartPlate part={kind} size={54} />
         <Write
+          beside
           name="Name, if it needs one"
           value={name}
           onChangeText={edit(setName)}

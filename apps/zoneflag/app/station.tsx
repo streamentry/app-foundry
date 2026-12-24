@@ -10,12 +10,13 @@ import { Icon } from '@foundry/icons';
 import { useLook } from '../src/ui/look.ts';
 import { Group, NotHere, Sheet } from '../src/ui/Sheet.tsx';
 import { Type } from '../src/ui/Type.tsx';
+import { useOnce } from '../src/ui/useOnce.ts';
 import { useToday } from '../src/ui/useToday.ts';
 import { useUnsaved } from '../src/ui/useUnsaved.ts';
 import { editStation, HIGHEST_NUMBER, LIMITS, removeStation } from '../src/yard/change.ts';
 import { ago } from '../src/yard/day.ts';
 import { many } from '../src/yard/say.ts';
-import type { Station } from '../src/yard/types.ts';
+import type { Station, Yard } from '../src/yard/types.ts';
 
 export default function StationPage() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -44,10 +45,15 @@ function StationForm({ station }: { station: Station }) {
     waters === station.waters &&
     runtime === station.runtime;
   const letGo = useUnsaved(!same);
-  const out = (): void => {
-    letGo();
-    router.back();
-  };
+  const once = useOnce();
+  /** Saves or deletes, and leaves when that worked. */
+  const out = (next: (yard: Yard) => Yard): void =>
+    once(() => {
+      if (!change(next)) return false;
+      letGo();
+      router.back();
+      return true;
+    });
   const heads = yard.heads.filter((h) => h.station === station.id);
   const repairs = yard.repairs.filter(
     (r) =>
@@ -64,7 +70,7 @@ function StationForm({ station }: { station: Station }) {
           text: 'Delete',
           style: 'destructive',
           onPress: () => {
-            if (change((y) => removeStation(y, station.id))) out();
+            out((y) => removeStation(y, station.id));
           },
         },
       ],
@@ -76,7 +82,7 @@ function StationForm({ station }: { station: Station }) {
           icon="save"
           label="Save station"
           onPress={() => {
-            if (change((y) => editStation(y, station.id, { no, name, waters, runtime }))) out();
+            out((y) => editStation(y, station.id, { no, name, waters, runtime }));
           }}
         />
       }

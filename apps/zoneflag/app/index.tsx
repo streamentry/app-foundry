@@ -134,7 +134,7 @@ export default function Yard() {
   const still = useStill();
   const today = useToday();
   const { yard } = useKept();
-  const asked = useLocalSearchParams<{ view?: string; station?: string }>();
+  const asked = useLocalSearchParams<{ view?: string; station?: string; asked?: string }>();
   const { width, height } = useWindowDimensions();
   const inset = useSafeAreaInsets();
   const wide = width > height && width >= 600;
@@ -143,9 +143,12 @@ export default function Yard() {
   const [station, setStation] = useState<string | null>(null);
   // A nudge, or a page that has just added something, says what to show.
   useEffect(() => {
+    if (asked.view === undefined && asked.station === undefined) return;
     if (asked.view !== undefined) setView(asked.view);
-    if (asked.station !== undefined) setStation(asked.station);
-  }, [asked.view, asked.station]);
+    // Whoever asks for a view wants to see everything that stands in it.
+    setStation(asked.station ?? null);
+    // `asked.asked` differs each time, so the same view can be asked for twice.
+  }, [asked.view, asked.station, asked.asked]);
 
   const view = yard.views.find((v) => v.id === viewId) ?? yard.views[0];
   const chosen = yard.stations.find((s) => s.id === station);

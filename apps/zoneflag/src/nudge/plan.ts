@@ -49,7 +49,7 @@ function troubles(y: Yard, day: Day): readonly Subject[] {
     about: p.id,
     trouble: p.trouble,
     thing: p.name === '' ? `the ${PART_WORDS[p.part]}` : `${p.name} (${PART_WORDS[p.part]})`,
-    place: p.at === null ? 'not on a picture' : viewName(y, p.at.view),
+    place: p.at === null ? 'off the pictures' : viewName(y, p.at.view),
   }));
   return [...heads, ...parts]
     .flatMap(({ trouble, ...rest }) => (trouble === null ? [] : [{ ...rest, trouble }]))
@@ -73,7 +73,11 @@ function bare(y: Yard, day: Day): readonly Subject[] {
     .map((v) => ({
       kind: 'bare',
       about: v.id,
-      values: { view: v.name, ago: ago(v.addedOn, day) },
+      values: {
+        sheet: v.picture === null ? 'sketch' : 'picture',
+        view: v.name,
+        ago: ago(v.addedOn, day),
+      },
     }));
 }
 
@@ -131,10 +135,12 @@ export function planNudges(input: PlanInput): readonly Nudge[] {
   if (memory.answer !== 'yes') return [];
   const today = dayOf(now);
   const hour = Math.min(LAST_HOUR, Math.max(FIRST_HOUR, settings.hour));
+  const lastDay = memory.shownAt === null ? null : dayOf(memory.shownAt);
   const dates = dateSlots(input, today);
   const slots = [...dates, ...stateSlots(input, today, new Set(dates.map((d) => d.day)))]
     .map((s) => ({ ...s, at: momentOf(s.day, hour) }))
-    .filter((s) => s.at > now)
+    // A day that has had a nudge gets no second one, also when the hour was moved.
+    .filter((s) => s.at > now && s.day !== lastDay)
     .sort((a, b) => a.at - b.at);
 
   const used: Partial<Record<NudgeKind, number>> = { ...memory.lines };

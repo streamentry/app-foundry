@@ -59,6 +59,8 @@ const CLOTH = 28;
 const WIDTH = 44;
 const PLATE = 26;
 const FALL = 14;
+/** Up to here a touch is a tap; from here on a flag under it can be carried. */
+const HOLD_MS = 420;
 type Held = Spot & { readonly id: string };
 
 type Placing = {
@@ -210,6 +212,8 @@ export function YardPicture({
   const frame = useSharedValue<Frame>(STILL);
   const held = useSharedValue<Held | null>(null);
   const from = useSharedValue<Held | null>(null);
+  const holding = useSharedValue(false);
+  const travelled = useSharedValue(false);
 
   const there = picture !== null && (isDemo || isThere(picture));
   const size: Size = picture ?? SKETCH;
@@ -245,15 +249,26 @@ export function YardPicture({
   );
   const lawn = (u: number, v: number): void => onLawn({ u, v });
 
+  /** What a finger that did not travel means, however long it stayed: slow taps count like quick ones. */
+  const touched = (x: number, y: number): void => {
+    'worklet';
+    const hit = markAt(x, y);
+    const spot = toSpot({ x, y }, box, frame.get());
+    if (hit !== null) scheduleOnRN(onTouch, hit.id);
+    else if (spot !== null) scheduleOnRN(lawn, spot.u, spot.v);
+  };
+  const push = (x: number, y: number): void => {
+    'worklet';
+    const f = frame.get();
+    frame.set(settle({ x: f.x + x, y: f.y + y, k: f.k }, box, room));
+  };
+
   const tap = useTapGesture({
-    maxDuration: 450,
+    maxDuration: HOLD_MS,
     maxDistance: 12,
     onActivate: ({ x, y }) => {
       'worklet';
-      const hit = markAt(x, y);
-      const spot = toSpot({ x, y }, box, frame.get());
-      if (hit !== null) scheduleOnRN(onTouch, hit.id);
-      else if (spot !== null) scheduleOnRN(lawn, spot.u, spot.v);
+      touched(x, y);
     },
   });
   const slide = usePanGesture({
@@ -261,8 +276,7 @@ export function YardPicture({
     averageTouches: true,
     onUpdate: ({ changeX, changeY }) => {
       'worklet';
-      const f = frame.get();
-      frame.set(settle({ x: f.x + changeX, y: f.y + changeY, k: f.k }, box, room));
+      push(changeX, changeY);
     },
   });
   const pinch = usePinchGesture({
@@ -272,29 +286,35 @@ export function YardPicture({
     },
   });
   const lift = usePanGesture({
-    activateAfterLongPress: 320,
+    activateAfterLongPress: HOLD_MS,
     maxPointers: 1,
     onActivate: ({ x, y, translationX, translationY }) => {
       'worklet';
       const hit = markAt(x - translationX, y - translationY);
       from.set(hit);
-      held.set(hit);
+      travelled.set(false);
+      holding.set(true);
       if (hit !== null) scheduleOnRN(onLifted);
     },
-    onUpdate: ({ translationX, translationY }) => {
+    onUpdate: ({ translationX, translationY, changeX, changeY }) => {
       'worklet';
+      if (!travelled.get() && Math.hypot(translationX, translationY) < 8) return;
+      travelled.set(true);
       const start = from.get();
-      if (start === null) return;
+      // Held on the lawn and then moved: that is the picture being moved, only later.
+      if (start === null) return push(changeX, changeY);
       const to = carry(start, { x: translationX, y: translationY }, box, frame.get());
       held.set({ id: start.id, u: to.u, v: to.v });
     },
-    onFinalize: ({ canceled }) => {
+    onFinalize: ({ canceled, x, y }) => {
       'worklet';
+      // Also called when a quick tap or a pinch won and nothing was ever held.
+      if (!holding.get()) return;
+      holding.set(false);
       const mark = held.get();
-      from.set(null);
-      if (mark === null) return;
       if (canceled) held.set(null);
-      else scheduleOnRN(put, mark.id, mark.u, mark.v);
+      else if (!travelled.get()) touched(x, y);
+      else if (mark !== null) scheduleOnRN(put, mark.id, mark.u, mark.v);
     },
   });
   const all = useCompetingGestures(lift, useSimultaneousGestures(slide, pinch), tap);
