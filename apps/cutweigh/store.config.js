@@ -9,18 +9,18 @@ const description = `Ten kilos of shoulder came in for 80.00. What does a kilo o
 Cutweigh is a cutting-test book for the block. Weigh the piece once, weigh what leaves it, and read the cost of every cut.
 
 THE TICKET HAS TO BALANCE
-A test is one ticket. Its last line is always the weight still on the block, and it falls with every cut you weigh. If a weight was missed or typed wrong, you see it while the piece is still in front of you. When you close the ticket, what is left goes down as loss.
+A test is one ticket. Its last line is always the weight still on the block, and it falls with every cut you weigh. A tub you forgot to weigh is still part of that figure at the end. When you close the ticket, what is left goes down as loss.
 
 ONE BAR, THE WHOLE PIECE
 A bar across the screen stands for the weight that came in. Cuts are solid, by-products are striped, waste is lined, and the empty end is what you have not weighed yet.
 
 COST PER CUT, TWO WAYS
-By weight: the bones and trim are taken off the cost, and the rest is spread over the cuts. In the example, 7 kg of cuts and 1.5 kg of bone at 2.00 make it 11.00 per kilo.
-By value: each part carries cost in step with what it sells for.
-Either way you see the break-even price, the margin at your shelf price, and which cuts sell for less than they cost. Set the margin you want and read the price it takes.
+By weight: the bones and trim are taken off the cost, and the rest is spread over the cuts. In the example, 7 kg of cuts and 1.5 kg of bone at 2.00 make it 11.00 per kilo. You see the margin of each cut at your shelf price, and which cuts sell for less than they cost.
+By value: each part carries cost in step with what it sells for, so all parts share one margin. You see that margin and a break-even price for each part.
+Set the margin you want and read the price it takes.
 
 THE NEXT DELIVERY
-Use a closed test again: type the new weight and cost, and get the weight to expect from each cut and its new break-even price. The parts add up to the gram.
+Use a closed test again: type the new weight and cost, and get the weight to expect from each cut and its new break-even price. The parts add up exactly.
 
 ONE ITEM OVER TIME
 Yield and cost of every test of the same item, supplier by supplier, with the change since last time.
@@ -68,7 +68,7 @@ module.exports = appleMetadata({
     'Cutweigh records a butcher’s cutting test: the weight and cost of a piece of meat, and the weight and shelf price of every cut, by-product and waste that comes from it. From those numbers it works out yield, cost per cut, break-even price and margin.',
   audience: 'independent butchers, farm-shop meat counters and small meat processors.',
   tryIt:
-    'tap New test, type Lamb shoulder, weight 10 and cost 80, then tap Start weighing. Tap Loin, type 7, tap Next. Tap Bone, type 1.5, tap Next. The page shows 1.5 still on the block. Go back to the front page and tap the ticket. It shows a yield so far of 70.0%, because Bone has no price yet. Tap Close ticket and confirm: 1.5 goes down as loss, and the page asks once whether nudges are wanted (either answer is fine). Tap See costs, then Set prices: type 14.5 for Loin, tap Next, type 2 for Bone, tap Next. By weight, a cut now costs 11.00 per kg or lb and Loin has a margin of 24.1%. The yield on the ticket is now 85.0%. By value is the other choice. Reuse test on the ticket works out a new delivery. The gear on the front page opens Settings: unit, currency sign, copies, nudges and usage statistics.',
+    'tap New test, type Lamb shoulder, weight 10 and cost 80, then tap Start weighing. Tap Loin, type 7, tap Next. Tap Bone, type 1.5, tap Next. The page shows 1.5 still on the block. Go back to the front page and tap the ticket. It shows cuts so far of 70.0%, and 85.0% with by-products. Tap Close ticket and confirm: 1.5 goes down as loss, and the page asks once whether nudges are wanted (either answer is fine). Tap See costs, then Set prices: type 14.5 for Loin, tap Next, type 2 for Bone, tap Next. By weight, a cut now costs 11.00 per kg or lb and Loin has a margin of 24.1%.  By value is the other choice. Reuse test on the ticket works out a new delivery. The gear on the front page opens Settings: unit, currency sign, copies, nudges and usage statistics.',
   services:
     'one, our own: a server that counts how many installs are in use, described in the next sentences. Tests, names, weights and prices are not sent to it. There is no sign-in, advertising, AI or other outside service. Nudges are local notifications that the device schedules itself, requested only after the first closed test, and each kind can be turned off in Settings. After three closed tests on three different days the system may show its rating prompt on the front page.',
   regulated:
