@@ -39,7 +39,7 @@ export const prerender = true;
 
       <h2>What is stored on the phone</h2>
       <ul>
-        <li>the pictures, in the app's own folder, with the time each one was taken;</li>
+        <li>the pictures, in the app's own folder, with the time each one was taken, and when an outgoing side was changed after the walk-round had been finished;</li>
         <li>what you enter: the equipment, the hire firm, times, agreement number, deposit, readings, marks and notes;</li>
         <li>your settings, and for the nudges: when the app was opened, at which hours, and which nudges were shown;</li>
         <li>how many returns you have finished and on which recent days, so that the rating prompt comes rarely;</li>
@@ -54,13 +54,14 @@ export const prerender = true;
         <dt><strong>Table (CSV)</strong></dt>
         <dd>One line for each hire, with the note and without pictures.</dd>
         <dt><strong>Backup</strong></dt>
-        <dd>All hires with all pictures, and your settings. The file is not encrypted, so keep it somewhere private.</dd>
+        <dd>Every hire that the app can read, with its pictures, and your settings. If a record is damaged or a picture is missing, the app tells you that it is left out. The file is not encrypted, so keep it somewhere private.</dd>
         <dt><strong>Unreadable records</strong></dt>
         <dd>Offered only when saved records are damaged. They go out exactly as they are stored, without pictures.</dd>
       </dl>
       <p>
         Such files are first written to a temporary folder of the app. On iPhone and iPad they are deleted when the share
-        sheet closes; on Android at your next export or the next start of the app.
+        sheet closes. On Android the other app may still be reading, so they go with a later export or at the next start of
+        the app.
       </p>
 
       <h2>Nudges</h2>

@@ -117,14 +117,14 @@ test('nudges without a date keep three days between them, and more after silence
   assert.ok(daysBetween(TODAY, dayOf(plan(list, { told })[0].at)) >= 3);
 });
 
-test('three weeks after the last visit only a due date speaks', () => {
-  const nudges = plan([...many().slice(6), away(1, 1, { dueAt: day(40) })], { ignored: 4 });
-  assert.equal(nudges.at(-1).kind, 'due');
-  for (const n of nudges.filter((x) => x.kind !== 'due')) assert.ok(n.at < day(22, 0));
+test('three weeks after the last visit nothing speaks any more', () => {
+  const nudges = plan([...many().slice(6), away(1, 1, { dueAt: day(18) })], { ignored: 4 });
+  assert.ok(nudges.some((n) => n.kind === 'due'));
+  for (const n of nudges) assert.ok(n.at < day(22, 0));
 });
 
 test('a due date is never crowded out by the other kinds', () => {
-  const nudges = plan([...many().slice(6), away(1, 1, { dueAt: day(30) })]);
+  const nudges = plan([...many().slice(6), away(1, 1, { dueAt: day(20) })]);
   assert.ok(nudges.some((n) => n.kind === 'due'));
 });
 
@@ -192,7 +192,7 @@ test('memory: a nudge followed by a visit within two days resets the count, sile
 
 test('memory: the usual hour is the middle of recent opening hours, and odd data is refused', () => {
   assert.equal(usualHour([]), null);
-  assert.equal(usualHour([9, 17, 18]), 17);
+  assert.equal(usualHour([9, 9, 17, 18, 18]), 17);
   let m = BLANK;
   for (let i = 0; i < 40; i += 1) m = onVisit(m, NOW + i * 24 * HOUR);
   assert.ok(m.hours.length <= 15);

@@ -17,7 +17,7 @@ import { ChipRow, LineButton, MainButton, PickChip } from '../src/pieces/Buttons
 import { Field } from '../src/pieces/Field.tsx';
 import { Picture, SideMark } from '../src/pieces/Frames.tsx';
 import { Gone } from '../src/pieces/Gone.tsx';
-import { useUnsaved } from '../src/pieces/leave.ts';
+import { useLatch, useUnsaved } from '../src/pieces/leave.ts';
 import { Column, Page } from '../src/pieces/Page.tsx';
 import { find, work } from '../src/shelf/act.ts';
 import { useShelf } from '../src/shelf/store.ts';
@@ -40,18 +40,22 @@ function Details({ hire, view, side }: { hire: Hire; view: HireView; side: Side 
   const [reading, setReadingText] = useState(before);
   const [damage, setDamageText] = useState(view.damage);
   const release = useUnsaved(reading !== before || damage !== view.damage);
+  const once = useLatch();
   const shot = view[side];
   const save = (): void => {
-    const saved = work(hire.id, (h) => {
-      const read = setReading(h, side, view.id, reading);
-      return read.ok && side === 'out' ? setDamage(read.hire, view.id, damage) : read;
-    });
+    const now = Date.now();
+    const saved = once(() =>
+      work(hire.id, (h) => {
+        const read = setReading(h, side, view.id, reading, now);
+        return read.ok && side === 'out' ? setDamage(read.hire, view.id, damage, now) : read;
+      }),
+    );
     if (!saved) return;
     release();
     // From a reading the lap goes on to the next open view.
-    const now = find(hire.id);
+    const fresh = find(hire.id);
     const next =
-      now && takesReading(view.kind) && shot !== null ? nextOpen(now, side, view.id) : null;
+      fresh && takesReading(view.kind) && shot !== null ? nextOpen(fresh, side, view.id) : null;
     if (next === null) router.back();
     else
       router.dismissTo({
@@ -69,7 +73,7 @@ function Details({ hire, view, side }: { hire: Hire; view: HireView; side: Side 
           text: 'Remove',
           style: 'destructive',
           onPress: () => {
-            if (!work(hire.id, (h) => dropView(h, view.id))) return;
+            if (!once(() => work(hire.id, (h) => dropView(h, view.id)))) return;
             release();
             router.back();
           },

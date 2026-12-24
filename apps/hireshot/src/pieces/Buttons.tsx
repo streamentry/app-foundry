@@ -1,8 +1,9 @@
+import type { ReactNode } from 'react';
 import { Pressable, View, type StyleProp, type ViewStyle } from 'react-native';
 import { Icon, type IconName } from '@foundry/icons';
 import { CORNER, TOUCH, useTint } from './look.ts';
 import { Say } from './Say.tsx';
-import type { Tint } from './tint.ts';
+import { FINDER, type Tint } from './tint.ts';
 
 type ButtonProps = {
   label: string;
@@ -13,11 +14,22 @@ type ButtonProps = {
   busy?: boolean;
   tone?: keyof Tint;
   style?: StyleProp<ViewStyle>;
+  /** On the finder, which is black in both themes. */
+  onBlack?: boolean;
 };
 
 /** The one thing to do next. At most one on a page. */
-export function MainButton({ label, icon, onPress, spoken, busy = false, style }: ButtonProps) {
-  const tint = useTint();
+export function MainButton({
+  label,
+  icon,
+  onPress,
+  spoken,
+  busy = false,
+  style,
+  onBlack = false,
+}: ButtonProps) {
+  const day = useTint();
+  const { fill, onfill } = onBlack ? FINDER : day;
   return (
     <Pressable
       accessibilityRole="button"
@@ -35,14 +47,14 @@ export function MainButton({ label, icon, onPress, spoken, busy = false, style }
           paddingHorizontal: 20,
           paddingVertical: 10,
           borderRadius: CORNER,
-          backgroundColor: tint.fill,
+          backgroundColor: fill,
           opacity: pressed || busy ? 0.6 : 1,
         },
         style,
       ]}
     >
-      <Icon name={icon} size={22} color={tint.onfill} weight="semibold" />
-      <Say kind="strong" tone="onfill" style={{ fontSize: 18, flexShrink: 1 }}>
+      <Icon name={icon} size={22} color={onfill} weight="semibold" />
+      <Say kind="strong" style={{ color: onfill, fontSize: 18, flexShrink: 1 }}>
         {label}
       </Say>
     </Pressable>
@@ -162,10 +174,16 @@ export function PickChip({
   );
 }
 
-export function ChipRow({ label, children }: { label?: string; children: React.ReactNode }) {
+/** Chips that belong together. The label stands above them, where everybody meets it first. */
+export function ChipRow({ label, children }: { label?: string; children: ReactNode }) {
   return (
-    <View accessibilityLabel={label} style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-      {children}
+    <View style={{ gap: 6 }}>
+      {label === undefined ? null : (
+        <Say kind="small" tone="dim">
+          {label}
+        </Say>
+      )}
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>{children}</View>
     </View>
   );
 }

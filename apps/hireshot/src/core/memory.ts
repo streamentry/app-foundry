@@ -58,8 +58,10 @@ export const scheduled = (memory: Memory, nudges: readonly Waiting[]): Memory =>
   ...memory,
   waiting: nudges.map(({ kind, hire, line, day, at }) => ({ kind, hire, line, day, at })),
 });
-/** The middle of the recent hours: one late evening does not move it. */
+const ENOUGH_HOURS = 5;
+/** The middle of the recent hours, so that one late evening does not move it. Null until there are a few. */
 export function usualHour(hours: readonly number[]): number | null {
+  if (hours.length < ENOUGH_HOURS) return null;
   const sorted = [...hours].sort((a, b) => a - b);
   return sorted[Math.floor(sorted.length / 2)] ?? null;
 }

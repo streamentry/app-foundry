@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Alert, View } from 'react-native';
-import { router, usePreventRemove } from 'expo-router';
+import { router, Stack } from 'expo-router';
 import { Icon } from '@foundry/icons';
 import { useTrack } from '@foundry/telemetry';
 import { BOX_FAULTS } from '../src/core/box.ts';
@@ -13,6 +13,7 @@ import { arrival, dismiss } from '../src/device/arrival.ts';
 import { unpack } from '../src/device/carry.ts';
 import { LineButton, MainButton } from '../src/pieces/Buttons.tsx';
 import { Gone } from '../src/pieces/Gone.tsx';
+import { useStay } from '../src/pieces/leave.ts';
 import { useTint } from '../src/pieces/look.ts';
 import { Page, Part } from '../src/pieces/Page.tsx';
 import { Say } from '../src/pieces/Say.tsx';
@@ -44,7 +45,7 @@ export default function RestorePage() {
   const [box] = useState(arrival);
   const [busy, setBusy] = useState(false);
   // Half unpacked is nothing: the page stays until it is done or refused.
-  const release = usePreventRemove(busy, () => undefined);
+  const release = useStay(busy);
   useEffect(() => dismiss, []);
   if (box === null) return <Gone />;
   const { box: coming } = box;
@@ -89,6 +90,7 @@ export default function RestorePage() {
         />
       }
     >
+      <Stack.Screen options={{ title: 'Restore' }} />
       <Part title="In the backup" note={`Made ${sayStamp(coming.savedAt)}`}>
         <Contents hires={coming.hires} />
       </Part>

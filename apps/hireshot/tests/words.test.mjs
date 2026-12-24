@@ -61,10 +61,11 @@ test('sums that are odd, negative or could be read two ways are refused', () => 
   assert.equal(read('99999999999999'), 'big');
   assert.equal(read('1.5', 0), 'shape');
   assert.equal(
-    read('1.250', 3),
+    read('1,250', 3),
     'shape',
     'one and a quarter, or one thousand two hundred and fifty',
   );
+  assert.equal(read('1.250', 3), 1250, 'the way the app writes it');
   assert.equal(read('1.250,000', 3), 1250000);
 });
 

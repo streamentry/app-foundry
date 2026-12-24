@@ -7,26 +7,30 @@ import { sayStamp } from '../core/time.ts';
 import { sourceOf } from '../shelf/source.ts';
 import { GUTTER, useBigText, useTint } from './look.ts';
 import { Say } from './Say.tsx';
+import { FINDER } from './tint.ts';
 
 /** One picture, uncropped. A file that is gone says so instead of showing nothing. */
 export function Picture({
   shot,
   height,
   crop = false,
+  onBlack = false,
 }: {
   shot: Shot;
   height: DimensionValue;
   crop?: boolean;
+  onBlack?: boolean;
 }) {
-  const tint = useTint();
+  const { dim: usual } = useTint();
+  const dim = onBlack ? FINDER.dim : usual;
   const [failed, setFailed] = useState<string | null>(null);
   const source = sourceOf(shot.file);
   if (source === null || failed === shot.file)
     return (
       <View style={{ height, alignItems: 'center', justifyContent: 'center', gap: 4, padding: 4 }}>
-        <Icon name="photo" size={20} color={tint.dim} />
+        <Icon name="photo" size={20} color={dim} />
         {crop ? null : (
-          <Say kind="small" tone="dim" style={{ textAlign: 'center' }}>
+          <Say kind="small" style={{ color: dim, textAlign: 'center' }}>
             Picture not on this phone
           </Say>
         )}

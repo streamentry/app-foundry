@@ -7,7 +7,7 @@ const { commit, look, open } = await import('../src/shelf/store.ts');
 const { changeSettings } = await import('../src/shelf/act.ts');
 const { filesOf } = await import('../src/core/pairs.ts');
 const { pickBox, sendBox, unpack } = await import('../src/device/carry.ts');
-const { fileName } = await import('../src/device/tray.ts');
+const { fileName } = await import('../src/device/parcel.ts');
 const { sendReport, sendTable } = await import('../src/device/papers.ts');
 
 const jpeg = (n) => new Uint8Array([0xff, 0xd8, 0xff, n, ...new Array(50 + n).fill(n)]);
@@ -40,7 +40,7 @@ test('a backup carries hires, settings and pictures to another phone', async () 
     .hires.flatMap(filesOf)
     .map((f) => bench.files.get(`doc/${f}`));
   const { outcome } = await carried();
-  assert.deepEqual(outcome, { sent: true, missing: 0 });
+  assert.deepEqual(outcome, { sent: true, missing: 0, unread: 0 });
   const picked = await pickBox();
   assert.equal(picked.ok, true);
   assert.equal(look().hires.length, 0, 'nothing comes in before the user says so');
@@ -133,7 +133,7 @@ test('a missing picture is left out of the backup and said', async () => {
   put(away(1, 2));
   bench.files.delete(`doc/${filesOf(look().hires[0])[0]}`);
   const { outcome } = await carried();
-  assert.deepEqual(outcome, { sent: true, missing: 1 });
+  assert.deepEqual(outcome, { sent: true, missing: 1, unread: 0 });
   assert.equal(await unpack(await pickBox(), 'replace'), 'done');
   assert.equal(look().hires[0].views[0].out.file, null);
   assert.equal(pictures().length, 1);
@@ -182,7 +182,7 @@ test('a record that cannot be read here can still come back out of a backup, bes
 test('a backup that could not be restored is not handed over', async () => {
   put(away(1, 1));
   bench.files.set(`doc/${filesOf(look().hires[0])[0]}`, new Uint8Array(30_000_001));
-  assert.deepEqual(await sendBox(), { sent: false, missing: 0 });
+  assert.deepEqual(await sendBox(), { sent: false, missing: 0, unread: 0 });
   assert.equal(bench.shared.length, 0);
 });
 
@@ -200,4 +200,36 @@ test("on Android the picked file is the user's own and stays; on iOS the copy go
   bench.os = 'ios';
   assert.equal((await pickBox()).ok, true);
   assert.ok(!bench.files.has('cache/inbox'));
+});
+
+test('a backup says how many hires could not be read and are not in it', async () => {
+  put(away(1, 1), away(2, 1));
+  bench.db.prepare("UPDATE hires SET body = '{' WHERE id = ?").run(id(1));
+  open();
+  const { outcome } = await carried();
+  assert.deepEqual(outcome, { sent: true, missing: 0, unread: 1 });
+});
+
+test('two files on their way out at the same time do not get in the way of each other', async () => {
+  put(returned(NOW, 1, 2));
+  const [hire] = look().hires;
+  const [backup, report, table] = await Promise.all([sendBox(), sendReport(hire), sendTable()]);
+  assert.equal(backup.sent, true);
+  assert.equal(report, true);
+  assert.equal(table, true);
+  assert.equal(bench.shared.length, 3);
+  for (const { uri, data } of bench.shared) assert.ok(data?.length > 0, uri);
+  assert.deepEqual(
+    [...bench.files.keys()].filter((p) => p.startsWith('cache/')),
+    [],
+  );
+});
+
+test('a backup that fails does not take the report with it', async () => {
+  put(returned(NOW, 1, 1));
+  bench.os = 'android';
+  assert.equal(await sendReport(look().hires[0]), true);
+  bench.disk = 0;
+  assert.equal((await sendBox()).sent, false);
+  assert.ok(bench.files.has(bench.shared[0].uri));
 });

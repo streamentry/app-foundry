@@ -8,12 +8,14 @@ import { useTrack } from '@foundry/telemetry';
 import { finishBack, finishOut, stageOf, type Hire, type Side } from '../src/core/hire.ts';
 import { nextOpen, sayProgress } from '../src/core/pairs.ts';
 import { GHOST_NAMES, GHOSTS } from '../src/core/settings.ts';
+import type { Turn } from '../src/core/size.ts';
 import { takesReading } from '../src/core/views.ts';
 import { count } from '../src/core/words.ts';
 import { openPhoneSettings } from '../src/links.ts';
 import { IconButton, MainButton } from '../src/pieces/Buttons.tsx';
 import { FinderButton, FinderFrame, Shutter, Slots } from '../src/pieces/Finder.tsx';
 import { Gone } from '../src/pieces/Gone.tsx';
+import { useLatch } from '../src/pieces/leave.ts';
 import { Say } from '../src/pieces/Say.tsx';
 import { FINDER } from '../src/pieces/tint.ts';
 import { changeSettings, find, take, work } from '../src/shelf/act.ts';
@@ -71,6 +73,8 @@ function Walk({
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const [torch, setTorch] = useState(false);
+  const [turnedBy, setTurnedBy] = useState<Turn>(0);
+  const once = useLatch();
   const [busy, setBusy] = useState(false);
   const working = useRef(false);
   const known = useRef(hire.views.length);
@@ -139,11 +143,14 @@ function Walk({
 
   const leave = (): void => router.dismissTo({ pathname: '/hire', params: { id: hire.id } });
   const finish = (): void => {
-    const done = (): void => {
-      if (!work(hire.id, (h) => (side === 'out' ? finishOut : finishBack)(h, Date.now()))) return;
-      track('feature_used', { feature: side === 'out' ? 'walk_out_done' : 'walk_back_done' });
-      leave();
-    };
+    const done = (): void =>
+      void once(() => {
+        const step = side === 'out' ? finishOut : finishBack;
+        if (!work(hire.id, (h) => step(h, Date.now()))) return false;
+        track('feature_used', { feature: side === 'out' ? 'walk_out_done' : 'walk_back_done' });
+        leave();
+        return true;
+      });
     const open = hire.views.filter((v) => v.out === null).length;
     if (side === 'back' || open === 0) return done();
     Alert.alert(
@@ -206,7 +213,7 @@ function Walk({
         {shown === null && granted && !failed ? (
           <IconButton
             icon={torch ? 'sun' : 'hint'}
-            label={torch ? 'Light is on' : 'Light is off'}
+            label={torch ? 'Turn light off' : 'Turn light on'}
             color={FINDER.text}
             onPress={() => setTorch(!torch)}
           />
@@ -232,6 +239,8 @@ function Walk({
             torch={torch}
             ghost={side === 'back' ? view.out : null}
             strength={settings.ghost}
+            turn={turnedBy}
+            onTurn={setTurnedBy}
             still={shown}
             onReady={() => setReady(true)}
             onFail={() => setFailed(true)}
@@ -339,9 +348,10 @@ function NoCamera({ failed, canAsk, ask }: { failed: boolean; canAsk: boolean; a
           icon="camera"
           spoken="Continue to the camera question"
           onPress={ask}
+          onBlack
         />
       ) : (
-        <MainButton label="Phone settings" icon="settings" onPress={openPhoneSettings} />
+        <MainButton label="Phone settings" icon="settings" onPress={openPhoneSettings} onBlack />
       )}
     </View>
   );

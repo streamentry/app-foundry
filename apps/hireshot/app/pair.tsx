@@ -10,6 +10,7 @@ import {
   type Side,
   type View as HireView,
 } from '../src/core/hire.ts';
+import { sayLate } from '../src/core/report.ts';
 import { sayStamp } from '../src/core/time.ts';
 import { ChipRow, IconButton, LineButton, MainButton, PickChip } from '../src/pieces/Buttons.tsx';
 import { Field } from '../src/pieces/Field.tsx';
@@ -69,7 +70,7 @@ function Pair({ hire, view }: { hire: Hire; view: HireView }) {
           ) : null}
         </View>
         {both ? (
-          <ChipRow label="How to compare">
+          <ChipRow>
             <PickChip
               label="Side by side"
               picked={mode === 'both'}
@@ -85,6 +86,11 @@ function Pair({ hire, view }: { hire: Hire; view: HireView }) {
           <Say>
             <Say kind="strong">Damaged before</Say>
             {view.damage === '' ? '' : `  ${view.damage}`}
+          </Say>
+        )}
+        {view.lateAt === null ? null : (
+          <Say kind="small" tone="dim">
+            {sayLate(view.lateAt)}
           </Say>
         )}
         {both ? (

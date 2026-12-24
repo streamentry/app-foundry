@@ -31,6 +31,13 @@ test('text and meaningful edges have enough contrast in both themes', () => {
   assert.ok(contrast(FINDER.ghost, FINDER.ground) >= 4.5);
 });
 
+test('what lies on the black of the finder can be read there, whatever the theme', () => {
+  assert.ok(contrast(FINDER.fill, FINDER.ground) >= 3, 'the button against the ground');
+  assert.ok(contrast(FINDER.onfill, FINDER.fill) >= 4.5, 'the words on the button');
+  for (const words of ['text', 'dim'])
+    assert.ok(contrast(FINDER[words], FINDER.frame) >= 4.5, words);
+});
+
 test('DESIGN.md and the code name the same colors', () => {
   const design = readFileSync(new URL('../DESIGN.md', import.meta.url), 'utf8');
   for (const token of Object.keys(DAY)) {

@@ -22,10 +22,13 @@ export type NudgeAsk = {
 
 /** Nothing changes while the app is closed, so a few are planned ahead. They are also the end of it. */
 export const AHEAD = 6;
-/** After this many days without a visit only a return time speaks. */
+/** After this many days without a visit the phone stays quiet until the next one. */
 export const SILENT_AFTER = 21;
 /** The day before a return is best used after work, while there is still light to find the ratchet straps. */
 const DEFAULT_HOUR = 17;
+/** A word on the day before that comes after the usual hour: this many hours from now, if the day allows it. */
+const SOON = 3;
+const HOUR_MS = 3_600_000;
 const GAP = 3;
 const MOST_STRETCH = 5;
 const AFTER_VISIT = 2;
@@ -52,6 +55,16 @@ function values(hire: Hire, on: Day): Readonly<Record<string, string>> {
     size: sayBytes(bytesOf(hire)),
     pictures: count(filesOf(hire).length, 'picture'),
   };
+}
+/** The hour on that day, or a later one when it is today and the hour has passed. Null when the day is over. */
+function hourLeft(day: Day, hour: number, now: number): number | null {
+  if (at(day, hour) > now) return hour;
+  if (day !== dayOf(now)) return null;
+  const next = new Date(now + SOON * HOUR_MS);
+  const full = next.getHours() + (next.getMinutes() > 0 ? 1 : 0);
+  return dayOf(next.getTime()) === day && full <= LATEST_HOUR
+    ? Math.max(EARLIEST_HOUR, full)
+    : null;
 }
 function phrase(kind: NudgeKind, hire: Hire, day: Day, hour: number, told: readonly Told[]): Nudge {
   const last = told.filter((t) => t.kind === kind).at(-1);
@@ -81,12 +94,14 @@ function dueNudges(ask: NudgeAsk, hour: number): readonly Nudge[] {
         : [],
     )
     .sort((a, b) => a.dueAt - b.dueAt);
+  const last = plusDays(dayOf(ask.lastVisit), SILENT_AFTER);
   const plan: Nudge[] = [];
   for (const { hire, dueAt } of waiting) {
     const day = plusDays(dayOf(dueAt), -1);
-    const free = at(day, hour) > ask.now && !plan.some((n) => n.day === day) && !spokeOn(ask, day);
-    if (free && plan.length < AHEAD)
-      plan.push(phrase('due', hire, day, hour, [...ask.told, ...plan]));
+    const time = hourLeft(day, hour, ask.now);
+    const taken = plan.some((n) => n.day === day) || spokeOn(ask, day) || day > last;
+    if (time !== null && !taken && plan.length < AHEAD)
+      plan.push(phrase('due', hire, day, time, [...ask.told, ...plan]));
   }
   return plan;
 }

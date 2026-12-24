@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { router, useLocalSearchParams } from 'expo-router';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useTrack } from '@foundry/telemetry';
 import { readSum, saySum, sumText, type Sum } from '../src/core/coin.ts';
 import { settle, stageOf, type Hire } from '../src/core/hire.ts';
@@ -7,6 +7,7 @@ import { FAULT_WORDS, SUM_WORDS } from '../src/core/words.ts';
 import { ChipRow, MainButton, PickChip } from '../src/pieces/Buttons.tsx';
 import { Field } from '../src/pieces/Field.tsx';
 import { Gone } from '../src/pieces/Gone.tsx';
+import { useLatch } from '../src/pieces/leave.ts';
 import { Page, Part } from '../src/pieces/Page.tsx';
 import { Say } from '../src/pieces/Say.tsx';
 import { work } from '../src/shelf/act.ts';
@@ -25,6 +26,7 @@ export default function SettlePage() {
 /** What became of the deposit. Only the user knows; nothing is paid or asked for here. */
 function Settle({ hire, deposit }: { hire: Hire; deposit: Sum }) {
   const track = useTrack();
+  const once = useLatch();
   const [kind, setKind] = useState<'refunded' | 'kept'>('refunded');
   const [sum, setSum] = useState(sumText(deposit));
   const [wrong, setWrong] = useState<string | null>(null);
@@ -39,12 +41,13 @@ function Settle({ hire, deposit }: { hire: Hire; deposit: Sum }) {
     }
     const settled =
       kind === 'kept' ? { kind, at: now } : { kind, minor: read.ok ? read.minor : 0, at: now };
-    if (!work(hire.id, (h) => settle(h, settled))) return;
+    if (!once(() => work(hire.id, (h) => settle(h, settled)))) return;
     track('feature_used', { feature: 'deposit_settled' });
     router.back();
   };
   return (
     <Page foot={<MainButton label="Save" icon="save" onPress={save} />}>
+      <Stack.Screen options={{ title: 'Deposit' }} />
       <Part title={saySum(deposit)} note={`Paid to ${hire.firm} for ${hire.thing}`}>
         <ChipRow label="What happened to it">
           <PickChip

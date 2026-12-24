@@ -22,7 +22,7 @@ import { LineButton, MainButton } from '../src/pieces/Buttons.tsx';
 import { PairFrames, sayPair } from '../src/pieces/Frames.tsx';
 import { Gone } from '../src/pieces/Gone.tsx';
 import { GUTTER, useEdges, useNow, useTint } from '../src/pieces/look.ts';
-import { NudgeQuestion } from '../src/pieces/NudgeQuestion.tsx';
+import { NudgeOffer } from '../src/pieces/NudgeOffer.tsx';
 import { Column, Foot } from '../src/pieces/Page.tsx';
 import { Say } from '../src/pieces/Say.tsx';
 import { StateLine } from '../src/pieces/Strip.tsx';
@@ -116,7 +116,7 @@ function Head({ hire }: { hire: Hire }) {
         {hire.agreement === '' ? null : <Fact icon="number" words={hire.agreement} />}
         {hire.note === '' ? null : <Fact icon="note" words={hire.note} />}
       </Column>
-      <NudgeQuestion hire={hire} />
+      <NudgeOffer hire={hire} />
     </View>
   );
 }
@@ -232,11 +232,19 @@ function More({ hire, sending, send }: Reporting) {
   const begun = hire.views.some((v) => v.back !== null || v.skip !== null);
   const again =
     stage === 'away' && !begun
-      ? { words: 'the walk-round', step: reopenOut }
+      ? {
+          words: 'the walk-round',
+          step: reopenOut,
+          note: 'You can change the walk-round again. The report will say what was changed, and when.',
+        }
       : hire.settled !== null && hire.clearedAt === null
-        ? { words: 'the deposit', step: unsettle }
+        ? { words: 'the deposit', step: unsettle, note: 'The deposit will be open again.' }
         : hire.backAt !== null && hire.clearedAt === null
-          ? { words: 'the return', step: reopenBack }
+          ? {
+              words: 'the return',
+              step: reopenBack,
+              note: 'You can change the return again. The report will say that it was reopened.',
+            }
           : null;
   const remove = (): void =>
     confirm(
@@ -268,13 +276,7 @@ function More({ hire, sending, send }: Reporting) {
           icon="undo"
           spoken={`Reopen ${again.words}`}
           onPress={() =>
-            confirm(
-              'Reopen?',
-              `You can change ${again.words} again.`,
-              'Reopen',
-              () => work(hire.id, again.step),
-              false,
-            )
+            confirm('Reopen?', again.note, 'Reopen', () => work(hire.id, again.step), false)
           }
         />
       )}

@@ -25,6 +25,8 @@ export type View = {
   readonly damage: string | null;
   readonly changed: string | null;
   readonly outReading: string;
+  /** When the outgoing side was last changed after the walk-round had been finished once. Null: never. */
+  readonly lateAt: number | null;
   readonly backReading: string;
 };
 export type Settled =
@@ -41,12 +43,14 @@ export type Hire = {
   readonly dueAt: number | null;
   readonly deposit: Sum | null;
   readonly views: readonly View[];
+  /** When the walk-round was finished for the first time. Reopening does not take it back. */
+  readonly outFirstAt: number | null;
   readonly outDoneAt: number | null;
+  /** The same for the return. */
+  readonly backFirstAt: number | null;
   readonly backAt: number | null;
   readonly settled: Settled | null;
   readonly clearedAt: number | null;
-  /** The finished return has been counted for the rating prompt. */
-  readonly counted: boolean;
 };
 export type Draft = Pick<
   Hire,
@@ -144,6 +148,7 @@ const blank = ({ id, name, kind }: NewView): View => ({
   skip: null,
   damage: null,
   changed: null,
+  lateAt: null,
   outReading: '',
   backReading: '',
 });
@@ -156,16 +161,17 @@ export function create(draft: Draft, views: readonly NewView[], id: string): Res
     id,
     ...details,
     views: [],
+    outFirstAt: null,
     outDoneAt: null,
+    backFirstAt: null,
     backAt: null,
     settled: null,
     clearedAt: null,
-    counted: false,
   };
   let result = yes(empty);
   for (const view of views) {
     if (!result.ok) return result;
-    result = addView(result.hire, view);
+    result = addView(result.hire, view, details.outAt);
   }
   return result;
 }
@@ -184,14 +190,18 @@ export function amend(hire: Hire, draft: Draft): Result {
   return yes({ ...hire, ...details });
 }
 
-export function addView(hire: Hire, view: NewView): Result {
+/** A change of the outgoing side. Once the walk-round has been finished, it leaves its time behind. */
+const onOut = (hire: Hire, view: View, now: number): View =>
+  hire.outFirstAt === null ? view : { ...view, lateAt: now };
+
+export function addView(hire: Hire, view: NewView, now: number): Result {
   if (stageOf(hire) !== 'collecting') return no('not-now');
   const name = view.name.trim();
   if (name === '') return no('no-name');
   if (name.length > LENGTHS.name) return no('too-long');
   if (hire.views.length >= MOST_VIEWS) return no('too-many-views');
   if (hire.views.some((v) => sameName(v.name, name))) return no('same-name');
-  return yes({ ...hire, views: [...hire.views, blank(view)] });
+  return yes({ ...hire, views: [...hire.views, onOut(hire, blank(view), now)] });
 }
 
 export function dropView(hire: Hire, viewId: string): Result {
@@ -224,7 +234,8 @@ export function shoot(hire: Hire, side: Side, viewId: string, shot: Shot): Resul
   return change(
     hire,
     viewId,
-    (v) => (side === 'out' ? { ...v, out: shot } : { ...v, back: shot, skip: null }),
+    (v) =>
+      side === 'out' ? onOut(hire, { ...v, out: shot }, shot.at) : { ...v, back: shot, skip: null },
     (v) => v[side]?.file ?? null,
   );
 }
@@ -232,19 +243,33 @@ export function shoot(hire: Hire, side: Side, viewId: string, shot: Shot): Resul
 const readMark = (note: string | null): string | null => (note === null ? null : note.trim());
 const tooLong = (note: string | null): boolean => note !== null && note.length > LENGTHS.mark;
 
-/** Damage seen at pick-up. Locked with the outgoing pictures, so that it cannot be written in afterwards. */
-export function setDamage(hire: Hire, viewId: string, note: string | null): Result {
+/**
+ * Damage seen at pick-up. It can be written only while the walk-round is open. A walk-round that was finished can be
+ * reopened until the first view has come back; what is written then carries its time, and the report prints it.
+ */
+export function setDamage(hire: Hire, viewId: string, note: string | null, now: number): Result {
   if (!openFor(hire, 'out')) return no('not-now');
   const damage = readMark(note);
-  return tooLong(damage) ? no('too-long') : change(hire, viewId, (v) => ({ ...v, damage }));
+  if (tooLong(damage)) return no('too-long');
+  return change(hire, viewId, (v) =>
+    v.damage === damage ? v : onOut(hire, { ...v, damage }, now),
+  );
 }
-export function setReading(hire: Hire, side: Side, viewId: string, typed: string): Result {
+/** The figure beside a picture. At the return the picture comes first. */
+export function setReading(
+  hire: Hire,
+  side: Side,
+  viewId: string,
+  typed: string,
+  now: number,
+): Result {
   if (!openFor(hire, side)) return no('not-now');
   const reading = typed.trim();
   if (reading.length > LENGTHS.reading) return no('too-long');
-  return change(hire, viewId, (v) =>
-    side === 'out' ? { ...v, outReading: reading } : { ...v, backReading: reading },
-  );
+  return change(hire, viewId, (v) => {
+    if (side === 'back') return v.back === null ? 'no-picture' : { ...v, backReading: reading };
+    return v.outReading === reading ? v : onOut(hire, { ...v, outReading: reading }, now);
+  });
 }
 export function setChanged(hire: Hire, viewId: string, note: string | null): Result {
   const changed = readMark(note);
@@ -258,7 +283,9 @@ export function setChanged(hire: Hire, viewId: string, note: string | null): Res
 export function finishOut(hire: Hire, now: number): Result {
   if (!openFor(hire, 'out')) return no('not-now');
   const views = hire.views.filter((v) => v.out !== null);
-  return views.length === 0 ? no('no-picture') : yes({ ...hire, views, outDoneAt: now });
+  return views.length === 0
+    ? no('no-picture')
+    : yes({ ...hire, views, outFirstAt: hire.outFirstAt ?? now, outDoneAt: now });
 }
 export function reopenOut(hire: Hire): Result {
   const begun = hire.views.some((v) => v.back !== null || v.skip !== null);
@@ -278,7 +305,11 @@ export function skip(hire: Hire, viewId: string, reason: SkipReason, note: strin
 export function finishBack(hire: Hire, now: number): Result {
   if (!openFor(hire, 'back')) return no('not-now');
   if (hire.views.some((v) => v.back === null && v.skip === null)) return no('still-open');
-  return yes({ ...hire, backAt: now, counted: true }, [], !hire.counted);
+  return yes(
+    { ...hire, backFirstAt: hire.backFirstAt ?? now, backAt: now },
+    [],
+    hire.backFirstAt === null,
+  );
 }
 export function reopenBack(hire: Hire): Result {
   const settledOrGone = hire.backAt === null || hire.settled !== null || hire.clearedAt !== null;

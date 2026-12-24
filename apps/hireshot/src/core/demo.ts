@@ -95,6 +95,7 @@ function viewsOf(
       skip: null,
       damage: null,
       changed: null,
+      lateAt: null,
       outReading: '',
       backReading: '',
       ...more,
@@ -111,7 +112,7 @@ export function demoHires(now: number): readonly Hire[] {
     settled: null,
     clearedAt: null,
     backAt: null,
-    counted: false,
+    backFirstAt: null,
   };
   return [
     {
@@ -124,6 +125,7 @@ export function demoHires(now: number): readonly Hire[] {
       dueAt: day(1, 17),
       deposit: { minor: 50_000, mark: '$', places: 2 },
       views: viewsOf(1, DIGGER, day(-3, 7, 45), day(-1, 18, 5)),
+      outFirstAt: day(-3, 7, 55),
       outDoneAt: day(-3, 7, 55),
     },
     {
@@ -135,6 +137,7 @@ export function demoHires(now: number): readonly Hire[] {
       dueAt: day(4, 12),
       deposit: null,
       views: viewsOf(2, TRAILER, day(-1, 16, 12), 0),
+      outFirstAt: day(-1, 16, 20),
       outDoneAt: day(-1, 16, 20),
     },
     {
@@ -146,9 +149,10 @@ export function demoHires(now: number): readonly Hire[] {
       dueAt: day(-10, 9),
       deposit: { minor: 12_000, mark: '$', places: 2 },
       views: viewsOf(3, SANDER, day(-12, 9, 5), day(-10, 8, 30)),
+      outFirstAt: day(-12, 9, 10),
       outDoneAt: day(-12, 9, 10),
       backAt: day(-10, 8, 40),
-      counted: true,
+      backFirstAt: day(-10, 8, 40),
     },
   ];
 }

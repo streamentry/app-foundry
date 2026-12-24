@@ -1,22 +1,23 @@
 import { useCallback, useState } from 'react';
-import { Alert, Pressable, Switch, View } from 'react-native';
-import { router, useFocusEffect } from 'expo-router';
+import { Alert, View } from 'react-native';
+import { router, Stack, useFocusEffect } from 'expo-router';
 import Constants from 'expo-constants';
 import { TelemetryConsentToggle, useTelemetryConsent, useTrack } from '@foundry/telemetry';
 import { Icon, type IconName } from '@foundry/icons';
 import { BOX_FAULTS } from '../src/core/box.ts';
 import { bytesOf } from '../src/core/pairs.ts';
-import { DEPOSIT_DAYS, type NudgeKind } from '../src/core/settings.ts';
+import { DEPOSIT_DAYS, type NudgeKind, type Settings } from '../src/core/settings.ts';
 import { sayBytes } from '../src/core/size.ts';
 import { count } from '../src/core/words.ts';
 import { announce } from '../src/device/arrival.ts';
-import { answerNudges, nudgesAllowed } from '../src/device/bell.ts';
+import { nudgesAllowed } from '../src/device/bell.ts';
 import { pickBox, sendBox } from '../src/device/carry.ts';
 import { sendTable, sendUnread } from '../src/device/papers.ts';
 import { LINKS, openLink } from '../src/links.ts';
 import { ChipRow, LineButton, PickChip } from '../src/pieces/Buttons.tsx';
-import { TOUCH, useTint } from '../src/pieces/look.ts';
-import { sayRefused } from '../src/pieces/NudgeQuestion.tsx';
+import { useStay } from '../src/pieces/leave.ts';
+import { useTint } from '../src/pieces/look.ts';
+import { useNudgesOn } from '../src/pieces/NudgeOffer.tsx';
 import { Page, Part } from '../src/pieces/Page.tsx';
 import { Say } from '../src/pieces/Say.tsx';
 import { changeSettings } from '../src/shelf/act.ts';
@@ -25,6 +26,7 @@ import { useShelf } from '../src/shelf/store.ts';
 export default function SettingsPage() {
   return (
     <Page>
+      <Stack.Screen options={{ title: 'Settings' }} />
       <Pictures />
       <Nudges />
       <Privacy />
@@ -38,19 +40,24 @@ function Pictures() {
   const track = useTrack();
   const { hires, unread } = useShelf();
   const [busy, setBusy] = useState<'pack' | 'pick' | null>(null);
+  const release = useStay(busy !== null);
   const size = hires.reduce((sum, h) => sum + bytesOf(h), 0);
 
   const pack = async (): Promise<void> => {
     setBusy('pack');
-    const { sent, missing } = await sendBox();
+    const { sent, missing, unread: left } = await sendBox();
     setBusy(null);
     if (!sent)
       return Alert.alert('No backup made', 'Free some storage on this phone and try again.');
     track('feature_used', { feature: 'backup_shared' });
-    if (missing > 0)
+    const gaps = [
+      ...(left > 0 ? [`${count(left, 'hire')} that cannot be read here, with all pictures`] : []),
+      ...(missing > 0 ? [`${count(missing, 'picture')} that cannot be found on this phone`] : []),
+    ];
+    if (gaps.length > 0)
       Alert.alert(
-        'Some pictures are missing',
-        `${count(missing, 'picture')} could not be found on this phone and are not in the backup.`,
+        'Not everything is in it',
+        `Left out: ${gaps.join(', and ')}. Do not delete the app.`,
       );
   };
   const pick = async (): Promise<void> => {
@@ -60,6 +67,7 @@ function Pictures() {
     if (picked === null) return;
     if (!picked.ok) return Alert.alert('Not restored', BOX_FAULTS[picked.why]);
     announce(picked);
+    release();
     router.push('/restore');
   };
   const table = async (): Promise<void> => {
@@ -75,7 +83,11 @@ function Pictures() {
         <LineButton
           label={busy === 'pack' ? 'Packing pictures' : 'Make backup'}
           icon="backup"
-          spoken="Make a backup file with all hires and pictures"
+          spoken={
+            unread.length > 0
+              ? `Make a backup file. ${count(unread.length, 'hire')} that cannot be read will not be in it`
+              : 'Make a backup file with all hires and pictures'
+          }
           busy={busy !== null}
           onPress={() => void pack()}
         />
@@ -105,16 +117,6 @@ function Pictures() {
   );
 }
 
-const KINDS: readonly { kind: NudgeKind; icon: IconName; title: string; note: string }[] = [
-  { kind: 'due', icon: 'clock', title: 'Due back', note: 'The day before the return' },
-  {
-    kind: 'deposit',
-    icon: 'money',
-    title: 'Deposit open',
-    note: 'At most three times for each hire',
-  },
-  { kind: 'clear', icon: 'photo', title: 'Old pictures', note: '90 days after a hire has closed' },
-];
 const HOURS: readonly { hour: number | null; label: string }[] = [
   { hour: null, label: 'Usual hour' },
   { hour: 8, label: '8 AM' },
@@ -122,10 +124,43 @@ const HOURS: readonly { hour: number | null; label: string }[] = [
   { hour: 17, label: '5 PM' },
   { hour: 19, label: '7 PM' },
 ];
+type Choice = { readonly label: string; readonly on: boolean; readonly patch: Partial<Settings> };
+type Row = {
+  readonly kind: NudgeKind;
+  readonly icon: IconName;
+  readonly title: string;
+  readonly when: readonly Choice[];
+};
+const rowsFor = (depositDays: number): readonly Row[] => [
+  {
+    kind: 'due',
+    icon: 'clock',
+    title: 'Before it goes back',
+    when: [{ label: 'The day before', on: true, patch: {} }],
+  },
+  {
+    kind: 'deposit',
+    icon: 'money',
+    title: 'While a deposit is open',
+    when: DEPOSIT_DAYS.map((days) => ({
+      label: `${days} days`,
+      on: days === depositDays,
+      patch: { depositDays: days },
+    })),
+  },
+  {
+    kind: 'clear',
+    icon: 'photo',
+    title: 'When old pictures take room',
+    when: [{ label: 'After 90 days', on: true, patch: {} }],
+  },
+];
 
+/** For each kind the answer to "when". Never is one of the answers, so there is no switch beside it. */
 function Nudges() {
-  const track = useTrack();
+  const tint = useTint();
   const { settings, memory } = useShelf();
+  const turnOn = useNudgesOn();
   const [allowed, setAllowed] = useState(false);
   useFocusEffect(
     useCallback(() => {
@@ -133,105 +168,54 @@ function Nudges() {
     }, []),
   );
   const live = allowed && memory.answer === 'yes';
-  const turn = async (kind: NudgeKind, on: boolean): Promise<void> => {
-    // The first switch that goes on brings only its own kind back, not the ones that were on by default.
-    const nudges = live ? settings.nudges : { due: false, deposit: false, clear: false };
-    if (!changeSettings({ nudges: { ...nudges, [kind]: on } })) return;
-    if (!on || live) return;
-    const granted = await answerNudges('yes');
-    setAllowed(granted);
-    track('feature_used', { feature: granted ? 'nudges_on' : 'nudges_off' });
-    if (!granted) sayRefused();
+  const choose = async (kind: NudgeKind, on: boolean, patch: Partial<Settings>): Promise<void> => {
+    // While everything is off, a choice brings back its own kind and no other.
+    const base = live ? settings.nudges : { due: false, deposit: false, clear: false };
+    if (!changeSettings({ ...patch, nudges: { ...base, [kind]: on } })) return;
+    if (on && !live) setAllowed(await turnOn());
   };
   return (
     <Part
       title="Nudges"
-      note="At most one a day. They can show the hire, the firm and the deposit on the lock screen."
+      note="At most one a day, none after three weeks without a visit. The lock screen can show the hire, the firm and the deposit."
     >
-      <View>
-        {KINDS.map(({ kind, icon, title, note }) => (
-          <Toggle
-            key={kind}
-            icon={icon}
-            title={title}
-            note={note}
-            on={live && settings.nudges[kind]}
-            onTurn={(on) => void turn(kind, on)}
-          />
-        ))}
-      </View>
+      {rowsFor(settings.depositDays).map(({ kind, icon, title, when }) => {
+        const on = live && settings.nudges[kind];
+        return (
+          <View key={kind} style={{ gap: 8, paddingBottom: 8 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              <Icon name={icon} size={18} color={tint.ink} />
+              <Say kind="strong" style={{ flexShrink: 1 }}>
+                {title}
+              </Say>
+            </View>
+            <ChipRow>
+              <PickChip label="Never" picked={!on} onPress={() => void choose(kind, false, {})} />
+              {when.map((choice) => (
+                <PickChip
+                  key={choice.label}
+                  label={choice.label}
+                  picked={on && choice.on}
+                  onPress={() => void choose(kind, true, choice.patch)}
+                />
+              ))}
+            </ChipRow>
+          </View>
+        );
+      })}
       {live ? (
-        <>
-          <Say kind="small" tone="dim">
-            Time of day
-          </Say>
-          <ChipRow label="Time of day">
-            {HOURS.map(({ hour, label }) => (
-              <PickChip
-                key={label}
-                label={label}
-                picked={settings.hour === hour}
-                onPress={() => changeSettings({ hour })}
-              />
-            ))}
-          </ChipRow>
-          <Say kind="small" tone="dim">
-            Days before asking about a deposit
-          </Say>
-          <ChipRow label="Days before asking about a deposit">
-            {DEPOSIT_DAYS.map((days) => (
-              <PickChip
-                key={days}
-                label={`${days}`}
-                picked={settings.depositDays === days}
-                onPress={() => changeSettings({ depositDays: days })}
-              />
-            ))}
-          </ChipRow>
-        </>
+        <ChipRow label="Time of day">
+          {HOURS.map(({ hour, label }) => (
+            <PickChip
+              key={label}
+              label={label}
+              picked={settings.hour === hour}
+              onPress={() => changeSettings({ hour })}
+            />
+          ))}
+        </ChipRow>
       ) : null}
     </Part>
-  );
-}
-
-function Toggle({
-  icon,
-  title,
-  note,
-  on,
-  onTurn,
-}: {
-  icon: IconName;
-  title: string;
-  note: string;
-  on: boolean;
-  onTurn: (on: boolean) => void;
-}) {
-  const tint = useTint();
-  return (
-    <Pressable
-      accessibilityRole="switch"
-      accessibilityLabel={title}
-      accessibilityHint={note}
-      accessibilityState={{ checked: on }}
-      onPress={() => onTurn(!on)}
-      style={{ minHeight: TOUCH + 12, flexDirection: 'row', alignItems: 'center', gap: 12 }}
-    >
-      <Icon name={icon} size={20} color={tint.ink} />
-      <View style={{ flex: 1 }}>
-        <Say kind="strong">{title}</Say>
-        <Say kind="small" tone="dim">
-          {note}
-        </Say>
-      </View>
-      <Switch
-        value={on}
-        onValueChange={onTurn}
-        trackColor={{ true: tint.out, false: tint.edge }}
-        accessible={false}
-        importantForAccessibility="no"
-      />
-    </Pressable>
   );
 }
 

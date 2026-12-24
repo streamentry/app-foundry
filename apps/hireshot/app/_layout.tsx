@@ -1,14 +1,11 @@
-import { useEffect, useRef } from 'react';
-import { Alert, AppState } from 'react-native';
-import { router, Stack, usePathname } from 'expo-router';
-import * as Notifications from 'expo-notifications';
+import { useEffect } from 'react';
+import { Stack, usePathname } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { TelemetryProvider } from '@foundry/telemetry';
-import { visit } from '../src/device/bell.ts';
-import { clearTray } from '../src/device/tray.ts';
+import { useOpening } from '../src/device/opening.ts';
+import { dropAllParcels } from '../src/device/parcel.ts';
 import { STENCIL, useStill, useTint } from '../src/pieces/look.ts';
-import { changeSettings, find } from '../src/shelf/act.ts';
 import { retry } from '../src/shelf/pictures.ts';
 import { open, useShelf } from '../src/shelf/store.ts';
 
@@ -17,94 +14,43 @@ const EVENTS = ['feature_used'] as const;
 
 open();
 retry();
-clearTray();
+dropAllParcels();
 
-const PAGES = {
-  hire: '',
-  edit: 'Hire',
-  pair: '',
-  view: 'Picture details',
-  extra: 'Add view',
-  skip: 'Skip view',
-  settle: 'Deposit',
-  settings: 'Settings',
-  restore: 'Restore',
-} as const;
-/** A tapped nudge opens its hire only from pages on which nothing can be lost. */
-const RESTING = ['/', '/hire', '/settings'];
-
-function follow(response: Notifications.NotificationResponse | null, path: string): void {
-  if (response === null) return;
-  Notifications.clearLastNotificationResponse();
-  const id = response.notification.request.content.data?.hire;
-  if (typeof id !== 'string' || find(id) === undefined || !RESTING.includes(path)) return;
-  router.navigate({ pathname: '/hire', params: { id } });
-}
-
+/** Every page names itself; only the two without a header are set up here. */
 export default function Root() {
-  const tint = useTint();
-  const still = useStill();
-  const { phase, settingsLost } = useShelf();
-  const path = usePathname();
-  const here = useRef(path);
-  useEffect(() => {
-    here.current = path;
-  }, [path]);
-
-  useEffect(() => {
-    SystemUI.setBackgroundColorAsync(tint.ground).catch(() => undefined);
-  }, [tint]);
-
-  useEffect(() => {
-    if (settingsLost)
-      Alert.alert(
-        'Settings were lost',
-        'The usual ones are in place. Your hires are not affected.',
-        [{ text: 'OK', onPress: () => void changeSettings({}) }],
-      );
-  }, [settingsLost]);
-
-  useEffect(() => {
-    if (phase !== 'ready') return undefined;
-    visit();
-    follow(Notifications.getLastNotificationResponse(), here.current);
-    const touched = Notifications.addNotificationResponseReceivedListener((response) =>
-      follow(response, here.current),
-    );
-    let away = false;
-    const state = AppState.addEventListener('change', (next) => {
-      // A permission question or the control centre is not a visit.
-      if (next === 'background') away = true;
-      if (next !== 'active' || !away) return;
-      away = false;
-      visit();
-    });
-    return () => {
-      touched.remove();
-      state.remove();
-    };
-  }, [phase]);
-
+  useOpening(useShelf().phase === 'ready');
   return (
     <TelemetryProvider events={EVENTS}>
-      <StatusBar style={path === '/walk' ? 'light' : 'auto'} />
+      <Pages />
+    </TelemetryProvider>
+  );
+}
+
+function Pages() {
+  const { ground, ink } = useTint();
+  const still = useStill();
+  const atCamera = usePathname() === '/walk';
+  useEffect(() => {
+    SystemUI.setBackgroundColorAsync(ground).catch(() => undefined);
+  }, [ground]);
+  const header = { headerStyle: { backgroundColor: ground }, headerTintColor: ink };
+  return (
+    <>
+      <StatusBar style={atCamera ? 'light' : 'auto'} />
       <Stack
         screenOptions={{
-          animation: still ? 'none' : 'default',
-          headerStyle: { backgroundColor: tint.ground },
-          headerTintColor: tint.ink,
-          headerTitleStyle: { ...STENCIL, fontSize: 20, color: tint.ink },
+          ...header,
+          title: '',
+          headerTitleStyle: { ...STENCIL, fontSize: 20 },
           headerShadowVisible: false,
           headerBackButtonDisplayMode: 'minimal',
-          contentStyle: { backgroundColor: tint.ground },
+          contentStyle: { backgroundColor: ground },
+          ...(still ? { animation: 'none' } : {}),
         }}
       >
-        <Stack.Screen name="index" options={{ headerShown: false, title: 'Hires' }} />
-        <Stack.Screen name="walk" options={{ headerShown: false, title: 'Walk-round' }} />
-        {Object.entries(PAGES).map(([name, title]) => (
-          <Stack.Screen key={name} name={name} options={{ title }} />
-        ))}
+        <Stack.Screen name="index" options={{ headerShown: false }} />
+        <Stack.Screen name="walk" options={{ headerShown: false }} />
       </Stack>
-    </TelemetryProvider>
+    </>
   );
 }

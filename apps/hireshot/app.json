@@ -55,8 +55,19 @@
         ]
       },
       "infoPlist": {
-        "NSCameraUsageDescription": "Hireshot takes the pictures of the equipment you hire, before it leaves and when it comes back. They stay on this phone unless you share them."
-      }
+        "NSCameraUsageDescription": "Hireshot takes the pictures of the equipment you hire, before it leaves and when it comes back. They stay on this phone unless you share them.",
+        "UISupportedInterfaceOrientations~ipad": [
+          "UIInterfaceOrientationPortrait",
+          "UIInterfaceOrientationLandscapeLeft",
+          "UIInterfaceOrientationLandscapeRight"
+        ],
+        "UISupportedInterfaceOrientations": [
+          "UIInterfaceOrientationPortrait",
+          "UIInterfaceOrientationLandscapeLeft",
+          "UIInterfaceOrientationLandscapeRight"
+        ]
+      },
+      "requireFullScreen": true
     },
     "android": {
       "package": "app.runlumi.tiniapps.hireshot",

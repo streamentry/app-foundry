@@ -27,8 +27,8 @@ one over the camera when it comes back, and puts the pairs into one PDF.
 
 - A picture is never replaced or deleted without the user asking for it. A retake deletes the old file only after the new
   one is saved.
-- Outgoing pictures, damage marks and readings are locked when the walk-round is finished. Reopening is possible until the
-  first view has come back.
+- Outgoing pictures, damage marks and readings are locked when the walk-round is finished. It can be reopened until the
+  first view has come back; whatever is changed then keeps its time, and the report prints it.
 - A return is finished when every view has a picture or a reason.
 - Paths in the database are relative and have one shape, `pictures/<id>/<id>.jpg`. Nothing else is opened or deleted.
 - A file is on the list of files to delete before it is written, and comes off it in the transaction that saves its hire.
@@ -38,7 +38,8 @@ one over the camera when it comes back, and puts the pairs into one PDF.
   phone keeps what it had.
 - Sums are whole numbers of the smallest coin and carry their own currency. A sum that could be read two ways is refused.
 - Every report says that it is the user's own record and not independently verified.
-- Nothing is scheduled before a yes.
+- Every text that the app writes into a sum field can be read back.
+- Nothing is scheduled before a yes, and nothing after three weeks without a visit.
 
 ## Dependencies
 

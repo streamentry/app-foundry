@@ -8,7 +8,7 @@ import { REPORT_EDGE } from '../core/size.ts';
 import { dayOf } from '../core/time.ts';
 import { drop, pictureFile, shrink } from '../shelf/pictures.ts';
 import { look } from '../shelf/store.ts';
-import { clearTray, fileName, handOver, newFile } from './tray.ts';
+import { fileName, send } from './parcel.ts';
 
 /** A4 in points. */
 const PAPER = { width: 595, height: 842 };
@@ -27,44 +27,30 @@ async function inline(path: string): Promise<string | null> {
 }
 
 /** One PDF with every pair of a hire, handed to the share sheet. False when it could not be made or shared. */
-export async function sendReport(hire: Hire): Promise<boolean> {
-  try {
-    const pictures = new Map<string, string>();
-    for (const path of filesOf(hire)) {
-      const data = await inline(path);
-      if (data !== null) pictures.set(path, data);
-    }
-    const now = Date.now();
-    const { uri } = await printToFileAsync({
-      html: reportHtml(reportOf(hire, now), pictures),
-      ...PAPER,
-      margins: { top: MARGIN, right: MARGIN, bottom: MARGIN, left: MARGIN },
-    });
-    const paper = newFile(fileName(`${hire.thing} ${dayOf(hire.outAt)}`, 'pdf'));
-    await new File(uri).move(paper);
-    return await handOver(paper, { mimeType: 'application/pdf', UTI: 'com.adobe.pdf' });
-  } catch {
-    clearTray();
-    return false;
-  }
-}
+export const sendReport = (hire: Hire): Promise<boolean> =>
+  send(
+    fileName(`${hire.thing} ${dayOf(hire.outAt)}`, 'pdf'),
+    { mimeType: 'application/pdf', UTI: 'com.adobe.pdf' },
+    async (paper) => {
+      const pictures = new Map<string, string>();
+      for (const path of filesOf(hire)) {
+        const data = await inline(path);
+        if (data !== null) pictures.set(path, data);
+      }
+      const { uri } = await printToFileAsync({
+        html: reportHtml(reportOf(hire, Date.now()), pictures),
+        ...PAPER,
+        margins: { top: MARGIN, right: MARGIN, bottom: MARGIN, left: MARGIN },
+      });
+      await new File(uri).move(paper);
+    },
+  );
 
-async function sendText(
-  name: string,
-  words: string,
-  mimeType: string,
-  UTI: string,
-): Promise<boolean> {
-  try {
-    const paper = newFile(name);
+const sendText = (name: string, words: string, mimeType: string, UTI: string): Promise<boolean> =>
+  send(name, { mimeType, UTI }, async (paper) => {
     paper.create();
     await paper.write(words);
-    return await handOver(paper, { mimeType, UTI });
-  } catch {
-    clearTray();
-    return false;
-  }
-}
+  });
 /** Spreadsheets take the first character as a sign for UTF-8. */
 export const sendTable = (): Promise<boolean> =>
   sendText(

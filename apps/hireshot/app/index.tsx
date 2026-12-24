@@ -14,6 +14,7 @@ import { EmptyPair, Notice } from '../src/pieces/Notice.tsx';
 import { Column, Foot } from '../src/pieces/Page.tsx';
 import { Say } from '../src/pieces/Say.tsx';
 import { HireStrip } from '../src/pieces/Strip.tsx';
+import { changeSettings } from '../src/shelf/act.ts';
 import { review } from '../src/shelf/review.ts';
 import { open, useShelf } from '../src/shelf/store.ts';
 
@@ -32,7 +33,7 @@ const rowsOf = (hires: readonly Hire[]): Row[] =>
 
 export default function Hires() {
   const tint = useTint();
-  const { phase, hires, unread } = useShelf();
+  const { phase, hires, unread, settingsLost } = useShelf();
   const { top } = useSafeAreaInsets();
   const edges = useEdges();
   const now = useNow();
@@ -59,6 +60,7 @@ export default function Hires() {
         <IconButton icon="settings" label="Settings" onPress={() => router.push('/settings')} />
       </View>
       {unread.length > 0 ? <UnreadLine count={unread.length} /> : null}
+      {settingsLost ? <SettingsLost /> : null}
       {hires.length === 0 ? (
         <ScrollView contentContainerStyle={{ paddingBottom: 24 }}>
           <EmptyPair />
@@ -132,6 +134,23 @@ function UnreadLine({ count }: { count: number }) {
       />
       <Say kind="small" tone="dim">
         {`${count === 1 ? 'One saved hire' : `${count} saved hires`} could not be read. Nothing was deleted.`}
+      </Say>
+    </Column>
+  );
+}
+
+/** Nudges stay silent meanwhile, because the lost settings may have said no. */
+function SettingsLost() {
+  return (
+    <Column>
+      <LineButton
+        label="Keep usual settings"
+        icon="warning"
+        tone="alert"
+        onPress={() => void changeSettings({})}
+      />
+      <Say kind="small" tone="dim">
+        Your settings could not be read. Your hires are not affected.
       </Say>
     </Column>
   );

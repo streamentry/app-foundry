@@ -1,7 +1,7 @@
 import { saySum } from './coin.ts';
 import type { Hire, Shot, Skip, View } from './hire.ts';
 import { sayProgress } from './pairs.ts';
-import { sayStamp, sayZone } from './time.ts';
+import { sayFullStamp } from './time.ts';
 import { SKIP_WORDS } from './words.ts';
 
 /** Printed at the foot of every report. The app records; it does not vouch. */
@@ -15,6 +15,8 @@ type ReportPair = {
   readonly back: Frame;
   readonly damage: string | null;
   readonly changed: string | null;
+  /** Said when the outgoing side was changed after the walk-round had been finished once. */
+  readonly late: string;
 };
 export type Report = {
   readonly title: string;
@@ -26,9 +28,12 @@ export type Report = {
 export const saySkip = ({ reason, note }: Skip): string =>
   reason === 'other' ? note : `${SKIP_WORDS[reason]}${note === '' ? '' : ` (${note})`}`;
 
+export const sayLate = (at: number): string =>
+  `Outgoing side changed ${sayFullStamp(at)}, after the walk-round was finished`;
+
 const frame = (shot: Shot | null, reading: string, none: string): Frame => ({
   file: shot?.file ?? null,
-  text: shot === null ? none : sayStamp(shot.at),
+  text: shot === null ? none : sayFullStamp(shot.at),
   reading,
 });
 const pair = (v: View): ReportPair => ({
@@ -41,7 +46,15 @@ const pair = (v: View): ReportPair => ({
   ),
   damage: v.damage,
   changed: v.changed,
+  late: v.lateAt === null ? '' : sayLate(v.lateAt),
 });
+
+/** A walk-round or a return that was finished, and whether it was opened again after that. */
+const sayFinished = (first: number | null, last: number | null): string => {
+  if (first === null) return '';
+  const again = last === null ? ', reopened' : `, reopened, finished again ${sayFullStamp(last)}`;
+  return `${sayFullStamp(first)}${last === first ? '' : again}`;
+};
 
 function depositWords({ deposit, settled }: Hire): string {
   if (deposit === null) return '';
@@ -52,12 +65,14 @@ function depositWords({ deposit, settled }: Hire): string {
 }
 
 export function reportOf(hire: Hire, now: number): Report {
+  const walk = sayFinished(hire.outFirstAt, hire.outDoneAt);
   const facts: readonly (readonly [string, string])[] = [
     ['From', hire.firm],
     ['Agreement', hire.agreement],
-    ['Out', sayStamp(hire.outAt)],
-    ['Due back', hire.dueAt === null ? '' : sayStamp(hire.dueAt)],
-    ['Returned', hire.backAt === null ? '' : sayStamp(hire.backAt)],
+    ['Out', sayFullStamp(hire.outAt)],
+    ['Due back', hire.dueAt === null ? '' : sayFullStamp(hire.dueAt)],
+    ['Walk-round', walk === '' ? '' : `Finished ${walk}`],
+    ['Returned', sayFinished(hire.backFirstAt, hire.backAt)],
     ['Views', sayProgress(hire)],
     ['Deposit', depositWords(hire)],
     ['Note', hire.note],
@@ -66,7 +81,7 @@ export function reportOf(hire: Hire, now: number): Report {
     title: hire.thing,
     facts: facts.filter(([, value]) => value !== ''),
     pairs: hire.views.map(pair),
-    foot: `Made on this phone on ${sayStamp(now)}. All times are the phone's own, shown in ${sayZone(now)}.`,
+    foot: `Made on this phone on ${sayFullStamp(now)}. All times are the phone's own; the offset in brackets is the one of that day, in the time zone the phone is set to now.`,
   };
 }
 
@@ -114,7 +129,7 @@ export function reportHtml({ title, facts, pairs, foot }: Report, pictures: Pict
   const body = pairs
     .map(
       (p) =>
-        `<section><h2>${esc(p.name)}</h2><div class="pair">${figure('out', p.out, pictures)}${figure('back', p.back, pictures)}</div>${mark('Damaged before pick-up', p.damage)}${mark('Changed', p.changed)}</section>`,
+        `<section><h2>${esc(p.name)}</h2><div class="pair">${figure('out', p.out, pictures)}${figure('back', p.back, pictures)}</div>${mark('Damaged before pick-up', p.damage)}${mark('Changed', p.changed)}${p.late === '' ? '' : `<p>${esc(p.late)}.</p>`}</section>`,
     )
     .join('');
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${STYLE}</style></head><body><h1>${esc(title)}</h1><dl>${list}</dl>${body}<footer><p>${DISCLAIMER}</p><p>${esc(foot)}</p></footer></body></html>`;

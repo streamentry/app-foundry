@@ -180,11 +180,11 @@ Added for this app's own risks. All are open: no build has been run anywhere.
 - [ ] HS-27 Kill the app in the middle of a picture, a deletion and a restore; start it: nothing is half there and no space is lost.
 - [ ] HS-28 Update from build 1 to a later one: pictures still show, although the documents folder has moved.
 - [ ] HS-29 CSV in Numbers, Excel and Google Sheets: a note called =1+1 stays text, accents survive.
-- [ ] HS-30 Nudge question after the first finished walk-round; the phone's own question only after Yes; No schedules nothing.
-- [ ] HS-31 Nudges with the clock moved: the evening before a return, gone after the return, one a day at most, silent after three weeks except for a return time.
+- [ ] HS-30 Nudge question after the first finished walk-round; the phone's own question only after Nudge me; the cross schedules nothing.
+- [ ] HS-31 Nudges with the clock moved: the evening before a return, gone after the return, one a day at most, silent after three weeks.
 - [ ] HS-32 A tapped nudge opens its hire, also from a cold start, and does not close a form or the camera.
 - [ ] HS-33 A person has read all 20 nudge lines aloud and finds them written, not generated.
-- [ ] HS-34 Nudge settings: three switches, time of day, days for the deposit. Screenshot of the controls: to be added, no build has been run.
+- [ ] HS-34 Nudge settings: Never and the other answers for each kind, and the time of day. Screenshot of the controls: to be added, no build has been run.
 - [ ] HS-35 Rating prompt: at most once, on the first page, after three returns on three days.
 - [ ] HS-36 Light and dark, every page; the walk-round is black in both.
 - [ ] HS-37 Largest text size: frames stand under each other, the finder controls stay reachable, nothing is cut.
@@ -195,3 +195,9 @@ Added for this app's own risks. All are open: no build has been run anywhere.
 - [ ] HS-42 The App Review steps in store.config.js on a fresh install, word for word.
 - [ ] HS-43 Beside Crateback, Coreturn and LiftSheet on phones: a stranger tells them apart with names and colors covered (Apple guideline 4.3).
 - [ ] HS-44 Damaged record: the line on the first page, Send unreadable, and its return out of a backup.
+- [ ] HS-45 Android with rotation locked, phone held sideways to either side, at pick-up, at the return, and at both: how the picture is saved, whether Turn makes the ghost fit, and whether the default should already be turned. Read in the source of expo-camera only.
+- [ ] HS-46 iPad: the app does not turn upside down (app.json leaves that side out and asks for the full screen). iPadOS may ignore both in a resizable window; if it does, check that a picture taken upside down has the section that the finder showed.
+- [ ] HS-47 Two quick touches on Start pictures, Finish, Skip view, Add view, Save and Remove: one hire, one step, no message about a lock.
+- [ ] HS-48 Share a report, and a backup of 60 hires started right after it, on Android: the receiving app gets both files whole.
+- [ ] HS-49 Reopen a walk-round, change a mark and retake a picture: the report prints when, on both systems.
+- [ ] HS-50 Finder in the light theme: the button of the camera question and "Picture not on this phone" are easy to read in sunlight.

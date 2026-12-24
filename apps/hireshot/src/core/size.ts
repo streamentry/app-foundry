@@ -23,6 +23,16 @@ export function frameIn(width: number, height: number): Size {
   return { width: Math.floor(wide), height: Math.floor(wide / ratio) };
 }
 
+/**
+ * How the first picture lies over the finder. `turn` 0 is as it was taken. With the phone's rotation locked, a picture
+ * taken sideways is wide while the finder stays upright; a quarter turn, to either side, makes it fill the frame.
+ */
+export type Turn = 0 | 1 | 2;
+export function ghostBox(frame: Size, turn: Turn): Size & { readonly degrees: number } {
+  if (turn === 0) return { ...frame, degrees: 0 };
+  return { width: frame.height, height: frame.width, degrees: turn === 1 ? 90 : -90 };
+}
+
 const MB = 1_000_000;
 export function sayBytes(bytes: number): string {
   if (bytes <= 0) return '0 MB';

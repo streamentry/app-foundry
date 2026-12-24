@@ -23,7 +23,7 @@ import { dayOf } from '../core/time.ts';
 import { drop, folderFor, pictureFile, purge } from '../shelf/pictures.ts';
 import { commit, look } from '../shelf/store.ts';
 import { replan } from './bell.ts';
-import { clearTray, handOver, newFile } from './tray.ts';
+import { dropParcel, inParcel, newParcel, send } from './parcel.ts';
 
 const sha = async (data: Uint8Array<ArrayBuffer>): Promise<Uint8Array> =>
   new Uint8Array(await digest(CryptoDigestAlgorithm.SHA256, data));
@@ -56,32 +56,39 @@ async function pack(handle: FileHandle): Promise<number> {
   return missing.size;
 }
 
-export type Sent = { readonly sent: boolean; readonly missing: number };
-/** Writes everything into one file, picture by picture, and hands it to the share sheet. */
+export type Sent = {
+  readonly sent: boolean;
+  /** Pictures that are not on the phone any more. */
+  readonly missing: number;
+  /** Hires that cannot be read here. They and their pictures are not in the backup. */
+  readonly unread: number;
+};
+/** Writes everything that can be read into one file, picture by picture, and hands it to the share sheet. */
 export async function sendBox(): Promise<Sent> {
-  try {
-    const file = newFile(`Hireshot backup ${dayOf(Date.now())}.hireshot`);
-    file.create();
-    const handle = file.open(FileMode.WriteOnly);
-    let missing = 0;
-    try {
-      missing = await pack(handle);
-    } finally {
-      handle.close();
-    }
-    const sent = await handOver(file, { mimeType: 'application/octet-stream', UTI: 'public.data' });
-    return { sent, missing };
-  } catch {
-    clearTray();
-    return { sent: false, missing: 0 };
-  }
+  let missing = 0;
+  const unread = look().unread.length;
+  const sent = await send(
+    `Hireshot backup ${dayOf(Date.now())}.hireshot`,
+    { mimeType: 'application/octet-stream', UTI: 'public.data' },
+    async (file) => {
+      file.create();
+      const handle = file.open(FileMode.WriteOnly);
+      try {
+        missing = await pack(handle);
+      } finally {
+        handle.close();
+      }
+    },
+  );
+  return sent ? { sent, missing, unread } : { sent, missing: 0, unread: 0 };
 }
 
 export type Picked =
-  | { readonly ok: true; readonly box: Box; readonly uri: string }
+  | { readonly ok: true; readonly box: Box; readonly parcel: string }
   | { readonly ok: false; readonly why: BoxFault };
 
-async function readBox(file: File): Promise<Picked> {
+async function readBox(parcel: string): Promise<Picked> {
+  const file = inParcel(parcel, INCOMING);
   const { size } = file;
   if (size < HEAD.length + TAIL_BYTES) return { ok: false, why: 'not-ours' };
   const handle = file.open(FileMode.ReadOnly);
@@ -97,23 +104,31 @@ async function readBox(file: File): Promise<Picked> {
     const index = await read(start, tail.length);
     if (hex(await sha(index)) !== tail.sha) return { ok: false, why: 'damaged' };
     const found = readIndex(new TextDecoder().decode(index), size);
-    return found.ok ? { ...found, uri: file.uri } : found;
+    return found.ok ? { ...found, parcel } : found;
   } finally {
     handle.close();
   }
 }
 
+const INCOMING = 'incoming.hireshot';
 /** The user picks a file. Null when none was picked. Nothing on the shelf changes here. */
 export async function pickBox(): Promise<Picked | null> {
   try {
     const { canceled, result } = await File.pickFileAsync({ mimeTypes: '*/*' });
     if (canceled) return null;
     // A file from another app may not allow jumping about in it, so the work is done on a copy.
-    const copy = newFile('coming-in.hireshot');
-    await result.copy(copy);
+    const parcel = newParcel();
+    try {
+      await result.copy(inParcel(parcel, INCOMING));
+    } catch (error) {
+      dropParcel(parcel);
+      throw error;
+    }
     // On iOS the picker made a copy of its own, as large as the backup. On Android it is the user's file.
     if (Platform.OS === 'ios') drop(result.uri);
-    return await readBox(copy);
+    const read = await readBox(parcel).catch((): Picked => ({ ok: false, why: 'unread' }));
+    if (!read.ok) dropParcel(parcel);
+    return read;
   } catch {
     return { ok: false, why: 'unread' };
   }
@@ -146,7 +161,7 @@ async function unpackPicture(handle: FileHandle, from: Placed, to: string): Prom
  * switches over. Until then the phone keeps exactly what it had.
  */
 export async function unpack(
-  { box, uri }: Extract<Picked, { ok: true }>,
+  { box, parcel }: Extract<Picked, { ok: true }>,
   how: 'replace' | 'add',
 ): Promise<'done' | BoxFault> {
   const here = look();
@@ -162,7 +177,7 @@ export async function unpack(
   if (commit({ doom: fresh }) !== 'saved') return 'no-room';
   let fault: BoxFault | null = null;
   try {
-    const handle = new File(uri).open(FileMode.ReadOnly);
+    const handle = inParcel(parcel, INCOMING).open(FileMode.ReadOnly);
     try {
       for (const part of parts) {
         if (await unpackPicture(handle, part, names.get(part.file) ?? '')) continue;
@@ -189,7 +204,7 @@ export async function unpack(
   }
   purge(fault === null ? old : fresh);
   if (fault !== null) return fault;
-  clearTray();
+  dropParcel(parcel);
   void replan();
   return 'done';
 }

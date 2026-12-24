@@ -1,5 +1,5 @@
 import { MOST_MARK, MOST_MINOR, PLACES, type Coin, type Sum } from './coin.ts';
-import { demand, flag, list, maybe, moment, oneOf, orNull, raw, text, whole } from './field.ts';
+import { demand, list, maybe, moment, oneOf, orNull, raw, text, whole } from './field.ts';
 import {
   LENGTHS,
   SKIP_REASONS,
@@ -67,11 +67,13 @@ const view =
       skip: maybe(v.skip, skip),
       damage: maybe(v.damage, mark),
       changed: maybe(v.changed, mark),
+      lateAt: maybe(v.lateAt, moment),
       outReading: text(v.outReading, LENGTHS.reading),
       backReading: text(v.backReading, LENGTHS.reading),
     };
     demand(known.back === null || (known.out !== null && known.skip === null));
     demand(known.changed === null || known.back !== null);
+    demand(known.backReading === '' || known.back !== null);
     return known;
   };
 function settled(value: unknown): Settled {
@@ -90,11 +92,14 @@ function demandSound(hire: Hire): void {
   demand(distinct(views.map((v) => v.id)) && distinct(views.map((v) => v.name.toLowerCase())));
   demand(hire.dueAt === null || hire.dueAt >= hire.outAt);
   if (hire.outDoneAt === null) {
-    demand(views.every((v) => v.back === null && v.skip === null && v.backReading === ''));
-    demand(hire.backAt === null);
+    demand(views.every((v) => v.back === null && v.skip === null));
+    demand(hire.backAt === null && hire.backFirstAt === null);
   } else demand(views.every((v) => v.out !== null));
+  demand(
+    hire.outFirstAt !== null || (hire.outDoneAt === null && views.every((v) => v.lateAt === null)),
+  );
   if (hire.backAt === null) demand(hire.settled === null);
-  else demand(hire.counted && views.every((v) => v.back !== null || v.skip !== null));
+  else demand(hire.backFirstAt !== null && views.every((v) => v.back !== null || v.skip !== null));
   if (hire.settled !== null) demand(hire.deposit !== null);
   if (hire.settled?.kind === 'refunded') demand(hire.settled.minor <= (hire.deposit?.minor ?? 0));
   if (hire.clearedAt !== null) demand(stageOf(hire) === 'closed' && filesOf(hire).length === 0);
@@ -113,11 +118,12 @@ function hire(value: unknown): Hire {
     dueAt: maybe(h.dueAt, moment),
     deposit: maybe(h.deposit, sum),
     views: list(h.views, MOST_VIEWS).map(view(hireId)),
+    outFirstAt: maybe(h.outFirstAt, moment),
     outDoneAt: maybe(h.outDoneAt, moment),
+    backFirstAt: maybe(h.backFirstAt, moment),
     backAt: maybe(h.backAt, moment),
     settled: maybe(h.settled, settled),
     clearedAt: maybe(h.clearedAt, moment),
-    counted: flag(h.counted),
   };
   demandSound(known);
   return known;

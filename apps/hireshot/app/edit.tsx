@@ -5,12 +5,13 @@ import { useTrack } from '@foundry/telemetry';
 import { MOST_MARK, PLACES, readSum, sumText, type Places } from '../src/core/coin.ts';
 import { amend, create, LENGTHS, type Draft, type Hire } from '../src/core/hire.ts';
 import { usedBefore } from '../src/core/pairs.ts';
+import { nextAfternoon } from '../src/core/time.ts';
 import { sameName, USUAL_VIEWS, VIEW_ICONS, type ViewSeed } from '../src/core/views.ts';
 import { SUM_WORDS } from '../src/core/words.ts';
 import { ChipRow, LineButton, MainButton, PickChip } from '../src/pieces/Buttons.tsx';
-import { Field, MomentField, nextAfternoon } from '../src/pieces/Field.tsx';
+import { Field, MomentField } from '../src/pieces/Field.tsx';
 import { Gone } from '../src/pieces/Gone.tsx';
-import { useUnsaved } from '../src/pieces/leave.ts';
+import { useLatch, useUnsaved } from '../src/pieces/leave.ts';
 import { Column, Page, Part } from '../src/pieces/Page.tsx';
 import { Say } from '../src/pieces/Say.tsx';
 import { add, changeSettings, newId, work } from '../src/shelf/act.ts';
@@ -59,6 +60,7 @@ function Edit({ hire }: { hire: Hire | null }) {
   };
   const unsaved = JSON.stringify(typed) !== JSON.stringify(first) || views !== USUAL_VIEWS;
   const release = useUnsaved(unsaved);
+  const once = useLatch();
 
   const save = (): void => {
     const mark = typed.mark.trim();
@@ -70,7 +72,9 @@ function Edit({ hire }: { hire: Hire | null }) {
     const draft: Draft = { thing, firm, agreement, note, outAt, dueAt, deposit };
     const id = hire?.id ?? newId();
     const seeds = views.map((v) => ({ ...v, id: newId() }));
-    if (!(hire === null ? add(create(draft, seeds, id)) : work(id, (h) => amend(h, draft)))) return;
+    const store = (): boolean =>
+      hire === null ? add(create(draft, seeds, id)) : work(id, (h) => amend(h, draft));
+    if (!once(store)) return;
     const { coin } = look().settings;
     if (deposit && (deposit.mark !== coin.mark || deposit.places !== coin.places))
       changeSettings({ coin: { mark: deposit.mark, places: deposit.places } });
@@ -230,7 +234,7 @@ function ViewList({
       title="Walk-round"
       note={`${views.length} views, in this order. More can be added on the way.`}
     >
-      <ChipRow label="Views">
+      <ChipRow>
         {USUAL_VIEWS.map((seed) => (
           <PickChip
             key={seed.name}

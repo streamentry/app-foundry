@@ -142,7 +142,7 @@ test('when the database cannot write, the screen keeps showing what is saved', (
   put(fresh(1, 1));
   bench.room = 0;
   assert.equal(
-    work(id(1), (h) => setReading(h, 'out', id(100), '12')),
+    work(id(1), (h) => setReading(h, 'out', id(100), '12', NOW)),
     false,
   );
   assert.equal(look().hires[0].views[0].outReading, '');
@@ -250,4 +250,11 @@ test('the time of a picture is the moment of the shutter, not the end of the wor
     delete bench.camera;
   }
   assert.equal(look().hires[0].views[0].out.at, NOW);
+});
+
+test('when nothing can be written at all, the large picture of the camera goes too', async () => {
+  put(fresh(1, 1));
+  bench.room = 0;
+  assert.equal(await take(id(1), 'out', id(100), camera()), false);
+  assert.ok(!bench.files.has('cache/camera.jpg'));
 });

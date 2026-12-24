@@ -23,7 +23,8 @@ picture and not the hire: it is the **pair**, two frames joined by a thin gutter
 return looks unfinished.
 
 **The unconventional choice.** At return the camera shows the past. The outgoing picture lies as a ghost over the live
-view, and the user moves until the two agree. No arrows, no score, no "good match" badge: the eye is better at it.
+view, and the user moves until the two agree. A ghost that lies crosswise, because the phone's
+rotation is locked, can be turned by a quarter. No arrows, no score, no "good match" badge: the eye is better at it.
 
 ## Principles that should outlast the look
 
@@ -80,7 +81,7 @@ tabular figures. All text follows the system size; above 1.35 times, two columns
 | alert  | #A01C1C | #FF9D97 | Overdue, delete: with a symbol and a word             |
 | good   | #1F6B3F | #86D3A0 | Closed: with a check and the word                     |
 
-The finder uses white and #C4C9CB on black in both themes. `tests/look.test.mjs` computes the pairs (4.5:1 for text, 3:1
+The finder uses white and #C4C9CB on black in both themes, and its main button is white there. `tests/look.test.mjs` computes the pairs (4.5:1 for text, 3:1
 for edges and symbols) and compares this table with the code.
 
 ## Shape and density
@@ -129,8 +130,9 @@ Do: name the thing, the firm, the number of views. Do not: exclamation marks, em
 
 ### Nudges
 
-Local notifications only. Offered once, on the hire's page, after the first finished walk-round. Nothing is scheduled
-before a yes. Three kinds, each with its own switch, and one time of day.
+Local notifications only. Offered once, on the hire's page, after the first finished walk-round: **Nudge me**, or a
+cross. Nothing is scheduled before that. In Settings each kind answers the question "when", and Never is one of the
+answers; one time of day holds for all.
 
 - **Due back** (`due`): the day before the return, with the number of views still to match.
 - **Deposit open** (`deposit`): a returned hire whose deposit is still open after the user's number of days.
@@ -168,12 +170,13 @@ Old pictures
 3. "Room for the next one" / "{thing} has been closed since {date} and still takes {size}."
 4. "Old dents, {size}" / "{thing}, closed {date}. Keep the pictures or let them go."
 5. "{pictures} nobody asked for" / "{thing} went back to {firm} long ago. Clearing them frees {size}."
-6. "A quiet {size}" / "{thing}, closed since {date}. One touch clears the pictures, the dates stay."
+6. "A quiet {size}" / "{thing}, closed since {date}. Its page can clear the pictures and keep the dates."
 
 Rules: 08:00 to 20:00 only; at most one a day; at least three days between two that are not "due back", longer for each
 one that was not followed by opening the app; at most three about one deposit; one about old pictures per hire in 60
-days; never the same line twice in a row. Three weeks after the last visit everything except "due back" stops, because
-only that has a date the user typed. All are taken back and planned again whenever something changes. The lock screen
+days; never the same line twice in a row. Three weeks after the last visit all of them stop, "due back" as well, until
+the app is opened again (AGENTS.md asks for a full stop). If the usual hour has passed when a hire due tomorrow is
+entered, the word comes about three hours later the same day. All are taken back and planned again whenever something changes. The lock screen
 shows the thing, the firm and the sum; Settings says so.
 
 ## Review request

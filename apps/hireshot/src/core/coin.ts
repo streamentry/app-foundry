@@ -30,7 +30,9 @@ function split(text: string, places: Places): readonly [string, string] | null {
     tail.length <= places &&
     !head.includes(mark) &&
     (/^\d+$/.test(head) || GROUPED.test(head));
-  if (grouped === decimal) return null;
+  // Three digits after a comma can be thousands or thousandths. After a point they are read the way the app writes them.
+  if (grouped && decimal && mark !== '.') return null;
+  if (!grouped && !decimal) return null;
   return decimal ? [head.replace(/\D/g, ''), tail] : [text.replace(/\D/g, ''), ''];
 }
 

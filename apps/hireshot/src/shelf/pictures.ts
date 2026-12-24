@@ -46,7 +46,10 @@ export async function shrink(uri: string, edge: number, base64 = false) {
 /** Stores what the camera took. The new file is on the list of files to delete until a hire refers to it. */
 export async function store(cameraUri: string, hireId: string): Promise<Shot | null> {
   const file = shotPath(hireId, randomUUID());
-  if (commit({ doom: [file] }) !== 'saved') return null;
+  if (commit({ doom: [file] }) !== 'saved') {
+    drop(cameraUri);
+    return null;
+  }
   const at = Date.now();
   let small: string | null = null;
   try {

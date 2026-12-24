@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 import {
   AccessibilityInfo,
   AppState,
@@ -35,28 +35,33 @@ export function useEdges(): { readonly paddingStart: number; readonly paddingEnd
 /** The phone's text is set so large that two columns become one. */
 export const useBigText = (): boolean => useWindowDimensions().fontScale > 1.35;
 
-export function useStill(): boolean {
-  const [still, setStill] = useState(false);
-  useEffect(() => {
-    AccessibilityInfo.isReduceMotionEnabled().then(setStill, () => undefined);
-    const heard = AccessibilityInfo.addEventListener('reduceMotionChanged', setStill);
-    return () => heard.remove();
-  }, []);
-  return still;
-}
+/** One listener for the whole app instead of one for each page that asks. */
+let still = false;
+const watchStill = (tell: () => void): (() => void) => {
+  const set = (on: boolean): void => {
+    still = on;
+    tell();
+  };
+  AccessibilityInfo.isReduceMotionEnabled().then(set, () => undefined);
+  const heard = AccessibilityInfo.addEventListener('reduceMotionChanged', set);
+  return () => heard.remove();
+};
+export const useStill = (): boolean => useSyncExternalStore(watchStill, () => still);
 
 const MINUTE = 60_000;
+let now = Date.now();
+const watchClock = (tell: () => void): (() => void) => {
+  const set = (): void => {
+    now = Date.now();
+    tell();
+  };
+  set();
+  const clock = setInterval(set, MINUTE);
+  const front = AppState.addEventListener('change', set);
+  return () => {
+    clearInterval(clock);
+    front.remove();
+  };
+};
 /** The time, fresh enough for "Due tomorrow" on a page that stays open. */
-export function useNow(): number {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    const tell = (): void => setNow(Date.now());
-    const clock = setInterval(tell, MINUTE);
-    const front = AppState.addEventListener('change', tell);
-    return () => {
-      clearInterval(clock);
-      front.remove();
-    };
-  }, []);
-  return now;
-}
+export const useNow = (): number => useSyncExternalStore(watchClock, () => now);

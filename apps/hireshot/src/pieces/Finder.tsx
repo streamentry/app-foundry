@@ -4,7 +4,7 @@ import { CameraView } from 'expo-camera';
 import { Icon, type IconName } from '@foundry/icons';
 import type { Shot, Side, View as HireView } from '../core/hire.ts';
 import { GHOSTS } from '../core/settings.ts';
-import { frameIn, sideways, type Size } from '../core/size.ts';
+import { frameIn, ghostBox, sideways, type Size, type Turn } from '../core/size.ts';
 import { sourceOf } from '../shelf/source.ts';
 import { Picture } from './Frames.tsx';
 import { CORNER, TOUCH } from './look.ts';
@@ -146,7 +146,7 @@ export function Slots({ views, side, current, disabled, onPick, column }: SlotsP
           >
             {shot !== null ? (
               <View style={{ width: '100%' }}>
-                <Picture shot={shot} height={SLOT} crop />
+                <Picture shot={shot} height={SLOT} crop onBlack />
               </View>
             ) : (
               <Icon name={skipped ? 'skip' : 'camera'} size={18} color={FINDER.dim} />
@@ -165,6 +165,8 @@ export function FinderFrame({
   torch,
   ghost,
   strength,
+  turn,
+  onTurn,
   still,
   onReady,
   onFail,
@@ -174,6 +176,8 @@ export function FinderFrame({
   torch: boolean;
   ghost: Shot | null;
   strength: number;
+  turn: Turn;
+  onTurn: (turn: Turn) => void;
   still: Shot | null;
   onReady: () => void;
   onFail: () => void;
@@ -182,8 +186,9 @@ export function FinderFrame({
   const frame = frameIn(room.width, room.height);
   const source = ghost === null ? null : sourceOf(ghost.file);
   const opacity = GHOSTS[strength] ?? 0;
-  const turned =
+  const crossed =
     still === null && ghost !== null && opacity > 0 && sideways(ghost) !== sideways(frame);
+  const { degrees, ...box } = ghostBox(frame, crossed ? turn : 0);
   return (
     <View
       onLayout={({ nativeEvent: { layout } }) =>
@@ -192,7 +197,7 @@ export function FinderFrame({
       style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}
     >
       {frame.width === 0 ? null : (
-        <View style={{ ...frame, overflow: 'hidden', backgroundColor: '#111111' }}>
+        <View style={{ ...frame, overflow: 'hidden', backgroundColor: FINDER.frame }}>
           {live ? (
             <CameraView
               ref={camera}
@@ -213,7 +218,14 @@ export function FinderFrame({
               fadeDuration={0}
               accessible={false}
               importantForAccessibility="no"
-              style={{ position: 'absolute', width: '100%', height: '100%', opacity }}
+              style={{
+                position: 'absolute',
+                ...box,
+                left: (frame.width - box.width) / 2,
+                top: (frame.height - box.height) / 2,
+                transform: [{ rotate: `${degrees}deg` }],
+                opacity,
+              }}
             />
           ) : null}
           {still === null ? null : (
@@ -222,32 +234,56 @@ export function FinderFrame({
                 position: 'absolute',
                 width: '100%',
                 height: '100%',
-                backgroundColor: '#111111',
+                backgroundColor: FINDER.frame,
               }}
             >
-              <Picture shot={still} height="100%" />
+              <Picture shot={still} height="100%" onBlack />
             </View>
           )}
-          {turned ? (
-            <View
-              pointerEvents="none"
-              style={{
-                position: 'absolute',
-                bottom: 0,
-                width: '100%',
-                padding: 8,
-                backgroundColor: '#000000B3',
-              }}
-            >
-              <Say kind="small" style={{ color: FINDER.text, textAlign: 'center' }}>
-                {ghost !== null && sideways(ghost)
-                  ? 'Turn the phone on its side, like the first picture'
-                  : 'Hold the phone upright, like the first picture'}
-              </Say>
-            </View>
-          ) : null}
+          {crossed && ghost !== null ? <Crossed ghost={ghost} turn={turn} onTurn={onTurn} /> : null}
         </View>
       )}
+    </View>
+  );
+}
+
+const NEXT_TURN: Readonly<Record<Turn, Turn>> = { 0: 1, 1: 2, 2: 0 };
+/**
+ * The first picture was taken with the phone held the other way. Turning the phone helps, unless its rotation is locked:
+ * then the finder does not follow, and the ghost can be turned instead.
+ */
+function Crossed({
+  ghost,
+  turn,
+  onTurn,
+}: {
+  ghost: Shot;
+  turn: Turn;
+  onTurn: (turn: Turn) => void;
+}) {
+  const way = sideways(ghost) ? 'on its side' : 'upright';
+  return (
+    <View
+      style={{
+        position: 'absolute',
+        bottom: 0,
+        width: '100%',
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 8,
+        paddingStart: 10,
+        backgroundColor: '#000000B3',
+      }}
+    >
+      <Say kind="small" style={{ flex: 1, color: FINDER.text }}>
+        {turn === 0 ? `Hold the phone ${way}, as the first time. Or turn the ghost.` : ''}
+      </Say>
+      <FinderButton
+        icon="shed"
+        label="Turn"
+        spoken="Turn the ghost by a quarter"
+        onPress={() => onTurn(NEXT_TURN[turn])}
+      />
     </View>
   );
 }

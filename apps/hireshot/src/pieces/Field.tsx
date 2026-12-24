@@ -69,7 +69,6 @@ export function Field({ label, icon, value, onChange, multiline, ...rest }: Fiel
   );
 }
 
-const NEXT_HOUR = 17;
 const FIRST = new Date(2000, 0, 1);
 const LAST = new Date(2099, 11, 31, 23, 59);
 /** A day and a time from the system's own pickers. Without a value it offers to set one. */
@@ -172,5 +171,3 @@ export function MomentField({
     </View>
   );
 }
-/** Five in the afternoon of the next day: when most hires are due. */
-export const nextAfternoon = (from: number): number => at(dayOf(from + 86_400_000), NEXT_HOUR);

@@ -47,11 +47,17 @@ export function plainStamp(ms: number): string {
   const d = new Date(ms);
   return `${dayOf(ms)} ${two(d.getHours())}:${two(d.getMinutes())}`;
 }
+/** With the offset that the phone had on that day: summer and winter differ. */
+export const sayFullStamp = (ms: number): string => `${sayStamp(ms)} (${sayZone(ms)})`;
 export function sayZone(ms: number): string {
   const east = -new Date(ms).getTimezoneOffset();
   const size = Math.abs(east);
   return `UTC${east < 0 ? '-' : '+'}${two(Math.floor(size / 60))}:${two(size % 60)}`;
 }
+
+const AFTERNOON = 17;
+/** Five in the afternoon of the next calendar day: when most hires are due. */
+export const nextAfternoon = (from: number): number => at(plusDays(dayOf(from), 1), AFTERNOON);
 
 export type Due = { readonly at: number; readonly days: number; readonly over: boolean } | null;
 export const dueOf = (dueAt: number | null, now: number): Due =>

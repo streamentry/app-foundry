@@ -31,6 +31,11 @@ export const NIGHT: Tint = {
 /** A viewfinder is black at noon and at night. */
 export const FINDER = {
   ground: '#000000',
+  /** The room of the picture inside it. */
+  frame: '#111111',
+  /** The main button on black: day and night alike, unlike on the other pages. */
+  fill: '#FFFFFF',
+  onfill: '#16181A',
   text: '#FFFFFF',
   dim: '#C4C9CB',
   ghost: '#FF9A73',

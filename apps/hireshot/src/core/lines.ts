@@ -86,7 +86,7 @@ export const LINES: Readonly<Record<NudgeKind, readonly Line[]>> = {
     },
     {
       title: 'A quiet {size}',
-      body: '{thing}, closed since {date}. One touch clears the pictures, the dates stay.',
+      body: '{thing}, closed since {date}. Its page can clear the pictures and keep the dates.',
     },
   ],
 };

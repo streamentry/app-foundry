@@ -52,18 +52,18 @@ test('no operation changes the hire it was given', () => {
 
 test('views can be added and dropped only while collecting, names are unique and the list has an end', () => {
   let h = fresh(1, 1);
-  assert.equal(why(H.addView(h, { id: id(50), name: ' v1 ', kind: 'side' })), 'same-name');
-  assert.equal(why(H.addView(h, { id: id(50), name: ' ', kind: 'side' })), 'no-name');
-  h = must(H.addView(h, { id: id(50), name: 'Bucket teeth', kind: 'other' }));
+  assert.equal(why(H.addView(h, { id: id(50), name: ' v1 ', kind: 'side' }, NOW)), 'same-name');
+  assert.equal(why(H.addView(h, { id: id(50), name: ' ', kind: 'side' }, NOW)), 'no-name');
+  h = must(H.addView(h, { id: id(50), name: 'Bucket teeth', kind: 'other' }, NOW));
   assert.equal(h.views.at(-1).name, 'Bucket teeth');
   for (let i = h.views.length; i < MOST_VIEWS; i += 1)
-    h = must(H.addView(h, { id: id(60 + i), name: `More ${i}`, kind: 'other' }));
+    h = must(H.addView(h, { id: id(60 + i), name: `More ${i}`, kind: 'other' }, NOW));
   assert.equal(
-    why(H.addView(h, { id: id(99), name: 'One more', kind: 'other' })),
+    why(H.addView(h, { id: id(99), name: 'One more', kind: 'other' }, NOW)),
     'too-many-views',
   );
   const out = away(2, 2);
-  assert.equal(why(H.addView(out, { id: id(98), name: 'Late', kind: 'other' })), 'not-now');
+  assert.equal(why(H.addView(out, { id: id(98), name: 'Late', kind: 'other' }, NOW)), 'not-now');
   assert.equal(why(H.dropView(out, out.views[0].id)), 'not-now');
 });
 
@@ -88,8 +88,8 @@ test('outgoing pictures, marks and readings are locked once the walk-round is fi
   const h = away(1, 1);
   const [v] = h.views;
   assert.equal(why(H.shoot(h, 'out', v.id, shotFor(h))), 'not-now');
-  assert.equal(why(H.setDamage(h, v.id, 'dent')), 'not-now');
-  assert.equal(why(H.setReading(h, 'out', v.id, '120')), 'not-now');
+  assert.equal(why(H.setDamage(h, v.id, 'dent', NOW)), 'not-now');
+  assert.equal(why(H.setReading(h, 'out', v.id, '120', NOW)), 'not-now');
   assert.equal(why(H.shoot(fresh(2, 1), 'back', id(200), shotFor(h))), 'not-now');
 });
 

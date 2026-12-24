@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { router, useLocalSearchParams } from 'expo-router';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { addView, LENGTHS, stageOf } from '../src/core/hire.ts';
 import { sameName, USUAL_VIEWS, VIEW_ICONS, type ViewSeed } from '../src/core/views.ts';
 import { ChipRow, MainButton, PickChip } from '../src/pieces/Buttons.tsx';
 import { Field } from '../src/pieces/Field.tsx';
 import { Gone } from '../src/pieces/Gone.tsx';
+import { useLatch } from '../src/pieces/leave.ts';
 import { Column, Page } from '../src/pieces/Page.tsx';
 import { newId, work } from '../src/shelf/act.ts';
 import { useShelf } from '../src/shelf/store.ts';
@@ -26,9 +27,11 @@ export default function ExtraPage() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const hire = useShelf().hires.find((h) => h.id === id);
   const [name, setName] = useState('');
+  const once = useLatch();
   if (hire === undefined || stageOf(hire) !== 'collecting') return <Gone />;
   const save = (seed: ViewSeed): void => {
-    if (work(id, (h) => addView(h, { ...seed, id: newId() }))) router.back();
+    const saved = once(() => work(id, (h) => addView(h, { ...seed, id: newId() }, Date.now())));
+    if (saved) router.back();
   };
   const ideas = [...USUAL_VIEWS, ...IDEAS].filter(
     (s) => !hire.views.some((v) => sameName(v.name, s.name)),
@@ -39,6 +42,7 @@ export default function ExtraPage() {
         <MainButton label="Add view" icon="add" onPress={() => save({ name, kind: 'other' })} />
       }
     >
+      <Stack.Screen options={{ title: 'Add view' }} />
       <Column gap={16}>
         <Field
           label="Name of the view"

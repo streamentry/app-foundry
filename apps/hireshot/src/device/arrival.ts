@@ -1,4 +1,4 @@
-import { clearTray } from './tray.ts';
+import { dropParcel } from './parcel.ts';
 import type { Picked } from './carry.ts';
 
 type Box = Extract<Picked, { ok: true }>;
@@ -10,6 +10,6 @@ export const announce = (box: Box): void => {
 };
 export const arrival = (): Box | null => waiting;
 export const dismiss = (): void => {
+  if (waiting !== null) dropParcel(waiting.parcel);
   waiting = null;
-  clearTray();
 };
