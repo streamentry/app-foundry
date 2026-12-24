@@ -4,21 +4,21 @@
   "bundle_id": "app.runlumi.tiniapps.hatchpar",
   "version": "1.0.0",
   "build": "1",
-  "commit": null,
+  "commit": "d19aab51",
   "stage": "building",
   "demand_validated": false,
-  "updated_at": "2026-12-24T09:15:00+07:00",
+  "updated_at": "2026-12-24T20:55:00+07:00",
   "stores": {
     "app_store": {
-      "status": "blocked",
+      "status": "uploaded",
       "published": false,
-      "store_id": null,
+      "store_id": "6851716593",
       "reason_code": "gate_failed",
-      "reason": "No screen has been seen on iOS: the simulator tool refused this session (\"Mobile simulator tools require an attended session, and nobody is at this one.\"). A browser preview with stubbed native parts was looked at instead; it is not device evidence. Also missing: physical-device QA, scored QA checklist, performance measurements, evidence that it beats rivals, screenshots, deployed privacy and support pages, a signed build and release:check. Separately, all submissions by launch-factory are stopped since Apple rejected Billable for Mac under guideline 4.3(a) on 2026-12-23 at 23:03, until the owner responds. App Store Connect: not checked for this product; no app record was created.",
-      "next_action": "Run the main flow in the iOS simulator in a session the owner starts by hand, and fix what it shows.",
+      "reason": "Uploaded for TestFlight only, at the owner's request (\"submit all\", 2026-12-24 evening): App Store Connect record created; signed build 1.0.0 (1) made with scripts/store/local-build.sh from d19aab51 (the branch head before it was merged) and uploaded at 20:35; Apple lists it as VALID (API read 20:42). Not submitted for review. Still missing for a submission: any run on a simulator or device, screenshots, listing text and App Privacy answers in App Store Connect, scored QA checklist, performance figures, a rival comparison on a phone, release:check. Apple's 4.3(a) rejection of Billable for Mac is still open (appeal of 08:42 unanswered at 20:25).",
+      "next_action": "The owner runs build 1 from TestFlight on an iPhone; then a session the owner starts by hand takes screenshots and submits.",
       "owner_action_required": true,
       "retry_after": null,
-      "checked_at": null
+      "checked_at": "2026-12-24T20:42:15+07:00"
     },
     "google_play": {
       "status": "blocked",
