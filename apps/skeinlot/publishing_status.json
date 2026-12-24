@@ -4,21 +4,21 @@
   "bundle_id": "app.runlumi.tiniapps.skeinlot",
   "version": "1.0.0",
   "build": "1",
-  "commit": "fd38fd6b53ac3fe5e03a4514de146e2d4bb31a95",
-  "stage": "building",
+  "commit": "37ea7e756dd408442e8105ac4b274983f09cbdd8",
+  "stage": "built",
   "demand_validated": false,
-  "updated_at": "2026-12-24T18:52:00+07:00",
+  "updated_at": "2026-12-24T20:10:00+07:00",
   "stores": {
     "app_store": {
-      "status": "blocked",
+      "status": "uploaded",
       "published": false,
-      "store_id": null,
+      "store_id": "6851705263",
       "reason_code": "gate_failed",
-      "reason": "Never run: the JavaScript bundles export for iOS and Android (exit 0 on 2026-12-24 at 18:50, head 65fc499c), but no simulator or device has shown a screen (the simulator tool refuses sessions started by a schedule). Also missing: a native and a signed build, physical-device QA, scored QA checklist, performance measurements, evidence that it beats rivals (none was installed), target users, human review of the nudge lines, a second review of the fixes, screenshots, localisation beyond English, deployed privacy and support pages, and release:check. Submissions of new products by launch-factory are also stopped until the owner responds: Apple rejected Billable for Mac under 4.3(a) on 2026-12-23 at 23:03 and had not answered the appeal of 2026-12-24 08:42 when the thread was read at about 16:35. App Store Connect API read at 16:33 on 2026-12-24: 143 apps; no record for this bundle ID was looked up or created.",
-      "next_action": "In a session the owner starts by hand, run the app on an iPhone simulator and work through SK-01 to SK-45 in QA-checklist.md.",
+      "reason": "Build 1.0.0 (1) was uploaded on 2026-12-24 at 20:03 at the owner's request and Apple shows it as VALID (API read at 20:05); it is in TestFlight, not submitted for review. The app record was created the same evening (name 'Skeinlot: Yarn Stash Tracker', SKU tiniapps-skeinlot). No TestFlight group or tester exists for the app yet. Not submitted because no simulator or device has shown a screen (the simulator tool refused this session again at 19:55), so there are no screenshots, no device QA, no scored checklist, no performance figures, no rival comparison and no release:check; the listing, App Privacy answers and age rating are not entered. The built tree equals the squash merge 37ea7e75 (no diff to main when built).",
+      "next_action": "The owner runs build 1 from TestFlight on an iPhone; then screenshots and the checklist in a session the owner starts by hand.",
       "owner_action_required": true,
       "retry_after": null,
-      "checked_at": "2026-12-24T16:33:00+07:00"
+      "checked_at": "2026-12-24T20:05:00+07:00"
     },
     "google_play": {
       "status": "blocked",
