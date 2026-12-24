@@ -14,15 +14,15 @@ import { commit, look, type Change } from './store.ts';
 export const newId = (): string => randomUUID();
 const quiet = (): undefined => undefined;
 
+const OUTCOME_WORDS = {
+  full: 'The phone could not write it. Free some storage and try again. Nothing has changed.',
+  closed: 'The saved hires are not open. Close the app and open it again.',
+  unsound: 'Something here cannot be stored. Check the dates and try again. Nothing has changed.',
+} as const;
 function save(change: Change): boolean {
   const outcome = commit(change);
   if (outcome === 'saved') return true;
-  Alert.alert(
-    'Not saved',
-    outcome === 'full'
-      ? 'The phone could not write it. Free some storage and try again. Nothing has changed.'
-      : 'The saved hires are not open. Close the app and open it again.',
-  );
+  Alert.alert('Not saved', OUTCOME_WORDS[outcome]);
   return false;
 }
 

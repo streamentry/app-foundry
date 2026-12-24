@@ -7,6 +7,7 @@ const { commit, look, open } = await import('../src/shelf/store.ts');
 const { changeSettings } = await import('../src/shelf/act.ts');
 const { filesOf } = await import('../src/core/pairs.ts');
 const { pickBox, sendBox, unpack } = await import('../src/device/carry.ts');
+const { fileName } = await import('../src/device/tray.ts');
 const { sendReport, sendTable } = await import('../src/device/papers.ts');
 
 const jpeg = (n) => new Uint8Array([0xff, 0xd8, 0xff, n, ...new Array(50 + n).fill(n)]);
@@ -161,4 +162,42 @@ test('the table is shared as UTF-8 with a mark for spreadsheets', async () => {
   assert.equal(await sendTable(), true);
   assert.deepEqual([...bench.shared[0].data.slice(0, 3)], [0xef, 0xbb, 0xbf]);
   assert.match(new TextDecoder().decode(bench.shared[0].data), /Schürfkübel/);
+});
+
+test('a record that cannot be read here can still come back out of a backup, beside the damaged one', async () => {
+  put(away(1, 1), away(2, 1));
+  await carried();
+  put(away(1, 1));
+  bench.db.prepare("UPDATE hires SET body = '{' WHERE id = ?").run(id(1));
+  open();
+  assert.equal(look().unread.length, 1);
+  assert.equal(await unpack(await pickBox(), 'add'), 'done');
+  assert.equal(look().hires.length, 2);
+  open();
+  assert.equal(look().hires.length, 2);
+  assert.equal(look().unread.length, 1);
+  for (const file of look().hires.flatMap(filesOf)) assert.ok(bench.files.has(`doc/${file}`));
+});
+
+test('a backup that could not be restored is not handed over', async () => {
+  put(away(1, 1));
+  bench.files.set(`doc/${filesOf(look().hires[0])[0]}`, new Uint8Array(30_000_001));
+  assert.deepEqual(await sendBox(), { sent: false, missing: 0 });
+  assert.equal(bench.shared.length, 0);
+});
+
+test('file names are plain whatever the hire is called', () => {
+  assert.equal(fileName('../../etc/passwd', 'pdf'), 'etc passwd.pdf');
+  assert.equal(fileName('Bagger 1,8 t / "Süd"', 'pdf'), 'Bagger 1 8 t Süd.pdf');
+  assert.equal(fileName('///', 'pdf'), 'Hireshot.pdf');
+});
+
+test("on Android the picked file is the user's own and stays; on iOS the copy goes", async () => {
+  put(away(1, 1));
+  await carried({ os: 'android' });
+  assert.equal((await pickBox()).ok, true);
+  assert.ok(bench.files.has('picked.hireshot'));
+  bench.os = 'ios';
+  assert.equal((await pickBox()).ok, true);
+  assert.ok(!bench.files.has('cache/inbox'));
 });

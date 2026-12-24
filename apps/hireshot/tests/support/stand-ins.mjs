@@ -159,9 +159,11 @@ export class File {
     };
   }
   static async pickFileAsync() {
-    return b.picked === null
-      ? { canceled: true, result: null }
-      : { canceled: false, result: new File(b.picked) };
+    if (b.picked === null) return { canceled: true, result: null };
+    if (b.os !== 'ios') return { canceled: false, result: new File(b.picked) };
+    // iOS hands the app a copy of its own.
+    b.files.set('cache/inbox', b.files.get(b.picked));
+    return { canceled: false, result: new File('cache/inbox') };
   }
 }
 export const FileMode = { ReadOnly: 'r', WriteOnly: 'w' };
@@ -185,6 +187,7 @@ export const printToFileAsync = async ({ html }) => {
 // expo-image-manipulator: a picture is its size and some bytes
 export const SaveFormat = { JPEG: 'jpeg' };
 const picture = (width, height) => ({
+  release: () => undefined,
   width,
   height,
   saveAsync: async ({ base64 }) => {

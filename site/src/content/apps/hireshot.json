@@ -1,0 +1,62 @@
+{
+  "id": "hireshot",
+  "primaryQuery": "rental return inspection",
+  "h1": "Hireshot: rental return inspection for people who hire",
+  "answer": "Hireshot is a photo app for iPhone, iPad and Android, for people who hire equipment and have to give it back. It takes a fixed set of pictures at pick-up. At the return it lays each one over the camera, so that the second is taken from the same place. The pairs go into one PDF. It is free and works offline.",
+  "facts": {
+    "price": "Free, with no account and nothing to buy",
+    "highlight": "The first picture lies over the camera at the return",
+    "export": "PDF for each hire, CSV list, backup file with pictures",
+    "reminders": "Off until you say yes, never more than one a day"
+  },
+  "bestFor": [
+    "Landscapers and builders who hire a machine for a week",
+    "Weekend renovators with a floor sander or a trailer",
+    "Camera crews who check a hired kit out and in"
+  ],
+  "notFor": [
+    "Hire firms that manage a fleet, customers and contracts.",
+    "Crews who need one shared record on several phones."
+  ],
+  "steps": [
+    {
+      "title": "Walk round it",
+      "text": "Front, left, rear, right, controls, meter, fuel, old damage. The next view comes up after each picture."
+    },
+    {
+      "title": "Line up the ghost",
+      "text": "At the return, move until the faint first picture and the live view agree. Then take the second."
+    },
+    {
+      "title": "Compare and send",
+      "text": "Flip between the two, mark what changed, and share one PDF with every pair."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is Hireshot free?",
+      "a": "Yes, all of it. There is no paid version, no advertising and no account."
+    },
+    {
+      "q": "Does it need a signal in the hire yard?",
+      "a": "No. Taking pictures, comparing them, making the PDF and the backup file all work offline. Nothing has to be uploaded."
+    },
+    {
+      "q": "Does the app find new damage for me?",
+      "a": "No. It shows both pictures from the same place, side by side or flipped, and you decide. You can mark a pair as changed and write down what you see."
+    },
+    {
+      "q": "What does the report say about itself?",
+      "a": "That the pictures and times are your own record from this phone and have not been independently verified. The times come from the clock of the phone."
+    },
+    {
+      "q": "How much storage do the pictures take?",
+      "a": "Each picture is made smaller before it is saved. The page of a hire shows how much its pictures take, and once the hire is closed you can clear them and keep the rest."
+    },
+    {
+      "q": "Can I use pictures from my photo library?",
+      "a": "Not in this version. Every picture is taken with the camera inside the app, so that it lands in the right view with its time."
+    }
+  ],
+  "related": ["liftsheet", "crateback"]
+}

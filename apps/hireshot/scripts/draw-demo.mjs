@@ -111,7 +111,7 @@ const fuel = (back) => {
     dot(360, 480, 260, '#15181A') +
     dot(360, 480, 236, '#E4E4DD') +
     line('M190 560 A190 190 0 1 1 530 560', '#33383A', 14) +
-    `<text x="170" y="640" font-family="Helvetica Neue" font-size="64" font-weight="700" fill="#B4380F">E</text><text x="510" y="640" font-family="Helvetica Neue" font-size="64" font-weight="700" fill="#33383A">F</text>` +
+    `<text x="196" y="622" font-family="Helvetica Neue" font-size="64" font-weight="700" fill="#B4380F">E</text><text x="484" y="622" font-family="Helvetica Neue" font-size="64" font-weight="700" fill="#33383A">F</text>` +
     `<g transform="rotate(${angle} 360 520)">${line('M360 520 V330', '#B4380F', 16)}</g>` +
     dot(360, 520, 30, '#15181A')
   );

@@ -225,3 +225,29 @@ test('a hire made by the form is stored', () => {
   assert.equal(look().hires.length, 1);
   assert.equal(must(finishOut(withOut(made), NOW)).outDoneAt, NOW);
 });
+
+test('a hire that could not be read back is not saved in the first place', () => {
+  put(away(1, 1));
+  const before = look();
+  const odd = { ...away(2, 1), outAt: -5 };
+  assert.equal(commit({ put: [odd] }), 'unsound');
+  assert.equal(look(), before);
+  assert.equal(bench.db.prepare('SELECT count(*) AS n FROM hires').get().n, 1);
+});
+
+test('the time of a picture is the moment of the shutter, not the end of the work on it', async () => {
+  put(fresh(1, 1));
+  const real = Date.now;
+  let clock = NOW;
+  Date.now = () => clock;
+  // Making the picture smaller takes a second.
+  const get = () => ((clock += 1000), [3024, 4032]);
+  Object.defineProperty(bench, 'camera', { configurable: true, enumerable: true, get });
+  try {
+    await take(id(1), 'out', id(100), camera());
+  } finally {
+    Date.now = real;
+    delete bench.camera;
+  }
+  assert.equal(look().hires[0].views[0].out.at, NOW);
+});

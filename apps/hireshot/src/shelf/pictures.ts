@@ -34,13 +34,20 @@ export async function shrink(uri: string, edge: number, base64 = false) {
   const ready = smaller
     ? await ImageManipulator.manipulate(loaded).resize(smaller).renderAsync()
     : loaded;
-  return ready.saveAsync({ format: SaveFormat.JPEG, compress: QUALITY, base64 });
+  try {
+    return await ready.saveAsync({ format: SaveFormat.JPEG, compress: QUALITY, base64 });
+  } finally {
+    // Decoded pictures are large, and the next one comes in seconds.
+    loaded.release();
+    if (ready !== loaded) ready.release();
+  }
 }
 
 /** Stores what the camera took. The new file is on the list of files to delete until a hire refers to it. */
 export async function store(cameraUri: string, hireId: string): Promise<Shot | null> {
   const file = shotPath(hireId, randomUUID());
   if (commit({ doom: [file] }) !== 'saved') return null;
+  const at = Date.now();
   let small: string | null = null;
   try {
     const { uri, width, height } = await shrink(cameraUri, LONG_EDGE);
@@ -48,7 +55,7 @@ export async function store(cameraUri: string, hireId: string): Promise<Shot | n
     folderFor(file);
     await new File(uri).move(pictureFile(file));
     const bytes = pictureFile(file).size;
-    if (bytes > 0) return { file, at: Date.now(), width, height, bytes };
+    if (bytes > 0) return { file, at, width, height, bytes };
   } catch {
     // Said by the caller, who knows what the user was doing.
   } finally {

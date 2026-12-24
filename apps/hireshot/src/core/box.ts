@@ -117,18 +117,27 @@ function readPacked(value: unknown): Packed {
 }
 
 type Renamed = { readonly hires: readonly Hire[]; readonly names: ReadonlyMap<string, string> };
-/** New file names for everything, so that a restore only ever adds files. `names` leads from the old to the new. */
-export function refile(hires: readonly Hire[], newId: () => string): Renamed {
+/**
+ * New file names for everything, so that a restore only ever adds files. `names` leads from the old to the new. A hire
+ * whose id is `taken` by a record that cannot be read gets a new id as well, and both are kept.
+ */
+export function refile(
+  hires: readonly Hire[],
+  newId: () => string,
+  taken: ReadonlySet<string> = new Set(),
+): Renamed {
   const names = new Map<string, string>();
   const moved = hires.map((hire) => {
+    const id = taken.has(hire.id) ? newId() : hire.id;
     const move = (shot: Shot | null): Shot | null => {
       if (shot === null || shot.file === null) return shot;
-      const file = shotPath(hire.id, newId());
+      const file = shotPath(id, newId());
       names.set(shot.file, file);
       return { ...shot, file };
     };
     return {
       ...hire,
+      id,
       views: hire.views.map((v) => ({ ...v, out: move(v.out), back: move(v.back) })),
     };
   });

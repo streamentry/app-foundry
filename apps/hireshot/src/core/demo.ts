@@ -123,7 +123,7 @@ export function demoHires(now: number): readonly Hire[] {
       outAt: day(-3, 7, 40),
       dueAt: day(1, 17),
       deposit: { minor: 50_000, mark: '$', places: 2 },
-      views: viewsOf(1, DIGGER, day(-3, 7, 45), day(0, 7, 5)),
+      views: viewsOf(1, DIGGER, day(-3, 7, 45), day(-1, 18, 5)),
       outDoneAt: day(-3, 7, 55),
     },
     {

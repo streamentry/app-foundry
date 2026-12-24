@@ -31,7 +31,8 @@ export type Change = {
   /** Picture files that belong to a hire now, or are gone. */
   readonly spare?: readonly string[];
 };
-export type Outcome = 'saved' | 'full' | 'closed';
+/** `unsound`: a hire in the change could not be read back later, so it is not written. */
+export type Outcome = 'saved' | 'full' | 'closed' | 'unsound';
 
 export const isDemo = process.env.EXPO_PUBLIC_DEMO_SEED === '1';
 const SCHEMA = 1;
@@ -136,6 +137,7 @@ export function commit(change: Change): Outcome {
   if (shelf.phase !== 'ready') return 'closed';
   const put = change.put ?? [];
   if (put.some((hire) => shelf.unread.some((row) => row.id === hire.id))) return 'closed';
+  if (put.some((hire) => inspectHire(hire) === null)) return 'unsound';
   if (!isDemo) {
     const file = db;
     if (file === null) return 'closed';

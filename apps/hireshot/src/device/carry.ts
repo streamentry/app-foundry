@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import { CryptoDigestAlgorithm, digest, randomUUID } from 'expo-crypto';
 import { File, FileMode, Paths, type FileHandle } from 'expo-file-system';
 import {
@@ -5,6 +6,7 @@ import {
   hex,
   indexOf,
   isHead,
+  MOST_INDEX,
   readIndex,
   readTail,
   refile,
@@ -18,7 +20,7 @@ import {
 } from '../core/box.ts';
 import { filesOf } from '../core/pairs.ts';
 import { dayOf } from '../core/time.ts';
-import { folderFor, pictureFile, purge } from '../shelf/pictures.ts';
+import { drop, folderFor, pictureFile, purge } from '../shelf/pictures.ts';
 import { commit, look } from '../shelf/store.ts';
 import { replan } from './bell.ts';
 import { clearTray, handOver, newFile } from './tray.ts';
@@ -47,6 +49,10 @@ async function pack(handle: FileHandle): Promise<number> {
   const index = own(indexOf({ savedAt: Date.now(), settings, hires: kept, pictures }));
   await handle.writeBytes(index);
   await handle.writeBytes(own(tailOf(index.length, await sha(index))));
+  // A backup that this app would refuse later is worse than none.
+  const size = pictures.reduce((sum, p) => sum + p.bytes, HEAD.length + index.length + TAIL_BYTES);
+  const sound = index.length <= MOST_INDEX && readIndex(new TextDecoder().decode(index), size).ok;
+  if (!sound) throw new Error('the backup could not be read back');
   return missing.size;
 }
 
@@ -105,6 +111,8 @@ export async function pickBox(): Promise<Picked | null> {
     // A file from another app may not allow jumping about in it, so the work is done on a copy.
     const copy = newFile('coming-in.hireshot');
     await result.copy(copy);
+    // On iOS the picker made a copy of its own, as large as the backup. On Android it is the user's file.
+    if (Platform.OS === 'ios') drop(result.uri);
     return await readBox(copy);
   } catch {
     return { ok: false, why: 'unread' };
@@ -142,11 +150,10 @@ export async function unpack(
   how: 'replace' | 'add',
 ): Promise<'done' | BoxFault> {
   const here = look();
-  const known = new Set([...here.hires, ...here.unread].map((h) => h.id));
+  const known = new Set(here.hires.map((h) => h.id));
   const unread = new Set(here.unread.map((row) => row.id));
-  // A record that cannot be read is never written over, not even by a backup of itself.
-  const wanted = box.hires.filter((h) => (how === 'add' ? !known.has(h.id) : !unread.has(h.id)));
-  const { hires, names } = refile(wanted, randomUUID);
+  const wanted = how === 'add' ? box.hires.filter((h) => !known.has(h.id)) : box.hires;
+  const { hires, names } = refile(wanted, randomUUID, unread);
   const parts = box.pictures.filter((p) => names.has(p.file));
   const total = parts.reduce((sum, p) => sum + p.bytes, 0);
   if (Paths.availableDiskSpace < total + SPARE_ROOM) return 'no-room';

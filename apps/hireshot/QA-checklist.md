@@ -146,3 +146,52 @@ Record one row per observed result or link to a report that lists the check IDs 
 | Check ID | Scenario and device | Expected outcome | Observed outcome | Evidence |
 | -------- | ------------------- | ---------------- | ---------------- | -------- |
 |          |                     |                  |                  |          |
+
+## Hireshot cases
+
+Added for this app's own risks. All are open: no build has been run anywhere.
+
+- [ ] HS-01 Eight-view walk-round at a real machine: count seconds from Start pictures to Finish. Target under 90.
+- [ ] HS-02 Return of the same eight views with the ghost: target under 2 minutes, every pair matched.
+- [ ] HS-03 Ghost against free hand: five people retake four views each way; compare how well the pairs agree. If the ghost does not help, stop (BRIEF.md).
+- [ ] HS-04 Preview, saved picture and ghost show the same section, upright and on the side, on iPhone, iPad and three Android makers' phones.
+- [ ] HS-05 First picture upright, phone on its side at the return, and the other way round: the hint shows and the ghost is not stretched.
+- [ ] HS-06 Ghost at Off, Faint, Half and Strong in hard sun and at dusk; the light works at dusk and goes off when the page closes.
+- [ ] HS-07 Camera question: only after Continue on the first walk-round, never at launch.
+- [ ] HS-08 Camera refused, then allowed in the phone settings: the page recovers when the user comes back, and earlier pictures are there.
+- [ ] HS-09 Camera taken away during a walk-round, a phone call, and another app that holds the camera.
+- [ ] HS-10 Two quick touches on the shutter: one picture. Close, back gesture and home button while a picture is being saved: it is saved or the user is told.
+- [ ] HS-11 Shutter to next view: p95 under 900 ms on both budget devices.
+- [ ] HS-12 Sixteen pictures in a row: memory settles, nothing is lost, the phone does not get hot.
+- [ ] HS-13 Meter and fuel views wait for their reading and then go on to the next open view.
+- [ ] HS-14 Skip with each reason; the slot shows it; taking the picture later removes the reason.
+- [ ] HS-15 Finish with open views while going out: the question names the count, and those views are gone afterwards.
+- [ ] HS-16 Reopen: the walk-round, the return and the deposit, each at the right time and never otherwise.
+- [ ] HS-17 Pair: side by side and flip, by holding and by button; the same section stays in place when it flips.
+- [ ] HS-18 Changed with and without a note; leaving with unsaved text asks.
+- [ ] HS-19 Report on iOS and Android: all pairs, no pair cut by a page break, margins right, disclaimer at the end; print it on paper once.
+- [ ] HS-20 Report of 40 views: it is made without a crash, and how large it is.
+- [ ] HS-21 Deposit: full, short, kept; a sum above the deposit is refused; currency without decimals.
+- [ ] HS-22 Delete and clear: the phone's storage figure for the app goes down by what the page said.
+- [ ] HS-23 Backup with 60 hires of 16 pictures: time, size, and that the app stays usable; restored on a second phone, pictures compared.
+- [ ] HS-24 Backup saved to Files, Drive and Mail, and picked from each of them, on both systems.
+- [ ] HS-25 Restore refusals: other file, cut-off file, full phone. Nothing changes and the reason is right.
+- [ ] HS-26 Add missing and Replace all with hires on the phone.
+- [ ] HS-27 Kill the app in the middle of a picture, a deletion and a restore; start it: nothing is half there and no space is lost.
+- [ ] HS-28 Update from build 1 to a later one: pictures still show, although the documents folder has moved.
+- [ ] HS-29 CSV in Numbers, Excel and Google Sheets: a note called =1+1 stays text, accents survive.
+- [ ] HS-30 Nudge question after the first finished walk-round; the phone's own question only after Yes; No schedules nothing.
+- [ ] HS-31 Nudges with the clock moved: the evening before a return, gone after the return, one a day at most, silent after three weeks except for a return time.
+- [ ] HS-32 A tapped nudge opens its hire, also from a cold start, and does not close a form or the camera.
+- [ ] HS-33 A person has read all 20 nudge lines aloud and finds them written, not generated.
+- [ ] HS-34 Nudge settings: three switches, time of day, days for the deposit. Screenshot of the controls: to be added, no build has been run.
+- [ ] HS-35 Rating prompt: at most once, on the first page, after three returns on three days.
+- [ ] HS-36 Light and dark, every page; the walk-round is black in both.
+- [ ] HS-37 Largest text size: frames stand under each other, the finder controls stay reachable, nothing is cut.
+- [ ] HS-38 VoiceOver and TalkBack: a whole hire by ear, including which view is open and when a picture was saved.
+- [ ] HS-39 Right-to-left: out stays first in reading order; the strip starts at the reading edge.
+- [ ] HS-40 Small phone, landscape and tablet: the frame, the shutter and the slots are all visible.
+- [ ] HS-41 Keyboard: every field stays visible while typing, on both systems.
+- [ ] HS-42 The App Review steps in store.config.js on a fresh install, word for word.
+- [ ] HS-43 Beside Crateback, Coreturn and LiftSheet on phones: a stranger tells them apart with names and colors covered (Apple guideline 4.3).
+- [ ] HS-44 Damaged record: the line on the first page, Send unreadable, and its return out of a backup.

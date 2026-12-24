@@ -528,6 +528,32 @@
     "color": "#E9EDEF"
   },
   {
+    "id": "hireshot",
+    "name": "Hireshot",
+    "title": "Hireshot: Rental Return Photos",
+    "tagline": "Equipment hire, before & after",
+    "descriptionShort": "Photograph the digger before it leaves the yard. When it goes back, the first picture lies over the camera as a ghost, so the second is taken from the same spot.",
+    "description": "The excavator goes back on Friday. Was that dent there on Monday? The answer is somewhere in your camera roll, between a birthday and a parking ticket.\n\nHireshot takes the pictures twice, from the same places, and keeps them together.\n\nGOING OUT\nWalk once round the machine: front, left, rear, right, controls, hour meter, fuel gauge, and the damage that is there already. One thumb on the shutter; the next view comes up by itself. Take views out of the list or add your own.\n\nCOMING BACK\nThe first picture lies over the camera as a ghost. Move until the two agree, then take the second. You choose how strong the ghost is, or switch it off. The app counts how many views are still to match. If you cannot get to one, skip it with a reason.\n\nTHE PAIR\nEvery view stands there twice, out and back. Look at them side by side, or hold the picture to flip between the two. Mark what changed and add a note.\n\nON PAPER\nOne PDF for each hire, with all pairs, the times from your phone, meter and fuel readings, and your notes. Send it to the hire desk, or keep it.\n\nTHE DEPOSIT\nA returned hire stays open until you enter what came back.\n\nNO SIGNAL NEEDED\nPictures are stored on your phone, made smaller to save space. Nothing has to be uploaded and there is no account. A backup file takes everything to another phone.\n\nWHAT IT DOES NOT DO\nIt does not find damage by itself, has no video and no signatures, and does not sync between phones. The report is your own record from this phone; nobody has verified it.\n\nFree, with no advertising. Sends anonymous usage statistics (app opens, session length, feature counts) to our own server to count monthly active installs. Not linked to you, not used for tracking. Turn it off in Settings.\n\nEnglish only for now.",
+    "keywords": [
+      "inspection",
+      "tool hire",
+      "excavator",
+      "trailer",
+      "damage",
+      "deposit",
+      "condition",
+      "checklist",
+      "offline",
+      "pdf"
+    ],
+    "category": "Business",
+    "descriptor": "Rental Return Photos",
+    "ascAppId": null,
+    "bundleId": "app.runlumi.tiniapps.hireshot",
+    "live": false,
+    "color": "#F4F4F2"
+  },
+  {
     "id": "hoistlog",
     "name": "HoistLog",
     "title": "HoistLog: Elevator Maintenance",
