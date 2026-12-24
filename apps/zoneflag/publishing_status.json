@@ -14,7 +14,7 @@
       "published": false,
       "store_id": null,
       "reason_code": "gate_failed",
-      "reason": "No screen has been seen: the iOS Simulator tool refused this unattended run at 04:45 on 2026-12-25 (\"Mobile simulator tools require an attended session, and nobody is at this one\"). No native build, no device QA, no screenshots, no release:check. No App Store record was looked for or created.",
+      "reason": "No screen has been seen: the iOS Simulator tool refused this unattended run at about 04:40 on 2026-12-25 (\"Mobile simulator tools require an attended session, and nobody is at this one\"). No native build, no device QA, no screenshots, no release:check. No App Store record was looked for or created.",
       "next_action": "Run the app on a simulator and an iPhone in a session the owner starts by hand, then take screenshots.",
       "owner_action_required": true,
       "retry_after": null,
