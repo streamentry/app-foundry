@@ -1,6 +1,7 @@
 import type { IconName } from '@foundry/icons';
 import { addDays, atHour } from './domain/dates.ts';
 import type { OutletKind } from './domain/types.ts';
+import { dateLocale } from './region.ts';
 
 /** Each kind of destination has a word and a symbol; neither stands alone. */
 export const KINDS: Readonly<
@@ -19,7 +20,7 @@ export function dayWords(day: string, today: string): string {
   if (day === addDays(today, -1)) return 'Yesterday';
   try {
     const sameYear = day.slice(0, 4) === today.slice(0, 4);
-    return new Date(atHour(day, 12)).toLocaleDateString(undefined, {
+    return new Date(atHour(day, 12)).toLocaleDateString(dateLocale, {
       weekday: 'short',
       day: 'numeric',
       month: 'short',
@@ -33,7 +34,7 @@ export function dayWords(day: string, today: string): string {
 /** "Thursday 24 December", for the head of the day's page. */
 export function longDay(day: string): string {
   try {
-    return new Date(atHour(day, 12)).toLocaleDateString(undefined, {
+    return new Date(atHour(day, 12)).toLocaleDateString(dateLocale, {
       weekday: 'long',
       day: 'numeric',
       month: 'long',
@@ -43,9 +44,15 @@ export function longDay(day: string): string {
   }
 }
 
+/** The day inside a sentence: "today", "yesterday", or the date as it is written. */
+export function dayInSentence(day: string, today: string): string {
+  const words = dayWords(day, today);
+  return day === today || day === addDays(today, -1) ? words.toLowerCase() : words;
+}
+
 export function clockWords(ms: number): string {
   try {
-    return new Date(ms).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+    return new Date(ms).toLocaleTimeString(dateLocale, { hour: 'numeric', minute: '2-digit' });
   } catch {
     return '';
   }

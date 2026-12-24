@@ -6,12 +6,11 @@ import { lotLabel, lotOf, pickNet } from '../src/domain/lots.ts';
 import { formatLength, formatWeight } from '../src/domain/weight.ts';
 import { go } from '../src/nav.ts';
 import { useFarm } from '../src/store.ts';
-import { BedStrip } from '../src/ui/BedStrip.tsx';
-import { ColumnHead, Empty, Line, MainAction, Mark, Sheet } from '../src/ui/kit.tsx';
+import { ColumnHead, Empty, Hint, Line, MainAction, Mark, Sheet } from '../src/ui/kit.tsx';
 import { sides, usePaint } from '../src/ui/theme.ts';
 import { Stamp, Text } from '../src/ui/type.tsx';
 import { useToday } from '../src/useToday.ts';
-import { KINDS, clockWords, dayWords, plural } from '../src/words.ts';
+import { KINDS, clockWords, dayInSentence, dayWords, plural } from '../src/words.ts';
 
 /** One lot: where it came from, what was weighed, where each part went and what is left. */
 export default function LotScreen() {
@@ -35,10 +34,6 @@ export default function LotScreen() {
   }
   const code = lotLabel(crop.code, lot.day, today);
   const sentShare = lot.netG > 0 ? lot.sentG / lot.netG : 0;
-  const longest = Math.max(
-    1,
-    ...lot.bedIds.map((id) => farm.beds.find((b) => b.id === id)?.lengthCm ?? 0),
-  );
   const heaviest = Math.max(
     1,
     ...lot.bedIds.map((id) =>
@@ -65,7 +60,7 @@ export default function LotScreen() {
           </Stamp>
           <Text
             style={{ color: p.faded, fontSize: 17 }}
-          >{`${crop.name} · harvested ${dayWords(lot.day, today).toLowerCase()}`}</Text>
+          >{`${crop.name} · harvested ${dayInSentence(lot.day, today)}`}</Text>
         </View>
 
         <View
@@ -123,14 +118,18 @@ export default function LotScreen() {
                     {formatWeight(grams, unit)}
                   </Stamp>
                 </View>
-                <BedStrip
-                  length={(bed?.lengthCm ?? longest) / longest}
-                  fill={grams / heaviest}
-                  height={22}
+                {/* A plain bar: this bed's share of the lot. The furrowed strip is kept for yield per length. */}
+                <View
+                  style={{
+                    height: 10,
+                    width: `${Math.max(3, Math.round((grams / heaviest) * 100))}%`,
+                    backgroundColor: p.leaf,
+                    borderRadius: 2,
+                  }}
                 />
                 {bed ? (
                   <Text style={{ color: p.faded, fontSize: 13 }}>
-                    {formatLength(bed.lengthCm, settings.length)}
+                    {`${formatLength(bed.lengthCm, settings.length)} bed`}
                   </Text>
                 ) : null}
               </View>
@@ -167,7 +166,7 @@ export default function LotScreen() {
         <View style={{ gap: 6 }}>
           <ColumnHead>Went to</ColumnHead>
           {sent.length === 0 ? (
-            <Text style={{ color: p.faded, fontSize: 16 }}>Nowhere yet.</Text>
+            <Hint icon="truck">Nowhere yet. Send says where it went.</Hint>
           ) : (
             <Sheet>
               {sent.map((d, i) => {

@@ -3,26 +3,20 @@ import { Alert, Linking, ScrollView, Switch, View } from 'react-native';
 import Constants from 'expo-constants';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { IconName } from '@foundry/icons';
-import { TelemetryConsentToggle, useTrack } from '@foundry/telemetry';
+import { TelemetryConsentToggle } from '@foundry/telemetry';
 import { atHour } from '../src/domain/dates.ts';
-import type { NudgeKind } from '../src/domain/nudges.ts';
+import { wakeNudges, type NudgeKind } from '../src/domain/nudges.ts';
 import type { LengthUnit, WeightUnit } from '../src/domain/types.ts';
 import { LINKS } from '../src/links.ts';
 import { go } from '../src/nav.ts';
-import {
-  clearExports,
-  pickBackup,
-  shareBackup,
-  shareDispatches,
-  sharePicks,
-} from '../src/services/files.ts';
+import { clearExports } from '../src/services/files.ts';
 import { clearDelivered, refreshNudge, requestNudgePermission } from '../src/services/nudges.ts';
-import { eraseFarm, getSnapshot, setFarm, setSettings, useFarm } from '../src/store.ts';
+import { eraseFarm, getSnapshot, setSettings, useFarm } from '../src/store.ts';
 import { ColumnHead, Line, Sheet, TagRow } from '../src/ui/kit.tsx';
 import { notSaved } from '../src/ui/notSaved.ts';
 import { sides, usePaint } from '../src/ui/theme.ts';
 import { Glyph, Text } from '../src/ui/type.tsx';
-import { clockWords, plural } from '../src/words.ts';
+import { clockWords } from '../src/words.ts';
 
 const HOURS = [6, 7, 8, 12, 18] as const;
 const hourWords = (hour: number): string => clockWords(atHour('2026-01-01', hour));
@@ -30,7 +24,6 @@ const hourWords = (hour: number): string => clockWords(atHour('2026-01-01', hour
 export default function SettingsScreen() {
   const p = usePaint();
   const inset = useSafeAreaInsets();
-  const track = useTrack();
   const { farm, settings, blocked, aside } = useFarm();
   const [busy, setBusy] = useState(false);
   const { nudges } = settings;
@@ -62,51 +55,19 @@ export default function SettingsScreen() {
       return;
     }
     const s = getSnapshot().settings;
-    setSettings({ ...s, nudgeAsked: true, nudges: { ...s.nudges, [key]: on } });
+    // Turning one on is asking for notes: any back-off from earlier silence is forgotten.
+    const log = on ? wakeNudges(s.log) : s.log;
+    setSettings({ ...s, log, nudgeAsked: true, nudges: { ...s.nudges, [key]: on } });
     refreshNudge();
   };
   const units = (change: { weight?: WeightUnit; length?: LengthUnit }): void => {
     setSettings({ ...getSnapshot().settings, ...change });
     refreshNudge();
   };
-  const exported = (work: () => Promise<void>): Promise<void> =>
-    run(async () => {
-      await work();
-      track('feature_used', { feature: 'csv_exported' });
-    });
-  const restore = (): Promise<void> =>
-    run(async () => {
-      const file = await pickBackup();
-      if (!file) return;
-      const apply = (): void => {
-        if (!setFarm(file)) {
-          notSaved();
-          return;
-        }
-        clearDelivered();
-        refreshNudge();
-        Alert.alert(
-          'Restored',
-          `${plural(file.picks.length, 'crate entry', 'crate entries')} on ${plural(file.beds.length, 'bed')}.`,
-        );
-      };
-      if (empty) {
-        apply();
-        return;
-      }
-      Alert.alert(
-        'Replace everything here?',
-        `The backup has ${plural(file.picks.length, 'crate entry', 'crate entries')}. The ${plural(farm.picks.length, 'crate entry', 'crate entries')} on this device will be removed.`,
-        [
-          { text: 'Cancel', style: 'cancel' },
-          { text: 'Replace', style: 'destructive', onPress: apply },
-        ],
-      );
-    });
   const erase = (): void =>
     Alert.alert(
       'Delete everything?',
-      `${aside ? 'This includes the data that could not be read. ' : ''}Beds, crops, crates and sent entries go. This cannot be undone. Save a backup first if you may want them again.`,
+      `${aside ? 'This includes the data that could not be read. ' : ''}Beds, crops, crates and sent entries go. This cannot be undone. Keep a copy first (Season, Records) if you may want them again.`,
       [
         { text: 'Cancel', style: 'cancel' },
         {
@@ -210,61 +171,40 @@ export default function SettingsScreen() {
         </Text>
       </Section>
 
-      <Section title="Your data">
-        <Sheet>
-          <Line
-            icon="exportTable"
-            title="Export harvest CSV"
-            onPress={
-              busy || farm.picks.length === 0
-                ? undefined
-                : () => void exported(() => sharePicks(farm, settings.weight))
-            }
-          />
-          <Line
-            icon="exportTable"
-            title="Export sent CSV"
-            onPress={
-              busy || farm.dispatches.length === 0
-                ? undefined
-                : () => void exported(() => shareDispatches(farm, settings.weight))
-            }
-          />
-          <Line
-            icon="archive"
-            title="Save backup"
-            onPress={busy || empty ? undefined : () => void run(() => shareBackup(farm))}
-          />
-          <Line
-            icon="restore"
-            title="Restore backup"
-            onPress={busy || blocked ? undefined : () => void restore()}
-          />
-          <Line
-            icon="delete"
-            title="Delete everything"
-            onPress={blocked || (empty && !aside) ? undefined : erase}
-            last
-          />
-        </Sheet>
-        <Text style={{ color: p.faded, fontSize: 14 }}>
-          Your log stays on this device unless you share it.
-        </Text>
-        <Text style={{ color: p.faded, fontSize: 14 }}>
-          Furrowlot is your own notebook, not a certified traceability or food-safety record.
-        </Text>
-      </Section>
-
-      <Section title="About">
+      <Section title="Statistics">
         <Sheet style={{ paddingVertical: 2 }}>
           <TelemetryConsentToggle
             p={{ ink: p.ink, muted: p.faded, accent: p.leaf, border: p.rule, surface: p.sheet }}
             locale="en"
           />
+        </Sheet>
+      </Section>
+
+      <Section title="Start over">
+        <Sheet>
+          <Line
+            icon="delete"
+            title="Delete everything"
+            note="Beds, crops, crates and sent entries"
+            onPress={erase}
+            disabled={blocked || (empty && !aside)}
+            last
+          />
+        </Sheet>
+        <Text style={{ color: p.faded, fontSize: 14 }}>
+          Sheets and copies of the log are under Season, in Records.
+        </Text>
+      </Section>
+
+      <Section title="About">
+        <Sheet style={{ paddingVertical: 2 }}>
           <Line icon="privacy" title="Privacy" onPress={() => open(LINKS.privacy)} />
           <Line icon="info" title="Support" onPress={() => open(LINKS.support)} />
           <Line icon="document" title="Terms" onPress={() => open(LINKS.terms)} last />
         </Sheet>
+        <Text style={{ color: p.faded, fontSize: 14 }}>
+          Furrowlot is your own notebook, not a certified traceability or food-safety record.
+        </Text>
         <Text
           style={{ color: p.faded, fontSize: 14 }}
         >{`Furrowlot ${Constants.expoConfig?.version ?? ''}`}</Text>

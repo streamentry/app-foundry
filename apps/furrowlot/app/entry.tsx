@@ -20,11 +20,19 @@ import {
   suggestCode,
 } from '../src/domain/farm.ts';
 import { OUTLET_KINDS, type Farm, type OutletKind } from '../src/domain/types.ts';
-import { lengthText, parseLength, parseWeight, weightText } from '../src/domain/weight.ts';
+import {
+  AMBIGUOUS,
+  ambiguousNumber,
+  keptLength,
+  keptWeight,
+  lengthText,
+  weightText,
+} from '../src/domain/weight.ts';
 import { saved } from '../src/haptics.ts';
 import { newId } from '../src/ids.ts';
 import { back } from '../src/nav.ts';
-import { useFarm } from '../src/store.ts';
+import { markAdded, useFarm } from '../src/store.ts';
+import { useToday } from '../src/useToday.ts';
 import { ColumnHead, Field, IconButton, MainAction, TagRow } from '../src/ui/kit.tsx';
 import { sides, usePaint } from '../src/ui/theme.ts';
 import { Text } from '../src/ui/type.tsx';
@@ -47,6 +55,7 @@ export default function EntryScreen() {
   const params = useLocalSearchParams<{ kind?: string; id?: string }>();
   const kind: Kind = isKind(params.kind) ? params.kind : 'bed';
   const { farm, settings } = useFarm();
+  const today = useToday();
   const bed = kind === 'bed' ? farm.beds.find((x) => x.id === params.id) : undefined;
   const crop = kind === 'crop' ? farm.crops.find((x) => x.id === params.id) : undefined;
   const container =
@@ -60,6 +69,9 @@ export default function EntryScreen() {
   const [length, setLength] = useState(bed ? lengthText(bed.lengthCm, settings.length) : '');
   const [code, setCode] = useState(crop?.code ?? '');
   const [codeTyped, setCodeTyped] = useState(Boolean(crop));
+  // The field is rebuilt to show each new suggestion. Once someone types in it, it must stay the same field, or
+  // the keyboard closes after one letter.
+  const [codeField, setCodeField] = useState<string | null>(crop ? 'saved' : null);
   const [tare, setTare] = useState(container ? weightText(container.tareG, settings.weight) : '');
   const [outletKind, setOutletKind] = useState<OutletKind>(outlet?.kind ?? 'market');
 
@@ -70,27 +82,35 @@ export default function EntryScreen() {
   const base = {
     id: existing?.id ?? newId(),
     name,
-    retired: false,
+    // Correcting a deleted item does not bring it back; Restore in Farm setup does.
+    retired: existing?.retired ?? false,
     createdAt: existing?.createdAt ?? Date.now(),
   };
 
   const change = (f: Farm): Farm => {
     if (kind === 'bed') {
-      const lengthCm = parseLength(length, settings.length);
-      if (lengthCm === null) throw new RangeError('Give the bed a length.');
-      return saveBed(f, { ...base, lengthCm });
+      // Untouched text keeps the stored length, so a bed opened in feet is not saved a centimetre off.
+      const lengthCm = keptLength(length, settings.length, bed?.lengthCm ?? null);
+      if (lengthCm === null)
+        throw new RangeError(ambiguousNumber(length) ? AMBIGUOUS : 'Give the bed a length.');
+      return saveBed(f, { ...base, lengthCm }, today);
     }
     if (kind === 'crop') return saveCrop(f, { ...base, code: shownCode.toUpperCase() });
     if (kind === 'container') {
-      const tareG = parseWeight(tare, settings.weight);
-      if (tareG === null) throw new RangeError('Give the empty weight of the container.');
+      const tareG = keptWeight(tare, settings.weight, container?.tareG ?? null);
+      if (tareG === null)
+        throw new RangeError(
+          ambiguousNumber(tare) ? AMBIGUOUS : 'Give the empty weight of the container.',
+        );
       return saveContainer(f, { ...base, tareG });
     }
-    return saveOutlet(f, { ...base, kind: outletKind });
+    return saveOutlet(f, { ...base, kind: outletKind }, today);
   };
   const save = (): void => {
     if (!act(change)) return;
     saved();
+    // The screen below (Weigh or Send) selects what was just added.
+    if (!existing) markAdded({ kind, id: base.id });
     back();
   };
   const used = existing
@@ -134,16 +154,17 @@ export default function EntryScreen() {
       <Stack.Screen
         options={{
           title: existing ? `Edit ${WORDS[kind].one}` : `New ${WORDS[kind].one}`,
-          headerRight: existing
-            ? () => (
-                <IconButton
-                  icon="delete"
-                  label={`Delete ${WORDS[kind].one}`}
-                  color={p.cull}
-                  onPress={remove}
-                />
-              )
-            : undefined,
+          headerRight:
+            existing && !existing.retired
+              ? () => (
+                  <IconButton
+                    icon="delete"
+                    label={`Delete ${WORDS[kind].one}`}
+                    color={p.cull}
+                    onPress={remove}
+                  />
+                )
+              : undefined,
         }}
       />
       <ScrollView
@@ -170,13 +191,24 @@ export default function EntryScreen() {
             keyboardType="decimal-pad"
           />
         ) : null}
+        {bed && used ? (
+          <Text style={{ color: p.faded, fontSize: 14 }}>
+            A new length counts for this season. Earlier seasons keep theirs.
+          </Text>
+        ) : null}
+        {existing?.retired ? (
+          <Text style={{ color: p.faded, fontSize: 14 }}>
+            Deleted. It stays in old records; restore it in Farm setup.
+          </Text>
+        ) : null}
         {kind === 'crop' ? (
           <View style={{ gap: 6 }}>
             <Field
-              key={codeTyped ? 'typed' : `suggested-${shownCode}`}
+              key={codeField ?? `suggested-${shownCode}`}
               label="Code on the crate"
               defaultValue={shownCode}
               onChangeText={(t) => {
+                if (codeField === null) setCodeField(`suggested-${shownCode}`);
                 setCodeTyped(true);
                 setCode(t.toUpperCase());
               }}
@@ -216,6 +248,11 @@ export default function EntryScreen() {
                 icon: KINDS[k].icon,
               }))}
             />
+            {outlet && used ? (
+              <Text style={{ color: p.faded, fontSize: 14 }}>
+                A new kind counts for this season. Earlier seasons keep theirs.
+              </Text>
+            ) : null}
           </View>
         ) : null}
         <MainAction label="Save" icon="check" spoken={`Save ${WORDS[kind].one}`} onPress={save} />

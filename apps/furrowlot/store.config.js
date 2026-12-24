@@ -28,7 +28,7 @@ module.exports = appleMetadata({
     'csv',
   ],
   tryIt:
-    'tap Set up, add a bed "North 1" of 30 m, a crop "Carrots" (code CAR), a container "Crate" of 1.8 kg and a destination "Market". Go back, tap Weigh crate, type 13 and tap Save crate: the net is 11.2 kg and the bar shows the lot code to write on the crate. Go back and open the lot, tap Send, choose Market and tap Send: the lot is marked All sent. The Field tab draws the bed to scale with its weight per metre.',
+    'the app starts in pounds and feet on a device set to the United States and in kilograms and metres elsewhere; the steps work in either. Tap Set up, add a bed "North 1" of length 30, a crop "Carrots" (code CAR), a container "Crate" with an empty weight of 1.8 and a destination "Market". Go back, tap Weigh crate (Carrots, North 1 and one Crate are already chosen), type 13 and tap Save crate: the net is 11.2 and the bar shows the lot code to write on the crate. Go back and open the lot, tap Send, choose Market and tap Send: the lot is marked All sent. Tap the magnifying glass on Today and type CAR to find the lot again by its code. The Field tab draws the bed to scale with its weight per length.',
   purpose:
     'Furrowlot is a harvest log for small vegetable farms. The grower types what the scale shows; the app subtracts the weight of the crates, files the crate under the lot of its crop and harvest day, and records where each part of a lot was sent.',
   audience:

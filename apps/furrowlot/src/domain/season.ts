@@ -33,7 +33,7 @@ export function seasonTotals(farm: Farm, season: number): SeasonTotals {
     culled: 0,
   };
   for (const d of farm.dispatches) {
-    const kind = kinds.get(d.outletId);
+    const kind = d.kind ?? kinds.get(d.outletId);
     if (kind && seasonOf(d.day) === season) byKind[kind] += d.grams;
   }
   const byCrop = [...crops.entries()]

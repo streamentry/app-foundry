@@ -152,7 +152,7 @@ Record one row per observed result or link to a report that lists the check IDs 
 Added for this app's own risks. None has been run on a device.
 
 - [ ] FL-01 Weigh a crate with wet or gloved hands on the smallest supported phone: every key registers once, the net is readable at arm's length.
-- [ ] FL-02 Scale reading minus containers: 13 kg in one 1.8 kg crate saves 11.2 kg; three crates on one reading; Loose takes nothing off; a count that leaves nothing is refused with the reason.
+- [ ] FL-02 Scale reading minus containers: on a new log with one container of 1.8, the first Weigh screen already has that container chosen, and 13 saves 11.2 (the App Review steps); three crates on one reading; Loose takes nothing off; a count that leaves nothing is refused with the reason.
 - [ ] FL-03 Pounds: type a weight, save, reopen, correct it. The number comes back as typed.
 - [ ] FL-04 Lot code on screen equals the code a grower would write on the crate; a lot from last year shows its year.
 - [ ] FL-05 Send more than a lot has left: refused, with what is left. "All of it" in pounds empties the lot exactly.
@@ -164,7 +164,15 @@ Added for this app's own risks. None has been run on a device.
 - [ ] FL-11 Backup, delete everything, restore: every lot, weight and destination returns. A damaged or foreign file is refused whole and nothing on the device changes.
 - [ ] FL-12 Harvest and sent CSV open in Numbers, Excel and Google Sheets; a crop named `=1+1` arrives as text.
 - [ ] FL-13 Notes: none before permission; the question appears once, after the first lot is fully sent; each kind switches off; a note about a lot disappears when the lot is sent; none between 9 pm and 6 am.
-- [ ] FL-14 Past midnight with the app open, Today turns over and yesterday's unsent lots move under "Still to send".
+- [ ] FL-14 Past midnight with the app open, Today turns over and yesterday's unsent lots move under "Still to send". Weigh left open overnight: the next crate joins the new day's lot and the bar shows the new day's code; a day chosen by hand stays chosen.
 - [ ] FL-15 One season of real use (about 3,000 crates): Today opens and a crate saves within the budgets in DESIGN.md.
 - [ ] FL-16 Right-to-left language and the largest text size: the keypad stays in digit order, strips fill from the reading edge, nothing is cut off.
 - [ ] FL-17 Storage that cannot be read: the first screen says so, nothing is overwritten, "Start empty" keeps the old data on the device.
+- [ ] FL-18 Weigh on a 667pt-high and an 844pt-high phone, and at the largest text size: all twelve keys, the reading and Save are on screen without scrolling; after the first crate the choices fold to one line that opens on a tap.
+- [ ] FL-19 Add a crop, a bed and a container from Weigh, and a destination from Send: each comes back selected. Correct a crate's crop: its bed does not move.
+- [ ] FL-20 Switch kg to lb (and m to ft) with records present, open a fully sent crate, a sent entry, a container and a 30.25 m bed, save each untouched: nothing changes by a gram or a centimetre, nothing is refused.
+- [ ] FL-21 All lots: a fully sent lot from weeks ago is found by its code, by crop, by bed, by month and day, and by destination; it opens and can be corrected. Bed lists every crate through "Show older".
+- [ ] FL-22 Delete a used crop, then try to add one with the same code: the message names the deleted crop. Restore it from Farm setup. Editing a deleted bed does not bring it back.
+- [ ] FL-23 A device set to the United States starts in lb and ft, one set to France in kg and m; a choice in Settings survives a restart. Typing 1,000 as a bed length is refused with the reason.
+- [ ] FL-24 Lengthen a used bed and change a destination's kind: this season follows, last season's yield and totals do not move; the harvest sheet shows the length each crate was weighed against.
+- [ ] FL-25 The harvest sheet opens in Excel on Windows with "Café" intact, and in a spreadsheet set to semicolon lists with a name such as `a;=1+1` in one cell.

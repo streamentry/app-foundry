@@ -7,16 +7,20 @@ interface Listed {
   readonly retired: boolean;
 }
 
-/** What is still in use, the most recently picked first, the rest in their own order. */
+/**
+ * What is still in use, the most recently picked first, the rest in their own order. `keep` is the one a record
+ * being corrected already has: it is offered even when it has since been retired.
+ */
 export function recentFirst<T extends Listed>(
   items: readonly T[],
   picks: readonly Pick[],
   idOf: (p: Pick) => string,
+  keep?: string,
 ): readonly T[] {
   const last = new Map<string, number>();
   for (const p of picks) last.set(idOf(p), Math.max(last.get(idOf(p)) ?? 0, p.at));
   return items
-    .filter((i) => !i.retired)
+    .filter((i) => !i.retired || i.id === keep)
     .map((item, order) => ({ item, order }))
     .sort((a, b) => (last.get(b.item.id) ?? 0) - (last.get(a.item.id) ?? 0) || a.order - b.order)
     .map((x) => x.item);
@@ -37,6 +41,16 @@ export function lastCrate(farm: Farm): { containerId: string; count: number } | 
   return farm.containers.some((c) => c.id === pick.containerId && !c.retired)
     ? { containerId: pick.containerId, count: pick.count }
     : null;
+}
+
+/**
+ * What the weigh screen starts from. With crates in the log, the last one decides (loose stays loose). For the
+ * very first crate it is the first container in use: someone who set one up means to weigh in it.
+ */
+export function firstCrate(farm: Farm): { containerId: string; count: number } | null {
+  if (farm.picks.length > 0) return lastCrate(farm);
+  const first = farm.containers.find((c) => !c.retired);
+  return first ? { containerId: first.id, count: 1 } : null;
 }
 
 const HABIT_DAYS = 6;

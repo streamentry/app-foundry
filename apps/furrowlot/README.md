@@ -13,7 +13,7 @@ Free, offline, no account. Brief: [BRIEF.md](BRIEF.md). Design: [DESIGN.md](DESI
 - **Notes** (`src/domain/nudges.ts`, `habits.ts`): local notifications about a lot left waiting, a bed past its own usual gap, and last week's weight. Pure planning, tested.
 - **Storage** (`src/domain/ledger.ts`): `expo-sqlite/kv-store`. The lists are one part and each month of crates and sent entries is another, so saving a crate rewrites one month. An index names the parts; writing it is the commit. Unreadable data blocks writing and is kept. Settings: `furrowlot.settings.v1`.
 - **Backup and export** (`src/domain/backup.ts`, `csv.ts`): a restore validates the whole file, every reference and every lot before anything changes. CSV cells cannot run as formulas.
-- **Usage statistics:** `@foundry/telemetry`, on until turned off in Settings. Events: `feature_used` with `crate_weighed`, `lot_sent`, `csv_exported`. Never content.
+- **Usage statistics:** `@foundry/telemetry`, on until turned off in Settings. Events: `feature_used` with `crate_weighed`, `lot_sent`, `csv_sheet_made` (counted when a sheet is made and the share sheet opens). Never content.
 
 ## Run
 

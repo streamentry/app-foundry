@@ -74,7 +74,7 @@ export default function FieldScreen() {
           {strips.map((s) => {
             const bed = farm.beds.find((b) => b.id === s.bedId);
             if (!bed) return null;
-            const per = formatPerLength(s.grams, bed.lengthCm, weight, length);
+            const per = formatPerLength(s.grams, s.lengthCm, weight, length);
             const top = s.byCrop[0]
               ? farm.crops.find((c) => c.id === s.byCrop[0]?.cropId)?.name
               : undefined;
@@ -85,7 +85,7 @@ export default function FieldScreen() {
                   go({ pathname: '/bed', params: { id: s.bedId, season: String(season) } })
                 }
                 accessibilityRole="button"
-                accessibilityLabel={`${bed.name}, ${formatLength(bed.lengthCm, length)}, ${s.grams > 0 ? `${formatWeight(s.grams, weight)} this season, ${per}` : 'nothing picked this season'}`}
+                accessibilityLabel={`${bed.name}, ${formatLength(s.lengthCm, length)}, ${s.grams > 0 ? `${formatWeight(s.grams, weight)} this season, ${per}` : 'nothing picked this season'}`}
                 style={({ pressed }) => ({
                   gap: 5,
                   paddingVertical: 10,
@@ -102,7 +102,7 @@ export default function FieldScreen() {
                     {bed.name}
                   </Text>
                   <Text style={{ color: p.faded, fontSize: 14 }}>
-                    {formatLength(bed.lengthCm, length)}
+                    {formatLength(s.lengthCm, length)}
                   </Text>
                   <View style={{ flex: 1 }} />
                   {s.grams > 0 ? (

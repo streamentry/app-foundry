@@ -5,8 +5,10 @@ import { seasonOf } from '../../src/domain/dates.ts';
 import { seasonTotals, seasonsOf } from '../../src/domain/season.ts';
 import { OUTLET_KINDS } from '../../src/domain/types.ts';
 import { formatWeight, weightText } from '../../src/domain/weight.ts';
+import { go } from '../../src/nav.ts';
 import { useFarm } from '../../src/store.ts';
-import { ColumnHead, Empty, Mark, TagRow } from '../../src/ui/kit.tsx';
+import { ColumnHead, Empty, Mark, QuietAction, TagRow } from '../../src/ui/kit.tsx';
+import { Records } from '../../src/ui/Records.tsx';
 import { sides, usePaint } from '../../src/ui/theme.ts';
 import { Glyph, Stamp, Text, Title } from '../../src/ui/type.tsx';
 import { useToday } from '../../src/useToday.ts';
@@ -164,8 +166,15 @@ export default function SeasonScreen() {
               ) : null}
             </View>
           </View>
+          <QuietAction
+            label="All lots"
+            icon="search"
+            spoken="All lots, find one by code or destination"
+            onPress={() => go('/lots')}
+          />
         </>
       )}
+      <Records />
     </ScrollView>
   );
 }

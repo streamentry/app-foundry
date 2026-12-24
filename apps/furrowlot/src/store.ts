@@ -4,6 +4,7 @@ import { EMPTY_FARM } from './domain/farm.ts';
 import { createLedger } from './domain/ledger.ts';
 import { DEFAULT_SETTINGS, parseSettings, type AppSettings } from './domain/settings.ts';
 import type { Farm } from './domain/types.ts';
+import { deviceRegion } from './region.ts';
 
 const SETTINGS = 'furrowlot.settings.v1';
 const ledger = createLedger({
@@ -28,6 +29,12 @@ export interface Snapshot {
   readonly aside: boolean;
   /** The crate saved a moment ago, offered for undo. Not kept across launches. */
   readonly justSaved: string | null;
+  /** A bed, crop, container or destination added a moment ago, for the screen below to select. */
+  readonly added: Added | null;
+}
+export interface Added {
+  readonly kind: 'bed' | 'crop' | 'container' | 'outlet';
+  readonly id: string;
 }
 
 let snap: Snapshot = {
@@ -37,6 +44,7 @@ let snap: Snapshot = {
   blocked: false,
   aside: false,
   justSaved: null,
+  added: null,
 };
 let demo = false;
 const listeners = new Set<() => void>();
@@ -48,9 +56,9 @@ export const getSnapshot = (): Snapshot => snap;
 
 function readSettings(): AppSettings {
   try {
-    return parseSettings(Storage.getItemSync(SETTINGS));
+    return parseSettings(Storage.getItemSync(SETTINGS), deviceRegion);
   } catch {
-    return DEFAULT_SETTINGS;
+    return parseSettings(null, deviceRegion);
   }
 }
 
@@ -87,11 +95,12 @@ export function setSettings(settings: AppSettings): void {
 }
 
 export const markSaved = (pickId: string | null): void => emit({ justSaved: pickId });
+export const markAdded = (added: Added | null): void => emit({ added });
 
 /** Deletes everything the owner entered, readable or not. */
 export function eraseFarm(): boolean {
   if (!demo && !ledger.erase()) return false;
-  emit({ farm: EMPTY_FARM, blocked: false, aside: false, justSaved: null });
+  emit({ farm: EMPTY_FARM, blocked: false, aside: false, justSaved: null, added: null });
   return true;
 }
 

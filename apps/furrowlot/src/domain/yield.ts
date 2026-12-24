@@ -5,6 +5,8 @@ import type { Farm } from './types.ts';
 export interface BedYield {
   readonly bedId: string;
   readonly grams: number;
+  /** The bed's length in that season: as recorded with its latest crate then, else as it is now. */
+  readonly lengthCm: number;
   /** Net weight for each metre of bed this season. */
   readonly gramsPerMetre: number;
   /** Heaviest crop first. */
@@ -15,9 +17,15 @@ export interface BedYield {
 export function bedYields(farm: Farm, season: number): readonly BedYield[] {
   return farm.beds.map((bed) => {
     const crops = new Map<string, number>();
+    let lengthCm = bed.lengthCm;
+    let latest = -1;
     for (const p of farm.picks) {
       if (p.bedId !== bed.id || seasonOf(p.day) !== season) continue;
       crops.set(p.cropId, (crops.get(p.cropId) ?? 0) + pickNet(p));
+      if (p.bedCm !== undefined && p.at > latest) {
+        latest = p.at;
+        lengthCm = p.bedCm;
+      }
     }
     const byCrop = [...crops.entries()]
       .map(([cropId, grams]) => ({ cropId, grams }))
@@ -26,7 +34,8 @@ export function bedYields(farm: Farm, season: number): readonly BedYield[] {
     return {
       bedId: bed.id,
       grams,
-      gramsPerMetre: Math.round(grams / (bed.lengthCm / 100)),
+      lengthCm,
+      gramsPerMetre: Math.round(grams / (lengthCm / 100)),
       byCrop,
     };
   });
@@ -46,11 +55,11 @@ export function fieldStrips(farm: Farm, season: number): readonly Strip[] {
   const shown = bedYields(farm, season).filter(
     (y) => !lengths.get(y.bedId)!.retired || y.grams > 0,
   );
-  const longest = Math.max(1, ...shown.map((y) => lengths.get(y.bedId)!.lengthCm));
+  const longest = Math.max(1, ...shown.map((y) => y.lengthCm));
   const best = Math.max(0, ...shown.map((y) => y.gramsPerMetre));
   return shown.map((y) => ({
     ...y,
-    length: lengths.get(y.bedId)!.lengthCm / longest,
+    length: y.lengthCm / longest,
     fill: best > 0 ? y.gramsPerMetre / best : 0,
   }));
 }

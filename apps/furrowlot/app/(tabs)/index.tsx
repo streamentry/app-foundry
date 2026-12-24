@@ -54,7 +54,7 @@ export default function TodayScreen() {
   const startOver = (): void =>
     Alert.alert(
       'Start with an empty log?',
-      'The data that could not be read stays on this device. Restore a backup afterwards if you have one.',
+      'The data that could not be read stays on this device. Load a copy afterwards (Season, Records) if you kept one.',
       [
         { text: 'Cancel', style: 'cancel' },
         {
@@ -81,6 +81,7 @@ export default function TodayScreen() {
             <Title color={p.ink}>Today</Title>
             <Text style={{ color: p.faded, fontSize: 15 }}>{longDay(today)}</Text>
           </View>
+          <IconButton icon="search" label="Find a lot" onPress={() => go('/lots')} />
           <IconButton icon="list" label="Farm setup" onPress={() => go('/setup')} />
           <IconButton icon="settings" label="Settings" onPress={() => go('/settings')} />
         </View>

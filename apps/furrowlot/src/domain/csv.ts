@@ -3,23 +3,27 @@ import { lotFileCode, pickNet } from './lots.ts';
 import type { Farm, WeightUnit } from './types.ts';
 import { lengthText, weightText } from './weight.ts';
 
+/** Tells Excel the file is UTF-8, so "Café" does not arrive as "CafÃ©". Other readers skip it. */
+export const BOM = '\uFEFF';
+
 /**
- * One cell. Line breaks become spaces. A cell a spreadsheet would run as a formula gets a leading apostrophe,
- * and anything with a comma or quote is quoted.
+ * One cell. Line breaks become spaces. A cell a spreadsheet would run as a formula gets a leading apostrophe.
+ * Anything with a comma, a quote, a semicolon (the list separator in much of Europe) or a space at either end
+ * is quoted, so it stays one cell wherever the file is opened.
  */
 export function cell(value: string | number): string {
   const flat = String(value).replace(/[\r\n\t]+/g, ' ');
   const safe = /^[=+\-@]/.test(flat) ? `'${flat}` : flat;
-  return /[",]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
+  return /[",;]|^ | $/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
 }
 const row = (cells: readonly (string | number)[]): string => cells.map(cell).join(',');
-const sheet = (rows: readonly string[]): string => `${rows.join('\r\n')}\r\n`;
+const sheet = (rows: readonly string[]): string => `${BOM}${rows.join('\r\n')}\r\n`;
 const clock = (ms: number): string => {
   const d = new Date(ms);
   return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 };
 
-/** Every crate weighed, oldest first. Bed lengths are in metres whatever the app shows. */
+/** Every crate weighed, oldest first. Bed lengths are in metres whatever the app shows, as they were when weighed. */
 export function picksCSV(farm: Farm, unit: WeightUnit): string {
   const beds = new Map(farm.beds.map((b) => [b.id, b]));
   const crops = new Map(farm.crops.map((c) => [c.id, c]));
@@ -48,7 +52,7 @@ export function picksCSV(farm: Farm, unit: WeightUnit): string {
         crop ? lotFileCode(crop.code, p.day) : '',
         crop?.name ?? '',
         bed?.name ?? '',
-        bed ? lengthText(bed.lengthCm, 'm') : '',
+        bed ? lengthText(p.bedCm ?? bed.lengthCm, 'm') : '',
         weightText(p.grossG, unit),
         p.containerId === null ? '' : (containers.get(p.containerId) ?? ''),
         p.count,
@@ -83,7 +87,7 @@ export function dispatchesCSV(farm: Farm, unit: WeightUnit): string {
         crop?.name ?? '',
         dayOf(d.at),
         outlet?.name ?? '',
-        outlet?.kind ?? '',
+        d.kind ?? outlet?.kind ?? '',
         weightText(d.grams, unit),
       ]);
     });

@@ -374,6 +374,39 @@ export function Empty({
   );
 }
 
+/** The same inside a section that already has its heading: a symbol, one line and, where there is one, the way forward. */
+export function Hint({
+  icon,
+  children,
+  action,
+}: {
+  icon: IconName;
+  children: string;
+  action?: ReactNode;
+}) {
+  const p = usePaint();
+  return (
+    <View
+      style={{
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        alignItems: 'center',
+        gap: 12,
+        borderWidth: 1,
+        borderStyle: 'dashed',
+        borderColor: p.rule,
+        borderRadius: CORNER,
+        paddingHorizontal: 12,
+        paddingVertical: 10,
+      }}
+    >
+      <Glyph name={icon} size={26} color={p.soil} weight="light" />
+      <Text style={{ flex: 1, minWidth: 140, color: p.faded, fontSize: 16 }}>{children}</Text>
+      {action}
+    </View>
+  );
+}
+
 /** A typed value with its label above and, where there is one, its unit after. */
 export function Field({
   label,
@@ -417,6 +450,7 @@ export function Line({
   onPress,
   last,
   spoken,
+  disabled,
 }: {
   icon: IconName;
   title: string;
@@ -425,6 +459,8 @@ export function Line({
   onPress?: () => void;
   last?: boolean;
   spoken?: string;
+  /** An action that cannot be used right now: dimmed, and announced as unavailable. */
+  disabled?: boolean;
 }) {
   const p = usePaint();
   const body = (
@@ -457,9 +493,14 @@ export function Line({
   return (
     <Pressable
       onPress={onPress}
+      disabled={disabled}
       accessibilityRole="button"
       accessibilityLabel={spoken}
-      style={({ pressed }) => [frame, { backgroundColor: pressed ? p.press : 'transparent' }]}
+      accessibilityState={{ disabled: Boolean(disabled) }}
+      style={({ pressed }) => [
+        frame,
+        { backgroundColor: pressed ? p.press : 'transparent', opacity: disabled ? 0.4 : 1 },
+      ]}
     >
       {body}
     </Pressable>

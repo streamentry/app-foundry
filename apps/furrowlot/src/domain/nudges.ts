@@ -36,7 +36,8 @@ export const FIRST_HOUR = 6;
 export const LAST_HOUR = 20;
 const HISTORY = 12;
 const BASE_GAP_DAYS = 2;
-const STOP_AFTER_IGNORED = 3;
+/** Ignored notes double the wait, up to this many doublings (16 days). They never switch the notes off. */
+const MAX_BACKOFF = 3;
 const SILENT_AFTER_DAYS = 21;
 const LOOK_AHEAD_DAYS = 14;
 const STALE_AFTER_DAYS = 14;
@@ -51,15 +52,15 @@ export const LINES: Readonly<Record<NudgeKind, readonly string[]>> = {
     '{code} still has {left} with nowhere to go.',
     '{left} of {code} is sitting in the cooler. On paper, at least.',
     'Somebody took {code} or nobody did. {left} is unaccounted for.',
-    '{code}: {left} weighed, none of it sent. The compost heap counts too.',
+    '{code}: {left} still on the table. The compost heap counts too.',
     'The log says {left} of {code} never left the table.',
     '{left} of {code} wants a destination before you forget who had it.',
   ],
   bed: [
-    '{bed} has gone {days} days unpicked. You usually come by every {usual}.',
+    '{bed} has gone {days} days unpicked. You usually come by {usual}.',
     'Nothing from {bed} in {days} days. Last time it gave {last}.',
     '{bed} has been quiet for {days} days. Either it is done or it is bolting.',
-    'You pick {bed} every {usual} days or so. It has been {days} days.',
+    'You pick {bed} {usual} or so. It has been {days} days.',
     '{days} days since {bed} saw a crate. Worth a walk past.',
     '{bed} last gave {last}. That was {days} days ago.',
   ],
@@ -68,7 +69,7 @@ export const LINES: Readonly<Record<NudgeKind, readonly string[]>> = {
     '{total} weighed last week, {cropTotal} of it {crop}.',
     'The week came to {total}. {crop} did the heavy lifting: {cropTotal}.',
     'Seven days, {total}. {crop} led at {cropTotal}.',
-    'Last week added up to {total}. Most of the crates were {crop}.',
+    'Last week added up to {total}. Most of that weight was {crop}.',
     '{total} last week. If it felt like more, blame the {crop}: {cropTotal}.',
   ],
 };
@@ -138,7 +139,7 @@ function bedOn(input: Input, first: string): Candidate | null {
       blanks: {
         bed: bed.name,
         days: String(late.days),
-        usual: String(late.usual),
+        usual: late.usual === 1 ? 'every day' : `every ${late.usual} days`,
         last: formatWeight(late.lastG, input.units.weight),
       },
     };
@@ -176,13 +177,12 @@ function weekOn(input: Input, first: string): Candidate | null {
  */
 export function planNudge(input: Input): Planned | null {
   const { prefs, now, lastOpenAt, log } = input;
-  if (log.ignored >= STOP_AFTER_IGNORED) return null;
   const hour = clampHour(prefs.hour);
   const today = dayOf(now);
   let first = atHour(today, hour) > now ? today : addDays(today, 1);
   const last = log.history.at(-1);
   if (last) {
-    const spaced = addDays(dayOf(last.at), BASE_GAP_DAYS * 2 ** log.ignored);
+    const spaced = addDays(dayOf(last.at), BASE_GAP_DAYS * 2 ** Math.min(MAX_BACKOFF, log.ignored));
     if (spaced > first) first = spaced;
   }
   const order: readonly (Candidate | null)[] = [
@@ -210,7 +210,7 @@ export function planNudge(input: Input): Planned | null {
 
 /**
  * Brings the log up to date. A planned note whose time has passed was delivered and counts as ignored until the
- * app is opened soon after one. `held`: it fell due over the open app, was not shown and is forgotten.
+ * app is opened soon after one. An opening days later takes one off the count. `held`: it fell due over the open app, was not shown and is forgotten.
  */
 export function settleNudges(
   log: NudgeLog,
@@ -229,6 +229,14 @@ export function settleNudges(
         };
   }
   const last = next.history.at(-1);
-  if (opened && last && now - last.at <= ANSWERED_WITHIN_MS) next = { ...next, ignored: 0 };
+  if (opened && last && next.ignored > 0) {
+    // Opened soon after a note: it worked. Opened later: not because of the note, but the grower is back, so the
+    // wait eases one step instead of staying stuck at its longest.
+    const answered = now - last.at <= ANSWERED_WITHIN_MS;
+    next = { ...next, ignored: answered ? 0 : next.ignored - 1 };
+  }
   return next;
 }
+
+/** Turning a note on in Settings is asking for notes: any back-off from earlier silence is forgotten. */
+export const wakeNudges = (log: NudgeLog): NudgeLog => ({ ...log, ignored: 0 });

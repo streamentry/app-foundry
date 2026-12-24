@@ -9,7 +9,7 @@ import {
   type Planned,
   type Sent,
 } from './nudges.ts';
-import type { LengthUnit, WeightUnit } from './types.ts';
+import type { LengthUnit, Units, WeightUnit } from './types.ts';
 
 export interface AppSettings {
   readonly weight: WeightUnit;
@@ -29,6 +29,22 @@ export const DEFAULT_SETTINGS: AppSettings = {
   lastOpenAt: 0,
   log: EMPTY_LOG,
 };
+
+/** The two-letter region of a language tag such as en-US or zh_Hant_TW, or null when it names none. */
+export function regionOf(tag: string | null | undefined): string | null {
+  const part = (tag ?? '')
+    .split(/[-_]/)
+    .slice(1)
+    .find((s) => /^[A-Za-z]{2}$/.test(s));
+  return part ? part.toUpperCase() : null;
+}
+/** Where produce is weighed in pounds and beds measured in feet. */
+const POUNDS_AND_FEET: readonly string[] = ['US', 'LR', 'MM'];
+/** The units a new log starts in. Only a start: Settings changes them. */
+export const defaultUnits = (region: string | null): Units =>
+  region !== null && POUNDS_AND_FEET.includes(region)
+    ? { weight: 'lb', length: 'ft' }
+    : { weight: 'kg', length: 'm' };
 
 type Raw = Record<string, unknown>;
 const record = (v: unknown): Raw =>
@@ -61,8 +77,11 @@ function log(v: unknown): NudgeLog {
   return { planned: planned(r.planned), history, ignored: count(r.ignored) ? r.ignored : 0 };
 }
 
-/** Saved preferences, with anything missing or odd replaced by its default. Never throws. */
-export function parseSettings(raw: string | null): AppSettings {
+/**
+ * Saved preferences, with anything missing or odd replaced by its default. Never throws. `region` is the
+ * device's: it decides the units only while none have been saved.
+ */
+export function parseSettings(raw: string | null, region: string | null = null): AppSettings {
   let doc: unknown = null;
   try {
     doc = raw === null ? null : JSON.parse(raw);
@@ -71,7 +90,7 @@ export function parseSettings(raw: string | null): AppSettings {
   }
   const r = record(doc);
   const n = record(r.nudges);
-  const d = DEFAULT_SETTINGS;
+  const d = { ...DEFAULT_SETTINGS, ...defaultUnits(region) };
   const hour =
     typeof n.hour === 'number' &&
     Number.isInteger(n.hour) &&

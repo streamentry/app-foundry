@@ -90,7 +90,7 @@ test('at most one a day, and at least two days after the last one', () => {
   assert.equal(dayOf(n.at), '2026-07-17');
 });
 
-test('ignored notes come less often, then stop', () => {
+test('ignored notes come less often, up to a longest wait', () => {
   const f = pick(farmOf(), '2026-07-15', 'carrot', 'b1', 13_000);
   const last = { kind: 'unsent', line: 0, at: at('2026-07-15', 7) };
   const prefs = { ...ALL, week: false };
@@ -104,10 +104,16 @@ test('ignored notes come less often, then stop', () => {
     prefs,
   });
   assert.equal(dayOf(twice.at), '2026-07-23');
-  assert.equal(
-    plan(f, at('2026-07-15', 16), { log: { planned: null, history: [last], ignored: 3 }, prefs }),
-    null,
-  );
+  // The review of 2026-12-24 found that stopping for good left the switches on and the notes dead. The wait
+  // now tops out at 16 days; three weeks without opening the app is what silences them.
+  const f2 = pick(f, '2026-07-29', 'carrot', 'b1', 13_000);
+  for (const ignored of [3, 7]) {
+    const n = plan(f2, at('2026-07-15', 16), {
+      log: { planned: null, history: [last], ignored },
+      prefs,
+    });
+    assert.equal(dayOf(n.at), '2026-07-31');
+  }
 });
 
 test('after three weeks without opening the app it goes silent', () => {
@@ -153,7 +159,12 @@ test('settling counts a delivered note as ignored until the app is opened', () =
   const opened = settleNudges(due, at('2026-07-16', 9), { opened: true, held: false });
   assert.equal(opened.ignored, 0);
   const late = settleNudges(due, at('2026-07-20', 9), { opened: true, held: false });
-  assert.equal(late.ignored, 1, 'opening days later was not because of the note');
+  assert.equal(late.ignored, 0, 'opening days later takes one off the count');
+  const stuck = settleNudges({ ...due, ignored: 3 }, at('2026-07-20', 9), {
+    opened: true,
+    held: false,
+  });
+  assert.equal(stuck.ignored, 2);
 });
 
 test('a note that fell due over the open app was never shown and does not count', () => {

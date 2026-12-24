@@ -4,7 +4,7 @@ import { Stack, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTrack } from '@foundry/telemetry';
 import { act } from '../src/act.ts';
-import { addDispatch, removeDispatch, saveDispatch } from '../src/domain/farm.ts';
+import { MAX_LOT_GRAMS, addDispatch, removeDispatch, saveDispatch } from '../src/domain/farm.ts';
 import { pressKey } from '../src/domain/keypad.ts';
 import { lotLabel, lotOf } from '../src/domain/lots.ts';
 import type { Dispatch } from '../src/domain/types.ts';
@@ -14,7 +14,7 @@ import { newId } from '../src/ids.ts';
 import { back, go } from '../src/nav.ts';
 import { review } from '../src/review.ts';
 import { askAboutNotes } from '../src/askAboutNotes.ts';
-import { getSnapshot, useFarm } from '../src/store.ts';
+import { getSnapshot, markAdded, useFarm } from '../src/store.ts';
 import { Keypad } from '../src/ui/Keypad.tsx';
 import { ColumnHead, Empty, IconButton, MainAction, QuietAction, TagRow } from '../src/ui/kit.tsx';
 import { CORNER, sides, usePaint } from '../src/ui/theme.ts';
@@ -34,7 +34,7 @@ export default function SendScreen() {
     day = '',
     id,
   } = useLocalSearchParams<{ crop?: string; day?: string; id?: string }>();
-  const { farm, settings } = useFarm();
+  const { farm, settings, added } = useFarm();
   const unit = settings.weight;
   const lot = lotOf(farm, cropId, day);
   const crop = farm.crops.find((c) => c.id === cropId);
@@ -55,7 +55,13 @@ export default function SendScreen() {
     editing?.outletId ?? outlets[0]?.id ?? null,
   );
   const [text, setText] = useState<string>(weightText(editing?.grams ?? roomG, unit));
-  // A destination added from here is chosen when the screen comes back.
+  // A destination added from here is the one meant: it is chosen when the screen comes back.
+  useEffect(() => {
+    if (!added) return;
+    if (added.kind === 'outlet' && farm.outlets.some((o) => o.id === added.id))
+      setOutletId(added.id);
+    markAdded(null);
+  }, [added, farm]);
   useEffect(() => {
     if (outletId === null && outlets[0]) setOutletId(outlets[0].id);
   }, [outletId, outlets]);
@@ -70,22 +76,31 @@ export default function SendScreen() {
     );
 
   const code = lotLabel(crop.code, lot.day, today);
-  const typed = parseWeight(text, unit);
-  // "All of it" typed back in pounds can be a gram off; it still means all of it.
+  const outlet = outlets.find((o) => o.id === outletId);
+  const typed = parseWeight(text, unit, MAX_LOT_GRAMS);
+  // Text nobody changed keeps the grams it stood for: an entry opened in another unit is saved as it was, and
+  // "All of it" in pounds, which can read a gram off, still means all of it.
   const grams =
-    typed !== null && weightText(typed, unit) === weightText(roomG, unit) ? roomG : typed;
+    editing && text === weightText(editing.grams, unit)
+      ? editing.grams
+      : typed !== null && weightText(typed, unit) === weightText(roomG, unit)
+        ? roomG
+        : typed;
+  const unread = text !== '' && typed === null;
   const over = grams !== null && grams > roomG;
-  const valid = outletId !== null && grams !== null && grams > 0 && !over;
+  const valid = outlet !== undefined && grams !== null && grams > 0 && !over;
 
   const save = (): void => {
-    if (!valid || grams === null || outletId === null) return;
+    if (!valid || grams === null) return;
     const entry: Dispatch = {
       id: editing?.id ?? newId(),
       cropId: lot.cropId,
       day: lot.day,
-      outletId,
+      outletId: outlet.id,
       grams,
       at: editing?.at ?? Date.now(),
+      // What kind of destination it is now; an entry that stays with its destination keeps what it had.
+      kind: editing && editing.outletId === outlet.id ? (editing.kind ?? outlet.kind) : outlet.kind,
     };
     if (!act((f) => (editing ? saveDispatch(f, entry) : addDispatch(f, entry)))) return;
     saved();
@@ -130,7 +145,8 @@ export default function SendScreen() {
         }}
       />
       <ScrollView
-        contentContainerStyle={{ ...sides(inset), paddingTop: 8, paddingBottom: 16, gap: 14 }}
+        style={{ flex: 1 }}
+        contentContainerStyle={{ ...sides(inset), paddingTop: 8, paddingBottom: 12, gap: 14 }}
         keyboardShouldPersistTaps="handled"
       >
         <View style={{ gap: 6 }}>
@@ -168,7 +184,18 @@ export default function SendScreen() {
             />
           )}
         </View>
-
+      </ScrollView>
+      <View
+        style={{
+          ...sides(inset),
+          paddingTop: 10,
+          paddingBottom: inset.bottom + 10,
+          borderTopWidth: 1,
+          borderColor: p.rule,
+          backgroundColor: p.paper,
+          gap: 8,
+        }}
+      >
         <View
           accessible
           accessibilityLiveRegion="polite"
@@ -179,14 +206,14 @@ export default function SendScreen() {
             borderColor: over ? p.cull : p.rule,
             borderRadius: CORNER,
             paddingHorizontal: 14,
-            paddingVertical: 10,
+            paddingVertical: short ? 6 : 8,
             gap: 2,
           }}
         >
           <Text style={{ color: p.faded, fontSize: 14 }}>{`${crop.name} to send`}</Text>
           <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 8 }}>
             <Stamp
-              size={short ? 40 : 52}
+              size={short ? 36 : 46}
               color={text === '' ? p.faded : p.ink}
               numberOfLines={1}
               adjustsFontSizeToFit
@@ -200,14 +227,16 @@ export default function SendScreen() {
           </View>
           <Text
             style={{
-              color: over ? p.cull : p.faded,
+              color: over || unread ? p.cull : p.faded,
               fontSize: 15,
-              fontWeight: over ? '600' : '400',
+              fontWeight: over || unread ? '600' : '400',
             }}
           >
             {over
               ? `Only ${formatWeight(roomG, unit)} is left in this lot.`
-              : `of ${formatWeight(roomG, unit)} left`}
+              : unread
+                ? 'More than any lot holds. Check the decimal point.'
+                : `of ${formatWeight(roomG, unit)} left`}
           </Text>
         </View>
         <QuietAction
@@ -217,18 +246,7 @@ export default function SendScreen() {
           onPress={() => setText(weightText(roomG, unit))}
           disabled={roomG <= 0}
         />
-        <Keypad onKey={(key) => setText((t) => pressKey(t, key))} keyHeight={short ? 50 : 60} />
-      </ScrollView>
-      <View
-        style={{
-          ...sides(inset),
-          paddingTop: 10,
-          paddingBottom: inset.bottom + 10,
-          borderTopWidth: 1,
-          borderColor: p.rule,
-          backgroundColor: p.paper,
-        }}
-      >
+        <Keypad onKey={(key) => setText((t) => pressKey(t, key))} keyHeight={short ? 48 : 54} />
         <MainAction
           label={editing ? 'Save' : 'Send'}
           icon="truck"

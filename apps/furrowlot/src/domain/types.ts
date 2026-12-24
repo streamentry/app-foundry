@@ -47,6 +47,8 @@ export interface Pick {
   readonly count: number;
   /** Weight of one container when this was weighed; later changes to the container leave it alone. */
   readonly tareG: number;
+  /** Length of the bed when this was weighed. Missing on crates saved before lengths were recorded. */
+  readonly bedCm?: number;
 }
 
 /** Part of a lot going somewhere. */
@@ -58,6 +60,8 @@ export interface Dispatch {
   readonly outletId: string;
   readonly grams: number;
   readonly at: number;
+  /** What kind of destination it was then. Missing on entries saved before kinds were recorded. */
+  readonly kind?: OutletKind;
 }
 
 export interface Farm {

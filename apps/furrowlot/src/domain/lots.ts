@@ -96,3 +96,36 @@ export const unsentLots = (farm: Farm): readonly Lot[] =>
   lotsOf(farm)
     .filter((l) => l.leftG > 0)
     .reverse();
+
+export interface LotFilter {
+  /** Part of a lot code, a crop, a bed or a month-and-day, in any case. */
+  readonly query?: string;
+  /** Only lots with a part sent there. */
+  readonly outletId?: string | null;
+  readonly unsentOnly?: boolean;
+}
+const squash = (text: string): string => text.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+/** Lots matching every part of the filter, newest first. An empty filter is every lot. */
+export function findLots(farm: Farm, filter: LotFilter): readonly Lot[] {
+  const words = (filter.query ?? '').split(/\s+/).map(squash).filter(Boolean);
+  const crops = new Map(farm.crops.map((c) => [c.id, c]));
+  const beds = new Map(farm.beds.map((b) => [b.id, b.name]));
+  return lotsOf(farm).filter((lot) => {
+    if (filter.unsentOnly && lot.leftG <= 0) return false;
+    if (filter.outletId && !lot.dispatches.some((d) => d.outletId === filter.outletId))
+      return false;
+    if (words.length === 0) return true;
+    const crop = crops.get(lot.cropId);
+    const hay = squash(
+      [
+        crop ? lotFileCode(crop.code, lot.day) : '',
+        crop?.name ?? '',
+        lot.day,
+        ...lot.bedIds.map((id) => beds.get(id) ?? ''),
+      ].join(' '),
+    );
+    // "car 0710" and "CAR-0710" both find the lot: the words are looked for run together and one by one.
+    return hay.includes(words.join('')) || words.every((w) => hay.includes(w));
+  });
+}

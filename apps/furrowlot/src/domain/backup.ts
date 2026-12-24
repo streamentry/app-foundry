@@ -1,5 +1,5 @@
 import { isDay } from './dates.ts';
-import { CODE, LIMITS, MAX_COUNT, MAX_NAME, MAX_TARE } from './farm.ts';
+import { CODE, LIMITS, MAX_COUNT, MAX_LOT_GRAMS, MAX_NAME, MAX_TARE } from './farm.ts';
 import { lotKey, pickNet } from './lots.ts';
 import {
   OUTLET_KINDS,
@@ -43,8 +43,10 @@ const flag = (v: unknown, what: string): boolean => {
   need(typeof v === 'boolean', what);
   return v;
 };
+/** The first moment of 2200: later than any day the log accepts. */
+export const MAX_TIME = Date.UTC(2200, 0, 1);
 const time = (v: unknown): number => {
-  need(typeof v === 'number' && Number.isFinite(v) && v >= 0, 'time');
+  need(typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= MAX_TIME, 'time');
   return v;
 };
 const day = (v: unknown): string => {
@@ -75,10 +77,13 @@ export function parseContainer(v: unknown): Container {
   const r = record(v, 'container');
   return { ...listed(r, 'container'), tareG: whole(r.tareG, 0, MAX_TARE, 'container weight') };
 }
+const kind = (v: unknown): OutletKind => {
+  need(OUTLET_KINDS.includes(v as OutletKind), 'destination kind');
+  return v as OutletKind;
+};
 export function parseOutlet(v: unknown): Outlet {
   const r = record(v, 'destination');
-  need(OUTLET_KINDS.includes(r.kind as OutletKind), 'destination kind');
-  return { ...listed(r, 'destination'), kind: r.kind as OutletKind };
+  return { ...listed(r, 'destination'), kind: kind(r.kind) };
 }
 export function parsePick(v: unknown): Pick {
   const r = record(v, 'crate');
@@ -92,6 +97,7 @@ export function parsePick(v: unknown): Pick {
     containerId: r.containerId === null ? null : id(r.containerId, 'crate container'),
     count: whole(r.count, 0, MAX_COUNT, 'container count'),
     tareG: whole(r.tareG, 0, MAX_TARE, 'container weight'),
+    ...(r.bedCm === undefined ? {} : { bedCm: whole(r.bedCm, MIN_CM, MAX_CM, 'crate bed length') }),
   };
   need(pick.containerId !== null || pick.tareG === 0, 'container weight');
   need(pickNet(pick) > 0, 'net weight');
@@ -104,8 +110,9 @@ export function parseDispatch(v: unknown): Dispatch {
     cropId: id(r.cropId, 'sent crop'),
     day: day(r.day),
     outletId: id(r.outletId, 'sent destination'),
-    grams: whole(r.grams, 1, MAX_GRAMS, 'sent weight'),
+    grams: whole(r.grams, 1, MAX_LOT_GRAMS, 'sent weight'),
     at: time(r.at),
+    ...(r.kind === undefined ? {} : { kind: kind(r.kind) }),
   };
 }
 

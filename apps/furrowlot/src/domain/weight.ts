@@ -13,19 +13,30 @@ export const netGrams = (grossG: number, tareG: number, count: number): number =
   Math.max(0, grossG - tareG * count);
 
 const NUMBER = /^(\d+([.,]\d*)?|[.,]\d+)$/;
+/**
+ * "1,000" could be a thousand or one: a comma after a whole number above zero, followed by exactly three digits.
+ * It is refused instead of guessed. "0,125" can only be a decimal.
+ */
+export const ambiguousNumber = (text: string): boolean => /^0*[1-9]\d*,\d{3}$/.test(text.trim());
+export const AMBIGUOUS =
+  'Is that a thousand or a decimal? Type it without the comma, or with a point.';
 function typed(text: string): number | null {
   const t = text.trim();
-  if (!NUMBER.test(t)) return null;
+  if (!NUMBER.test(t) || ambiguousNumber(t)) return null;
   const n = Number(t.replace(',', '.'));
   return Number.isFinite(n) ? n : null;
 }
 
 /** Grams for a weight typed in the unit, or null when it is not a number the scale could show. */
-export function parseWeight(text: string, unit: WeightUnit): number | null {
+export function parseWeight(
+  text: string,
+  unit: WeightUnit,
+  max: number = MAX_GRAMS * 10,
+): number | null {
   const n = typed(text);
   if (n === null) return null;
   const grams = Math.round(unit === 'kg' ? n * 1000 : n * G_PER_LB);
-  return grams <= MAX_GRAMS * 10 ? grams : null;
+  return grams <= max ? grams : null;
 }
 
 const trim = (hundredths: number, group: boolean): string => {
@@ -54,8 +65,28 @@ export function parseLength(text: string, unit: LengthUnit): number | null {
 }
 const lengthHundredths = (cm: number, unit: LengthUnit): number =>
   Math.round(unit === 'm' ? cm : (cm / CM_PER_FT) * 100);
+/** To two decimals, so what is shown is what is typed back: 30.25 m stays 30.25 m. */
 export const lengthText = (cm: number, unit: LengthUnit): string =>
-  trim(Math.round(lengthHundredths(cm, unit) / 10) * 10, false);
+  trim(lengthHundredths(cm, unit), false);
+
+/**
+ * The grams to save for a field that opened showing a stored weight. Untouched text keeps the stored grams
+ * exactly: a weight recorded in kilograms and merely shown in pounds must not come back a gram off.
+ */
+export function keptWeight(
+  text: string,
+  unit: WeightUnit,
+  stored: number | null,
+  max?: number,
+): number | null {
+  if (stored !== null && text.trim() === weightText(stored, unit)) return stored;
+  return parseWeight(text, unit, max);
+}
+/** The same for a bed length. */
+export function keptLength(text: string, unit: LengthUnit, stored: number | null): number | null {
+  if (stored !== null && text.trim() === lengthText(stored, unit)) return stored;
+  return parseLength(text, unit);
+}
 export const formatLength = (cm: number, unit: LengthUnit): string =>
   `${lengthText(cm, unit)} ${unit}`;
 

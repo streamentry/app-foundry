@@ -71,6 +71,7 @@ export default function RootLayout() {
         <Stack.Screen name="(tabs)" options={{ headerShown: false, title: 'Furrowlot' }} />
         <Stack.Screen name="weigh" options={{ title: 'Weigh' }} />
         <Stack.Screen name="lot" options={{ title: 'Lot' }} />
+        <Stack.Screen name="lots" options={{ title: 'All lots' }} />
         <Stack.Screen name="send" options={{ title: 'Send' }} />
         <Stack.Screen name="bed" options={{ title: 'Bed' }} />
         <Stack.Screen name="setup" options={{ title: 'Farm setup' }} />
