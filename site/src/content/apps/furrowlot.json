@@ -1,0 +1,62 @@
+{
+  "id": "furrowlot",
+  "primaryQuery": "farm harvest log",
+  "h1": "Furrowlot: a farm harvest log by bed and lot",
+  "answer": "Furrowlot is a free harvest log for iPhone, iPad and Android, made for market gardens and small vegetable farms. Type what the scale shows and it takes off the crates, files each crate under the lot of its crop and day, and records which bed it came from and where every lot went. It works offline with no account.",
+  "facts": {
+    "price": "Free. No ads or in-app purchases",
+    "highlight": "Every lot shows its beds and where each part went",
+    "export": "Harvest CSV, sent CSV and a backup file",
+    "reminders": "Optional, off until you allow them"
+  },
+  "bestFor": [
+    "Market gardeners who weigh crates at a wash and pack table",
+    "Growers selling to a market, a box scheme and a few kitchens",
+    "Anyone who wants yield for each metre or foot of bed"
+  ],
+  "notFor": [
+    "Certified traceability, food-safety or organic records. It is your own notebook.",
+    "Planting plans, label printing, orders or several people editing one log."
+  ],
+  "steps": [
+    {
+      "title": "Name beds and crops",
+      "text": "Give each bed its length and each crop a three-letter code. Add your crates with their empty weight."
+    },
+    {
+      "title": "Weigh each crate",
+      "text": "Choose the crop and bed and type what the scale shows. The net joins that day's lot, and the code goes on the crate."
+    },
+    {
+      "title": "Send each lot",
+      "text": "Mark where each part went: a market, a box scheme, a kitchen or the compost heap. See what is left."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is Furrowlot free?",
+      "a": "Yes. Furrowlot is free, CSV export and backup included, with no ads, no subscriptions, no in-app purchases and no account."
+    },
+    {
+      "q": "Does Furrowlot work offline?",
+      "a": "Yes. Weighing crates, sending lots, the field view and the season totals all work with no internet or signal."
+    },
+    {
+      "q": "How is the net weight worked out?",
+      "a": "From what the scale shows, minus the empty weight of the container times the number of containers on the scale. Choose Loose when nothing needs taking off. The net is shown before you save."
+    },
+    {
+      "q": "What is a lot?",
+      "a": "Everything of one crop harvested on one day. Its code is the crop code and the month and day, such as CAR-0715. A lot lists its beds and crates and cannot send more than it weighs."
+    },
+    {
+      "q": "Where is my log stored?",
+      "a": "On your device. There is no cloud sync and no third-party tracking. Exports and backups are created only when you ask. Anonymous usage statistics are on until you turn them off in Settings."
+    },
+    {
+      "q": "Can it serve as a food-safety or organic record?",
+      "a": "No. Furrowlot is your own notebook. It is not a certified traceability or food-safety record system and does not claim to meet any rule or standard."
+    }
+  ],
+  "related": ["coldhold", "pricerung"]
+}

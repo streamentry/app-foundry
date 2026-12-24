@@ -1,0 +1,63 @@
+---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Hatchpar privacy"
+  description="How Hatchpar stores your menu, pitches and days. Read what is stored, where it stays, what is sent and how to delete it."
+  path="/hatchpar/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Privacy · Hatchpar</p>
+    <h1>Your prep lists stay on your device.</h1>
+    <p class="updated-line">Effective 24 December 2026</p>
+
+    {!supportEmail && (
+      <aside class="draft-notice" aria-label="Publication status">
+        <strong>Pre-release notice</strong>
+        <p>The privacy contact is not set yet. This page is not ready to serve as the store privacy policy.</p>
+      </aside>
+    )}
+
+    <div class="prose-block">
+      <h2>What the app stores</h2>
+      <p>
+        Your menu items with their unit, batch size, guess and how long leftovers may be used; pitch names and hours; for
+        each day the date, the customers you expected and served, and what was on hand, made, left over or sold out; and
+        your settings. These are kept in a local database on your device. Hatchpar has no account, cloud sync,
+        advertising or third-party tracking, and Tini Apps does not receive your lists.
+      </p>
+
+      <h2>Purchases</h2>
+      <p>Hatchpar is free. It has no purchases, no subscriptions and no payment details of any kind.</p>
+
+      <h2>Reminders</h2>
+      <p>
+        Reminders are off until you turn them on, and the app asks for notification permission only then. They are
+        local notifications scheduled on the device. They can show an item name, a pitch name and a customer count on your lock screen.
+        No push token is created or sent anywhere. If you decline, the app keeps working.
+      </p>
+
+      <h2>Export, backup and deletion</h2>
+      <p>
+        CSV exports, shared lists and backup files are created only when you ask, and passed to the system share sheet; the
+        destination you choose may keep its own copy. Restoring a backup replaces what is on the device after you confirm.
+        Settings → Delete everything removes your menu, pitches and days after a confirmation. Your settings stay. A CSV or
+        backup you made may remain in the app's temporary files until the system clears them. Deleting the app removes
+        all of its data unless your operating system keeps it in a device backup.
+      </p>
+
+      <h2>Children</h2>
+      <p>Hatchpar is not directed to children and does not knowingly collect information from them.</p>
+
+      <UsageStatistics appName="Hatchpar" />
+
+      <h2>Contact</h2>
+      {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </div>
+  </article>
+</SiteLayout>
