@@ -1,0 +1,35 @@
+{
+  "product": "Hatchpar",
+  "type": "app",
+  "bundle_id": "app.runlumi.tiniapps.hatchpar",
+  "version": "1.0.0",
+  "build": "1",
+  "commit": null,
+  "stage": "building",
+  "demand_validated": false,
+  "updated_at": "2026-12-24T09:15:00+07:00",
+  "stores": {
+    "app_store": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "gate_failed",
+      "reason": "No screen has been seen on iOS: the simulator tool refused this session (\"Mobile simulator tools require an attended session, and nobody is at this one.\"). A browser preview with stubbed native parts was looked at instead; it is not device evidence. Also missing: physical-device QA, scored QA checklist, performance measurements, evidence that it beats rivals, screenshots, deployed privacy and support pages, a signed build and release:check. Separately, all submissions by launch-factory are stopped since Apple rejected Billable for Mac under guideline 4.3(a) on 2026-12-23 at 23:03, until the owner responds. App Store Connect: not checked for this product; no app record was created.",
+      "next_action": "Run the main flow in the iOS simulator in a session the owner starts by hand, and fix what it shows.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": null
+    },
+    "google_play": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "gate_failed",
+      "reason": "The app was not run on any Android device or emulator, and no native Android build was made; only the JavaScript bundle builds. The same evidence as for the App Store is missing. Finished products already waiting for a Play record come first. Play Console: not checked.",
+      "next_action": "Build the Android app and run it on a phone or emulator in a session the owner starts by hand.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": null
+    }
+  }
+}
