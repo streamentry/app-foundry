@@ -1,0 +1,35 @@
+{
+  "product": "Skeinlot",
+  "type": "app",
+  "bundle_id": "app.runlumi.tiniapps.skeinlot",
+  "version": "1.0.0",
+  "build": "1",
+  "commit": "37ea7e756dd408442e8105ac4b274983f09cbdd8",
+  "stage": "built",
+  "demand_validated": false,
+  "updated_at": "2026-12-24T20:10:00+07:00",
+  "stores": {
+    "app_store": {
+      "status": "uploaded",
+      "published": false,
+      "store_id": "6851705263",
+      "reason_code": "gate_failed",
+      "reason": "Build 1.0.0 (1) was uploaded on 2026-12-24 at 20:03 at the owner's request and Apple shows it as VALID (API read at 20:05); it is in TestFlight, not submitted for review. The app record was created the same evening (name 'Skeinlot: Yarn Stash Tracker', SKU tiniapps-skeinlot). No TestFlight group or tester exists for the app yet. Not submitted because no simulator or device has shown a screen (the simulator tool refused this session again at 19:55), so there are no screenshots, no device QA, no scored checklist, no performance figures, no rival comparison and no release:check; the listing, App Privacy answers and age rating are not entered. The built tree equals the squash merge 37ea7e75 (no diff to main when built).",
+      "next_action": "The owner runs build 1 from TestFlight on an iPhone; then screenshots and the checklist in a session the owner starts by hand.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": "2026-12-24T20:05:00+07:00"
+    },
+    "google_play": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "gate_failed",
+      "reason": "Bundled (JavaScript export exit 0, 2026-12-24 18:50) but never run on Android and no native build made. The same gates are missing as for the App Store, and launch-factory submissions of new products are stopped after Apple's 4.3(a) rejection of Billable for Mac until the owner responds. Play Console: not checked.",
+      "next_action": "Run an Android build on a phone or emulator in a session the owner starts by hand.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": null
+    }
+  }
+}

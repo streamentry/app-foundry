@@ -1,0 +1,69 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Furrowlot support"
+  description="Answers about weighing crates, container weights, lot codes, sending lots, bed yields, notes and backups in Furrowlot."
+  path="/furrowlot/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Support · Furrowlot</p>
+    <h1>Help with Furrowlot</h1>
+
+    <div class="faq-list">
+      <section>
+        <h2>What do I set up first?</h2>
+        <p>One bed with its length and one crop. Add a container with its empty weight if you weigh in crates, and a destination when you first send a lot. Everything can be added later from the Weigh screen.</p>
+      </section>
+      <section>
+        <h2>How is the net weight worked out?</h2>
+        <p>What the scale shows, minus the empty weight of the container times the number of containers on the scale. Choose Loose if nothing needs taking off. The net is shown before you save.</p>
+      </section>
+      <section>
+        <h2>What is a lot?</h2>
+        <p>Everything of one crop harvested on one day. Its code is the crop's three-letter code and the month and day, so carrots picked on 15 July are CAR-0715. Lots from another year show the year as well.</p>
+      </section>
+      <section>
+        <h2>Why can I not change a crop's code?</h2>
+        <p>Once crates carry a code, changing it would make the crates in the cooler disagree with the log. Add a new crop if you need a new code.</p>
+      </section>
+      <section>
+        <h2>It will not let me send that much.</h2>
+        <p>A lot cannot send more than it weighs. If the lot really was heavier, open the crate entry and correct its weight first.</p>
+      </section>
+      <section>
+        <h2>I weighed a crate against the wrong bed.</h2>
+        <p>Right after saving, tap the undo arrow next to the lot code. Later, open the lot, tap the crate entry and change it. A crate cannot be deleted while more has been sent from its lot than would be left.</p>
+      </section>
+      <section>
+        <h2>How is the Field drawn?</h2>
+        <p>Each strip is as wide as the bed is long, against your longest bed. The green part is that bed's weight for each metre or foot this season, against your best bed. Tap a strip for its crops and crates.</p>
+      </section>
+      <section>
+        <h2>I deleted a bed but it is still in old lots.</h2>
+        <p>A bed, crop, container or destination that is part of a record is kept there and no longer offered for new entries. One that was never used is removed.</p>
+      </section>
+      <section>
+        <h2>Why did a note not arrive?</h2>
+        <p>There is at most one a day and usually one every two days. They become rarer if you ignore them, down to one every sixteen days, and stop if the app has not been opened for three weeks. Turning a note on again in Settings starts them afresh. Check that notifications are allowed for Furrowlot in your device settings.</p>
+      </section>
+      <section>
+        <h2>How do I move to a new phone?</h2>
+        <p>On the Season tab, under Records, choose Keep a copy and put the file somewhere you trust. On the new phone choose Load a copy in the same place. Loading replaces what is already on that phone after you confirm.</p>
+      </section>
+      <section>
+        <h2>Can I use it as my food-safety or organic record?</h2>
+        <p>Furrowlot is your own notebook. It is not a certified traceability or food-safety record system and does not claim to meet any rule or standard.</p>
+      </section>
+    </div>
+
+    <section class="contact-block">
+      <h2>Need something else?</h2>
+      {supportEmail ? <p>Email <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </section>
+  </article>
+</SiteLayout>

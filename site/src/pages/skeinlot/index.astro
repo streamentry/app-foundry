@@ -1,0 +1,70 @@
+---
+import ProductPage from '../../components/product/ProductPage.astro';
+
+export const prerender = true;
+---
+
+<ProductPage
+  id="skeinlot"
+  title="Skeinlot: Yarn Stash Tracker with a Dye Lot Check"
+  description="Find out whether one dye lot in your stash covers the project, hold those skeins, and see how many more to buy of which lot. Free, for knitters and crocheters."
+>
+  <Fragment slot="lede">Seven skeins of green in the bin are not seven skeins if they come from two dye lots.</Fragment>
+
+  <section class="prose-block">
+    <h2>It answers in a sentence</h2>
+    <p>
+      Say you own 7 skeins of lot 5120, 4 of lot 4471 and 3 of lot 4502, all the same yarn and color. These are the
+      answers for three patterns:
+    </p>
+    <dl>
+      <dt><strong>A pullover that takes 6.</strong></dt>
+      <dd>One lot covers it: 5120.</dd>
+      <dt><strong>A long cardigan that takes 8.5.</strong></dt>
+      <dd>Short 1.5 in lot 5120. Buy 2 of 5120, or 9 from one new lot. There is enough if you mix lots.</dd>
+      <dt><strong>A child's vest that takes 3.</strong></dt>
+      <dd>One lot covers it: 4502. The smallest lot that is big enough goes first, so 5120 stays whole for a sweater.</dd>
+    </dl>
+
+    <h2>Held yarn is not free yarn</h2>
+    <p>
+      Once you hold skeins for a project, a stitched line appears under them and the free number goes down. The next
+      project is only offered what is left. Finish or drop a project, and whatever it still held is free again.
+    </p>
+
+    <h2>It knows where you began</h2>
+    <p>
+      Work two skeins of lot 4471 into the back, and the sleeves are checked against 4471, even if you have let go of
+      the rest in the meantime. If yarn is only held and a bigger lot turns up that covers everything, it offers to
+      switch.
+    </p>
+
+    <h2>You point at skeins</h2>
+    <p>
+      Lots are drawn skein by skein in a shade you pick. To enter four, touch the fourth. A half or a tenth more is a
+      button, and for a sack of forty you can type the number. A leftover ball can go on the kitchen scale: with the
+      weight of a full skein, the app works out how much is left.
+    </p>
+  </section>
+
+  <section class="prose-block" slot="details">
+    <h2>What it leaves out</h2>
+    <p>
+      There is no label scanner, no Ravelry import, no photo album, no pattern library and no row counter. Each device
+      keeps its own stash; a backup file moves it to another one, where it replaces what was there. The yarn list also comes out as CSV; projects
+      and notes are in the backup only.
+    </p>
+    <h2>Nudges, if you like</h2>
+    <p>
+      After your first hold the app asks whether it may nudge you, at most once in three days: a project that has been
+      short of yarn for a week, skeins put by for something nobody has touched in a month, or a last scrap that could
+      become a stripe. Say no and there are none.
+    </p>
+    <h2>Your stash and our statistics</h2>
+    <p>
+      The stash is stored on your device. We receive anonymous usage statistics, on from the start and switched off in
+      Settings, and never the yarns, projects or notes you enter. The <a href="/apps/skeinlot/privacy/">privacy page</a>
+      has the full list.
+    </p>
+  </section>
+</ProductPage>

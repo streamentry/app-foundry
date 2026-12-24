@@ -1,0 +1,58 @@
+{
+  "id": "hatchpar",
+  "primaryQuery": "food truck prep list",
+  "h1": "Hatchpar: a food truck prep list that learns from your days",
+  "answer": "Hatchpar is a free prep list for iPhone, iPad and Android, for food trucks, market stalls and small caterers. Enter the customers you expect and it works out how much of each item to make, from past days at that pitch, leftovers and what ran out. It works offline with no account.",
+  "facts": {
+    "price": "Free. No ads or in-app purchases",
+    "highlight": "Counts the demand you missed when an item ran out",
+    "export": "Prep list as text, CSV history and a backup file",
+    "reminders": "Optional, off until you turn them on"
+  },
+  "bestFor": [
+    "Food truck owners who prep the night before or the same morning",
+    "Stalls that trade at several pitches with different crowds",
+    "Anyone who keeps selling out of one item and binning another"
+  ],
+  "notFor": [
+    "Food safety records. Use a temperature log for those.",
+    "Recipe costing, till sales or several people editing one list."
+  ],
+  "steps": [
+    {
+      "title": "List what you prep",
+      "text": "Give each item a unit, a batch size and your best guess per 100 customers."
+    },
+    {
+      "title": "Plan a day",
+      "text": "Choose the pitch and the customers you expect. Tick each pan when it is made."
+    },
+    {
+      "title": "Close the day",
+      "text": "Note what was left and what ran out, and when. The next list uses it."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is Hatchpar free?",
+      "a": "Yes. Hatchpar is free, with no ads, no subscriptions, no in-app purchases and no account."
+    },
+    {
+      "q": "Does Hatchpar work offline?",
+      "a": "Yes. Planning a day, ticking items and closing the day all work with no internet or signal."
+    },
+    {
+      "q": "How does it handle an item that sold out?",
+      "a": "It uses the time it ran out. If 10 kg was gone halfway through the service, about 20 kg was wanted. The estimate assumes customers come evenly and is limited to four times what you had."
+    },
+    {
+      "q": "Where are my lists stored?",
+      "a": "On your device. There is no cloud sync and no third-party tracking. Exports and backups are created only when you ask. Anonymous usage statistics are on until you turn them off in Settings."
+    },
+    {
+      "q": "Does it say whether leftovers are safe?",
+      "a": "No. You set how many days each item may be used, following your own food safety plan. Older leftovers are left out of the next list."
+    }
+  ],
+  "related": ["pricerung", "coldhold", "swapscale"]
+}

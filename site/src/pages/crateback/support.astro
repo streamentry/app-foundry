@@ -1,0 +1,84 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Crateback support"
+  description="A first round with Crateback in five moves, and what to do when a count is wrong, a customer stops or the phone changes."
+  path="/crateback/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Crateback · Support</p>
+    <h1>Getting the count right</h1>
+
+    <div class="prose-block">
+      <h2>Your first round</h2>
+      <ol>
+        <li>Add a crate type, for example "Milk crate".</li>
+        <li>Add the customer at your first door.</li>
+        <li>Tap the customer. Touch Out once for each crate you leave and Back once for each one you take.</li>
+        <li>Look at the number the customer will hold, then tap Book stop.</li>
+        <li>If crates were already at that door before you started, book them as Out on the day they went there.</li>
+      </ol>
+    </div>
+
+    <section class="contact-block">
+      <h2>Write to us</h2>
+      {supportEmail ? <p>If your question is not below: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </section>
+
+    <div class="faq-list">
+      <section>
+        <h2>The count at a door is wrong. How do I put it right?</h2>
+        <p>If you have just booked it, tap Undo. Otherwise open the customer, find the stop in the docket and tap its void symbol. Then book the stop again with the right counts. The voided one stays visible, struck through, and counts for nothing.</p>
+      </section>
+      <section>
+        <h2>Can I write up yesterday's stops?</h2>
+        <p>Yes. On the slip, tap Today and choose the day. Days that have not come yet cannot be chosen. A slip you started before midnight keeps the day you started it.</p>
+      </section>
+      <section>
+        <h2>Is there a faster way than touching once per crate?</h2>
+        <p>Hold a box to type the number. If the delivery is the same as the previous one, tap Same as last: it fills in Out and leaves Back for you. The minus in the corner of a box takes one off.</p>
+      </section>
+      <section>
+        <h2>Why am I asked whether more came back than went out?</h2>
+        <p>Your counts would take the customer below zero, so an earlier delivery is probably missing from the book. Tap Check count to look again, or Book anyway if the count is right. The Yard then names the crates that came back beyond the book.</p>
+      </section>
+      <section>
+        <h2>What exactly does the customer receive?</h2>
+        <p>A slip has your business name, their name, the day, what went out, came back and was lost, and what they hold after that stop. A statement has the same counts for a period, with the held count at the start and at the end and a line for each stop. Neither contains your notes. Send a slip from the docket, and a statement with the share symbol at the top of the customer's page.</p>
+      </section>
+      <section>
+        <h2>How does Crateback decide how long crates have been out?</h2>
+        <p>It takes returned and lost crates off the oldest delivery first and counts the days since the oldest delivery with something still out. Set the number of days that is too long for you under The round in Settings.</p>
+      </section>
+      <section>
+        <h2>The Yard says my owned count is too low.</h2>
+        <p>More crates are out or lost than the number you said you own. Tap Fix owned count and correct it. Without an owned count, the Yard shows only what is out and lost.</p>
+      </section>
+      <section>
+        <h2>A customer has stopped. Can I remove them?</h2>
+        <p>Retire them at the end of their page. They leave the round once they hold nothing, and until then they can only bring crates back. Retired customers are listed in Settings, where you can open them and bring them back. Crate types are retired on their own page.</p>
+      </section>
+      <section>
+        <h2>What happens to values when I change the currency?</h2>
+        <p>The figures stay as you typed them. Nothing is converted, and decimals the new currency does not use are rounded off. Look through your crate types afterwards.</p>
+      </section>
+      <section>
+        <h2>How do I move the book to another phone?</h2>
+        <p>Tap Back up in Settings on the old phone and send the file to yourself. On the new phone tap Restore and pick it. It replaces the book, the settings and any half-counted slip there, so check the round before you wipe the old phone.</p>
+      </section>
+      <section>
+        <h2>The app says that the book could not be read.</h2>
+        <p>Nothing has been changed. Tap Try again. If it still fails, tap Save a copy and keep that file, then Start empty and restore your last backup. The damaged records stay on the phone, and Settings offers them as a file. If the message says that a newer Crateback wrote the book, update the app instead. Please write to us before you delete the app.</p>
+      </section>
+      <section>
+        <h2>How do I stop the reminders or the usage statistics?</h2>
+        <p>Both are in Settings. Untick Waiting crates and Quiet week to stop reminders, and switch off Share anonymous usage statistics. Everything else works the same.</p>
+      </section>
+    </div>
+  </article>
+</SiteLayout>
