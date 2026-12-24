@@ -12,6 +12,7 @@ const DIRECTIONAL: ReadonlySet<IconName> = new Set<IconName>([
   'chevronLeft',
   'undo',
   'skip',
+  'becomes',
 ]);
 
 function useSymbolFont(): boolean {

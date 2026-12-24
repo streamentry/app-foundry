@@ -1,0 +1,61 @@
+---
+import ProductPage from '../../components/product/ProductPage.astro';
+
+export const prerender = true;
+---
+
+<ProductPage
+  id="crateback"
+  title="Crateback: Returnable Crate Tracker for Delivery Rounds"
+  description="A counting book for wholesalers who deliver in their own crates: touch once per crate at the door, and see whose stack has been standing longest."
+>
+  <Fragment slot="lede">For the driver who leaves ten crates, takes eight, and is asked about it a month later.</Fragment>
+
+  <section class="prose-block">
+    <h2>One customer, three stops</h2>
+    <p>A dairy delivers milk crates to a deli. This is what the book says after each stop.</p>
+    <ol>
+      <li><strong>2 November.</strong> 14 out. The deli holds 14, all from today.</li>
+      <li><strong>16 November.</strong> 6 back. It holds 8, and those 8 have been out for 14 days.</li>
+      <li>
+        <strong>30 November.</strong> 10 out, 8 back. It holds 10. The old ones are home, so the wait starts again from
+        today.
+      </li>
+    </ol>
+    <p>
+      Nobody typed a due date. Crateback takes every returned crate off the oldest delivery, and puts the customer with
+      the longest wait at the top of the round.
+    </p>
+
+    <h2>What the driver touches</h2>
+    <p>
+      Out for a crate that stays, Back for one that comes home. A long press opens a number pad, and Same as last
+      repeats the previous delivery. The new balance stands above the boxes before anything is booked.
+    </p>
+
+    <h2>What the customer gets</h2>
+    <p>
+      The slip of a single stop, or a statement for this month, last month or the whole history. Both are plain text
+      with counts and days, so they fit in any message. Your notes are never in them.
+    </p>
+  </section>
+
+  <section class="prose-block" slot="details">
+    <h2>Before you rely on it</h2>
+    <p>
+      One phone holds the book. If two vans go out with two phones, there are two books. Make a backup file now and
+      then and keep it somewhere else; Restore reads it back on any phone with Crateback.
+    </p>
+    <p>
+      The app counts containers and leaves money alone. You can write down what a crate is worth to you and see what is
+      standing at a door, but deposits and bills belong in your accounts.
+    </p>
+    <h2>Price and data</h2>
+    <p>
+      Crateback costs nothing and shows no advertising. Your customers and stops are stored on the phone. We receive
+      anonymous usage statistics, which are on from the start and have a switch in Settings; the <a
+        href="/apps/crateback/privacy/">privacy page</a
+      > lists them.
+    </p>
+  </section>
+</ProductPage>

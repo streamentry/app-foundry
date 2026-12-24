@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="-256 -256 1536 1536">
+  <title>Crateback adaptive icon foreground</title>
+  <g>
+    <path fill="#A63D17" d="M188 232h648a36 36 0 0 1 36 36v488a36 36 0 0 1-36 36H188a36 36 0 0 1-36-36V268a36 36 0 0 1 36-36z"/>
+    <path fill="#F4F1EA" d="M406 286h212a27 27 0 0 1 0 54H406a27 27 0 0 1 0-54z"/>
+    <path fill="#F4F1EA" d="M226 394h572v24H226zM226 712h572v24H226z"/>
+    <path fill="none" stroke="#F4F1EA" stroke-width="56" d="M424 520h176a63 63 0 0 1 0 126H452"/>
+    <path fill="#F4F1EA" d="M300 520l130-82v164z"/>
+    <path fill="#F4F1EA" d="M226 504h44v24h-44zM226 602h44v24h-44zM754 504h44v24h-44zM754 602h44v24h-44z"/>
+  </g>
+</svg>

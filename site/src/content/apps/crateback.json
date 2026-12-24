@@ -1,0 +1,62 @@
+{
+  "id": "crateback",
+  "primaryQuery": "returnable crate tracker",
+  "h1": "Crateback: a returnable crate tracker for delivery rounds",
+  "answer": "Crateback is a returnable crate tracker for iPhone, iPad and Android, for dairies, bakeries, produce and drinks rounds that deliver in their own containers. The driver touches once per crate, out or back. The book then shows who holds how many and since when, and sends a slip or a statement as text. It is free and works without a signal.",
+  "facts": {
+    "price": "Free, with nothing to buy inside",
+    "highlight": "Customers in order of who has held crates longest",
+    "export": "Slip and statement as text, CSV, backup file",
+    "reminders": "Off until you say yes after a booked stop"
+  },
+  "bestFor": [
+    "Dairy, bakery, produce and drinks rounds with their own crates",
+    "Drivers who count crates at the door, often without signal",
+    "Owners who want to see which crates have been out too long"
+  ],
+  "notFor": [
+    "Charging deposits, taking payments or sending invoices.",
+    "Several phones sharing one book, or barcode and RFID tracking."
+  ],
+  "steps": [
+    {
+      "title": "Open the door slip",
+      "text": "Tap the customer on the round. Each crate type has two boxes, Out and Back."
+    },
+    {
+      "title": "Count and book",
+      "text": "Touch once per crate, hold for a number pad, or repeat the last delivery. The slip shows the new balance before you book it."
+    },
+    {
+      "title": "Send or collect",
+      "text": "Send the slip or a statement, and start the next collection with the customer at the top of the round."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is Crateback free?",
+      "a": "Yes. Nothing in the app costs money, and it shows no advertising. Backup and CSV export are part of it."
+    },
+    {
+      "q": "Does Crateback work offline?",
+      "a": "Yes. Booking stops, the round, statements and the yard count all work with no internet connection."
+    },
+    {
+      "q": "How does it know which crates are the oldest?",
+      "a": "It assumes that returns and losses come off the oldest deliveries first. The age shown is the number of days since the oldest delivery that is not yet fully returned."
+    },
+    {
+      "q": "Can I track kegs, trays or pallets?",
+      "a": "Yes. You name your own crate types, so anything that goes out and should come back can be counted, each type separately."
+    },
+    {
+      "q": "Does it handle deposits?",
+      "a": "No. You can set a reference value for each crate type to see what a customer is holding, but Crateback takes no payments, records no deposits and sends no invoices."
+    },
+    {
+      "q": "Where is my book stored?",
+      "a": "On your phone. A slip, statement, CSV or backup leaves it only when you send one. We receive anonymous usage statistics, never your entries; the switch is in Settings."
+    }
+  ],
+  "related": ["pricerung", "coldhold"]
+}

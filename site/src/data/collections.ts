@@ -145,6 +145,7 @@ export const collections: Collection[] = [
       'beadmark',
       'coilnote',
       'coldhold',
+      'crateback',
       'pricerung',
       'drytrace',
       'flarecheck',
