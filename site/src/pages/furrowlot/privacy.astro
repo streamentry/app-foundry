@@ -1,0 +1,66 @@
+---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Furrowlot privacy"
+  description="How Furrowlot stores your beds, crops, crate weights and lots. Read what is stored, where it stays, what is sent and how to delete it."
+  path="/furrowlot/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Privacy · Furrowlot</p>
+    <h1>Your harvest log stays on your device.</h1>
+    <p class="updated-line">Effective 24 December 2026</p>
+
+    {!supportEmail && (
+      <aside class="draft-notice" aria-label="Publication status">
+        <strong>Pre-release notice</strong>
+        <p>The privacy contact is not set yet. This page is not ready to serve as the store privacy policy.</p>
+      </aside>
+    )}
+
+    <div class="prose-block">
+      <h2>What the app stores</h2>
+      <p>
+        The names and lengths of your beds; your crops and their codes; your containers and their empty weights; the
+        names and kinds of the places your produce goes, which may include the names of your customers; every crate
+        you weigh with its crop, bed, day, time and weight; every part of a lot you mark as sent; and your settings.
+        These are kept in a local database on your device. Furrowlot has no account, cloud sync, advertising or
+        third-party tracking, and Tini Apps does not receive your log.
+      </p>
+
+      <h2>Purchases</h2>
+      <p>Furrowlot is free. It has no purchases, no subscriptions and no payment details of any kind.</p>
+
+      <h2>Notes</h2>
+      <p>
+        Notes are off until you allow them. The app asks once, after your first lot is fully sent, and each kind can be
+        turned on or off in Settings. They are local notifications scheduled on the device. They can show a lot code,
+        a crop name, a bed name and a weight on your lock screen. No push token is created or sent anywhere. If you
+        decline, the app keeps working.
+      </p>
+
+      <h2>Export, backup and deletion</h2>
+      <p>
+        CSV exports and backup files are created only when you ask, and passed to the system share sheet; the
+        destination you choose may keep its own copy. Restoring a backup replaces what is on the device after you
+        confirm. Settings → Delete everything removes your beds, crops, containers, destinations, crates and sent
+        entries after a confirmation. Your settings stay. A CSV or backup you made may remain in the app's temporary
+        files until you export again, delete everything or the system clears them. Deleting the app removes all of its
+        data unless your operating system keeps it in a device backup.
+      </p>
+
+      <h2>Children</h2>
+      <p>Furrowlot is not directed to children and does not knowingly collect information from them.</p>
+
+      <UsageStatistics appName="Furrowlot" />
+
+      <h2>Contact</h2>
+      {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </div>
+  </article>
+</SiteLayout>

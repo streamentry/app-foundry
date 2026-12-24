@@ -1,0 +1,42 @@
+---
+import ProductPage from '../../components/product/ProductPage.astro';
+
+export const prerender = true;
+---
+
+<ProductPage
+  id="hatchpar"
+  title="Hatchpar: Food Truck Prep List That Learns"
+  description="Work out how much to prep for a food truck or stall from expected customers, leftovers and what ran out last time. Free, offline, no account."
+>
+  <Fragment slot="lede">You sold all the pork by one o'clock. Was that the right amount, or would the afternoon have bought it too? Hatchpar keeps that in mind when it writes tomorrow's list.</Fragment>
+
+  <div class="product-facts">
+    <section>
+      <h2>A pan for every item</h2>
+      <p>Each item is drawn as a pan, filled to scale: what is on hand, what is still to make and what is ready. Tap it when it is made.</p>
+    </section>
+    <section>
+      <h2>Ran out is not the same as enough</h2>
+      <p>When you close a day, say what ran out and at what time. Hatchpar estimates what the rest of the service would have taken, instead of learning that less was wanted.</p>
+    </section>
+    <section>
+      <h2>Every pitch has its own numbers</h2>
+      <p>After two days at a pitch, its list is based on that pitch alone. Open any item to see the days behind the amount, and change it if you know better.</p>
+    </section>
+  </div>
+
+  <section class="prose-block" slot="details">
+    <h2>Free</h2>
+    <p>
+      Hatchpar is free. There are no purchases, no ads and no account. The lists you make stay on your device unless you
+      share them.
+    </p>
+    <h2>What it does not do</h2>
+    <p>
+      Hatchpar does arithmetic on numbers you enter. It does not know the weather, take payments or read your till. The
+      estimate for an item that ran out assumes customers arrive evenly through the service. It gives no food safety
+      advice: you decide how long a leftover may be used. It does not sync between devices.
+    </p>
+  </section>
+</ProductPage>

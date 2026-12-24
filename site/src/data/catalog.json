@@ -296,6 +296,34 @@
     "color": "#EEF3F8"
   },
   {
+    "id": "crateback",
+    "name": "Crateback",
+    "title": "Crateback: Crate Tracker",
+    "tagline": "Returnable crates by customer",
+    "descriptionShort": "Milk crates, bread trays, kegs: know whose door they are standing at and since when. Count at the door, send the slip, collect the oldest first.",
+    "description": "At the loading bay: open Crateback and the round is in the order that matters, the customer with the oldest crates first. A stack of bars beside each name shows how much is standing there. Anyone past your waiting limit carries the number of days.\n\nAt the door: two boxes for each kind of crate. Out, back. One touch is one crate, a long press brings up a number pad, and \"Same as last\" repeats the previous delivery. Before you book, the slip tells you where it leaves the customer: holds 14, will hold 17. If they want it in writing, send that one stop as a text.\n\nWhen a crate is gone for good: count it as lost. It leaves the customer's balance and shows up in the yard, where every crate type is split into home, out and lost.\n\nWhen somebody disputes the number: open their docket. Each stop is there, and a voided one is struck through instead of erased. Send a statement for this month, last month or everything so far: what they held at the start, what moved, what they held at the end. Your private notes are left out.\n\nHow the waiting is counted: a returned crate is taken off the oldest delivery first. Fourteen out in November and six back leaves eight that have been out since November.\n\nGood to know before you install. The book lives on this one phone, with a backup file and a CSV for safe keeping, and it works in a cold store with no signal. Two drivers with two phones keep two books. You can note what a crate is worth to you, but Crateback handles no deposits or bills. It costs nothing and has no account and no advertising. Reminders are off until you say yes. The app sends us anonymous usage statistics (app opens, session length, feature counts, never your entries) unless you switch that off in Settings.",
+    "keywords": [
+      "returnable",
+      "container",
+      "delivery",
+      "dairy",
+      "bakery",
+      "keg",
+      "tray",
+      "pallet",
+      "wholesale",
+      "round",
+      "offline",
+      "csv"
+    ],
+    "category": "Business",
+    "descriptor": "Crate Tracker",
+    "ascAppId": null,
+    "bundleId": "app.runlumi.tiniapps.crateback",
+    "live": false,
+    "color": "#F4F1EA"
+  },
+  {
     "id": "deskbreak",
     "name": "DeskBreak",
     "title": "DeskBreak: Seated Stretches",
@@ -412,6 +440,34 @@
     "color": "#EEF1F8"
   },
   {
+    "id": "furrowlot",
+    "name": "Furrowlot",
+    "title": "Furrowlot: Farm Harvest Log",
+    "tagline": "Weigh crates by bed and lot",
+    "descriptionShort": "Weigh each crate at the wash table, know which bed it came from, and see where every lot went.",
+    "description": "What did each crate weigh, which bed did it come from, and where did it go? Furrowlot keeps that for a small vegetable farm, at the wash table, without a signal.\n\nType what the scale shows on large keys made for wet hands. Furrowlot takes off the weight of the crates and shows the net before you save. The next crate keeps the same crop and bed, so only the number changes.\n\nEvery crate joins a lot: one crop, one harvest day, with a short code such as CAR-0715 to write on the crate. Open a lot to see its beds, its crates and where each part went: a market, a box scheme, a kitchen, a neighbour or the compost heap. A lot cannot send more than it weighs.\n\n• The field from above: each bed is a strip drawn to its length, filled by its weight per metre or foot this season.\n• Season totals by crop and by where it went, with the share culled.\n• Kilograms or pounds, metres or feet.\n• Export the harvest and sent records as CSV, save and restore a backup. All free.\n• Optional notes about your own log: a lot left waiting, a bed gone quiet, the week's weight. At most one a day.\n• No ads or account. Core use works offline. Anonymous usage statistics (app opens, session length and feature counts) are sent to our server by default to count monthly active installs; turn them off in Settings. They never include what you enter.\n\nFurrowlot is your own notebook. It is not a certified traceability or food-safety record. It is free.",
+    "keywords": [
+      "market",
+      "garden",
+      "yield",
+      "crop",
+      "bed",
+      "lot",
+      "trace",
+      "weight",
+      "crate",
+      "grower",
+      "offline",
+      "csv"
+    ],
+    "category": "Business",
+    "descriptor": "Farm Harvest Log",
+    "ascAppId": null,
+    "bundleId": "app.runlumi.tiniapps.furrowlot",
+    "live": false,
+    "color": "#F3EEE3"
+  },
+  {
     "id": "gridwell",
     "name": "Gridwell",
     "title": "Sudoku Offline: Gridwell",
@@ -442,6 +498,34 @@
     "bundleId": "app.runlumi.tiniapps.gridwell",
     "live": true,
     "color": "#F4F0E6"
+  },
+  {
+    "id": "hatchpar",
+    "name": "Hatchpar",
+    "title": "Hatchpar: Food Truck Prep List",
+    "tagline": "How much to make tomorrow",
+    "descriptionShort": "A prep list that works out how much to make from your own days, including the days something ran out.",
+    "description": "How much should you make for tomorrow? Hatchpar works it out from your own days.\n\nPlan a day with a pitch and the customers you expect. Every item on your menu becomes a pan that shows what is on hand and what is still to make, rounded up to your batch size. Tick pans as you go.\n\nWhen the day ends, note what was left and what ran out, and when. An item that was gone by one o'clock was wanted by the afternoon too, so Hatchpar counts that in the next list. A simple average of what you used would leave you short again.\n\n• Learns per pitch, so the market and the brewery get different lists.\n• Carries kept leftovers into the next day, within the limit you set.\n• Shows why it suggests each amount. Change any number.\n• See what you threw away in the last 30 days.\n• Share the list as text, export CSV, save and restore a backup.\n• No ads or account. Core use works offline. Anonymous usage statistics (app opens, session length and feature counts) are sent to our server by default to count monthly active installs; turn them off in Settings. They never include what you enter.\n\nEstimates assume customers arrive evenly through the service. Hatchpar gives no food safety advice. It is free.",
+    "keywords": [
+      "par",
+      "kitchen",
+      "market",
+      "stall",
+      "catering",
+      "leftovers",
+      "waste",
+      "sold",
+      "out",
+      "offline",
+      "batch",
+      "chef"
+    ],
+    "category": "Business",
+    "descriptor": "Food Truck Prep List",
+    "ascAppId": null,
+    "bundleId": "app.runlumi.tiniapps.hatchpar",
+    "live": false,
+    "color": "#E9EDEF"
   },
   {
     "id": "hoistlog",
@@ -760,6 +844,34 @@
     "bundleId": "app.runlumi.tiniapps.scalerota",
     "live": true,
     "color": "#FBF0DA"
+  },
+  {
+    "id": "shelfdue",
+    "name": "Shelfdue",
+    "title": "Shelfdue: Shelf Expiry Tracker",
+    "tagline": "Date checks and markdown log",
+    "descriptionShort": "Log each batch with its date and count. See what to mark down and what to pull, shelf by shelf.",
+    "description": "Which batches need a markdown today, and which must come off the shelf? Shelfdue keeps that for a small grocery, corner shop, deli or farm shop.\n\nAdd a batch: pick the product, type the date from the pack as four digits and enter the count. The year is worked out. Each product has its own number of days before the date when the first markdown is due. The final markdown is due in the last quarter of that time, and no later than the day before the date. A batch past its date is listed to pull.\n\n• Walk: today's jobs by shelf section, in walking order.\n• On each batch: mark down, keep the price, mark sold out or pull.\n• Shelf: every open batch in date order, with a six-week chart of units.\n• Losses: units and value pulled each month, markdowns given (upper bound), and the products you keep pulling.\n• CSV export of batches and actions, and a backup file you can save and restore.\n• Optional notifications about your own log, at most one a day.\n• Free. No ads, account or purchases. What you enter stays on your device. Anonymous usage statistics (app opens, session length and feature counts) are sent to our server by default; turn them off in Settings. They never include what you enter.\n\nShelfdue is your shop's own notebook. It is not a food-safety, HACCP or stock-control system and does not decide whether food is safe to sell. Dates are what you typed from the pack.",
+    "keywords": [
+      "grocery",
+      "date",
+      "check",
+      "expiry",
+      "markdown",
+      "batch",
+      "shop",
+      "deli",
+      "waste",
+      "shelf",
+      "offline",
+      "csv"
+    ],
+    "category": "Business",
+    "descriptor": "Shelf Expiry Tracker",
+    "ascAppId": null,
+    "bundleId": "app.runlumi.tiniapps.shelfdue",
+    "live": false,
+    "color": "#EEF0F2"
   },
   {
     "id": "skeinlot",

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Hatchpar icon</title>
+  <rect width="1024" height="1024" fill="#12202B"/>
+  <path d="M262 356h500v300a96 96 0 0 1-96 96H358a96 96 0 0 1-96-96z" fill="#E9EDEF"/>
+  <path d="M306 470h412v182a56 56 0 0 1-56 56H362a56 56 0 0 1-56-56z" fill="#F07A2B"/>
+  <path d="M306 590h412v62a56 56 0 0 1-56 56H362a56 56 0 0 1-56-56z" fill="#7C8E9A"/>
+  <rect x="196" y="290" width="632" height="74" rx="37" fill="#E9EDEF"/>
+</svg>

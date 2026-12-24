@@ -1,0 +1,35 @@
+{
+  "product": "Shelfdue",
+  "type": "app",
+  "bundle_id": "app.runlumi.tiniapps.shelfdue",
+  "version": "1.0.0",
+  "build": "1",
+  "commit": "ca1e10af",
+  "stage": "building",
+  "demand_validated": false,
+  "updated_at": "2026-12-24T20:55:00+07:00",
+  "stores": {
+    "app_store": {
+      "status": "uploaded",
+      "published": false,
+      "store_id": "6851717214",
+      "reason_code": "gate_failed",
+      "reason": "Uploaded for TestFlight only, at the owner's request (\"submit all\", 2026-12-24 evening): App Store Connect record created; signed build 1.0.0 (1) made with scripts/store/local-build.sh from ca1e10af (the branch head before it was merged) and uploaded at 20:38; Apple lists it as VALID (API read 20:42). Not submitted for review. Still missing for a submission: any run on a simulator or device, screenshots, listing text and App Privacy answers in App Store Connect, scored QA checklist, performance figures, a rival comparison on a phone, release:check. Apple's 4.3(a) rejection of Billable for Mac is still open (appeal of 08:42 unanswered at 20:25).",
+      "next_action": "The owner runs build 1 from TestFlight on an iPhone; then a session the owner starts by hand takes screenshots and submits.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": "2026-12-24T20:42:15+07:00"
+    },
+    "google_play": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "gate_failed",
+      "reason": "Never run on Android and no native build made; only the JavaScript bundle was exported. The same gates are missing as for the App Store, and launch-factory submissions are stopped after Apple's 4.3(a) rejection of Billable for Mac until the owner responds. Play Console: not checked.",
+      "next_action": "Run an Android build on a phone or emulator in a session the owner starts by hand.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": null
+    }
+  }
+}

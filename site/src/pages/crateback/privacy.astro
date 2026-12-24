@@ -1,0 +1,86 @@
+---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Crateback privacy"
+  description="Which parts of your crate book stay on the phone, what the slip, statement, CSV and backup each contain, and what we receive."
+  path="/crateback/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Crateback · Privacy</p>
+    <h1>Who can see your crate book</h1>
+    <p class="updated-line">Effective 24 December 2026</p>
+
+    {!supportEmail && (
+      <aside class="draft-notice" aria-label="Publication status">
+        <strong>Pre-release notice</strong>
+        <p>The privacy contact is not set yet. This page is not ready to serve as the store privacy policy.</p>
+      </aside>
+    )}
+
+    <div class="prose-block">
+      <h2>You, on your phone</h2>
+      <p>
+        The book is a file inside the app. It holds the customers you name and their door notes, your crate types with
+        any value and owned count, every stop with its day, counts and note, and your settings. There is no sign-in and
+        no copy on a server of ours. If your phone makes device backups, they may include it.
+      </p>
+
+      <h2>People you send something to</h2>
+      <p>Nothing is shared until you open the share sheet and pick where it goes. What is inside depends on what you send:</p>
+      <ul>
+        <li>
+          <strong>Slip:</strong> your business name, the customer's name, the day of one stop, the counts out, back and
+          lost for each crate type, and what is held after it. No notes.
+        </li>
+        <li>
+          <strong>Statement:</strong> your business name, the customer's name, the period, the counts for each crate
+          type, and the day and counts of each stop in the period. No notes.
+        </li>
+        <li><strong>CSV:</strong> every stop of every customer, <strong>with your notes on stops</strong>.</li>
+        <li>
+          <strong>Backup:</strong> the whole book and your settings, <strong>with all notes</strong>. The file is not
+          encrypted.
+        </li>
+        <li>
+          <strong>Damaged copy:</strong> offered only when saved records could not be read. It holds those records as
+          they are, which can include names and notes.
+        </li>
+      </ul>
+      <p>
+        For a CSV, a backup or a damaged copy the app first writes a file in its own temporary folder. On iPhone and
+        iPad it is deleted when the share sheet closes. On Android the receiving app may still need it, so it is deleted
+        at your next export, when you restore a backup, or when the app next starts.
+      </p>
+
+      <h2>Anyone who sees your lock screen</h2>
+      <p>
+        Only if you said yes to reminders. A reminder gives numbers of crates, customers and days, and no names. The
+        phone schedules it by itself, without a push service.
+      </p>
+
+      <UsageStatistics appName="Crateback" />
+
+      <h2>Taking things out again</h2>
+      <p>
+        A voided stop and a retired customer remain in the book, because the count depends on them. A single customer
+        cannot be erased. To erase the book, delete the app. Restoring a backup replaces it. Neither reaches the files
+        and messages you have already sent.
+      </p>
+
+      <h2>Children and payments</h2>
+      <p>
+        Crateback is a tool for businesses, is not directed to children and does not knowingly collect information from
+        them. It sells nothing, so it never sees payment details.
+      </p>
+
+      <h2>Contact</h2>
+      {supportEmail ? <p>Ask us at <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </div>
+  </article>
+</SiteLayout>
