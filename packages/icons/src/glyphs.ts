@@ -107,6 +107,7 @@ export const GLYPHS: Readonly<Record<string, number>> = {
   sticky_note_2: 61948,
   stop: 57415,
   storage: 57819,
+  storefront: 59922,
   straighten: 58396,
   style: 58397,
   stylus_note: 62979,
