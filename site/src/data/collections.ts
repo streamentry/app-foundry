@@ -143,6 +143,7 @@ export const collections: Collection[] = [
     ],
     apps: [
       'ampbench',
+      'crateback',
       'beadmark',
       'coilnote',
       'coldhold',

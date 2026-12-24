@@ -296,6 +296,34 @@
     "color": "#EEF3F8"
   },
   {
+    "id": "crateback",
+    "name": "Crateback",
+    "title": "Crateback: Crate Tracker",
+    "tagline": "Returnable crates by customer",
+    "descriptionShort": "Milk crates, bread trays, kegs: know whose door they are standing at and since when. Count at the door, send the slip, collect the oldest first.",
+    "description": "At the loading bay: open Crateback and the round is in the order that matters, the customer with the oldest crates first. A stack of bars beside each name shows how much is standing there. Anyone past your waiting limit carries the number of days.\n\nAt the door: two boxes for each kind of crate. Out, back. One touch is one crate, a long press brings up a number pad, and \"Same as last\" repeats the previous delivery. Before you book, the slip tells you where it leaves the customer: holds 14, will hold 17. If they want it in writing, send that one stop as a text.\n\nWhen a crate is gone for good: count it as lost. It leaves the customer's balance and shows up in the yard, where every crate type is split into home, out and lost.\n\nWhen somebody disputes the number: open their docket. Each stop is there, and a voided one is struck through instead of erased. Send a statement for this month, last month or everything so far: what they held at the start, what moved, what they held at the end. Your private notes are left out.\n\nHow the waiting is counted: a returned crate is taken off the oldest delivery first. Fourteen out in November and six back leaves eight that have been out since November.\n\nGood to know before you install. The book lives on this one phone, with a backup file and a CSV for safe keeping, and it works in a cold store with no signal. Two drivers with two phones keep two books. You can note what a crate is worth to you, but Crateback handles no deposits or bills. It costs nothing and has no account and no advertising. Reminders are off until you say yes. The app sends us anonymous usage statistics (app opens, session length, feature counts, never your entries) unless you switch that off in Settings.",
+    "keywords": [
+      "returnable",
+      "container",
+      "delivery",
+      "dairy",
+      "bakery",
+      "keg",
+      "tray",
+      "pallet",
+      "wholesale",
+      "round",
+      "offline",
+      "csv"
+    ],
+    "category": "Business",
+    "descriptor": "Crate Tracker",
+    "ascAppId": null,
+    "bundleId": "app.runlumi.tiniapps.crateback",
+    "live": false,
+    "color": "#F4F1EA"
+  },
+  {
     "id": "deskbreak",
     "name": "DeskBreak",
     "title": "DeskBreak: Seated Stretches",

@@ -162,6 +162,10 @@ export const ICONS = {
   language: { ios: 'globe', android: 'language' },
   print: { ios: 'printer', android: 'print' },
   skip: { ios: 'forward.end', android: 'skip_next' },
+  // Goods out and back (Crateback)
+  outbound: { ios: 'arrow.up.right', android: 'north_east' },
+  inbound: { ios: 'arrow.down.left', android: 'south_west' },
+  becomes: { ios: 'arrow.forward', android: 'arrow_forward' },
 } as const satisfies Record<string, PlatformSymbol>;
 
 export type IconName = keyof typeof ICONS;

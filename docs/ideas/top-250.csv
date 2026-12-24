@@ -40,7 +40,7 @@ rank,queue,family,reference,working_title,next_step,existing_path,target_user,co
 39,Research,Family and care,Q26-E01,Care appointment notebook,Explore concept,,Family caregivers,Turn questions and appointment notes into follow-up tasks,care appointment notebook,,,,
 40,Research,Home,AF-025,Utility Meter Readings,Review project,apps/ideas/household-meter-readings,Renters and owners,Compare manual meter readings,water meter reading log,acrefolio,,,
 41,Research,Hobbies and animals,AF-117,3D Print Filament: SpoolTally,Review project,apps/ideas/spool-tally,Multi-printer hobbyists and Etsy sellers,Track spool grams remaining and reorder thresholds,3D printer filament inventory,,,,
-42,Research,Professional,Q26-A11,Returnable crate tracker,Explore concept,,Small wholesalers,Reconcile crates issued and returned by customer,returnable crate tracker,,,,
+42,Research,Professional,Q26-A11,Returnable crate tracker,Finish build and device checks,apps/crateback,Small wholesalers,Reconcile crates issued and returned by customer,returnable crate tracker,,,,
 43,Research,Personal,AF-124,Expense Tracker: Pennyline,Review project,apps/ideas/offline-expense-tracker,People who want to log spending without a bank login,Log each expense in seconds and see the month at a glance,expense tracker offline,,expense tracker offline,7,
 44,Research,Professional,AF-017,Craft Fair Sales Tally,Review project,apps/ideas/booth-sales-tally,Craft-market sellers,Tally item sales without POS,craft fair sales tracker,,,,
 45,Research,Professional,Q26-A12,Keg deposit tracker,Explore concept,,Beverage distributors,Trace keg serials to outstanding deposits,keg deposit tracker,,,,

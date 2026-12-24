@@ -1,0 +1,35 @@
+{
+  "product": "Crateback",
+  "type": "app",
+  "bundle_id": "app.runlumi.tiniapps.crateback",
+  "version": "1.0.0",
+  "build": "1",
+  "commit": "64b9fcf1ba38d5c8c04132fe4dfee383545dc4f9",
+  "stage": "building",
+  "demand_validated": false,
+  "updated_at": "2026-12-24T15:24:00+07:00",
+  "stores": {
+    "app_store": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "gate_failed",
+      "reason": "Never run: no simulator or device has shown a screen (the simulator tool refuses sessions started by a schedule). Also missing: a native and a signed build, physical-device QA, scored QA checklist, performance measurements, evidence that it beats rivals (none was installed), target users, human review of the reminder lines, a second review of the fixes, screenshots, deployed privacy and support pages, and release:check. Submissions by launch-factory are also stopped until the owner responds: Apple rejected Billable for Mac under 4.3(a) on 2026-12-23 at 23:03 and had not answered the appeal of 2026-12-24 08:42 when the thread was read at about 14:36. App Store Connect API read at 14:32 on 2026-12-24: 143 apps, none for this bundle ID; no record was created.",
+      "next_action": "In a session the owner starts by hand, run the app on an iPhone simulator and work through CB-01 to CB-40 in QA-checklist.md.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": "2026-12-24T14:32:00+07:00"
+    },
+    "google_play": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "gate_failed",
+      "reason": "Never run on Android and no native build made; only the JavaScript bundle was exported. The same gates are missing as for the App Store, and launch-factory submissions are stopped after Apple's 4.3(a) rejection of Billable for Mac until the owner responds. Play Console: not checked.",
+      "next_action": "Run an Android build on a phone or emulator in a session the owner starts by hand.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": null
+    }
+  }
+}
