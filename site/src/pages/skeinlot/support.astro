@@ -1,0 +1,102 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Skeinlot support"
+  description="Help with Skeinlot: reading the lot check, holding and letting go of yarn, lost labels, amounts that look wrong, nudges, backups and a new phone."
+  path="/skeinlot/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Skeinlot · Help</p>
+    <h1>Help with your stash</h1>
+
+    <div class="prose-block">
+      <h2>Four words the app uses</h2>
+      <dl>
+        <dt><strong>Lot</strong></dt>
+        <dd>Skeins of one yarn dyed together. The number is on the label.</dd>
+        <dt><strong>Held</strong></dt>
+        <dd>Put by for a project. Still on your shelf, with a stitched line under it.</dd>
+        <dt><strong>Free</strong></dt>
+        <dd>On your shelf and not held by any project.</dd>
+        <dt><strong>Used</strong></dt>
+        <dd>Worked into a project, knitted or crocheted, and off the shelf.</dd>
+      </dl>
+    </div>
+
+    <div class="faq-list">
+      <section>
+        <h2>Why does it say I am short when I own enough skeins?</h2>
+        <p>They are spread over several dye lots, or another project holds some. Open the yarn to see each lot and who holds what. If a visible change of lot does not matter, tap Mix lots, or turn off One dye lot only.</p>
+      </section>
+      <section>
+        <h2>Why is my shopping list longer than the project pages suggest?</h2>
+        <p>Each project page looks at all free yarn. The list looks at the projects together: skeins that would cover an older one are not offered to a newer one. Hold the yarn, and both agree.</p>
+      </section>
+      <section>
+        <h2>How do I undo a hold?</h2>
+        <p>Open the project and tap Let go under that yarn. The skeins are free again at once.</p>
+      </section>
+      <section>
+        <h2>I marked too much yarn as used. How do I put it back?</h2>
+        <p>Open the yarn, tap the pencil beside the lot and set the amount you have. The used amount in the project cannot be lowered; if it bothers you, remove that yarn from the project and add it again.</p>
+      </section>
+      <section>
+        <h2>I bought the missing skeins. Where do I enter them?</h2>
+        <p>Tap Bought it on the To buy list. If you could have bought either, say whether it is the old lot or a new one. The page opens with the skeins already added; type the number of a new lot, check the amount and tap Save lot.</p>
+      </section>
+      <section>
+        <h2>Why can I not delete a lot or a yarn?</h2>
+        <p>A project holds some of it, was begun in it, or lists it. Let go of the yarn, or remove it from the project. A lot that a project was begun in can go once that project is finished or dropped.</p>
+      </section>
+      <section>
+        <h2>What happens when I finish or drop a project?</h2>
+        <p>If a finished project still holds yarn, the app asks where it went. Worked in takes it off the shelf, Put back makes it free again. Dropping a project makes it all free. You can set a project back to Making later, but it will hold nothing until you tap Hold again.</p>
+      </section>
+      <section>
+        <h2>Why does it offer to switch lots?</h2>
+        <p>You hold part of what you need in one lot, and another lot on your shelf is big enough for all of it. Switch lot lets go of the first and holds the second. It is not offered once some of the yarn is used.</p>
+      </section>
+      <section>
+        <h2>How do I enter a leftover ball?</h2>
+        <p>If the yarn has its grams per skein, weigh the ball and type the grams on the lot page. The app turns them into tenths of a skein, rounded down.</p>
+      </section>
+    </div>
+
+    <div class="prose-block">
+      <h2>Changing phones</h2>
+      <ol>
+        <li>Old phone: Settings, Make a backup. Mail the file to yourself or save it to a cloud folder.</li>
+        <li>New phone: install Skeinlot, then Settings, Open a backup, and choose that file.</li>
+        <li>Compare the number of yarns on the front page before you clear the old phone.</li>
+      </ol>
+      <p>
+        A backup takes the place of whatever is on the phone that opens it, settings included. The app shows you both
+        sides first, because there is no way back afterwards.
+      </p>
+
+      <h2>When the stash will not open</h2>
+      <p>
+        In place of your shelf you see a page of choices, and until you take one the stash is left as it was found. A
+        damaged one can be sent out as a file. Sometimes an older version is still good; the page then says how many
+        yarns and projects are in it. Beginning empty and opening your last backup always works. If the page talks about
+        a newer Skeinlot, all it takes is an update.
+      </p>
+
+      <h2>Less of everything</h2>
+      <p>
+        Each of the three nudges has a switch in Settings, and so has Share anonymous usage statistics. Your stash, the
+        lot check and the shopping list do not depend on any of them.
+      </p>
+    </div>
+
+    <section class="contact-block">
+      <h2>Still stuck?</h2>
+      {supportEmail ? <p>Write to <a href={`mailto:${supportEmail}`}>{supportEmail}</a> and say which phone you have.</p> : <p>Contact details will be published before release.</p>}
+    </section>
+  </article>
+</SiteLayout>
