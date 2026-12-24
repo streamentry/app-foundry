@@ -56,8 +56,8 @@ test('an open ticket with weight left is mentioned the next day', () => {
 });
 
 test('a ticket that balances, is over or is closed is not', () => {
-  assert.equal(plan([shoulder({ grams: 9_500, lines: shoulder().lines })])?.kind, undefined);
-  assert.equal(plan([shoulder({ grams: 9_000 })]), null);
+  assert.equal(plan([shoulder({ weight: 9_500, lines: shoulder().lines })])?.kind, undefined);
+  assert.equal(plan([shoulder({ weight: 9_000 })]), null);
   assert.equal(plan([good]), null);
 });
 
@@ -78,7 +78,7 @@ test('numbers gone stale, counted on the day the nudge is read', () => {
   assert.equal(n.kind, 'stale');
   assert.match(`${n.title} ${n.body}`, /8 weeks/);
   assert.equal(plan([old], { settings: { staleWeeks: 14 } }), null);
-  const running = test1({ id: 'new', status: 'open', grams: 5, lines: [line('cut', 'x', 5)] });
+  const running = test1({ id: 'new', status: 'open', weight: 5, lines: [line('cut', 'x', 5)] });
   assert.equal(
     plan([old, running], { settings: { staleWeeks: 8 } }),
     null,

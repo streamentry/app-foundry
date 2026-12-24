@@ -1,4 +1,4 @@
-import { divide, GRAMS, shareOut } from './exact.ts';
+import { divide, shareOut, STEPS } from './exact.ts';
 import { merged, worth } from './figures.ts';
 import { said, unsaid, type Line, type Said, type Test, type Why } from './types.ts';
 
@@ -9,7 +9,7 @@ export const MOST_MARGIN = 950;
 
 export type CutByWeight = {
   readonly line: Line;
-  /** Tenths of a percent of the shelf price. Null without a price, or at a price of zero. */
+  /** Tenths of a percent of the shelf price. Null without a price. */
   readonly margin: number | null;
   readonly under: boolean;
 };
@@ -24,7 +24,6 @@ export type PartByValue = {
   readonly line: Line;
   readonly cost: number;
   readonly breakEven: number;
-  readonly under: boolean;
 };
 export type ByValue = {
   readonly sales: number;
@@ -46,14 +45,13 @@ type Rate = { readonly n: bigint; readonly d: bigint };
 /** Net cost of a unit of cut, not rounded yet. */
 function rateByWeight(test: Test): Said<Rate> {
   const cuts = cutsOf(test);
-  const weight = cuts.reduce((sum, l) => sum + BigInt(l.grams), 0n);
-  // In a delivery of a few grams every expected cut can come to zero.
+  const weight = cuts.reduce((sum, l) => sum + BigInt(l.weight), 0n);
+  // In a delivery of a few weight every expected cut can come to zero.
   if (weight === 0n) return unsaid(noCuts(test));
-  const { n, d } = GRAMS[test.unit];
   const byproducts = worth(test.lines.filter((l) => l.kind === 'byproduct'));
-  const net = BigInt(test.cost) * n - byproducts * d;
+  const net = BigInt(test.cost) * STEPS[test.unit] - byproducts;
   if (net < 0n) return unsaid('byproducts-exceed-cost');
-  return said({ n: net, d: d * weight });
+  return said({ n: net, d: weight });
 }
 
 export function byWeight(ticket: Test): Said<ByWeight> {
@@ -71,17 +69,18 @@ export function byWeight(ticket: Test): Said<ByWeight> {
       under: line.price !== null && line.price < perUnit,
     };
   });
-  return said({ netCost: divide(n, GRAMS[test.unit].n), perUnit, cuts });
+  return said({ netCost: divide(n, STEPS[test.unit]), perUnit, cuts });
 }
 
 /** Everything that is sold, and what it is worth. Refuses while a cut has no price, because the total would lie. */
 function shelf(test: Test): Said<{ readonly lines: readonly Line[]; readonly value: bigint }> {
   const cuts = cutsOf(test);
   if (cuts.length === 0) return unsaid(noCuts(test));
-  if (cuts.some((l) => l.price === null)) return unsaid('price-missing');
+  if (cuts.some((l) => !l.price)) return unsaid('price-missing');
   const lines = test.lines.filter((l) => (l.price ?? 0) > 0);
   const value = worth(lines);
-  return value === 0n ? unsaid('no-prices') : said({ lines, value });
+  // Every expected weight of a tiny delivery can be zero.
+  return value === 0n ? unsaid('no-cuts') : said({ lines, value });
 }
 
 export function byValue(ticket: Test): Said<ByValue> {
@@ -89,19 +88,18 @@ export function byValue(ticket: Test): Said<ByValue> {
   const sold = shelf(test);
   if (!sold.ok) return sold;
   const { lines, value } = sold.value;
-  const { n, d } = GRAMS[test.unit];
-  const cost = BigInt(test.cost) * n;
+  const cost = BigInt(test.cost) * STEPS[test.unit];
   const costs = shareOut(
     test.cost,
     lines.map((l) => worth([l])),
   );
   const parts = lines.map((line, i): PartByValue => {
-    const breakEven = divide(cost * BigInt(line.price ?? 0), value * d);
-    return { line, cost: costs[i] ?? 0, breakEven, under: (line.price ?? 0) < breakEven };
+    const breakEven = divide(cost * BigInt(line.price ?? 0), value);
+    return { line, cost: costs[i] ?? 0, breakEven };
   });
   return said({
-    sales: divide(value * d, n),
-    margin: divide((value * d - cost) * 1000n, value * d),
+    sales: divide(value, STEPS[test.unit]),
+    margin: divide((value - cost) * 1000n, value),
     parts,
   });
 }
@@ -125,25 +123,22 @@ export function neededMove(ticket: Test, margin: number): Said<number> {
   const test = merged(ticket);
   const sold = shelf(test);
   if (!sold.ok) return sold;
-  const { n, d } = GRAMS[test.unit];
-  const now = sold.value.value * d * keep;
-  return said(divide((BigInt(test.cost) * n * 1000n - now) * 1000n, now));
+  const now = sold.value.value * keep;
+  return said(divide((BigInt(test.cost) * STEPS[test.unit] * 1000n - now) * 1000n, now));
 }
 
-/** Everything that sells for less than it costs, the widest gap first. Empty when nothing can be said. */
+/**
+ * Cuts that sell for less than they cost, the widest gap first. Only a matter by weight: by value all parts share one
+ * margin, so no single price is the wrong one. Empty when nothing can be said.
+ */
 export function underBreakEven(test: Test, method: Method): Under[] {
-  const found: Under[] = [];
-  if (method === 'weight') {
-    const w = byWeight(test);
-    if (w.ok)
-      for (const c of w.value.cuts)
-        if (c.under) found.push({ line: c.line, breakEven: w.value.perUnit });
-  } else {
-    const v = byValue(test);
-    if (v.ok)
-      for (const { line, breakEven, under } of v.value.parts)
-        if (under) found.push({ line, breakEven });
-  }
+  if (method === 'value') return [];
+  const w = byWeight(test);
+  if (!w.ok) return [];
+  const { cuts, perUnit } = w.value;
   const gap = ({ line, breakEven }: Under): number => breakEven - (line.price ?? 0);
-  return found.sort((a, b) => gap(b) - gap(a));
+  return cuts
+    .filter((c) => c.under)
+    .map(({ line }): Under => ({ line, breakEven: perUnit }))
+    .sort((a, b) => gap(b) - gap(a));
 }

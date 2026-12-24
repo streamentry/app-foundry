@@ -1,4 +1,4 @@
-import { divide, GRAMS } from './exact.ts';
+import { divide, MASS, STEPS } from './exact.ts';
 import { nameKey } from './names.ts';
 import {
   said,
@@ -18,70 +18,80 @@ export type Figures = {
   readonly over: boolean;
   /** What was left when the test was closed: drip, sawdust, error. Null while it is open. */
   readonly loss: number | null;
-  readonly grams: Readonly<Record<LineKind, number>>;
-  /** Cuts, and by-products that are sold for something. */
-  readonly saleable: number;
-  /** Saleable weight over weight in, in tenths of a percent. */
+  readonly byKind: Readonly<Record<LineKind, number>>;
+  /**
+   * Cuts over weight in, in tenths of a percent. Weights only: what something is sold for does not change how much of
+   * the piece it was.
+   */
   readonly yield: Said<number>;
+  /** Cuts and by-products over weight in. */
+  readonly used: Said<number>;
   /** What the lines fetch at their shelf prices, in minor units. */
   readonly sales: number;
-  readonly costPerSaleable: Said<number>;
+  /** Cost over the weight of the cuts, before anything is taken off for by-products. */
+  readonly costPerCut: Said<number>;
 };
 
-const weigh = (lines: readonly Line[]): number => lines.reduce((sum, l) => sum + l.grams, 0);
+const weigh = (lines: readonly Line[]): number => lines.reduce((sum, l) => sum + l.weight, 0);
 
-export const isSaleable = (l: Line): boolean =>
-  l.kind === 'cut' || (l.kind === 'byproduct' && (l.price ?? 0) > 0);
-
-/** Price times grams, summed. Still has to be divided by the grams in a unit. */
+/** Price times steps, summed. Still has to be divided by the steps in a unit. */
 export const worth = (lines: readonly Line[]): bigint =>
-  lines.reduce((sum, l) => sum + BigInt(l.price ?? 0) * BigInt(l.grams), 0n);
+  lines.reduce((sum, l) => sum + BigInt(l.price ?? 0) * BigInt(l.weight), 0n);
 
 /** An amount spread over a weight, per kg or lb. */
-export const perUnit = (minor: number, grams: number, unit: Unit): number =>
-  divide(BigInt(minor) * GRAMS[unit].n, BigInt(grams) * GRAMS[unit].d);
+export const perUnit = (minor: number, weight: number, unit: Unit): number =>
+  divide(BigInt(minor) * STEPS[unit], BigInt(weight));
 /** The other way round: a total from an amount per kg or lb. */
-export const inTotal = (minorPerUnit: number, grams: number, unit: Unit): number =>
-  divide(BigInt(minorPerUnit) * BigInt(grams) * GRAMS[unit].d, GRAMS[unit].n);
+export const inTotal = (minorPerUnit: number, weight: number, unit: Unit): number =>
+  divide(BigInt(minorPerUnit) * BigInt(weight), STEPS[unit]);
+
+/** The same for a mass (see `MASS`), so that tests in both units can be put side by side. */
+export const perUnitOfMass = (minor: number, mass: bigint, unit: Unit): number =>
+  divide(BigInt(minor) * STEPS[unit] * MASS[unit], mass);
+export const massOf = (weight: number, unit: Unit): bigint => BigInt(weight) * MASS[unit];
+
+export const cutWeight = (test: Test): number => weigh(test.lines.filter((l) => l.kind === 'cut'));
 
 /** Part of the weight in, in tenths of a percent. */
-export const shareOf = (grams: number, whole: number): number =>
-  divide(BigInt(grams) * 1000n, BigInt(whole));
+export const shareOf = (weight: number, whole: number): number =>
+  divide(BigInt(weight) * 1000n, BigInt(whole));
 
-export function costPerSaleable(test: Test, unit: Unit = test.unit): Said<number> {
+export function costPerCut(test: Test, unit: Unit = test.unit): Said<number> {
   if (test.lines.length === 0) return unsaid('nothing-weighed');
-  const saleable = weigh(test.lines.filter(isSaleable));
-  return saleable === 0 ? unsaid('no-cuts') : said(perUnit(test.cost, saleable, unit));
+  const cuts = cutWeight(test);
+  return cuts === 0
+    ? unsaid('no-cuts')
+    : said(perUnitOfMass(test.cost, massOf(cuts, test.unit), unit));
 }
 
 export function figures(test: Test): Figures {
   const { lines } = test;
   const of = (kind: LineKind): number => weigh(lines.filter((l) => l.kind === kind));
   const out = weigh(lines);
-  const left = test.grams - out;
-  const saleable = weigh(lines.filter(isSaleable));
+  const left = test.weight - out;
+  const byKind = { cut: of('cut'), byproduct: of('byproduct'), waste: of('waste') };
+  const share = (part: number): Said<number> =>
+    lines.length === 0 ? unsaid('nothing-weighed') : said(shareOf(part, test.weight));
   return {
     out,
     left,
     over: left < 0,
     loss: test.status === 'closed' ? left : null,
-    grams: { cut: of('cut'), byproduct: of('byproduct'), waste: of('waste') },
-    saleable,
-    yield: lines.length === 0 ? unsaid('nothing-weighed') : said(shareOf(saleable, test.grams)),
-    sales: divide(worth(lines) * GRAMS[test.unit].d, GRAMS[test.unit].n),
-    costPerSaleable: costPerSaleable(test),
+    byKind,
+    yield: share(byKind.cut),
+    used: share(byKind.cut + byKind.byproduct),
+    sales: divide(worth(lines), STEPS[test.unit]),
+    costPerCut: costPerCut(test),
   };
 }
 
-/** Several tubs of one cut become one line. The first tub gives the name and the id. */
+/** Several tubs of one cut become one line. They share a price; the first gives the name and the id. */
 export function merged(test: Test): Test {
   const lines: Line[] = [];
   for (const l of test.lines) {
-    const at = lines.findIndex(
-      (m) => m.kind === l.kind && m.price === l.price && nameKey(m.name) === nameKey(l.name),
-    );
+    const at = lines.findIndex((m) => m.kind === l.kind && nameKey(m.name) === nameKey(l.name));
     const same = lines[at];
-    if (same) lines[at] = { ...same, grams: same.grams + l.grams };
+    if (same) lines[at] = { ...same, weight: same.weight + l.weight };
     else lines.push(l);
   }
   return { ...test, lines };

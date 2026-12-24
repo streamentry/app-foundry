@@ -1,5 +1,9 @@
 import type { Day } from './days.ts';
 
+/**
+ * Every weight is a whole number of the smallest step that can be typed: a gram in a kg test, a hundredth of a pound in
+ * an lb test. Nothing is converted between the two, so what balances on paper balances here.
+ */
 export type Unit = 'kg' | 'lb';
 export type LineKind = 'cut' | 'byproduct' | 'waste';
 export const KINDS: readonly LineKind[] = ['cut', 'byproduct', 'waste'];
@@ -11,11 +15,11 @@ export type Line = {
   readonly id: string;
   readonly kind: LineKind;
   readonly name: string;
-  /** Whole grams, always above zero. */
-  readonly grams: number;
+  /** In steps of the unit of the test, always above zero. */
+  readonly weight: number;
   /**
-   * Shelf price in minor units per kg or per lb, whichever the test uses. Null on a cut that has no price yet, always
-   * null on waste. A by-product always has one, and 0 means it is given away.
+   * Shelf price in minor units per kg or per lb, whichever the test uses. Null on a cut that has no price yet
+   * (never zero), always null on waste. A by-product always has one, and 0 means it is given away.
    */
   readonly price: number | null;
 };
@@ -25,8 +29,8 @@ export type Test = {
   readonly item: string;
   readonly supplier: string;
   readonly date: Day;
-  /** Weight in, in whole grams. */
-  readonly grams: number;
+  /** Weight in, in steps of the unit. */
+  readonly weight: number;
   /** What it cost in total, in minor units. */
   readonly cost: number;
   readonly unit: Unit;
@@ -47,7 +51,6 @@ export type Said<T> =
 export type Why =
   | 'nothing-weighed'
   | 'no-cuts'
-  | 'no-prices'
   | 'price-missing'
   | 'byproducts-exceed-cost'
   | 'not-closed'

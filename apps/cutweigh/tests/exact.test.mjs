@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { divide, gramsOf, shareOut } from '../src/domain/exact.ts';
+import { divide, shareOut } from '../src/domain/exact.ts';
 import {
   press,
   readMoney,
@@ -22,12 +22,6 @@ test('rounding is half up, and exact far beyond what a float holds', () => {
   assert.equal(divide(2n, 3n), 1);
   assert.equal(divide(10n ** 30n + 5n, 10n ** 20n), 10_000_000_000);
   assert.throws(() => divide(1n, 0n));
-});
-
-test('a pound is 453.59237 g, rounded to the gram', () => {
-  assert.equal(gramsOf(100n, 100n, 'lb'), 454);
-  assert.equal(gramsOf(1000n, 100n, 'lb'), 4536);
-  assert.equal(gramsOf(4250n, 1000n, 'kg'), 4250);
 });
 
 test('shares always add back up, whatever the weights are', () => {
@@ -55,20 +49,17 @@ test('weights as typed', () => {
   assert.equal(readWeight('4.25', 'kg'), 4250);
   assert.equal(readWeight('4,25', 'kg'), 4250);
   assert.equal(readWeight('.5', 'kg'), 500);
-  assert.equal(readWeight('12.34', 'lb'), 5597);
+  assert.equal(readWeight('12.34', 'lb'), 1234);
   assert.equal(readWeight(' ', 'kg'), null);
   for (const bad of ['0', '0.000', '1.2345', '1,250.0', '-3', 'abc', '1e3', '.', '10000'])
     assert.equal(readWeight(bad, 'kg'), undefined, bad);
   assert.equal(readWeight('1.234', 'lb'), undefined, 'hundredths of a pound');
 });
 
-test('a weight in pounds reads the same after it was kept in grams', () => {
-  for (let hundredths = 1; hundredths <= 60_000; hundredths += 7) {
-    const typed = (hundredths / 100).toFixed(2);
-    assert.equal(writeWeight(readWeight(typed, 'lb'), 'lb'), typed);
-  }
+test('weights as written', () => {
   assert.equal(writeWeight(4250, 'kg'), '4.250');
   assert.equal(writeWeight(-300, 'kg'), '-0.300');
+  assert.equal(writeWeight(-5, 'lb'), '-0.05');
 });
 
 test('money as typed and written', () => {

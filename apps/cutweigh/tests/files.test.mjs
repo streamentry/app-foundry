@@ -38,7 +38,7 @@ test('the sheet says what it cannot say', () => {
   assert.match(text, /still on the block/i);
   assert.match(text, /price/i);
   assert.doesNotMatch(text, /NaN|undefined|null|Infinity/);
-  assert.match(sheetOf(shoulder({ grams: 9_000 }), 'weight'), /more weighed out than came in/i);
+  assert.match(sheetOf(shoulder({ weight: 9_000 }), 'weight'), /more weighed out than came in/i);
 });
 
 test('one CSV row per line, numbers with a point, and a row for an empty test', () => {
@@ -64,7 +64,7 @@ test('CSV: no formula, whatever a name looks like, and correct quoting', () => {
   assert.doesNotMatch(csv, /(^|,|\n|")[=+@＝]/);
   assert.ok(csv.includes('"\'=HYPERLINK(""http://x"")"'));
   assert.ok(csv.includes('"a ""b"", c\nd"'));
-  const over = csvOf([shoulder({ grams: 9_000 })]);
+  const over = csvOf([shoulder({ weight: 9_000 })]);
   assert.match(over, /,-0\.500,/, 'our own negative numbers stay numbers');
 });
 
@@ -86,7 +86,7 @@ test('a backup that is wrong anywhere is refused, with a reason', () => {
   assert.equal(readBackup('{').why, 'not-json');
   assert.equal(readBackup('[]').why, 'not-ours');
   assert.equal(readBackup('null').why, 'not-ours');
-  assert.equal(readBackup(' '.repeat(30_000_000)).why, 'too-big');
+  assert.equal(readBackup(' '.repeat(50_000_000)).why, 'too-big');
   assert.equal(
     why((f) => (f.app = 'skeinlot')),
     'not-ours',
@@ -120,9 +120,9 @@ test('a backup that is wrong anywhere is refused, with a reason', () => {
     'twice',
   );
   const breaks = [
-    (t) => (t.grams = '10'),
-    (t) => (t.grams = 0),
-    (t) => (t.grams = 1.5),
+    (t) => (t.weight = '10'),
+    (t) => (t.weight = 0),
+    (t) => (t.weight = 1.5),
     (t) => (t.cost = -1),
     (t) => (t.cost = null),
     (t) => (t.item = ''),
@@ -133,7 +133,7 @@ test('a backup that is wrong anywhere is refused, with a reason', () => {
     (t) => (t.unit = 'st'),
     (t) => (t.money = { symbol: '$', decimals: 3 }),
     (t) => (t.lines = {}),
-    (t) => (t.lines[0].grams = -5),
+    (t) => (t.lines[0].weight = -5),
     (t) => (t.lines[0].kind = 'bone'),
     (t) => (t.lines[3].price = 5),
     (t) => (t.lines[2].price = null),

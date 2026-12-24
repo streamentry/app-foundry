@@ -11,7 +11,7 @@ const value = (s) => must(s).value;
 test('a new delivery from an old test: same shares, new break-even', () => {
   const { test: t, loss } = value(reuse(shut(), 15_000, 13_000));
   assert.deepEqual(
-    t.lines.map((l) => l.grams),
+    t.lines.map((l) => l.weight),
     [7_500, 3_000, 2_250, 1_500],
   );
   assert.equal(loss, 750);
@@ -19,18 +19,18 @@ test('a new delivery from an old test: same shares, new break-even', () => {
 });
 
 test('rounded parts add back up to the gram', () => {
-  for (const grams of [1, 7, 9_999, 14_237, 333_333, 9_999_999]) {
-    const { test: t, loss } = value(reuse(shut({ grams: 9_731 }), grams, 100));
+  for (const weight of [1, 7, 9_999, 14_237, 333_333, 9_999_999]) {
+    const { test: t, loss } = value(reuse(shut({ weight: 9_731 }), weight, 100));
     assert.equal(
-      t.lines.reduce((s, l) => s + l.grams, loss),
-      grams,
+      t.lines.reduce((s, l) => s + l.weight, loss),
+      weight,
     );
   }
 });
 
 test('an open test, or one with too much weighed out, has no shares to give', () => {
   assert.equal(reuse(shut({ status: 'open' }), 1_000, 1).why, 'not-closed');
-  assert.equal(reuse(shut({ grams: 9_000 }), 1_000, 1).why, 'too-much-out');
+  assert.equal(reuse(shut({ weight: 9_000 }), 1_000, 1).why, 'too-much-out');
   assert.equal(reuse(shut({ lines: [] }), 1_000, 1).why, 'nothing-weighed');
 });
 
@@ -80,12 +80,12 @@ test('yield and cost over time, with the change from the test before', () => {
   assert.deepEqual(
     h.rows.map((r) => [r.test.id, value(r.yield), value(r.cost), r.change]),
     [
-      ['c', 800, 1_000, { yield: -50, cost: 0 }],
-      ['b', 850, 1_000, { yield: 0, cost: 59 }],
-      ['a', 850, 941, null],
+      ['c', 800, 1_000, { yield: 100, cost: -214 }],
+      ['b', 700, 1_214, { yield: 0, cost: 71 }],
+      ['a', 700, 1_143, null],
     ],
   );
-  assert.deepEqual([h.best?.id, h.worst?.id], ['b', 'c'], 'of two equals, the newer');
+  assert.deepEqual([h.best?.id, h.worst?.id], ['c', 'b'], 'of two equals, the newer');
 });
 
 test('per supplier, from summed weights and not from averaged percentages', () => {
@@ -93,8 +93,8 @@ test('per supplier, from summed weights and not from averaged percentages', () =
   assert.deepEqual(
     suppliers.map((s) => [s.name, s.tests, value(s.yield), value(s.cost)]),
     [
-      ['hollis', 2, 850, 971],
       ['Marsh', 1, 800, 1_000],
+      ['hollis', 2, 700, 1_179],
     ],
   );
 });
@@ -107,10 +107,10 @@ test('one test, or equal tests, have no best and worst', () => {
 test('costs in another currency are not compared, pounds and kilos are', () => {
   const euro = { ...run[1], money: { ...POUND, symbol: '€' } };
   const h = historyOf([run[0], euro]);
-  assert.equal(value(h.rows[0].cost), 1_000);
+  assert.equal(value(h.rows[0].cost), 1_214);
   assert.deepEqual(h.rows[1].cost, { ok: false, why: 'other-money' });
   assert.deepEqual(h.rows[0].change, { yield: 0, cost: null });
   assert.deepEqual(h.suppliers[0].cost, { ok: false, why: 'other-money' });
   const lb = historyOf([run[0], { ...run[1], unit: 'lb' }]);
-  assert.equal(value(lb.rows[1].cost), 427, '9.41 per kg is 4.27 per lb');
+  assert.equal(value(lb.rows[1].cost), 518, '11.43 per kg is 5.18 per lb');
 });

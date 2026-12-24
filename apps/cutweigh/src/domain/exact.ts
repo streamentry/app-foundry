@@ -2,7 +2,7 @@ import type { Unit } from './types.ts';
 
 /**
  * The only place where anything is rounded. Every sum in the app is a fraction of two whole numbers until its last step,
- * and that step is `divide`. BigInt, because cost times grams soon passes what a float can hold.
+ * and that step is `divide`. BigInt, because cost times weight soon passes what a float can hold.
  */
 export function divide(n: bigint, d: bigint): number {
   if (d <= 0n) throw new RangeError('divide: the denominator must be above zero');
@@ -13,15 +13,14 @@ export function divide(n: bigint, d: bigint): number {
   return Number(top % bottom < 0n ? cut - 1n : cut);
 }
 
-/** Grams in one unit, as a fraction: a kilogram is 1000 g, a pound 453.59237 g by definition. */
-export const GRAMS: Readonly<Record<Unit, { readonly n: bigint; readonly d: bigint }>> = {
-  kg: { n: 1000n, d: 1n },
-  lb: { n: 45_359_237n, d: 100_000n },
-};
+/** Steps in one unit: a weight is a whole number of grams, or of hundredths of a pound. */
+export const STEPS: Readonly<Record<Unit, bigint>> = { kg: 1000n, lb: 100n };
 
-/** `n / d` units in whole grams. */
-export const gramsOf = (n: bigint, d: bigint, unit: Unit): number =>
-  divide(n * GRAMS[unit].n, d * GRAMS[unit].d);
+/**
+ * What one step weighs, in ten-millionths of a gram, which is exact for both: a pound is 453.59237 g by definition. Only
+ * for comparing a test in pounds with one in kilograms.
+ */
+export const MASS: Readonly<Record<Unit, bigint>> = { kg: 10_000_000n, lb: 45_359_237n };
 
 /** Splits a whole number by weights. The parts add back up exactly: the largest remainders get what rounding left. */
 export function shareOut(total: number, weights: readonly bigint[]): number[] {

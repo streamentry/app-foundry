@@ -1,5 +1,6 @@
 import { isDay } from './days.ts';
-import { MOST_GRAMS, MOST_MONEY } from './typed.ts';
+import { lineKey } from './names.ts';
+import { MOST_WEIGHT, MOST_MONEY } from './typed.ts';
 import { KINDS, type Line, type LineKind, type Money, type Test, type Unit } from './types.ts';
 
 export const MOST_TESTS = 2_000;
@@ -21,9 +22,16 @@ export function readMoneyStyle(v: unknown): Money | null {
   return v.decimals === 0 || v.decimals === 2 ? { symbol: v.symbol, decimals: v.decimals } : null;
 }
 
-const isName = (v: unknown): v is string => text(v, LONGEST.name) && v.trim() !== '';
-const isPrice = (kind: LineKind, v: unknown): v is number | null =>
-  v === null ? kind !== 'byproduct' : kind !== 'waste' && whole(v, 0, MOST_MONEY);
+/** One line, without control characters: they cannot be typed, and each takes six bytes in a file. */
+const oneLine = (v: unknown): v is string => text(v, LONGEST.name) && !/\p{Cc}/u.test(v);
+const isName = (v: unknown): v is string => oneLine(v) && v.trim() !== '';
+const isNote = (v: unknown): v is string => text(v, LONGEST.note) && !/[^\P{Cc}\n]/u.test(v);
+/** A cut has a price or none; zero would be both. A by-product that is given away has the price zero. */
+function isPrice(kind: LineKind, v: unknown): v is number | null {
+  if (kind === 'waste') return v === null;
+  if (kind === 'byproduct') return whole(v, 0, MOST_MONEY);
+  return v === null || whole(v, 1, MOST_MONEY);
+}
 
 type Read<T> =
   { readonly ok: true; readonly value: T } | { readonly ok: false; readonly why: Flaw };
@@ -34,21 +42,21 @@ export function readLine(v: unknown): Read<Line> {
   if (!isRecord(v) || !text(v.id, LONGEST.id) || v.id === '') return bad('shape');
   const kind = KINDS.find((k) => k === v.kind);
   if (!kind) return bad('shape');
-  const { id, name, grams, price } = v;
+  const { id, name, weight, price } = v;
   if (!isName(name)) return bad('name');
-  if (!whole(grams, 1, MOST_GRAMS)) return bad('weight');
+  if (!whole(weight, 1, MOST_WEIGHT)) return bad('weight');
   if (!isPrice(kind, price)) return bad('price');
-  return { ok: true, value: { id, kind, name, grams, price } };
+  return { ok: true, value: { id, kind, name, weight, price } };
 }
 
 export function readTest(v: unknown): Read<Test> {
   if (!isRecord(v)) return bad('shape');
-  const { id, item, supplier, date, grams, cost, unit, status, closedOn, touchedOn, note } = v;
+  const { id, item, supplier, date, weight, cost, unit, status, closedOn, touchedOn, note } = v;
   const money = readMoneyStyle(v.money);
-  if (!text(id, LONGEST.id) || id === '' || !text(supplier, LONGEST.name)) return bad('shape');
-  if (!text(note, LONGEST.note) || !isUnit(unit) || money === null) return bad('shape');
+  if (!text(id, LONGEST.id) || id === '' || !oneLine(supplier)) return bad('shape');
+  if (!isNote(note) || !isUnit(unit) || money === null) return bad('shape');
   if (!isName(item)) return bad('name');
-  if (!whole(grams, 1, MOST_GRAMS)) return bad('weight');
+  if (!whole(weight, 1, MOST_WEIGHT)) return bad('weight');
   if (!whole(cost, 0, MOST_MONEY)) return bad('cost');
   if (!isDay(date) || !isDay(touchedOn)) return bad('date');
   if (status !== 'open' && status !== 'closed') return bad('shape');
@@ -65,6 +73,9 @@ export function readTest(v: unknown): Read<Test> {
     lines.push(line.value);
   }
   if (new Set(lines.map((l) => l.id)).size < lines.length) return bad('shape');
+  // Tubs of one cut share its price. A file that says otherwise was not written by this app.
+  const prices = new Map(lines.map((l) => [lineKey(l), l.price]));
+  if (lines.some((l) => prices.get(lineKey(l)) !== l.price)) return bad('price');
   const { createdAt } = v;
   return {
     ok: true,
@@ -73,7 +84,7 @@ export function readTest(v: unknown): Read<Test> {
       item,
       supplier,
       date,
-      grams,
+      weight,
       cost,
       unit,
       money,

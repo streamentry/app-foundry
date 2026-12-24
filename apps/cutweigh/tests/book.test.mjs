@@ -31,7 +31,7 @@ test('what is refused', () => {
     test1({ lines: Array.from({ length: book.MOST_LINES }, () => line('cut', 'x', 1)) }),
   ];
   assert.equal(book.addLine(full, 't1', line('cut', 'Loin', 5), TODAY).fault, 'too-many');
-  assert.equal(book.saveTest(tests, test1({ id: 'n', grams: 0 })).fault, 'weight');
+  assert.equal(book.saveTest(tests, test1({ id: 'n', weight: 0 })).fault, 'weight');
   assert.equal(book.saveTest(tests, test1({ id: 'n', item: '' })).fault, 'name');
   assert.equal(book.saveTest(tests, test1({ id: 'n', cost: -1 })).fault, 'cost');
   assert.equal(book.saveTest(tests, test1({ id: 'n', date: '2026-02-30' })).fault, 'date');
@@ -42,7 +42,7 @@ test('a line can be changed and taken back while the ticket is open', () => {
   const t = shoulder();
   const [roast] = t.lines;
   assert.equal(
-    at(book.saveLine([t], 't1', { ...roast, grams: 4_000 }, TODAY)).lines[0].grams,
+    at(book.saveLine([t], 't1', { ...roast, weight: 4_000 }, TODAY)).lines[0].weight,
     4_000,
   );
   assert.equal(at(book.removeLine([t], 't1', roast.id, TODAY)).lines.length, 3);

@@ -42,15 +42,18 @@ function change(work: (tests: readonly Test[]) => Result): boolean {
   return true;
 }
 
-export const saveTest = (test: Test): boolean =>
+/** Puts a new test in the book. */
+export const startTest = (test: Test): boolean =>
   change((tests) => book.saveTest(tests, { ...test, touchedOn: today() }));
+export const editTest = (id: string, details: book.Details): boolean =>
+  change((tests) => book.editTest(tests, id, details, today()));
 export const weigh = (id: string, line: Line): boolean =>
   change((tests) => book.addLine(tests, id, line, today()));
 export const saveLine = (id: string, line: Line): boolean =>
   change((tests) => book.saveLine(tests, id, line, today()));
 export const removeLine = (id: string, lineId: string): boolean =>
   change((tests) => book.removeLine(tests, id, lineId, today()));
-export const setPrice = (id: string, lineId: string, price: number): boolean =>
+export const setPrice = (id: string, lineId: string, price: number | null): boolean =>
   change((tests) => book.setPrice(tests, id, lineId, price, today()));
 export const reopenTicket = (id: string): boolean =>
   change((tests) => book.reopen(tests, id, today()));

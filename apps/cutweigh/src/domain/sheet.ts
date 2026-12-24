@@ -19,9 +19,9 @@ export function sheetOf(test: Test, method: Method): string {
   const rest = f.over ? 'Too much' : test.status === 'closed' ? 'Loss' : 'Still on the block';
   const names = ['Weight in', rest, ...test.lines.map((l) => l.name.trim())];
   const wide = Math.max(...names.map((n) => (n.length > WIDEST_NAME ? 0 : n.length)));
-  const row = (name: string, grams: number, end = ''): string[] => {
-    const figure = `${writeWeight(grams, unit).padStart(FIGURE)} ${unit}`;
-    const share = writePercent(shareOf(grams, test.grams)).padStart(8);
+  const row = (name: string, weight: number, end = ''): string[] => {
+    const figure = `${writeWeight(weight, unit).padStart(FIGURE)} ${unit}`;
+    const share = writePercent(shareOf(weight, test.weight)).padStart(8);
     const tail = `${figure}${share}${end}`;
     return name.length > wide
       ? [name, `${' '.repeat(wide)} ${tail}`]
@@ -32,7 +32,7 @@ export function sheetOf(test: Test, method: Method): string {
     if (of.length === 0) return [];
     const priced = (price: number | null): string =>
       kind === 'waste' ? '' : `  ${price === null ? 'no price' : writeMoney(price, money)}`;
-    return ['', HEADS[kind], ...of.flatMap((l) => row(l.name.trim(), l.grams, priced(l.price)))];
+    return ['', HEADS[kind], ...of.flatMap((l) => row(l.name.trim(), l.weight, priced(l.price)))];
   });
   const each = (minor: number): string => `${writeMoney(minor, money)} per ${unit}`;
   const tell = <T>(s: Said<T>, words: (value: T) => string): string =>
@@ -47,7 +47,7 @@ export function sheetOf(test: Test, method: Method): string {
       : tell(
           byValue(test),
           (v) =>
-            `Spread by value: sells for ${writeMoney(v.sales, money)}, margin ${writePercent(v.margin)}`,
+            `Spread by value: sells for ${writeMoney(v.sales, money)}, one margin of ${writePercent(v.margin)}`,
         );
   const low = underBreakEven(test, method).map(
     ({ line, breakEven }) =>
@@ -57,15 +57,16 @@ export function sheetOf(test: Test, method: Method): string {
     test.item.trim(),
     [test.supplier.trim(), test.date].filter((t) => t !== '').join(', '),
     '',
-    ...row('Weight in', test.grams),
-    `Cost ${writeMoney(test.cost, money)} (${each(perUnit(test.cost, test.grams, unit))})`,
+    ...row('Weight in', test.weight),
+    `Cost ${writeMoney(test.cost, money)} (${each(perUnit(test.cost, test.weight, unit))})`,
     ...lines,
     '',
     ...row(rest, Math.abs(f.left)),
     ...(f.over ? [`${withUnit(-f.left, unit)} more weighed out than came in`] : []),
     '',
-    tell(f.yield, (y) => `Yield ${writePercent(y)}`),
-    tell(f.costPerSaleable, (c) => `Saleable meat cost ${each(c)}`),
+    tell(f.yield, (y) => `Cuts ${writePercent(y)}`),
+    ...(f.used.ok ? [`Cuts and by-products ${writePercent(f.used.value)}`] : []),
+    ...(f.costPerCut.ok ? [`Cost ${each(f.costPerCut.value)} of cut, before by-products`] : []),
     cost,
     ...low,
     ...(test.note.trim() === '' ? [] : ['', test.note.trim()]),

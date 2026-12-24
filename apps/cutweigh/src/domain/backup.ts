@@ -3,8 +3,8 @@ import { readSettings, type Settings } from './settings.ts';
 import type { Test } from './types.ts';
 
 const VERSION = 1;
-/** A full book stays below this; a video picked by mistake does not. */
-export const MOST_BYTES = 24_000_000;
+/** The fullest book there can be, in a script with three bytes a letter, is 38 MB (tests/second.test.mjs). */
+export const MOST_BYTES = 48_000_000;
 
 export type Refusal = BookFlaw | 'too-big' | 'not-json' | 'not-ours' | 'newer' | 'settings';
 export type Backup = {

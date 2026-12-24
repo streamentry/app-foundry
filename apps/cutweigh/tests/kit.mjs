@@ -3,11 +3,11 @@ export const TODAY = '2026-12-24';
 export const POUND = { symbol: '£', decimals: 2 };
 
 let n = 0;
-export const line = (kind, name, grams, price = kind === 'byproduct' ? 0 : null, over = {}) => ({
+export const line = (kind, name, weight, price = kind === 'byproduct' ? 0 : null, over = {}) => ({
   id: `l${(n += 1)}`,
   kind,
   name,
-  grams,
+  weight,
   price,
   ...over,
 });
@@ -17,7 +17,7 @@ export const test1 = (over = {}) => ({
   item: 'Lamb shoulder',
   supplier: '',
   date: TODAY,
-  grams: 10_000,
+  weight: 10_000,
   cost: 8_000,
   unit: 'kg',
   money: POUND,

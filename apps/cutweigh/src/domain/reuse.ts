@@ -6,15 +6,15 @@ import { said, unsaid, type Said, type Test } from './types.ts';
 export type Expected = { readonly test: Test; readonly loss: number };
 
 /** The same shares of a new weight. Lines and loss together add up to it, to the gram. */
-export function reuse(old: Test, grams: number, cost: number): Said<Expected> {
+export function reuse(old: Test, weight: number, cost: number): Said<Expected> {
   if (old.status !== 'closed') return unsaid('not-closed');
   if (old.lines.length === 0) return unsaid('nothing-weighed');
   const { left } = figures(old);
   if (left < 0) return unsaid('too-much-out');
   const { lines } = merged(old);
-  const parts = shareOut(grams, [...lines.map((l) => BigInt(l.grams)), BigInt(left)]);
+  const parts = shareOut(weight, [...lines.map((l) => BigInt(l.weight)), BigInt(left)]);
   return said({
-    test: { ...old, grams, cost, lines: lines.map((l, i) => ({ ...l, grams: parts[i] ?? 0 })) },
+    test: { ...old, weight, cost, lines: lines.map((l, i) => ({ ...l, weight: parts[i] ?? 0 })) },
     loss: parts.at(-1) ?? 0,
   });
 }

@@ -13,12 +13,12 @@ export type Bar = {
   readonly post: number | null;
 };
 
-export function barOf({ grams, lines }: Test): Bar {
-  const out = lines.reduce((sum, l) => sum + l.grams, 0);
-  const whole = Math.max(grams, out);
+export function barOf({ weight, lines }: Test): Bar {
+  const out = lines.reduce((sum, l) => sum + l.weight, 0);
+  const whole = Math.max(weight, out);
   return {
-    parts: lines.map(({ id, kind, grams: size }) => ({ id, kind, size: size / whole })),
+    parts: lines.map(({ id, kind, weight: size }) => ({ id, kind, size: size / whole })),
     rest: (whole - out) / whole,
-    post: out > grams ? grams / whole : null,
+    post: out > weight ? weight / whole : null,
   };
 }

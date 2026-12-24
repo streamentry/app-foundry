@@ -16,25 +16,18 @@ const value = (s) => must(s).value;
 test('the ticket: weighed out, left on the block, yield, cost per saleable kilo', () => {
   const f = figures(shoulder());
   assert.deepEqual([f.out, f.left, f.over, f.loss], [9_500, 500, false, null]);
-  assert.deepEqual(f.grams, { cut: 7_000, byproduct: 1_500, waste: 1_000 });
-  assert.equal(f.saleable, 8_500);
-  assert.equal(value(f.yield), 850);
+  assert.deepEqual(f.byKind, { cut: 7_000, byproduct: 1_500, waste: 1_000 });
+  assert.deepEqual([value(f.yield), value(f.used)], [700, 850]);
   assert.equal(f.sales, 9_750);
-  assert.equal(value(f.costPerSaleable), 941);
+  assert.equal(value(f.costPerCut), 1_143);
 });
 
 test('closing turns what is left into loss', () => {
   assert.equal(figures(shut()).loss, 500);
 });
 
-test('by-products that are given away are not saleable weight', () => {
-  const t = test1({ lines: [line('cut', 'Loin', 6_000, 900), line('byproduct', 'Fat', 2_000, 0)] });
-  assert.equal(figures(t).saleable, 6_000);
-  assert.equal(value(figures(t).yield), 600);
-});
-
 test('more weighed out than came in is flagged, not hidden', () => {
-  const t = shoulder({ grams: 9_200 });
+  const t = shoulder({ weight: 9_200 });
   const f = figures(t);
   assert.deepEqual([f.left, f.over], [-300, true]);
   assert.equal(figures({ ...t, status: 'closed' }).loss, -300);
@@ -44,10 +37,10 @@ test('an empty ticket says why there is no yield and no cost', () => {
   const f = figures(test1());
   assert.equal(f.left, 10_000);
   assert.deepEqual(f.yield, { ok: false, why: 'nothing-weighed' });
-  assert.deepEqual(f.costPerSaleable, { ok: false, why: 'nothing-weighed' });
+  assert.deepEqual(f.costPerCut, { ok: false, why: 'nothing-weighed' });
   const bin = figures(test1({ lines: [line('waste', 'Waste', 100)] }));
   assert.equal(value(bin.yield), 0);
-  assert.deepEqual(bin.costPerSaleable, { ok: false, why: 'no-cuts' });
+  assert.deepEqual(bin.costPerCut, { ok: false, why: 'no-cuts' });
 });
 
 test('totals are summed first and divided last', () => {
@@ -96,11 +89,11 @@ test('by value: the parts add up to the cost, and each has its break-even', () =
   const v = value(byValue(shoulder()));
   assert.deepEqual([v.sales, v.margin], [9_750, 179]);
   assert.deepEqual(
-    v.parts.map((p) => [p.line.name, p.cost, p.breakEven, p.under]),
+    v.parts.map((p) => [p.line.name, p.cost, p.breakEven]),
     [
-      ['Roast', 5_949, 1_190, false],
-      ['Dice', 1_805, 903, false],
-      ['Bones', 246, 164, false],
+      ['Roast', 5_949, 1_190],
+      ['Dice', 1_805, 903],
+      ['Bones', 246, 164],
     ],
   );
   assert.equal(
@@ -109,13 +102,11 @@ test('by value: the parts add up to the cost, and each has its break-even', () =
   );
   const dear = shoulder({ cost: 12_000 });
   assert.equal(value(byValue(dear)).margin, -231);
-  assert.equal(underBreakEven(dear, 'value').length, 3);
 });
 
 test('no number where there is none: every empty denominator has a reason', () => {
   const why = (s) => (s.ok ? s.value : s.why);
   const noCuts = test1({ lines: [line('byproduct', 'Bones', 100, 200)] });
-  const free = test1({ lines: [line('cut', 'Loin', 1_000, 0)] });
   const unpriced = test1({ lines: [line('cut', 'Loin', 1_000)] });
   const golden = test1({
     cost: 100,
@@ -125,12 +116,11 @@ test('no number where there is none: every empty denominator has a reason', () =
     assert.equal(why(f(test1())), 'nothing-weighed');
     assert.equal(why(f(noCuts)), 'no-cuts');
   }
-  assert.equal(why(byValue(free)), 'no-prices');
   assert.equal(why(byValue(unpriced)), 'price-missing');
-  assert.equal(why(neededMove(free, 0)), 'no-prices');
+  assert.equal(why(neededMove(unpriced, 0)), 'price-missing');
   assert.equal(why(byWeight(golden)), 'byproducts-exceed-cost');
   assert.equal(why(neededPrices(golden, 0)), 'byproducts-exceed-cost');
-  assert.equal(value(byWeight(free)).cuts[0].margin, null, 'a price of zero has no margin');
+  assert.equal(value(byWeight(unpriced)).cuts[0].margin, null, 'no price, no margin');
   assert.deepEqual(underBreakEven(golden, 'weight'), []);
   assert.equal(
     value(byWeight(test1({ cost: 0, lines: [line('cut', 'Loin', 1_000, 900)] }))).perUnit,
@@ -147,9 +137,9 @@ test('nothing on any page is NaN, infinite or a fraction', () => {
   const kinds = [
     test1(),
     shoulder(),
-    shut({ grams: 1 }),
+    shut({ weight: 1 }),
     shoulder({ cost: 0 }),
-    test1({ grams: 1 }),
+    test1({ weight: 1 }),
   ];
   for (const t of kinds)
     walk([figures(t), byWeight(t), byValue(t), neededPrices(t, 950), neededMove(t, 950)]);
@@ -174,13 +164,13 @@ test('a target margin: a price for each cut by weight, one move by value', () =>
 test('pounds: the price is per pound and the sum is exact', () => {
   const t = test1({
     unit: 'lb',
-    grams: 4_536,
+    weight: 1_000,
     cost: 5_000,
-    lines: [line('cut', 'Loin', 3_629, 800)],
+    lines: [line('cut', 'Loin', 800, 800)],
   });
   assert.equal(value(byWeight(t)).perUnit, 625);
   assert.equal(value(byValue(t)).parts[0].breakEven, 625);
-  assert.equal(perUnit(5_000, 4_536, 'lb'), 500);
+  assert.equal(perUnit(5_000, 1_000, 'lb'), 500);
   assert.equal(figures(t).sales, 6_400);
 });
 
@@ -193,7 +183,7 @@ test('two tubs of the same cut are one cut', () => {
     ],
   });
   assert.deepEqual(
-    merged(t).lines.map((l) => [l.kind, l.name, l.grams]),
+    merged(t).lines.map((l) => [l.kind, l.name, l.weight]),
     [
       ['cut', 'Dice', 1_500],
       ['waste', 'Dice', 5],
@@ -215,7 +205,7 @@ test('the block bar', () => {
   );
   assert.ok(Math.abs(bar.rest - 0.05) < 1e-9);
   assert.equal(bar.post, null);
-  const over = barOf(shoulder({ grams: 7_600 }));
+  const over = barOf(shoulder({ weight: 7_600 }));
   assert.equal(over.rest, 0);
   assert.equal(over.post, 0.8);
   assert.ok(Math.abs(over.parts.reduce((s, p) => s + p.size, 0) - 1) < 1e-9);

@@ -67,7 +67,8 @@ function reasonsFor(test: Test, { method, staleWeeks }: Settings): Reason[] {
     words: (on) => ({ item, weeks: String(Math.floor(daysBetween(test.date, on) / 7)) }),
   };
   const [worst] = underBreakEven(test, method);
-  if (!worst) return [stale];
+  // With more out than in, a weight is wrong, and so is every cost made from it.
+  if (!worst || figures(test).over) return [stale];
   const { line, breakEven } = worst;
   const words = {
     item,
@@ -148,7 +149,7 @@ export function planNudge(input: NudgeInput): Nudge | null {
     const at = atHour(day, hour);
     if (at <= now) continue;
     const rested = (r: Reason): boolean => {
-      const before = history.findLast((s) => s.kind === r.kind && s.subject === r.subject);
+      const before = history.findLast((s) => s.subject === r.subject);
       return !before || daysBetween(before.day, day) >= RULES.sameSubject;
     };
     const ready = found.filter((r) => r.from <= day && rested(r));

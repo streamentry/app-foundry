@@ -15,7 +15,8 @@ const COLUMNS = [
   'Cost',
   'Currency',
   'Left or loss',
-  'Yield %',
+  'Cuts %',
+  'Cuts and by-products %',
   'Kind',
   'Line',
   'Weight',
@@ -63,12 +64,13 @@ function rowsOf(test: Test): string[] {
     words(test.item),
     words(test.supplier),
     test.status,
-    writeWeight(test.grams, unit),
+    writeWeight(test.weight, unit),
     unit,
     amount(test.cost),
     words(money.symbol),
     writeWeight(f.left, unit),
     maybe(f.yield, tenths),
+    maybe(f.used, tenths),
   ];
   const lines =
     test.lines.length === 0
@@ -76,8 +78,8 @@ function rowsOf(test: Test): string[] {
       : test.lines.map((l) => [
           l.kind === 'byproduct' ? 'by-product' : l.kind,
           words(l.name),
-          writeWeight(l.grams, unit),
-          tenths(shareOf(l.grams, test.grams)),
+          writeWeight(l.weight, unit),
+          tenths(shareOf(l.weight, test.weight)),
           l.price === null ? '' : amount(l.price),
           ...breakEven(l),
         ]);

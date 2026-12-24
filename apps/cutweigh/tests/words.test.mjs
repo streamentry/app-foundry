@@ -50,12 +50,12 @@ test('one spelling', () => {
 
 test('weights and the bar are spoken with their unit', () => {
   assert.equal(spokenWeight(5_780, 'kg'), '5.780 kilograms');
-  assert.equal(spokenWeight(4_536, 'lb'), '10.00 pounds');
+  assert.equal(spokenWeight(1_000, 'lb'), '10.00 pounds');
   assert.equal(
     spokenBar(shoulder()),
     '10.000 kilograms in. 7.000 kilograms cuts. 1.500 kilograms by-products. 1.000 kilograms waste. 0.500 kilograms still on the block.',
   );
-  assert.match(spokenBar(shoulder({ grams: 9_000 })), /0\.500 kilograms more out than in\.$/);
+  assert.match(spokenBar(shoulder({ weight: 9_000 })), /0\.500 kilograms more out than in\.$/);
   assert.equal(spokenBar(test1()), '10.000 kilograms in. 10.000 kilograms still on the block.');
 });
 
@@ -103,17 +103,13 @@ test('the steps for the reviewer come out the same in kilos and in pounds', () =
   for (const unit of ['kg', 'lb']) {
     const g = (text) => readWeight(text, unit);
     const lines = [line('cut', 'Loin', g('7'), 1_450), line('byproduct', 'Bone', g('1.5'), 200)];
-    const t = test1({ unit, grams: g('10'), lines });
+    const t = test1({ unit, weight: g('10'), lines });
     const w = byWeight(t).value;
     assert.deepEqual([w.perUnit, w.cuts[0].margin], [1_100, 241], unit);
-    assert.equal(figures(t).yield.value, 850, unit);
+    assert.deepEqual([figures(t).yield.value, figures(t).used.value], [700, 850], unit);
   }
-  // Bone has no price until the reviewer sets one, and until then it is not saleable.
-  const lines = [line('cut', 'Loin', 7_000), line('byproduct', 'Bone', 1_500)];
-  assert.equal(figures(test1({ lines })).yield.value, 700);
-  assert.ok(review.notes.indexOf('70.0%') < review.notes.indexOf('Close ticket'));
-  assert.ok(review.notes.indexOf('85.0%') > review.notes.indexOf('type 2 for Bone'));
-  for (const text of ['11.00', '24.1%']) assert.ok(review.notes.includes(text), text);
+  for (const text of ['11.00', '24.1%', '70.0%', '85.0%'])
+    assert.ok(review.notes.includes(text), text);
   assert.ok(info['en-US'].description.includes('11.00'));
 });
 

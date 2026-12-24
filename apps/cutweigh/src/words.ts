@@ -30,6 +30,7 @@ export const DO = {
   damaged: 'Send damaged',
   keep: 'Keep these',
   add: 'Add name',
+  cancel: 'Cancel',
   today: 'Today',
 } as const;
 
@@ -41,6 +42,10 @@ export const SPOKEN = {
   undo: (name: string) => `Take back ${name}`,
   newName: 'New name',
   erase: 'Delete last figure',
+  clear: 'Clear entry',
+  clearPrice: (name: string) => `Clear price of ${name}`,
+  removeLine: (name: string) => `Delete ${name}`,
+  pickDay: 'Choose a day',
   point: 'Point',
   less: (what: string) => `Less: ${what}`,
   more: (what: string) => `More: ${what}`,
@@ -69,7 +74,8 @@ export const BOOK = {
   damaged: (n: number) =>
     n === 1 ? 'One test cannot be read. It is kept.' : `${n} tests cannot be read. They are kept.`,
   settingsLost: 'Your settings could not be read. Look them over in Settings.',
-  yield: 'yield',
+  yield: 'cuts',
+  faulty: 'More out than in',
   tests: (n: number) => (n === 1 ? '1 test' : `${n} tests`),
 } as const;
 
@@ -87,6 +93,8 @@ export const START = {
   date: 'Day',
   note: 'Note',
   unit: 'Unit',
+  known: 'Used before',
+  closedWeight: 'Open the ticket again to change this weight.',
   comes: (amount: string) => `Comes to ${amount}`,
   badItem: 'Give it a name.',
   badWeight: (unit: Unit) =>
@@ -108,12 +116,16 @@ export const TICKET = {
   noPrice: 'no price',
   each: (unit: Unit) => `/${unit}`,
   empty: 'Nothing weighed yet',
-  yield: 'Yield',
-  soFar: 'Yield so far',
-  perSaleable: (unit: Unit) => `Cost per saleable ${unit}`,
+  yield: 'Cuts',
+  soFar: 'Cuts so far',
+  used: 'Cuts and by-products',
+  perCut: (unit: Unit) => `Cost per ${unit} of cut`,
+  perCutNote: 'Before anything is taken off for by-products',
   gone: 'This test is no longer in the book.',
   /** Asked once, on the first closed ticket. */
   ask: 'Want a nudge when a sum in this book stops adding up?',
+  refused:
+    'Your phone did not allow it, so there will be no nudges. You can turn them on in Settings.',
   askNote: 'At most one in three days. Each kind can be turned off in Settings.',
 } as const;
 
@@ -138,7 +150,7 @@ export const COSTS = {
   method: { weight: 'By weight', value: 'By value' } satisfies Record<Method, string>,
   methodNote: {
     weight: 'By-products are taken off the cost. Every cut then costs the same.',
-    value: 'Each part carries the cost in step with what it sells for.',
+    value: 'Each part carries the cost in step with what it sells for, so all share one margin.',
   } satisfies Record<Method, string>,
   perCut: (unit: Unit) => `A ${unit} of cut costs`,
   margin: 'Margin on everything',
@@ -173,6 +185,8 @@ export const ITEM = {
   worst: 'Worst',
   before: 'against the test before',
   first: 'first test',
+  faulty: 'More out than in, so it is left out of every comparison.',
+  noneSound: 'No test of this item can be compared yet.',
   suppliers: 'By supplier',
   noSupplier: 'No supplier noted',
   same: 'no change',
@@ -192,7 +206,7 @@ export const SETTINGS = {
   early: 'They can be turned on after your first closed test.',
   kinds: {
     open: ['Open tickets', 'Weight still on the block after a day.'],
-    under: ['Prices under break-even', 'A cut that sells for less than it costs.'],
+    under: ['Prices under break-even', 'By weight: a cut that sells for less than it costs.'],
     stale: ['Old numbers', 'An item nobody has tested for a while.'],
   } satisfies Record<NudgeKind, readonly [string, string]>,
   weeks: 'Old after',
@@ -272,6 +286,8 @@ export const CONFIRM = {
   removeBody: (item: string, lines: number) =>
     `${item} and its ${lines === 1 ? 'one line' : `${lines} lines`} will be gone. This cannot be undone.`,
   removeYes: 'Delete',
+  removeLine: (name: string) => `Delete ${name}?`,
+  removeLineBody: (weight: string) => `${weight} goes back on the block.`,
   leave: 'Leave without saving?',
   leaveBody: 'What you typed on this page will be lost.',
   leaveYes: 'Leave',

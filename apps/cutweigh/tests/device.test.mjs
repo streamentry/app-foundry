@@ -243,3 +243,22 @@ test('review 7: after settings were lost, choosing a method does not turn nudges
     [0, [false, false, false]],
   );
 });
+
+test('review 2, 15: no rating prompt while the front page has bad news', () => {
+  put(shoulder(), test1({ id: 't2' }));
+  assert.equal(ledger.isCalm(), true);
+  device.sql.exec(`UPDATE tests SET body = 'x' WHERE id = 't1'`);
+  restart();
+  assert.equal(ledger.isCalm(), false);
+  device.sql.exec(`DELETE FROM tests WHERE id = 't1'`);
+  device.sql.exec(`INSERT INTO extras (name, body) VALUES ('settings', '{}')`);
+  restart();
+  assert.equal(ledger.isCalm(), false);
+});
+
+test('review 2, 10: a closed test keeps its weight in, and the owner is told why', () => {
+  put(shut());
+  const { item, supplier, date, cost, note } = shut();
+  assert.equal(act.editTest('t1', { item, supplier, date, cost, note, weight: 5 }), false);
+  assert.match(device.alerts[0][1], /closed/i);
+});

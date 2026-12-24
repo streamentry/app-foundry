@@ -214,6 +214,10 @@ export function save(change: Change): Outcome {
   return 'saved';
 }
 
+/** The front page has no bad news on it. Only then may the system ask for a rating there. */
+export const isCalm = (): boolean =>
+  state.phase === 'ready' && state.damaged === 0 && !state.settingsLost;
+
 /** The tests that cannot be read, exactly as they were found, for somebody to look at. */
 export function damagedText(): string | null {
   try {

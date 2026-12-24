@@ -2,8 +2,8 @@ import { addDays, type Day } from './days.ts';
 import type { Line, LineKind, Test } from './types.ts';
 
 /** Made-up tests for store pictures (EXPO_PUBLIC_DEMO_SEED=1). They never reach a real book. */
-type Row = readonly [kind: LineKind, name: string, grams: number, price: number | null];
-type Piece = Pick<Test, 'item' | 'supplier' | 'grams' | 'cost'> & {
+type Row = readonly [kind: LineKind, name: string, weight: number, price: number | null];
+type Piece = Pick<Test, 'item' | 'supplier' | 'weight' | 'cost'> & {
   readonly ago: number;
   readonly open?: boolean;
   readonly rows: readonly Row[];
@@ -13,7 +13,7 @@ const PIECES: readonly Piece[] = [
   {
     item: 'Beef forequarter',
     supplier: 'Hollis Farm',
-    grams: 24_600,
+    weight: 24_600,
     cost: 19_680,
     ago: 0,
     open: true,
@@ -26,13 +26,13 @@ const PIECES: readonly Piece[] = [
     ],
   },
   ...[
-    { ago: 6, grams: 10_000, cost: 8_000, roast: 5_000, supplier: 'Marsh & Son' },
-    { ago: 41, grams: 9_800, cost: 7_448, roast: 5_120, supplier: 'Hollis Farm' },
-    { ago: 83, grams: 10_450, cost: 7_942, roast: 5_330, supplier: 'Hollis Farm' },
-  ].map(({ ago, grams, cost, roast, supplier }): Piece => ({
+    { ago: 6, weight: 10_000, cost: 8_000, roast: 5_000, supplier: 'Marsh & Son' },
+    { ago: 41, weight: 9_800, cost: 7_448, roast: 5_120, supplier: 'Hollis Farm' },
+    { ago: 83, weight: 10_450, cost: 7_942, roast: 5_330, supplier: 'Hollis Farm' },
+  ].map(({ ago, weight, cost, roast, supplier }): Piece => ({
     item: 'Lamb shoulder',
     supplier,
-    grams,
+    weight,
     cost,
     ago,
     rows: [
@@ -45,7 +45,7 @@ const PIECES: readonly Piece[] = [
   {
     item: 'Pork loin',
     supplier: 'Marsh & Son',
-    grams: 12_200,
+    weight: 12_200,
     cost: 6_710,
     ago: 12,
     rows: [
@@ -71,11 +71,11 @@ export const sampleTests = (today: Day): Test[] =>
       closedOn: open ? null : date,
       touchedOn: date,
       note: '',
-      lines: rows.map(([kind, name, grams, price], n): Line => ({
+      lines: rows.map(([kind, name, weight, price], n): Line => ({
         id: `sample-${i}-${n}`,
         kind,
         name,
-        grams,
+        weight,
         price,
       })),
       createdAt: i,
