@@ -10,16 +10,16 @@ import { look, open, useBoard } from '../src/keep/store.ts';
 import { NUDGES } from '../src/logic/prefs.ts';
 import { stepOf } from '../src/logic/shop.ts';
 import { welcome } from '../src/phone/bell.ts';
-import { sweep } from '../src/phone/papers.ts';
+import { emptyTray } from '../src/phone/papers.ts';
 import { LEAN, useCalm, usePaint } from '../src/ui/style.ts';
 
 /** Coarse feature counts, always with a constant name (docs/TELEMETRY.md). */
 const EVENTS = ['feature_used'] as const;
 /** Pages on which something may be half written. A tapped nudge does not take the owner away from them. */
-const FORMS = ['/log', '/hand-over', '/credit', '/lost', '/supplier-edit'];
+const FORMS = ['/log', '/hand-over', '/credit', '/lost', '/supplier-edit', '/restore'];
 
 open();
-sweep();
+emptyTray();
 
 const TITLES = {
   log: 'Core tag',
@@ -33,6 +33,7 @@ const TITLES = {
   'supplier-edit': 'Supplier',
   statement: 'Statement',
   closed: 'Closed cores',
+  restore: 'Two boards',
   settings: 'Settings',
 } as const;
 

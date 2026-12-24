@@ -1,8 +1,12 @@
 import { router } from 'expo-router';
 import { dayOf } from '../logic/day.ts';
-import { pull, stepOf, type Core } from '../logic/shop.ts';
+import { oneAtATime } from '../logic/pace.ts';
+import { dayFor, pull, stepOf, type Core } from '../logic/shop.ts';
 import { act } from '../keep/act.ts';
 import { PushButton } from '../ui/Press.tsx';
+
+/** Shared by all tags: the next one slides under the thumb when this one leaves. */
+const free = oneAtATime(500);
 
 /** The one thing to do next with an open core. Closed cores have none. */
 export function NextStep({
@@ -17,8 +21,9 @@ export function NextStep({
   const step = stepOf(core);
   const look = main ? 'hazard' : 'outline';
   const load = (): void => {
+    if (!free(Date.now())) return;
     const today = dayOf(new Date());
-    if (act((shop) => pull(shop, core.id, today, today))) onMoved?.(core);
+    if (act((shop) => pull(shop, core.id, dayFor(core, today), today))) onMoved?.(core);
   };
   if (step === 'job')
     return (

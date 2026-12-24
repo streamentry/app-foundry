@@ -1,6 +1,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { partChoices, stubOf, supplierChoices, sayTag, windowEnd } from '../src/logic/tag.ts';
+import {
+  windowLabel,
+  partChoices,
+  stubOf,
+  supplierChoices,
+  sayTag,
+  windowEnd,
+} from '../src/logic/tag.ts';
 import { USUAL } from '../src/logic/prefs.ts';
 import { EMPTY_SHOP, saveCore } from '../src/logic/shop.ts';
 import { busyShop, draft, find, must, supplier, TODAY } from './support/shop.mjs';
@@ -64,4 +71,10 @@ test('the last day of a window comes from the supplier', () => {
   assert.equal(windowEnd(supplier({ windowDays: null }), '2026-12-15'), null);
   assert.equal(windowEnd(undefined, '2026-12-15'), null);
   assert.equal(windowEnd(supplier({ windowDays: 0 }), '2026-12-15'), null, 'still being typed');
+});
+
+test('the label of a window stays within three words, also across new year', () => {
+  for (const end of ['2026-12-31', '2027-01-14', '2028-02-29', null])
+    assert.ok(windowLabel(end, TODAY).split(' ').length <= 3, windowLabel(end, TODAY));
+  assert.match(windowLabel('2027-01-14', TODAY), /14 Jan 2027/);
 });

@@ -1,70 +1,69 @@
 import { Platform } from 'react-native';
-import { File, Paths } from 'expo-file-system';
-import * as Sharing from 'expo-sharing';
+import { Directory, File, Paths } from 'expo-file-system';
+import { isAvailableAsync, shareAsync, type SharingOptions } from 'expo-sharing';
 import { MOST_LETTERS, readBackup, type BackupRead } from '../logic/backup.ts';
 import { dayOf } from '../logic/day.ts';
 
-const PREFIX = 'coreturn-';
-const TYPES = {
-  csv: { mimeType: 'text/csv', UTI: 'public.comma-separated-values-text' },
-  json: { mimeType: 'application/json', UTI: 'public.json' },
-} as const;
-/** Tells spreadsheets that the file is UTF-8. */
-const MARK = '\uFEFF';
+/** Whatever leaves the app lies in one tray, and the tray is thrown away as a whole. */
+const tray = (): Directory => new Directory(Paths.cache, 'coreturn-outgoing');
 
-/** Copies made for the share sheet hold the whole board, so none is left lying about longer than needed. */
-export function sweep(): void {
+export function emptyTray(): void {
   try {
-    const ours = Paths.cache
-      .list()
-      .filter((entry): entry is File => entry instanceof File && entry.name.startsWith(PREFIX));
-    ours.forEach((copy) => copy.delete());
+    const old = tray();
+    if (old.exists) old.delete();
   } catch {
-    // The phone clears this folder as well.
+    // It lies in the cache, which the phone empties on its own.
   }
 }
 
-/** Opens the share sheet with a file. False when the phone could not write or share it. */
-export async function sendFile(
-  name: string,
-  type: keyof typeof TYPES,
-  text: string,
-): Promise<boolean> {
-  sweep();
+async function handOut(name: string, text: string, options: SharingOptions): Promise<boolean> {
+  emptyTray();
   try {
-    if (!(await Sharing.isAvailableAsync())) return false;
-    const copy = new File(Paths.cache, `${PREFIX}${name}-${dayOf(new Date())}.${type}`);
-    copy.create({ overwrite: true });
-    copy.write(type === 'csv' ? MARK + text : text);
-    await Sharing.shareAsync(copy.uri, TYPES[type]);
+    if (!(await isAvailableAsync())) return false;
+    const folder = tray();
+    folder.create({ idempotent: true });
+    const paper = new File(folder, name);
+    paper.create();
+    paper.write(text);
+    await shareAsync(paper.uri, options);
+    // On Android the receiving app reads after this point, so the paper stays until the next one or the next start.
+    if (Platform.OS === 'ios') emptyTray();
     return true;
   } catch {
+    emptyTray();
     return false;
-  } finally {
-    // Android comes back before the other app has read the file; there the next export or start clears it.
-    if (Platform.OS === 'ios') sweep();
   }
 }
+const dated = (what: string, ending: string): string =>
+  `Coreturn ${what} ${dayOf(new Date())}.${ending}`;
 
-/** Lets the owner choose a file and reads it. Null when none was chosen. Changes nothing. */
+/** Each opens the share sheet. False when the phone could not write or share the file. */
+export const sendTable = (csv: string): Promise<boolean> =>
+  // Spreadsheets take the first character as a sign for UTF-8.
+  handOut(dated('cores', 'csv'), `\uFEFF${csv}`, {
+    mimeType: 'text/csv',
+    UTI: 'public.comma-separated-values-text',
+  });
+const sendJson =
+  (what: string) =>
+  (json: string): Promise<boolean> =>
+    handOut(dated(what, 'json'), json, { mimeType: 'application/json', UTI: 'public.json' });
+export const sendBackup = sendJson('backup');
+export const sendDamaged = sendJson('unreadable');
+
+const LETTER_BYTES = 4;
+/** The owner picks a file. Null when none was picked; nothing on the board changes here. */
 export async function pickBackup(): Promise<BackupRead | null> {
-  const picked = await File.pickFileAsync({ mimeTypes: ['application/json', 'text/plain', '*/*'] });
-  if (picked.canceled) return null;
-  const file = picked.result;
-  try {
-    // Letters take up to four bytes.
-    if ((file.size ?? 0) > MOST_LETTERS * 4) return { ok: false, why: 'too-big' };
-    return readBackup(await file.text());
-  } finally {
-    // iOS hands over a copy made for the app. On Android this is the owner's own file, so it stays.
-    if (Platform.OS === 'ios') discard(file);
-  }
-}
-
-function discard(copy: File): void {
-  try {
-    copy.delete();
-  } catch {
-    // It lies in a folder that the phone clears.
-  }
+  const { canceled, result } = await File.pickFileAsync({ mimeTypes: '*/*' });
+  if (canceled) return null;
+  const tooBig = (result.size ?? 0) > MOST_LETTERS * LETTER_BYTES;
+  const read: BackupRead = tooBig ? { ok: false, why: 'too-big' } : readBackup(await result.text());
+  // On iOS this is a copy made for the app; on Android it is the owner's own file.
+  if (Platform.OS === 'ios')
+    try {
+      result.delete();
+    } catch {
+      // The phone clears its temporary files.
+    }
+  return read;
 }

@@ -104,3 +104,9 @@ test('the made-up shop for store pictures is sound and shows something in every 
   assert.ok(Object.values(sums.bins).every((bin) => bin.count > 0));
   assert.ok(sums.risk > 0 && sums.risk < sums.out);
 });
+
+test('the currency mark on the settings page is the saved one, also after a restore', () => {
+  const { text } = sources.find(({ name }) => name === 'app/settings.tsx');
+  assert.doesNotMatch(text, /useState/);
+  assert.match(text, /value=\{symbol\}/);
+});

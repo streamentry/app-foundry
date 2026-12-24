@@ -5,7 +5,7 @@ import { act } from '../src/keep/act.ts';
 import { useBoard } from '../src/keep/store.ts';
 import { sumOf } from '../src/logic/board.ts';
 import { sayMoney } from '../src/logic/money.ts';
-import { handOver, LONGEST, type Core } from '../src/logic/shop.ts';
+import { dayFor, handOver, LONGEST, type Core } from '../src/logic/shop.ts';
 import { CoreTag } from '../src/ui/CoreTag.tsx';
 import { DayEntry, Entry } from '../src/ui/Entry.tsx';
 import { useLeaving } from '../src/ui/leave.ts';
@@ -30,9 +30,11 @@ export default function HandOverPage() {
   if (cores.length === 0) return <Gone />;
 
   const latestPurchase = cores.map((c) => c.bought).reduce((a, b) => (a > b ? a : b));
+  // Today, or a day more after a flight west across midnight.
+  const usual = cores.map((c) => dayFor(c, today)).reduce((a, b) => (a > b ? a : b));
   const save = (): boolean => {
     const list = cores.map((c) => c.id);
-    if (!act((now) => handOver(now, list, day ?? today, reference, today), 'task')) return false;
+    if (!act((now) => handOver(now, list, day ?? usual, reference, today), 'task')) return false;
     track('feature_used', { feature: 'handed_over' });
     return true;
   };
@@ -64,10 +66,10 @@ export default function HandOverPage() {
       >
         <DayEntry
           label="Handed over on"
-          day={day ?? today}
+          day={day ?? usual}
           today={today}
           earliest={latestPurchase}
-          latest={today}
+          latest={usual}
           onPick={setDay}
         />
         <Entry

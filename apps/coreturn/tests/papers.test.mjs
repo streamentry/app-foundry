@@ -81,6 +81,15 @@ const EMPTY_WITH = () => ({ ...EMPTY_SHOP, suppliers: busyShop().suppliers });
 const doc = () => JSON.parse(writeBackup(busyShop(), USUAL, 1_766_000_000_000));
 const reads = (d) => readBackup(typeof d === 'string' ? d : JSON.stringify(d));
 
+test('a formula cannot hide behind a semicolon inside a cell', () => {
+  const base = busyShop();
+  const line = (job) =>
+    coresCsv({ ...base, cores: [{ ...find(base, 'alt'), job }] }, COIN).split('\r\n')[1];
+  assert.ok(line('Golf;=1+1').includes(`"Golf;'=1+1"`));
+  assert.ok(line('a; @SUM(A1);-2').includes(`"a; '@SUM(A1);'-2"`));
+  assert.ok(line('Golf; blue').includes('"Golf; blue"'));
+});
+
 test('a backup comes back exactly as it was', () => {
   const r = reads(doc());
   assert.ok(r.ok);

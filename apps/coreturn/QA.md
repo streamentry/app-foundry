@@ -1,18 +1,19 @@
 # Coreturn: what was checked and what was not
 
 2026-12-25, launch-factory run of 00:30, worktree on branch `launch/20261225-coreturn`, base `976e18e5`. **Stage: building.
-Not release-ready.** `QA-checklist.md` is the master plus CT-01 to CT-43. No case is ticked and no rubric has a score.
+Not release-ready.** `QA-checklist.md` is the master plus CT-01 to CT-49. No case is ticked and no rubric has a score.
 
 ## Ran, with results
 
-On the code after the fixes for the review below. Logs are in `/Volumes/SSD/app-foundry-builds/coreturn/logs/`.
+On the code after the fixes for both reviews below. Logs are in `/Volumes/SSD/app-foundry-builds/coreturn/logs/`.
 
-- App tests: 94, all pass. They cover days and clock changes, money, every step and every refusal, risk, the drop-off
+- App tests: 107, all pass. They cover days and clock changes, money, every step and every refusal, risk, the drop-off
   run, closed cores, the statement, CSV with formula protection, backup and 18 kinds of damaged backup, nudge rules and
   lines, contrast, listing limits, and the App Review steps as rules. They also run the real storage, action, nudge and
   file code in Node against a pretend phone with a real SQLite. **No test renders a page.**
 - Type check of the app: no errors.
-- Repository `check`: exit 0, no failed test. `lint`: exit 0. `doctor`: exit 0. Six Expo packages are excluded from
+- Repository `check`: exit 0, no failed test. `lint`: exit 0. `doctor`: exit 0 for the whole repository before the second
+  review, and for this app again after it. Six Expo packages are excluded from
   `doctor` in `package.json`, as in sibling apps.
 - Prettier passes on the app, the icon sources and the site data and content files. `npm run format:check` for the
   whole repository fails with 2,854 files. Among the files touched here only `docs/ideas/top-250.md` and
@@ -44,11 +45,57 @@ On the code after the fixes for the review below. Logs are in `/Volumes/SSD/app-
 - The nudge lines were read by their writer only (CT-20 is open).
 - `release:check` was not run and there is no evidence file. No store was contacted.
 
-## Independent review
+## First review
 
 One pass by a separate reviewer over the first version, code only: no critical, 1 high, 6 medium and 9 low findings. All 16
-were worked on. The most serious was an Undo on the board that could have taken back a later hand-over or credit. **The
-fixes have not been reviewed again**, and most of those on pages have no automatic test.
+were worked on. The most serious was an Undo on the board that could have taken back a later hand-over or credit. The second
+review read the result; most fixes on pages have no automatic test.
+
+## Second review
+
+A second, independent reviewer read the committed tree, code only, with randomized checks: no critical finding; money,
+dates, steps, CSV quoting and restore held. Ten findings, all worked on. **These fixes have not been reviewed again, and
+nobody has seen them on a screen.** "Red" means that a test was seen failing before the fix.
+
+1. High. No nudge ever came for a window of 30 days or more when the app stayed closed, because of the silence after 21
+   days. Windows and credits that come due are now exempt, and one of the three planned places is kept for the nearest
+   window. The reviewer's table (14, 30, 45, 60, 90 days by 3, 7, 14 days of warning) is a test. Red. Settings, support
+   page and design brief say the same.
+2. Medium. One nudge a week early and none near the end. There is now a last word the day before the end. Red.
+3. Medium. Step back deleted a hand-over day without asking, a double tap took back two steps, and the day in the van was
+   overwritten. It asks before every step except the move to the van, refuses when the step has changed, and the original
+   day is kept. Red, as a whole file, because the new functions did not exist. The dialog is code only.
+4. Medium. A double tap on "In the van" could move the next core. Moves within 500 ms are dropped (`src/logic/pace.ts`).
+   Red, in the same file. Its use on the button is code only.
+5. Low to medium. One damaged supplier took its sound cores to the attic. They stay under "Unknown supplier". Red.
+6. Low. "Riding along" promised money for cores past their window. Those cores are left out. Red.
+7. Low. After a flight west across midnight a core could not be closed. The next step takes the last day of the trail when
+   that is one day ahead. Red, in the same file as 3. Its use on the pages is code only.
+8. Low. The currency mark in Settings was stale after a restore. It is read from the saved settings. The test was written
+   with the fix and was not run against the old page.
+9. Low. A formula sign behind a semicolon inside a CSV cell gets an apostrophe. Red. It changes such text visibly.
+10. Low. "By 14 Jan 2027" had four words. The year now replaces "By". Red, as a whole file.
+
+Limits that remain: with the app closed there are never more than three nudges, so when several windows end only the
+nearest is sure of one, and of two that end on the same day only the one with the larger charge is sure to be named.
+
+### Gaps against shop systems, not built
+
+Open product gaps from the reviewer's comparison: no "save and add another" for several cores on one receipt; no batch
+credit; no receipt photo; no search by receipt number or part; one credit per core; a refusal after the hand-over closes
+the core as lost and takes it off the supplier's statement.
+
+### The reviewer's comparison with the siblings
+
+Close to Crateback: the "Your data" block and the "Help and small print" block in Settings, the restore dialogs, the
+pattern of the root layout, the way from list to item to statement, and the pattern of the listing. Close to Skeinlot:
+`src/phone/papers.ts` to its `services/copies.ts` (41.7%). The number for likeness counts exact runs of code, so it
+understates structure that was only renamed.
+
+Changed after that: Settings has rows under "The only copy is here" and "Who sees what" instead of the two blocks;
+restoring is a page that shows both boards instead of dialogs; `papers.ts` was rewritten around one outgoing folder.
+**Not changed:** the root layout, the way from supplier to statement, and the listing pattern. Store pictures should lead
+with the slab, the bins and the drop-off run.
 
 ## Known limits and open points
 
@@ -72,11 +119,11 @@ fixes have not been reviewed again**, and most of those on pages have no automat
 ## Likeness to its siblings (Apple 4.3)
 
 Share of 8-token sequences of this app's `app/` and `src/` that also occur in the sibling
-(`npm run likeness -w @foundry/coreturn -- crateback skeinlot`): **Crateback 9.7%, Skeinlot 9.8%.** Before the fixes for the
-review also Shelfdue 7.2%, Furrowlot 7.3%, Hatchpar 6.3%. Closest files: `src/keep/review.ts` (67%, two lines around the
-shared package), `src/phone/papers.ts` (42% with Skeinlot), `src/ui/style.ts` (33%), `src/views/Empty.tsx` (33%),
-`src/logic/day.ts` (29%), `app/_layout.tsx` (26%). `app.json`, `eas.json`, `package.json` and `tsconfig.json` were made from
-Skeinlot's, and the site pages use the site's shared templates.
+(`npm run likeness -w @foundry/coreturn -- crateback skeinlot`): **Crateback 9.0%, Skeinlot 9.1%** (9.7% and 9.8% before the
+second review; at first also Shelfdue 7.2%, Furrowlot 7.3%, Hatchpar 6.3%, not measured again). Closest files:
+`src/keep/review.ts` (67%, two lines around the shared package), `src/ui/style.ts` (33%), `src/views/Empty.tsx` (33%),
+`src/logic/day.ts` (29%), `app/_layout.tsx` (25%), `src/ui/Page.tsx` (25%). `app.json`, `eas.json`, `package.json` and
+`tsconfig.json` were made from Skeinlot's, and the site pages use the site's shared templates.
 
 Whether the apps look alike can only be judged on running builds side by side (CT-42).
 

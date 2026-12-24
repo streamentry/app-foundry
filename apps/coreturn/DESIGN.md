@@ -53,7 +53,9 @@ No tab bar. One board and pages on top of it.
 - **Hand over**, **Credit**, **Lost**: one short page each.
 - **Suppliers.** Window in days, what is open there, the statement as text.
 - **Closed.** Credited and lost cores by year, with sums per supplier.
-- **Settings.**
+- **Settings.** The backup is not restored from a dialog: a page shows the board that goes above the board that comes.
+- **Store pictures** lead with the slab, the three bins and the drop-off run, in that order, never with a list or a
+  statement.
 
 ## Primary interaction
 
@@ -185,11 +187,17 @@ Credit not seen
 7. "They have the {part}" / "You have a tag that says {sum}. {supplier}, handed over {date}."
 8. "A tag still hangs here" / "{part}, back at {supplier} for {days}. Take it down once you see the {sum}."
 
-Rules: 08:00 to 20:00 only; never on a day with another nudge; two days apart at least for a window and four for the
-rest; the gap grows with each nudge that was not answered by opening the app; the same tag or counter at most once in
-ten days; never the same line twice in a row; nothing later than 21 days after the last visit. Because nothing can change
-while the app is closed, up to three nudges are planned ahead, and all of them are taken back and planned again whenever
-something changes. The lock screen shows parts, counters and sums, never the job note; Settings says so.
+Rules: 08:00 to 20:00 only; never two on a day; two days apart at least for a window and four for the rest; the gap
+grows with each nudge that was not answered by opening the app; the same tag or supplier at most once in ten days; never
+the same line twice in a row. **The last word:** the nearest window always gets a nudge the day before it ends, whatever
+the gaps say, unless one of its last two days had one. A core whose window is over is left out of "Riding along", because
+its money is no longer to be had by the owner's own dates.
+
+Three weeks after the last visit "Riding along" stops, and a credit that was asked about before is not asked about again.
+Only what has a date still speaks: a window that ends, a credit that comes due. Because nothing can change while the app is
+closed, up to three nudges are planned ahead, and they are the end of it: after them the phone stays quiet until the next
+visit. All of them are taken back and planned again whenever something changes. The lock screen shows parts, suppliers
+and sums, never the job note; Settings says so.
 
 ## Review request
 

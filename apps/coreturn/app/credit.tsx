@@ -6,7 +6,7 @@ import { Icon } from '@foundry/icons';
 import { act } from '../src/keep/act.ts';
 import { useBoard } from '../src/keep/store.ts';
 import { bareMoney, readMoney, sayMoney, type Coin } from '../src/logic/money.ts';
-import { credit, type Core } from '../src/logic/shop.ts';
+import { credit, dayFor, type Core } from '../src/logic/shop.ts';
 import { MONEY_WORDS } from '../src/logic/words.ts';
 import { DayEntry, Entry } from '../src/ui/Entry.tsx';
 import { useLeaving } from '../src/ui/leave.ts';
@@ -29,6 +29,7 @@ function CreditForm({ core }: { core: Core }) {
   const { shop, prefs } = useBoard();
   const track = useTrack();
   const today = useToday();
+  const usual = dayFor(core, today);
   const full = bareMoney(core.charge, prefs.coin.places);
   const [typed, setTyped] = useState(full);
   const [day, setDay] = useState<string | null>(null);
@@ -41,7 +42,7 @@ function CreditForm({ core }: { core: Core }) {
       return false;
     }
     const amount = sum.ok ? sum.minor : 0;
-    if (!act((now) => credit(now, core.id, amount, day ?? today, today), 'task')) return false;
+    if (!act((now) => credit(now, core.id, amount, day ?? usual, today), 'task')) return false;
     track('feature_used', { feature: 'credit_seen' });
     return true;
   };
@@ -76,10 +77,10 @@ function CreditForm({ core }: { core: Core }) {
         {sum.ok ? <Verdict charge={core.charge} amount={sum.minor} coin={prefs.coin} /> : null}
         <DayEntry
           label="Seen on"
-          day={day ?? today}
+          day={day ?? usual}
           today={today}
           earliest={core.returned ?? undefined}
-          latest={today}
+          latest={usual}
           onPick={setDay}
         />
       </Part>

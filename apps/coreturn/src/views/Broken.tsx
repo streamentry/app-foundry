@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Alert, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { atticText, open, openReadable, startOver, useBoard } from '../keep/store.ts';
-import { sendFile } from '../phone/papers.ts';
+import { sendDamaged } from '../phone/papers.ts';
 import { Page, Part } from '../ui/Page.tsx';
 import { PushButton } from '../ui/Press.tsx';
 import { usePaint } from '../ui/style.ts';
@@ -11,7 +11,7 @@ import { Empty } from './Empty.tsx';
 
 export async function sendUnreadable(): Promise<void> {
   const text = atticText();
-  if (text === null || !(await sendFile('unreadable', 'json', text)))
+  if (text === null || !(await sendDamaged(text)))
     Alert.alert('No file made', 'The phone could not write or share it. Nothing has changed.');
 }
 
@@ -70,7 +70,10 @@ function Choices() {
         hint="Nothing was changed or deleted."
       />
       {sound > 0 ? (
-        <Part head="Go on with the rest" hint="The unreadable ones are put away, not deleted.">
+        <Part
+          head="Go on with the rest"
+          hint="The unreadable ones are put away, not deleted. A lost supplier gets a stand-in name."
+        >
           <PushButton
             label="Open the rest"
             icon="tag"

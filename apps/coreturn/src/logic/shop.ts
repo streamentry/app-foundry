@@ -1,4 +1,4 @@
-import { isDay, type Day } from './day.ts';
+import { isDay, plus, type Day } from './day.ts';
 import { MOST_MONEY } from './money.ts';
 
 export type Supplier = {
@@ -119,8 +119,7 @@ export function coreFault(core: Core): Fault | null {
   if (![bought, returnBy, pulled, returned].every((day) => day === null || isDay(day)))
     return 'bad-day';
   if (returned !== null && pulled === null) return 'wrong-step';
-  const trail = [bought, pulled, returned].filter((day) => day !== null);
-  if (trail.some((day, i) => i > 0 && day < (trail[i - 1] ?? day))) return 'day-order';
+  if ([pulled, returned].some((day) => day !== null && day < bought)) return 'day-order';
   if (returnBy !== null && returnBy < bought) return 'day-order';
   return end === null ? null : endFault(core, end);
 }
@@ -144,6 +143,24 @@ export function dropSupplier(shop: Shop, id: string): Result {
   return yes({ ...shop, suppliers: shop.suppliers.filter((s) => s.id !== id) });
 }
 
+/** The day it went into the van, or the day it left it when the hand-over was written up late. */
+export const vanDay = ({ pulled, returned }: Core): Day | null =>
+  pulled !== null && returned !== null && returned < pulled ? returned : pulled;
+
+const lastDay = ({ bought, pulled, returned, end }: Core): Day =>
+  [bought, pulled, returned, end?.day ?? null].reduce<Day>(
+    (last, day) => (day !== null && day > last ? day : last),
+    bought,
+  );
+/**
+ * The day for the next step: today. After a flight west across midnight the trail can be a day ahead of the calendar;
+ * then the last day of the trail stands, so that the core can still be closed.
+ */
+export const dayFor = (core: Core, today: Day): Day => {
+  const last = lastDay(core);
+  return last > today && last <= plus(today, 1) ? last : today;
+};
+
 /** Changes one core, if the change leaves a sound tag that says nothing about tomorrow. */
 function rework(
   shop: Shop,
@@ -155,7 +172,7 @@ function rework(
   if (core === undefined) return no('gone');
   const next = work(core, stepOf(core));
   if (typeof next === 'string') return no(next);
-  const fault = coreFault(next) ?? futureFault(next, today);
+  const fault = coreFault(next) ?? futureFault(next, dayFor(core, today));
   if (fault !== null) return no(fault);
   return yes({ ...shop, cores: shop.cores.map((c) => (c.id === id ? next : c)) });
 }
@@ -219,8 +236,6 @@ export function handOver(
             step === 'van'
               ? {
                   ...core,
-                  // Written up late: it was in the van no later than on the day it left it.
-                  pulled: core.pulled !== null && core.pulled > day ? day : core.pulled,
                   returned: day,
                   reference: reference.trim(),
                 }
@@ -252,18 +267,17 @@ export const lose = (
 
 /** Undoes a move to the van and nothing else, however late it is asked for. */
 export function unpull(shop: Shop, id: string): Result {
-  const core = shop.cores.find((c) => c.id === id);
-  if (core === undefined) return no('gone');
-  return stepOf(core) === 'van' ? stepBack(shop, id) : no('wrong-step');
+  return stepBack(shop, id, 'van');
 }
 
-/** Taking this step back would lose a sum, a reason or a reference that somebody typed. */
-export const holdsTyping = (core: Core): boolean => core.end !== null || core.reference !== '';
+/** Taking this step back deletes a day, a sum, a reason or a reference. Only the move to the van holds nothing. */
+export const backAsks = (core: Core): boolean => core.end !== null || core.returned !== null;
 
-/** Takes the last step back. A wrong touch at a counter costs one touch to repair. */
-export function stepBack(shop: Shop, id: string): Result {
+/** Takes back the step the owner was looking at. A second touch finds another step and is refused. */
+export function stepBack(shop: Shop, id: string, seen: Step): Result {
   const core = shop.cores.find((c) => c.id === id);
   if (core === undefined) return no('gone');
+  if (stepOf(core) !== seen) return no('wrong-step');
   const before: Core | null =
     core.end !== null
       ? { ...core, end: null }

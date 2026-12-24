@@ -74,11 +74,28 @@ export const scheduleNotificationAsync = async (request) => {
 export const cancelAllScheduledNotificationsAsync = async () => phone.bell.clear();
 export const dismissAllNotificationsAsync = async () => undefined;
 
-// expo-file-system, expo-sharing
+// expo-file-system, expo-sharing: files by their whole path
+const joined = (parts) => parts.map((part) => part.uri ?? part).join('/');
+export class Directory {
+  constructor(...parts) {
+    this.uri = joined(parts);
+  }
+  get exists() {
+    return phone.cache.has(this.uri);
+  }
+  create({ idempotent = false } = {}) {
+    if (this.exists && !idempotent) throw new Error('already there');
+    phone.cache.set(this.uri, null);
+  }
+  delete() {
+    if (!this.exists) throw new Error('not there');
+    for (const path of [...phone.cache.keys()])
+      if (path === this.uri || path.startsWith(`${this.uri}/`)) phone.cache.delete(path);
+  }
+}
 export class File {
-  constructor(folder, name) {
-    this.name = name;
-    this.uri = `${folder.uri}/${name}`;
+  constructor(...parts) {
+    this.uri = joined(parts);
   }
   static async pickFileAsync() {
     return phone.picked === null
@@ -92,22 +109,15 @@ export class File {
           },
         };
   }
-  write(text) {
-    phone.cache.set(this.name, text);
-  }
   create() {
-    this.write('');
+    phone.cache.set(this.uri, '');
   }
-  delete() {
-    phone.cache.delete(this.name);
+  write(text) {
+    phone.cache.set(this.uri, text);
   }
 }
-const cache = {
-  uri: 'cache',
-  list: () => [...phone.cache.keys()].map((name) => new File(cache, name)),
-};
-export const Paths = { cache };
+export const Paths = { cache: { uri: 'cache' } };
 export const isAvailableAsync = async () => true;
 export const shareAsync = async (uri) => {
-  phone.shared.push({ uri, text: phone.cache.get(uri.slice('cache/'.length)) });
+  phone.shared.push({ uri, text: phone.cache.get(uri) });
 };

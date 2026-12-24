@@ -7,7 +7,7 @@ const { commit, look, open, openReadable, atticText, startOver } =
   await import('../src/keep/store.ts');
 const { act, changePlaces, changePrefs, takeBackup } = await import('../src/keep/act.ts');
 const { answerNudges, replan, welcome } = await import('../src/phone/bell.ts');
-const { pickBackup, sendFile } = await import('../src/phone/papers.ts');
+const { pickBackup, sendBackup, sendTable } = await import('../src/phone/papers.ts');
 const { USUAL } = await import('../src/logic/prefs.ts');
 const { handOver, pull, saveCore, saveSupplier } = await import('../src/logic/shop.ts');
 const { dayOf, plus } = await import('../src/logic/day.ts');
@@ -72,6 +72,38 @@ test('one unreadable core stops the board, and the rest can be opened without lo
   assert.equal(look().shop.cores.length, 5);
   assert.equal(look().attic, true);
   assert.match(atticText(), /alt/);
+});
+
+test('one damaged supplier does not take its sound cores along', () => {
+  load();
+  phone.db.exec(`UPDATE supplier SET body = '{' WHERE id = 'north'`);
+  open(true);
+  assert.deepEqual([look().phase, look().bad, look().sound], ['broken', 1, 7]);
+  assert.equal(openReadable(), true);
+  assert.equal(look().shop.cores.length, 6);
+  const north = look().shop.suppliers.find((s) => s.id === 'north');
+  assert.deepEqual([north.name, north.windowDays], ['Unknown supplier', null]);
+  assert.equal(phone.db.prepare('SELECT count(*) AS n FROM attic').get().n, 1);
+  open(true);
+  assert.equal(look().phase, 'ready');
+  assert.equal(look().shop.cores.length, 6);
+});
+
+test('two lost suppliers stay two, and a row that is missing altogether is made up for', () => {
+  load();
+  phone.db.exec(
+    `UPDATE supplier SET body = '{' WHERE id = 'north'; DELETE FROM supplier WHERE id = 'mill'`,
+  );
+  open(true);
+  assert.deepEqual([look().phase, look().bad], ['broken', 2]);
+  assert.equal(openReadable(), true);
+  assert.deepEqual(
+    look()
+      .shop.suppliers.map((s) => s.name)
+      .sort(),
+    ['Unknown supplier', 'Unknown supplier 2'],
+  );
+  assert.equal(look().shop.cores.length, 6);
 });
 
 test('starting over keeps every old row on the phone', () => {
@@ -200,16 +232,17 @@ test('Android gets a moment and a channel, and a visit is remembered', async () 
   assert.ok(look().recall.lastVisit > 0);
 });
 
+const files = () => [...phone.cache.values()].filter((text) => text !== null).length;
 test('files are handed over whole and do not stay behind on iOS', async () => {
-  assert.equal(await sendFile('cores', 'csv', 'ä;1'), true);
+  assert.equal(await sendTable('ä;1'), true);
   assert.equal(phone.shared[0].text, '\uFEFFä;1');
-  assert.match(phone.shared[0].uri, /coreturn-cores-\d{4}-\d\d-\d\d\.csv$/);
+  assert.match(phone.shared[0].uri, /Coreturn cores \d{4}-\d\d-\d\d\.csv$/);
   assert.equal(phone.cache.size, 0);
   phone.os = 'android';
-  await sendFile('backup', 'json', '{}');
-  assert.equal(phone.cache.size, 1, 'the other app may still be reading');
-  await sendFile('backup', 'json', '{}');
-  assert.equal(phone.cache.size, 1);
+  await sendBackup('{}');
+  assert.equal(files(), 1, 'the other app may still be reading');
+  await sendBackup('{}');
+  assert.equal(files(), 1);
 });
 
 test('a backup replaces shop and settings together, and a bad one nothing', async () => {

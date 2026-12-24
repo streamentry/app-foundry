@@ -12,9 +12,12 @@ import {
   saveSupplier,
   stepBack,
   stepOf,
-  holdsTyping,
+  backAsks,
+  dayFor,
+  vanDay,
   unpull,
 } from '../src/logic/shop.ts';
+import { oneAtATime } from '../src/logic/pace.ts';
 import { busyShop, draft, find, must, supplier, TODAY, twoSuppliers } from './support/shop.mjs';
 
 const fault = (r) => (r.ok ? 'ok' : r.fault);
@@ -85,10 +88,39 @@ test('days cannot lie in the future or run backwards', () => {
   assert.equal(fault(credit(back, 'alt', 4500, '2026-12-19', TODAY)), 'day-order');
 });
 
-test('a hand-over written up late takes the day in the van with it', () => {
-  const back = must(handOver(one('van'), ['alt'], '2026-12-10', '', TODAY));
-  assert.equal(find(back, 'alt').pulled, '2026-12-10');
+test('a hand-over written up late keeps the day in the van for a step back', () => {
+  const van = one('van');
+  const back = must(handOver(van, ['alt'], '2026-12-10', '', TODAY));
+  assert.equal(vanDay(find(back, 'alt')), '2026-12-10', 'shown no later than the hand-over');
   assert.equal(find(back, 'alt').returned, '2026-12-10');
+  assert.deepEqual(must(stepBack(back, 'alt', 'credit')), van);
+});
+
+test('a second touch on Step back does not take back a second step', () => {
+  const back = must(handOver(one('van'), ['alt'], TODAY, '', TODAY));
+  const once = must(stepBack(back, 'alt', 'credit'));
+  assert.equal(fault(stepBack(once, 'alt', 'credit')), 'wrong-step');
+  assert.equal(stepOf(find(once, 'alt')), 'van');
+});
+
+test('west across midnight, today may lie behind the trail and a step still works', () => {
+  const before = '2026-12-24';
+  const core = () => find(s, 'alt');
+  let s = must(handOver(one('van'), ['alt'], TODAY, '', TODAY));
+  assert.equal(dayFor(core(), before), TODAY);
+  assert.equal(dayFor(core(), '2026-12-28'), '2026-12-28');
+  s = must(credit(s, 'alt', 4500, dayFor(core(), before), before));
+  assert.equal(stepOf(core()), 'credited');
+  const job = one('job', { bought: TODAY });
+  const pulled = must(pull(job, 'alt', dayFor(find(job, 'alt'), before), before));
+  assert.equal(stepOf(find(pulled, 'alt')), 'van');
+  // One day, because that is all a flight can do.
+  assert.equal(fault(lose(job, 'alt', 'kept', '', TODAY, '2026-12-23')), 'future-day');
+  assert.equal(
+    fault(lose(one(), 'alt', 'kept', '', TODAY, before)),
+    'future-day',
+    'no reason for tomorrow',
+  );
 });
 
 test('one hand-over takes several cores or none of them', () => {
@@ -108,14 +140,14 @@ test('every step can be taken back, and lands where it came from', () => {
   );
   const seen = [];
   for (let i = 0; i < 3; i += 1) {
-    s = must(stepBack(s, 'alt'));
+    s = must(stepBack(s, 'alt', stepOf(find(s, 'alt'))));
     seen.push(stepOf(find(s, 'alt')));
   }
   assert.deepEqual(seen, ['credit', 'van', 'job']);
   assert.equal(find(s, 'alt').reference, '');
-  assert.equal(fault(stepBack(s, 'alt')), 'wrong-step');
+  assert.equal(fault(stepBack(s, 'alt', 'job')), 'wrong-step');
   const lost = must(lose(one('van'), 'alt', 'late', '', TODAY, TODAY));
-  assert.equal(stepOf(find(must(stepBack(lost, 'alt')), 'alt')), 'van');
+  assert.equal(stepOf(find(must(stepBack(lost, 'alt', 'lost')), 'alt')), 'van');
 });
 
 test('a core needs a supplier, a part and a charge', () => {
@@ -193,9 +225,31 @@ test('undoing a move to the van never touches a hand-over or a credit', () => {
   assert.equal(fault(unpull(one(), 'alt')), 'wrong-step');
 });
 
-test('only a step that holds something typed asks before it is taken back', () => {
+test('every step but the move to the van asks before it is taken back', () => {
   const s = busyShop();
-  const typed = (id) => holdsTyping(find(s, id));
-  assert.deepEqual(['sta', 'rac', 'tur', 'bat'].map(typed), [false, true, true, true]);
-  assert.equal(holdsTyping({ ...find(s, 'rac'), reference: '' }), false);
+  assert.deepEqual(
+    ['alt', 'sta', 'rac', 'tur', 'bat'].map((id) => backAsks(find(s, id))),
+    [false, false, true, true, true],
+  );
+  assert.equal(
+    backAsks({ ...find(s, 'rac'), reference: '' }),
+    true,
+    'the day alone is worth asking',
+  );
+});
+
+test('two quick touches move one core, two slow ones two', () => {
+  const free = oneAtATime(500);
+  assert.deepEqual([1000, 1100, 1499, 1501, 1900, 2001].map(free), [
+    true,
+    false,
+    false,
+    true,
+    false,
+    true,
+  ]);
+  assert.equal(oneAtATime(500)(5), true);
+  const back = oneAtATime(500);
+  back(9000);
+  assert.equal(back(100), true, 'a clock that was set back does not lock the button');
 });

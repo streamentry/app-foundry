@@ -4,7 +4,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { useTrack } from '@foundry/telemetry';
 import { act } from '../src/keep/act.ts';
 import { useBoard } from '../src/keep/store.ts';
-import { LONGEST, lose, LOST_BECAUSE, type LostWhy } from '../src/logic/shop.ts';
+import { dayFor, LONGEST, lose, LOST_BECAUSE, type LostWhy } from '../src/logic/shop.ts';
 import { LOST_WORDS } from '../src/logic/words.ts';
 import { DayEntry, Entry } from '../src/ui/Entry.tsx';
 import { CoreTag } from '../src/ui/CoreTag.tsx';
@@ -27,12 +27,13 @@ export default function LostPage() {
   const core = shop.cores.find((c) => c.id === id);
   if (core === undefined) return <Gone />;
 
+  const usual = dayFor(core, today);
   const save = (): boolean => {
     if (why === undefined) {
       Alert.alert('Why is it lost?', 'Pick one of the reasons.');
       return false;
     }
-    if (!act((now) => lose(now, core.id, why, note, day ?? today, today), 'task')) return false;
+    if (!act((now) => lose(now, core.id, why, note, day ?? usual, today), 'task')) return false;
     track('feature_used', { feature: 'core_lost' });
     return true;
   };
@@ -72,10 +73,10 @@ export default function LostPage() {
         />
         <DayEntry
           label="Closed on"
-          day={day ?? today}
+          day={day ?? usual}
           today={today}
           earliest={core.returned ?? core.pulled ?? core.bought}
-          latest={today}
+          latest={usual}
           onPick={setDay}
         />
       </Part>

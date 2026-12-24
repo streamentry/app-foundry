@@ -1,117 +1,107 @@
 import { useState } from 'react';
 import { Alert, View } from 'react-native';
+import { router } from 'expo-router';
 import { TelemetryConsentToggle, useTrack } from '@foundry/telemetry';
-import { takeBackup } from '../keep/act.ts';
+import { holdCandidate } from '../keep/candidate.ts';
 import { commit, useBoard } from '../keep/store.ts';
-import { writeBackup, type Backup } from '../logic/backup.ts';
+import { writeBackup } from '../logic/backup.ts';
 import { coresCsv } from '../logic/csv.ts';
-import { dayOf, fullDay, sayDay } from '../logic/day.ts';
-import type { Shop } from '../logic/shop.ts';
-import { BACKUP_WORDS, sayCores } from '../logic/words.ts';
-import { pickBackup, sendFile } from '../phone/papers.ts';
+import { dayOf, sayDay } from '../logic/day.ts';
+import { BACKUP_WORDS } from '../logic/words.ts';
+import { pickBackup, sendBackup, sendTable } from '../phone/papers.ts';
 import { Part } from '../ui/Page.tsx';
-import { PushButton } from '../ui/Press.tsx';
+import { RowButton } from '../ui/Press.tsx';
 import { usePaint, useToday } from '../ui/style.ts';
 import { sendUnreadable } from './Broken.tsx';
 
-const holds = ({ suppliers, cores }: Shop): string =>
-  `${sayCores(cores.length)}, ${suppliers.length} ${suppliers.length === 1 ? 'supplier' : 'suppliers'}`;
-
-export function DataSettings() {
+/** The board exists once, on this phone. These rows are the ways out of it and back in. */
+export function CopySettings() {
   const { shop, prefs, copiedOn, attic } = useBoard();
-  const paint = usePaint();
   const track = useTrack();
   const today = useToday();
   const [busy, setBusy] = useState(false);
-  const run = (work: () => Promise<void>): void => {
+  const oneByOne = (work: () => Promise<void>) => (): void => {
+    if (busy) return;
     setBusy(true);
     work()
-      .catch(() => Alert.alert('Not done', 'The file could not be read. Nothing has changed.'))
+      .catch(() => Alert.alert('That did not work', 'The board is as it was.'))
       .finally(() => setBusy(false));
   };
 
-  const send = async (type: 'csv' | 'json'): Promise<void> => {
-    const csv = type === 'csv';
-    const text = csv ? coresCsv(shop, prefs.coin) : writeBackup(shop, prefs, Date.now());
-    if (!(await sendFile(csv ? 'cores' : 'backup', type, text))) {
-      Alert.alert('No file made', 'The phone could not write or share it.');
+  const backUp = oneByOne(async () => {
+    if (!(await sendBackup(writeBackup(shop, prefs, Date.now())))) throw new Error('not shared');
+    commit({ copiedOn: dayOf(new Date()) });
+    track('feature_used', { feature: 'backup_shared' });
+  });
+  const readBack = oneByOne(async () => {
+    const read = await pickBackup();
+    if (read === null) return;
+    if (!read.ok) {
+      Alert.alert('This file cannot be used', BACKUP_WORDS[read.why]);
       return;
     }
-    if (!csv) commit({ copiedOn: dayOf(new Date()) });
-    track('feature_used', { feature: csv ? 'csv_shared' : 'backup_shared' });
-  };
-  const replace = (file: Backup): void => {
-    if (!takeBackup(file)) return;
-    track('feature_used', { feature: 'backup_restored' });
-    Alert.alert('Restored', `On the board now: ${holds(file.shop)}.`);
-  };
-  const restore = async (): Promise<void> => {
-    const file = await pickBackup();
-    if (file === null) return;
-    if (!file.ok) {
-      Alert.alert('Not restored', `${BACKUP_WORDS[file.why]} Nothing has changed.`);
-      return;
-    }
-    Alert.alert(
-      'Replace everything?',
-      `On this phone: ${holds(shop)}.\nIn the backup of ${fullDay(dayOf(new Date(file.savedAt)))}: ${holds(file.shop)}.\n\nThe backup takes the place of your cores, suppliers and settings. There is no way back.`,
-      [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'Replace', style: 'destructive', onPress: () => replace(file) },
-      ],
-    );
-  };
+    holdCandidate(read);
+    router.navigate('/restore');
+  });
+  const table = oneByOne(async () => {
+    if (!(await sendTable(coresCsv(shop, prefs.coin)))) throw new Error('not shared');
+    track('feature_used', { feature: 'csv_shared' });
+  });
   return (
     <Part
-      head="Your data"
-      hint={
-        copiedOn === null
-          ? 'Kept on this phone only. No backup made yet.'
-          : `Kept on this phone. Backup file last made or restored: ${sayDay(copiedOn, today)}.`
-      }
+      head="The only copy is here"
+      hint="Lose the phone and the board is gone, unless you have a file."
     >
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
-        <PushButton
-          label="Back up"
+      <View>
+        <RowButton
           icon="backup"
-          spoken="Make a backup file"
-          disabled={busy}
-          onPress={() => run(() => send('json'))}
+          title="Make a backup"
+          detail={
+            copiedOn === null
+              ? 'None made yet'
+              : `File last made or restored: ${sayDay(copiedOn, today)}`
+          }
+          onPress={backUp}
         />
-        <PushButton
-          label="Restore"
+        <RowButton
           icon="restore"
-          spoken="Restore a backup file"
-          disabled={busy}
-          onPress={() => run(restore)}
+          title="Open a backup"
+          detail="You compare both boards before one replaces the other"
+          onPress={readBack}
         />
-        <PushButton
-          label="Export CSV"
-          icon="exportTable"
-          spoken="Export all cores as a CSV table"
-          disabled={busy || shop.cores.length === 0}
-          onPress={() => run(() => send('csv'))}
-        />
+        {shop.cores.length === 0 ? null : (
+          <RowButton
+            icon="exportTable"
+            title="Table of all cores"
+            detail="CSV file for a spreadsheet"
+            onPress={table}
+          />
+        )}
         {attic ? (
-          <PushButton
-            label="Unreadable records"
+          <RowButton
             icon="warning"
-            spoken="Send the records that could not be read as a file"
-            disabled={busy}
-            onPress={() => run(sendUnreadable)}
+            title="Unreadable records"
+            detail="Put away earlier. Send them out as a file"
+            onPress={oneByOne(sendUnreadable)}
           />
         ) : null}
       </View>
-      <TelemetryConsentToggle
-        p={{
-          ink: paint.ink,
-          muted: paint.dim,
-          accent: paint.good,
-          border: paint.dim,
-          surface: paint.tag,
-        }}
-        locale="en"
-      />
     </Part>
+  );
+}
+
+export function CountSettings() {
+  const paint = usePaint();
+  return (
+    <TelemetryConsentToggle
+      p={{
+        ink: paint.ink,
+        muted: paint.dim,
+        accent: paint.good,
+        border: paint.dim,
+        surface: paint.tag,
+      }}
+      locale="en"
+    />
   );
 }

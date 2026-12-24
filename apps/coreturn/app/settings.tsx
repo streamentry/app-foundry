@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Alert, View } from 'react-native';
 import { changePlaces, changePrefs } from '../src/keep/act.ts';
 import { useBoard } from '../src/keep/store.ts';
@@ -7,9 +6,8 @@ import { BUSINESS_LONGEST, CREDIT_CHOICES, WARN_CHOICES } from '../src/logic/pre
 import { visit } from '../src/links.ts';
 import { Entry } from '../src/ui/Entry.tsx';
 import { Page, Part } from '../src/ui/Page.tsx';
-import { PickRow, PushButton } from '../src/ui/Press.tsx';
-import { Txt } from '../src/ui/Txt.tsx';
-import { DataSettings } from '../src/views/DataSettings.tsx';
+import { PickRow, RowButton } from '../src/ui/Press.tsx';
+import { CopySettings, CountSettings } from '../src/views/DataSettings.tsx';
 import { NudgeSettings } from '../src/views/NudgeSettings.tsx';
 
 const inDays = (choices: readonly number[]) =>
@@ -37,27 +35,33 @@ export default function SettingsPage() {
       </Part>
       <NudgeSettings />
       <MoneySettings />
-      <DataSettings />
-      <Part head="Help and small print">
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
-          <PushButton label="Help" icon="info" onPress={() => visit('help')} />
-          <PushButton
-            label="Privacy"
+      <CopySettings />
+      <Part
+        head="Who sees what"
+        hint="Coreturn adds up what you enter. It does not know what a supplier owes you, and it is not bookkeeping."
+      >
+        <CountSettings />
+        <View>
+          <RowButton
             icon="privacy"
-            spoken="Coreturn privacy page"
+            title="What stays private"
+            detail="Coreturn privacy page"
             onPress={() => visit('privacy')}
           />
-          <PushButton
-            label="RunLumi privacy"
+          <RowButton
+            icon="info"
+            title="Stuck at the counter?"
+            detail="Questions, answers and our address"
+            onPress={() => visit('help')}
+          />
+          <RowButton icon="document" title="Terms of use" onPress={() => visit('terms')} />
+          <RowButton
             icon="shield"
+            title="Privacy at RunLumi"
+            detail="For all our apps"
             onPress={() => visit('runlumiPrivacy')}
           />
-          <PushButton label="Terms" icon="document" onPress={() => visit('terms')} />
         </View>
-        <Txt kind="small" tone="dim">
-          Coreturn adds up what you enter. It does not know what a supplier owes you, and it is not
-          bookkeeping.
-        </Txt>
       </Part>
     </Page>
   );
@@ -65,12 +69,11 @@ export default function SettingsPage() {
 
 function MoneySettings() {
   const { prefs } = useBoard();
-  const [symbol, setSymbol] = useState(prefs.coin.symbol);
+  const { symbol } = prefs.coin;
   const typeSymbol = (text: string): void => {
     const coin = { ...prefs.coin, symbol: text.trim() };
     // Digits and signs would make a sum unreadable, so they never get into the field.
     if (!isCoin(coin)) return;
-    setSymbol(coin.symbol);
     changePrefs({ coin });
   };
   const pickPlaces = (places: Places): void => {

@@ -8,7 +8,7 @@ import { useBoard } from '../src/keep/store.ts';
 import { plus, sayDay, type Day } from '../src/logic/day.ts';
 import { bareMoney, readMoney } from '../src/logic/money.ts';
 import { LONGEST, saveCore, saveSupplier, type Shop, type Supplier } from '../src/logic/shop.ts';
-import { partChoices, supplierChoices, windowEnd } from '../src/logic/tag.ts';
+import { partChoices, supplierChoices, windowEnd, windowLabel } from '../src/logic/tag.ts';
 import { MONEY_WORDS } from '../src/logic/words.ts';
 import { useLeaving } from '../src/ui/leave.ts';
 import { DayEntry, Entry } from '../src/ui/Entry.tsx';
@@ -213,7 +213,7 @@ export default function LogPage() {
           options={[
             {
               value: 'window',
-              label: end === null ? 'As supplier: open' : `By ${sayDay(end, today)}`,
+              label: windowLabel(end, today),
               spoken:
                 end === null
                   ? 'As the supplier, who has no window'

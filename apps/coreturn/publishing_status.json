@@ -15,7 +15,7 @@
       "store_id": null,
       "reason_code": "gate_failed",
       "reason": "Never run on a screen: the simulator tool refused this schedule-started session at 00:31 on 2026-12-25 with \"Mobile simulator tools require an attended session, and nobody is at this one.\" Also missing: a native and a signed build, screenshots, device QA, a scored checklist, performance figures and a rival comparison; release:check was not run and the name is not cleared. No store record was looked for or created.",
-      "next_action": "In a session the owner starts by hand, run the app on an iPhone simulator and work through CT-01 to CT-43 in QA-checklist.md, beside Crateback for guideline 4.3.",
+      "next_action": "In a session the owner starts by hand, run the app on an iPhone simulator and work through CT-01 to CT-49 in QA-checklist.md, beside Crateback for guideline 4.3.",
       "owner_action_required": true,
       "retry_after": null,
       "checked_at": null

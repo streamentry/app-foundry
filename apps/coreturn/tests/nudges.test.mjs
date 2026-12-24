@@ -56,7 +56,8 @@ test('the gap grows with every nudge that stays unanswered', () => {
   );
   const prefs = { ...only('window'), warnDays: 30 };
   const days = plan({ shop, prefs }).map((n) => gap(TODAY, n.day));
-  assert.deepEqual(days, [1, 5, 11]);
+  // The third is the word shortly before the end, which waits for no gap.
+  assert.deepEqual(days, [1, 5, 29]);
   const tired = plan({
     shop,
     prefs,
@@ -66,10 +67,90 @@ test('the gap grows with every nudge that stays unanswered', () => {
   assert.equal(gap(TODAY, tired[0].day), 6);
 });
 
-test('silence begins three weeks after the last visit', () => {
+test('three weeks after the last visit only what has a date still speaks', () => {
   const lastVisit = momentOf(plus(TODAY, -SILENT_AFTER), 9);
-  assert.deepEqual(plan({ lastVisit }), []);
-  for (const n of plan()) assert.ok(gap(TODAY, n.day) <= SILENT_AFTER);
+  assert.deepEqual(plan({ lastVisit, prefs: only('van') }), []);
+  for (const n of plan({ prefs: only('van') })) assert.ok(gap(TODAY, n.day) <= SILENT_AFTER);
+  // A credit that was asked about already is not asked about again in the silence.
+  const credits = plan({ prefs: only('credit') });
+  assert.equal(credits.filter((n) => gap(TODAY, n.day) > SILENT_AFTER).length, 0);
+});
+
+test('every window gets its word before it ends, also when the app is never opened again', () => {
+  for (const window of [14, 30, 45, 60, 90])
+    for (const warnDays of [3, 7, 14]) {
+      const end = plus(TODAY, window);
+      const s = must(
+        saveCore(twoSuppliers(), draft({ bought: TODAY, returnBy: end }), 'job', TODAY),
+      );
+      const all = plan({ shop: s, prefs: { ...USUAL, warnDays } });
+      const left = all.map((n) => gap(n.day, end));
+      const name = `${window} days, warning ${warnDays}: ${left}`;
+      assert.ok(all.length >= 1 && all.length <= AHEAD, name);
+      assert.ok(
+        left.every((n) => n >= 0 && n <= warnDays),
+        name,
+      );
+      assert.ok(left.at(-1) >= 1 && left.at(-1) <= 2, name);
+      assert.equal(new Set(left).size, left.length, name);
+      assert.ok(
+        all.every((n) => new Date(n.at).getHours() === 8),
+        name,
+      );
+    }
+});
+
+test('a credit that comes due after three weeks is still asked about', () => {
+  const s = must(
+    handOver(must(saveCore(twoSuppliers(), draft(), 'van', TODAY)), ['alt'], TODAY, '', TODAY),
+  );
+  const all = plan({ shop: s, prefs: { ...USUAL, creditDays: 30 } });
+  assert.deepEqual(
+    all.map((n) => [n.kind, gap(TODAY, n.day)]),
+    [['credit', 30]],
+  );
+});
+
+test('small things never crowd out the nearest deadline', () => {
+  let s = busyShop();
+  s = { ...s, cores: s.cores.filter((c) => c.id !== 'alt') };
+  s = must(saveCore(s, draft({ id: 'far', returnBy: plus(TODAY, 60) }), 'job', TODAY));
+  s = must(saveCore(s, draft({ id: 'near', returnBy: plus(TODAY, 45) }), 'job', TODAY));
+  const all = plan({ shop: s, ignored: 4 });
+  assert.equal(all.length, AHEAD);
+  assert.ok(all.some((n) => n.kind === 'window' && n.subject === 'near'));
+  assert.equal(new Set(all.map((n) => n.day)).size, AHEAD);
+});
+
+test('the last word comes even if the part was named days ago, but not twice', () => {
+  const s = must(saveCore(twoSuppliers(), draft({ returnBy: plus(TODAY, 4) }), 'job', TODAY));
+  const told = (day) => [{ kind: 'window', subject: 'alt', line: 0, day }];
+  const again = plan({ shop: s, prefs: only('window'), past: told(plus(TODAY, -2)), ignored: 3 });
+  assert.deepEqual(
+    again.map((n) => gap(TODAY, n.day)),
+    [3],
+  );
+  const tomorrow = must(
+    saveCore(twoSuppliers(), draft({ returnBy: plus(TODAY, 1) }), 'job', TODAY),
+  );
+  assert.deepEqual(plan({ shop: tomorrow, prefs: only('window'), past: told(TODAY) }), []);
+  assert.deepEqual(
+    plan({ shop: tomorrow, prefs: only('window') }).map((n) => gap(TODAY, n.day)),
+    [1],
+  );
+});
+
+test('a core whose window is over does not count as money riding along', () => {
+  const s = busyShop();
+  const north = plan({ shop: s, prefs: only('van') }).filter((n) => n.subject === 'north');
+  assert.deepEqual(north, []);
+  // Two in the van, one runs out before the nudge comes.
+  const two = must(
+    saveCore(s, draft({ id: 'ok', charge: 1000, returnBy: plus(TODAY, 40) }), 'van', TODAY),
+  );
+  const n = plan({ shop: two, prefs: only('van') }).find((x) => x.subject === 'north');
+  assert.match(`${n.title} ${n.body}`, /\$10\.00/);
+  assert.match(`${n.title} ${n.body}`, /1 core\b/);
 });
 
 test('never outside 8:00 to 20:00, whatever the owner is used to', () => {
@@ -86,8 +167,11 @@ test('a window nudge counts to its own day and never comes after the window', ()
   const [first, ...rest] = plan({ shop: s, prefs: only('window') });
   assert.equal(first.day, '2026-12-26');
   assert.match(`${first.title} ${first.body}`, /31 Dec|in 5 days/);
-  // The same part is not named again within ten days, and by then its window is over.
-  assert.deepEqual(rest, []);
+  // Then only the last word, the day before the end.
+  assert.deepEqual(
+    rest.map((n) => n.day),
+    ['2026-12-30'],
+  );
   const over = must(
     saveCore(twoSuppliers(), draft({ bought: '2026-11-01', returnBy: '2026-12-01' }), 'job', TODAY),
   );
@@ -101,8 +185,8 @@ test('a window outside the warning period waits until it is inside', () => {
 
 test('cores riding along are counted per supplier, after four days', () => {
   const [first] = plan({ prefs: only('van') });
-  assert.equal(first.subject, 'north');
-  assert.ok(gap('2026-12-18', first.day) >= 4);
+  assert.equal(first.subject, 'mill');
+  assert.ok(gap('2026-12-22', first.day) >= 4);
   const fresh = must(saveCore(twoSuppliers(), draft(), 'van', TODAY));
   assert.equal(plan({ shop: fresh, prefs: only('van') })[0].day, plus(TODAY, 4));
 });

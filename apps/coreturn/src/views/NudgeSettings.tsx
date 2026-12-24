@@ -12,8 +12,8 @@ import { usePaint } from '../ui/style.ts';
 import { Txt } from '../ui/Txt.tsx';
 
 const KINDS: Readonly<Record<NudgeKind, readonly [icon: IconName, name: string, when: string]>> = {
-  window: ['clock', 'Window ending', 'An old part has to go back soon.'],
-  van: ['truck', 'Riding along', 'Cores have been in the van for four days.'],
+  window: ['clock', 'Window ending', 'Within your warning time, and the day before it ends.'],
+  van: ['truck', 'Riding along', 'Four days in the van. Quiet three weeks after your last visit.'],
   credit: ['receipt', 'Credit not seen', 'The waiting time after a hand-over is up.'],
 };
 const HOUR_NAMES: Readonly<Record<(typeof HOUR_CHOICES)[number], string>> = {
@@ -61,7 +61,7 @@ export function NudgeSettings() {
   return (
     <Part
       head="Nudges"
-      hint="One every few days at most. The lock screen shows part, supplier and sum."
+      hint="At most one a day, mostly days apart. The lock screen shows part, supplier and sum."
     >
       {NUDGES.map((kind) => (
         <Nudge

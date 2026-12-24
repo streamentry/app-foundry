@@ -71,28 +71,59 @@ export function readCore(v: unknown): Core | null {
   return coreFault(core) === null ? core : null;
 }
 
-/** What can be read, and how many records could not. A core whose supplier is missing counts as unreadable. */
-export type Inspection = { readonly shop: Shop; readonly bad: number };
+/**
+ * What can be read. `orphans` are sound cores whose supplier is not there; `bad` counts the records that could not be
+ * read, and every supplier that is missing altogether.
+ */
+export type Inspection = {
+  readonly shop: Shop;
+  readonly orphans: readonly Core[];
+  readonly bad: number;
+};
+
+function unique<T extends { readonly id: string }>(
+  records: readonly (T | null)[],
+  most: number,
+  key: (record: T) => string = ({ id }) => id,
+): readonly T[] {
+  const [ids, keys] = [new Set<string>(), new Set<string>()];
+  return records
+    .filter((record): record is T => {
+      if (record === null || ids.has(record.id) || keys.has(key(record))) return false;
+      ids.add(record.id);
+      keys.add(key(record));
+      return true;
+    })
+    .slice(0, most);
+}
 
 export function inspect(suppliers: readonly unknown[], cores: readonly unknown[]): Inspection {
-  const names = new Set<string>();
-  const ids = new Set<string>();
-  const goodSuppliers = suppliers.map(readSupplier).filter((s): s is Supplier => {
-    if (s === null || ids.has(s.id) || names.has(nameKey(s.name))) return false;
-    ids.add(s.id);
-    names.add(nameKey(s.name));
-    return true;
-  });
-  const seen = new Set<string>();
-  const goodCores = cores.map(readCore).filter((c): c is Core => {
-    if (c === null || seen.has(c.id) || !ids.has(c.supplierId)) return false;
-    seen.add(c.id);
-    return true;
-  });
-  const shop = {
-    suppliers: goodSuppliers.slice(0, MOST_SUPPLIERS),
-    cores: goodCores.slice(0, MOST_CORES),
+  const known = unique(suppliers.map(readSupplier), MOST_SUPPLIERS, ({ name }) => nameKey(name));
+  const sound = unique(cores.map(readCore), MOST_CORES);
+  const ids = new Set(known.map(({ id }) => id));
+  const orphans = sound.filter((core) => !ids.has(core.supplierId));
+  const unread = suppliers.length - known.length;
+  const lost = new Set(orphans.map((core) => core.supplierId)).size;
+  return {
+    shop: { suppliers: known, cores: sound.filter((core) => ids.has(core.supplierId)) },
+    orphans,
+    bad: cores.length - sound.length + Math.max(unread, lost),
   };
-  const read = shop.suppliers.length + shop.cores.length;
-  return { shop, bad: suppliers.length + cores.length - read };
+}
+
+const STAND_IN = 'Unknown supplier';
+/** Gives sound cores a stand-in for each lost supplier, which the owner can rename. */
+export function adopt({ shop, orphans }: Inspection): Shop {
+  const taken = new Set(shop.suppliers.map(({ name }) => nameKey(name)));
+  const ids = [...new Set(orphans.map((core) => core.supplierId))];
+  const standIns = ids.map((id): Supplier => {
+    let name = STAND_IN;
+    for (let n = 2; taken.has(nameKey(name)); n += 1) name = `${STAND_IN} ${n}`;
+    taken.add(nameKey(name));
+    return { id, name, windowDays: null, note: '' };
+  });
+  return {
+    suppliers: [...shop.suppliers, ...standIns],
+    cores: [...shop.cores, ...orphans],
+  };
 }

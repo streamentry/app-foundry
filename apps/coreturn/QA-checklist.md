@@ -194,3 +194,9 @@ Added for this app's own risks. All are open: no build has been run anywhere.
 - [ ] CT-41 The App Review steps in store.config.js on a fresh install, word for word.
 - [ ] CT-42 Beside Crateback on two phones: a stranger tells them apart with names and colors covered (Apple guideline 4.3).
 - [ ] CT-43 Currency: mark and digits after the point change everywhere; going to no cents is refused while a charge has cents.
+- [ ] CT-44 Clock moved, app never opened: a 60-day window still gets its nudge the day before it ends; no fourth nudge follows.
+- [ ] CT-45 Two quick touches on In the van with several tags: one core moves, the next stays.
+- [ ] CT-46 Step back after a backdated hand-over: asks first, and the day in the van is the original one.
+- [ ] CT-47 Damaged supplier: its cores stay under Unknown supplier, which can be renamed.
+- [ ] CT-48 Open a backup: both boards are shown with their sums; going back changes nothing; Use the backup swaps them.
+- [ ] CT-49 Phone set to a time zone further west just after midnight: a core of "tomorrow" can be credited and closed.

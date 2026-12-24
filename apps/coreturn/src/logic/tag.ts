@@ -1,5 +1,5 @@
 import { riskOf } from './board.ts';
-import { gap, plus, sayDays, type Day } from './day.ts';
+import { gap, plus, sayDay, sayDays, type Day } from './day.ts';
 import { sayMoney } from './money.ts';
 import type { Prefs } from './prefs.ts';
 import { nameKey, stepOf, type Core, type Shop, type Supplier } from './shop.ts';
@@ -89,3 +89,10 @@ export const windowEnd = (supplier: Supplier | undefined, bought: Day): Day | nu
   supplier?.windowDays == null || supplier.windowDays < 1
     ? null
     : plus(bought, supplier.windowDays);
+
+/** On the button for the supplier's own window. Three words at most, so the year pushes out the "By". */
+export function windowLabel(end: Day | null, today: Day): string {
+  if (end === null) return 'As supplier: open';
+  const day = sayDay(end, today);
+  return day.split(' ').length > 2 ? day : `By ${day}`;
+}

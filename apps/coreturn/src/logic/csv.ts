@@ -1,11 +1,15 @@
 import { bareMoney, type Coin } from './money.ts';
-import { stepOf, type Core, type Shop } from './shop.ts';
+import { stepOf, vanDay, type Core, type Shop } from './shop.ts';
 import { LOST_WORDS, STEP_WORDS } from './words.ts';
 
 /** A cell that starts like a formula, also behind blanks or in full-width signs, is marked as text. */
 const FORMULA = /^\s*[=+\-@＝＋－＠]|^[\t\r]/;
-const cell = (text: string): string =>
-  `"${(FORMULA.test(text) ? `'${text}` : text).replaceAll('"', '""')}"`;
+/** Some spreadsheets split at a semicolon even inside quotes, so a sign behind one is marked as well. */
+const INNER = /(;\s*)(?=[=+\-@＝＋－＠])/g;
+const cell = (raw: string): string => {
+  const text = raw.replace(INNER, "$1'");
+  return `"${(FORMULA.test(text) ? `'${text}` : text).replaceAll('"', '""')}"`;
+};
 
 type Column = readonly [
   head: string,
@@ -21,7 +25,7 @@ const COLUMNS: readonly Column[] = [
   ['Core charge', (c, _, { places }) => bareMoney(c.charge, places)],
   ['Currency', (_, __, { symbol }) => symbol],
   ['Step', (c) => STEP_WORDS[stepOf(c)]],
-  ['In the van', (c) => c.pulled],
+  ['In the van', vanDay],
   ['Handed over', (c) => c.returned],
   ['Credit reference', (c) => c.reference],
   ['Closed', (c) => c.end?.day ?? null],

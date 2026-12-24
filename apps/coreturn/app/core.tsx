@@ -5,7 +5,7 @@ import { act } from '../src/keep/act.ts';
 import { useBoard } from '../src/keep/store.ts';
 import { sayDay, type Day } from '../src/logic/day.ts';
 import { sayMoney } from '../src/logic/money.ts';
-import { dropCore, holdsTyping, stepBack, stepOf, type Core } from '../src/logic/shop.ts';
+import { dropCore, backAsks, stepBack, stepOf, vanDay, type Core } from '../src/logic/shop.ts';
 import { LOST_WORDS, STEP_WORDS } from '../src/logic/words.ts';
 import { CoreTag } from '../src/ui/CoreTag.tsx';
 import { Page, Part } from '../src/ui/Page.tsx';
@@ -25,13 +25,13 @@ export default function CorePage() {
   const closed = core.end !== null;
 
   const goBack = (): void => {
-    act((now) => stepBack(now, core.id));
+    act((now) => stepBack(now, core.id, step));
   };
   const askBack = (): void =>
-    holdsTyping(core)
+    backAsks(core)
       ? Alert.alert(
           'Take the last step back?',
-          'The sum, reason or reference entered with it is deleted.',
+          'Its day, and any sum, reason or reference entered with it, are deleted.',
           [
             { text: 'Cancel', style: 'cancel' },
             { text: 'Step back', style: 'destructive', onPress: goBack },
@@ -110,7 +110,8 @@ function Trail({
   today: Day;
   money: (minor: number) => string;
 }) {
-  const { bought, returnBy, pulled, returned, reference, end } = core;
+  const { bought, returnBy, returned, reference, end } = core;
+  const pulled = vanDay(core);
   return (
     <View>
       <Mark icon="cart" what="Bought" day={bought} today={today} />

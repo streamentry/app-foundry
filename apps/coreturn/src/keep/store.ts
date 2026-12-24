@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 import { openDatabaseSync, type SQLiteDatabase } from 'expo-sqlite';
 import { dayOf, isDay, type Day } from '../logic/day.ts';
 import { DEMO_PREFS, demoShop } from '../logic/demo.ts';
-import { inspect, readCore, readSupplier } from '../logic/inspect.ts';
+import { adopt, inspect, readCore, readSupplier, type Inspection } from '../logic/inspect.ts';
 import { readPrefs, USUAL, type Prefs } from '../logic/prefs.ts';
 import { BLANK, readRecall, type Recall } from '../logic/recall.ts';
 import { EMPTY_SHOP, type Shop } from '../logic/shop.ts';
@@ -119,15 +119,23 @@ function parseNote(body: string): unknown {
   }
 }
 
-type Stock = { readonly shop: Shop; readonly bad: readonly (Row & { readonly origin: Table })[] };
+type Stock = {
+  readonly found: Inspection;
+  /** Rows that hold no record the app can read. */
+  readonly spoiled: readonly (Row & { readonly origin: Table })[];
+};
 function takeStock(db: SQLiteDatabase): Stock {
   const rows = { supplier: rowsOf(db, 'supplier'), core: rowsOf(db, 'core') };
-  const { shop } = inspect(rows.supplier.map(parse), rows.core.map(parse));
-  const bad = TABLE_NAMES.flatMap((origin) => {
-    const known = new Set(shop[TABLES[origin]].map((record) => record.id));
+  const found = inspect(rows.supplier.map(parse), rows.core.map(parse));
+  const sound = {
+    supplier: found.shop.suppliers,
+    core: [...found.shop.cores, ...found.orphans],
+  };
+  const spoiled = TABLE_NAMES.flatMap((origin) => {
+    const known = new Set(sound[origin].map((record) => record.id));
     return rows[origin].filter((row) => !known.has(row.id)).map((row) => ({ ...row, origin }));
   });
-  return { shop, bad };
+  return { found, spoiled };
 }
 
 /** Reads and changes nothing. `again` also lets go of the connection, for a phone that would not open it before. */
@@ -149,9 +157,9 @@ export function open(again = false): void {
     const db = connect();
     const version = db.getFirstSync<{ user_version: number }>('PRAGMA user_version');
     if ((version?.user_version ?? 0) > SCHEMA) return broken('newer');
-    const { shop, bad } = takeStock(db);
-    if (bad.length > 0)
-      return broken('records', bad.length, shop.suppliers.length + shop.cores.length);
+    const { shop, orphans, bad } = takeStock(db).found;
+    if (bad > 0)
+      return broken('records', bad, shop.suppliers.length + shop.cores.length + orphans.length);
     const attic = db.getFirstSync('SELECT n FROM attic LIMIT 1') !== null;
     show({ ...START, phase: 'ready', shop, attic, ...readNotes(db) });
   } catch {
@@ -169,6 +177,14 @@ function difference<T extends { readonly id: string }>(before: readonly T[], aft
   };
 }
 
+const writeRow = (db: SQLiteDatabase, table: Table, record: { readonly id: string }): void => {
+  db.runSync(
+    `INSERT OR REPLACE INTO ${table} (id, body) VALUES (?, ?)`,
+    record.id,
+    JSON.stringify(record),
+  );
+};
+
 function writeShop(db: SQLiteDatabase, after: Shop): void {
   for (const table of TABLE_NAMES) {
     const { write, drop } = difference<{ readonly id: string }>(
@@ -176,12 +192,7 @@ function writeShop(db: SQLiteDatabase, after: Shop): void {
       after[TABLES[table]],
     );
     for (const id of drop) db.runSync(`DELETE FROM ${table} WHERE id = ?`, id);
-    for (const record of write)
-      db.runSync(
-        `INSERT OR REPLACE INTO ${table} (id, body) VALUES (?, ?)`,
-        record.id,
-        JSON.stringify(record),
-      );
+    for (const record of write) writeRow(db, table, record);
   }
 }
 /** Nothing is written that could not be read back at the next start. */
@@ -218,14 +229,21 @@ function putAway(which: 'unreadable' | 'everything'): boolean {
   if (board.phase !== 'broken' || board.trouble !== 'records') return false;
   try {
     const db = connect();
+    const stock = takeStock(db);
     const rows =
       which === 'unreadable'
-        ? takeStock(db).bad
+        ? stock.spoiled
         : TABLE_NAMES.flatMap((origin) => rowsOf(db, origin).map((row) => ({ ...row, origin })));
     db.withTransactionSync(() => {
       for (const { origin, id, body } of rows) {
         db.runSync('INSERT INTO attic (origin, id, body) VALUES (?, ?, ?)', origin, id, body);
         db.runSync(`DELETE FROM ${origin} WHERE id = ?`, id);
+      }
+      // Sound cores stay on the board under a stand-in for the supplier they lost.
+      if (which === 'unreadable') {
+        const known = new Set(stock.found.shop.suppliers.map((s) => s.id));
+        for (const supplier of adopt(stock.found).suppliers)
+          if (!known.has(supplier.id)) writeRow(db, 'supplier', supplier);
       }
     });
   } catch {
@@ -246,7 +264,7 @@ export function atticText(): string | null {
     const away = db.getAllSync<Row & { origin: string }>(
       'SELECT origin, id, body FROM attic ORDER BY n',
     );
-    const here = board.trouble === 'records' ? takeStock(db).bad : [];
+    const here = board.trouble === 'records' ? takeStock(db).spoiled : [];
     const rows = [...away, ...here].map(({ origin, id, body }) => ({ origin, id, body }));
     return rows.length === 0
       ? null
