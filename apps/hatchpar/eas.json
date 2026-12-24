@@ -18,6 +18,7 @@
   "submit": {
     "production": {
       "ios": {
+        "ascAppId": "6851716593",
         "metadataPath": "./store.config.js"
       }
     }
