@@ -7,18 +7,18 @@
   "commit": "b3931d3b4a8b3bcd7051077c00a65e4905dd118a",
   "stage": "building",
   "demand_validated": false,
-  "updated_at": "2026-12-24T04:36:19+07:00",
+  "updated_at": "2026-12-24T07:36:00+07:00",
   "stores": {
     "app_store": {
       "status": "blocked",
       "published": false,
       "store_id": null,
       "reason_code": "gate_failed",
-      "reason": "Seen running for the first time on 2026-12-24, on one simulator (iPhone SE, iOS 18.5); 17 defects were found and changed, see QA.md. Not yet seen: iPad, iOS 26, and restoring a backup from a file. Also missing: physical-device QA, scored QA checklist, performance measurements, evidence that it beats rivals, five target users, human review of the reminder lines, screenshots, a signed build and release:check. The privacy and support pages are live (200 at 21:50 on 2026-12-23). Submissions by launch-factory are also stopped until the owner responds: Apple rejected Billable for Mac under 4.3(a) on 2026-12-23 at 23:03, after the owner had allowed new apps. App Store Connect API read at 04:33 on 2026-12-24: no app record exists for this product, and none was created.",
+      "reason": "Seen running for the first time on 2026-12-24, on one simulator (iPhone SE, iOS 18.5); 17 defects were found and changed, see QA.md. Not yet seen: iPad, iOS 26, and restoring a backup from a file. Also missing: physical-device QA, scored QA checklist, performance measurements, evidence that it beats rivals, five target users, human review of the reminder lines, screenshots, a signed build and release:check. The privacy and support pages are live (200 at 21:50 on 2026-12-23). Submissions by launch-factory are also stopped until the owner responds: Apple rejected Billable for Mac under 4.3(a) on 2026-12-23 at 23:03, after the owner had allowed new apps. App Store Connect API read at 07:34 on 2026-12-24: no app record exists for this product, and none was created.",
       "next_action": "Approve the iPhone 17 Pro and iPad simulators, then check both, including saving a backup to Files and restoring it.",
       "owner_action_required": true,
       "retry_after": null,
-      "checked_at": "2026-12-24T04:33:23+07:00"
+      "checked_at": "2026-12-24T07:34:08+07:00"
     },
     "google_play": {
       "status": "blocked",

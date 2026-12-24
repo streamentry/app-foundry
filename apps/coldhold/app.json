@@ -171,6 +171,13 @@
       ],
       "@react-native-community/datetimepicker",
       [
+        "./plugins/with-android-start-colors.cjs",
+        {
+          "light": "#EEF3F8",
+          "dark": "#0A1119"
+        }
+      ],
+      [
         "expo-localization",
         {
           "supportedLocales": [
