@@ -152,6 +152,7 @@ export const collections: Collection[] = [
       'drytrace',
       'flarecheck',
       'hoistlog',
+      'shelfdue',
       'liftsheet',
     ],
   },
