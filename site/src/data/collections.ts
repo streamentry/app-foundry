@@ -112,7 +112,7 @@ export const collections: Collection[] = [
         text: 'Boats, RVs and rural properties often have no signal. The log must work offline.',
       },
     ],
-    apps: ['acrefolio', 'hullledger', 'rigatlas', 'taillog'],
+    apps: ['acrefolio', 'hullledger', 'rigatlas', 'taillog', 'zoneflag'],
   },
   {
     slug: 'field-service',

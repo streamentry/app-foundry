@@ -146,3 +146,48 @@ Record one row per observed result or link to a report that lists the check IDs 
 | Check ID | Scenario and device | Expected outcome | Observed outcome | Evidence |
 | -------- | ------------------- | ---------------- | ---------------- | -------- |
 |          |                     |                  |                  |          |
+
+## Zoneflag cases
+
+This app's own risks. All open: no build has run on a device, a simulator or an emulator.
+
+- [ ] ZF-01 The main task: six stations, about 25 heads, radios off, from a fresh install in under 15 minutes. Record minutes, taps and misses.
+- [ ] ZF-02 First head flagged within 90 seconds of the first start, unaided.
+- [ ] ZF-03 Ten fast taps give ten flags and ten ticks; Undo ten times takes back exactly those.
+- [ ] ZF-04 A tap lands where the finger was, at zoom 1, 3 and 6, on the smallest phone and on a tablet. The foot of the flag marks it.
+- [ ] ZF-05 Pinch and pan stay with the fingers and leave no flag behind; the picture cannot be lost off the edge.
+- [ ] ZF-06 Turn the phone, split the screen on a tablet: every flag is still on the same thing in the photo.
+- [ ] ZF-07 Hold a flag, carry it to the edge and beyond; it stops at the edge. A call that comes in while carrying puts it back or down, never away.
+- [ ] ZF-08 Second walk: old flags are hollow on every view, a tap fills them, Done names the views of those that are left; Mark sets "not popping up", and never over a known problem.
+- [ ] ZF-09 Leave a walk half way, by the cross, Android back and force quit: the flags stay, the station does not count as walked.
+- [ ] ZF-10 Two heads 20 cm apart in the photo can both be flagged after zooming in.
+- [ ] ZF-11 Camera: ask, refuse, refuse for good (the way to the phone settings works), allow. On Android also when the app is closed by the phone while the camera is open.
+- [ ] ZF-12 Photo library: only the picked photo arrives, no permission question on either system; HEIC, a panorama and a sideways photo stand upright and undistorted.
+- [ ] ZF-13 A stored picture holds no place or camera data: export a backup and look into the file.
+- [ ] ZF-14 Find a real box with its card: two tapes, a second person who has not seen the spot. Record distance from the first dig.
+- [ ] ZF-15 Lengths: 14 ft 3 1/2 in, 27 in, 4.35 and 4,35 m; "3.3" inches and "12" inches beside feet are refused with a reason. Switch the system and back: the same words again.
+- [ ] ZF-16 Three lengths that cannot meet are named and cannot be saved.
+- [ ] ZF-17 Door chart printed on Letter and A4 from iOS and from Android, with 1, 6 and 24 stations: one page, readable at arm's length, nothing cut off.
+- [ ] ZF-18 Picture PDF, upright and across, with 40 flags: flags stand where they stand on the screen.
+- [ ] ZF-19 Both CSV files in Numbers, Excel and Google Sheets: a view named `=1+1` stays text, accents are right.
+- [ ] ZF-20 Backup with 8 pictures opens as a ZIP on a computer; restored on a second phone it is the same yard with the same pictures. Record seconds and peak memory.
+- [ ] ZF-21 Refused backups: cut short, another app's, repacked by a computer, from a newer version. Each says why and changes nothing.
+- [ ] ZF-22 Full phone: a tap, a picture, a backup and a restore each say so; the yard is as before after a restart.
+- [ ] ZF-23 Damaged data: the page says so, Send it out works, Start new keeps the old data and its pictures.
+- [ ] ZF-24 Nudges: offered after the first finished walk and not before; the phone asks only after Nudge me; No thanks is final until Settings.
+- [ ] ZF-25 Nudge rules with the clock moved: hour, three days apart, one a day, a season date after 60 days without a visit, silence after 21 days for the rest.
+- [ ] ZF-26 A tapped nudge opens the flag, the list, the station or the view, also from a cold start, and never pulls anybody off a walk or a form.
+- [ ] ZF-27 Settings show a switch for each kind and the hour. Screenshot of these controls: **missing, no build has run**.
+- [ ] ZF-28 Somebody other than the writer has read all 25 nudge lines aloud and finds that a person wrote them.
+- [ ] ZF-29 Review request: on the yard only, after three finished tasks on three days; not over the page after a walk.
+- [ ] ZF-30 VoiceOver and TalkBack: flags are read as sentences, Roll call leads to each of them, a walk can be done with Add flag and the arrows, focus returns after a sheet.
+- [ ] ZF-31 Largest text: panel, keypad, card and forms can be used; nothing is cut off; the walk still shows a useful piece of the picture.
+- [ ] ZF-32 Right to left: panels and rows mirror, the photo and its flags do not.
+- [ ] ZF-33 Reduce Motion: flags appear in place, pages do not slide.
+- [ ] ZF-34 Color blindness filters: stations are told apart by number and shape in sun and in dark theme.
+- [ ] ZF-35 300 flags, 150 of them in one view: the budgets in DESIGN.md hold on the slowest supported phone.
+- [ ] ZF-36 The review steps in `store.config.js`, word for word, on a fresh install.
+- [ ] ZF-37 Keyboard: every field and the foot button can be reached with the keyboard open, on the smallest phone, on both systems.
+- [ ] ZF-38 Beside Hireshot, Acrefolio, Crateback and Skeinlot with names and colors hidden: a reviewer can tell it apart.
+- [ ] ZF-39 Beside YardPro on an iPhone, radios off: the same six-station yard. If it is as fast there, stop (BRIEF.md).
+- [ ] ZF-40 Save tapped twice as fast as possible on every form: one entry.
