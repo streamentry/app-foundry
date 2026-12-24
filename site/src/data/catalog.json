@@ -412,6 +412,34 @@
     "color": "#EEF1F8"
   },
   {
+    "id": "furrowlot",
+    "name": "Furrowlot",
+    "title": "Furrowlot: Farm Harvest Log",
+    "tagline": "Weigh crates by bed and lot",
+    "descriptionShort": "Weigh each crate at the wash table, know which bed it came from, and see where every lot went.",
+    "description": "What did each crate weigh, which bed did it come from, and where did it go? Furrowlot keeps that for a small vegetable farm, at the wash table, without a signal.\n\nType what the scale shows on large keys made for wet hands. Furrowlot takes off the weight of the crates and shows the net before you save. The next crate keeps the same crop and bed, so only the number changes.\n\nEvery crate joins a lot: one crop, one harvest day, with a short code such as CAR-0715 to write on the crate. Open a lot to see its beds, its crates and where each part went: a market, a box scheme, a kitchen, a neighbour or the compost heap. A lot cannot send more than it weighs.\n\n• The field from above: each bed is a strip drawn to its length, filled by its weight per metre or foot this season.\n• Season totals by crop and by where it went, with the share culled.\n• Kilograms or pounds, metres or feet.\n• Export the harvest and sent records as CSV, save and restore a backup. All free.\n• Optional notes about your own log: a lot left waiting, a bed gone quiet, the week's weight. At most one a day.\n• No ads or account. Core use works offline. Anonymous usage statistics (app opens, session length and feature counts) are sent to our server by default to count monthly active installs; turn them off in Settings. They never include what you enter.\n\nFurrowlot is your own notebook. It is not a certified traceability or food-safety record. It is free.",
+    "keywords": [
+      "market",
+      "garden",
+      "yield",
+      "crop",
+      "bed",
+      "lot",
+      "trace",
+      "weight",
+      "crate",
+      "grower",
+      "offline",
+      "csv"
+    ],
+    "category": "Business",
+    "descriptor": "Farm Harvest Log",
+    "ascAppId": null,
+    "bundleId": "app.runlumi.tiniapps.furrowlot",
+    "live": false,
+    "color": "#F3EEE3"
+  },
+  {
     "id": "gridwell",
     "name": "Gridwell",
     "title": "Sudoku Offline: Gridwell",
