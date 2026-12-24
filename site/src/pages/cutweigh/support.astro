@@ -1,0 +1,80 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Cutweigh support"
+  description="Help with Cutweigh: a ticket that does not balance, cost by weight or by value, by-products, changing a closed test, backups and moving to a new phone."
+  path="/cutweigh/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Cutweigh · Help</p>
+    <h1>When the ticket does not add up</h1>
+    <p>Cutweigh is not available to download yet. These answers describe the app as it is being built.</p>
+
+    <div class="faq-list">
+      <section>
+        <h2>It says more out than in</h2>
+        <p>The lines weigh more than the piece did. Usually a tub was weighed twice, the tare was left on, or the weight in was typed wrong. Tap a line to correct it, or the pencil to correct the weight in. You can close the ticket as it is, but such a test cannot be reused.</p>
+      </section>
+      <section>
+        <h2>What counts as loss?</h2>
+        <p>Everything that came in and was never weighed out: drip, sawdust, and small errors. The app does not guess which. If you weigh your waste, enter it as waste, and the loss gets smaller.</p>
+      </section>
+      <section>
+        <h2>By weight or by value?</h2>
+        <p>By weight answers what a kilo of cut cost you, whichever cut it is. Cheap cuts then often look like a loss. By value spreads the cost in step with the shelf prices, so all parts share one margin. Neither changes your weights.</p>
+      </section>
+      <section>
+        <h2>How do I price trim and bone?</h2>
+        <p>On the ticket, open the costs, tap Set prices and choose the by-product. A by-product starts at zero, which means given away: it is then left out of the yield. With a price, it lowers the cost of the cuts.</p>
+      </section>
+      <section>
+        <h2>Why does it say that it cannot say?</h2>
+        <p>Some sums have no answer yet, for example a margin before a price is set, or a cost per kilo before a cut is weighed. The line names what is missing.</p>
+      </section>
+      <section>
+        <h2>Can I change a closed test?</h2>
+        <p>Prices, yes, at any time. For weights, tap Open again on the ticket, correct the line, and close it once more.</p>
+      </section>
+      <section>
+        <h2>Can I switch a test from kilos to pounds?</h2>
+        <p>No. A test keeps the unit and currency it was started with, because its prices belong to them. Settings decide for new tests. Tests in pounds and kilos are still compared with each other; tests in two currencies are compared by yield only.</p>
+      </section>
+      <section>
+        <h2>My currency has no cents</h2>
+        <p>Turn off Cents in Settings before you start a test. Prices are then whole numbers.</p>
+      </section>
+    </div>
+
+    <div class="prose-block">
+      <h2>To another phone</h2>
+      <p>
+        On the old phone, open Settings and tap Make backup, then send the file to yourself. On the new one, tap Open backup
+        and pick it. The app tells you how many tests it will replace and asks first. If the file is damaged or comes from a
+        newer version, it is refused and nothing changes.
+      </p>
+
+      <h2>A test that cannot be read</h2>
+      <p>
+        It is counted on the front page and kept, and the other tests work as before. Settings, Send damaged makes a file of
+        it. If the whole book does not open, tap Try again; if that does not help, install the app afresh and open your last
+        backup.
+      </p>
+
+      <h2>Turning things off</h2>
+      <p>
+        Settings has a switch for each kind of nudge and one for Share anonymous usage statistics. The tickets and the sums
+        work the same without them.
+      </p>
+    </div>
+
+    <section class="contact-block">
+      <h2>Something else</h2>
+      {supportEmail ? <p>Write to <a href={`mailto:${supportEmail}`}>{supportEmail}</a>. The version is at the end of Settings.</p> : <p>An address will be here before release.</p>}
+    </section>
+  </article>
+</SiteLayout>

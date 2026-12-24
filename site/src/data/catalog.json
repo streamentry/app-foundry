@@ -324,6 +324,34 @@
     "color": "#F4F1EA"
   },
   {
+    "id": "cutweigh",
+    "name": "Cutweigh",
+    "title": "Cutweigh: Meat Yield Test",
+    "tagline": "What each cut really costs",
+    "descriptionShort": "Weigh the piece, weigh the cuts, and the ticket tells you what is still on the block, what each cut costs and which price is too low.",
+    "description": "Ten kilos of shoulder came in for 80.00. What does a kilo of roast really cost you? Not 8.00.\n\nCutweigh is a cutting-test book for the block. Weigh the piece once, weigh what leaves it, and read the cost of every cut.\n\nTHE TICKET HAS TO BALANCE\nA test is one ticket. Its last line is always the weight still on the block, and it falls with every cut you weigh. If a weight was missed or typed wrong, you see it while the piece is still in front of you. When you close the ticket, what is left goes down as loss.\n\nONE BAR, THE WHOLE PIECE\nA bar across the screen stands for the weight that came in. Cuts are solid, by-products are striped, waste is lined, and the empty end is what you have not weighed yet.\n\nCOST PER CUT, TWO WAYS\nBy weight: the bones and trim are taken off the cost, and the rest is spread over the cuts. In the example, 7 kg of cuts and 1.5 kg of bone at 2.00 make it 11.00 per kilo.\nBy value: each part carries cost in step with what it sells for.\nEither way you see the break-even price, the margin at your shelf price, and which cuts sell for less than they cost. Set the margin you want and read the price it takes.\n\nTHE NEXT DELIVERY\nUse a closed test again: type the new weight and cost, and get the weight to expect from each cut and its new break-even price. The parts add up to the gram.\n\nONE ITEM OVER TIME\nYield and cost of every test of the same item, supplier by supplier, with the change since last time.\n\nMADE FOR WET HANDS\nTap a name, type the weight, tap Next. The keys are large, the pad stays up, and your own names come first. Kilograms or pounds, any currency sign.\n\nWHAT IT LEAVES TO YOU\nCutweigh suggests no yields: every figure comes from your scale. It does not connect to a scale, print labels, handle tax or say anything about food safety.\n\nYOUR BOOK\nTests are stored on your device and the app works without a signal. Share a ticket as text, take all tests out as CSV, make a backup and open it on another phone. No account, no advertising, nothing to buy.\n\nWe receive anonymous usage statistics: app opens, session length and feature counts. They go to our own server, are not linked to you and never include what you enter. You can turn them off in Settings.",
+    "keywords": [
+      "butcher",
+      "cutting",
+      "calculator",
+      "carcass",
+      "primal",
+      "margin",
+      "trim",
+      "break even",
+      "beef",
+      "pork",
+      "lamb",
+      "offline"
+    ],
+    "category": "Business",
+    "descriptor": "Meat Yield Test",
+    "ascAppId": null,
+    "bundleId": "app.runlumi.tiniapps.cutweigh",
+    "live": false,
+    "color": "#F3E9D8"
+  },
+  {
     "id": "deskbreak",
     "name": "DeskBreak",
     "title": "DeskBreak: Seated Stretches",
