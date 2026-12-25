@@ -296,6 +296,32 @@
     "color": "#EEF3F8"
   },
   {
+    "id": "coreturn",
+    "name": "Coreturn",
+    "title": "Coreturn: Core Return Tracker",
+    "tagline": "Core charges, windows, credits",
+    "descriptionShort": "Every old alternator in the van is a deposit you already paid. See how much is out, which window ends next, and which credit never showed up.",
+    "description": "You bought a remanufactured starter. Forty-five dollars of the price was the core charge, and you get it back when the old starter goes back. If it goes back in time. If somebody remembers to credit it.\n\nCoreturn hangs a tag on every old part and follows the money until you have seen it.\n\nON THE BOARD\nOne figure at the top: what is still out on cores. Under it a bar, and the part of it that is at risk wears hazard stripes. At risk means that the return window ends within a few days, or has ended.\n\nTHREE BINS\nOn the job: the old part is still on the car.\nIn the van: it is off and needs a ride. Drop-off sorts the van by supplier, tightest window first.\nAwaiting credit: it is back, the money is not. A core stays here until you enter the credit. If less came back than you paid, the difference is kept.\n\nAT THE COUNTER\nOpen the supplier and turn the phone around: a plain statement of the returned cores still waiting for a credit, each with its day, receipt number and sum, and of credits that came up short. Or send it as text. Vehicles, jobs and notes are left out.\n\nWHEN A CORE IS GONE\nWindow missed, core refused, part kept: close it as lost with the reason. At the end of the year you see what came back, what came up short and what was lost, for each supplier.\n\nWHAT IT DOES NOT DO\nIt does not know core prices or supplier policies. You enter the charge and the window from your receipt. No receipt photos, no barcode scanning, no sync between phones, no invoices, no bookkeeping.\n\nYOUR RECORDS\nThey stay on your phone and need no signal. Make a backup file, restore it on another phone, or take everything out as CSV. There is no account, no advertising and nothing to buy.\n\nNudges are off until you say yes. The app sends anonymous usage statistics (app opens, session length and feature counts, never what you enter) to our own server. The switch is in Settings.",
+    "keywords": [
+      "auto parts",
+      "mechanic",
+      "deposit",
+      "alternator",
+      "garage",
+      "receipt",
+      "supplier",
+      "refund",
+      "offline",
+      "csv"
+    ],
+    "category": "Business",
+    "descriptor": "Core Return Tracker",
+    "ascAppId": null,
+    "bundleId": "app.runlumi.tiniapps.coreturn",
+    "live": false,
+    "color": "#DDE2E5"
+  },
+  {
     "id": "crateback",
     "name": "Crateback",
     "title": "Crateback: Crate Tracker",
@@ -322,6 +348,34 @@
     "bundleId": "app.runlumi.tiniapps.crateback",
     "live": false,
     "color": "#F4F1EA"
+  },
+  {
+    "id": "cutweigh",
+    "name": "Cutweigh",
+    "title": "Cutweigh: Meat Yield Test",
+    "tagline": "What each cut really costs",
+    "descriptionShort": "Weigh the piece, weigh the cuts, and the ticket tells you what is still on the block, what each cut costs and which price is too low.",
+    "description": "Ten kilos of shoulder came in for 80.00. What does a kilo of roast really cost you? Not 8.00.\n\nCutweigh is a cutting-test book for the block. Weigh the piece once, weigh what leaves it, and read the cost of every cut.\n\nTHE TICKET HAS TO BALANCE\nA test is one ticket. Its last line is always the weight still on the block, and it falls with every cut you weigh. A tub you forgot to weigh is still part of that figure at the end. When you close the ticket, what is left goes down as loss.\n\nONE BAR, THE WHOLE PIECE\nA bar across the screen stands for the weight that came in. Cuts are solid, by-products are striped, waste is lined, and the empty end is what you have not weighed yet.\n\nCOST PER CUT, TWO WAYS\nBy weight: the bones and trim are taken off the cost, and the rest is spread over the cuts. In the example, 7 kg of cuts and 1.5 kg of bone at 2.00 make it 11.00 per kilo. You see the margin of each cut at your shelf price, and which cuts sell for less than they cost.\nBy value: each part carries cost in step with what it sells for, so all parts share one margin. You see that margin and a break-even price for each part.\nSet the margin you want and read the price it takes.\n\nTHE NEXT DELIVERY\nUse a closed test again: type the new weight and cost, and get the weight to expect from each cut and its new break-even price. The parts add up exactly.\n\nONE ITEM OVER TIME\nYield and cost of every test of the same item, supplier by supplier, with the change since last time.\n\nMADE FOR WET HANDS\nTap a name, type the weight, tap Next. The keys are large, the pad stays up, and your own names come first. Kilograms or pounds, any currency sign.\n\nWHAT IT LEAVES TO YOU\nCutweigh suggests no yields: every figure comes from your scale. It does not connect to a scale, print labels, handle tax or say anything about food safety.\n\nYOUR BOOK\nTests are stored on your device and the app works without a signal. Share a ticket as text, take all tests out as CSV, make a backup and open it on another phone. No account, no advertising, nothing to buy.\n\nWe receive anonymous usage statistics: app opens, session length and feature counts. They go to our own server, are not linked to you and never include what you enter. You can turn them off in Settings.",
+    "keywords": [
+      "butcher",
+      "cutting",
+      "calculator",
+      "carcass",
+      "primal",
+      "margin",
+      "trim",
+      "break even",
+      "beef",
+      "pork",
+      "lamb",
+      "offline"
+    ],
+    "category": "Business",
+    "descriptor": "Meat Yield Test",
+    "ascAppId": null,
+    "bundleId": "app.runlumi.tiniapps.cutweigh",
+    "live": false,
+    "color": "#F3E9D8"
   },
   {
     "id": "deskbreak",
@@ -760,6 +814,32 @@
     "bundleId": "app.runlumi.tiniapps.parentlog",
     "live": false,
     "color": "#F4F1EC"
+  },
+  {
+    "id": "patchyard",
+    "name": "Patchyard",
+    "title": "Patchyard: Quilt Block Planner",
+    "tagline": "Cutting list and fabric to buy",
+    "descriptionShort": "Pick a quilt size and a block. Get the block count, one cutting list per fabric and the yardage to buy.",
+    "description": "Patchyard plans the cutting for a quilt made from one repeated block.\n\nPick a size, from baby to king, or enter your own. Choose a block and tap its cells to change them: squares, half-square triangles, four-patches, nine-patches, flying geese or rails. Patchyard works out the rest and draws the quilt to scale, or its top left corner when there are very many blocks.\n\n• Blocks across and down, and how far the finished size is from the one you asked for.\n• One cutting list per fabric: how many strips, how wide, and how to cut them into pieces. Each line shows one of its strips to scale. Borders and sashing come with the lengths to cut.\n• Fabric to buy, with binding and backing, rounded up to an eighth of a yard or 10 cm.\n• Sashing, a border, seam allowance, fabric width and spare cloth to suit your project.\n• Inches or centimeters, never both in one plan.\n• Tick a line when all its strips are cut. The next line is always at the bottom of the screen.\n• Save plans, share the list as text, back up and restore.\n• Optional reminders about the next cut or the fabric to buy.\n\nNo ads and no account. Core use works offline. Anonymous usage statistics (app opens, session length and feature counts) are sent to our server by default to count monthly active installs; turn them off in Settings. They never include your plans.\n\nPatchyard is free. Cut and sew one test block before you cut everything.",
+    "keywords": [
+      "quilting",
+      "calculator",
+      "yardage",
+      "patchwork",
+      "sewing",
+      "binding",
+      "backing",
+      "triangle",
+      "metric",
+      "offline"
+    ],
+    "category": "Lifestyle",
+    "descriptor": "Quilt Block Planner",
+    "ascAppId": null,
+    "bundleId": "app.runlumi.tiniapps.patchyard",
+    "live": false,
+    "color": "#EDF1F7"
   },
   {
     "id": "pitchsquare",

@@ -54,6 +54,7 @@ export const collections: Collection[] = [
       'scalerota',
       'skeinlot',
       'borderbook',
+      'patchyard',
     ],
   },
   {
@@ -144,6 +145,8 @@ export const collections: Collection[] = [
     apps: [
       'ampbench',
       'crateback',
+      'coreturn',
+      'cutweigh',
       'beadmark',
       'coilnote',
       'coldhold',

@@ -1,0 +1,78 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Coreturn help"
+  description="Help with Coreturn: return windows, wrong taps, refused cores, short credits, changing the currency, moving to another phone and damaged records."
+  path="/coreturn/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Coreturn · Help</p>
+    <h1>Help at the counter and after</h1>
+
+    <div class="faq-list">
+      <section>
+        <h2>I moved the wrong part. Can I undo it?</h2>
+        <p>Right after a move to the van there is an Undo above the tags. Later, open the core and tap Step back. It takes back the last step, also a hand-over, a credit or a loss. Those three ask first, because the day and what you entered with them are deleted.</p>
+      </section>
+      <section>
+        <h2>The core is back at the counter. Why is it still on the board?</h2>
+        <p>Because the money is not back yet, as far as the app knows. When you see the credit, on paper or on your account, open Awaiting credit and tap Credited on that tag.</p>
+      </section>
+      <section>
+        <h2>The credit was smaller than the charge.</h2>
+        <p>Change the sum before you save the credit. The difference is counted as short under Closed cores and is listed on the supplier's statement for 12 months.</p>
+      </section>
+      <section>
+        <h2>The credit slip shows more than the core charge.</h2>
+        <p>Enter only the part that is for this core. If the charge on the tag was wrong, tap Step back until the core is open, edit the tag, and enter the credit again.</p>
+      </section>
+      <section>
+        <h2>They refused the core, or I kept it.</h2>
+        <p>Open the core, tap Lost and pick the reason. It leaves the board and counts as lost for that supplier and year.</p>
+      </section>
+      <section>
+        <h2>I changed a supplier's window. Why did my tags not change?</h2>
+        <p>Every tag keeps the last day it was given. To change one, open the core, tap the pencil and pick the day again.</p>
+      </section>
+      <section>
+        <h2>Why can I not delete a supplier?</h2>
+        <p>Cores belong to it, open or closed. Delete those cores first, or rename the supplier.</p>
+      </section>
+      <section>
+        <h2>Can I change the currency later?</h2>
+        <p>Yes. The figures stay as they are and nothing is converted. If you switch to a currency without cents, the app refuses while any charge still has cents.</p>
+      </section>
+      <section>
+        <h2>I get no nudges.</h2>
+        <p>Check the three switches in Settings and the notification permission of the phone. Nudges come between 8:00 and 20:00, never two on a day and mostly days apart, less often when you do not open the app after one. A window that ends gets a last word the day before, whatever came earlier. Three weeks after your last visit only a window that ends or a credit that comes due still speaks, and after three nudges in a row without a visit there are no more.</p>
+      </section>
+    </div>
+
+    <div class="prose-block">
+      <h2>To another phone</h2>
+      <ol>
+        <li>On the old phone: Settings, Make a backup. Put the file somewhere the new phone can reach.</li>
+        <li>On the new phone: Settings, Open a backup, and choose the file. The app shows both boards; Use the backup swaps them.</li>
+        <li>Compare the sum at the top of both boards.</li>
+      </ol>
+      <p>This replaces the cores, suppliers and settings on that phone, and cannot be undone.</p>
+
+      <h2>If some records cannot be read</h2>
+      <p>
+        The app says how many, and changes nothing by itself. You can open the readable ones (if a supplier is damaged, its cores stay under the name Unknown supplier, which you can change), send the damaged ones out as
+        a file, or start empty and restore a backup. Damaged records are put aside, not deleted. If the app says that the
+        board was made by a newer Coreturn, update the app.
+      </p>
+    </div>
+
+    <section class="contact-block">
+      <h2>Something else?</h2>
+      {supportEmail ? <p>Write to <a href={`mailto:${supportEmail}`}>{supportEmail}</a>. Please leave out names of customers.</p> : <p>Contact details will be published before release.</p>}
+    </section>
+  </article>
+</SiteLayout>

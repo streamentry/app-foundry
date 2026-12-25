@@ -1,0 +1,35 @@
+{
+  "product": "Cutweigh",
+  "type": "app",
+  "bundle_id": "app.runlumi.tiniapps.cutweigh",
+  "version": "1.0.0",
+  "build": "1",
+  "commit": "9084f0d4",
+  "stage": "building",
+  "demand_validated": false,
+  "updated_at": "2026-12-24T23:32:00+07:00",
+  "stores": {
+    "app_store": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "gate_failed",
+      "reason": "Never seen running: the simulator tool refused this schedule-started session at about 22:32 (\"Mobile simulator tools require an attended session, and nobody is at this one.\"). No native or signed build, no screenshots, no device QA, no scored QA checklist, no performance figures, no rival comparison on a phone, site pages not deployed, release:check not run, name not cleared. The fixes for the second code review were not reviewed again. No App Store Connect record was looked for or created.",
+      "next_action": "In a session the owner starts by hand, run Cutweigh on an iPhone simulator and go through apps/cutweigh/QA-checklist.md.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": null
+    },
+    "google_play": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "gate_failed",
+      "reason": "Never seen running and no native Android build was made. The same evidence is missing as for the App Store. Play Console: not checked.",
+      "next_action": "Make an Android build and run it on an emulator or phone in an attended session.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": null
+    }
+  }
+}
