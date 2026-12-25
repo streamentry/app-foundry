@@ -36,7 +36,6 @@ export const GLYPHS: Readonly<Record<string, number>> = {
   construction: 59964,
   content_cut: 57678,
   content_copy: 57677,
-  content_cut: 57678,
   cruelty_free: 59289,
   dark_mode: 58652,
   delete: 59506,
