@@ -162,10 +162,19 @@ export const ICONS = {
   language: { ios: 'globe', android: 'language' },
   print: { ios: 'printer', android: 'print' },
   skip: { ios: 'forward.end', android: 'skip_next' },
+  // Quilt cutting (Patchyard)
+  cut: { ios: 'scissors', android: 'content_cut' },
+  rotate: { ios: 'rotate.right', android: 'rotate_right' },
   // Goods out and back (Crateback)
   outbound: { ios: 'arrow.up.right', android: 'north_east' },
   inbound: { ios: 'arrow.down.left', android: 'south_west' },
   becomes: { ios: 'arrow.forward', android: 'arrow_forward' },
+  // Parts counters (Coreturn)
+  storefront: { ios: 'storefront', android: 'storefront' },
+  // Cutting tests (Cutweigh)
+  cut: { ios: 'scissors', android: 'content_cut' },
+  byproduct: { ios: 'arrow.triangle.2.circlepath', android: 'autorenew' },
+  again: { ios: 'repeat', android: 'repeat' },
   // Sprinkler yards (Zoneflag). The four arrows move a flag on a photo, so they never flip.
   flag: { ios: 'flag.fill', android: 'flag' },
   walk: { ios: 'figure.walk', android: 'directions_walk' },

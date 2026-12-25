@@ -1,0 +1,61 @@
+---
+import ProductPage from '../../components/product/ProductPage.astro';
+
+export const prerender = true;
+---
+
+<ProductPage
+  id="hireshot"
+  title="Hireshot: Rental Return Photos for Equipment Hire"
+  description="Photograph hired equipment at pick-up, then take each picture again from the same place at the return, with the first one as a ghost over the camera."
+>
+  <Fragment slot="lede">The dent on the counterweight: yours, or was it there on Monday? One picture cannot say. Two from the same spot can.</Fragment>
+
+  <section class="prose-block">
+    <h2>A digger, out on Monday, back on Thursday</h2>
+    <p>Eight views at pick-up take one lap round the machine and a look into the cab. This is the same hire during the return.</p>
+    <table>
+      <thead>
+        <tr><th scope="col">View</th><th scope="col">Out</th><th scope="col">Back</th><th scope="col">Written beside it</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Front</td><td>Mon, 7:45 AM</td><td>Thu, 7:05 AM</td><td></td></tr>
+        <tr><td>Left side</td><td>Mon, 7:46 AM</td><td>Thu, 7:06 AM</td><td>Changed: scratch behind the cab</td></tr>
+        <tr><td>Hour meter</td><td>811.4</td><td>Still to take</td><td></td></tr>
+        <tr><td>Fuel gauge</td><td>3/4</td><td>Still to take</td><td></td></tr>
+        <tr><td>Existing damage</td><td>Mon, 7:52 AM</td><td>Thu, 7:09 AM</td><td>Two scratches on the rear cover</td></tr>
+      </tbody>
+    </table>
+    <p>
+      The return is finished when every view has its second picture, or a reason why it has none. "Fenced in by a
+      delivery" is a reason. An empty line is not.
+    </p>
+
+    <h2>Why a ghost and not a checklist</h2>
+    <p>
+      Anyone can take a second picture of a trailer. Taking it from the same height, at the same distance and from the
+      same side is harder, and without that the two are hard to compare. So the first picture stays faintly visible
+      while you aim. You set how faint, or switch it off when the light is against you.
+    </p>
+
+    <h2>What the hire desk gets</h2>
+    <p>
+      One PDF: the pairs, the times from your phone, the meter and fuel readings, your notes, and at the foot a line that
+      says that this is your own record and that nobody has verified it.
+    </p>
+  </section>
+
+  <section class="prose-block" slot="details">
+    <h2>What it leaves to you</h2>
+    <p>
+      The judgment. Hireshot does not detect damage and gives no score for how well two pictures match. It also has no
+      video, no signatures and no location.
+    </p>
+    <h2>Where the pictures are</h2>
+    <p>
+      In the app on your phone, and nowhere else until you share a report or make a backup. If the phone is lost without
+      a backup, the pictures are lost with it. We receive anonymous usage statistics, on from the start, with a switch in
+      Settings; the <a href="/apps/hireshot/privacy/">privacy page</a> lists what is in them.
+    </p>
+  </section>
+</ProductPage>
