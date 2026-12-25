@@ -1,0 +1,63 @@
+---
+import ProductPage from '../../components/product/ProductPage.astro';
+
+export const prerender = true;
+---
+
+<ProductPage
+  id="arraytag"
+  title="Arraytag: Solar Panel Serial Map for Installers"
+  description="Draw the roof, scan each module onto its place, and hand over a PDF map. Works with any brand, without a signal or an account."
+>
+  <Fragment slot="lede">The label is on the back of the module. After today, the back of the module faces the roof.</Fragment>
+
+  <section class="prose-block">
+    <h2>What a map looks like</h2>
+    <p>A south face with two rows of four, a chimney in the second row, and one string of seven:</p>
+    <table>
+      <thead><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+      <tbody>
+        <tr><th>Row 1</th><td>A1 · 0417</td><td>A2 · 0418</td><td>A3 · 0423</td><td>A4 · 0419</td></tr>
+        <tr><th>Row 2</th><td>A7 · 0431</td><td>A6 · 0420</td><td>chimney</td><td>A5 · 0425</td></tr>
+      </tbody>
+    </table>
+    <p>
+      The cable runs back and forth, so position 5 sits below position 4. Each place shows the last four signs of the
+      serial; the full numbers are in the list below the drawing.
+    </p>
+
+    <h2>What it notices</h2>
+    <ul>
+      <li><strong>The same serial twice.</strong> It tells you where the first one is before the second one lands.</li>
+      <li>
+        <strong>One unlike the others.</strong> A different length, a different beginning, or a letter where all the
+        neighbors have a digit. A pallet of two makes mixed half and half raises nothing.
+      </li>
+      <li><strong>A gap.</strong> A module without a serial, or a string with more or fewer modules than you planned.</li>
+    </ul>
+
+    <h2>When a module is replaced</h2>
+    <p>
+      Swap it on the map. The new serial takes the place, and the old one stays behind it with the day and the reason.
+      Searching for either number leads to the same spot on the roof.
+    </p>
+  </section>
+
+  <section class="prose-block" slot="details">
+    <h2>What it leaves to you</h2>
+    <p>
+      Arraytag writes down what the label says. It cannot tell a genuine serial from a false one, does no string sizing,
+      and is no test report or warranty registration. It does not connect to inverters or monitoring portals.
+    </p>
+    <h2>One phone, one set of roofs</h2>
+    <p>
+      There is no sync. Two installers with two phones have two maps. A backup file moves everything to another phone,
+      and replaces what is there.
+    </p>
+    <h2>Cost and data</h2>
+    <p>
+      Nothing to pay and no ads. Roofs and serials stay on the phone until you share them. Anonymous usage statistics are
+      on from the start and can be switched off; the <a href="/apps/arraytag/privacy/">privacy page</a> says what is in them.
+    </p>
+  </section>
+</ProductPage>

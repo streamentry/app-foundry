@@ -31,6 +31,14 @@ export function startRun(job: Job, faceId: string, from: Place, way: Way, now: n
   return withFace(job, faceId, (f) => ({ ...f, run: { from, way, skipped: [] } }), now, true);
 }
 
+/** A run over the whole face, from the corner where this way of walking begins. What is mapped is passed over. */
+export function cornerRun(job: Job, faceId: string, way: Way, now: number) {
+  const face = faceOf(job, faceId);
+  if (face === undefined) return { ok: false, why: 'gone' } as const;
+  const from = { row: way.down ? 0 : face.rows - 1, col: way.right ? 0 : face.cols - 1 };
+  return startRun(job, faceId, from, way, now);
+}
+
 export function landNext(job: Job, faceId: string, serial: string, now: number): Stepped {
   const face = faceOf(job, faceId);
   if (face === undefined) return { ok: false, why: 'gone' };

@@ -12,7 +12,7 @@ For every first release and update, make a fresh copy of the app checklist besid
 
 Fill these fields in the completed copy. Enter the app path, full commit SHA, and artifact references as plain text matching the release evidence JSON. Leave the artifact field blank for an unsupported OS.
 
-- App path:
+- App path: apps/arraytag
 - Candidate commit:
 - iOS artifact:
 - Android artifact:
@@ -146,3 +146,35 @@ Record one row per observed result or link to a report that lists the check IDs 
 | Check ID | Scenario and device | Expected outcome | Observed outcome | Evidence |
 | -------- | ------------------- | ---------------- | ---------------- | -------- |
 |          |                     |                  |                  |          |
+
+## Arraytag cases
+
+Added for this app's own risks. All are open: no simulator, emulator or device has run the app.
+
+- [ ] DATA-90 Fill run on a phone: rows, back and forth, and columns, each from two corners, on a face with a skylight, a whole empty row and mapped places in the way. The frame goes where the next serial lands, every time.
+- [ ] DATA-91 Undo and skip: undo ten serials and two skips in a row; undo after the place was changed by hand says so.
+- [ ] DATA-92 Repeated serial on the same face, on another face, after a swap, and after taking a swap back.
+- [ ] DATA-93 Odd serial: letter O for zero, one sign missing, another brand; a mixed pallet half and half raises nothing; "It is right" holds until the serial changes.
+- [ ] DATA-94 A force quit in the middle of a run: every serial that was confirmed by the haptic is there, and the run goes on at the same place.
+- [ ] DATA-95 Backup of 50 jobs restored on a second phone; a cut-off file, another app's file and a file from a newer version are refused and change nothing.
+- [ ] DATA-96 CSV with long digit-only serials, a note with a comma, quote and line break, and a job from a phone in another language: opened in Excel, Numbers and Google Sheets.
+- [ ] DATA-97 PDF on iOS and Android: faces of 1 by 1, 4 by 6, 20 by 30; nothing cut off, headings stay with their tables, readable when printed in black and white.
+- [ ] NAT-90 Camera on real labels: Code 128, Code 39, QR and DataMatrix on at least five module brands, in sun, in shade and with the light on. Record hits and misses out of 50.
+- [ ] NAT-91 Two barcodes in one picture, and a label left in the picture after it landed: one serial lands once.
+- [ ] NAT-92 Camera permission: refused, refused for good, taken away while the app is open, camera used by another app. Typing works in each case.
+- [ ] NAT-93 Android back puts the tool down first, then leaves the roof.
+- [ ] NAT-94 Pinch and pan on the board at once, on both systems. The pinch and the two scroll views have not been tried together. The zoom buttons are the way out if they fight.
+- [ ] NAT-95 Play: the camera permission may hide the app from devices without a camera. Check the device list, and mark the camera as not required if it does.
+- [ ] A11Y-90 VoiceOver and TalkBack: a pane reads "Row 2, column 3, string A position 5, serial ending 4821"; panes outside the picture can be reached; after a scan the place and the next place are read out.
+- [ ] A11Y-91 Largest text size: panes, tray and tool buttons on the smallest phone. The tray may take up to 62% of the height and scrolls.
+- [ ] A11Y-92 Right-to-left: words mirror, the board does not.
+- [ ] A11Y-93 Strings can be told apart in greyscale.
+- [ ] FUNC-90 Keyboard: the field and Place stay visible above it on both systems. The height of the title bar is assumed (44 and 56).
+- [ ] FUNC-91 Nudges on a phone with the clock moved: 3, 10 and 24 days after the last visit, none after 28, none before 08:00 or after 19:00, all gone when the roof is finished and handed over. Tapping one leads to the roof, the hand-over page or Settings.
+- [ ] FUNC-92 The nudge question comes after the first finished face or hand-over, once; the system's question follows only Remind me.
+- [ ] FUNC-93 Nudge copy. Concept: each line is a count from the user's own roofs with a consequence only somebody on a roof thinks of. Samples: "Glass without a name. One roof has 3 places without a serial. You left it 5 days ago." / "Done is not delivered. 24 modules mapped and checked. The PDF is under Hand over." / "If this phone goes off a roof. 212 serials go with it. They are in no backup." All 19 lines are in `src/model/nudgeLines.ts`. To be read by somebody other than their writer. Screenshot of the Settings controls: **missing, no build has been run**.
+- [ ] FUNC-94 Review request: three finished maps handed over on three days, then the home screen; never for the sample, never twice for one state of a map; at most once per version and 120 days.
+- [ ] UX-90 Time to map 24 modules, and wrong or repeated serials, against a sticker sheet on the same roof. No figure exists.
+- [ ] UX-91 Five installers do the job without help. If they prefer their sticker sheet, the app is parked (BRIEF.md).
+- [ ] PERF-90 A face of 20 by 30 panes: time to open, pan, and land a serial on the slowest supported phone.
+- [ ] DSN-90 Side by side with Crateback and Skeinlot on running builds, names and colours hidden.

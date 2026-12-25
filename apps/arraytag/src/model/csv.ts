@@ -16,17 +16,18 @@ const HEAD = [
   'Reason',
   'Note',
 ] as const;
+const CODES: ReadonlySet<string> = new Set(['Serial', 'String', 'Model']);
 type Line = Partial<Record<(typeof HEAD)[number], string | number>>;
 
 /** Starts a formula in some spreadsheet, also behind blanks or as a wide character. */
 // eslint-disable-next-line no-control-regex -- control characters in front of a formula do not stop it.
 const FORMULA = /^[\s\u0000-\u001f\u007f]*[=+\-@\uff1d\uff0b\uff0d\uff20]/;
-/** Serials that a spreadsheet would show as a shorter number, a power of ten or a date. */
+/** Codes that a spreadsheet would show as a shorter number, a power of ten or a date. */
 const LOOKS_LIKE_NUMBER = /^(?:0\d+|\d{12,}|\d+(?:\.\d+)?E[+-]?\d+|\d+(?:[-/.]\d+)+)$/i;
 
-function cell(v: string | number, serial: boolean): string {
+function cell(v: string | number, code: boolean): string {
   if (typeof v === 'number') return String(v);
-  const kept = FORMULA.test(v) || (serial && LOOKS_LIKE_NUMBER.test(v)) ? `'${v}` : v;
+  const kept = FORMULA.test(v) || (code && LOOKS_LIKE_NUMBER.test(v)) ? `'${v}` : v;
   return /[",\r\n]/.test(kept) ? `"${kept.replaceAll('"', '""')}"` : kept;
 }
 
@@ -72,6 +73,6 @@ export function jobCsv(job: Job): string {
       Serial: g.serial,
     })),
   ];
-  const rows = lines.map((l) => HEAD.map((h) => cell(l[h] ?? '', h === 'Serial')).join(','));
+  const rows = lines.map((l) => HEAD.map((h) => cell(l[h] ?? '', CODES.has(h))).join(','));
   return [HEAD.join(','), ...rows].join('\r\n') + '\r\n';
 }

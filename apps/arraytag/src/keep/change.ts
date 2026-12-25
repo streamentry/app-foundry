@@ -37,7 +37,8 @@ export const changePrefs = (patch: Partial<Prefs>): boolean =>
   kept(savePrefs({ ...store().prefs, ...patch }));
 
 export function restore(jobs: readonly Job[], prefs: Prefs, madeAt: number): boolean {
-  if (!kept(replaceAll(jobs, prefs, { ...store().memory, copiedAt: madeAt }))) return false;
+  if (!kept(replaceAll(jobs, prefs, { ...store().memory, copiedAt: Math.min(madeAt, Date.now()) })))
+    return false;
   sweep();
   return true;
 }

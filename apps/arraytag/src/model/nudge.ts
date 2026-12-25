@@ -82,7 +82,10 @@ export function planNudges(input: NudgeInput): Waiting[] {
   const wish = prefs.hour ?? usualHour(memory.hours) ?? USUAL;
   const hour = Math.min(LATEST, Math.max(EARLIEST, wish));
 
-  const said = memory.past.map((p) => ({ ...p, day: dayOf(new Date(p.at)) }));
+  // A time still to come was written by a clock that was wrong.
+  const said = memory.past
+    .filter((p) => p.at <= now)
+    .map((p) => ({ ...p, day: dayOf(new Date(p.at)) }));
   let ignored = said.length - 1 - said.findLastIndex((p) => p.answered);
   let before = said.at(-1)?.day ?? null;
   const left = reasons(input);

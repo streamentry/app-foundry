@@ -122,7 +122,8 @@ export function addFace(
   face: Pick<Face, 'id' | 'name' | 'rows' | 'cols' | 'lay'>,
   now: number,
 ): Outcome {
-  const trouble = nameTrouble(job, face.name);
+  const trouble =
+    faceOf(job, face.id) === undefined ? nameTrouble(job, face.name) : ('same-name' as const);
   if (trouble !== null) return no(trouble);
   if (!sizeFits(face)) return no('size');
   if (job.faces.length >= MOST.faces) return no('full');
@@ -301,7 +302,7 @@ export function addStrand(
   { id, label, planned }: Pick<Strand, 'id' | 'label' | 'planned'>,
   now: number,
 ): Outcome {
-  const trouble = labelTrouble(job, label);
+  const trouble = job.strands.some((s) => s.id === id) ? 'same-name' : labelTrouble(job, label);
   if (trouble !== null) return no(trouble);
   if (job.strands.length >= MOST.strands) return no('full');
   const used = new Set(job.strands.map((s) => s.look));
@@ -357,10 +358,15 @@ export function wireOn(job: Job, strandId: string, faceId: string, way: Way, now
   const here = strand.path.map(readKey).filter((k) => k?.faceId === faceId);
   const [first, last] = [here[0]?.place, here.at(-1)?.place];
   if (first === undefined || last === undefined) return no('no-start');
+  // The first two modules show which way the string was begun. That counts for more than the chosen arrows.
+  const second = here[1]?.place ?? first;
+  const right = second.col === first.col ? way.right : second.col > first.col;
+  const down = second.row === first.row ? way.down : second.row > first.row;
+  const begun: Way = { ...way, right, down };
   // From the first module, so that going back and forth is in step with the rows already done.
-  const whole = walkFrom(face, first, way);
+  const whole = walkFrom(face, first, begun);
   const reached = whole.findIndex((p) => samePlace(p, last));
-  const ahead = reached >= 0 ? whole.slice(reached + 1) : walkFrom(face, last, way).slice(1);
+  const ahead = reached >= 0 ? whole.slice(reached + 1) : walkFrom(face, last, begun).slice(1);
   const free = ahead.map((p) => keyOf(faceId, p)).filter((k) => whereIn(job, k) === null);
   const room = strand.planned === null ? free.length : strand.planned - strand.path.length;
   const more = free.slice(0, Math.max(0, room));

@@ -16,6 +16,8 @@ const TYPES = {
   csv: { mimeType: 'text/csv', UTI: 'public.comma-separated-values-text' },
   json: { mimeType: 'application/json', UTI: 'public.json' },
 } as const;
+/** For iOS, which does not read them from the page. */
+const MARGINS = { top: 40, right: 34, bottom: 40, left: 34 } as const;
 type Kind = keyof typeof TYPES;
 
 /** Everything made for sharing lies in one folder, so that nothing is overlooked when it is emptied. */
@@ -79,7 +81,7 @@ function handedOver(job: Job): void {
 export async function givePdf(job: Job): Promise<boolean> {
   const html = jobPaper(job, { company: store().prefs.company, today: dayOf(new Date()) });
   const given = await send(fileName(job), 'pdf', async (file) => {
-    const { uri } = await Print.printToFileAsync({ html });
+    const { uri } = await Print.printToFileAsync({ html, margins: MARGINS });
     await new File(uri).move(file);
   });
   if (given) handedOver(job);

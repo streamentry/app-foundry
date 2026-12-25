@@ -1,4 +1,4 @@
-import { moduleAt, readKey, spotAt, faceOf, whereIn } from './board.ts';
+import { faceOf, moduleAt, readKey, spotAt, whereIn, type OnString } from './board.ts';
 import { checkJob, type Check } from './checks.ts';
 import type { Refusal } from './job.ts';
 import type { Doubt, Unreadable } from './label.ts';
@@ -20,13 +20,12 @@ export function placeName(job: Job, key: string): string {
   return read === null || face === undefined ? '' : `${face.name}, ${inRow(read.place)}`;
 }
 
-/** What a screen reader says for one place on the board. */
-export function paneSpeech(job: Job, key: string): string {
+/** What a screen reader says for one place on the board. Drawing a whole board, the string is known already. */
+export function paneSpeech(job: Job, key: string, on: OnString | null = whereIn(job, key)): string {
   const read = readKey(key);
   const face = read === null ? undefined : faceOf(job, read.faceId);
   const spot = read === null || face === undefined ? undefined : spotAt(face, read.place);
   if (read === null || spot === undefined) return '';
-  const on = whereIn(job, key);
   return [
     cap(inRow(read.place)),
     ...(on === null ? [] : [`string ${on.strand.label} position ${on.pos}`]),

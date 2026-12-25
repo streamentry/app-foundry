@@ -23,15 +23,17 @@ h1 { font-size: 22px; margin: 0; } h2 { font-size: 14px; margin: 18px 0 6px; bre
 code, .roof td { font-family: ui-monospace, Menlo, monospace; }
 table { border-collapse: collapse; } .list { width: 100%; } .list th, .list td { text-align: left; border-bottom: 1px solid #b9c8ce; padding: 3px 6px 3px 0; vertical-align: top; }
 .list thead { display: table-header-group; } tr, .roof { break-inside: avoid; }
-.roof { direction: ltr; } .roof td { border: 1.5px solid #10262f; text-align: center; padding: 0; line-height: 1.25; }
-.roof td.none { border: 1px dotted #b9c8ce; } .roof td.empty { border-style: dashed; } .roof th { font-weight: 400; color: #4b626c; padding: 2px 4px; }
+.roof { direction: ltr; border-collapse: separate; border-spacing: 2px; } .roof td { border: 1.5px solid #10262f; text-align: center; padding: 0; line-height: 1.25; }
+.roof td.none { border: 0; } .roof td.empty { border-style: dashed; } .roof th { font-weight: 400; color: #4b626c; padding: 2px 4px; }
 .small { color: #4b626c; }`;
 
+const ROOM = { width: 490, height: 600 } as const;
+
 function drawn(face: Face, strings: ReadonlyMap<string, OnString>): string {
-  // The page is about 700 units wide; a wide face gets smaller panes and smaller print.
-  const across = Math.min(64, Math.floor(660 / face.cols));
-  const [width, height] =
-    face.lay === 'portrait' ? [across, across * 1.35] : [across, across * 0.7];
+  // A Letter page is 612 by 792 units with its margins. The drawing with its heading has to fit on one.
+  const tall = face.lay === 'portrait' ? 1.35 : 0.7;
+  const across = Math.min(64, Math.floor(ROOM.width / face.cols), ROOM.height / face.rows / tall);
+  const [width, height] = [across, across * tall];
   const print = Math.max(5, Math.min(11, across / 3.4));
   const columns = Array.from({ length: face.cols }, (_, c) => `<th>${c + 1}</th>`).join('');
   const rows = Array.from({ length: face.rows }, (_, row) => {
@@ -42,9 +44,9 @@ function drawn(face: Face, strings: ReadonlyMap<string, OnString>): string {
       const wired = on === undefined ? '' : `<b>${esc(on.strand.label)}${on.pos}</b><br>`;
       return `<td${spot.serial === '' ? ' class="empty"' : ''}>${wired}${esc(tail(spot.serial))}</td>`;
     }).join('');
-    return `<tr style="height:${Math.round(height)}px"><th>${row + 1}</th>${panes}</tr>`;
+    return `<tr style="height:${Math.floor(height)}px"><th>${row + 1}</th>${panes}</tr>`;
   }).join('');
-  return `<h2>${esc(face.name)}</h2><table class="roof" style="table-layout:fixed;font-size:${print.toFixed(1)}px;width:${face.cols * width + 24}px"><tr><th style="width:24px"></th>${columns}</tr>${rows}</table>`;
+  return `<h2>${esc(face.name)}</h2><table class="roof" style="table-layout:fixed;font-size:${print.toFixed(1)}px;width:${Math.round(face.cols * width) + 24}px"><tr><th style="width:24px"></th>${columns}</tr>${rows}</table>`;
 }
 
 function table(head: readonly string[], rows: readonly (readonly string[])[]): string {

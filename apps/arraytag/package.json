@@ -9,7 +9,7 @@
     "android": "expo run:android",
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test ./tests/*.test.mjs",
-    "art": "node scripts/draw-art.mjs",
+    "art": "node scripts/draw-icon.mjs",
     "bundle": "expo export --platform ios --output-dir dist-ios && expo export --platform android --output-dir dist-android",
     "doctor": "expo install --check"
   },
