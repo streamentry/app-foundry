@@ -184,7 +184,7 @@ export const collections: Collection[] = [
         text: 'Changes and visits should carry a date and, where it matters, a client sign-off.',
       },
     ],
-    apps: ['bidwalk', 'cabquote', 'changeslip', 'paintbid', 'pitchsquare', 'sweepproof'],
+    apps: ['bidwalk', 'cabquote', 'changeslip', 'paintbid', 'pitchsquare', 'sweepproof', 'boltrun'],
   },
   {
     slug: 'professionals',

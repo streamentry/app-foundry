@@ -1,0 +1,76 @@
+---
+import ProductPage from '../../components/product/ProductPage.astro';
+
+export const prerender = true;
+---
+
+<ProductPage
+  id="boltrun"
+  title="Boltrun: Upholstery Fabric Calculator with a Cutting Layout"
+  description="Enter the pieces of a chair or sofa and the repeat of the cloth. Boltrun lays them on the roll and gives the yardage to order. Free, for upholsterers."
+>
+  <Fragment slot="lede">A yardage chart knows armchairs in general. It has never seen yours, or the cloth your customer picked.</Fragment>
+
+  <section class="prose-block">
+    <h2>One seat, three cloths</h2>
+    <p>
+      Take a dining seat of 22 by 22 inches with half an inch of seam on every edge, on a 54 inch roll. This is what
+      Boltrun says to order:
+    </p>
+    <table>
+      <thead>
+        <tr><th scope="col">Cloth</th><th scope="col">One seat</th><th scope="col">Six seats</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Plain</td><td>3/4 yd</td><td>2 yd</td></tr>
+        <tr><td>27 inch repeat along the roll</td><td>1 1/2 yd</td><td>3 yd</td></tr>
+        <tr><td>27 inch repeat both ways, motif on the middle of the roll</td><td>1 1/2 yd</td><td>5 1/4 yd</td></tr>
+      </tbody>
+    </table>
+    <p>
+      The motif sits in the middle of every seat, and the two patterned cloths include one spare repeat, because nobody
+      knows where in the pattern the roll was cut. In the last row only one motif across the roll has room for a whole
+      seat around it, so the seats lie one behind the other.
+    </p>
+
+    <h2>Ask a piece why it lies there</h2>
+    <p>
+      The roll is drawn to scale with its repeat lines and motifs. Pinch it, drag it, touch a piece. It answers: a motif
+      sits in its middle, its top edge starts on a repeat line, or it shows the same part of the pattern as the first of
+      its set. The same can be read as a list.
+    </p>
+
+    <h2>Turned or not</h2>
+    <p>
+      If the cloth can be railroaded, the worksheet shows both lengths and says how much the other one would save. Nothing
+      is turned on cloth with a nap, and no piece is ever put upside down.
+    </p>
+
+    <h2>Welt comes out of the rest</h2>
+    <p>
+      Strips are first cut from the cloth that lies free beside the pieces. Only what is still missing adds to the length.
+      Bias strips are counted along the diagonal with the corners lost, which is why they cost more.
+    </p>
+  </section>
+
+  <section class="prose-block" slot="details">
+    <h2>What it does not do</h2>
+    <p>
+      Boltrun lays rectangles. It works by rule, so a shorter layout may exist, and it says so on every cut sheet. There
+      are no curved shapes, no invoices, no photos, and no sync: each device keeps its own book, and a backup file carries
+      it to another one.
+    </p>
+    <h2>Nudges, after a yes</h2>
+    <p>
+      Once a job has been quoted, the app asks whether it may nudge you: about a quote that went quiet, cloth that was
+      ordered but not cut, or sizes nobody has measured yet. Never two days running, and none at all after three weeks
+      without a visit.
+    </p>
+    <h2>Your jobs and our statistics</h2>
+    <p>
+      Jobs are stored on your device. We receive anonymous usage statistics, on from the start and switched off in
+      Settings, and never the sizes, prices or names you enter. The <a href="/apps/boltrun/privacy/">privacy page</a> has
+      the full list.
+    </p>
+  </section>
+</ProductPage>

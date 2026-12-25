@@ -1,0 +1,58 @@
+{
+  "id": "boltrun",
+  "primaryQuery": "upholstery fabric calculator",
+  "h1": "Boltrun: an upholstery fabric calculator that draws the layout",
+  "answer": "Boltrun is a free upholstery fabric calculator for iPhone, iPad and Android. Enter the pieces of a chair or sofa and the repeat of the cloth, and it lays them on the roll, shows the drawing, and gives the yardage to order. It handles half drops, one-way cloth, railroading and welt, and it works offline.",
+  "facts": {
+    "price": "Free. No ads, nothing to buy in the app",
+    "highlight": "Every piece drawn on the roll, with repeat lines",
+    "export": "Cut sheet as PDF or text, pieces as CSV, backup file",
+    "reminders": "Occasional nudges, only if you say yes"
+  },
+  "bestFor": [
+    "One-person workshops that quote before the customer buys the cloth",
+    "Patterned cloth, where the repeat decides the length",
+    "Comparing the same job up the roll and railroaded"
+  ],
+  "notFor": [
+    "Curved pattern pieces or nesting shapes into each other.",
+    "Invoices, customer lists or sharing one book between devices."
+  ],
+  "steps": [
+    {
+      "title": "List the pieces",
+      "text": "Start from a kind of furniture or an empty table, and put in your own measurements."
+    },
+    {
+      "title": "Describe the cloth",
+      "text": "Width, repeat along and across, half drop, one way, and whether it can be railroaded."
+    },
+    {
+      "title": "Order and cut",
+      "text": "Read the length to order, look at the roll, and share the numbered cut sheet."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is Boltrun free?",
+      "a": "Yes, all of it, with the PDF, the CSV and the backup. There are no ads and no purchases."
+    },
+    {
+      "q": "Is the layout the shortest one possible?",
+      "a": "Not necessarily. Boltrun tries a fixed set of cutting orders and keeps the shortest result. A good cutter may still find a better one, so check the layout against the cloth."
+    },
+    {
+      "q": "What does railroaded mean?",
+      "a": "The pieces are turned a quarter, so that their tops point to the edge of the roll. Wide backs can then be cut without a seam, if the pattern or nap allows it."
+    },
+    {
+      "q": "Can I trust the furniture presets?",
+      "a": "Only as a list of pieces. The sizes are typical ones and stay marked as typical until you change them or say they are measured."
+    },
+    {
+      "q": "Does it work without a signal?",
+      "a": "Yes. Jobs, layouts and cut sheets are made on your device and need no internet connection."
+    }
+  ],
+  "related": ["cabquote", "swapscale"]
+}
