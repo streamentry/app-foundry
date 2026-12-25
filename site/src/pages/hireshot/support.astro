@@ -1,0 +1,87 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Hireshot support"
+  description="How to line up the second picture, what to do when the camera is refused or a view cannot be reached, and how to move pictures to a new phone."
+  path="/hireshot/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Hireshot · Support</p>
+    <h1>From the hire yard and back</h1>
+
+    <div class="prose-block">
+      <h2>Lining up the ghost</h2>
+      <ol>
+        <li>Hold the phone the way you held it at pick-up, upright or on its side. The app tells you when it differs.</li>
+        <li>Stand where the size of the machine agrees with the faint picture. Distance first.</li>
+        <li>Then match one hard edge, such as the roof of the cab or the tailgate.</li>
+        <li>If the ghost is in the way, tap the button at the right of the shutter until it is faint or off.</li>
+      </ol>
+    </div>
+
+    <section class="contact-block">
+      <h2>Write to us</h2>
+      {supportEmail ? <p>Not answered below? <a href={`mailto:${supportEmail}`}>{supportEmail}</a></p> : <p>Contact details will be published before release.</p>}
+    </section>
+
+    <div class="faq-list">
+      <section>
+        <h2>The walk-round stays black.</h2>
+        <p>The camera is switched off for Hireshot, or another app is using it. If the page offers Phone settings, open them, allow the camera and come back. Your earlier pictures are not affected.</p>
+      </section>
+      <section>
+        <h2>The ghost lies crosswise.</h2>
+        <p>The first picture was taken with the phone held the other way. Hold it that way again. If the rotation of your phone is locked, the finder cannot follow; tap Turn until the ghost fits.</p>
+      </section>
+      <section>
+        <h2>Why did a nudge not come?</h2>
+        <p>After three weeks in which you did not open the app, Hireshot stops all nudges, also the one before a return. They start again when you open it. Two hires due on the same day share one nudge.</p>
+      </section>
+      <section>
+        <h2>I finished the walk-round too early.</h2>
+        <p>Open the hire, scroll to the end and tap Reopen. That works until the first view has come back or was skipped. The report then says that the walk-round was reopened, and beside each view that you changed, when that was.</p>
+      </section>
+      <section>
+        <h2>Why can I not add damage I have just noticed at the return?</h2>
+        <p>"Already damaged" belongs to the pick-up and is locked with those pictures. At the return, open the pair, tap Changed and write down what you see.</p>
+      </section>
+      <section>
+        <h2>One view cannot be reached any more.</h2>
+        <p>Tap Skip and choose a reason. It is printed in the report in the place of the picture. If you get there after all, pick the view in the strip and take it.</p>
+      </section>
+      <section>
+        <h2>Which clock do the times come from?</h2>
+        <p>From your phone. If its clock is wrong, the times are wrong. The report prints each time with its offset from UTC on that day.</p>
+      </section>
+      <section>
+        <h2>The firm kept a part of the deposit.</h2>
+        <p>Tap Settle deposit, leave Refunded chosen and enter the smaller sum. Choose Kept if nothing came back. Reopen, at the end of the page, takes it back.</p>
+      </section>
+      <section>
+        <h2>How do I move everything to a new phone?</h2>
+        <p>In Settings tap Make backup and send the file to yourself. On the new phone save it, tap Restore backup and pick it. You see what is in it before anything happens. If there are hires on the new phone already, Add missing leaves them alone; Replace all deletes them.</p>
+      </section>
+      <section>
+        <h2>The app says that a backup is damaged.</h2>
+        <p>The file was probably cut short on its way. Send it again as a file, not as a preview. A damaged backup changes nothing on your phone.</p>
+      </section>
+      <section>
+        <h2>"Picture not on this phone"</h2>
+        <p>The pictures of this hire were cleared, or they were missing when the backup was made. Times, readings and notes are still there.</p>
+      </section>
+      <section>
+        <h2>Some saved hires could not be read.</h2>
+        <p>Tap Send unreadable, keep that file and write to us. Do not delete the app: the pictures of those hires are still in it.</p>
+      </section>
+      <section>
+        <h2>How do I stop the nudges or the usage statistics?</h2>
+        <p>Both are in Settings. Choose Never for each kind of nudge, and switch off Share anonymous usage statistics. Nothing else changes.</p>
+      </section>
+    </div>
+  </article>
+</SiteLayout>
