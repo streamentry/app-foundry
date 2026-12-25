@@ -224,8 +224,6 @@ export const ICONS = {
   piano: { ios: 'pianokeys', android: 'piano' },
   microphone: { ios: 'music.mic', android: 'mic' },
   grip: { ios: 'line.3.horizontal', android: 'drag_handle' },
-  moveUp: { ios: 'arrow.up', android: 'arrow_upward' },
-  moveDown: { ios: 'arrow.down', android: 'arrow_downward' },
   refreshments: { ios: 'cup.and.saucer', android: 'local_cafe' },
   award: { ios: 'trophy', android: 'trophy' },
   announce: { ios: 'megaphone', android: 'campaign' },
