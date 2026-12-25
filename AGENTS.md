@@ -236,7 +236,7 @@ Every mobile app and game (utility, tool, puzzle, card, board, arcade, idle or w
 
 ### Wire a new app (in `apps/` and `apps/ideas/`, before any other feature)
 
-1. `npm run telemetry:wire -- apps/<app-id>` (or `apps/ideas/<id>`; `-- --all` does every app). It is idempotent and edits only `package.json` (adds `@foundry/telemetry`, `expo-crypto`, `expo-sqlite`, `expo-constants`) and `app.json` (iOS privacy manifest: Product Interaction and Device ID, not linked, no tracking). It does not touch code. Then `npm install`.
+1. `npm run telemetry:wire -- apps/<app-id>` (or `apps/ideas/<id>`; `-- --all` does every app). It is idempotent and edits only `package.json` (adds `@foundry/telemetry`, `expo-crypto`, `expo-sqlite`, `expo-constants`) and `app.json` (iOS privacy manifest: Product Interaction, Device ID and Coarse Location, not linked, no tracking). It does not touch code. Then `npm install`.
 2. Wrap the root (`app/_layout.tsx` or `App.tsx`) in `<TelemetryProvider>`. Pass `events={APP_EVENTS}` (a module constant) only for coarse feature events; unlisted names are dropped. Call `useTrack()` with constant property values only.
 3. Put `<TelemetryConsentToggle p={palette} locale={appLocale} />` in Settings, next to the app's own "Your data" text (or build a control on `useTelemetryConsent()`). The title and caption for all 34 languages live in `packages/telemetry/src/strings.ts`. The app passes only its language tag as `locale` (device language, then English, if omitted). Do not add per-app copies of the strings.
 4. Apps on the shared Idea Lab renderer (`<IdeaApp>` from `packages/idea-engine`) get the provider and the switch from the engine, so only step 1 and `npm install` apply.
@@ -258,7 +258,7 @@ Every mobile app and game (utility, tool, puzzle, card, board, arcade, idle or w
 ### Store labels and copy
 
 - App ID is the lowercased store identifier (for example `app.runlumi.tiniapps.<app-id>`); environment is `production` for release builds, so leave `EXPO_PUBLIC_TELEMETRY_ENV` unset. The service caps new app/environment pairs (100 a day, 1000 total) and events (20,000 per app/environment/day), so stagger large release batches.
-- App Store: Data Not Linked to You, Usage Data (Product Interaction) and Identifiers (Device ID). Play: App interactions, Device or other IDs, collected, not shared, encrypted. Neither console has an API for this; the founder enters the forms. Write the exact labels in the app's release notes and track the open republish work in the "Republish App Privacy" row of `docs/release-queue.md`.
+- App Store: Data Not Linked to You, Usage Data (Product Interaction), Identifiers (Device ID) and Location (Coarse Location). Play: App interactions, Device or other IDs, Approximate location, collected, not shared, encrypted. Location is declared because the service stores the country of a request (owner, 2026-12-25). Neither console has an API for this; the founder enters the forms. Write the exact labels in the app's release notes and track the open republish work in the "Republish App Privacy" row of `docs/release-queue.md`.
 - Whenever telemetry ships in an app whose copy says "nothing leaves your device" (in-app, store, site or README), reword it from the canonical lines in `docs/TELEMETRY.md` and keep the claims that stay true. LabTrend's `staysOnDevice` across all 34 locales was updated to match `docs/TELEMETRY.md`.
 
 ### Do not
