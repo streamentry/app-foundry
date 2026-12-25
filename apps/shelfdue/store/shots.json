@@ -33,12 +33,5 @@
     "appearance": "dark",
     "waitMs": 3000,
     "caption": { "en": "What was pulled this month" }
-  },
-  {
-    "name": "06-add",
-    "path": "/add?product=demo-p0",
-    "appearance": "dark",
-    "waitMs": 3000,
-    "caption": { "en": "Add a batch: the date and a count" }
   }
 ]
