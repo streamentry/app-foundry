@@ -10,6 +10,7 @@ import { count } from '../src/model/words.ts';
 import { sure } from '../src/ui/ask.ts';
 import { Button, Field, Stepper } from '../src/ui/controls.tsx';
 import { Gone } from '../src/ui/Gone.tsx';
+import { useAskOnLeave } from '../src/ui/useLeave.ts';
 import { Page } from '../src/ui/Page.tsx';
 import { T } from '../src/ui/T.tsx';
 
@@ -21,15 +22,22 @@ export default function StringEdit() {
   const strand = job?.strands.find((s) => s.id === string);
   const [label, setLabel] = useState(strand?.label ?? '');
   const [planned, setPlanned] = useState(strand?.planned ?? 0);
+  const leave = useAskOnLeave(
+    strand !== undefined && (label !== strand.label || planned !== (strand.planned ?? 0)),
+  );
   if (job === undefined || strand === undefined) return <Gone />;
 
+  const back = (): void => {
+    leave();
+    router.back();
+  };
   const save = (): void => {
     const patch = { label, planned: planned === 0 ? null : planned };
-    if (change(job.id, (j, now) => editStrand(j, strand.id, patch, now))) router.back();
+    if (change(job.id, (j, now) => editStrand(j, strand.id, patch, now))) back();
   };
   const remove = (): void =>
     sure('Delete this string?', 'The modules and their serials stay on the map.', 'Delete', () => {
-      if (change(job.id, (j, now) => removeStrand(j, strand.id, now))) router.back();
+      if (change(job.id, (j, now) => removeStrand(j, strand.id, now))) back();
     });
   return (
     <Page>

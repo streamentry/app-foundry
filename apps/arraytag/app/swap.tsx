@@ -18,6 +18,7 @@ import { Gone } from '../src/ui/Gone.tsx';
 import { useColors } from '../src/ui/look.ts';
 import { Page } from '../src/ui/Page.tsx';
 import { T } from '../src/ui/T.tsx';
+import { useAskOnLeave } from '../src/ui/useLeave.ts';
 import { useCount } from '../src/ui/useCount.ts';
 
 /** A service visit: the old serial stays in the history, the new one takes the place. */
@@ -31,6 +32,7 @@ export default function SwapPage() {
   const [reason, setReason] = useState<SwapReason>('fault');
   const [day, setDay] = useState(() => dayOf(new Date()));
   const [note, setNote] = useState('');
+  const leave = useAskOnLeave(fresh !== null || note.trim() !== '');
   if (job === undefined || here === null) return <Gone />;
 
   const save = (): void => {
@@ -39,6 +41,7 @@ export default function SwapPage() {
     if (!change(job.id, (j, now) => swapModule(j, here.face.id, here.place, how, now))) return;
     tally('swap');
     landed();
+    leave();
     router.back();
   };
   return (

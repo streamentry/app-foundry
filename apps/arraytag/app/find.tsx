@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { View } from 'react-native';
 import { router } from 'expo-router';
 import { FlashList } from '@shopify/flash-list';
+import { Icon } from '@foundry/icons';
 import { Scanner } from '../src/board/Scanner.tsx';
 import { useStore } from '../src/keep/roofs.ts';
 import { sayDay } from '../src/model/days.ts';
@@ -10,12 +11,13 @@ import { readLabel } from '../src/model/label.ts';
 import { MOST } from '../src/model/types.ts';
 import { group, placeName, UNREADABLE } from '../src/model/words.ts';
 import { Field, IconButton, Line } from '../src/ui/controls.tsx';
-import { SIDE } from '../src/ui/look.ts';
+import { SIDE, useColors } from '../src/ui/look.ts';
 import { Clear, Nothing } from '../src/ui/Page.tsx';
 import { T } from '../src/ui/T.tsx';
 import { useCount } from '../src/ui/useCount.ts';
 
 export default function Find() {
+  const p = useColors();
   const { jobs } = useStore();
   const tally = useCount();
   const [query, setQuery] = useState('');
@@ -77,9 +79,12 @@ export default function Find() {
           )}
         </View>
         {trouble === '' ? null : (
-          <T as="small" tone="warn">
-            {trouble}
-          </T>
+          <View style={{ flexDirection: 'row', gap: 6, alignItems: 'center' }}>
+            <Icon name="info" size={18} color={p.warn} />
+            <T as="small" tone="warn" style={{ flex: 1 }}>
+              {trouble}
+            </T>
+          </View>
         )}
       </View>
       {hits.length > 0 ? (

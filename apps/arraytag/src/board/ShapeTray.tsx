@@ -1,15 +1,18 @@
 import { View } from 'react-native';
 import { router } from 'expo-router';
 import { change } from '../keep/change.ts';
-import { sizeFace } from '../model/job.ts';
+import { sizeFace, wiredBeyond } from '../model/job.ts';
 import { MOST, type Face, type Job } from '../model/types.ts';
+import { sureOfSize } from '../ui/ask.ts';
 import { IconButton, Stepper } from '../ui/controls.tsx';
 import { T } from '../ui/T.tsx';
 
 /** Rows, columns, and the places where no module goes. */
 export function ShapeTray({ job, face }: { readonly job: Job; readonly face: Face }) {
   const size = (rows: number, cols: number): void => {
-    change(job.id, (j, now) => sizeFace(j, face.id, rows, cols, now));
+    sureOfSize(wiredBeyond(job, face.id, rows, cols), () =>
+      change(job.id, (j, now) => sizeFace(j, face.id, rows, cols, now)),
+    );
   };
   return (
     <View style={{ gap: 8 }}>

@@ -8,6 +8,7 @@ import { MOST } from '../src/model/types.ts';
 import { sure } from '../src/ui/ask.ts';
 import { Button, Field } from '../src/ui/controls.tsx';
 import { DayField } from '../src/ui/DayField.tsx';
+import { useAskOnLeave } from '../src/ui/useLeave.ts';
 import { Page } from '../src/ui/Page.tsx';
 import { useCount } from '../src/ui/useCount.ts';
 
@@ -18,24 +19,36 @@ export default function JobEdit() {
   const [name, setName] = useState(job?.name ?? '');
   const [ref, setRef] = useState(job?.ref ?? '');
   const [note, setNote] = useState(job?.note ?? '');
-  const [day, setDay] = useState(job?.day ?? dayOf(new Date()));
+  const [first] = useState(() => job?.day ?? dayOf(new Date()));
+  const [day, setDay] = useState(first);
+  const leave = useAskOnLeave(
+    name !== (job?.name ?? '') ||
+      ref !== (job?.ref ?? '') ||
+      note !== (job?.note ?? '') ||
+      day !== first,
+  );
 
   const save = (): void => {
     const words = { name: name.trim(), ref: ref.trim(), note: note.trim(), day };
     if (job !== undefined) {
-      if (change(job.id, (j, now) => editJob(j, words, now))) router.back();
+      if (!change(job.id, (j, now) => editJob(j, words, now))) return;
+      leave();
+      router.back();
       return;
     }
     if (words.name === '') return void refuse('no-name');
     const made = newJob({ id: freshId(), ...words }, Date.now());
     if (!addJob(made)) return;
     tally('job_added');
+    leave();
     router.replace({ pathname: '/face-edit', params: { id: made.id } });
   };
   const remove = (): void => {
     if (job === undefined) return;
     sure('Delete this job?', 'Its map, serials and swap history go with it.', 'Delete', () => {
-      if (dropJob(job.id)) router.dismissTo('/');
+      if (!dropJob(job.id)) return;
+      leave();
+      router.dismissTo('/');
     });
   };
   return (

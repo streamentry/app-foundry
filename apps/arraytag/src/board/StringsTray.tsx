@@ -3,6 +3,8 @@ import { router } from 'expo-router';
 import { change, freshId } from '../keep/change.ts';
 import { addStrand, freeLabel, wireOn } from '../model/job.ts';
 import type { Face, Job, Way } from '../model/types.ts';
+import { Icon } from '@foundry/icons';
+import { useColors } from '../ui/look.ts';
 import { count } from '../model/words.ts';
 import { Button, IconButton, Option, Options } from '../ui/controls.tsx';
 import { T } from '../ui/T.tsx';
@@ -25,6 +27,7 @@ export function StringsTray({
   readonly chosen: string | null;
   readonly onChoose: (id: string) => void;
 }) {
+  const p = useColors();
   const strand = job.strands.find((s) => s.id === chosen);
   const add = (): void => {
     const id = freshId();
@@ -35,7 +38,10 @@ export function StringsTray({
   if (job.strands.length === 0)
     return (
       <View style={{ gap: 12 }}>
-        <T as="head">No strings yet</T>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+          <Icon name="wiring" size={32} color={p.soft} weight="light" />
+          <T as="head">No strings yet</T>
+        </View>
         <Button look="main" icon="add" label="Add string" onPress={add} />
       </View>
     );

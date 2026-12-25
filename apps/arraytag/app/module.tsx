@@ -5,12 +5,12 @@ import { Icon } from '@foundry/icons';
 import { MiniRoof } from '../src/board/MiniRoof.tsx';
 import { SerialEntry } from '../src/board/SerialEntry.tsx';
 import { StringMark } from '../src/board/StringMark.tsx';
-import { change } from '../src/keep/change.ts';
+import { change, keepNote } from '../src/keep/change.ts';
 import { useJob } from '../src/keep/roofs.ts';
 import { moduleAt, whereIn } from '../src/model/board.ts';
 import { checkJob } from '../src/model/checks.ts';
 import { sayDay } from '../src/model/days.ts';
-import { clearSerial, markOkay, noteSpot, placeSerial, takeSwapBack } from '../src/model/job.ts';
+import { clearSerial, markOkay, placeSerial, takeSwapBack } from '../src/model/job.ts';
 import { MOST } from '../src/model/types.ts';
 import { checkLine, group, inRow, REASON } from '../src/model/words.ts';
 import { sure } from '../src/ui/ask.ts';
@@ -20,6 +20,7 @@ import { Gone } from '../src/ui/Gone.tsx';
 import { useColors } from '../src/ui/look.ts';
 import { Page, Part } from '../src/ui/Page.tsx';
 import { T } from '../src/ui/T.tsx';
+import { useKeepOnLeave } from '../src/ui/useLeave.ts';
 
 export default function ModulePage() {
   const p = useColors();
@@ -27,14 +28,18 @@ export default function ModulePage() {
   const job = useJob(id);
   const here = job === undefined ? null : moduleAt(job, at);
   const [correcting, setCorrecting] = useState(false);
-  const [note, setNote] = useState(here?.spot.note ?? '');
+  const [draft, setDraft] = useState<string | null>(null);
+  // Only what was typed on this page: the same module may be open further down, with an older note.
+  useKeepOnLeave(() => {
+    if (draft !== null) keepNote(id, at, draft);
+  });
   if (job === undefined || here === null) return <Gone />;
 
   const { face, place, spot } = here;
   const on = whereIn(job, at);
   const found = checkJob(job).filter((c) => 'key' in c && c.key === at && c.kind !== 'empty');
   const empty = spot.serial === '';
-  const words = note.trim();
+  const note = draft ?? spot.note;
 
   return (
     <Page>
@@ -75,6 +80,7 @@ export default function ModulePage() {
           place={place}
           again={0}
           verb="Save"
+          wrong={empty ? null : spot.serial}
           onShow={(key) => router.push({ pathname: '/module', params: { id: job.id, at: key } })}
           onSerial={(serial) => {
             if (!change(job.id, (j, now) => placeSerial(j, face.id, place, serial, now)))
@@ -111,13 +117,9 @@ export default function ModulePage() {
           )}
         </View>
       )}
-      <Field label="Note" value={note} onChangeText={setNote} maxLength={MOST.note} multiline />
-      {words === spot.note ? null : (
-        <Button
-          icon="check"
-          label="Save note"
-          onPress={() => change(job.id, (j, now) => noteSpot(j, face.id, place, words, now))}
-        />
+      <Field label="Note" value={note} onChangeText={setDraft} maxLength={MOST.note} multiline />
+      {note.trim() === spot.note ? null : (
+        <Button icon="check" label="Save note" onPress={() => keepNote(job.id, at, note)} />
       )}
       {spot.swaps.length === 0 ? null : (
         <Part title="Replaced">

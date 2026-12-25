@@ -1,5 +1,6 @@
 import { Alert } from 'react-native';
 import { forPictures, store } from '../keep/roofs.ts';
+import { count } from '../model/words.ts';
 import { answerNudges } from '../phone/nudges.ts';
 
 /** Asks before something that cannot be undone. */
@@ -8,6 +9,12 @@ export const sure = (title: string, body: string, yes: string, go: () => void): 
     { text: 'Cancel', style: 'cancel' },
     { text: yes, style: 'destructive', onPress: go },
   ]);
+
+/** Goes on at once, unless a smaller face would take places off their strings. */
+export function sureOfSize(wired: number, go: () => void): void {
+  if (wired === 0) return go();
+  sure('Make the face smaller?', `${count(wired, 'place')} on a string would go.`, 'Cut off', go);
+}
 
 let asking = false;
 /** After the first finished task, until there is an answer. The system's own question follows only a yes. */

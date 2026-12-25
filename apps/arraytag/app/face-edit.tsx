@@ -6,13 +6,14 @@ import { MiniRoof } from '../src/board/MiniRoof.tsx';
 import { change, freshId } from '../src/keep/change.ts';
 import { useJob } from '../src/keep/roofs.ts';
 import { BARE, spotAt } from '../src/model/board.ts';
-import { addFace, editFace, removeFace, sizeFace } from '../src/model/job.ts';
+import { addFace, editFace, removeFace, sizeFace, wiredBeyond } from '../src/model/job.ts';
 import { MOST, type Face } from '../src/model/types.ts';
 import { count } from '../src/model/words.ts';
-import { sure } from '../src/ui/ask.ts';
+import { sure, sureOfSize } from '../src/ui/ask.ts';
 import { Button, Field, Option, Options, Stepper } from '../src/ui/controls.tsx';
 import { Gone } from '../src/ui/Gone.tsx';
 import { useColors } from '../src/ui/look.ts';
+import { useAskOnLeave } from '../src/ui/useLeave.ts';
 import { Page } from '../src/ui/Page.tsx';
 import { T } from '../src/ui/T.tsx';
 
@@ -29,6 +30,11 @@ export default function FaceEdit() {
   const [rows, setRows] = useState(face?.rows ?? FIRST.rows);
   const [cols, setCols] = useState(face?.cols ?? FIRST.cols);
   const [lay, setLay] = useState<Face['lay']>(face?.lay ?? 'portrait');
+  // A new face starts as a proposal: leaving it unsaved loses nothing that was thought about.
+  const leave = useAskOnLeave(
+    face !== undefined &&
+      (name !== face.name || rows !== face.rows || cols !== face.cols || lay !== face.lay),
+  );
   if (job === undefined || (faceId !== undefined && face === undefined)) return <Gone />;
 
   const spots = Array.from({ length: rows * cols }, (_, i) =>
@@ -44,17 +50,22 @@ export default function FaceEdit() {
         router.dismissTo({ pathname: '/roof', params: { id: job.id, face: fresh } });
       return;
     }
-    const saved = change(job.id, (j, now) => {
-      const sized = sizeFace(j, face.id, rows, cols, now);
-      return sized.ok ? editFace(sized.job, face.id, { name, lay }, now) : sized;
+    sureOfSize(wiredBeyond(job, face.id, rows, cols), () => {
+      const saved = change(job.id, (j, now) => {
+        const sized = sizeFace(j, face.id, rows, cols, now);
+        return sized.ok ? editFace(sized.job, face.id, { name, lay }, now) : sized;
+      });
+      if (!saved) return;
+      leave();
+      router.back();
     });
-    if (saved) router.back();
   };
   const remove = (): void => {
     if (face === undefined) return;
     sure('Delete this face?', 'Every serial on it goes with it.', 'Delete', () => {
-      if (change(job.id, (j, now) => removeFace(j, face.id, now)))
-        router.dismissTo({ pathname: '/roof', params: { id: job.id } });
+      if (!change(job.id, (j, now) => removeFace(j, face.id, now))) return;
+      leave();
+      router.dismissTo({ pathname: '/roof', params: { id: job.id } });
     });
   };
   return (

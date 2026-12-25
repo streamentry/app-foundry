@@ -6,7 +6,7 @@ import { TelemetryConsentToggle } from '@foundry/telemetry';
 import { changePrefs, restore } from '../src/keep/change.ts';
 import { useStore } from '../src/keep/roofs.ts';
 import { WEB } from '../src/links.ts';
-import type { Bundle, BundleFault } from '../src/model/bundle.ts';
+import { forBackup, type Bundle, type BundleFault } from '../src/model/bundle.ts';
 import { dayOf, sayDay } from '../src/model/days.ts';
 import type { NudgeKind } from '../src/model/nudgeLines.ts';
 import { COMPANY_MOST } from '../src/model/prefs.ts';
@@ -18,6 +18,7 @@ import { Button, Field, Line, Option, Options, SwitchLine } from '../src/ui/cont
 import { useColors } from '../src/ui/look.ts';
 import { Page, Part } from '../src/ui/Page.tsx';
 import { T } from '../src/ui/T.tsx';
+import { useKeepOnLeave } from '../src/ui/useLeave.ts';
 import { useCount } from '../src/ui/useCount.ts';
 
 const FAULTS: Readonly<Record<BundleFault, string>> = {
@@ -122,7 +123,11 @@ export default function Settings() {
   const tally = useCount();
   const { jobs, prefs, memory, unread } = useStore();
   const [company, setCompany] = useState(prefs.company);
-  const own = jobs.filter((j) => !j.sample).length;
+  const own = forBackup(jobs).length;
+  const keepCompany = (): void => {
+    if (company.trim() !== prefs.company) changePrefs({ company: company.trim() });
+  };
+  useKeepOnLeave(keepCompany);
 
   const backUp = async (): Promise<void> => {
     const result = await giveBackup();
@@ -160,9 +165,7 @@ export default function Settings() {
           value={company}
           maxLength={COMPANY_MOST}
           onChangeText={setCompany}
-          onBlur={() => {
-            if (company.trim() !== prefs.company) changePrefs({ company: company.trim() });
-          }}
+          onBlur={keepCompany}
         />
       </Part>
       <Part title="Backup">
@@ -171,7 +174,11 @@ export default function Settings() {
           title={
             memory.copiedAt === null ? 'No backup yet' : sayDay(dayOf(new Date(memory.copiedAt)))
           }
-          detail="One file with every job. It is not encrypted."
+          detail={
+            own < jobs.length
+              ? 'One file with every job except the unchanged sample. It is not encrypted.'
+              : 'One file with every job. It is not encrypted.'
+          }
         />
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
           <Button look="main" icon="backup" label="Back up" onPress={() => void backUp()} />
