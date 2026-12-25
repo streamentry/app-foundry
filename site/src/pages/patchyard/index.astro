@@ -1,0 +1,42 @@
+---
+import ProductPage from '../../components/product/ProductPage.astro';
+
+export const prerender = true;
+---
+
+<ProductPage
+  id="patchyard"
+  title="Patchyard: Quilt Block Planner and Cutting List"
+  description="Turn a finished quilt size into a block count, one cutting list per fabric, binding, backing and yardage. Inches or centimeters. Free, offline, no account."
+>
+  <Fragment slot="lede">Say how big the quilt should be and pick a block. Patchyard draws it on a cutting mat, or a corner of it when there are very many blocks, and writes the list: how many strips, how wide, and what to cut from them.</Fragment>
+
+  <div class="product-facts">
+    <section>
+      <h2>Blocks you can change</h2>
+      <p>Start from a pinwheel, star, nine-patch, rail fence or flying geese, then tap any cell to swap its unit, turn it or give it another fabric. If a block size would leave pieces finer than a ruler shows, the nearest sizes that work are offered.</p>
+    </section>
+    <section>
+      <h2>Strips drawn to scale</h2>
+      <p>Each line of the list shows one strip as a bar as wide as your fabric, with the pieces marked and the leftover end left empty. Borders and sashing come with the lengths to cut. Equal squares for different units are cut from the same strips.</p>
+    </section>
+    <section>
+      <h2>The next cut, always in reach</h2>
+      <p>One bar at the bottom of the screen holds the next line of the list. Tick it when its strips are cut and the bar moves on, so you do not have to find your place in the list again after a break.</p>
+    </section>
+  </div>
+
+  <section class="prose-block" slot="details">
+    <h2>Free</h2>
+    <p>
+      Patchyard is free. There are no purchases, no ads and no account. Your plans stay on your device unless you share
+      them.
+    </p>
+    <h2>What it does not do</h2>
+    <p>
+      Patchyard plans quilts made from one repeated block in straight rows. It has no on-point settings, paper piecing,
+      appliqué or free layout, and it does not include published patterns. It assumes accurate cutting and an even seam,
+      so sew one test block before you cut everything. It does not sync between devices.
+    </p>
+  </section>
+</ProductPage>

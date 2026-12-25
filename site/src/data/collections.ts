@@ -54,6 +54,7 @@ export const collections: Collection[] = [
       'scalerota',
       'skeinlot',
       'borderbook',
+      'patchyard',
     ],
   },
   {

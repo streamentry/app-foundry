@@ -162,6 +162,9 @@ export const ICONS = {
   language: { ios: 'globe', android: 'language' },
   print: { ios: 'printer', android: 'print' },
   skip: { ios: 'forward.end', android: 'skip_next' },
+  // Quilt cutting (Patchyard)
+  cut: { ios: 'scissors', android: 'content_cut' },
+  rotate: { ios: 'rotate.right', android: 'rotate_right' },
   // Goods out and back (Crateback)
   outbound: { ios: 'arrow.up.right', android: 'north_east' },
   inbound: { ios: 'arrow.down.left', android: 'south_west' },
