@@ -29,6 +29,7 @@ import { EmptyRoll } from '../src/ui/EmptyRoll.tsx';
 import { useColors } from '../src/ui/looks.ts';
 import { Heading, Print, Reading } from '../src/ui/Print.tsx';
 import { Block, Notice, Sheet } from '../src/ui/Sheet.tsx';
+import { turnTo, useOnce } from '../src/ui/useOnce.ts';
 import { STAGE_ICON, writeDay } from '../src/ui/stage.ts';
 import { TapeEdge } from '../src/ui/TapeEdge.tsx';
 import { ASK, DO, PART, RUN, STAGE, WHY, WORKSHEET } from '../src/words.ts';
@@ -44,17 +45,15 @@ export default function Worksheet() {
         </Block>
       </Sheet>
     );
-  return <Open job={job} />;
+  return <Open key={job.id} job={job} />;
 }
 
-const go = (
-  pathname: '/piece' | '/cloth' | '/extras' | '/name' | '/roll' | '/sheet',
-  job: Job,
-  piece?: string,
-) => router.push({ pathname, params: piece ? { id: job.id, piece } : { id: job.id } });
+const go = (pathname: string, job: Job, piece?: string): void =>
+  turnTo(pathname, piece ? { id: job.id, piece } : { id: job.id });
 
 function Open({ job }: { job: Job }) {
   const { chosen } = compare(job);
+  const once = useOnce();
   const empty = job.pieces.length === 0;
   const ready = chosen.ok && chosen.order > 0;
   const full = job.pieces.length >= LIMITS.pieces || copies(job) >= LIMITS.copies;
@@ -111,10 +110,13 @@ function Open({ job }: { job: Job }) {
           <ChalkButton
             label={WORKSHEET.duplicate}
             icon="duplicate"
-            onPress={() => {
-              const copy = duplicate(job.id);
-              if (copy) router.replace({ pathname: '/job', params: { id: copy } });
-            }}
+            onPress={() =>
+              once(() => {
+                const copy = duplicate(job.id);
+                if (copy) router.replace({ pathname: '/job', params: { id: copy } });
+                return copy !== null;
+              })
+            }
           />
           <ChalkButton
             label={DO.delete}

@@ -32,14 +32,14 @@ export const PRESET: Readonly<Record<PresetKey, string>> = {
   cushion: 'Box cushion',
 };
 export const WHY: Readonly<Record<Why, string>> = {
-  wide: 'is wider than the roll',
+  wide: 'does not fit between the edges of the roll',
   centre: 'cannot have a motif in its middle on this roll',
   line: 'cannot start on a repeat line on this roll',
 };
 export const HOLD: Readonly<Record<Hold, string>> = {
   centre: 'Here because a motif sits in its middle.',
   line: 'Here because its top edge starts on a repeat line.',
-  set: 'Here because it shows the same part of the pattern as the first of its set.',
+  set: 'Here because it shows the same part of the pattern as the rest of its set.',
   free: 'Nothing in the cloth holds it here. It fits.',
 };
 
@@ -65,6 +65,8 @@ export const DO = {
   no: 'No, thanks',
   openSettings: 'Phone settings',
   keepSettings: 'Keep these',
+  replace: 'Replace',
+  wake: 'Wake them',
   allMeasured: 'All measured',
 } as const;
 
@@ -80,6 +82,10 @@ export const ASK = {
   deleteFabric: (name: string): Pair => [
     `Forget “${name}”?`,
     'Jobs that use this cloth keep their own copy of it.',
+  ],
+  replaceFabric: (name: string): Pair => [
+    `Replace “${name}” on the shelf?`,
+    'There is a cloth of this name already. The one of this job would take its place.',
   ],
   restore: (mine: number, theirs: number, day: string): Pair => [
     'Replace everything?',
@@ -128,6 +134,7 @@ export const JOBS = {
   empty: ['Nothing on the table', 'A list of pieces is all it takes.'] as Pair,
   noneCut: ['No job cut yet', 'Jobs marked as cut are kept here.'] as Pair,
   noLength: 'No layout yet',
+  typical: (n: number): string => `${many(n, 'typical size')}`,
   settings: 'Settings',
   unread: (n: number): string => `${many(n, 'entry', 'entries')} could not be read. See Settings.`,
 };
@@ -151,7 +158,7 @@ export const WORKSHEET = {
   saves: (length: string): string => `Saves ${length}`,
   noFit: 'Does not fit',
   short: (ordered: string, length: string): string =>
-    `You ordered ${ordered}. The job has grown by ${length} since.`,
+    `You ordered ${ordered}. The job now needs ${length} more.`,
   typical: (n: number): string => `${many(n, 'size')} typical, not measured`,
   typicalTag: 'Typical',
   pieces: 'Pieces',
@@ -216,7 +223,7 @@ export const CLOTH = {
   price: 'Price',
   yard: 'a yard',
   metre: 'a meter',
-  badPrice: 'Digits and one decimal point, please.',
+  badPrice: 'Digits and one decimal point, below 100,000.',
   badWidth: 'Between 12 in (30 cm) and 196 in (5 m).',
   badRepeat: 'Between 3/8 in (1 cm) and 118 in (3 m), or none.',
   badMotif: 'A motif has to sit on the roll.',
@@ -255,9 +262,6 @@ export const ROLL = {
   zoomIn: 'Zoom in',
   zoomOut: 'Zoom out',
   fit: 'Fit the width',
-  tops: { up: 'Tops point to the cut end', railroad: 'Tops point to the left edge' } as Readonly<
-    Record<Run, string>
-  >,
   touch: 'Touch a piece to see why it lies there.',
   hidden: 'The repeat is too small to draw all of it.',
   at: (start: string, left: string): string =>
@@ -265,11 +269,13 @@ export const ROLL = {
   welt: 'Welt',
   strips: (n: number, bias: boolean): string => many(n, bias ? 'bias strip' : 'straight strip'),
   free: (n: number): string => `${n}% of the cloth stays free`,
-  legend: 'Repeat line, motif, welt',
+  motif: 'Motif',
+  repeat: 'Repeat line',
 };
 export const SHEET = {
   title: 'Cut sheet',
   order: 'Cutting order',
+  honest: 'By rule, not proven to be the shortest. Check before you cut.',
   cost: (cost: string, price: string, per: string): string => `${cost} at ${price} ${per}`,
   number: 'Number',
 };
@@ -280,7 +286,7 @@ export const SETTINGS = {
   last: (day: string): string => `Backed up ${day}`,
   backupNote: 'One file with all jobs and cloth. It is not encrypted.',
   unread: (n: number): string =>
-    `${many(n, 'entry', 'entries')} could not be read and ${n === 1 ? 'is' : 'are'} left as found.`,
+    `${many(n, 'entry', 'entries')} could not be read and ${n === 1 ? 'is' : 'are'} left as found. Backups leave ${n === 1 ? 'it' : 'them'} out.`,
   ruler: 'New jobs in',
   inch: 'Inches, yards',
   metric: 'Centimeters',
@@ -297,11 +303,13 @@ export const SETTINGS = {
   later: 'Later',
   nudgeNote: 'At most every three days. The name of the job shows on the lock screen.',
   blocked: 'The phone does not let Boltrun send notifications.',
+  stopped: 'Nudges have stopped, because four in a row went by.',
   lost: 'Saved settings could not be read. Nudges wait until you keep these.',
   data: 'Your data',
   stays: 'Jobs stay on this phone. There is no account and there are no ads.',
   about: 'About',
-  honest: 'Layouts are worked out by rule. They are not proven to be the shortest.',
+  honest:
+    'Layouts are worked out by rule. They are not proven to be the shortest, and no pattern is carried on across seams.',
   privacy: 'Privacy',
   support: 'Help',
   terms: 'Terms',

@@ -126,11 +126,11 @@ test('a piece that does not fit is named with its reason, and the other run is o
   });
   acts.keepJob(j);
   await go('/job', { id: 'j1' });
-  assert.match(words(), /Headboard front is wider than the roll/);
+  assert.match(words(), /Headboard front does not fit between the edges/);
   assert.ok(things('press').find((p) => p.props.accessibilityLabel === 'Cut sheet').props.disabled);
   await touch(/^Railroaded/);
   assert.equal(store.now().jobs[0].run, 'railroad');
-  assert.doesNotMatch(words(), /wider than the roll/);
+  assert.doesNotMatch(words(), /does not fit between the edges/);
 });
 
 test('the roll: every piece can be found, asked and heard; the list says the same', async () => {
@@ -257,9 +257,9 @@ test('stages: quoted asks about nudges once; cut goes to the other list', async 
 test('ordered, then grown: the worksheet says by how much', async () => {
   acts.keepJob(job({ stage: 'ordered', ordered: 18288 * 6 }));
   await go('/job', { id: 'j1' });
-  assert.doesNotMatch(words(), /has grown/);
+  assert.doesNotMatch(words(), /needs .* more/);
   await meanwhile(() => acts.editJob('j1', { pieces: [piece(24, 50)] }));
-  assert.match(words(), /You ordered 3\/4 yd\. The job has grown by 3\/4 yd since\./);
+  assert.match(words(), /You ordered 3\/4 yd\. The job now needs 3\/4 yd more\./);
 });
 
 test('sharing: PDF, text and CSV leave through the share sheet; a failure is said', async () => {

@@ -5,7 +5,7 @@ import type { BackupRead } from '../core/backup.ts';
 import { LIMITS } from '../core/check.ts';
 import { dayOf } from '../core/days.ts';
 import { INCH, CM, type Ruler } from '../core/grain.ts';
-import { moveTo, type Fabric, type Job, type Stage } from '../core/job.ts';
+import { moveTo, type Fabric, type Job, type SavedFabric, type Stage } from '../core/job.ts';
 import { presetPieces, type PresetKey } from '../core/presets.ts';
 import type { Settings } from '../core/settings.ts';
 import { TELL } from '../words.ts';
@@ -113,23 +113,38 @@ export function setStage(id: string, stage: Stage): boolean {
   return true;
 }
 
-/** A fabric saved under a name it already has takes the place of the old one. */
+export const onShelf = (name: string): SavedFabric | undefined => {
+  const wanted = name.trim().toLowerCase();
+  return now().fabrics.find((f) => f.fabric.name.toLowerCase() === wanted);
+};
+/** A fabric kept under a name that is on the shelf takes the place of the one there; whoever calls this has asked. */
+function shelved(fabric: Fabric): SavedFabric | null {
+  const same = onShelf(fabric.name);
+  if (!same && !room(now().fabrics.length, LIMITS.fabrics, TELL.tooManyFabrics)) return null;
+  const id = same?.id ?? newId();
+  return { id, savedAt: Date.now(), fabric: { ...fabric, name: fabric.name.trim() } };
+}
 export function keepFabric(fabric: Fabric): boolean {
-  const { fabrics } = now();
-  const name = fabric.name.trim();
-  const same = fabrics.find((f) => f.fabric.name.toLowerCase() === name.toLowerCase());
-  if (!same && !room(fabrics.length, LIMITS.fabrics, TELL.tooManyFabrics)) return false;
-  return did({
-    fabrics: [{ id: same?.id ?? newId(), savedAt: Date.now(), fabric: { ...fabric, name } }],
-  });
+  const saved = shelved(fabric);
+  return saved !== null && did({ fabrics: [saved] });
+}
+/** Gives a job its cloth, and puts it on the shelf in the same breath if asked to. */
+export function layCloth(id: string, fabric: Fabric, keep: boolean): boolean {
+  const job = now().jobs.find((j) => j.id === id);
+  const saved = keep ? shelved(fabric) : undefined;
+  if (!job || saved === null) return false;
+  const jobs = [{ ...job, fabric, touchedOn: today() }];
+  return did(saved ? { jobs, fabrics: [saved] } : { jobs });
 }
 export const removeFabric = (id: string): boolean => did({ dropFabric: id });
 
 export function changeSettings(patch: Partial<Settings>): boolean {
-  const { settings, memory } = now();
+  const { settings, settingsLost, memory } = now();
+  // Settings that were lost may have had nudges switched off. Only a word about nudges may turn them on again.
+  const silent = settingsLost ? { nudges: { order: false, cut: false, measure: false } } : {};
   const awake =
     patch.nudges || patch.hour !== undefined ? { memory: { ...memory, ignored: 0 } } : {};
-  return did({ settings: { ...settings, ...patch }, ...awake });
+  return did({ settings: { ...settings, ...silent, ...patch }, ...awake });
 }
 
 export const restore = (file: Extract<BackupRead, { ok: true }>): boolean =>

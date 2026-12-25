@@ -96,7 +96,9 @@ export function estimate(job: Job, run: Run): Estimate {
   if (!laid.ok) return { ok: false, run, stuck: laid.stuck };
   const strips = cutWelt(fabric.width, laid.spots, laid.length, welt);
   const used = laid.length + strips.extra;
-  const spare = job.spareRepeat && used > 0 ? fabric.repeatV : 0;
+  // A piece that may lie anywhere along the roll does not care where in the pattern the roll was cut.
+  const tied = laid.spots.some((s) => s.hold === 'centre' || !s.turned);
+  const spare = job.spareRepeat && tied ? fabric.repeatV : 0;
   const needed = Math.ceil(((used + spare) * (100 + waste)) / 100);
   const order = roundUp(needed, orderStep(job.ruler));
   const area =
@@ -148,7 +150,8 @@ export const copies = (job: Job): number => job.pieces.reduce((n, p) => n + p.qt
 /** How much the job now needs beyond what was ordered. */
 export function orderedShort(job: Job): number {
   const { chosen } = compare(job);
-  return job.ordered === null || !chosen.ok ? 0 : Math.max(0, chosen.order - job.ordered);
+  if (job.ordered === null || !chosen.ok || chosen.needed <= job.ordered) return 0;
+  return roundUp(chosen.needed - job.ordered, orderStep(job.ruler));
 }
 
 /** Null when there is no such step: nothing to order yet, or it is there already. */

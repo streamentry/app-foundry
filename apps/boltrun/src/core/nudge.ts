@@ -1,6 +1,6 @@
 import { addDays, atHour, daysBetween, type Day } from './days.ts';
 import { writeOrder } from './grain.ts';
-import { compare, typicalCount, type Job } from './job.ts';
+import { compare, orderedShort, typicalCount, type Job } from './job.ts';
 import { LINES } from './lines.ts';
 import { FIRST_HOUR, LAST_HOUR, type Settings } from './settings.ts';
 
@@ -37,29 +37,24 @@ export const RULES = {
 const SWEEPING_UP = 17;
 const LONGEST_NAME = 30;
 
-type Reason = {
-  readonly kind: Kind;
-  readonly job: Job;
-  readonly from: Day;
-  readonly length: string;
-};
+type Reason = { readonly kind: Kind; readonly job: Job; readonly from: Day };
+/** What a job could be nudged about, going by its stage alone. Nothing is laid out for that. */
 function reasonFor(job: Job): Reason | null {
-  const { chosen } = compare(job);
-  const { ruler, stage, stageOn, touchedOn, ordered } = job;
-  if (stage === 'ordered' && ordered !== null)
-    return {
-      kind: 'cut',
-      job,
-      from: addDays(stageOn, RULES.orderedFor),
-      length: writeOrder(ordered, ruler),
-    };
-  if (!chosen.ok || chosen.order === 0) return null;
-  const length = writeOrder(chosen.order, ruler);
-  if (stage === 'quoted')
-    return { kind: 'order', job, from: addDays(stageOn, RULES.quotedFor), length };
+  const { stage, stageOn, touchedOn } = job;
+  if (stage === 'quoted') return { kind: 'order', job, from: addDays(stageOn, RULES.quotedFor) };
+  if (stage === 'ordered') return { kind: 'cut', job, from: addDays(stageOn, RULES.orderedFor) };
   if (stage === 'draft' && typicalCount(job) > 0)
-    return { kind: 'measure', job, from: addDays(touchedOn, RULES.unmeasuredFor), length };
+    return { kind: 'measure', job, from: addDays(touchedOn, RULES.unmeasuredFor) };
   return null;
+}
+
+/** The length a line may name. Null when nothing true can be said: no layout, or too little was ordered. */
+function lengthOf({ kind, job }: Reason): string | null {
+  const { chosen } = compare(job);
+  if (!chosen.ok || chosen.order === 0) return null;
+  if (kind !== 'cut') return writeOrder(chosen.order, job.ruler);
+  if (job.ordered === null || orderedShort(job) > 0) return null;
+  return writeOrder(job.ordered, job.ruler);
 }
 
 function shortName(name: string): string {
@@ -71,7 +66,7 @@ function shortName(name: string): string {
         .trim()}…`
     : letters.join('');
 }
-function fill(text: string, { job, length }: Reason, day: Day): string {
+function fill(text: string, { job }: Reason, length: string, day: Day): string {
   const typical = typicalCount(job);
   const words: Readonly<Record<string, string>> = {
     job: shortName(job.name),
@@ -145,8 +140,14 @@ function pick(
     return !before || daysBetween(before.day, day) >= RULES.sameSubject;
   });
   // Something else than last time, if there is something else.
-  const reason = ready.find((r) => r.kind !== told.at(-1)?.kind) ?? ready[0];
-  if (!reason) return null;
+  const other = ready.filter((r) => r.kind !== told.at(-1)?.kind);
+  let reason: Reason | undefined;
+  let length: string | null = null;
+  for (reason of [...other, ...ready]) {
+    length = lengthOf(reason);
+    if (length !== null) break;
+  }
+  if (!reason || length === null) return null;
   const { kind, job } = reason;
   const pool = LINES[kind];
   const line = ((told.findLast((s) => s.kind === kind)?.line ?? -1) + 1) % pool.length;
@@ -157,7 +158,7 @@ function pick(
     line,
     day,
     at: atHour(day, hour),
-    title: fill(title, reason, day),
-    body: fill(body, reason, day),
+    title: fill(title, reason, length, day),
+    body: fill(body, reason, length, day),
   };
 }

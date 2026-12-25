@@ -25,7 +25,7 @@ export type WeltCut = {
 
 /** Nobody wants a join every hand's breadth. */
 export const SHORTEST_STRIP = 12 * INCH;
-const MOST_PATCHES = 8;
+const MOST_PATCHES = 80;
 
 const worth = (strips: readonly number[], strip: number): number =>
   strips.reduce((sum, length) => sum + length - strip, 0);

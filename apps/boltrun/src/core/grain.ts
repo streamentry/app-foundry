@@ -63,7 +63,12 @@ export const sayOrder = (grains: number, ruler: Ruler): string =>
     : plural(decimal(grains / METRE, 2), 'meter');
 
 /** A length while it is being typed. `part` is sixteenths of an inch, or millimeters after the point; null before any. */
-export type Entry = { readonly whole: string; readonly part: number | null };
+export type Entry = {
+  readonly whole: string;
+  readonly part: number | null;
+  /** The point has just been pressed and its digit is still to come. */
+  readonly pointed?: true;
+};
 export const START_ENTRY: Entry = Object.freeze({ whole: '', part: null });
 const MOST_DIGITS = 5;
 
@@ -87,9 +92,11 @@ export function press(entry: Entry, key: string, ruler: Ruler): Entry {
     const next = add === 1 ? now - odd + (1 - odd) : (now - odd === add ? 0 : add) + odd;
     return { whole, part: next === 0 ? null : next };
   }
-  if (ruler === 'metric' && key === '.') return part === null ? { whole, part: 0 } : entry;
+  if (ruler === 'metric' && key === '.')
+    return part === null ? { whole, part: 0, pointed: true } : entry;
   if (!/^\d$/.test(key)) return entry;
-  if (ruler === 'metric' && part !== null) return part === 0 ? { whole, part: Number(key) } : entry;
+  if (ruler === 'metric' && part !== null)
+    return entry.pointed ? { whole, part: Number(key) } : entry;
   const digits = `${whole}${key}`.replace(/^0+(?=\d)/, '');
   return digits.length > MOST_DIGITS ? entry : { whole: digits, part };
 }

@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import * as Haptics from 'expo-haptics';
 import { FlashList } from '@shopify/flash-list';
@@ -13,9 +13,10 @@ import {
   type NumberedSpot,
   type Piece,
 } from '../src/core/job.ts';
+import type { Run } from '../src/core/layout.ts';
 import type { Patch } from '../src/core/welt.ts';
 import { linesOf, motifsOf } from '../src/core/rollview.ts';
-import { nameOfSpot, pieceNames } from '../src/core/sheet.ts';
+import { nameOfSpot, pieceNames, TOPS, turnNote } from '../src/core/sheet.ts';
 import { editJob } from '../src/shop/acts.ts';
 import { ChalkMark } from '../src/ui/ChalkMark.tsx';
 import { Choices, IconButton } from '../src/ui/Controls.tsx';
@@ -119,31 +120,54 @@ function RollPage({ job }: { job: Job }) {
               setPicked(s.number === picked ? null : s.number);
               Haptics.selectionAsync().catch(() => undefined);
             }}
-            describe={(s) => describe(job, s, pieces.get(s.cutId))}
+            describe={(s) => describe(job, s, pieces.get(s.cutId), chosen.run)}
           />
           <Foot>
             {spot ? (
-              <Asked job={job} spot={spot} piece={pieces.get(spot.cutId)} />
+              <Asked job={job} spot={spot} piece={pieces.get(spot.cutId)} run={chosen.run} />
             ) : (
               <Legend job={job} e={chosen} length={length} />
             )}
           </Foot>
         </>
       ) : (
-        <Listed job={job} estimate={chosen} pieces={pieces} />
+        <Listed
+          job={job}
+          estimate={chosen}
+          pieces={pieces}
+          onPick={(s) => {
+            setPicked(s.number);
+            setView('drawing');
+          }}
+        />
       )}
     </GestureHandlerRootView>
   );
 }
 export default withJob(RollPage);
 
-function describe(job: Job, spot: NumberedSpot, piece: Piece | undefined): string {
+function describe(job: Job, spot: NumberedSpot, piece: Piece | undefined, run: Run): string {
   if (!piece) return String(spot.number);
   const say = (g: number): string => sayLength(g, job.ruler);
-  return `${spot.number}, ${nameOfSpot(spot, piece)}, ${say(spot.w)} by ${say(spot.h)}, ${ROLL.at(say(spot.y), say(spot.x))}. ${HOLD[spot.hold]}`;
+  return `${spot.number}, ${nameOfSpot(spot, piece)}, ${say(spot.w)} by ${say(spot.h)}, ${ROLL.at(say(spot.y), say(spot.x))}. ${reason(spot, run)}`;
+}
+/** Why it lies there, and first of all if it lies otherwise than the rest. */
+function reason(spot: NumberedSpot, run: Run): string {
+  const turned = turnNote(spot, run);
+  return `${turned ? `${turned}. ` : ''}${HOLD[spot.hold]}`;
 }
 
-function Asked({ job, spot, piece }: { job: Job; spot: NumberedSpot; piece: Piece | undefined }) {
+function Asked({
+  job,
+  spot,
+  piece,
+  run,
+}: {
+  readonly job: Job;
+  readonly spot: NumberedSpot;
+  readonly piece: Piece | undefined;
+  readonly run: Run;
+}) {
   const colors = useColors();
   if (!piece) return null;
   const say = (g: number): string => writeLength(g, job.ruler);
@@ -167,7 +191,7 @@ function Asked({ job, spot, piece }: { job: Job; spot: NumberedSpot; piece: Piec
         <Print as="fine" tone="chalk">
           {ROLL.at(say(spot.y), say(spot.x))}
         </Print>
-        <Print>{HOLD[spot.hold]}</Print>
+        <Print>{reason(spot, run)}</Print>
       </View>
     </View>
   );
@@ -182,8 +206,32 @@ function Legend({ job, e, length }: { job: Job; e: GoodEstimate; length: number 
         <View style={{ transform: [{ rotate: e.run === 'up' ? '0deg' : '-90deg' }] }}>
           <Icon name="directionUp" size={20} color={colors.ink} />
         </View>
-        <Print as="name">{ROLL.tops[e.run]}</Print>
+        <Print as="name">{TOPS[e.run]}</Print>
       </View>
+      {job.fabric.repeatV + job.fabric.repeatH > 0 && !crowded ? (
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
+          {job.fabric.repeatV > 0 ? (
+            <>
+              <View style={{ width: 22, height: 1, backgroundColor: colors.chalk }} />
+              <Print as="fine">{ROLL.repeat}</Print>
+            </>
+          ) : null}
+          {job.fabric.repeatV > 0 && job.fabric.repeatH > 0 ? (
+            <>
+              <View
+                style={{
+                  width: 10,
+                  height: 10,
+                  borderRadius: 5,
+                  borderWidth: 1.2,
+                  borderColor: colors.chalk,
+                }}
+              />
+              <Print as="fine">{ROLL.motif}</Print>
+            </>
+          ) : null}
+        </View>
+      ) : null}
       <Print as="fine" tone="chalk">
         {`${crowded ? ROLL.hidden : ROLL.touch} ${ROLL.free(e.freePercent)}.`}
       </Print>
@@ -197,10 +245,13 @@ function Listed({
   job,
   estimate,
   pieces,
+  onPick,
 }: {
   readonly job: Job;
   readonly estimate: GoodEstimate;
   readonly pieces: ReadonlyMap<string, Piece>;
+  /** Shows the piece on the drawing. */
+  readonly onPick: (spot: NumberedSpot) => void;
 }) {
   const colors = useColors();
   const sides = useSides();
@@ -215,7 +266,7 @@ function Listed({
       keyExtractor={(l) => l.key}
       ListHeaderComponent={
         <View style={[sides, { paddingBottom: 10 }]}>
-          <Notice icon="directionUp">{ROLL.tops[estimate.run]}</Notice>
+          <Notice icon="directionUp">{TOPS[estimate.run]}</Notice>
         </View>
       }
       renderItem={({ item: { spot, patch } }) => {
@@ -228,9 +279,16 @@ function Listed({
             : '';
         const box = spot ?? patch;
         return (
-          <View
+          <Pressable
             accessible
-            accessibilityLabel={spot ? describe(job, spot, piece) : undefined}
+            disabled={!spot}
+            onPress={() => spot && onPick(spot)}
+            accessibilityRole={spot ? 'button' : 'text'}
+            accessibilityLabel={
+              spot
+                ? describe(job, spot, piece, estimate.run)
+                : `${title}, ${size}${box ? `, ${ROLL.at(say(box.y), say(box.x))}` : ''}`
+            }
             style={[
               sides,
               {
@@ -263,9 +321,11 @@ function Listed({
                   {ROLL.at(say(box.y), say(box.x))}
                 </Print>
               ) : null}
-              {spot && spot.hold !== 'free' ? <Print as="fine">{HOLD[spot.hold]}</Print> : null}
+              {spot && (spot.hold !== 'free' || turnNote(spot, estimate.run)) ? (
+                <Print as="fine">{reason(spot, estimate.run)}</Print>
+              ) : null}
             </View>
-          </View>
+          </Pressable>
         );
       }}
     />

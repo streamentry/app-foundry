@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { Icon } from '@foundry/icons';
 import {
+  entryOf,
   FRACTION_KEYS,
   grainsOf,
   press,
@@ -18,20 +19,27 @@ const DIGITS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'] as const;
 const EIGHTHS = FRACTION_KEYS.filter((k) => k !== '1/16');
 
 /**
- * Lengths as they are read off a tape: digits, then an eighth, then perhaps a sixteenth on top. The first key replaces
- * what was there. A length nobody touches keeps every grain it has, also when it was measured with the other ruler.
+ * Lengths as they are read off a tape: digits, then an eighth, then perhaps a sixteenth on top. The first digit replaces
+ * what was there; a fraction, the point or a step back goes on from it. A length nobody touches keeps every grain it has, also when it was measured with the other ruler.
  */
 export function TapePad({
   ruler,
+  grains,
   onChange,
 }: {
   readonly ruler: Ruler;
+  /** The length as it is when the pad opens. */
+  readonly grains: number;
   readonly onChange: (grains: number) => void;
 }) {
   const [entry, setEntry] = useState<Entry | null>(null);
   const large = useLargeType();
   const hit = (key: string) => (): void => {
-    const next = press(entry ?? START_ENTRY, key, ruler);
+    const next = press(
+      entry ?? (/^\d$/.test(key) ? START_ENTRY : entryOf(grains, ruler)),
+      key,
+      ruler,
+    );
     setEntry(next);
     onChange(grainsOf(next, ruler));
   };

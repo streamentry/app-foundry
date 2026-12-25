@@ -11,6 +11,7 @@ import { Choices, Steps, SwitchLine, TapeButton } from '../src/ui/Controls.tsx';
 import { Heading, Print } from '../src/ui/Print.tsx';
 import { Block, Notice, Sheet } from '../src/ui/Sheet.tsx';
 import { LengthLine, TapePad } from '../src/ui/TapePad.tsx';
+import { useOnce } from '../src/ui/useOnce.ts';
 import { WeltPicture } from '../src/ui/WeltPicture.tsx';
 import { withJob } from '../src/ui/withJob.tsx';
 import { DO, EXTRAS, PIECE, WORKSHEET } from '../src/words.ts';
@@ -38,14 +39,17 @@ function ExtrasEditor({ job }: { job: Job }) {
     seam: draft.seam > LIMITS.seam,
   };
   const sound = !faults.length && !faults.strip && !faults.seam;
-  const save = (): void => {
-    const { length, strip, bias, seam, waste, spareRepeat } = draft;
-    if (!sound || !editJob(job.id, { welt: { length, strip, bias }, seam, waste, spareRepeat }))
-      return;
-    track('feature_used', { feature: 'extras_saved' });
-    release();
-    router.back();
-  };
+  const once = useOnce();
+  const save = (): void =>
+    once(() => {
+      const { length, strip, bias, seam, waste, spareRepeat } = draft;
+      const welt = { length, strip, bias };
+      if (!sound || !editJob(job.id, { welt, seam, waste, spareRepeat })) return false;
+      track('feature_used', { feature: 'extras_saved' });
+      release();
+      router.back();
+      return true;
+    });
   const line = (key: Length, label: string, problem: string, none?: string) => (
     <View style={{ gap: 6 }}>
       <LengthLine
@@ -57,7 +61,7 @@ function ExtrasEditor({ job }: { job: Job }) {
         onOpen={() => setOpen(open === key ? null : key)}
       />
       {open === key ? (
-        <TapePad ruler={ruler} onChange={(grains) => set({ [key]: grains })} />
+        <TapePad ruler={ruler} grains={draft[key]} onChange={(grains) => set({ [key]: grains })} />
       ) : null}
       {faults[key] ? (
         <Notice icon="warning" tone="stop">

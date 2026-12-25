@@ -6,11 +6,11 @@ import { TelemetryConsentToggle, useTrack } from '@foundry/telemetry';
 import type { BackupRead } from '../src/core/backup.ts';
 import { dayOf } from '../src/core/days.ts';
 import { CURRENCY_CODES } from '../src/core/money.ts';
-import { KINDS, type Kind } from '../src/core/nudge.ts';
+import { KINDS, RULES, type Kind } from '../src/core/nudge.ts';
 import { FIRST_HOUR, LAST_HOUR } from '../src/core/settings.ts';
 import { LINKS } from '../src/links.ts';
 import { changeSettings, forgetUnread, restore } from '../src/shop/acts.ts';
-import { agree, phoneAllows } from '../src/shop/nudger.ts';
+import { agree, phoneAllows, wake } from '../src/shop/nudger.ts';
 import { pickBackup, shareBackup, shareUnread } from '../src/shop/papers.ts';
 import { useShop } from '../src/shop/store.ts';
 import { ask, tell } from '../src/ui/ask.ts';
@@ -181,7 +181,11 @@ function Nudges() {
           <Notice icon="warning" tone="stop">
             {SETTINGS.lost}
           </Notice>
-          <ChalkButton label={DO.keepSettings} icon="check" onPress={() => changeSettings({})} />
+          <ChalkButton
+            label={DO.keepSettings}
+            icon="check"
+            onPress={() => changeSettings({ nudges: settings.nudges })}
+          />
         </>
       ) : null}
       {blocked ? (
@@ -196,6 +200,14 @@ function Nudges() {
               Linking.openSettings().catch(() => undefined);
             }}
           />
+        </>
+      ) : null}
+      {asked && memory.ignored >= RULES.enough ? (
+        <>
+          <Notice icon="bell" tone="ink">
+            {SETTINGS.stopped}
+          </Notice>
+          <ChalkButton label={DO.wake} icon="play" onPress={wake} />
         </>
       ) : null}
       {KINDS.map((kind) => (

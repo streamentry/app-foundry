@@ -12,6 +12,7 @@ import { useColors, useSides } from '../src/ui/looks.ts';
 import { ChalkButton, WordField } from '../src/ui/Controls.tsx';
 import { Print } from '../src/ui/Print.tsx';
 import { Block, Notice, Sheet } from '../src/ui/Sheet.tsx';
+import { useOnce } from '../src/ui/useOnce.ts';
 import { DO, NEW, PRESET } from '../src/words.ts';
 
 const PLAIN: Cloth = {
@@ -35,12 +36,15 @@ export default function NewJob() {
   const { paddingHorizontal } = useSides();
   const { width } = useWindowDimensions();
   const column = (width - 2 * paddingHorizontal - 12) / 2;
-  const begin = (preset: PresetKey | null): void => {
-    const id = beginJob(name.trim() || (preset ? PRESET[preset] : NEW.title), preset);
-    if (!id) return;
-    track('feature_used', { feature: preset ? 'job_from_preset' : 'job_empty' });
-    router.replace({ pathname: '/job', params: { id } });
-  };
+  const once = useOnce();
+  const begin = (preset: PresetKey | null): void =>
+    once(() => {
+      const id = beginJob(name.trim() || (preset ? PRESET[preset] : NEW.title), preset);
+      if (!id) return false;
+      track('feature_used', { feature: preset ? 'job_from_preset' : 'job_empty' });
+      router.replace({ pathname: '/job', params: { id } });
+      return true;
+    });
   return (
     <Sheet>
       <Block>

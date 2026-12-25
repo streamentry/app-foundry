@@ -5,7 +5,7 @@ import { useTrack } from '@foundry/telemetry';
 import { LIMITS } from '../src/core/check.ts';
 import type { Fabric, Job, Price } from '../src/core/job.ts';
 import { CURRENCIES, readPrice, typedPrice } from '../src/core/money.ts';
-import { editJob, keepFabric, removeFabric } from '../src/shop/acts.ts';
+import { onShelf, removeFabric, layCloth } from '../src/shop/acts.ts';
 import { useShop } from '../src/shop/store.ts';
 import { ask, useUnsaved } from '../src/ui/ask.ts';
 import { ClothPicture } from '../src/ui/ClothPicture.tsx';
@@ -21,6 +21,7 @@ import { useColors } from '../src/ui/looks.ts';
 import { Heading, Print } from '../src/ui/Print.tsx';
 import { Block, Notice, Sheet } from '../src/ui/Sheet.tsx';
 import { LengthLine, TapePad } from '../src/ui/TapePad.tsx';
+import { useOnce } from '../src/ui/useOnce.ts';
 import { withJob } from '../src/ui/withJob.tsx';
 import { ASK, CLOTH, DO, PAD } from '../src/words.ts';
 
@@ -69,12 +70,20 @@ function ClothEditor({ job }: { job: Job }) {
   const sound = !Object.values(faults).some(Boolean);
   const named = next.name !== '';
 
+  const once = useOnce();
+  const store = (): void =>
+    once(() => {
+      // Job and shelf are written together or not at all.
+      if (!sound || !layCloth(job.id, next, keep && named)) return false;
+      track('feature_used', { feature: 'cloth_saved' });
+      release();
+      router.back();
+      return true;
+    });
   const save = (): void => {
-    if (!sound || !editJob(job.id, { fabric: next })) return;
-    if (keep && named && !keepFabric(next)) return;
-    track('feature_used', { feature: 'cloth_saved' });
-    release();
-    router.back();
+    const same = keep && named ? onShelf(next.name) : undefined;
+    if (same) ask(ASK.replaceFabric(same.fabric.name), DO.replace, store);
+    else store();
   };
   const line = (key: Length, label: string, problem: string, none?: string) => (
     <View style={{ gap: 6 }}>
@@ -88,7 +97,11 @@ function ClothEditor({ job }: { job: Job }) {
       />
       {open === key ? (
         <>
-          <TapePad ruler={ruler} onChange={(grains) => set({ [key]: grains })} />
+          <TapePad
+            ruler={ruler}
+            grains={cloth[key] ?? 0}
+            onChange={(grains) => set({ [key]: grains })}
+          />
           {none === undefined ? null : (
             <ChalkButton
               label={key === 'motifX' ? CLOTH.middle : PAD.clear}

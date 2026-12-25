@@ -153,20 +153,17 @@ export function write(change: Change): Outcome {
   // Whatever could not be read back must not be written.
   const sound = jobs.every((j) => readJob(j)) && fabrics.every((f) => readSaved(f));
   if (!sound) return 'refused';
+  const moved = stepAside(jobs, fabrics);
   if (!isDemo) {
     try {
       const file = db;
       if (!file) return 'full';
-      file.withTransactionSync(() => put(file, change, jobs, fabrics));
+      file.withTransactionSync(() => put(file, change, jobs, fabrics, moved));
     } catch {
       return 'full';
     }
   }
   const { replace, settings, memory, backedUpOn, dropJob, dropFabric, forgetUnread } = change;
-  const taken = new Set([
-    ...jobs.map((j) => `job ${j.id}`),
-    ...fabrics.map((f) => `fabric ${f.id}`),
-  ]);
   show({
     ...shop,
     jobs: inOrder(merged(replace ? [] : shop.jobs, jobs, dropJob)),
@@ -175,9 +172,27 @@ export function write(change: Change): Outcome {
     settingsLost: settings ? false : shop.settingsLost,
     memory: memory ?? shop.memory,
     backedUpOn: backedUpOn ?? shop.backedUpOn,
-    unread: forgetUnread ? [] : shop.unread.filter((r) => !taken.has(`${r.kind} ${r.id}`)),
+    unread: forgetUnread ? [] : shop.unread.map((r) => moved.find((m) => m.from === r)?.to ?? r),
   });
   return 'saved';
+}
+
+type Moved = { readonly from: Row; readonly to: Row };
+/** A damaged row is never written over. If something sound needs its id, as after a restore, it gets another one. */
+function stepAside(jobs: readonly Job[], fabrics: readonly SavedFabric[]): Moved[] {
+  const wanted = new Set([
+    ...jobs.map((j) => `job ${j.id}`),
+    ...fabrics.map((f) => `fabric ${f.id}`),
+  ]);
+  const free = (kind: Kind, id: string): boolean =>
+    !wanted.has(`${kind} ${id}`) && !shop.unread.some((r) => r.kind === kind && r.id === id);
+  return shop.unread
+    .filter((r) => wanted.has(`${r.kind} ${r.id}`))
+    .map((from) => {
+      let n = 1;
+      while (!free(from.kind, `${from.id} damaged ${n}`)) n += 1;
+      return { from, to: { ...from, id: `${from.id} damaged ${n}` } };
+    });
 }
 
 function put(
@@ -185,6 +200,7 @@ function put(
   change: Change,
   jobs: readonly Job[],
   fabrics: readonly SavedFabric[],
+  moved: readonly Moved[],
 ): void {
   const set = (kind: Kind, id: string, body: string): void => {
     file.runSync(
@@ -204,6 +220,9 @@ function put(
   if (change.dropJob !== undefined) drop('job', change.dropJob);
   if (change.dropFabric !== undefined) drop('fabric', change.dropFabric);
   if (change.forgetUnread) for (const { kind, id } of shop.unread) drop(kind, id);
+  for (const { from, to } of moved) {
+    file.runSync('UPDATE entries SET id = ? WHERE kind = ? AND id = ?', to.id, from.kind, from.id);
+  }
   for (const job of jobs) set('job', job.id, JSON.stringify(job));
   for (const fabric of fabrics) set('fabric', fabric.id, JSON.stringify(fabric));
   if (change.settings) set('note', 'settings', JSON.stringify(change.settings));

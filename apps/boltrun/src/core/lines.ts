@@ -10,7 +10,7 @@ export const LINES: Readonly<Record<Kind, readonly Line[]>> = {
   order: [
     {
       title: '{job}: yes, no, or silence?',
-      body: 'The quote has been out for {days} days. It stood at {length}.',
+      body: 'The quote has been out for {days} days. The worksheet says {length}.',
     },
     {
       title: 'A quote with no fabric',
@@ -21,8 +21,8 @@ export const LINES: Readonly<Record<Kind, readonly Line[]>> = {
       body: 'Quoted, not ordered. If the answer was yes, the supplier is the next call.',
     },
     {
-      title: 'Somebody is still thinking about {job}',
-      body: 'Could be the customer, could be you. {length}, going by your layout.',
+      title: '{job} is still a quote',
+      body: '{length}, going by your layout. Order it, or put it back to draft.',
     },
     {
       title: 'Ordered it already?',
@@ -30,7 +30,7 @@ export const LINES: Readonly<Record<Kind, readonly Line[]>> = {
     },
     {
       title: 'One for the phone list',
-      body: '{job}. Quoted {days} days ago, and a short call would settle it.',
+      body: '{job}. Quoted {days} days ago, not marked as ordered.',
     },
     {
       title: 'The sofa will not ask, so we do',
@@ -77,7 +77,7 @@ export const LINES: Readonly<Record<Kind, readonly Line[]>> = {
     },
     {
       title: '{job}: guessed or measured?',
-      body: 'A bit of both so far. {sizes} to go.',
+      body: '{sizes} to go before its {length} means much.',
     },
   ],
 };

@@ -22,6 +22,7 @@ import { useColors } from '../src/ui/looks.ts';
 import { Print, Reading } from '../src/ui/Print.tsx';
 import { Block, Notice, Sheet } from '../src/ui/Sheet.tsx';
 import { LengthLine, TapePad } from '../src/ui/TapePad.tsx';
+import { useOnce } from '../src/ui/useOnce.ts';
 import { withJob } from '../src/ui/withJob.tsx';
 import { ASK, DO, PART, PIECE } from '../src/words.ts';
 
@@ -62,24 +63,28 @@ function PieceEditor({ job }: { job: Job }) {
   const patterned = fabric.repeatV + fabric.repeatH > 0;
   const turnable = fabric.mayRailroad && !fabric.oneWay;
 
-  const save = (then: 'back' | 'next'): void => {
+  const once = useOnce();
+  const save = (then: 'back' | 'next'): void => once(() => store(then) && then === 'back');
+  /** True when the piece is on the worksheet. */
+  const store = (then: 'back' | 'next'): boolean => {
     const pieces = now().jobs.find((j) => j.id === job.id)?.pieces;
-    if (!ready || !pieces) return;
+    if (!ready || !pieces) return false;
     // Without a name it goes by the part it covers.
     const done = { ...piece, name: piece.name.trim() || PART[piece.part] };
     const known = pieces.some((p) => p.id === done.id);
     const list = known ? pieces.map((p) => (p.id === done.id ? done : p)) : [...pieces, done];
-    if (!editJob(job.id, { pieces: list })) return;
+    if (!editJob(job.id, { pieces: list })) return false;
     track('feature_used', { feature: 'piece_saved' });
     if (then === 'back') {
       release();
       router.back();
-      return;
+      return true;
     }
     const following = blank(piece.part);
     setStart(following);
     setPiece(following);
     setSide('w');
+    return true;
   };
   const remove = (): void =>
     ask(ASK.deletePiece(piece.name), DO.delete, () => {
@@ -125,6 +130,7 @@ function PieceEditor({ job }: { job: Job }) {
         />
         <TapePad
           key={`${piece.id} ${side}`}
+          grains={piece[side]}
           ruler={ruler}
           onChange={(grains) => set({ [side]: grains, typical: false })}
         />

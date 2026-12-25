@@ -1,5 +1,6 @@
 import { memo, useMemo } from 'react';
 import { Pressable, Text, View, type ViewStyle } from 'react-native';
+import { Icon } from '@foundry/icons';
 import type { GoodEstimate, Job, NumberedSpot, Piece } from '../core/job.ts';
 import type { Cloth } from '../core/layout.ts';
 import { linesOf, motifsOf } from '../core/rollview.ts';
@@ -115,6 +116,7 @@ export const ClothPicture = memo(function ClothPicture(props: PictureProps) {
             piece={piece}
             scale={scale}
             ring={patterned && spot.hold === 'centre'}
+            turned={spot.turned !== (estimate.run === 'railroad')}
           />
         );
         if (!onPick) return <View key={spot.number} style={look} children={inside} />;
@@ -169,11 +171,14 @@ function Chalked({
   piece,
   scale,
   ring,
+  turned,
 }: {
   readonly spot: NumberedSpot;
   readonly piece: Piece | undefined;
   readonly scale: number;
   readonly ring: boolean;
+  /** Lies otherwise than the rest: an arrow points to its top. */
+  readonly turned: boolean;
 }) {
   const colors = useColors();
   const [width, height] = [spot.w * scale, spot.h * scale];
@@ -195,6 +200,11 @@ function Chalked({
           >
             {spot.number}
           </Text>
+          {turned ? (
+            <View style={{ transform: [{ rotate: spot.turned ? '-90deg' : '0deg' }] }}>
+              <Icon name="directionUp" size={12} color={colors.ink} />
+            </View>
+          ) : null}
           {width > 36 ? (
             <ChalkMark part={piece?.part ?? 'other'} size={10} color={colors.ink} />
           ) : null}

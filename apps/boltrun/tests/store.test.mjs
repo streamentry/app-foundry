@@ -107,7 +107,7 @@ test('unreadable settings: defaults on screen, no nudges, repaired by the next c
   nudger.replan();
   await breathe();
   assert.equal(floor.pending.size, 0);
-  acts.changeSettings({});
+  acts.changeSettings({ nudges: DEFAULT_SETTINGS.nudges });
   await breathe();
   assert.equal(store.now().settingsLost, false);
   assert.ok(floor.pending.size > 0);

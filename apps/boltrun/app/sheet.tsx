@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import { useTrack } from '@foundry/telemetry';
 import { compare, typicalCount, type Job } from '../src/core/job.ts';
 import { writeMoney } from '../src/core/money.ts';
-import { HONEST, pieceNames, sheetRows } from '../src/core/sheet.ts';
+import { pieceNames, sheetRows, TOPS } from '../src/core/sheet.ts';
 import { setStage } from '../src/shop/acts.ts';
 import { shareCsv, sharePdf, shareText } from '../src/shop/papers.ts';
 import { tell } from '../src/ui/ask.ts';
@@ -103,6 +103,9 @@ function CutSheet({ job }: { job: Job }) {
       {rows.length > 0 ? (
         <Block>
           <Heading>{SHEET.order}</Heading>
+          <Print as="fine" tone="chalk">
+            {TOPS[chosen.run]}
+          </Print>
           <View>
             {rows.map((r) => (
               <View
@@ -125,6 +128,7 @@ function CutSheet({ job }: { job: Job }) {
                   <Print as="fine" tone="chalk">
                     {ROLL.at(r.start, r.left)}
                   </Print>
+                  {r.note ? <Print as="fine">{r.note}</Print> : null}
                 </View>
               </View>
             ))}
@@ -132,7 +136,7 @@ function CutSheet({ job }: { job: Job }) {
         </Block>
       ) : null}
       <Block last>
-        <Notice icon="info">{HONEST}</Notice>
+        <Notice icon="info">{SHEET.honest}</Notice>
       </Block>
     </Sheet>
   );

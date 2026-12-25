@@ -73,7 +73,7 @@ module.exports = appleMetadata({
     ),
     lines(
       'WHAT IT DOES NOT DO',
-      'It lays rectangles, not curved shapes. It works by rule: a shorter layout may exist, and a good cutter may find it. Check the layout against the cloth before you cut. It has no invoices, no customer list and no sync between devices.',
+      'It lays rectangles, not curved shapes, and does not carry a pattern on across a seam or from back to seat. It works by rule: a shorter layout may exist, and a good cutter may find it. Check the layout against the cloth before you cut. It has no invoices, no customer list and no sync between devices.',
     ),
     'Your jobs are stored on your device and open without a signal. There is no account, no advertising and nothing to buy. Make a backup file whenever you like.',
     'One thing we do receive: anonymous usage statistics, which are app opens, session length and feature counts. They go to our own server, are not linked to you and never contain what you enter. You can turn them off in Settings.',

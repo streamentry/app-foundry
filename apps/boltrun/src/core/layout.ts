@@ -119,7 +119,20 @@ function drop(placed: readonly Spot[], x: number, w: number, h: number, beat: Be
 }
 
 type One = { readonly cut: Cut; readonly copy: number; readonly ways: readonly Way[] };
-type Aim = (spot: { readonly y: number; readonly h: number }) => number;
+/**
+ * How to choose among the free places for a piece. `slack` is how much later than the earliest end a place may end and
+ * still be taken, if it lies further to the left: that keeps the cloth beside a piece in one part. `alone` is what a place
+ * that touches neither a neighbor nor an edge of the roll counts for. `noise` blurs the ends.
+ */
+type Taste = { readonly slack: number; readonly alone: number; readonly noise: number };
+/** Work is counted and not timed, so that a slow phone finds the same layout as a fast one. */
+type Meter = { spent: number; seed: number };
+const BUDGET = 1_000_000;
+
+function chance(meter: Meter): number {
+  meter.seed = (Math.imul(meter.seed, 1103515245) + 12345) & 0x7fffffff;
+  return (meter.seed >>> 8) / 0x800000;
+}
 
 function leftEdges(
   cloth: Cloth,
@@ -151,29 +164,55 @@ const holdOf = (pattern: Pattern, { cut }: One, way: Way, first: Spot | undefine
   return (way.turned ? pattern.H : pattern.V) > 0 ? 'line' : 'free';
 };
 
-function layInOrder(cloth: Cloth, pattern: Pattern, order: readonly One[], aim: Aim): Spot[] {
+const touches = (cloth: Cloth, placed: readonly Spot[], left: number, right: number): boolean =>
+  left === 0 || right === cloth.width || placed.some((p) => p.x + p.w === left || p.x === right);
+
+type Place = { readonly x: number; readonly y: number; readonly end: number; readonly way: Way };
+/** Of the places that end early enough, the one furthest to the left; of two on one edge, the earlier. */
+function choose(places: readonly Place[], slack: number): Place | undefined {
+  const soonest = places.reduce((least, p) => Math.min(least, p.end), Infinity);
+  return places
+    .filter((p) => p.end <= soonest + slack)
+    .reduce<Place | undefined>(
+      (best, p) => (!best || p.x < best.x || (p.x === best.x && p.end < best.end) ? p : best),
+      undefined,
+    );
+}
+
+function layInOrder(
+  cloth: Cloth,
+  pattern: Pattern,
+  order: readonly One[],
+  taste: Taste,
+  meter: Meter,
+): Spot[] {
   const placed: Spot[] = [];
   const firsts = new Map<string, Spot>();
   for (const one of order) {
     const { cut, copy } = one;
     const first = cut.match ? firsts.get(cut.id) : undefined;
-    let best: Spot | null = null;
+    const places: Place[] = [];
     for (const way of one.ways) {
       if (first && first.turned !== way.turned) continue;
       const across = first ? followAcross(pattern, first) : acrossBeat(pattern, cut, way);
       for (const x of leftEdges(cloth, pattern, placed, way.w, across)) {
         const along = first ? followAlong(pattern, first, x) : alongBeat(pattern, cut, way, x);
-        const { w, h, turned } = way;
-        const y = drop(placed, x, w, h, along);
-        if (best && (aim({ y, h }) - aim(best) || y - best.y) >= 0) continue;
-        best = { cutId: cut.id, copy, x, y, w, h, turned, hold: holdOf(pattern, one, way, first) };
+        const y = drop(placed, x, way.w, way.h, along);
+        const blur = taste.noise > 0 ? Math.floor(chance(meter) * taste.noise) : 0;
+        const alone = taste.alone > 0 && !touches(cloth, placed, x, x + way.w) ? taste.alone : 0;
+        places.push({ x, y, end: y + way.h + alone + blur, way });
+        meter.spent += placed.length + 4;
       }
     }
-    if (!best) throw new Error(`no place for ${cut.id}`);
-    const spot = best;
-    const at = placed.findIndex((p) => p.y > spot.y);
+    const place = choose(places, taste.slack);
+    if (!place) throw new Error(`no place for ${cut.id}`);
+    const { x, y, way } = place;
+    const { w, h, turned } = way;
+    const hold = holdOf(pattern, one, way, first);
+    const spot: Spot = { cutId: cut.id, copy, x, y, w, h, turned, hold };
+    const at = placed.findIndex((p) => p.y > y);
     placed.splice(at < 0 ? placed.length : at, 0, spot);
-    if (!firsts.has(cut.id)) firsts.set(cut.id, spot);
+    if (!first) firsts.set(cut.id, spot);
   }
   return placed;
 }
@@ -185,23 +224,54 @@ const BY: readonly ((a: One, b: One) => number)[] = [
   (a, b) => Number(b.cut.centre) - Number(a.cut.centre) || b.cut.l - a.cut.l || b.cut.w - a.cut.w,
   () => 0,
 ];
-const AIMS: readonly Aim[] = [({ y, h }) => y + h, ({ y }) => y];
 
-/** Shuffles that come out the same on every phone and every run. */
-function* shuffles(list: readonly One[], many: number): Generator<One[]> {
-  let seed = 0x2f6e2b1;
-  for (let n = 0; n < many; n += 1) {
-    const order = [...list];
-    for (let i = order.length - 1; i > 0; i -= 1) {
-      seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff;
-      const j = (seed >>> 8) % (i + 1);
-      [order[i], order[j]] = [order[j] as One, order[i] as One];
-    }
-    yield order;
-  }
+/** Large pieces first, but not strictly: `loose` says how far a piece may move up or down the order. */
+function shuffled(ones: readonly One[], loose: number, meter: Meter): One[] {
+  return ones
+    .map((one) => ({
+      one,
+      size: (one.cut.l + one.cut.w * 0.3) * (1 + (chance(meter) - 0.5) * loose),
+    }))
+    .sort((a, b) => b.size - a.size)
+    .map(({ one }) => one);
 }
-/** More tries for small jobs, where a try costs next to nothing. */
-const triesFor = (n: number): number => Math.min(60, Math.floor(6000 / (n * n)));
+
+type Result = { readonly spots: readonly Spot[]; readonly length: number; readonly weight: number };
+const shorter = (a: Result, b: Result | null): boolean =>
+  !b || a.length < b.length || (a.length === b.length && a.weight < b.weight);
+const NOISES = [0, 0.1, 0.25, 0.5];
+const MOST_TRIES = 240;
+
+/** Sorted orders first, each with every taste; then shuffled and blurred ones for as long as the budget lasts. */
+function search(cloth: Cloth, pattern: Pattern, ones: readonly One[]): Result {
+  const meter: Meter = { spent: 0, seed: 0x2f6e2b1 };
+  const tallest = ones.reduce((most, o) => Math.max(most, o.cut.l), 0);
+  const step = pattern.V > 0 ? pattern.V : tallest / 4;
+  const slacks = [0, step / 2, step, 2 * step];
+  let best: Result | null = null;
+  const consider = (order: readonly One[], taste: Taste): void => {
+    const spots = layInOrder(cloth, pattern, order, taste, meter);
+    const length = spots.reduce((most, s) => Math.max(most, s.y + s.h), 0);
+    // Of two layouts of one length, the one that sits closer to the cut end leaves the larger remnant.
+    const weight = spots.reduce((sum, s) => sum + s.y + s.h, 0);
+    const result = { spots, length, weight };
+    if (shorter(result, best)) best = result;
+  };
+  const sorted = BY.map((by) => [...ones].sort(by));
+  for (const slack of slacks)
+    for (const order of sorted)
+      if (best === null || meter.spent < BUDGET) consider(order, { slack, alone: 0, noise: 0 });
+  for (let n = 0; ones.length > 1 && n < MOST_TRIES && meter.spent < BUDGET; n += 1) {
+    const order = shuffled(ones, n % 3, meter);
+    const noise = Math.ceil(tallest * (NOISES[(n >> 1) % NOISES.length] as number));
+    const taste =
+      n % 2 === 0
+        ? { slack: 0, alone: Math.ceil(step * 0.6), noise }
+        : { slack: slacks[(n >> 1) % slacks.length] as number, alone: 0, noise };
+    consider(order, taste);
+  }
+  return best ?? { spots: [], length: 0, weight: 0 };
+}
 
 /** Why a piece has no place on this roll at all, or null when it has one. */
 function trouble(cloth: Cloth, pattern: Pattern, cut: Cut, ways: readonly Way[]): Why | null {
@@ -227,20 +297,12 @@ export function lay(cloth: Cloth, cuts: readonly Cut[], run: Run): Laid {
   }
   if (stuck.length > 0) return { ok: false, stuck };
 
-  let best: readonly Spot[] = [];
-  let length = Infinity;
-  let weight = Infinity;
-  const consider = (order: readonly One[]): void => {
-    for (const aim of AIMS) {
-      const spots = layInOrder(cloth, pattern, order, aim);
-      const end = spots.reduce((most, s) => Math.max(most, s.y + s.h), 0);
-      // Of two layouts of one length, the one that sits closer to the cut end leaves the larger remnant.
-      const sum = spots.reduce((n, s) => n + s.y + s.h, 0);
-      if (end < length || (end === length && sum < weight))
-        [best, length, weight] = [spots, end, sum];
-    }
-  };
-  for (const by of BY) consider([...ones].sort(by));
-  if (ones.length > 1) for (const order of shuffles(ones, triesFor(ones.length))) consider(order);
-  return { ok: true, spots: best, length };
+  const free = search(cloth, pattern, ones);
+  // Leave to turn a piece must never cost cloth, so the same job is also laid without it.
+  const base = run === 'railroad';
+  const fixed = ones.map((o) => ({ ...o, ways: o.ways.filter((way) => way.turned === base) }));
+  const loose = ones.some((o) => o.ways.length > 1) && fixed.every((o) => o.ways.length > 0);
+  const kept = loose ? search(cloth, pattern, fixed) : free;
+  const { spots, length } = shorter(free, kept) ? free : kept;
+  return { ok: true, spots, length };
 }

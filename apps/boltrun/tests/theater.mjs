@@ -231,7 +231,12 @@ export const raise = () => register(`data:text/javascript,${encodeURIComponent(h
 
 let root = null;
 let page = null;
+// Every page is another moment, so that a tap on the next one is not taken for the second half of a double tap.
+const clock = Date.now;
+let ahead = 0;
+Date.now = () => clock() + ahead;
 export async function curtain() {
+  ahead += 1000;
   if (root) await act(async () => root.unmount());
   root = null;
 }

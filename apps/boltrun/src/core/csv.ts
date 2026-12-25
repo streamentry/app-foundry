@@ -11,11 +11,12 @@ export const PART_NAMES: Readonly<Record<Part, string>> = {
   other: 'Other',
 };
 
-/** Spreadsheets run a cell that begins with one of these, also behind blanks and in their full-width forms. */
-const FORMULA = /^\s*[=+\-@＝＋－＠]|^[\t\r\n]/;
+/** Spreadsheets run a cell that begins with one of these, also behind blanks, behind letters nobody sees,
+ * and in their full-width forms. */
+const FORMULA = /^[\s\u00AD\u200B-\u200F\u202A-\u202E\u2060-\u2064]*[=+\-@＝＋－＠]|^[\t\r\n]/;
 function cell(text: string): string {
   const safe = FORMULA.test(text) ? `'${text}` : text;
-  return /[",\r\n]/.test(safe) ? `"${safe.replaceAll('"', '""')}"` : safe;
+  return /[",;\t\r\n]/.test(safe) ? `"${safe.replaceAll('"', '""')}"` : safe;
 }
 const row = (cells: readonly string[]): string => `${cells.map(cell).join(',')}\r\n`;
 const yes = (v: boolean): string => (v ? 'yes' : 'no');

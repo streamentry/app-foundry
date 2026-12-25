@@ -32,6 +32,17 @@ export const sweep = (): void =>
       if (entry instanceof File && entry.name.startsWith(PREFIX)) entry.delete();
   });
 
+/** What a file name may hold of the name of a job. */
+function slug(name: string): string {
+  const letters = name
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-');
+  const short = letters.slice(0, 40).replace(/^-+|-+$/g, '');
+  return short === '' ? '' : `${short}-`;
+}
+
 async function hand(
   title: string,
   type: Type,
@@ -69,12 +80,12 @@ export async function shareText(job: Job): Promise<boolean> {
 }
 /** The mark in front tells spreadsheets that the text is UTF-8. */
 export const shareCsv = (job: Job): Promise<boolean> =>
-  hand('pieces', 'csv', text(`\uFEFF${piecesCsv(job)}`));
+  hand(`${slug(job.name)}pieces`, 'csv', text(`\uFEFF${piecesCsv(job)}`));
 
 export async function sharePdf(job: Job): Promise<boolean> {
   const html = sheetHtml(job);
   if (html === null) return false;
-  return hand('cut-sheet', 'pdf', async (to) => {
+  return hand(`${slug(job.name)}cut-sheet`, 'pdf', async (to) => {
     const { uri } = await Print.printToFileAsync({ html });
     const printed = new File(uri);
     try {

@@ -122,6 +122,11 @@ function answer(said: 'yes' | 'no'): void {
   recall((m) => ({ ...m, answer: said, ignored: 0 }));
   replan();
 }
+/** After too many were ignored: starts counting again. */
+export function wake(): void {
+  recall((m) => ({ ...m, ignored: 0 }));
+  replan();
+}
 export const refuse = (): void => answer('no');
 
 /** The owner has said yes in the app, so now the phone may ask its own question. */
