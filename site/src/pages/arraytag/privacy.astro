@@ -29,6 +29,13 @@ export const prerender = true;
         The camera is used for one thing: finding a barcode in the picture. That happens on the phone. No photo or video is
         taken, stored or sent. The phone asks you before the first use, and you can say no and type every serial instead.
       </p>
+      <p>
+        On Android the barcode is read by ML Kit, a part made by Google that is built into the app. According to Google, ML Kit
+        sends it encrypted technical data for diagnostics and usage analytics: the device model and system version, this
+        app's name and version, how fast and with what settings it ran, error codes, and an identifier of the installation. The
+        switch for usage statistics in Settings does not control that. The iPhone and iPad app does not contain ML Kit. Google lists the data in its <a
+          href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit data disclosure</a>.
+      </p>
 
       <h2>What is kept, and where</h2>
       <p>
@@ -46,7 +53,7 @@ export const prerender = true;
         <tbody>
           <tr><td>Share PDF, Share CSV</td><td>One job: all serials, notes on modules, replaced modules and equipment. The PDF also has the job's name, reference and note and your company name.</td></tr>
           <tr><td>Send summary</td><td>One job: name, reference, day, counts and equipment. No module serials and no notes.</td></tr>
-          <tr><td>Back up</td><td>Every job except the sample, and your settings. The file is not encrypted.</td></tr>
+          <tr><td>Back up</td><td>Every job, and your settings. The sample is left out unless you changed it. The file is not encrypted.</td></tr>
           <tr><td>Save a copy of unreadable jobs</td><td>Jobs that were damaged, as they are. Offered only when there are any.</td></tr>
         </tbody>
       </table>

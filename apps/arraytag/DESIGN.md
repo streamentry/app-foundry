@@ -113,12 +113,12 @@ Do: say where. Say what to do next. Don't: exclamation marks, "oops", guarantees
 Local only. The question is put after the first finished task (a face with every place mapped, or a first hand-over), never at
 launch: "Remind you when a roof is left half mapped?" Three kinds, each with a switch, one time of day:
 
-- **Half mapped** (`gaps`): a job was started and left for two days with empty places or open checks. "Glass without a name. 3
-  places on one roof still have no serial."
-- **Not handed over** (`unsent`): everything is mapped, nothing to check, and no copy has left the phone for three days. "All 24
-  mapped, nobody told. The map is finished and still only on this phone."
-- **One phone** (`copy`): 40 or more serials recorded since the last backup. "If this phone goes off a roof. 212 serials are on
-  it and in no backup."
+- **Half mapped** (`gaps`): a job was started and left for two days with empty places or open checks. "Glass without a name. One
+  roof has 3 places without a serial. You left it 5 days ago."
+- **Not handed over** (`unsent`): everything is mapped, nothing to check, and no copy has left the phone for three days. "Done is not
+  delivered. 24 modules mapped and checked. The PDF is under Hand over."
+- **One phone** (`copy`): 40 or more serials recorded since the last backup. "If this phone goes off a roof. 212 serials go with
+  it. They are in no backup."
 
 What makes them more than reminders: each is a count from the user's own roofs, and each names a consequence only somebody on a
 roof would think of. No job name appears, because it is often an address.

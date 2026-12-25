@@ -27,14 +27,19 @@ a direct clash. This was one search, not a trademark or store-name search.
 Listings and product pages only, as supplied with the task. Nothing was installed or run. Prices, versions and grossing
 rank were not recorded: unknown.
 
-| Alternative                     | Link                                                                                                | What it is                                                                  | Why it differs                                           |
-| ------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | -------------------------------------------------------- |
-| SolarEdge Mapper                | https://apps.apple.com/app/solaredge-mapper/id432768469                                             | Scans SolarEdge optimizer and inverter barcodes into SolarEdge's own layout | One brand, needs their account                           |
-| Raptor Maps serial scanning     | https://raptormaps.com/features/solar-panel-serial-number-scanning                                  | Serial scanning in a platform for utility-scale sites                       | Enterprise, account                                      |
-| Sitemark Field Link             | https://support.sitemark.com/en/articles/16189023-field-link-bulk-serial-number-scanning-user-guide | Bulk scan sessions on a site map                                            | Enterprise, account                                      |
-| Geo Scan (Green Energy Trading) | https://apps.apple.com/us/app/geo-scan/id1061489909                                                 | Scans panel barcodes, checks for duplicates, sends the serials by email     | A list, no roof layout                                   |
-| Enphase Installer App           | none checked                                                                                        | Array map made by scanning Enphase microinverters                           | From prior knowledge only, not looked up. One brand      |
-| Sticker sheet or spreadsheet    | none                                                                                                | The strongest free alternative                                              | No check for repeats, gaps or a sticker in the wrong box |
+| Alternative                     | Link                                                                                                | What it is                                                                    | Why it differs                                               |
+| ------------------------------- | --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| SolarEdge Mapper                | https://apps.apple.com/app/solaredge-mapper/id432768469                                             | Scans SolarEdge optimizer and inverter barcodes into a drawn layout, offline  | One brand, needs their account                               |
+| Raptor Maps serial scanning     | https://raptormaps.com/features/solar-panel-serial-number-scanning                                  | Serial scanning in a platform for utility-scale sites                         | Enterprise, account                                          |
+| Sitemark Field Link             | https://support.sitemark.com/en/articles/16189023-field-link-bulk-serial-number-scanning-user-guide | Fill run on a site map: the next panel is orange, rows or columns first, skip | Enterprise, account and licence. The closest in how it works |
+| Geo Scan (Green Energy Trading) | https://apps.apple.com/us/app/geo-scan/id1061489909                                                 | Scans panel barcodes, checks for duplicates, sends the serials by email       | A list, no roof layout                                       |
+| Enphase Installer App           | none checked                                                                                        | Array map made by scanning Enphase microinverters                             | From prior knowledge only, not looked up. One brand          |
+| Sticker sheet or spreadsheet    | none                                                                                                | The strongest free alternative                                                | No check for repeats, gaps or a sticker in the wrong box     |
+
+The independent review of 2026-12-25 read the pages of SolarEdge Mapper, Geo Scan and Field Link again and corrected two rows. A
+search also named REC SunSnap (https://apps.apple.com/us/app/id1469807327, one brand) and Zeitview Serial ID
+(https://apps.apple.com/us/app/-/id1616012858). Their listings were not opened. The fill run is therefore not new: what is left
+of the difference is that it is free of a brand, an account and a licence.
 
 **Recurring complaint about rivals: unknown.** No reviews were read, so none is claimed.
 
