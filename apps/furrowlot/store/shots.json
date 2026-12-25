@@ -4,7 +4,7 @@
     "path": "/field",
     "appearance": "light",
     "waitMs": 3000,
-    "caption": { "en": "Every bed, drawn to scale by yield" }
+    "caption": { "en": "Every bed to scale, filled by yield" }
   },
   {
     "name": "02-today",
@@ -37,7 +37,7 @@
   {
     "name": "06-bed",
     "path": "/bed?id=t1",
-    "appearance": "dark",
+    "appearance": "light",
     "waitMs": 3000,
     "caption": { "en": "What each bed gave, crop by crop" }
   }
