@@ -76,7 +76,7 @@ rank,queue,family,reference,working_title,next_step,existing_path,target_user,co
 75,Reserve,Family and care,Q26-E03,Babysitter handover sheet,Explore concept,,Parents,Create a temporary routine card with selected contact details,babysitter handover sheet,,,,
 76,Reserve,Home,AF-024,Renovation Snag List,Review project,apps/ideas/home-renovation-punchlist,Home renovators,Document unfinished work per room,home renovation punch list,bidwalk,,,
 77,Reserve,Hobbies and animals,AF-065,Pottery Firing Log,Review project,apps/ideas/ceramic-kiln-notes,Potters,Track glaze and firing outcomes,pottery kiln firing log,,,,
-78,Reserve,Professional,Q26-A21,Rental return inspection,Explore concept,,Equipment renters,Compare outgoing condition against return photos,rental return inspection,,,,
+78,Reserve,Professional,Q26-A21,Rental return inspection,Finish build and device checks,apps/hireshot,Equipment renters,Compare outgoing condition against return photos,rental return inspection,,,,
 79,Reserve,Personal,AF-135,Birthday Reminder: Candleday,Review project,apps/ideas/birthday-reminder,People who forget friends' and family birthdays,Keep birthdays with ages and see who is next,birthday reminder,,birthday reminder,4,
 80,Reserve,Professional,AF-005,Overtime Shift Notes,Review project,apps/ideas/overtime-shift-notes,Hourly workers,Record overtime independently of payroll,overtime hours tracker,shift-calendar,,,
 81,Reserve,Professional,Q26-A22,Parts core return tracker,Finish build and device checks,apps/coreturn,Mobile mechanics,Match returned parts to supplier credits,parts core return tracker,,,,

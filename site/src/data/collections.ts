@@ -153,6 +153,7 @@ export const collections: Collection[] = [
       'pricerung',
       'furrowlot',
       'hatchpar',
+      'hireshot',
       'drytrace',
       'flarecheck',
       'hoistlog',

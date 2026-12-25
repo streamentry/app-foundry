@@ -582,6 +582,32 @@
     "color": "#E9EDEF"
   },
   {
+    "id": "hireshot",
+    "name": "Hireshot",
+    "title": "Hireshot: Rental Return Photos",
+    "tagline": "Equipment hire, before & after",
+    "descriptionShort": "Photograph the digger before it leaves the yard. When it goes back, the first picture lies over the camera as a ghost, so the second is taken from the same spot.",
+    "description": "The excavator goes back on Friday. Was that dent there on Monday? The answer is somewhere in your camera roll, between a birthday and a parking ticket.\n\nHireshot takes every picture twice. Once in the yard, before you sign for the thing. Once when you bring it back, from the same spot, because the first picture lies faintly over the camera and you move until the two agree.\n\nSay you hire a trailer. You walk round it once: front, left, rear, right, and the split board that was split before you came. One thumb on the shutter, and the next view comes up by itself. On a machine there is also the cab, the hour meter and the fuel gauge, with a line for the reading. Drop the views you do not need and add the ones you do.\n\nThree days later you start the return. The app counts down the views that still wait for their second picture. The ghost can be strong, faint or off. Somebody parked against the left side? Skip that view and say why.\n\nThen look at the pairs. Side by side, or in one frame that jumps between then and now while you hold it. If something changed, mark it and write down what.\n\nWant to hand it over on paper? One PDF holds all pairs of a hire with the times from your phone, the readings and your notes. Was there a deposit? The hire stays open until you have written down what came back.\n\nAll this works in a yard without signal. Your pictures are kept on your phone, reduced in size, and a backup file carries them to the next one. There is no account.\n\nPlease expect no more than that: Hireshot does not look for damage itself, records no video, collects no signatures and does not share a hire between phones. A report is your own record from your own phone, and nobody has verified it.\n\nThe app is free and carries no advertising. It sends anonymous usage statistics (app opens, session length, feature counts) to our own server to count monthly active installs. They are not linked to you and not used for tracking, and a switch in Settings turns them off. The language is English for now.",
+    "keywords": [
+      "inspection",
+      "tool hire",
+      "excavator",
+      "trailer",
+      "damage",
+      "deposit",
+      "condition",
+      "checklist",
+      "offline",
+      "pdf"
+    ],
+    "category": "Business",
+    "descriptor": "Rental Return Photos",
+    "ascAppId": null,
+    "bundleId": "app.runlumi.tiniapps.hireshot",
+    "live": false,
+    "color": "#F4F4F2"
+  },
+  {
     "id": "hoistlog",
     "name": "HoistLog",
     "title": "HoistLog: Elevator Maintenance",
