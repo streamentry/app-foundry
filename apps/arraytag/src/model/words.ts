@@ -11,6 +11,9 @@ export const inRow = ({ row, col }: Place): string => `row ${row + 1}, column ${
 const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 
 export const tail = (serial: string): string => serial.slice(-4);
+/** String and position in one: "A12". A point stands between two digits, or A1 at 2 would read like A at 12. */
+export const wiredAs = ({ strand: { label }, pos }: OnString): string =>
+  /\d$/.test(label) ? `${label}.${pos}` : `${label}${pos}`;
 export const group = (serial: string): string => serial.match(/.{1,4}/g)?.join(' ') ?? '';
 
 /** "South, row 1, column 2" */
@@ -39,7 +42,13 @@ export function oddLine(odd: Odd): string {
   return `Sign ${odd.at} is a ${odd.want} on the others.`;
 }
 export const doubtLine = (job: Job, why: Doubt): string =>
-  why.kind === 'twin' ? `Already at ${placeName(job, why.key)}.` : oddLine(why.odd);
+  why.kind === 'twin'
+    ? `Already at ${placeName(job, why.key)}.`
+    : why.kind === 'elsewhere'
+      ? `Already on the job ${why.job}.`
+      : why.kind === 'stem'
+        ? 'This is only the beginning that the others share.'
+        : oddLine(why.odd);
 
 /** Title and detail of one line in the checks. */
 export function checkLine(job: Job, check: Check): readonly [string, string] {

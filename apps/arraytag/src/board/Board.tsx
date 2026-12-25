@@ -6,7 +6,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 import { keyOf, readKey, stringIndex } from '../model/board.ts';
 import type { Check } from '../model/checks.ts';
 import type { Face, Job, Place } from '../model/types.ts';
-import { paneSpeech, tail } from '../model/words.ts';
+import { paneSpeech, tail, wiredAs } from '../model/words.ts';
 import { SIDE, useCalm } from '../ui/look.ts';
 import { T } from '../ui/T.tsx';
 import { Pane } from './Pane.tsx';
@@ -148,7 +148,7 @@ export function Board({
                         height={height}
                         tail={spot === undefined ? '' : tail(spot.serial)}
                         look={on === undefined ? null : on.strand.look}
-                        wired={on === undefined ? '' : `${on.strand.label}${on.pos}`}
+                        wired={on === undefined ? '' : wiredAs(on)}
                         next={next !== null && next.row === r && next.col === c}
                         flagged={flags.has(key)}
                         state={spot?.off !== true ? 'module' : shaping ? 'ghost' : 'gone'}

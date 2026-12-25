@@ -41,15 +41,18 @@ export function oddIn(batch: Batch, serial: string, counted: boolean): Odd | nul
   if (others < ENOUGH) return null;
   const n = (k: string): number => batch.counts.get(k) ?? 0;
   const share = (k: string, of: number): number => n(k) / of;
-  for (const k of batch.counts.keys())
+  // With this many alike it is the pallet of another make, not a mistake.
+  const start = `start ${serial.length} ${serial.slice(0, START)}`;
+  const settled = n(start) - self >= ENOUGH;
+  for (const k of settled ? [] : batch.counts.keys())
     if (k.startsWith('length ') && k !== `length ${serial.length}` && share(k, others) >= MOSTLY)
       return { kind: 'length', want: Number(k.slice(7)) };
   const peers = n(`length ${serial.length}`) - self;
   if (peers < ENOUGH) return null;
   const group = `start ${serial.length} `;
   for (const k of batch.counts.keys())
-    if (k.startsWith(group) && k !== group + serial.slice(0, START) && share(k, peers) >= MOSTLY)
-      return { kind: 'start', want: k.slice(group.length) };
+    if (k.startsWith(group) && k !== start && share(k, peers) >= MOSTLY)
+      return settled ? null : { kind: 'start', want: k.slice(group.length) };
   for (let i = 0; i < serial.length; i += 1)
     for (const want of ['digit', 'letter'] as const)
       if (

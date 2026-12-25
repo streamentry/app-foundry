@@ -37,6 +37,8 @@ export function readLabel(raw: string, type?: string): Label {
   if (inner === null) return { ok: false, why: 'link' };
   const serial = inner.normalize('NFKC').replace(UNSEEN, '').toUpperCase();
   if (serial === '') return { ok: false, why: 'blank' };
+  // Checked again: a blank inside, or a link in a link, may have hidden it. A stored serial has to pass this too.
+  if (LINK.test(serial)) return { ok: false, why: 'link' };
   if (!/^[A-Z0-9][A-Z0-9./_+-]*$/.test(serial)) return { ok: false, why: 'marks' };
   if (serial.length < SHORTEST_SERIAL) return { ok: false, why: 'short' };
   if (serial.length > MOST.serial) return { ok: false, why: 'long' };
@@ -44,20 +46,36 @@ export function readLabel(raw: string, type?: string): Label {
 }
 
 export type Doubt =
-  { readonly kind: 'twin'; readonly key: string } | { readonly kind: 'odd'; readonly odd: Odd };
+  | { readonly kind: 'twin'; readonly key: string }
+  | { readonly kind: 'odd'; readonly odd: Odd }
+  /** The serial is on another job, called this. */
+  | { readonly kind: 'elsewhere'; readonly job: string }
+  /** It is only the beginning that the neighbours share. */
+  | { readonly kind: 'stem' };
 export type Verdict =
   | { readonly kind: 'take'; readonly serial: string }
   | { readonly kind: 'ask'; readonly serial: string; readonly why: Doubt }
   | { readonly kind: 'refuse'; readonly why: Unreadable };
 
 /** Looks at a label before it lands on a place. What is on that place now does not count against it. */
-export function judge(job: Job, faceId: string, place: Place, raw: string, type?: string): Verdict {
+export function judge(
+  job: Job,
+  faceId: string,
+  place: Place,
+  raw: string,
+  type?: string,
+  others: readonly Job[] = [],
+): Verdict {
   const label = readLabel(raw, type);
   if (!label.ok) return { kind: 'refuse', why: label.why };
   const { serial } = label;
   const key = keyOf(faceId, place);
   const twin = modulesOf(job).find((m) => m.key !== key && m.spot.serial === serial);
   if (twin) return { kind: 'ask', serial, why: { kind: 'twin', key: twin.key } };
+  const elsewhere = others.find(
+    (o) => o.id !== job.id && !o.sample && modulesOf(o).some((m) => m.spot.serial === serial),
+  );
+  if (elsewhere) return { kind: 'ask', serial, why: { kind: 'elsewhere', job: elsewhere.name } };
   const face = faceOf(job, faceId);
   const near = face === undefined ? [] : neighbours(job, face).filter((m) => m.key !== key);
   const odd = oddIn(batchOf(near.map((m) => m.spot.serial)), serial, false);
@@ -66,17 +84,36 @@ export function judge(job: Job, faceId: string, place: Place, raw: string, type?
     : { kind: 'ask', serial, why: { kind: 'odd', odd } };
 }
 
+/** The same for the field, where `start` was filled in already. A second tap on the button must not land that alone. */
+export function judgeTyped(
+  job: Job,
+  faceId: string,
+  place: Place,
+  typed: string | null,
+  start: string,
+  others: readonly Job[] = [],
+): Verdict {
+  const raw = typed ?? start;
+  const label = readLabel(raw);
+  return label.ok && label.serial === start
+    ? { kind: 'ask', serial: start, why: { kind: 'stem' } }
+    : judge(job, faceId, place, raw, undefined, others);
+}
+
 /** A camera reports the same label many times a second, and two labels in one picture take turns. */
-export type Sighting = { last: string | null; seen: Map<string, number> };
-export const newSighting = (): Sighting => ({ last: null, seen: new Map() });
+export type Sighting = { readonly seen: Map<string, number> };
+export const newSighting = (): Sighting => ({ seen: new Map() });
 const AWAY_MS = 2500;
 
 /** True when this label was dealt with already and has not been out of the picture since. Remembers the sighting. */
 export function sameLabel(sighting: Sighting, raw: string, now: number): boolean {
   const before = sighting.seen.get(raw);
-  const same = sighting.last === raw || (before !== undefined && now - before < AWAY_MS);
+  const same = before !== undefined && now - before < AWAY_MS;
   for (const [label, when] of sighting.seen) if (now - when >= AWAY_MS) sighting.seen.delete(label);
   sighting.seen.set(raw, now);
-  if (!same) sighting.last = raw;
   return same;
+}
+/** While a question is open nothing is read, but a label that was dealt with is still seen to be there. */
+export function stillThere(sighting: Sighting, raw: string, now: number): void {
+  if (sighting.seen.has(raw)) sighting.seen.set(raw, now);
 }

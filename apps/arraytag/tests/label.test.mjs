@@ -62,7 +62,8 @@ test('one label in front of the camera is one label, however often it is seen', 
   const seen = newSighting();
   assert.equal(sameLabel(seen, 'A1234', 0), false);
   assert.equal(sameLabel(seen, 'A1234', 30), true);
-  assert.equal(sameLabel(seen, 'A1234', 60_000), true, 'also after a long look');
+  for (let t = 60; t <= 60_000; t += 30) sameLabel(seen, 'A1234', t);
+  assert.equal(sameLabel(seen, 'A1234', 60_030), true, 'also after a long look');
   assert.equal(sameLabel(seen, 'B1234', 60_100), false);
   assert.equal(
     sameLabel(seen, 'A1234', 60_200),

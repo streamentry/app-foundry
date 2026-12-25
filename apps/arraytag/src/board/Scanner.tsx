@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AppState, Linking, View } from 'react-native';
 import { CameraView, useCameraPermissions, type BarcodeType } from 'expo-camera';
-import { newSighting, sameLabel } from '../model/label.ts';
+import { newSighting, sameLabel, stillThere } from '../model/label.ts';
 import { Button, IconButton } from '../ui/controls.tsx';
 import { CORNER, useColors } from '../ui/look.ts';
 import { T } from '../ui/T.tsx';
@@ -89,13 +89,10 @@ export function Scanner({
         accessibilityLabel="Camera, reading barcodes"
         barcodeScannerSettings={{ barcodeTypes: KINDS }}
         onMountError={() => setBroken(true)}
-        onBarcodeScanned={
-          paused
-            ? undefined
-            : ({ data, type }) => {
-                if (!sameLabel(sighting.current, data, Date.now())) onCode(data, type);
-              }
-        }
+        onBarcodeScanned={({ data, type }) => {
+          if (paused) stillThere(sighting.current, data, Date.now());
+          else if (!sameLabel(sighting.current, data, Date.now())) onCode(data, type);
+        }}
       />
       <View
         pointerEvents="none"

@@ -1,6 +1,6 @@
 import { readPrefs, type Prefs } from './prefs.ts';
 import type { Job } from './types.ts';
-import { readJob, type Flaw } from './valid.ts';
+import { isMoment, readJob, type Flaw } from './valid.ts';
 
 export const FORMAT = 1;
 /** Thousands of roofs fit. A video picked by mistake does not. */
@@ -28,6 +28,10 @@ function sizeOf(text: string): number {
 /** No text takes more than three bytes for a unit, so most need no counting. */
 const fits = (text: string, most: number): boolean =>
   text.length * 3 <= most || sizeOf(text) <= most;
+
+/** What a backup holds. A sample nobody worked on stays out: the app can make it again. */
+export const forBackup = (jobs: readonly Job[]): Job[] =>
+  jobs.filter((j) => !j.sample || j.changedAt !== j.madeAt);
 
 export function writeBundle(
   jobs: readonly Job[],
@@ -63,8 +67,7 @@ export function readBundle(file: string): BundleRead {
     return no('shape');
   if (doc.format > FORMAT) return no('newer');
   const { madeAt } = doc;
-  if (typeof madeAt !== 'number' || !Number.isFinite(madeAt) || !Array.isArray(doc.jobs))
-    return no('shape');
+  if (!isMoment(madeAt) || !Array.isArray(doc.jobs)) return no('shape');
   const prefs = readPrefs(doc.prefs);
   if (prefs === null) return no('prefs');
   const jobs: Job[] = [];

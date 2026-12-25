@@ -3,7 +3,7 @@ import { inOrder } from './csv.ts';
 import { countJob } from './checks.ts';
 import { sayDay } from './days.ts';
 import type { Day, Face, Job } from './types.ts';
-import { count, GEAR, open, REASON, tail } from './words.ts';
+import { count, GEAR, open, REASON, tail, wiredAs } from './words.ts';
 
 const ESCAPES: Readonly<Record<string, string>> = {
   '&': '&amp;',
@@ -41,7 +41,7 @@ function drawn(face: Face, strings: ReadonlyMap<string, OnString>): string {
       const spot = face.spots[row * face.cols + col];
       if (spot === undefined || spot.off) return '<td class="none"></td>';
       const on = strings.get(keyOf(face.id, { row, col }));
-      const wired = on === undefined ? '' : `<b>${esc(on.strand.label)}${on.pos}</b><br>`;
+      const wired = on === undefined ? '' : `<b>${esc(wiredAs(on))}</b><br>`;
       return `<td${spot.serial === '' ? ' class="empty"' : ''}>${wired}${esc(tail(spot.serial))}</td>`;
     }).join('');
     return `<tr style="height:${Math.floor(height)}px"><th>${row + 1}</th>${panes}</tr>`;
@@ -65,7 +65,7 @@ export function jobPaper(job: Job, { company, today }: { company: string; today:
     const on = strings.get(key);
     return {
       cells: [
-        on === undefined ? '' : `${esc(on.strand.label)}${on.pos}`,
+        on === undefined ? '' : esc(wiredAs(on)),
         esc(face.name),
         String(place.row + 1),
         String(place.col + 1),
@@ -103,7 +103,7 @@ ${job.note.trim() === '' ? '' : `<div>${esc(job.note)}</div>`}</div>`,
           ['Type', 'Make', 'Model', 'Serial'],
           job.gear.map((g) => [GEAR[g.kind], esc(g.make), esc(g.model), code(g.serial)]),
         )}`,
-    `<p class="small">Letter and number: string and position. Below: the last four signs of the serial. Rows and columns are counted from the top left of each drawing. Serials as recorded by the installer; not a test or inspection report. Printed ${sayDay(today)}.</p>`,
+    `<p class="small">Above: string and position. Below: the last four signs of the serial. Rows and columns are counted from the top left of each drawing. Serials as recorded by the installer; not a test or inspection report. Printed ${sayDay(today)}.</p>`,
   ];
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${esc(job.name)}</title><style>${STYLE}</style></head><body>${parts.join('\n')}</body></html>`;
 }

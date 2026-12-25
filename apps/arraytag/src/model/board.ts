@@ -10,8 +10,9 @@ export const BARE: Spot = Object.freeze({
 });
 
 export const keyOf = (faceId: string, { row, col }: Place): string => `${faceId}/${row}/${col}`;
+/** Only as `keyOf` writes it: "S/00/1" would be a second name for "S/0/1". */
 export function readKey(key: string): { readonly faceId: string; readonly place: Place } | null {
-  const m = /^(.+)\/(\d{1,2})\/(\d{1,2})$/.exec(key);
+  const m = /^(.+)\/(0|[1-9]\d?)\/(0|[1-9]\d?)$/.exec(key);
   return m?.[1] === undefined
     ? null
     : { faceId: m[1], place: { row: Number(m[2]), col: Number(m[3]) } };

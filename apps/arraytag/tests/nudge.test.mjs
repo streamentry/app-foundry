@@ -123,9 +123,36 @@ test('lines rotate and never come twice in a row', () => {
 
 test('opening the app settles what fired: answered if it was fresh, ignored if not', () => {
   const waiting = [
-    { at: NOW - 9 * DAY, day: TODAY, kind: 'gaps', line: 0, subject: 'a', title: '', body: '' },
-    { at: NOW - DAY, day: TODAY, kind: 'copy', line: 1, subject: 'copy', title: '', body: '' },
-    { at: NOW + DAY, day: TODAY, kind: 'copy', line: 2, subject: 'copy', title: '', body: '' },
+    {
+      at: NOW - 9 * DAY,
+      day: plus(TODAY, -9),
+      hour: 10,
+      kind: 'gaps',
+      line: 0,
+      subject: 'a',
+      title: '',
+      body: '',
+    },
+    {
+      at: NOW - DAY,
+      day: plus(TODAY, -1),
+      hour: 10,
+      kind: 'copy',
+      line: 1,
+      subject: 'copy',
+      title: '',
+      body: '',
+    },
+    {
+      at: NOW + DAY,
+      day: plus(TODAY, 1),
+      hour: 10,
+      kind: 'copy',
+      line: 2,
+      subject: 'copy',
+      title: '',
+      body: '',
+    },
   ];
   const m = visit({ ...NO_MEMORY, waiting }, NOW);
   assert.deepEqual(

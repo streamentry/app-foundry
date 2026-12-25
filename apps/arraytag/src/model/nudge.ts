@@ -124,7 +124,8 @@ export function planNudges(input: NudgeInput): Waiting[] {
       return full.charAt(0).toUpperCase() + full.slice(1);
     };
     const { title, body } = LINES[kind][line] ?? { title: '', body: '' };
-    plan.push({ at: at(day, hour), day, kind, line, subject, title: say(title), body: say(body) });
+    const when = { at: at(day, hour), day, hour };
+    plan.push({ ...when, kind, line, subject, title: say(title), body: say(body) });
     left.splice(left.indexOf(reason), 1);
     before = day;
     ignored += 1;

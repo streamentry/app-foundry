@@ -2,7 +2,13 @@ import { Platform } from 'react-native';
 import { Directory, File, Paths } from 'expo-file-system';
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
-import { MOST_BYTES, readBundle, writeBundle, type BundleRead } from '../model/bundle.ts';
+import {
+  forBackup,
+  MOST_BYTES,
+  readBundle,
+  writeBundle,
+  type BundleRead,
+} from '../model/bundle.ts';
 import { isDone } from '../model/checks.ts';
 import { jobCsv } from '../model/csv.ts';
 import { dayOf } from '../model/days.ts';
@@ -96,8 +102,7 @@ export async function giveCsv(job: Job): Promise<boolean> {
 
 export async function giveBackup(): Promise<'given' | 'failed' | 'too-big'> {
   const now = Date.now();
-  const jobs = store().jobs.filter((j) => !j.sample);
-  const file = writeBundle(jobs, store().prefs, now);
+  const file = writeBundle(forBackup(store().jobs), store().prefs, now);
   if (!file.ok) return 'too-big';
   if (!(await send(`arraytag-backup-${dayOf(new Date(now))}`, 'json', written(file.text))))
     return 'failed';

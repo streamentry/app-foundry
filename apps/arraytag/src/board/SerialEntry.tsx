@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { AccessibilityInfo, View } from 'react-native';
 import { Icon } from '@foundry/icons';
 import { keyOf } from '../model/board.ts';
-import { judge, type Verdict } from '../model/label.ts';
+import { store } from '../keep/roofs.ts';
+import { judge, judgeTyped, type Verdict } from '../model/label.ts';
 import { stem } from '../model/pattern.ts';
 import { MOST, type Face, type Job, type Place } from '../model/types.ts';
 import { doubtLine, group, UNREADABLE } from '../model/words.ts';
@@ -25,6 +26,7 @@ export function SerialEntry({
   verb,
   onSerial,
   onShow,
+  wrong = null,
 }: {
   readonly job: Job;
   readonly face: Face;
@@ -36,12 +38,14 @@ export function SerialEntry({
   readonly onSerial: (serial: string) => boolean;
   /** Leads to the place that already has this serial. */
   readonly onShow: ((key: string) => void) | null;
+  /** The serial that is being corrected, to change a sign in it and not to type it all again. */
+  readonly wrong?: string | null;
 }) {
   const p = useColors();
   const count = useCount();
   const [camera, setCamera] = useState(false);
   /** Null until somebody types: then the field offers the beginning that the neighbours share. */
-  const [typed, setTyped] = useState<string | null>(null);
+  const [typed, setTyped] = useState<string | null>(wrong);
   const [verdict, setVerdict] = useState<{ readonly at: string; readonly is: Verdict } | null>(
     null,
   );
@@ -55,8 +59,7 @@ export function SerialEntry({
     setVerdict(null);
     setTyped(null);
   };
-  const meet = (raw: string, type?: string): void => {
-    const is = judge(job, face.id, place, raw, type);
+  const meet = (is: Verdict): void => {
     if (is.kind === 'take') return take(is.serial);
     heldBack();
     setVerdict({ at: here, is });
@@ -64,6 +67,7 @@ export function SerialEntry({
     AccessibilityInfo.announceForAccessibility(line);
   };
 
+  const type = (): void => meet(judgeTyped(job, face.id, place, typed, start, store().jobs));
   const asking = open?.kind === 'ask' ? open : null;
   const twin = asking?.why.kind === 'twin' ? asking.why.key : null;
   // The strip stays while a question is open. Taking it away would forget which label was seen, and ask again at once.
@@ -71,7 +75,7 @@ export function SerialEntry({
     <Scanner
       paused={asking !== null}
       again={again}
-      onCode={meet}
+      onCode={(raw, kind) => meet(judge(job, face.id, place, raw, kind, store().jobs))}
       onClose={() => setCamera(false)}
     />
   ) : null;
@@ -120,7 +124,7 @@ export function SerialEntry({
               setTyped(t);
               setVerdict(null);
             }}
-            onSubmitEditing={() => meet(typed ?? start)}
+            onSubmitEditing={type}
           />
         </View>
         {camera ? null : (
@@ -133,7 +137,7 @@ export function SerialEntry({
             }}
           />
         )}
-        <Button look="main" icon="check" label={verb} onPress={() => meet(typed ?? start)} />
+        <Button look="main" icon="check" label={verb} onPress={type} />
       </View>
       {open?.kind === 'refuse' ? (
         <View style={{ flexDirection: 'row', gap: 6, alignItems: 'center' }}>

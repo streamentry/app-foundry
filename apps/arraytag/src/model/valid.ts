@@ -53,8 +53,12 @@ function whole(v: unknown, most: number, least = 0): number {
   need(typeof v === 'number' && Number.isInteger(v) && v >= least && v <= most);
   return v;
 }
+/** The end of the year 9999. Beyond it a calendar gives no day, and the reminders would trip over it. */
+const LAST_MOMENT = 253_402_300_799_999;
+export const isMoment = (v: unknown): v is number =>
+  typeof v === 'number' && v >= 0 && v <= LAST_MOMENT;
 function moment(v: unknown): number {
-  need(typeof v === 'number' && Number.isFinite(v) && v >= 0);
+  need(isMoment(v));
   return v;
 }
 function day(v: unknown): string {

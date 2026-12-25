@@ -153,6 +153,15 @@ const holds = (s: Spot): boolean => s.serial !== '' || s.swaps.length > 0 || s.n
 const dropKeys = (strands: readonly Strand[], gone: (key: string) => boolean): Strand[] =>
   strands.map((s) => (s.path.some(gone) ? { ...s, path: s.path.filter((k) => !gone(k)) } : s));
 
+/** How many places on strings a smaller size would cut off. They hold no serial, so nothing else would tell. */
+export function wiredBeyond(job: Job, faceId: string, rows: number, cols: number): number {
+  const cut = (key: string): boolean => {
+    const read = readKey(key);
+    return read?.faceId === faceId && !inside({ rows, cols }, read.place);
+  };
+  return job.strands.flatMap((s) => s.path).filter(cut).length;
+}
+
 /** Rows and columns are added and removed at the far end. A place with anything written on it is never cut off. */
 export function sizeFace(
   job: Job,
@@ -302,9 +311,9 @@ export function addStrand(
   { id, label, planned }: Pick<Strand, 'id' | 'label' | 'planned'>,
   now: number,
 ): Outcome {
+  if (job.strands.length >= MOST.strands) return no('full');
   const trouble = job.strands.some((s) => s.id === id) ? 'same-name' : labelTrouble(job, label);
   if (trouble !== null) return no(trouble);
-  if (job.strands.length >= MOST.strands) return no('full');
   const used = new Set(job.strands.map((s) => s.look));
   let look = 0;
   while (used.has(look)) look += 1;

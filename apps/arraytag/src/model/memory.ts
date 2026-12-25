@@ -1,4 +1,4 @@
-import { dayOf, isDay } from './days.ts';
+import { at as momentOf, dayOf, isDay } from './days.ts';
 import { LINES, type NudgeKind } from './nudgeLines.ts';
 import type { Day } from './types.ts';
 
@@ -12,6 +12,7 @@ export type Fired = {
 };
 export type Waiting = Omit<Fired, 'answered'> & {
   readonly day: Day;
+  readonly hour: number;
   readonly title: string;
   readonly body: string;
 };
@@ -41,7 +42,9 @@ const HABIT = 3;
 
 /** The app is open: every nudge whose time has passed is history, and the latest one was answered if it was recent. */
 export function visit(memory: Memory, now: number): Memory {
-  const fired = memory.waiting.filter((w) => w.at <= now);
+  // iOS goes by the clock on the wall, so after a flight one may have come before the moment it was planned for.
+  const due = memory.waiting.map((w) => ({ ...w, at: Math.min(w.at, momentOf(w.day, w.hour)) }));
+  const fired = due.filter((w) => w.at <= now);
   const latest = Math.max(...fired.map((w) => w.at));
   const done = fired.map(({ at, kind, line, subject }): Fired => {
     return { at, kind, line, subject, answered: at === latest && now - at < FRESH_MS };
@@ -55,7 +58,7 @@ export function visit(memory: Memory, now: number): Memory {
     lastVisit: today,
     hours: again ? memory.hours : [...memory.hours, date.getHours()].slice(-KEEP_HOURS),
     past: [...memory.past, ...done].slice(-KEEP_PAST),
-    waiting: memory.waiting.filter((w) => w.at > now),
+    waiting: memory.waiting.filter((_, i) => (due[i]?.at ?? 0) > now),
   };
 }
 
@@ -102,10 +105,11 @@ export function readMemory(text: string | null): Memory {
     }),
     waiting: each(m.waiting, (x) => {
       const f = fired(x);
-      const { day, title, body } = (x ?? {}) as Raw;
+      const { day, hour, title, body } = (x ?? {}) as Raw;
       if (f === null || !isDay(day) || typeof title !== 'string' || typeof body !== 'string')
         return null;
-      return { ...f, day, title, body };
+      if (!isNumber(hour)) return null;
+      return { ...f, day, hour, title, body };
     }),
     copiedAt: isNumber(m.copiedAt) ? m.copiedAt : null,
   };
