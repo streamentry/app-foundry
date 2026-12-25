@@ -48,6 +48,8 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] UX-06 Back, cancel, dismiss, undo, and confirmation behave predictably. A person can recover from an accidental action without losing unrelated work.
 - [ ] UX-91 A new handover is pre-filled from the last non-withdrawn handover (place, children still in Settings, scheduled clock time on today) and says so; edits never use defaults. Unit tests: `tests/defaults.test.mjs` (2026-12-18). Device: not run.
 - [ ] UX-92 Home shows a 30-day handover line (symbol, number, word per outcome; withdrawn excluded); tapping it selects Late. Unit tests: `tests/timeline.test.mjs` (2026-12-18). Device: not run.
+- [ ] UX-93 Shared expenses shows status chips (Owed, Requested, Disputed, Closed; symbol, word, count; spoken count and open amount) when two or more statuses are in use; a chip filters the list and withdrawn expenses never count. Unit tests: `tests/ledger.test.mjs` (2026-12-26). Device: not run.
+- [ ] UX-94 The week strip steps to earlier weeks (Earlier week / Later week, 44pt, up to 52 weeks back) and reads the shown range; chevrons follow the layout direction. Unit tests: `tests/timeline.test.mjs` (2026-12-26). Device and RTL: not run.
 
 ## DSN — Design and visual craft
 
@@ -100,6 +102,7 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] DATA-06 Check resource and write failures relevant to the app, including low storage or interruption during a save. Preserve the last valid state and communicate the failure clearly.
 - [ ] DATA-07 (If the app makes domain-sensitive calculations) Verify precision, units, rounding, boundary values, and the app's documented business invariants against independent expected values.
 - [ ] DATA-90 Leaving a changed handover, incident, expense, note or withdraw form asks "Discard changes?"; Save and unchanged forms do not ask. Change detection unit-tested in `tests/dirty.test.mjs` (2026-12-18). Device: not run.
+- [ ] DATA-91 Settings shows when a backup file was last made ("No backup file yet", "today", "N days ago"), with a warning symbol after 30 days once entries exist; delete all clears it. Unit tests: `tests/backupAge.test.mjs` (2026-12-26). Device: not run.
 
 ## PERF — Performance and resources
 
@@ -129,7 +132,8 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] STORE-05 Verify pricing and purchase behavior match the approved monetization model. A free launch without approved billing has no purchase SDK, paywall, limits tied to payment, or subscription claims.
 - [ ] STORE-06 (If billing is approved) Test purchase, pending, cancellation, unavailable products, restore, expiry, and reinstall in the store test environment. Check disclosures and data access when entitlement changes.
 - [ ] STORE-07 Verify store notes, supported devices and locales, and contact or recovery paths are current and that any unpublished prototype functions are absent from claims.
-- [ ] STORE-90 Translated listings (17 locales, `store-locales.cjs`) say the screens are in English and keep the English limits (not tamper-proof, no legal advice, no messaging). Native-speaker review: not run. App Review notes carry the numbered 2.1 answers (`purpose`, `audience`, `regulated`).
+- [ ] STORE-90 Translated listings (38 locales since 2026-12-26; 17 before, `store-locales.cjs`) say the screens are in English and keep the English limits (not tamper-proof, no legal advice, no messaging). Native-speaker review: not run. App Review notes carry the numbered 2.1 answers (`purpose`, `audience`, `regulated`).
+- [ ] STORE-91 Demo builds (`EXPO_PUBLIC_DEMO_SEED=1`) open the handover form, a revised entry, Shared expenses or the report with the shared `-DemoRoute /handover-form|/entry|/expenses|/report` argument (`store/shots.json`, `scripts/store/capture-screenshots.mjs`). Unit tests: `tests/demo.test.mjs` (2026-12-26). Captures: not run.
 
 ## REL — Verification and release
 

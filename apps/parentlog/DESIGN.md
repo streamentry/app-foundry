@@ -22,7 +22,7 @@ late handovers are visible as gaps. The tone is a notebook, not a case file. Wha
 revisions instead of overwrites, integer cents, and no claim the record proves anything.
 
 **Distinct content hierarchy / primary action flow:**
-1. Home: week strip (seven days, handover dot states) over the timeline, newest at top. Primary action: Log, which
+1. Home: week strip (seven days, handover dot states; Earlier week / Later week buttons step back up to 52 weeks and a header reads the range) over the timeline, newest at top. Primary action: Log, which
    opens a three-way picker: Handover, Incident, Expense (plus Note). Under the week strip, one muted line counts the
    last 30 days of handovers by outcome (symbol + number + word, zeros left out); tapping it shows Late.
 2. Handover: scheduled time, actual time (default now), place label, child(ren), outcome. Late minutes =
@@ -42,7 +42,8 @@ revisions instead of overwrites, integer cents, and no claim the record proves a
 6. Share: dated PDF for a chosen range (entries in time order, revision marks, expense table and balance), footer
    "Created by the user in ParentLog on <date>. Not verified by any third party." CSV of all entries.
 7. App lock: optional device biometrics/passcode via `expo-local-authentication`; screenshots are not blocked.
-8. Settings: children (first names), other parent label, grace minutes, split share, currency, JSON backup and restore
+8. Shared expenses: the balance panel, then status chips (Owed, Requested, Disputed, Closed with symbol, word and count) that filter the list when two or more statuses are in use.
+9. Settings: under Your data, one muted line says when a backup file was last made, with a warning symbol after 30 days; children (first names), other parent label, grace minutes, split share, currency, JSON backup and restore
    (whole collection validated; malformed or oversized rejected; no merge without confirmation), CSV export, delete
    all data (confirmed twice), privacy and support links, scope note: "A personal record. Not legal advice."
 

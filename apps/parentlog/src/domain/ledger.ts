@@ -47,6 +47,42 @@ export function computeBalance(entries: readonly Entry[]): Balance {
   return { netMinor: owedToMe - iOwe, owedToMeMinor: owedToMe, iOweMinor: iOwe, disputedMinor: disputed, openCount };
 }
 
+export type ExpenseGroup = 'OWED' | 'REQUESTED' | 'DISPUTED' | 'CLOSED';
+
+export interface ExpenseGroupTotal {
+  readonly group: ExpenseGroup;
+  readonly count: number;
+  readonly amountMinor: number;
+}
+
+const EXPENSE_GROUP_ORDER: readonly ExpenseGroup[] = ['OWED', 'REQUESTED', 'DISPUTED', 'CLOSED'];
+
+/** Settled and waived expenses are closed; every other reimbursement state maps to its own group. */
+export function expenseGroup(e: ExpenseEntry): ExpenseGroup {
+  switch (e.reimbursement) {
+    case 'SETTLED':
+    case 'WAIVED':
+      return 'CLOSED';
+    default:
+      return e.reimbursement;
+  }
+}
+
+/** Counts and sums live expenses (withdrawn ones excluded) per status group, in display order, omitting empty groups. */
+export function expenseStatusGroups(entries: readonly Entry[]): ExpenseGroupTotal[] {
+  const totals = new Map<ExpenseGroup, { count: number; amountMinor: number }>();
+  for (const e of entries) {
+    if (e.kind !== 'expense' || e.withdrawn !== null) continue;
+    const group = expenseGroup(e);
+    const prev = totals.get(group) ?? { count: 0, amountMinor: 0 };
+    totals.set(group, { count: prev.count + 1, amountMinor: prev.amountMinor + e.amountMinor });
+  }
+  return EXPENSE_GROUP_ORDER.flatMap((group) => {
+    const t = totals.get(group);
+    return t ? [{ group, count: t.count, amountMinor: t.amountMinor }] : [];
+  });
+}
+
 export type BalanceDirection = 'owedToMe' | 'iOwe' | 'even';
 
 export function balanceDirection(netMinor: number): BalanceDirection {

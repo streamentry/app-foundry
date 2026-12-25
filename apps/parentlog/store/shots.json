@@ -1,0 +1,37 @@
+[
+  {
+    "name": "01-home",
+    "path": "/",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "Every handover, one quiet timeline" }
+  },
+  {
+    "name": "02-handover",
+    "path": "/handover-form",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "Log a handover in seconds" }
+  },
+  {
+    "name": "03-entry",
+    "path": "/entry",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "Edits are kept as revisions" }
+  },
+  {
+    "name": "04-expenses",
+    "path": "/expenses",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "Shared costs, to the cent" }
+  },
+  {
+    "name": "05-report",
+    "path": "/report",
+    "appearance": "dark",
+    "waitMs": 3000,
+    "caption": { "en": "A dated PDF when you need one" }
+  }
+]
