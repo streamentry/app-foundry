@@ -6,6 +6,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { analyticsPolicyProblems } from './analytics-policy.mjs';
 
 const ORIGIN = 'https://runlumi.app';
 const BASE = '/apps';
@@ -31,10 +32,11 @@ const walk = (dir) =>
   );
 const pages = walk(join(root, 'apps')).filter((f) => f.endsWith('.html'));
 const problems = [];
-const sourceHeaders = readFileSync(fileURLToPath(new URL('../public/_headers', import.meta.url)), 'utf8');
-if (!sourceHeaders.includes('https://www.googletagmanager.com') || !sourceHeaders.includes('https://www.google-analytics.com')) {
-  problems.push('site CSP must allow Google Analytics script and requests');
-}
+problems.push(
+  ...analyticsPolicyProblems(readFileSync(join(root, '_headers'), 'utf8')).map(
+    (m) => `_headers: ${m}`,
+  ),
+);
 const indexable = new Set();
 const definedIds = new Set();
 const idRefs = [];
@@ -60,7 +62,8 @@ for (const file of pages) {
   const p = (msg) => problems.push(`${rel}: ${msg}`);
   const is404 = rel.endsWith('/404.html');
   if (!html.includes('landing-analytics.js')) p('missing sitewide Google Analytics tag');
-  if (!/<main[\s\S]*class="analytics-disclosure"[\s\S]*<\/main>/.test(html)) p('missing analytics disclosure inside main');
+  if (!/<main[\s\S]*class="analytics-disclosure"[\s\S]*<\/main>/.test(html))
+    p('missing analytics disclosure inside main');
   for (const url of GAME_SITES) if (!html.includes(`<a href="${url}"`)) p(`missing link to ${url}`);
   const h1s = html.match(/<h1[\s>]/g) ?? [];
   if (h1s.length !== 1) p(`expected one <h1>, found ${h1s.length}`);
@@ -89,7 +92,8 @@ for (const file of pages) {
       const isProduct = appIds.has(id) && sub === 'index.html';
       if (isProduct) {
         // Every app page shows both stores: a link where the app is public, and "soon" where it is not.
-        const links = html.match(/<ul class="store-links store-links-large[\s\S]*?<\/ul>/)?.[0] ?? '';
+        const links =
+          html.match(/<ul class="store-links store-links-large[\s\S]*?<\/ul>/)?.[0] ?? '';
         for (const [store, url] of [
           ['App Store', appStoreFacts[id]?.storeUrl],
           ['Google Play', playLive[id]],

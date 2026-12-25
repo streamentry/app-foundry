@@ -24,7 +24,7 @@
     "site:facts": "node site/scripts/fetch-store-facts.mjs",
     "site:play": "node site/scripts/fetch-play-state.mjs",
     "site:indexnow": "node site/scripts/indexnow.mjs",
-    "site:test": "node --test site/scripts/tests/indexnow-plan.test.mjs site/scripts/tests/sister-sections.test.mjs",
+    "site:test": "node --test site/scripts/tests/indexnow-plan.test.mjs site/scripts/tests/sister-sections.test.mjs site/scripts/tests/analytics-policy.test.mjs",
     "site:catalog": "node site/scripts/build-catalog.mjs",
     "site:preview": "npm run site:build && wrangler dev --config site/dist/server/wrangler.json",
     "site:deploy": "node site/scripts/check-deploy.mjs && npm run site:build && npm run site:verify && node site/scripts/wrap-worker.mjs && node site/scripts/indexnow.mjs --plan && wrangler deploy --config site/dist/server/wrangler.json && node site/scripts/indexnow.mjs --after-deploy",
