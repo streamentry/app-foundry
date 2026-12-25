@@ -52,7 +52,7 @@ for (const id of targets) {
   assert.equal(expo.ios.privacyManifests?.NSPrivacyTracking, false, `${id}: no tracking`);
   // Usage statistics (docs/TELEMETRY.md): product interaction and device ID, not linked, not tracking.
   const collected = expo.ios.privacyManifests?.NSPrivacyCollectedDataTypes ?? [];
-  for (const type of ['ProductInteraction', 'DeviceID']) {
+  for (const type of ['ProductInteraction', 'DeviceID', 'CoarseLocation']) {
     const entry = collected.find((c) => c.NSPrivacyCollectedDataType === `NSPrivacyCollectedDataType${type}`);
     assert.ok(entry, `${id}: privacy manifest declares ${type}`);
     assert.equal(entry.NSPrivacyCollectedDataTypeLinked, false, `${id}: ${type} not linked`);

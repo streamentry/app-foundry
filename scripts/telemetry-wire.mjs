@@ -28,6 +28,8 @@ const collected = (type) => ({
 export const COLLECTED_DATA_TYPES = [
   collected('NSPrivacyCollectedDataTypeProductInteraction'),
   collected('NSPrivacyCollectedDataTypeDeviceID'),
+  // The service stores the country it works out from the request's IP address.
+  collected('NSPrivacyCollectedDataTypeCoarseLocation'),
 ];
 
 export function appDirs() {

@@ -42,12 +42,12 @@ Use this wording, translated, wherever an app describes its data. Keep claims th
 
 - Data Used to Track You: **none**.
 - Data Linked to You: **none**.
-- Data Not Linked to You: **Usage Data → Product Interaction** (purpose: Analytics) and **Identifiers → Device ID** (purpose: Analytics; a random install ID, not a hardware or advertising ID).
-- `app.json` `expo.ios.privacyManifests.NSPrivacyCollectedDataTypes` declares the same two types, not linked, no tracking (`npm run telemetry:wire` adds them).
+- Data Not Linked to You: **Usage Data → Product Interaction** (purpose: Analytics), **Identifiers → Device ID** (purpose: Analytics; a random install ID, not a hardware or advertising ID) and **Location → Coarse Location** (purpose: Analytics; the service stores the two-letter country it works out from the request's IP address, never the address itself).
+- `app.json` `expo.ios.privacyManifests.NSPrivacyCollectedDataTypes` declares the same three types, not linked, no tracking (`npm run telemetry:wire` adds them).
 
 ### Google Play Data safety
 
-- Data collected: **App activity → App interactions**; **Device or other IDs**. Purpose: Analytics.
+- Data collected: **App activity → App interactions**; **Device or other IDs**; **Location → Approximate location** (the country, inferred from the IP address, which Google says must be disclosed). Purpose: Analytics.
 - Shared with third parties: **no**. Encrypted in transit: **yes**.
 - Collection can be turned off in Settings. Whether to answer "optional" or "required" is a Play Console choice for the owner: the switch exists, but collection starts on by default.
 - Deletion: the operator can delete an install's data (`POST /v1/delete-install`); there is no in-app request flow.
