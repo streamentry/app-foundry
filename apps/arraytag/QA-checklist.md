@@ -164,7 +164,7 @@ Added for this app's own risks. All are open: no simulator, emulator or device h
 - [ ] NAT-92 Camera permission: refused, refused for good, taken away while the app is open, camera used by another app. Typing works in each case.
 - [ ] NAT-93 Android back puts the tool down first, then leaves the roof.
 - [ ] NAT-94 Pinch and pan on the board at once, on both systems. The pinch and the two scroll views have not been tried together. The zoom buttons are the way out if they fight.
-- [ ] NAT-95 Play: the camera permission may hide the app from devices without a camera. Check the device list, and mark the camera as not required if it does.
+- [ ] NAT-95 Play: `plugins/optional-camera.js` marks the camera as not required. Check the merged manifest of the first native build, and the device list in the Play Console.
 - [ ] A11Y-90 VoiceOver and TalkBack: a pane reads "Row 2, column 3, string A position 5, serial ending 4821"; panes outside the picture can be reached; after a scan the place and the next place are read out.
 - [ ] A11Y-91 Largest text size: panes, tray and tool buttons on the smallest phone. The tray may take up to 62% of the height and scrolls.
 - [ ] A11Y-92 Right-to-left: words mirror, the board does not.

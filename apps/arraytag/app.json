@@ -89,7 +89,8 @@
           "color": "#B4450B"
         }
       ],
-      "@react-native-community/datetimepicker"
+      "@react-native-community/datetimepicker",
+      "./plugins/optional-camera.js"
     ],
     "platforms": ["ios", "android"],
     "owner": "locuno"
