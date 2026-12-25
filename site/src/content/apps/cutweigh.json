@@ -1,0 +1,59 @@
+{
+  "id": "cutweigh",
+  "primaryQuery": "meat cutting yield calculator",
+  "h1": "Cutweigh: a meat cutting yield calculator for the block",
+  "answer": "Cutweigh is a free cutting-test book for butchers on iPhone, iPad and Android, still being built and not available to download yet. You weigh the piece that came in and every cut that leaves it. The app shows what is still on the block, the yield, the cost of each cut and the prices that lose money. It works offline and needs no account.",
+  "facts": {
+    "price": "Free. No ads and no purchases",
+    "highlight": "Shows the weight still on the block after every cut",
+    "export": "Ticket as text, all tests as CSV, backup file",
+    "reminders": "Rare nudges, asked for after the first closed test"
+  },
+  "bestFor": [
+    "Independent butchers who price their cuts by hand",
+    "Farm shops and small processors that buy sides, primals or whole carcasses",
+    "Comparing two suppliers of the same piece"
+  ],
+  "notFor": [
+    "Reading a scale, printing labels or running a till.",
+    "Looking up standard yields. Every figure is your own weight.",
+    "Food-safety records or carcass grading."
+  ],
+  "steps": [
+    {
+      "title": "Weigh it in",
+      "text": "Name the piece, type its weight and what it cost."
+    },
+    {
+      "title": "Weigh it out",
+      "text": "Tap a name, type the weight, tap Next. The balance falls with every line."
+    },
+    {
+      "title": "Read the costs",
+      "text": "Close the ticket, set shelf prices, and see break-even and margin for each cut."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will Cutweigh be free?",
+      "a": "Yes. It is planned as a free app with no purchases and no ads. It is not available to download yet."
+    },
+    {
+      "q": "Does it work in a cold room without a signal?",
+      "a": "Yes. Tests are stored on the phone, and every sum is done there. No connection is needed to weigh, price, compare or export."
+    },
+    {
+      "q": "Does it tell me what yield I should get?",
+      "a": "No. It has no yield tables and gives no advice. It compares your tests of an item with each other."
+    },
+    {
+      "q": "Can I work in pounds?",
+      "a": "Yes. Choose kilograms or pounds for each new test. Prices are then per kilogram or per pound."
+    },
+    {
+      "q": "What happens to weight that goes missing?",
+      "a": "It stays on the ticket as the last line. When you close the test it is written down as loss, with its share of the piece."
+    }
+  ],
+  "related": ["pricerung", "shelfdue"]
+}
