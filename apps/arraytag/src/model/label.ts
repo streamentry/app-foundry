@@ -27,7 +27,7 @@ function insideOf(raw: string): string | null {
 }
 
 /** Blanks, control characters, and marks that take no room, such as a zero-width space. */
-// eslint-disable-next-line no-control-regex, no-misleading-character-class -- these are what is being removed.
+// eslint-disable-next-line no-control-regex -- these are what is being removed.
 const UNSEEN = /[\s\u0000-\u001f\u007f-\u009f\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff]/g;
 
 /** Turns what was scanned or typed into a serial, or says why it is none. `type` is the kind of barcode, if it was one. */

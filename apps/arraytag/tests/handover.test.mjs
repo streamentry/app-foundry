@@ -9,23 +9,19 @@ import { at, batch, mapped, must, NOW, put, roof, string, TODAY } from './kit.mj
 
 /** A plain CSV reader, written for this test only. */
 function read(csv) {
-  const rows = [[]];
-  let cell = '';
-  let quoted = false;
-  for (let i = 0; i < csv.length; i += 1) {
-    const c = csv[i];
-    if (quoted) {
-      if (c === '"' && csv[i + 1] === '"') ((cell += '"'), (i += 1));
-      else if (c === '"') quoted = false;
-      else cell += c;
-    } else if (c === '"') quoted = true;
-    else if (c === ',') (rows.at(-1).push(cell), (cell = ''));
-    else if (c === '\r') continue;
-    else if (c === '\n') (rows.at(-1).push(cell), rows.push([]), (cell = ''));
-    else cell += c;
+  const rows = [];
+  let row = [];
+  for (const [, quoted, plain, end] of csv.matchAll(
+    /(?:"((?:[^"]|"")*)"|([^",\r\n]*))(,|\r\n|$)/g,
+  )) {
+    if (end === '' && row.length === 0 && plain === '') break;
+    row.push(quoted === undefined ? plain : quoted.replaceAll('""', '"'));
+    if (end !== ',') {
+      rows.push(row);
+      row = [];
+    }
   }
-  if (cell !== '' || rows.at(-1).length > 0) rows.at(-1).push(cell);
-  return rows.filter((r) => r.length > 0);
+  return rows;
 }
 const table = (job) => {
   const [head, ...rows] = read(jobCsv(job));
