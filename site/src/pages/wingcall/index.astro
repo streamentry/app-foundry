@@ -1,0 +1,57 @@
+---
+import ProductPage from '../../components/product/ProductPage.astro';
+
+export const prerender = true;
+---
+
+<ProductPage
+  id="wingcall"
+  title="Wingcall: Recital Planner with Stage Change Times"
+  description="Plan a student recital on your phone: every act on the clock, stage changes worked out for you, and a page that keeps time on the day."
+>
+  <Fragment slot="lede">For the teacher who has promised the caretaker that everybody will be out by five.</Fragment>
+
+  <section class="prose-block">
+    <h2>Where twelve minutes go</h2>
+    <p>Six pieces of three minutes are eighteen minutes of music. This is what Wingcall counts, with its starting times:</p>
+    <ul>
+      <li><strong>Piano, cello, piano, cello, piano, cello.</strong> Five changes of 1:15. The set lasts 24 minutes 15 seconds.</li>
+      <li>
+        <strong>Three piano, then three cello.</strong> One change of 1:15 and four short walks on and off of 0:25. The same
+        music lasts 20 minutes 55 seconds.
+      </li>
+    </ul>
+    <p>
+      Nobody played faster. Over a whole afternoon such minutes decide whether there is time for the photo. Wingcall draws
+      them between the acts, so you can see where they are.
+    </p>
+
+    <h2>What it points out</h2>
+    <p>
+      A student in two acts in a row. An accompanist who also performs. An act that nobody has timed. A long programme with
+      no interval. An end past the time you have the hall. A tap takes you to the act.
+    </p>
+
+    <h2>What comes out on paper</h2>
+    <p>
+      A programme for the seats, with the order, names and pieces and no times. A call sheet for backstage, with times,
+      setups, changes and who waits. After the recital, planned against actual for every act.
+    </p>
+  </section>
+
+  <section class="prose-block" slot="details">
+    <h2>Before you rely on it</h2>
+    <p>
+      The change times it begins with are guesses. Halls differ, and so do pianos on wheels. Time a few changes at the
+      rehearsal and correct them once. One phone holds the book; save a backup file and keep it somewhere else.
+    </p>
+    <p>The app is in English for now.</p>
+    <h2>Price and data</h2>
+    <p>
+      Wingcall is free. Your students' names stay on your phone and leave it only in papers and files that you share. We
+      receive anonymous usage statistics, on from the start, with a switch in Settings. The <a
+        href="/apps/wingcall/privacy/">privacy page</a
+      > says exactly what they are.
+    </p>
+  </section>
+</ProductPage>

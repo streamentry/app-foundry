@@ -57,6 +57,33 @@
     "color": "#F2F0EA"
   },
   {
+    "id": "arraytag",
+    "name": "Arraytag",
+    "title": "Arraytag: Solar Serial Map",
+    "tagline": "Panel serials on a roof layout",
+    "descriptionShort": "Scan a module, and its serial lands on the roof drawing. The frame moves to the next place. Any brand, no account, no signal needed.",
+    "description": "Three years from now, module 7 on string B has a hot spot, and the maker wants its serial number. It is printed on the back, under the glass, on the roof.\n\nArraytag is for writing it down on the day when it was easy.\n\nDRAW THE ROOF\nRows, columns, upright or lying. Tap away the places where the chimney and the skylight are. A house can have twelve faces.\n\nFILL IT\nPick the first place and how you walk: in rows, back and forth, or down the columns. Scan, and the serial lands. The orange frame is already on the next place. The roof stays on screen the whole time, so you see where each one went.\n\nLabel facing the rail? Skip it. Torn? Type it: the beginning that its neighbors share is there already.\n\nLET IT DISAGREE\nThe same serial twice, a letter O among zeros, a module from another pallet, a place left empty, eleven modules on a string of twelve. Arraytag points at the place. You decide.\n\nHAND IT OVER\nA PDF with every face drawn and every serial listed, or a CSV for the office. If something is still open, the page says so.\n\nCOME BACK TO IT\nType the last digits of a serial and see which roof it is on. Swap a module, and the old serial stays in the history with day and reason.\n\nWHAT IT IS NOT\nIt does not talk to inverters or monitoring portals, import layouts, or sync between phones. It does not know whether a serial is genuine and gives no electrical or warranty advice. English only for now.\n\nYOUR ROOFS\nThey are stored on your phone and work without a signal. A backup file goes wherever you send it. Free, without ads or an account.\n\nWe do count how many people use the app: anonymous usage statistics (app opens, session length, feature counts) go to our own server. They are not linked to you and never hold a serial, a name or anything else you enter. Settings has the switch.",
+    "keywords": [
+      "photovoltaic",
+      "module",
+      "barcode",
+      "scanner",
+      "installer",
+      "string",
+      "inverter",
+      "pv",
+      "roof",
+      "offline",
+      "csv"
+    ],
+    "category": "Business",
+    "descriptor": "Solar Serial Map",
+    "ascAppId": null,
+    "bundleId": "app.runlumi.tiniapps.arraytag",
+    "live": false,
+    "color": "#E9EFF1"
+  },
+  {
     "id": "beadmark",
     "name": "BeadMark",
     "title": "BeadMark: Weld Inspection Log",
@@ -110,6 +137,34 @@
     "bundleId": "app.runlumi.tiniapps.bidwalk",
     "live": false,
     "color": "#EFF2EC"
+  },
+  {
+    "id": "boltrun",
+    "name": "Boltrun",
+    "title": "Boltrun: Upholstery Fabric",
+    "tagline": "Yardage calculator with layout",
+    "descriptionShort": "How much cloth for that chair, with a 27 inch repeat? Enter the pieces, see them laid on the roll, and order the length that comes out.",
+    "description": "A chair is fourteen pieces of cloth. The repeat decides how far apart they lie, and the roll is only so wide. Boltrun puts them on the roll and tells you what to order.\n\nYou enter the pieces as you measure them. The pad has the eighths of an inch on it. You enter the cloth: width, repeat, half drop, one way or not. The length to order stands at the top and moves with every change.\n\nTHE ROLL\nEvery piece is drawn to scale, with repeat lines and motifs. Pinch it, drag it, touch a piece and read why it lies there: a motif sits in its middle, its top edge starts on a repeat line, or it matches the rest of its set.\n\nUP THE ROLL OR RAILROADED\nIf the cloth allows both, you see both lengths side by side and pick one.\n\nWELT\nStraight or bias strips come out of the cloth beside the pieces first. Only what is missing adds to the length.\n\nTHE CUT SHEET\nPieces numbered in cutting order, each with its size and its place from the cut end and the left edge. Share it as a PDF with the drawing or as text. The list of pieces comes out as CSV.\n\nALSO\nEight kinds of furniture to start from, with typical sizes that stay marked as typical until you have measured.\nSeam allowance, a percentage for waste, and a spare repeat for rolls that start in the wrong place.\nA price per yard or meter, and what the order costs.\nInches and yards, or centimeters and meters.\nCloth you use often, kept on a shelf.\nA nudge if a quote goes quiet, if you want one.\n\nWHAT IT DOES NOT DO\nIt lays rectangles, not curved shapes, and does not carry a pattern on across a seam or from back to seat. It works by rule: a shorter layout may exist, and a good cutter may find it. Check the layout against the cloth before you cut. It has no invoices, no customer list and no sync between devices.\n\nYour jobs are stored on your device and open without a signal. There is no account, no advertising and nothing to buy. Make a backup file whenever you like.\n\nOne thing we do receive: anonymous usage statistics, which are app opens, session length and feature counts. They go to our own server, are not linked to you and never contain what you enter. You can turn them off in Settings.",
+    "keywords": [
+      "sofa",
+      "couch",
+      "chair",
+      "cushion",
+      "repeat",
+      "railroaded",
+      "yards",
+      "cutting",
+      "reupholster",
+      "welt",
+      "sewing",
+      "offline"
+    ],
+    "category": "Business",
+    "descriptor": "Upholstery Fabric",
+    "ascAppId": null,
+    "bundleId": "app.runlumi.tiniapps.boltrun",
+    "live": false,
+    "color": "#E8EDEF"
   },
   {
     "id": "borderbook",
@@ -580,6 +635,32 @@
     "bundleId": "app.runlumi.tiniapps.hatchpar",
     "live": false,
     "color": "#E9EDEF"
+  },
+  {
+    "id": "hireshot",
+    "name": "Hireshot",
+    "title": "Hireshot: Rental Return Photos",
+    "tagline": "Equipment hire, before & after",
+    "descriptionShort": "Photograph the digger before it leaves the yard. When it goes back, the first picture lies over the camera as a ghost, so the second is taken from the same spot.",
+    "description": "The excavator goes back on Friday. Was that dent there on Monday? The answer is somewhere in your camera roll, between a birthday and a parking ticket.\n\nHireshot takes every picture twice. Once in the yard, before you sign for the thing. Once when you bring it back, from the same spot, because the first picture lies faintly over the camera and you move until the two agree.\n\nSay you hire a trailer. You walk round it once: front, left, rear, right, and the split board that was split before you came. One thumb on the shutter, and the next view comes up by itself. On a machine there is also the cab, the hour meter and the fuel gauge, with a line for the reading. Drop the views you do not need and add the ones you do.\n\nThree days later you start the return. The app counts down the views that still wait for their second picture. The ghost can be strong, faint or off. Somebody parked against the left side? Skip that view and say why.\n\nThen look at the pairs. Side by side, or in one frame that jumps between then and now while you hold it. If something changed, mark it and write down what.\n\nWant to hand it over on paper? One PDF holds all pairs of a hire with the times from your phone, the readings and your notes. Was there a deposit? The hire stays open until you have written down what came back.\n\nAll this works in a yard without signal. Your pictures are kept on your phone, reduced in size, and a backup file carries them to the next one. There is no account.\n\nPlease expect no more than that: Hireshot does not look for damage itself, records no video, collects no signatures and does not share a hire between phones. A report is your own record from your own phone, and nobody has verified it.\n\nThe app is free and carries no advertising. It sends anonymous usage statistics (app opens, session length, feature counts) to our own server to count monthly active installs. They are not linked to you and not used for tracking, and a switch in Settings turns them off. The language is English for now.",
+    "keywords": [
+      "inspection",
+      "tool hire",
+      "excavator",
+      "trailer",
+      "damage",
+      "deposit",
+      "condition",
+      "checklist",
+      "offline",
+      "pdf"
+    ],
+    "category": "Business",
+    "descriptor": "Rental Return Photos",
+    "ascAppId": null,
+    "bundleId": "app.runlumi.tiniapps.hireshot",
+    "live": false,
+    "color": "#F4F4F2"
   },
   {
     "id": "hoistlog",
@@ -1173,5 +1254,61 @@
     "bundleId": "app.runlumi.tiniapps.unitminute",
     "live": false,
     "color": "#F4F1F3"
+  },
+  {
+    "id": "zoneflag",
+    "name": "Zoneflag",
+    "title": "Zoneflag: Sprinkler Zone Map",
+    "tagline": "Heads and valves on your photo",
+    "descriptionShort": "Turn on a station, walk the yard, tap your photo wherever a head comes up. Six stations later you have the map that nobody left you when you bought the house.",
+    "description": "Somebody buried pipes under your lawn, wrote \"zone 4\" on nothing at all, and moved away.\n\nZoneflag is a bundle of marking flags for your phone. Take a picture of the front yard. Turn on station 1. Tap the picture wherever a head comes up. Station 2, the same again. The flags carry the number of the station, each in a color and shape of its own.\n\nNEXT SPRING\nWalk it again. Last year's flags stand there hollow, and each one you tap fills up. Whatever stays hollow did not come up, and Zoneflag asks whether to mark it.\n\nTHE BOX UNDER THE GRASS\nMeasure from two things that will not move: 14 ft 3 in from the garage corner, 6 ft from the driveway edge. The card draws both tapes, and where they cross you dig. Works for valve boxes, the main shut-off, the backflow preventer and wire splices. Feet and inches down to a sixteenth, or meters.\n\nINSIDE THE CONTROLLER DOOR\nOne printed page: number, what it waters, how many heads of which kind, the run time as you noted it. Every picture prints with its flags too.\n\nWHEN SOMETHING BREAKS\nMark the head as leaking, blocked, tilted or not popping up. The mark stays on its flag until you write down the repair, with part and cost if you like.\n\nTHREE SHORT LISTS\nStart-up, mid-season, winterizing. You pick the dates. Zoneflag does not know your weather and does not pretend to.\n\nWHAT IT IS NOT\nNo remote control for your controller, no satellite map, no pipe drawing, no sharing between phones. A photo has perspective, so distances come from your tape and never from the picture.\n\nNo signal at the back fence is fine. There is no account and there are no ads, and all of it is free. Pictures and notes stay on your phone until you share them or make a backup. Anonymous usage statistics (app opens, session length, feature counts, never what you enter) go to our own server unless you turn them off in Settings.",
+    "keywords": [
+      "irrigation",
+      "valve",
+      "box",
+      "finder",
+      "head",
+      "lawn",
+      "yard",
+      "controller",
+      "station",
+      "repair",
+      "winterize",
+      "offline"
+    ],
+    "category": "Utilities",
+    "descriptor": "Sprinkler Zone Map",
+    "ascAppId": null,
+    "bundleId": "app.runlumi.tiniapps.zoneflag",
+    "live": false,
+    "color": "#EDF0EA"
+  },
+  {
+    "id": "wingcall",
+    "name": "Wingcall",
+    "title": "Wingcall: Recital Planner",
+    "tagline": "Running order with real times",
+    "descriptionShort": "When does the recital end, and who should be in the wings? Put the acts in order, see the stage changes counted in, and run the day with one button.",
+    "description": "A recital with twenty short pieces is not twenty short pieces long. Between them somebody moves a stand, lowers the piano stool, waits for a cellist to find the endpin hole. Wingcall counts that too.\n\nPlan it. Add each act with who plays, what, how long, and what stands on stage. The programme appears as a clock: times down the side, long acts taller than short ones, and the stage changes drawn between them. At the top: when it ends, and whether that is before you have to be out of the hall.\n\nMove it. Drag an act and watch the end time change under your finger. Wingcall points out a student who plays twice in a row, an accompanist with two jobs, an act nobody has timed, a long programme with no interval.\n\nAsk for an order. Suggest puts acts with the same setup together, keeps repeat performers apart and leaves your pinned acts where they are. It tells you how many minutes that saves, and why, before you accept it.\n\nRun it. On the day there is one button: start, finish, start. You see who is on, who is next and who should be waiting in the wings, how far behind you are, and the new end time. If the phone restarts, it carries on where it was.\n\nPrint it. A programme for the audience without times. A call sheet for backstage with them. Text for a message, a table for a spreadsheet. Afterwards, planned against actual, act by act.\n\nGood to know: the change times it starts with are guesses, so time a few in your own hall. One phone holds the book; a backup file moves it to another. English only for now.\n\nStudents’ names stay on your phone and appear only in the papers and files you share. No ages, no birth dates, no photos. It is free, with no account and no ads, and works without a signal. We receive anonymous usage statistics (app opens, session length, feature counts, never what you type) unless you switch that off in Settings.",
+    "keywords": [
+      "running",
+      "order",
+      "music",
+      "teacher",
+      "studio",
+      "concert",
+      "program",
+      "stage",
+      "timing",
+      "call",
+      "sheet",
+      "offline"
+    ],
+    "category": "Productivity",
+    "descriptor": "Recital Planner",
+    "ascAppId": null,
+    "bundleId": "app.runlumi.tiniapps.wingcall",
+    "live": false,
+    "color": "#F2F4F1"
   }
 ]

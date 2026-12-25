@@ -1,0 +1,59 @@
+{
+  "id": "arraytag",
+  "primaryQuery": "solar panel serial map",
+  "h1": "Arraytag: a solar panel serial map you fill by scanning",
+  "answer": "Arraytag is a free app for iPhone, iPad and Android that puts each solar module's serial number on a drawing of the roof. Scan or type a serial and it lands on its place, with row, column and string. It points out repeats and gaps, works with any brand and needs neither an account nor a signal.",
+  "facts": {
+    "price": "Free. No ads, nothing to buy in the app",
+    "highlight": "Each serial lands on a drawn roof position",
+    "export": "PDF roof map, CSV, text summary, backup file",
+    "reminders": "A few, about roofs left open, only if you agree"
+  },
+  "bestFor": [
+    "Residential installers who hand a serial map to the customer or the office",
+    "Service technicians who need to know which module has which serial",
+    "Crews that mount several module brands"
+  ],
+  "notFor": [
+    "Solar farms: a face ends at 20 rows by 30 columns.",
+    "Registering warranties or feeding a maker's monitoring portal.",
+    "Checking whether a serial is genuine."
+  ],
+  "steps": [
+    {
+      "title": "Draw the face",
+      "text": "Set rows and columns, then tap away the places where a chimney or skylight is."
+    },
+    {
+      "title": "Scan along",
+      "text": "Choose how you walk. Each serial lands, and the frame moves to the next place."
+    },
+    {
+      "title": "Check and share",
+      "text": "Look at repeats, gaps and string counts, then share the map as a PDF or CSV."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is Arraytag free?",
+      "a": "Yes. There is no paid version, no advertising and no limit on the number of jobs."
+    },
+    {
+      "q": "Does it work on a roof with no signal?",
+      "a": "Yes. Drawing, scanning, checking, searching and making the PDF all happen on the phone."
+    },
+    {
+      "q": "Which barcodes can it read?",
+      "a": "It asks the phone for Code 128, Code 39, Code 93, ITF-14, PDF417, QR and DataMatrix. EAN and UPC codes are recognized and turned down, because they name a product and not a single module. Any serial can also be typed."
+    },
+    {
+      "q": "What happens when a module is replaced?",
+      "a": "The new serial takes the place on the map. The old one is kept behind it with the day and the reason, and searching for it still leads to that place."
+    },
+    {
+      "q": "Can two people work on one map?",
+      "a": "Not at the same time. A map lives on one phone. A backup file can move all jobs to another phone, where it replaces what is there."
+    }
+  ],
+  "related": ["pitchsquare", "hoistlog", "ampbench"]
+}

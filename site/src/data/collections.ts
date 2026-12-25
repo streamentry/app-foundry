@@ -113,7 +113,7 @@ export const collections: Collection[] = [
         text: 'Boats, RVs and rural properties often have no signal. The log must work offline.',
       },
     ],
-    apps: ['acrefolio', 'hullledger', 'rigatlas', 'taillog'],
+    apps: ['acrefolio', 'hullledger', 'rigatlas', 'taillog', 'zoneflag'],
   },
   {
     slug: 'field-service',
@@ -144,6 +144,7 @@ export const collections: Collection[] = [
     ],
     apps: [
       'ampbench',
+      'arraytag',
       'crateback',
       'coreturn',
       'cutweigh',
@@ -153,6 +154,7 @@ export const collections: Collection[] = [
       'pricerung',
       'furrowlot',
       'hatchpar',
+      'hireshot',
       'drytrace',
       'flarecheck',
       'hoistlog',
@@ -187,7 +189,7 @@ export const collections: Collection[] = [
         text: 'Changes and visits should carry a date and, where it matters, a client sign-off.',
       },
     ],
-    apps: ['bidwalk', 'cabquote', 'changeslip', 'paintbid', 'pitchsquare', 'sweepproof'],
+    apps: ['bidwalk', 'cabquote', 'changeslip', 'paintbid', 'pitchsquare', 'sweepproof', 'boltrun'],
   },
   {
     slug: 'professionals',
@@ -216,7 +218,7 @@ export const collections: Collection[] = [
         text: 'Client and income details belong on your device, not in an ad network.',
       },
     ],
-    apps: ['certoak', 'unitminute', 'sololedger'],
+    apps: ['certoak', 'unitminute', 'sololedger', 'wingcall'],
   },
 ];
 

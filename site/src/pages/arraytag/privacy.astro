@@ -1,0 +1,89 @@
+---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Arraytag privacy"
+  description="What the camera does, where your roof maps are kept, what each shared file contains, and which usage statistics we receive."
+  path="/arraytag/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Arraytag · Privacy</p>
+    <h1>Where your roofs and serials go</h1>
+    <p class="updated-line">Effective 25 December 2026</p>
+
+    {!supportEmail && (
+      <aside class="draft-notice" aria-label="Publication status">
+        <strong>Pre-release notice</strong>
+        <p>The privacy contact is not set yet. This page is not ready to serve as the store privacy policy.</p>
+      </aside>
+    )}
+
+    <div class="prose-block">
+      <h2>The camera</h2>
+      <p>
+        The camera is used for one thing: finding a barcode in the picture. That happens on the phone. No photo or video is
+        taken, stored or sent. The phone asks you before the first use, and you can say no and type every serial instead.
+      </p>
+      <p>
+        On Android the barcode is read by ML Kit, a part made by Google that is built into the app. According to Google, ML Kit
+        sends it encrypted technical data for diagnostics and usage analytics: the device model and system version, this
+        app's name and version, how fast and with what settings it ran, error codes, and an identifier of the installation. The
+        switch for usage statistics in Settings does not control that. The iPhone and iPad app does not contain ML Kit. Google lists the data in its <a
+          href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit data disclosure</a>.
+      </p>
+
+      <h2>What is kept, and where</h2>
+      <p>
+        Jobs with their name, reference, day and note; the drawn faces; serials, notes and the history of replaced modules;
+        strings; equipment; your company name and settings. All of it is in a database inside the app on your phone. We have
+        no copy and no account for you. A device backup by Apple or Google may include it.
+      </p>
+      <p>
+        No customer data is asked for. A job name can be an address, though, so choose names with that in mind.
+      </p>
+
+      <h2>What leaves the phone when you share</h2>
+      <table>
+        <thead><tr><th>You tap</th><th>The file or message holds</th></tr></thead>
+        <tbody>
+          <tr><td>Share PDF, Share CSV</td><td>One job: all serials, notes on modules, replaced modules and equipment. The PDF also has the job's name, reference and note and your company name.</td></tr>
+          <tr><td>Send summary</td><td>One job: name, reference, day, counts and equipment. No module serials and no notes.</td></tr>
+          <tr><td>Back up</td><td>Every job, and your settings. The sample is left out unless you changed it. The file is not encrypted.</td></tr>
+          <tr><td>Save a copy of unreadable jobs</td><td>Jobs that were damaged, as they are. Offered only when there are any.</td></tr>
+        </tbody>
+      </table>
+      <p>
+        You choose the receiver in the system's share sheet. The app's own copy of a file is deleted when the sheet closes on
+        iPhone and iPad; on Android before the next one is made, after a restore, or when the app starts.
+      </p>
+
+      <h2>Reminders</h2>
+      <p>
+        They come only after you agree, and the phone times them by itself. They give numbers, for example how many places have
+        no serial. They never show the name of a job.
+      </p>
+
+      <UsageStatistics appName="Arraytag" />
+
+      <h2>Deleting</h2>
+      <p>
+        You can delete a module's serial, a face or a whole job in the app. Deleting the app deletes everything in it. Files
+        that you have shared are out of the app's reach.
+      </p>
+
+      <h2>Children and payments</h2>
+      <p>
+        Arraytag is a trade tool. It is not directed to children and does not knowingly collect anything from them. Nothing is
+        sold in it, so there is no payment data.
+      </p>
+
+      <h2>Questions</h2>
+      {supportEmail ? <p>Write to <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </div>
+  </article>
+</SiteLayout>

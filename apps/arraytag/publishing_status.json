@@ -1,0 +1,35 @@
+{
+  "product": "Arraytag",
+  "type": "app",
+  "bundle_id": "app.runlumi.tiniapps.arraytag",
+  "version": "1.0.0",
+  "build": "1",
+  "commit": "30a3f7723c4d13d3e50565bf2d7bb98970ae90df",
+  "stage": "building",
+  "demand_validated": false,
+  "updated_at": "2026-12-25T09:21:29+07:00",
+  "stores": {
+    "app_store": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "gate_failed",
+      "reason": "No screen check on a simulator or device was possible in an unattended session. No native build was made; only the JavaScript bundles were exported. There are no screenshots, no device QA, no performance figures, no scored checklist and no release:check. Scanning a barcode needs a real phone. App Store Connect: not checked, no record created.",
+      "next_action": "Make a native iOS build in a session the owner starts by hand, look at every screen, and scan real module labels on an iPhone.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": null
+    },
+    "google_play": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "gate_failed",
+      "reason": "No screen check on an emulator or device was possible in an unattended session, and no native Android build was made. The same gates are missing as for the App Store. Scanning a barcode needs a real phone. Play Console: not checked, no record created.",
+      "next_action": "Make a native Android build in a session the owner starts by hand, look at every screen, and scan real module labels on a phone.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": null
+    }
+  }
+}

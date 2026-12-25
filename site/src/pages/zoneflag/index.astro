@@ -1,0 +1,53 @@
+---
+import ProductPage from '../../components/product/ProductPage.astro';
+
+export const prerender = true;
+---
+
+<ProductPage
+  id="zoneflag"
+  title="Zoneflag: Sprinkler Zone Map on Your Own Photo"
+  description="Turn on a station, walk the yard and tap your photo where each head comes up. Finds buried valve boxes with two tape measurements. Free, works offline."
+>
+  <Fragment slot="lede">There is a dial in the garage with six numbers on it. What do they water?</Fragment>
+
+  <section class="prose-block">
+    <h2>A walk with the water running</h2>
+    <p>
+      Station 1 goes on. Three heads come up along the sidewalk: three taps, three blue flags with a 1. Station 2, three
+      orange ones below the windows. Station 3 hisses somewhere in the hedge. By the time you are back in the garage, the
+      photo of your front yard says what the dial never did.
+    </p>
+
+    <h2>The second spring</h2>
+    <p>
+      The flags of last year stand there hollow. Tap one when its head comes up and it fills. At the end Zoneflag names
+      those that are still hollow. Perhaps the mower got one, or the grass has grown over it.
+    </p>
+
+    <h2>Where to dig</h2>
+    <p>A card for a valve box reads like this:</p>
+    <blockquote>
+      14 ft 3 in from the garage corner. 6 ft from the driveway edge. 4 in deep. Street side of the line, under the bark.
+    </blockquote>
+    <p>
+      The app draws both tapes and the place where they meet. If you also measure between the two points, the drawing is
+      to scale, and it tells you when the three lengths cannot be right.
+    </p>
+  </section>
+
+  <section class="prose-block" slot="details">
+    <h2>What stays with you</h2>
+    <p>
+      It is a notebook and gives no orders: nothing about how long to water, how to wire a valve, which rules hold for a
+      backflow preventer, or when the first frost comes. If you are unsure about one of those, ask somebody local.
+    </p>
+    <h2>One yard, one phone</h2>
+    <p>
+      Your pictures and notes are on your phone. A backup file carries them to a new one. Two people cannot work on the
+      same yard from two phones. Anonymous usage statistics are on from the start, with a switch in Settings; see the <a
+        href="/apps/zoneflag/privacy/">privacy page</a
+      >.
+    </p>
+  </section>
+</ProductPage>

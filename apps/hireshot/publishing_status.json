@@ -1,0 +1,35 @@
+{
+  "product": "Hireshot",
+  "type": "app",
+  "bundle_id": "app.runlumi.tiniapps.hireshot",
+  "version": "1.0.0",
+  "build": "1",
+  "commit": "9445212f",
+  "stage": "building",
+  "demand_validated": false,
+  "updated_at": "2026-12-25T03:24:31+07:00",
+  "stores": {
+    "app_store": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "gate_failed",
+      "reason": "Never seen running on any simulator or device: the simulator tool refused this unattended session on 2026-12-25. The camera, which is the product, was never used. Also missing: a native and a signed build, screenshots, device QA, a scored checklist, performance figures and a comparison with rivals on a device; release:check was not run and the name is not cleared. No store record was looked for or created.",
+      "next_action": "In a session the owner starts by hand, run the app on a real iPhone (a simulator has no camera) and work through HS-01 to HS-50 in QA-checklist.md, beside Crateback, Coreturn and LiftSheet for guideline 4.3.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": null
+    },
+    "google_play": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "gate_failed",
+      "reason": "Never run on Android, no emulator and no device, and no native build made; only the JavaScript bundle was exported. The same gates are missing as for the App Store. Play Console: not checked.",
+      "next_action": "Run an Android build on a real phone in a session the owner starts by hand.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": null
+    }
+  }
+}
