@@ -166,6 +166,15 @@ export const ICONS = {
   outbound: { ios: 'arrow.up.right', android: 'north_east' },
   inbound: { ios: 'arrow.down.left', android: 'south_west' },
   becomes: { ios: 'arrow.forward', android: 'arrow_forward' },
+  // Cloth on a table (Boltrun)
+  scissors: { ios: 'scissors', android: 'content_cut' },
+  duplicate: { ios: 'plus.square.on.square', android: 'content_copy' },
+  target: { ios: 'scope', android: 'center_focus_strong' },
+  turn: { ios: 'rotate.right', android: 'rotate_right' },
+  zoomIn: { ios: 'plus.magnifyingglass', android: 'zoom_in' },
+  zoomOut: { ios: 'minus.magnifyingglass', android: 'zoom_out' },
+  fit: { ios: 'arrow.up.left.and.arrow.down.right', android: 'fit_screen' },
+  directionUp: { ios: 'arrow.up', android: 'arrow_upward' },
 } as const satisfies Record<string, PlatformSymbol>;
 
 export type IconName = keyof typeof ICONS;
