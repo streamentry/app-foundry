@@ -171,6 +171,9 @@ export const ICONS = {
   becomes: { ios: 'arrow.forward', android: 'arrow_forward' },
   // Parts counters (Coreturn)
   storefront: { ios: 'storefront', android: 'storefront' },
+  // Cutting tests (Cutweigh)
+  byproduct: { ios: 'arrow.triangle.2.circlepath', android: 'autorenew' },
+  again: { ios: 'repeat', android: 'repeat' },
 } as const satisfies Record<string, PlatformSymbol>;
 
 export type IconName = keyof typeof ICONS;

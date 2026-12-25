@@ -1,0 +1,81 @@
+---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Cutweigh privacy"
+  description="What Cutweigh stores about your cutting tests, which files can leave the phone and what they show, and the anonymous usage statistics we receive."
+  path="/cutweigh/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Cutweigh · Privacy</p>
+    <h1>Your costs are your business</h1>
+    <p class="updated-line">Effective December 24, 2026</p>
+    <p>Cutweigh is not available to download yet. This page describes how it is built to work.</p>
+
+    {!supportEmail && (
+      <aside class="draft-notice" aria-label="Publication status">
+        <strong>Not final</strong>
+        <p>A contact address is still missing, so this page cannot serve as the store privacy policy yet.</p>
+      </aside>
+    )}
+
+    <div class="prose-block">
+      <h2>The short version</h2>
+      <p>
+        What you paid, what you weighed and what you charge is stored on your phone. There is no account, and we hold no
+        copy. We receive anonymous usage statistics, which you can turn off.
+      </p>
+
+      <h2>On your phone</h2>
+      <p>The app stores your tests with their items, suppliers, weights, costs, prices and notes, and your settings. It also notes:</p>
+      <ul>
+        <li>when you last made a backup file;</li>
+        <li>whether you want nudges, which ones were shown, and at what hour you tend to open the app;</li>
+        <li>how many tests you closed and on which days, so that it asks for a rating rarely;</li>
+        <li>your choice about usage statistics, a random install ID, and statistics that are waiting to be sent.</li>
+      </ul>
+      <p>
+        A test you delete leaves the book at once. A test that the app cannot read is kept until you delete the app. Backups that
+        your phone makes of itself may contain all of the above.
+      </p>
+
+      <h2>What you can hand to others</h2>
+      <dl>
+        <dt><strong>Ticket as text</strong></dt>
+        <dd>One test: item, supplier, day, weights, cost, prices, results and note.</dd>
+        <dt><strong>CSV</strong></dt>
+        <dd>The same for all tests, one row for each line.</dd>
+        <dt><strong>Backup</strong></dt>
+        <dd>All tests and your settings. It is not encrypted, so treat it like your price list.</dd>
+        <dt><strong>Damaged tests</strong></dt>
+        <dd>Only offered if a test cannot be read. It holds the saved text as it is.</dd>
+      </dl>
+      <p>
+        These go only where you send them. For files the app writes a temporary copy first. On iPhone and iPad it is deleted
+        when the share sheet closes, on Android at the next export or start of the app.
+      </p>
+
+      <h2>On the lock screen</h2>
+      <p>
+        If you say yes to nudges, they can show the name of an item, a weight or a price to anybody who sees your phone. The
+        phone schedules them itself; no server is involved. Each kind has a switch in Settings.
+      </p>
+
+      <UsageStatistics appName="Cutweigh" />
+
+      <h2>Removing everything</h2>
+      <p>Delete the app, and what it stored on the phone goes with it. Files you have sent remain where they are.</p>
+
+      <h2>Children</h2>
+      <p>Cutweigh is a tool for people who sell meat. It is not directed at children.</p>
+
+      <h2>Contact</h2>
+      {supportEmail ? <p><a href={`mailto:${supportEmail}`}>{supportEmail}</a></p> : <p>An address will be here before release.</p>}
+    </div>
+  </article>
+</SiteLayout>
