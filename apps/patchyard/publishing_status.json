@@ -1,0 +1,35 @@
+{
+  "product": "Patchyard",
+  "type": "app",
+  "bundle_id": "app.runlumi.tiniapps.patchyard",
+  "version": "1.0.0",
+  "build": "1",
+  "commit": "d5ed0b78",
+  "stage": "building",
+  "demand_validated": false,
+  "updated_at": "2026-12-24T20:42:00+07:00",
+  "stores": {
+    "app_store": {
+      "status": "uploaded",
+      "published": false,
+      "store_id": "6851716341",
+      "reason_code": "gate_failed",
+      "reason": "Uploaded for TestFlight only, at the owner's request (\"submit all\", 2026-12-24 evening): App Store Connect record created, signed build 1.0.0 (1) made from d5ed0b78 with scripts/store/local-build.sh and uploaded at 20:31; Apple lists it as VALID (API read 20:40). Not submitted for review. Still missing for a submission: any run on a simulator or device (this session is not allowed to use one), screenshots, listing text and App Privacy answers in App Store Connect, deployed privacy and support pages, scored QA checklist, performance figures, a rival comparison on a phone, release:check. Apple's 4.3(a) rejection of Billable for Mac is still open (appeal of 08:42 unanswered at 20:25).",
+      "next_action": "The owner runs build 1 from TestFlight on an iPhone; then a session the owner starts by hand takes screenshots and submits.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": "2026-12-24T20:40:17+07:00"
+    },
+    "google_play": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "gate_failed",
+      "reason": "Never seen running, and no native Android build was made. Missing: the same evidence as for the App Store. Submissions of new products by launch-factory are also stopped until the owner responds: after Apple's 4.3(a) rejection of Billable for Mac. Play Console: not checked.",
+      "next_action": "Make an Android build and run it on an emulator or phone in an attended session.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": null
+    }
+  }
+}

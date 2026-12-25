@@ -324,6 +324,32 @@
     "color": "#EEF3F8"
   },
   {
+    "id": "coreturn",
+    "name": "Coreturn",
+    "title": "Coreturn: Core Return Tracker",
+    "tagline": "Core charges, windows, credits",
+    "descriptionShort": "Every old alternator in the van is a deposit you already paid. See how much is out, which window ends next, and which credit never showed up.",
+    "description": "You bought a remanufactured starter. Forty-five dollars of the price was the core charge, and you get it back when the old starter goes back. If it goes back in time. If somebody remembers to credit it.\n\nCoreturn hangs a tag on every old part and follows the money until you have seen it.\n\nON THE BOARD\nOne figure at the top: what is still out on cores. Under it a bar, and the part of it that is at risk wears hazard stripes. At risk means that the return window ends within a few days, or has ended.\n\nTHREE BINS\nOn the job: the old part is still on the car.\nIn the van: it is off and needs a ride. Drop-off sorts the van by supplier, tightest window first.\nAwaiting credit: it is back, the money is not. A core stays here until you enter the credit. If less came back than you paid, the difference is kept.\n\nAT THE COUNTER\nOpen the supplier and turn the phone around: a plain statement of the returned cores still waiting for a credit, each with its day, receipt number and sum, and of credits that came up short. Or send it as text. Vehicles, jobs and notes are left out.\n\nWHEN A CORE IS GONE\nWindow missed, core refused, part kept: close it as lost with the reason. At the end of the year you see what came back, what came up short and what was lost, for each supplier.\n\nWHAT IT DOES NOT DO\nIt does not know core prices or supplier policies. You enter the charge and the window from your receipt. No receipt photos, no barcode scanning, no sync between phones, no invoices, no bookkeeping.\n\nYOUR RECORDS\nThey stay on your phone and need no signal. Make a backup file, restore it on another phone, or take everything out as CSV. There is no account, no advertising and nothing to buy.\n\nNudges are off until you say yes. The app sends anonymous usage statistics (app opens, session length and feature counts, never what you enter) to our own server. The switch is in Settings.",
+    "keywords": [
+      "auto parts",
+      "mechanic",
+      "deposit",
+      "alternator",
+      "garage",
+      "receipt",
+      "supplier",
+      "refund",
+      "offline",
+      "csv"
+    ],
+    "category": "Business",
+    "descriptor": "Core Return Tracker",
+    "ascAppId": null,
+    "bundleId": "app.runlumi.tiniapps.coreturn",
+    "live": false,
+    "color": "#DDE2E5"
+  },
+  {
     "id": "crateback",
     "name": "Crateback",
     "title": "Crateback: Crate Tracker",
@@ -350,6 +376,34 @@
     "bundleId": "app.runlumi.tiniapps.crateback",
     "live": false,
     "color": "#F4F1EA"
+  },
+  {
+    "id": "cutweigh",
+    "name": "Cutweigh",
+    "title": "Cutweigh: Meat Yield Test",
+    "tagline": "What each cut really costs",
+    "descriptionShort": "Weigh the piece, weigh the cuts, and the ticket tells you what is still on the block, what each cut costs and which price is too low.",
+    "description": "Ten kilos of shoulder came in for 80.00. What does a kilo of roast really cost you? Not 8.00.\n\nCutweigh is a cutting-test book for the block. Weigh the piece once, weigh what leaves it, and read the cost of every cut.\n\nTHE TICKET HAS TO BALANCE\nA test is one ticket. Its last line is always the weight still on the block, and it falls with every cut you weigh. A tub you forgot to weigh is still part of that figure at the end. When you close the ticket, what is left goes down as loss.\n\nONE BAR, THE WHOLE PIECE\nA bar across the screen stands for the weight that came in. Cuts are solid, by-products are striped, waste is lined, and the empty end is what you have not weighed yet.\n\nCOST PER CUT, TWO WAYS\nBy weight: the bones and trim are taken off the cost, and the rest is spread over the cuts. In the example, 7 kg of cuts and 1.5 kg of bone at 2.00 make it 11.00 per kilo. You see the margin of each cut at your shelf price, and which cuts sell for less than they cost.\nBy value: each part carries cost in step with what it sells for, so all parts share one margin. You see that margin and a break-even price for each part.\nSet the margin you want and read the price it takes.\n\nTHE NEXT DELIVERY\nUse a closed test again: type the new weight and cost, and get the weight to expect from each cut and its new break-even price. The parts add up exactly.\n\nONE ITEM OVER TIME\nYield and cost of every test of the same item, supplier by supplier, with the change since last time.\n\nMADE FOR WET HANDS\nTap a name, type the weight, tap Next. The keys are large, the pad stays up, and your own names come first. Kilograms or pounds, any currency sign.\n\nWHAT IT LEAVES TO YOU\nCutweigh suggests no yields: every figure comes from your scale. It does not connect to a scale, print labels, handle tax or say anything about food safety.\n\nYOUR BOOK\nTests are stored on your device and the app works without a signal. Share a ticket as text, take all tests out as CSV, make a backup and open it on another phone. No account, no advertising, nothing to buy.\n\nWe receive anonymous usage statistics: app opens, session length and feature counts. They go to our own server, are not linked to you and never include what you enter. You can turn them off in Settings.",
+    "keywords": [
+      "butcher",
+      "cutting",
+      "calculator",
+      "carcass",
+      "primal",
+      "margin",
+      "trim",
+      "break even",
+      "beef",
+      "pork",
+      "lamb",
+      "offline"
+    ],
+    "category": "Business",
+    "descriptor": "Meat Yield Test",
+    "ascAppId": null,
+    "bundleId": "app.runlumi.tiniapps.cutweigh",
+    "live": false,
+    "color": "#F3E9D8"
   },
   {
     "id": "deskbreak",
@@ -554,6 +608,32 @@
     "bundleId": "app.runlumi.tiniapps.hatchpar",
     "live": false,
     "color": "#E9EDEF"
+  },
+  {
+    "id": "hireshot",
+    "name": "Hireshot",
+    "title": "Hireshot: Rental Return Photos",
+    "tagline": "Equipment hire, before & after",
+    "descriptionShort": "Photograph the digger before it leaves the yard. When it goes back, the first picture lies over the camera as a ghost, so the second is taken from the same spot.",
+    "description": "The excavator goes back on Friday. Was that dent there on Monday? The answer is somewhere in your camera roll, between a birthday and a parking ticket.\n\nHireshot takes every picture twice. Once in the yard, before you sign for the thing. Once when you bring it back, from the same spot, because the first picture lies faintly over the camera and you move until the two agree.\n\nSay you hire a trailer. You walk round it once: front, left, rear, right, and the split board that was split before you came. One thumb on the shutter, and the next view comes up by itself. On a machine there is also the cab, the hour meter and the fuel gauge, with a line for the reading. Drop the views you do not need and add the ones you do.\n\nThree days later you start the return. The app counts down the views that still wait for their second picture. The ghost can be strong, faint or off. Somebody parked against the left side? Skip that view and say why.\n\nThen look at the pairs. Side by side, or in one frame that jumps between then and now while you hold it. If something changed, mark it and write down what.\n\nWant to hand it over on paper? One PDF holds all pairs of a hire with the times from your phone, the readings and your notes. Was there a deposit? The hire stays open until you have written down what came back.\n\nAll this works in a yard without signal. Your pictures are kept on your phone, reduced in size, and a backup file carries them to the next one. There is no account.\n\nPlease expect no more than that: Hireshot does not look for damage itself, records no video, collects no signatures and does not share a hire between phones. A report is your own record from your own phone, and nobody has verified it.\n\nThe app is free and carries no advertising. It sends anonymous usage statistics (app opens, session length, feature counts) to our own server to count monthly active installs. They are not linked to you and not used for tracking, and a switch in Settings turns them off. The language is English for now.",
+    "keywords": [
+      "inspection",
+      "tool hire",
+      "excavator",
+      "trailer",
+      "damage",
+      "deposit",
+      "condition",
+      "checklist",
+      "offline",
+      "pdf"
+    ],
+    "category": "Business",
+    "descriptor": "Rental Return Photos",
+    "ascAppId": null,
+    "bundleId": "app.runlumi.tiniapps.hireshot",
+    "live": false,
+    "color": "#F4F4F2"
   },
   {
     "id": "hoistlog",
@@ -762,6 +842,32 @@
     "bundleId": "app.runlumi.tiniapps.parentlog",
     "live": false,
     "color": "#F4F1EC"
+  },
+  {
+    "id": "patchyard",
+    "name": "Patchyard",
+    "title": "Patchyard: Quilt Block Planner",
+    "tagline": "Cutting list and fabric to buy",
+    "descriptionShort": "Pick a quilt size and a block. Get the block count, one cutting list per fabric and the yardage to buy.",
+    "description": "Patchyard plans the cutting for a quilt made from one repeated block.\n\nPick a size, from baby to king, or enter your own. Choose a block and tap its cells to change them: squares, half-square triangles, four-patches, nine-patches, flying geese or rails. Patchyard works out the rest and draws the quilt to scale, or its top left corner when there are very many blocks.\n\n• Blocks across and down, and how far the finished size is from the one you asked for.\n• One cutting list per fabric: how many strips, how wide, and how to cut them into pieces. Each line shows one of its strips to scale. Borders and sashing come with the lengths to cut.\n• Fabric to buy, with binding and backing, rounded up to an eighth of a yard or 10 cm.\n• Sashing, a border, seam allowance, fabric width and spare cloth to suit your project.\n• Inches or centimeters, never both in one plan.\n• Tick a line when all its strips are cut. The next line is always at the bottom of the screen.\n• Save plans, share the list as text, back up and restore.\n• Optional reminders about the next cut or the fabric to buy.\n\nNo ads and no account. Core use works offline. Anonymous usage statistics (app opens, session length and feature counts) are sent to our server by default to count monthly active installs; turn them off in Settings. They never include your plans.\n\nPatchyard is free. Cut and sew one test block before you cut everything.",
+    "keywords": [
+      "quilting",
+      "calculator",
+      "yardage",
+      "patchwork",
+      "sewing",
+      "binding",
+      "backing",
+      "triangle",
+      "metric",
+      "offline"
+    ],
+    "category": "Lifestyle",
+    "descriptor": "Quilt Block Planner",
+    "ascAppId": null,
+    "bundleId": "app.runlumi.tiniapps.patchyard",
+    "live": false,
+    "color": "#EDF1F7"
   },
   {
     "id": "pitchsquare",
@@ -1121,5 +1227,33 @@
     "bundleId": "app.runlumi.tiniapps.unitminute",
     "live": false,
     "color": "#F4F1F3"
+  },
+  {
+    "id": "zoneflag",
+    "name": "Zoneflag",
+    "title": "Zoneflag: Sprinkler Zone Map",
+    "tagline": "Heads and valves on your photo",
+    "descriptionShort": "Turn on a station, walk the yard, tap your photo wherever a head comes up. Six stations later you have the map that nobody left you when you bought the house.",
+    "description": "Somebody buried pipes under your lawn, wrote \"zone 4\" on nothing at all, and moved away.\n\nZoneflag is a bundle of marking flags for your phone. Take a picture of the front yard. Turn on station 1. Tap the picture wherever a head comes up. Station 2, the same again. The flags carry the number of the station, each in a color and shape of its own.\n\nNEXT SPRING\nWalk it again. Last year's flags stand there hollow, and each one you tap fills up. Whatever stays hollow did not come up, and Zoneflag asks whether to mark it.\n\nTHE BOX UNDER THE GRASS\nMeasure from two things that will not move: 14 ft 3 in from the garage corner, 6 ft from the driveway edge. The card draws both tapes, and where they cross you dig. Works for valve boxes, the main shut-off, the backflow preventer and wire splices. Feet and inches down to a sixteenth, or meters.\n\nINSIDE THE CONTROLLER DOOR\nOne printed page: number, what it waters, how many heads of which kind, the run time as you noted it. Every picture prints with its flags too.\n\nWHEN SOMETHING BREAKS\nMark the head as leaking, blocked, tilted or not popping up. The mark stays on its flag until you write down the repair, with part and cost if you like.\n\nTHREE SHORT LISTS\nStart-up, mid-season, winterizing. You pick the dates. Zoneflag does not know your weather and does not pretend to.\n\nWHAT IT IS NOT\nNo remote control for your controller, no satellite map, no pipe drawing, no sharing between phones. A photo has perspective, so distances come from your tape and never from the picture.\n\nNo signal at the back fence is fine. There is no account and there are no ads, and all of it is free. Pictures and notes stay on your phone until you share them or make a backup. Anonymous usage statistics (app opens, session length, feature counts, never what you enter) go to our own server unless you turn them off in Settings.",
+    "keywords": [
+      "irrigation",
+      "valve",
+      "box",
+      "finder",
+      "head",
+      "lawn",
+      "yard",
+      "controller",
+      "station",
+      "repair",
+      "winterize",
+      "offline"
+    ],
+    "category": "Utilities",
+    "descriptor": "Sprinkler Zone Map",
+    "ascAppId": null,
+    "bundleId": "app.runlumi.tiniapps.zoneflag",
+    "live": false,
+    "color": "#EDF0EA"
   }
 ]

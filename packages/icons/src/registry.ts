@@ -162,10 +162,33 @@ export const ICONS = {
   language: { ios: 'globe', android: 'language' },
   print: { ios: 'printer', android: 'print' },
   skip: { ios: 'forward.end', android: 'skip_next' },
+  // Quilt cutting (Patchyard)
+  cut: { ios: 'scissors', android: 'content_cut' },
+  rotate: { ios: 'rotate.right', android: 'rotate_right' },
   // Goods out and back (Crateback)
   outbound: { ios: 'arrow.up.right', android: 'north_east' },
   inbound: { ios: 'arrow.down.left', android: 'south_west' },
   becomes: { ios: 'arrow.forward', android: 'arrow_forward' },
+  // Parts counters (Coreturn)
+  storefront: { ios: 'storefront', android: 'storefront' },
+  // Cutting tests (Cutweigh)
+  cut: { ios: 'scissors', android: 'content_cut' },
+  byproduct: { ios: 'arrow.triangle.2.circlepath', android: 'autorenew' },
+  again: { ios: 'repeat', android: 'repeat' },
+  // Sprinkler yards (Zoneflag). The four arrows move a flag on a photo, so they never flip.
+  flag: { ios: 'flag.fill', android: 'flag' },
+  walk: { ios: 'figure.walk', android: 'directions_walk' },
+  sprinkler: { ios: 'sprinkler.and.droplets', android: 'sprinkler' },
+  valve: { ios: 'spigot', android: 'faucet' },
+  pipe: { ios: 'pipe.and.drop', android: 'plumbing' },
+  cable: { ios: 'cable.connector', android: 'cable' },
+  sketch: { ios: 'square.grid.3x3', android: 'grid_4x4' },
+  library: { ios: 'photo.on.rectangle', android: 'photo_library' },
+  checklist: { ios: 'checklist', android: 'checklist' },
+  moveUp: { ios: 'arrow.up', android: 'arrow_upward' },
+  moveDown: { ios: 'arrow.down', android: 'arrow_downward' },
+  moveLeft: { ios: 'arrow.left', android: 'arrow_back' },
+  moveRight: { ios: 'arrow.right', android: 'arrow_forward' },
   // Cloth on a table (Boltrun)
   scissors: { ios: 'scissors', android: 'content_cut' },
   duplicate: { ios: 'plus.square.on.square', android: 'content_copy' },

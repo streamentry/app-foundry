@@ -1,0 +1,58 @@
+{
+  "id": "patchyard",
+  "primaryQuery": "quilt block calculator",
+  "h1": "Patchyard: quilt block calculator with a cutting list",
+  "answer": "Patchyard is a free quilt planner for iPhone, iPad and Android. Give it a finished size and a block, and it works out how many blocks you need, the cut size of every piece with seam allowance, the strips per fabric, binding, backing and how much to buy. It works in inches or centimeters, offline, with no account.",
+  "facts": {
+    "price": "Free. No ads or in-app purchases",
+    "highlight": "One cutting list per fabric, strips drawn to scale",
+    "export": "Cutting list as text and a backup file",
+    "reminders": "Optional notes about the next cut, off until you turn them on"
+  },
+  "bestFor": [
+    "Home quilters making a quilt from one repeated block",
+    "Working out yardage before a trip to the fabric shop",
+    "Quilters who cut over several evenings and lose their place"
+  ],
+  "notFor": [
+    "On-point settings, paper piecing, appliqué or free layouts.",
+    "Finding or buying published quilt patterns. It includes none."
+  ],
+  "steps": [
+    {
+      "title": "Choose the size",
+      "text": "Pick baby, throw, twin, queen or king, set your own width and length, or give the number of blocks."
+    },
+    {
+      "title": "Set up the block",
+      "text": "Start from a common block, then tap its cells to change units, turns and fabrics. Add sashing or a border if you like."
+    },
+    {
+      "title": "Buy and cut",
+      "text": "Read the amount to buy for each fabric, then follow the list. Tick a line when its strips are cut and the next line comes up."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is Patchyard free?",
+      "a": "Yes. Patchyard is free, with no ads, no subscription, no in-app purchases and no account."
+    },
+    {
+      "q": "Does Patchyard work offline?",
+      "a": "Yes. Making a plan, reading the cutting list, marking cuts and saving all work without internet or signal."
+    },
+    {
+      "q": "How large do I cut squares for half-square triangles?",
+      "a": "For two at a time with a 1/4 in seam, cut squares 7/8 in larger than the finished unit: 6 7/8 in for a 6 in unit. To trim afterwards, cut them 1 in larger. Patchyard does both."
+    },
+    {
+      "q": "Can I plan a quilt in centimeters?",
+      "a": "Yes. A metric plan starts from metric sizes and a metric seam, and every number in it is metric. Nothing is converted from inches."
+    },
+    {
+      "q": "Where are my plans stored?",
+      "a": "On your device. There is no cloud sync and no third-party tracking. Files are made only when you ask. Anonymous usage statistics are on until you turn them off in Settings."
+    }
+  ],
+  "related": ["swapscale", "stillbell"]
+}

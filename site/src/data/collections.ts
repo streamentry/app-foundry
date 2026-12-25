@@ -54,6 +54,7 @@ export const collections: Collection[] = [
       'scalerota',
       'skeinlot',
       'borderbook',
+      'patchyard',
     ],
   },
   {
@@ -112,7 +113,7 @@ export const collections: Collection[] = [
         text: 'Boats, RVs and rural properties often have no signal. The log must work offline.',
       },
     ],
-    apps: ['acrefolio', 'hullledger', 'rigatlas', 'taillog'],
+    apps: ['acrefolio', 'hullledger', 'rigatlas', 'taillog', 'zoneflag'],
   },
   {
     slug: 'field-service',
@@ -144,12 +145,15 @@ export const collections: Collection[] = [
     apps: [
       'ampbench',
       'crateback',
+      'coreturn',
+      'cutweigh',
       'beadmark',
       'coilnote',
       'coldhold',
       'pricerung',
       'furrowlot',
       'hatchpar',
+      'hireshot',
       'drytrace',
       'flarecheck',
       'hoistlog',

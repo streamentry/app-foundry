@@ -1,0 +1,87 @@
+---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Zoneflag privacy"
+  description="What Zoneflag keeps about your yard, which files can leave the phone and only when you send them, and the usage statistics we receive."
+  path="/zoneflag/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Zoneflag · Privacy</p>
+    <h1>A map of your house is nobody else's business</h1>
+    <p class="updated-line">Effective December 25, 2026</p>
+
+    {!supportEmail && (
+      <aside class="draft-notice" aria-label="Publication status">
+        <strong>Pre-release notice</strong>
+        <p>No privacy contact has been set, so this page cannot serve as the policy for a store yet.</p>
+      </aside>
+    )}
+
+    <div class="prose-block">
+      <p>
+        Pictures of your yard, flags, measurements and repairs are kept in the app on your phone. We do not receive them.
+        What we do receive are anonymous usage statistics, until you switch them off.
+      </p>
+
+      <h2>Camera and photos</h2>
+      <p>
+        The camera is asked for when you tap Take photo. With Choose photo the phone hands over the one picture you pick,
+        and the app sees no other. Every picture is drawn anew before it is kept, which leaves out where and when it was
+        taken. The app does not ask for your location.
+      </p>
+
+      <h2>In the app's own storage</h2>
+      <ul>
+        <li>views, stations, flags, buried parts with their tapes and photos, problems, repairs and costs;</li>
+        <li>season lists with the dates you picked;</li>
+        <li>settings, your answer about nudges, which nudges were planned or shown, and which lines were used;</li>
+        <li>how many walks and repairs you have finished and on which recent days, to keep the rating prompt rare;</li>
+        <li>your choice about statistics, a random install ID, and statistics that have not been sent yet.</li>
+      </ul>
+      <p>If you let your phone back itself up, that backup may contain all of it.</p>
+
+      <h2>Files that you send yourself</h2>
+      <ul>
+        <li><strong>Door chart:</strong> stations, what they water, heads, run times and where buried parts are.</li>
+        <li><strong>Picture as PDF:</strong> one of your pictures with its flags.</li>
+        <li><strong>CSV files:</strong> all flags with notes and measurements, or all repairs with costs.</li>
+        <li><strong>Backup:</strong> everything about the yard, pictures included, and your settings. It is not encrypted.</li>
+        <li>
+          <strong>Damaged data:</strong> only offered when saved data cannot be read. It goes out as it is stored, without
+          pictures.
+        </li>
+      </ul>
+      <p>
+        Such a file lies in a temporary folder while it is shared. iPhone and iPad delete it when the share sheet closes;
+        on Android it goes at the next export or start of the app.
+      </p>
+
+      <h2>Nudges on the lock screen</h2>
+      <p>
+        If you say yes to them, they can show names you have typed, such as a view or a valve box. Your phone plans them
+        by itself; no server takes part.
+      </p>
+
+      <UsageStatistics appName="Zoneflag" />
+
+      <h2>Getting rid of it</h2>
+      <p>
+        You can delete each flag, station, view, part and repair. Pictures that nothing refers to any more are deleted when
+        the app starts next. A yard that could not be read is laid aside and stays, with its pictures, until you delete the
+        app. That deletes everything.
+      </p>
+
+      <h2>Children</h2>
+      <p>Zoneflag is made for homeowners. It is not directed to children and does not knowingly collect anything from them.</p>
+
+      <h2>Questions</h2>
+      {supportEmail ? <p>Write to <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>The contact address will be published before release.</p>}
+    </div>
+  </article>
+</SiteLayout>
