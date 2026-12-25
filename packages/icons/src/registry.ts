@@ -219,6 +219,15 @@ export const ICONS = {
   markHexagon: { ios: 'hexagon.fill', android: 'hexagon' },
   markStar: { ios: 'star.fill', android: 'star' },
   markPentagon: { ios: 'pentagon.fill', android: 'pentagon' },
+  // Running orders (Wingcall)
+  music: { ios: 'music.note', android: 'music_note' },
+  piano: { ios: 'pianokeys', android: 'piano' },
+  microphone: { ios: 'music.mic', android: 'mic' },
+  grip: { ios: 'line.3.horizontal', android: 'drag_handle' },
+  refreshments: { ios: 'cup.and.saucer', android: 'local_cafe' },
+  award: { ios: 'trophy', android: 'trophy' },
+  announce: { ios: 'megaphone', android: 'campaign' },
+  finishFlag: { ios: 'flag.checkered', android: 'sports_score' },
 } as const satisfies Record<string, PlatformSymbol>;
 
 export type IconName = keyof typeof ICONS;

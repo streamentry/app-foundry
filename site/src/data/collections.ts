@@ -218,7 +218,7 @@ export const collections: Collection[] = [
         text: 'Client and income details belong on your device, not in an ad network.',
       },
     ],
-    apps: ['certoak', 'unitminute', 'sololedger'],
+    apps: ['certoak', 'unitminute', 'sololedger', 'wingcall'],
   },
 ];
 

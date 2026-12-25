@@ -1,0 +1,79 @@
+---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Wingcall privacy"
+  description="Where Wingcall keeps your students' names, which papers and files contain them, what a reminder shows, and the statistics we receive."
+  path="/wingcall/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Wingcall · Privacy</p>
+    <h1>Your students' names stay with you</h1>
+    <p class="updated-line">Effective 25 December 2026</p>
+
+    {!supportEmail && (
+      <aside class="draft-notice" aria-label="Publication status">
+        <strong>Pre-release notice</strong>
+        <p>The privacy contact is not set yet. This page is not ready to serve as the store privacy policy.</p>
+      </aside>
+    )}
+
+    <div class="prose-block">
+      <h2>What you type, and where it is</h2>
+      <p>
+        You type names of performers and accompanists, pieces, composers, lengths and notes about the hall. Some performers
+        may be children. All of this is stored on your device. There is no account and we have no copy. If your device makes
+        backups of its own, they may include it.
+      </p>
+      <p>
+        Wingcall never asks for an age, a birth date, a photo or contact details. A level from 1 to 12 can be added to an act if you
+        want to order by it. Please do not write anything about a student that the app does not ask for.
+      </p>
+
+      <h2>Which papers and files contain names</h2>
+      <p>Nothing leaves the app until you share it and choose where it goes.</p>
+      <ul>
+        <li><strong>Programme</strong> (PDF or text): performers, accompanists, pieces and composers, the date and the place.</li>
+        <li><strong>Call sheet</strong> (PDF or text): the same, with times, setups and what has to be brought out.</li>
+        <li><strong>Table and report</strong> (CSV): the running order with every column, or planned and actual times.</li>
+        <li><strong>Backup</strong>: everything in the app. The file is not encrypted, so keep it where only you can open it.</li>
+        <li><strong>Damaged copies</strong>: offered only when something could not be read. They can contain names.</li>
+      </ul>
+      <p>
+        A shared file is first written to the app's temporary folder. On iPhone and iPad it is deleted when the share sheet
+        closes. On Android it is deleted at the next share or the next start, because the receiving app may still be reading it.
+      </p>
+
+      <h2>Reminders</h2>
+      <p>
+        If you say yes to them, your device shows them by itself, without a push service. They can show the name you gave the recital, a
+        number of acts or minutes, and never the name of a performer. For their timing the app remembers which ones were shown and the hours at which you usually open
+        it.
+      </p>
+
+      <UsageStatistics appName="Wingcall" />
+
+      <h2>Deleting</h2>
+      <p>
+        Deleting a recital removes it from the app at once. The version of a recital before your last change is kept beside it
+        for repair, and goes with it. Copies of entries that could not be read stay until you delete them in Settings. A book that did not open at
+        all, and that you chose to start over from, stays on the device until you delete the app. Deleting the app removes everything. Files you have shared are out of our reach
+        and the app's.
+      </p>
+
+      <h2>Children</h2>
+      <p>
+        Wingcall is a tool for teachers. It is not directed to children, and we do not knowingly collect information from
+        them. The names of students that a teacher types are not sent to us.
+      </p>
+
+      <h2>Contact</h2>
+      {supportEmail ? <p>Write to <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </div>
+  </article>
+</SiteLayout>

@@ -1,0 +1,35 @@
+{
+  "product": "Wingcall",
+  "type": "app",
+  "bundle_id": "app.runlumi.tiniapps.wingcall",
+  "version": "1.0.0",
+  "build": "1",
+  "commit": "79dba9dba84de372f99c7d6e0d06b2503fcf9a86",
+  "stage": "building",
+  "demand_validated": false,
+  "updated_at": "2026-12-25T11:17:18+07:00",
+  "stores": {
+    "app_store": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "gate_failed",
+      "reason": "No screen of the app has been seen on a simulator or device: the simulator tool refused this unattended session at 10:36 on 2026-12-25 with \"Mobile simulator tools require an attended session, and nobody is at this one\". No native build, no signed candidate, no physical-device QA, no rubric scores, release:check not run, competitors not installed, demand not validated. App Store Connect record: not looked for (not checked).",
+      "next_action": "Run it on a simulator and a phone in a session the owner starts.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": null
+    },
+    "google_play": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "gate_failed",
+      "reason": "No screen of the app has been seen on a simulator or device: the simulator tool refused this unattended session at 10:36 on 2026-12-25 with \"Mobile simulator tools require an attended session, and nobody is at this one\". No native build, no signed candidate, no physical-device QA, no rubric scores, release:check not run, competitors not installed, demand not validated. Play Console record: not looked for (not checked).",
+      "next_action": "Run it on a simulator and a phone in a session the owner starts.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": null
+    }
+  }
+}
