@@ -1,0 +1,89 @@
+---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Coreturn privacy"
+  description="What Coreturn stores about your cores and suppliers, what a statement, CSV or backup gives away, what a nudge shows, and what we receive."
+  path="/coreturn/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Coreturn · Privacy</p>
+    <h1>What is written on your tags, and who can read it</h1>
+    <p class="updated-line">Effective December 25, 2026</p>
+
+    {!supportEmail && (
+      <aside class="draft-notice" aria-label="Publication status">
+        <strong>Pre-release notice</strong>
+        <p>The privacy contact is not set yet. This page is not ready to serve as the store privacy policy.</p>
+      </aside>
+    )}
+
+    <div class="prose-block">
+      <h2>The short answer</h2>
+      <p>
+        You can, and whoever you send something to. Your cores, suppliers, sums and notes are in a database inside the
+        app on your phone. There is no account and we hold no copy. What we do get is anonymous usage statistics, and
+        you can turn them off.
+      </p>
+
+      <h2>In the app</h2>
+      <p>For each core: supplier, part, charge, receipt number, the days of each step, credit reference, and if you
+        enter them the vehicle or job, the credit received, or the reason and note for a loss. For each supplier: name,
+        window and note. Besides that, your settings and the business name for statements.</p>
+      <p>The app also remembers a few things for its own use:</p>
+      <ul>
+        <li>when it was last opened, at which hours, and which nudges it has shown;</li>
+        <li>on which day a backup file was last made or restored;</li>
+        <li>how many tasks you have finished and on which recent days, so that the rating prompt comes rarely;</li>
+        <li>your choice about statistics, a random install ID, and statistics not yet sent.</li>
+      </ul>
+      <p>Backups that your phone makes of itself may include all of this.</p>
+
+      <h2>When you share</h2>
+      <dl>
+        <dt><strong>Statement (text)</strong></dt>
+        <dd>
+          Your business name, the supplier, and for the listed cores the part, sum, day, receipt number and credit
+          reference. Not the vehicle, the job, or any note.
+        </dd>
+        <dt><strong>CSV</strong></dt>
+        <dd>Every core with every field, including vehicle or job and the note for a loss.</dd>
+        <dt><strong>Backup</strong></dt>
+        <dd>Everything, including supplier notes and settings. The file is not encrypted.</dd>
+        <dt><strong>Unreadable records</strong></dt>
+        <dd>Only offered when saved records are damaged. They go out exactly as they are stored.</dd>
+      </dl>
+      <p>
+        Files are first written to the app's temporary folder. On iPhone and iPad they are deleted when the share sheet
+        closes. On Android the other app may still be reading, so they are deleted at your next export or the next start
+        of the app.
+      </p>
+
+      <h2>Nudges</h2>
+      <p>
+        If you allow them, a nudge on the lock screen can show the part, the supplier, the sum and a day. It never shows
+        the vehicle or the job. The phone schedules nudges itself; no push service is involved.
+      </p>
+
+      <UsageStatistics appName="Coreturn" />
+
+      <h2>Deleting</h2>
+      <p>
+        A core can be deleted on its own page, and a supplier once no core belongs to it. If damaged records were put
+        aside, they stay until the app is deleted. Deleting the app deletes its database. What you have sent to others is
+        with them.
+      </p>
+
+      <h2>Children</h2>
+      <p>Coreturn is a tool for people who repair vehicles and is not directed at children.</p>
+
+      <h2>Contact</h2>
+      {supportEmail ? <p>Privacy questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}
+    </div>
+  </article>
+</SiteLayout>

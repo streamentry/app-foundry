@@ -1,0 +1,72 @@
+---
+import ProductPage from '../../components/product/ProductPage.astro';
+
+export const prerender = true;
+---
+
+<ProductPage
+  id="cutweigh"
+  title="Cutweigh: Meat Cutting Yield Calculator for Butchers"
+  description="Weigh the piece, weigh the cuts, and see what each cut really cost, what it has to sell for and what went missing. Works offline. Not available to download yet."
+>
+  <Fragment slot="lede">Ten kilos of lamb shoulder for 80.00 is not eight a kilo. Not once the bone, the trim and the drip are gone.</Fragment>
+
+  <section class="prose-block">
+    <p><strong>Cutweigh is not available to download yet.</strong> This page describes the app as it is being built.</p>
+
+    <h2>One shoulder, on paper</h2>
+    <p>A shoulder of 10 kg comes in for 80.00. This is what goes on the ticket:</p>
+    <table>
+      <thead>
+        <tr><th scope="col">Weighed</th><th scope="col">Weight</th><th scope="col">Shelf price per kg</th><th scope="col">Left on the block</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Rolled roast</td><td>5.000 kg</td><td>14.50</td><td>5.000 kg</td></tr>
+        <tr><td>Dice</td><td>2.000 kg</td><td>11.00</td><td>3.000 kg</td></tr>
+        <tr><td>Bones</td><td>1.500 kg</td><td>2.00</td><td>1.500 kg</td></tr>
+        <tr><td>Waste</td><td>1.000 kg</td><td></td><td>0.500 kg</td></tr>
+      </tbody>
+    </table>
+    <p>
+      Close the ticket and the last 500 grams go down as loss. The cuts are 70.0% of the piece, and 85.0% with the bones. With the bones taken off the cost, a
+      kilo of cut costs 11.00: the roast keeps a margin of 24.1%, and the dice sells for exactly what it costs.
+    </p>
+
+    <h2>The last line is what is left</h2>
+    <p>
+      While you cut, the largest figure on the screen is the weight that should still be on the block. Put the rest on the scale and compare: if the two differ, something on the ticket is not right. The app cannot tell which line it is.
+    </p>
+
+    <h2>Two ways to share out the cost</h2>
+    <p>
+      By weight, every kilo of cut carries the same cost, and the app marks cuts that sell for less. By value, a fillet carries more of it than a shin and all parts share one margin. You can
+      switch between them on any test; the weights stay as they are.
+    </p>
+
+    <h2>Last month's test prices this week's delivery</h2>
+    <p>
+      Type the new weight and cost. Cutweigh applies the shares of the old test and lists the weight to expect and the
+      break-even price of each cut.
+    </p>
+  </section>
+
+  <section class="prose-block" slot="details">
+    <h2>What it does not do</h2>
+    <p>
+      It suggests no yields and has no tables by species: all figures are yours. It does not read a scale, print labels,
+      take photos, work out tax or say whether meat is safe to sell. Each phone keeps its own book, and a backup file
+      carries it to another one.
+    </p>
+    <h2>Nudges</h2>
+    <p>
+      After your first closed test the app asks once whether it may nudge you: about a ticket with weight still on the
+      block, a cut priced under its cost by weight, or an item nobody has tested for weeks. At most one in three days.
+    </p>
+    <h2>What we receive</h2>
+    <p>
+      Your tests are stored on your device. Anonymous usage statistics are sent to our own server unless you turn them
+      off in Settings; they never include names, weights or prices. The
+      <a href="/apps/cutweigh/privacy/">privacy page</a> lists them.
+    </p>
+  </section>
+</ProductPage>

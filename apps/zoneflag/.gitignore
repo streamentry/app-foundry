@@ -1,0 +1,5 @@
+# Made by Expo and by the bundle script
+.expo/
+expo-env.d.ts
+dist-ios/
+dist-android/

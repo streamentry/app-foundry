@@ -1,0 +1,62 @@
+{
+  "id": "zoneflag",
+  "primaryQuery": "sprinkler zone map",
+  "h1": "Zoneflag: a sprinkler zone map on your own photo",
+  "answer": "Zoneflag is a free app for iPhone, iPad and Android that records a sprinkler system you already have. Turn on a station, walk the yard and tap your photo wherever a head comes up. Buried valve boxes get two tape measurements that lead back to them. It works with any controller, without an account and without a signal.",
+  "facts": {
+    "price": "Free, with no ads and nothing to buy",
+    "highlight": "One tap on the photo for each head that comes up",
+    "export": "Door chart and pictures as PDF, two CSV files, backup",
+    "reminders": "Only after you say yes, one a day at most"
+  },
+  "bestFor": [
+    "New owners of a yard that somebody else piped",
+    "Anyone who has probed a lawn for a valve box",
+    "Controllers with nothing but numbers inside the door"
+  ],
+  "notFor": [
+    "Starting stations from the phone or changing a schedule.",
+    "Designing a new system or drawing pipe runs to scale."
+  ],
+  "steps": [
+    {
+      "title": "Take the picture",
+      "text": "Stand where you see most of the lawn. No photo at hand? A sketch grid does as well."
+    },
+    {
+      "title": "Walk a station",
+      "text": "Turn it on at the controller and tap the picture where each head comes up. Undo takes back the last tap."
+    },
+    {
+      "title": "Tape up the chart",
+      "text": "Share one page with every station, what it waters and its heads, and put it inside the controller door."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is Zoneflag free?",
+      "a": "Yes. There is no paid version, no advertising and no account."
+    },
+    {
+      "q": "Do I need a smart controller?",
+      "a": "No. Zoneflag never talks to the controller. You turn a station on by hand, or with whatever app came with your controller, and tap what you see."
+    },
+    {
+      "q": "Does it work without a signal?",
+      "a": "Yes. Pictures, flags, cards, PDF files and backups are all made on the phone, and there are no map tiles to load."
+    },
+    {
+      "q": "How do two tape measurements find a box?",
+      "a": "Each one is an arc around a point that does not move, such as a garage corner. Two arcs cross in one place on either side of the line between the points, and your note says which side it is."
+    },
+    {
+      "q": "Can I measure on the photo?",
+      "a": "No. A photo has perspective, so it shows which head is which but not how far apart they are. Distances come from your tape."
+    },
+    {
+      "q": "Does it tell me when to winterize?",
+      "a": "No. You pick the date, and the app keeps the list and can remind you on that day."
+    }
+  ],
+  "related": ["acrefolio", "leafcue"]
+}

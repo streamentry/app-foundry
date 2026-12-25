@@ -1,0 +1,87 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Boltrun support"
+  description="Help with Boltrun: pieces that do not fit, motifs that cannot be centered, half drops, railroading, welt, spare repeats, nudges and backups."
+  path="/boltrun/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Boltrun · Help</p>
+    <h1>When the layout looks wrong</h1>
+
+    <div class="faq-list">
+      <section>
+        <h2>A piece “does not fit between the edges of the roll”</h2>
+        <p>With its seam allowances it does not fit between the edges. Split it into panels, or turn on Can be railroaded for the cloth and choose Railroaded.</p>
+      </section>
+      <section>
+        <h2>A piece “cannot have a motif in its middle”</h2>
+        <p>No motif across the roll has enough cloth on both sides. Check Left edge to a motif: with nothing entered, the app assumes a motif on the middle of the roll. Otherwise make the piece narrower or turn off Motif in the middle.</p>
+      </section>
+      <section>
+        <h2>There is a lot of empty cloth between pieces</h2>
+        <p>That is the repeat. A piece starts on a repeat line, or has a motif in its middle, so the cloth in between is lost to it. Smaller pieces are put there when they fit and may start there too.</p>
+      </section>
+      <section>
+        <h2>Why does it order more than the drawing is long?</h2>
+        <p>Three things come on top: one spare repeat, if it is on; your percentage for waste; and rounding up to the next eighth of a yard or ten centimeters.</p>
+      </section>
+      <section>
+        <h2>What is the spare repeat for?</h2>
+        <p>The layout begins on a repeat line. Your roll was cut wherever the last customer's order ended. In the worst case you lose nearly a whole repeat before the first line. Turn it off in Welt and allowances if you know where your cloth starts.</p>
+      </section>
+      <section>
+        <h2>How do I enter a half drop?</h2>
+        <p>Enter the repeat along and across the roll, then turn on Half drop. Every second column of the pattern then sits half a repeat lower, in the drawing and in the layout.</p>
+      </section>
+      <section>
+        <h2>Which way is up?</h2>
+        <p>Up the roll, the tops of all pieces point to the cut end. Railroaded, they point to the left edge. A piece that was turned alone says so on the roll and on the cut sheet. No piece is ever laid upside down, whether the cloth has a direction or not.</p>
+      </section>
+      <section>
+        <h2>What does Matched set do?</h2>
+        <p>It makes all copies of a piece show the same part of the pattern, for example two arm fronts. They are the same and not mirrored, because a print cannot be mirrored. It does not make a pattern run on from one panel to the next.</p>
+      </section>
+      <section>
+        <h2>How much welt do I need?</h2>
+        <p>Measure every edge that gets welt and add them up. Boltrun takes off one strip width for each join and leaves out strips shorter than 12 inches.</p>
+      </section>
+      <section>
+        <h2>What does “typical” mean?</h2>
+        <p>The size came with the kind of furniture you started from. Change it, or tap All measured once you have checked them all.</p>
+      </section>
+      <section>
+        <h2>Can I change a job from inches to centimeters?</h2>
+        <p>Yes, with the pencil on the worksheet. No size changes. Inches are then shown to the nearest millimeter, and the order is rounded to ten centimeters.</p>
+      </section>
+    </div>
+
+    <div class="prose-block">
+      <h2>Moving to another phone</h2>
+      <p>
+        In Settings, tap Back up and send the file to yourself. On the other phone, tap Restore and pick it. The backup
+        replaces everything on that phone, and the app shows how many jobs are on each side before you agree.
+      </p>
+
+      <h2>An entry could not be read</h2>
+      <p>
+        The other jobs open as usual, and the damaged one is left as it was found. In Settings you can send yourself a copy
+        of it, or forget it. If the whole book does not open, nothing has been changed: restart the phone, or update the app
+        if the page says that the book comes from a newer version.
+      </p>
+
+      <h2>Fewer notifications</h2>
+      <p>Settings has a switch for each kind of nudge and the hour of the day. With all three off there are none.</p>
+    </div>
+
+    <section class="contact-block">
+      <h2>Still puzzled by a layout?</h2>
+      {supportEmail ? <p>Write to <a href={`mailto:${supportEmail}`}>{supportEmail}</a>. A cut sheet as PDF helps us most.</p> : <p>An address will be published before release.</p>}
+    </section>
+  </article>
+</SiteLayout>
