@@ -54,17 +54,20 @@ export default function Deficiencies() {
             const disabled = counts[key] === 0 && !on;
             const label = filterLabel(key);
             const count = counts[key];
+            const action = on
+              ? key === 'all'
+                ? ' Showing all severities.'
+                : ` Showing only ${label.toLowerCase()}. Tap to show all.`
+              : disabled
+                ? ''
+                : key === 'all'
+                  ? ' Tap to show all severities.'
+                  : ` Tap to show only ${label.toLowerCase()}.`;
             return (
               <Pressable
                 key={key}
                 accessibilityRole="button"
-                accessibilityLabel={`${label}, ${plural(count, 'open deficiency', 'open deficiencies')}.${
-                  on
-                    ? key === 'all'
-                      ? ' Showing all severities.'
-                      : ` Showing only ${label.toLowerCase()}. Tap to show all.`
-                    : ` Tap to show only ${label.toLowerCase()}.`
-                }`}
+                accessibilityLabel={`${label}, ${plural(count, 'open deficiency', 'open deficiencies')}.${action}`}
                 accessibilityState={{ selected: on, disabled }}
                 disabled={disabled}
                 onPress={() => choose(key)}
