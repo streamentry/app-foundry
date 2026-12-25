@@ -172,7 +172,6 @@ export const ICONS = {
   // Parts counters (Coreturn)
   storefront: { ios: 'storefront', android: 'storefront' },
   // Cutting tests (Cutweigh)
-  cut: { ios: 'scissors', android: 'content_cut' },
   byproduct: { ios: 'arrow.triangle.2.circlepath', android: 'autorenew' },
   again: { ios: 'repeat', android: 'repeat' },
   // Sprinkler yards (Zoneflag). The four arrows move a flag on a photo, so they never flip.
@@ -204,8 +203,6 @@ export const ICONS = {
   torchOff: { ios: 'flashlight.off.fill', android: 'flashlight_off' },
   wiring: { ios: 'cable.connector', android: 'cable' },
   pdf: { ios: 'doc.richtext', android: 'picture_as_pdf' },
-  zoomIn: { ios: 'plus.magnifyingglass', android: 'zoom_in' },
-  zoomOut: { ios: 'minus.magnifyingglass', android: 'zoom_out' },
   toRight: { ios: 'arrow.right', android: 'east' },
   toLeft: { ios: 'arrow.left', android: 'west' },
   toTop: { ios: 'arrow.up', android: 'north' },
