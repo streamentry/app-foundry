@@ -1,7 +1,44 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as d from '../src/domain/index.ts';
-import { build, expenseInput } from './helpers.mjs';
+import { build, expenseInput, noteInput } from './helpers.mjs';
+
+test('expense status groups are empty for an empty log', () => {
+  assert.deepEqual(d.expenseStatusGroups([]), []);
+});
+
+test('expense status groups ignore withdrawn expenses and non-expense entries', () => {
+  const withdrawn = d.withdrawEntry(build(expenseInput({ amountMinor: 7777 })), 'Entered twice', new Date());
+  assert.deepEqual(d.expenseStatusGroups([withdrawn, build(noteInput())]), []);
+});
+
+test('settled and waived expenses both count as closed', () => {
+  const req = (amountMinor) => d.transitionReimbursement(build(expenseInput({ amountMinor })), 'REQUESTED', new Date());
+  const settled = d.transitionReimbursement(req(9999), 'SETTLED', new Date());
+  const waived = d.transitionReimbursement(d.transitionReimbursement(req(500), 'DISPUTED', new Date()), 'WAIVED', new Date());
+  assert.equal(d.expenseGroup(settled), 'CLOSED');
+  assert.equal(d.expenseGroup(waived), 'CLOSED');
+  assert.deepEqual(d.expenseStatusGroups([settled, waived]), [{ group: 'CLOSED', count: 2, amountMinor: 10499 }]);
+});
+
+test('expense status groups keep display order, omit empty groups and sum hand totals', () => {
+  const req = (amountMinor) => d.transitionReimbursement(build(expenseInput({ amountMinor })), 'REQUESTED', new Date());
+  const owed = build(expenseInput({ amountMinor: 1234 }));
+  const requested = req(3000);
+  const disputed = d.transitionReimbursement(req(2000), 'DISPUTED', new Date());
+  const closed = d.transitionReimbursement(req(9999), 'SETTLED', new Date());
+  const withdrawn = d.withdrawEntry(build(expenseInput({ amountMinor: 7777 })), 'Entered twice', new Date());
+  const entries = [closed, withdrawn, disputed, requested, owed];
+  const groups = d.expenseStatusGroups(entries);
+  assert.deepEqual(groups, [
+    { group: 'OWED', count: 1, amountMinor: 1234 },
+    { group: 'REQUESTED', count: 1, amountMinor: 3000 },
+    { group: 'DISPUTED', count: 1, amountMinor: 2000 },
+    { group: 'CLOSED', count: 1, amountMinor: 9999 },
+  ]);
+  assert.deepEqual(d.expenseStatusGroups([owed, build(noteInput())]), [{ group: 'OWED', count: 1, amountMinor: 1234 }]);
+  assert.equal(entries.length, 5); // input order is not changed
+});
 
 test('other parent share is round-half-up once per expense and your share is the remainder', () => {
   assert.equal(d.otherShareMinor(12345, 5000), 6173); // 6172.5 rounds up

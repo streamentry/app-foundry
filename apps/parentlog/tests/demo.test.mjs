@@ -58,3 +58,18 @@ test('demo uses only first names and no real-looking surname', () => {
   const text = JSON.stringify(demo.entries);
   assert.equal(/[A-Z][a-z]+ [A-Z][a-z]+/.test(text), false, 'two capitalised words in a row');
 });
+
+test('demo screen names map to routes, anything else to none', async () => {
+  const { demoRoute, DEMO_REVISED_ENTRY_ID } = await import('../src/demoRoute.ts');
+  assert.deepEqual(demoRoute('/handover-form'), { pathname: '/handover-form' });
+  assert.deepEqual(demoRoute('/expenses'), { pathname: '/expenses' });
+  assert.deepEqual(demoRoute('/report'), { pathname: '/report' });
+  assert.deepEqual(demoRoute('/entry'), { pathname: '/entry/[id]', params: { id: DEMO_REVISED_ENTRY_ID } });
+  for (const v of [undefined, null, '', '/', '/settings', 'report', 1]) assert.equal(demoRoute(v), null);
+});
+
+test('the demo entry the entry screen opens has a recorded revision', async () => {
+  const { DEMO_REVISED_ENTRY_ID } = await import('../src/demoRoute.ts');
+  const entry = demoRecords(TODAY).entries.find((e) => e.id === DEMO_REVISED_ENTRY_ID);
+  assert.ok(entry && entry.revisions.length > 0);
+});

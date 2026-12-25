@@ -1,6 +1,6 @@
 import { Directory, File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
-import { dumpRawRows, loadAll, replaceAll } from '../data/repository';
+import { dumpRawRows, loadAll, replaceAll, writeLastBackupAt } from '../data/repository';
 import { makeBackup, MAX_BACKUP_CHARS, parseBackup, toCSV, type Backup } from '../domain/index.ts';
 
 async function shareFile(name: string, mimeType: string, content: string, title: string, uti: string): Promise<void> {
@@ -48,6 +48,11 @@ export async function shareBackup(): Promise<void> {
   const { settings, counters, entries } = await loadAll();
   const backup = makeBackup({ settings, counters, entries }, new Date());
   await shareFile(`parentlog-backup-${stamp()}.json`, 'application/json', JSON.stringify(backup, null, 2), 'Save ParentLog backup', 'public.json');
+  try {
+    await writeLastBackupAt(new Date().toISOString());
+  } catch {
+    // Bookkeeping only: a failed write must not report a saved backup as failed.
+  }
 }
 
 /** A raw table dump for when records cannot be opened. It is for safekeeping and support, not for restoring. */

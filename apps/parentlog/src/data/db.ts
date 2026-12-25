@@ -24,6 +24,7 @@ const SCHEMA = `
     n INTEGER NOT NULL, at TEXT NOT NULL, changes TEXT NOT NULL,
     PRIMARY KEY (entry_id, n)
   );
+  CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL);
   PRAGMA user_version = 1;
 `;
 

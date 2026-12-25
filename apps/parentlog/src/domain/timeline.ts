@@ -33,10 +33,13 @@ export function dayState(entries: readonly Entry[], key: DateKey): DayState {
   return worst;
 }
 
-/** Seven days ending today, oldest first. */
-export function weekCells(entries: readonly Entry[], today: DateKey): DayCell[] {
+export const MAX_WEEKS_BACK = 52;
+
+/** Seven days ending `weeksBack` weeks before today (0 = the week ending today), oldest first. */
+export function weekCells(entries: readonly Entry[], today: DateKey, weeksBack = 0): DayCell[] {
+  const end = addDays(today, -7 * weeksBack);
   return [6, 5, 4, 3, 2, 1, 0].map((back) => {
-    const key = addDays(today, -back);
+    const key = addDays(end, -back);
     return { key, state: dayState(entries, key) };
   });
 }

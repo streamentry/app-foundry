@@ -144,7 +144,22 @@ export async function replaceAll(backup: Backup): Promise<void> {
 /** Removes every record, including settings and the number counter. Callers must confirm with the user first (twice). */
 export async function deleteAllData(): Promise<void> {
   const db = await getDB();
-  await db.withExclusiveTransactionAsync(clearTables);
+  await db.withExclusiveTransactionAsync(async (txn) => {
+    await clearTables(txn);
+    await txn.runAsync('DELETE FROM meta');
+  });
+}
+
+/** When the owner last saved a backup file. Null until the first one. Stored outside the records themselves. */
+export async function readLastBackupAt(): Promise<string | null> {
+  const db = await getDB();
+  const row = await db.getFirstAsync<{ value: string }>("SELECT value FROM meta WHERE key = 'lastBackupAt'");
+  return row?.value ?? null;
+}
+
+export async function writeLastBackupAt(iso: string): Promise<void> {
+  const db = await getDB();
+  await db.runAsync("INSERT INTO meta (key, value) VALUES ('lastBackupAt', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value", [iso]);
 }
 
 /** Last-resort copy of every table as JSON when the records cannot be read. Not a restorable backup. */
@@ -162,7 +177,7 @@ export async function resetDatabase(): Promise<void> {
   const db = await getDB();
   await db.execAsync(`
     PRAGMA foreign_keys = OFF;
-    DROP TABLE IF EXISTS revisions; DROP TABLE IF EXISTS entries; DROP TABLE IF EXISTS settings;
+    DROP TABLE IF EXISTS revisions; DROP TABLE IF EXISTS entries; DROP TABLE IF EXISTS settings; DROP TABLE IF EXISTS meta;
   `);
   await db.closeAsync();
   forgetDB();

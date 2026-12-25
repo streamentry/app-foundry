@@ -21,6 +21,21 @@ test('week cells cover seven days ending today with the worst handover state', (
   assert.deepEqual(cells.map((c) => c.state), ['none', 'none', 'none', 'onTime', 'cancelled', 'missed', 'onTime']);
 });
 
+test('a week back shows the seven days immediately before the current week', () => {
+  const current = d.weekCells([], '2026-12-05').map((c) => c.key);
+  const earlier = d.weekCells([], '2026-12-05', 1).map((c) => c.key);
+  assert.deepEqual(earlier, ['2026-11-22', '2026-11-23', '2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27', '2026-11-28']);
+  assert.equal(d.addDays(earlier[6], 1), current[0]);
+});
+
+test('a handover from ten days ago shows in the week back with its state, not this week', () => {
+  const tenDaysAgo = build(handoverInput({ scheduledAt: at('2026-11-25T08:00:00.000Z'), actualAt: null, result: 'missed' }));
+  const entries = [tenDaysAgo];
+  assert.equal(d.weekCells(entries, '2026-12-05', 0).every((c) => c.state === 'none'), true);
+  const back = d.weekCells(entries, '2026-12-05', 1);
+  assert.equal(back.find((c) => c.key === '2026-11-25')?.state, 'missed');
+});
+
 test('a late day outranks cancelled and on time', () => {
   const entries = [handover('05', '08:00', '08:00'), handover('05', '09:00', '09:30'), handover('05', '10:00', null, { result: 'cancelled', cancelledBy: 'other' })];
   assert.equal(d.dayState(entries, '2026-12-05'), 'late');

@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { router } from 'expo-router';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { addDays, filterEntries, handoverSummary, weekCells, withDayHeadings, type TimelineFilter, type TimelineItem } from '../src/domain/index.ts';
+import { demoScreen } from '../src/demo';
 import { useApp } from '../src/state/AppState';
 import { Button, EmptyState, IconButton, Screen } from '../src/ui/components';
 import { ErrorRecovery } from '../src/ui/ErrorRecovery';
@@ -23,10 +24,19 @@ export default function Home() {
   const insets = useSafeAreaInsets();
   const [filter, setFilter] = useState<TimelineFilter>('all');
   const [day, setDay] = useState<string | null>(null);
+  const [weeksBack, setWeeksBack] = useState(0);
   const { records, entries } = app;
   const items = useMemo<TimelineItem[]>(() => withDayHeadings(filterEntries(entries, filter, day)), [entries, filter, day]);
-  const cells = useMemo(() => weekCells(records.entries, app.today), [records.entries, app.today]);
+  const cells = useMemo(() => weekCells(records.entries, app.today, weeksBack), [records.entries, app.today, weeksBack]);
   const summary = useMemo(() => handoverSummary(records.entries, addDays(app.today, -29), app.today), [records.entries, app.today]);
+  // Store screenshots only: a demo build opened with -ParentlogDemoScreen goes to that screen once, after loading.
+  const demoOpened = useRef(false);
+  useEffect(() => {
+    if (app.loading || demoOpened.current) return;
+    demoOpened.current = true;
+    const route = demoScreen();
+    if (route) router.push(route);
+  }, [app.loading]);
 
   if (app.loading) {
     return <View style={[styles.center, { backgroundColor: p.canvas }]}><ActivityIndicator accessibilityLabel="Opening your log" color={p.accent} /></View>;
@@ -42,7 +52,7 @@ export default function Home() {
         <IconButton icon="share" label="Share a report" onPress={() => router.push('/report')} />
         <IconButton icon="settings" label="Settings" onPress={() => router.push('/settings')} />
       </View>
-      <WeekStrip cells={cells} selected={day} onSelect={setDay} />
+      <WeekStrip cells={cells} selected={day} onSelect={setDay} weeksBack={weeksBack} onWeeksBack={(n) => { setWeeksBack(n); setDay(null); }} />
       <SummaryLine summary={summary} onPress={() => { setFilter('late'); setDay(null); }} />
       <BalanceRow balance={app.balance} currency={settings.currency} otherLabel={settings.otherParentLabel} />
       {entries.length > 0 ? <FilterBar value={filter} onChange={setFilter} /> : null}
