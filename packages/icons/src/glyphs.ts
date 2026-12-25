@@ -83,6 +83,7 @@ export const GLYPHS: Readonly<Record<string, number>> = {
   radio_button_unchecked: 59446,
   receipt_long: 61294,
   remove: 57691,
+  repeat: 57408,
   restaurant: 58732,
   restore: 59571,
   rotate_right: 58394,
