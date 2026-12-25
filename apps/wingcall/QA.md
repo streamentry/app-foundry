@@ -4,6 +4,12 @@
 release-ready.** `QA-checklist.md` is the master plus WC-01 to WC-33. No case is ticked and no rubric has a score. Logs are in
 `/Volumes/SSD/app-foundry-builds/wingcall/`.
 
+## Update, 25 December afternoon
+
+- The app has now run on simulators (iPhone 17 Pro Max and iPad Pro 13-inch, iOS 26.5), only through `capture-screenshots.mjs`, with demo data. Six screens were seen in pictures: programme, run, suggest, report, papers, home. Three drawing faults on the programme page were fixed (`57a437d1`). Nothing was touched: no drag, button, sheet, PDF or notification has been tried.
+- A signed build was made and uploaded. The lines below that say the app never ran or was never built describe the morning.
+- Seen and not fixed: the "Not timed" check does not name its act; slivers of hatching above and below a stage-change label; "left" sits low beside the countdown; the right header button is a pill while the back button is a circle; some buttons do not fill their row; iPad is one centred column.
+
 ## Ran, with results
 
 - App tests: 179, all pass. They cover the timeline, stage changes, checks, the arranger (also on 300 made-up programmes), the run, the report,
