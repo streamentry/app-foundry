@@ -3,7 +3,7 @@
 Astro site for `https://runlumi.app/apps`, deployed as a Cloudflare Worker. It has
 a hub page, one page per app with privacy and support pages, audience collection
 pages under `/for/`, an About and press page, and machine-readable files for search
-engines and AI assistants (`sitemap.xml`, `llms.txt`, `llms-full.txt`). Every public page under `/apps/` uses Google Analytics to count visits. Configured page URLs omit query and fragment values; the site disclosure names Google. The site adds no forms, accounts, or advertising.
+engines and AI assistants (`sitemap.xml`, `llms.txt`, `llms-full.txt`). Every public page under `/apps/` uses Google Analytics to count visits. Configured page URLs omit query and fragment values; the site disclosure names Google. The policy in `public/_headers` lists every Google Analytics host, because Google picks one for each visitor; `npm run site:test` and `npm run site:verify` check it. Before the fix of 2026-12-25 it allowed only two of them, and visits sent to the others were never counted: do not compare Google Analytics numbers for `/apps/` from before that release with later ones. The site adds no forms, accounts, or advertising.
 
 ## Local use
 
