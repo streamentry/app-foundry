@@ -1,0 +1,89 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Zoneflag support"
+  description="How to walk a station, what a hollow flag means, how to measure to a buried valve box, and how to take a yard to another phone."
+  path="/zoneflag/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Zoneflag · Support</p>
+    <h1>Help from the edge of the lawn</h1>
+
+    <div class="prose-block">
+      <h2>Measuring to a buried part</h2>
+      <p>
+        Choose two points that will still be there in ten years: corners of the house, a gate post set in concrete. The
+        drawing is easiest to use when the tapes meet at a wide angle, so do not take two points that lie in one line with
+        the box. Hold the tape level. Write in the note on which side of the line it lies.
+      </p>
+      <p>To find it again, put a tape on each point, pull both to their lengths and bring the ends together.</p>
+    </div>
+
+    <div class="faq-list">
+      <section>
+        <h2>A station stops before I have found all its heads.</h2>
+        <p>Turn it on again and go on. Each tap is saved at once, so nothing is lost, even if you close the app.</p>
+      </section>
+      <section>
+        <h2>Two heads are so close that I keep hitting the first flag.</h2>
+        <p>Zoom in with two fingers. Then there is room for the second.</p>
+      </section>
+      <section>
+        <h2>What is a hollow flag?</h2>
+        <p>One from an earlier walk that has had no tap in this one. Tap it when its head comes up.</p>
+      </section>
+      <section>
+        <h2>A flag stands in the wrong place.</h2>
+        <p>Hold it until the phone ticks, then drag it. Or tap it and use the four arrows on its page.</p>
+      </section>
+      <section>
+        <h2>I have replaced the controller and the numbers are different.</h2>
+        <p>
+          Open each station and change its number. A number can only be used once, so move one of them to a free number
+          first if two have to trade places.
+        </p>
+      </section>
+      <section>
+        <h2>May I replace the photo of a view?</h2>
+        <p>Yes, with the pencil above the picture. The flags keep their places in the frame, so take it from the same spot.</p>
+      </section>
+      <section>
+        <h2>"The tapes do not reach each other"</h2>
+        <p>With the distance between your two points, the three lengths make no triangle. One of them was misread.</p>
+      </section>
+      <section>
+        <h2>How do I move the yard to a new phone?</h2>
+        <p>
+          Settings, Make backup, and send yourself the file. On the new phone choose Restore backup. You see what is in the
+          file before it replaces anything. Do not unpack and repack it: Zoneflag only takes the original.
+        </p>
+      </section>
+      <section>
+        <h2>Why does no nudge come?</h2>
+        <p>
+          They wait three days between each other, longer if you do not open the app after one, and end three weeks after
+          your last visit. A season date you picked still comes on its day. Check also that the phone allows notifications
+          for Zoneflag.
+        </p>
+      </section>
+      <section>
+        <h2>The app says that the saved yard is damaged.</h2>
+        <p>Tap Send it out and keep that file. Then restore your last backup after Start new, and write to us.</p>
+      </section>
+      <section>
+        <h2>Where can I switch off the usage statistics?</h2>
+        <p>In Settings, under Your data. Everything else keeps working.</p>
+      </section>
+    </div>
+
+    <section class="contact-block">
+      <h2>Still digging?</h2>
+      {supportEmail ? <p>Write to <a href={`mailto:${supportEmail}`}>{supportEmail}</a> and say which phone you have.</p> : <p>The contact address will be published before release.</p>}
+    </section>
+  </article>
+</SiteLayout>

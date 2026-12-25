@@ -122,7 +122,7 @@ rank,queue,family,reference,working_title,next_step,existing_path,target_user,co
 121,Reserve,Personal,AF-055,Road Trip Fuel Ledger,Review project,apps/ideas/roadtrip-fuel-cost,Road travelers,Track fuel purchases by trip,road trip gas tracker,,,,
 122,Reserve,Professional,AF-075,School Lab Observation Log,Review project,apps/ideas/lab-notebook-dates,Science students,Record experiment observations,science experiment log app,,,,
 123,Reserve,Family and care,Q26-E06,School lunch rotation,Explore concept,,Families,Plan packed lunches from reusable menus and leftovers,school lunch rotation,,,,
-124,Reserve,Home,Q26-B12,Sprinkler zone map,Explore concept,,Homeowners,"Label heads, valves and repair history by zone",sprinkler zone map,,,,
+124,Reserve,Home,Q26-B12,Sprinkler zone map,Finish build and device checks,apps/zoneflag,Homeowners,"Label heads, valves and repair history by zone",sprinkler zone map,,,,
 125,Reserve,Hobbies and animals,Q26-C12,Climbing route log,Explore concept,,Climbers,Compare attempts and moves on unfinished routes,climbing route log,,,,
 126,Reserve,Professional,Q26-A34,Tile layout planner,Explore concept,,Tilers,Balance edge cuts and count full tiles from dimensions,tile layout planner,,,,
 127,Reserve,Personal,AF-052,Travel Packing Template,Review project,apps/ideas/packing-by-climate,Frequent travelers,Reuse packing lists by climate,packing list winter travel,,,,
