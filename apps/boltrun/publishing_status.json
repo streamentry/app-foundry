@@ -1,0 +1,35 @@
+{
+  "product": "Boltrun",
+  "type": "app",
+  "bundle_id": "app.runlumi.tiniapps.boltrun",
+  "version": "1.0.0",
+  "build": "1",
+  "commit": null,
+  "stage": "building",
+  "demand_validated": false,
+  "updated_at": "2026-12-25T07:30:00+07:00",
+  "stores": {
+    "app_store": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "gate_failed",
+      "reason": "Built in code only. No simulator or device has shown a screen, so there are no screenshots, no device QA, no scored checklist, no performance figures, no rival comparison and no release:check. No native build, no App Store Connect record, bundle ID not registered. App Store Connect: not checked.",
+      "next_action": "Run the app on a simulator and an iPhone in a session the owner starts by hand, then complete QA-checklist.md.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": null
+    },
+    "google_play": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "gate_failed",
+      "reason": "Same missing gates as for the App Store. Never run on Android, no native build. Play Console: not checked.",
+      "next_action": "Run an Android build on a phone or emulator in a session the owner starts by hand.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": null
+    }
+  }
+}
