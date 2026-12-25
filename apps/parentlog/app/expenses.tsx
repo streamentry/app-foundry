@@ -14,7 +14,8 @@ import { balanceWords } from '../src/ui/timeline/BalanceRow';
 import { RADIUS, space, tabular, useLogTheme } from '../src/ui/theme';
 
 const GROUP_WORDS: Record<ExpenseGroup, string> = { OWED: 'Owed', REQUESTED: 'Requested', DISPUTED: 'Disputed', CLOSED: 'Closed' };
-const GROUP_ICONS: Record<ExpenseGroup, IconName> = { OWED: 'coins', REQUESTED: 'outbound', DISPUTED: 'warning', CLOSED: 'done' };
+// Same glyphs as the expense rows (src/ui/status.ts); Closed covers Settled and Waived.
+const GROUP_ICONS: Record<ExpenseGroup, IconName> = { OWED: 'coins', REQUESTED: 'bell', DISPUTED: 'warning', CLOSED: 'done' };
 
 export default function Expenses() {
   const { p } = useLogTheme();

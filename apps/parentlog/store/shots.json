@@ -30,7 +30,7 @@
   {
     "name": "05-report",
     "path": "/report",
-    "appearance": "dark",
+    "appearance": "light",
     "waitMs": 3000,
     "caption": { "en": "A dated PDF when you need one" }
   }
