@@ -1,7 +1,10 @@
 import { View } from 'react-native';
-import { useInk } from './look.ts';
+import { WIDEST, useInk } from './look.ts';
 
-const STROKES = Array.from({ length: 48 }, (_, i) => i);
+const THICK = 2;
+const APART = 9;
+/** Enough to cross the widest page, and a few more because they lean. */
+const STROKES = Array.from({ length: Math.ceil(WIDEST / (THICK + APART)) + 4 }, (_, i) => i);
 
 /** Slanted strokes: minutes in which nobody plays. */
 export function Hatch({ late = false }: { late?: boolean }) {
@@ -19,14 +22,14 @@ export function Hatch({ late = false }: { late?: boolean }) {
         end: 0,
         overflow: 'hidden',
         flexDirection: 'row',
-        gap: 9,
+        gap: APART,
       }}
     >
       {STROKES.map((i) => (
         <View
           key={i}
           style={{
-            width: 2,
+            width: THICK,
             height: '300%',
             top: '-100%',
             backgroundColor: late ? ink.late : ink.line,

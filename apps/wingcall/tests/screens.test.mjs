@@ -286,3 +286,22 @@ test('M1: with only the next act left, nobody is said to be free to go', () => {
   const text = draw('run', { id: 'r1' });
   assert.ok(text.includes('Nobody after the next act') && !text.includes('Nobody has to wait'));
 });
+
+test('breaks: iOS draws a dashed border only when all four sides have one color', () => {
+  acts.addSample();
+  scene.params = { id: ID };
+  const html = renderToStaticMarkup(React.createElement(pages.programme));
+  const dashed = [...html.matchAll(/style="([^"]*border-style:dashed[^"]*)"/g)].map((m) => m[1]);
+  assert.equal(dashed.length, 3, 'welcome, interval and certificates');
+  for (const style of dashed) assert.doesNotMatch(style, /border-inline-(start|end)-color/);
+});
+
+test('the hatching of a stage change reaches across the widest page', () => {
+  acts.addSample();
+  scene.params = { id: ID };
+  const html = renderToStaticMarkup(React.createElement(pages.programme));
+  const strokes = html.split('rotate(35deg)').length - 1;
+  const bands = [...html.matchAll(/aria-label="Stage change[^"]* to [^"]*"/g)].length;
+  // 2 wide and 9 apart; the last ones lean away from the edge.
+  assert.ok((strokes / bands) * 11 >= 720, `${strokes} strokes in ${bands} bands`);
+});

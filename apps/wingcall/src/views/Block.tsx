@@ -46,6 +46,7 @@ function Band({ row, house, large }: { row: Row; house: House; large: boolean })
           style={{
             alignSelf: 'flex-start',
             flexDirection: 'row',
+            alignItems: 'baseline',
             gap: 8,
             paddingHorizontal: 10,
             paddingVertical: 2,
@@ -130,12 +131,24 @@ export function Block(props: BlockProps) {
             borderBottomEndRadius: 12,
             borderWidth: act ? (lit ? 2 : 1) : 1,
             borderStyle: act ? 'solid' : 'dashed',
-            borderColor: lit ? ink.cue : ink.line,
-            borderStartWidth: act ? 8 : RULE,
-            borderStartColor: act ? gel(item.setupId) : ink.pencil,
+            borderColor: lit ? ink.cue : act ? ink.line : ink.pencil,
+            // iOS draws no dashed border at all when one side has another color, so a break gets its rule below.
+            ...(act ? { borderStartWidth: 8, borderStartColor: gel(item.setupId) } : null),
             backgroundColor: act ? ink.sheet : ink.page,
           }}
         >
+          {act ? null : (
+            <View
+              style={{
+                position: 'absolute',
+                top: -1,
+                bottom: -1,
+                start: -1,
+                width: RULE,
+                backgroundColor: ink.pencil,
+              }}
+            />
+          )}
           <Pressable
             // While the order is locked, a block is only something to read.
             accessibilityRole={locked ? 'text' : 'button'}
