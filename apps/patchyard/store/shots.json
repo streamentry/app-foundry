@@ -1,0 +1,37 @@
+[
+  {
+    "name": "01-plan",
+    "path": "/plan/demo-1",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "Quilt size, fabric to buy, next cut" }
+  },
+  {
+    "name": "02-plans",
+    "path": "/",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "Keep a plan for every quilt" }
+  },
+  {
+    "name": "03-edit",
+    "path": "/edit?id=demo-3",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "Pick a size and a block" }
+  },
+  {
+    "name": "04-pattern",
+    "path": "/plan/demo-2",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "See the pattern before you cut" }
+  },
+  {
+    "name": "05-cut",
+    "path": "/plan/demo-3",
+    "appearance": "dark",
+    "waitMs": 3000,
+    "caption": { "en": "Mark each cut as you make it" }
+  }
+]

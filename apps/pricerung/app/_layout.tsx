@@ -7,6 +7,7 @@ import { TelemetryProvider } from '@foundry/telemetry';
 import { FORMS, onReminderTap } from '../src/domain/nudges.ts';
 import { clearDelivered, refreshNudge } from '../src/services/nudges.ts';
 import { applyDemo } from '../src/demo.ts';
+import { useDemoRoute } from '../src/demoRoute.ts';
 import { getSnapshot, load } from '../src/store.ts';
 import { setBackdrop } from '../src/ui/backdrop.ts';
 import { useInk } from '../src/ui/theme.ts';
@@ -20,6 +21,7 @@ if (!applyDemo()) load();
 
 export default function RootLayout() {
   const p = useInk();
+  useDemoRoute();
   const path = usePathname();
   const here = useRef(path);
   useEffect(() => { here.current = path; }, [path]);

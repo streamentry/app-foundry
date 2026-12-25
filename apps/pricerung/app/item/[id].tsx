@@ -19,12 +19,13 @@ import { Ladder } from '../../src/ui/Ladder.tsx';
 import { EDGE, sides, useInk } from '../../src/ui/theme.ts';
 
 export default function ItemScreen() {
-  const { id, justSaved } = useLocalSearchParams<{ id: string; justSaved?: string }>();
+  const { id, justSaved, by: asked } = useLocalSearchParams<{ id: string; justSaved?: string; by?: string }>();
   const p = useInk();
   const inset = useSafeAreaInsets();
   const { book, currency: code, settings } = useBook();
   const item = book.items.find((i) => i.id === id);
-  const [by, setBy] = useState<Basis>('unit');
+  // No screen passes `by`; a store screenshot route does, to open on the whole-case comparison. Anything else is per unit.
+  const [by, setBy] = useState<Basis>(asked === 'need' ? 'need' : 'unit');
   // Typed text belongs to one unit; after the item changes unit, the converted amount is shown instead.
   const [typed, setTyped] = useState<{ text: string; basis: string } | null>(null);
   const [deleting, setDeleting] = useState(false);

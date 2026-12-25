@@ -1,0 +1,44 @@
+[
+  {
+    "name": "01-project",
+    "path": "/project?id=sample-pullover",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "See if one dye lot covers a project" }
+  },
+  {
+    "name": "02-shelf",
+    "path": "/",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "Every yarn, with its dye lots" }
+  },
+  {
+    "name": "03-buy",
+    "path": "/?view=buy",
+    "appearance": "dark",
+    "waitMs": 3000,
+    "caption": { "en": "What to buy, and from which dye lot" }
+  },
+  {
+    "name": "04-yarn",
+    "path": "/yarn?id=sample-harbour",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "Skeins spare and held, lot by lot" }
+  },
+  {
+    "name": "05-projects",
+    "path": "/?view=projects",
+    "appearance": "dark",
+    "waitMs": 3000,
+    "caption": { "en": "Plan projects against your stash" }
+  },
+  {
+    "name": "06-knit",
+    "path": "/knit?id=sample-h-cardigan",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "Note how much yarn went in" }
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "name": "01-ladder",
+    "path": "/item/demo-0",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "Suppliers ranked per usable unit" }
+  },
+  {
+    "name": "02-need",
+    "path": "/item/demo-0?by=need",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "Whole cases for the amount you need" }
+  },
+  {
+    "name": "03-book",
+    "path": "/",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "Every item with its lowest supplier" }
+  },
+  {
+    "name": "04-order",
+    "path": "/order",
+    "appearance": "dark",
+    "waitMs": 3000,
+    "caption": { "en": "One order, split by supplier" }
+  },
+  {
+    "name": "05-pack",
+    "path": "/price-form?itemId=demo-0&quoteId=demo-0-0",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "Type the pack as the invoice prints it" }
+  },
+  {
+    "name": "06-moved",
+    "path": "/item/demo-3",
+    "appearance": "dark",
+    "waitMs": 3000,
+    "caption": { "en": "See when a case price has moved" }
+  }
+]

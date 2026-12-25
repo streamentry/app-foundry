@@ -1,0 +1,44 @@
+[
+  {
+    "name": "01-board",
+    "path": "/",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "See what is still out on cores" }
+  },
+  {
+    "name": "02-drop-off",
+    "path": "/drop-off",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "Cores in the van, grouped by supplier" }
+  },
+  {
+    "name": "03-core",
+    "path": "/core?id=demo-c5",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "Every step of a core, with its dates" }
+  },
+  {
+    "name": "04-statement",
+    "path": "/statement?id=demo-s0",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "A text statement for the parts counter" }
+  },
+  {
+    "name": "05-closed",
+    "path": "/closed",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "Credited, short and lost, by year" }
+  },
+  {
+    "name": "06-supplier",
+    "path": "/supplier?id=demo-s1",
+    "appearance": "dark",
+    "waitMs": 3000,
+    "caption": { "en": "What is still out at each supplier" }
+  }
+]

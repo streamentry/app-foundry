@@ -1,0 +1,37 @@
+[
+  {
+    "name": "01-round",
+    "path": "/",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "Who holds your crates, and how long" }
+  },
+  {
+    "name": "02-slip",
+    "path": "/slip?id=c1",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "Count out and back at the door" }
+  },
+  {
+    "name": "03-customer",
+    "path": "/customer?id=c7",
+    "appearance": "dark",
+    "waitMs": 3000,
+    "caption": { "en": "Every stop stays in the docket" }
+  },
+  {
+    "name": "04-statement",
+    "path": "/statement?id=c7",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "A crate statement for each customer" }
+  },
+  {
+    "name": "05-yard",
+    "path": "/yard",
+    "appearance": "dark",
+    "waitMs": 3000,
+    "caption": { "en": "Out, lost and in the yard, by type" }
+  }
+]

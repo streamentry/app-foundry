@@ -5,6 +5,7 @@ import * as Notifications from 'expo-notifications';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { TelemetryProvider } from '@foundry/telemetry';
+import { useDemoRoute } from '../src/demoRoute.ts';
 import { sweepCopies } from '../src/services/copies.ts';
 import { noteVisit } from '../src/services/nudger.ts';
 import { current, open, useKept } from '../src/state/keep.ts';
@@ -39,6 +40,7 @@ export default function Root() {
   const { phase } = useKept();
   const path = usePathname();
   const pathNow = useRef(path);
+  useDemoRoute();
   useEffect(() => {
     pathNow.current = path;
   }, [path]);

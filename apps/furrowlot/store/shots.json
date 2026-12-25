@@ -1,0 +1,44 @@
+[
+  {
+    "name": "01-field",
+    "path": "/field",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "Every bed, drawn to scale by yield" }
+  },
+  {
+    "name": "02-today",
+    "path": "/",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "Today's harvest, lot by lot" }
+  },
+  {
+    "name": "03-weigh",
+    "path": "/weigh?id=demo-p12",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "Type the scale, crates come off" }
+  },
+  {
+    "name": "04-lot",
+    "path": "/lot?crop=beet&day=today-9",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "Each lot: which bed, where it went" }
+  },
+  {
+    "name": "05-season",
+    "path": "/season",
+    "appearance": "dark",
+    "waitMs": 3000,
+    "caption": { "en": "The season by crop and destination" }
+  },
+  {
+    "name": "06-bed",
+    "path": "/bed?id=t1",
+    "appearance": "dark",
+    "waitMs": 3000,
+    "caption": { "en": "What each bed gave, crop by crop" }
+  }
+]

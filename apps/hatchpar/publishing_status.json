@@ -7,27 +7,27 @@
   "commit": "d19aab51",
   "stage": "building",
   "demand_validated": false,
-  "updated_at": "2026-12-24T20:55:00+07:00",
+  "updated_at": "2026-12-25T13:40:00+07:00",
   "stores": {
     "app_store": {
       "status": "uploaded",
       "published": false,
       "store_id": "6851716593",
-      "reason_code": "gate_failed",
-      "reason": "Uploaded for TestFlight only, at the owner's request (\"submit all\", 2026-12-24 evening): App Store Connect record created; signed build 1.0.0 (1) made with scripts/store/local-build.sh from d19aab51 (the branch head before it was merged) and uploaded at 20:35; Apple lists it as VALID (API read 20:42). Not submitted for review. Still missing for a submission: any run on a simulator or device, screenshots, listing text and App Privacy answers in App Store Connect, scored QA checklist, performance figures, a rival comparison on a phone, release:check. Apple's 4.3(a) rejection of Billable for Mac is still open (appeal of 08:42 unanswered at 20:25).",
-      "next_action": "The owner runs build 1 from TestFlight on an iPhone; then a session the owner starts by hand takes screenshots and submits.",
+      "reason_code": "needs_owner",
+      "reason": "Build 1.0.0 (1) is at Apple (TestFlight), not submitted for review; version 1.0 is PREPARE_FOR_SUBMISSION (App Store Connect API, 2026-12-25 12:45). Since the owner's rule of 2026-12-25 (workspace AGENTS.md, submit after the automated tests) a screen check, device QA and a rival comparison no longer block; they stay 'not checked'. Done on 2026-12-25 by launch-factory through the API: content rights, free price, all countries and the age rating (4+) set and read back; listing text and categories pushed. The store tool's dry run (storekit submit, 13:25) still reports: 'listing: no screenshots' and 'review: missing contactFirstName, contactLastName, contactEmail, contactPhone, notes'. Screenshots: the app now has store/shots.json, store/frame.json and a DemoRoute hook for scripts/store/capture-screenshots.mjs, but the script needs an iOS simulator and the simulator tool refused this schedule-started session ('Mobile simulator tools require an attended session, and nobody is at this one'); no picture was taken and the routes were checked by a test and by reading code only. Review contact: Apple refused the phone number stored in key-backups/asc-review.env (error pointer /data/attributes/contactPhone; it is '+' and 9 digits, the contact on ColdHold's live version has 11). App Privacy is not answered: Apple has no API for it and appstoreconnect.apple.com showed its sign-in page in the built-in browser (12:50).",
+      "next_action": "In a session the owner starts by hand: build the simulator app with EXPO_PUBLIC_DEMO_SEED=1, run capture-screenshots.mjs and frame-screenshots.swift, look at the pictures, push them; the owner corrects the review phone number and signs in to App Store Connect for App Privacy; then storekit submit.",
       "owner_action_required": true,
       "retry_after": null,
-      "checked_at": "2026-12-24T20:42:15+07:00"
+      "checked_at": "2026-12-25T13:25:00+07:00"
     },
     "google_play": {
       "status": "blocked",
       "published": false,
       "store_id": null,
       "reason_code": "gate_failed",
-      "reason": "The app was not run on any Android device or emulator, and no native Android build was made; only the JavaScript bundle builds. The same evidence as for the App Store is missing. Finished products already waiting for a Play record come first. Play Console: not checked.",
-      "next_action": "Build the Android app and run it on a phone or emulator in a session the owner starts by hand.",
-      "owner_action_required": true,
+      "reason": "No Play Console record was looked for or created and no signed Android bundle exists. Finished products already waiting for a Play record come first (66 products had no Play record at 12:45 on 2026-12-25). Store pictures need an emulator or simulator, which a schedule-started session may not use. Never run on Android: not checked, and since the owner's rule of 2026-12-25 not required before submission. Play Console was open and signed in in the built-in browser at 12:52; this app's state there was not read.",
+      "next_action": "After the waiting products have their Play records: create the record, build and upload the bundle, answer data safety from docs/TELEMETRY.md, add pictures.",
+      "owner_action_required": false,
       "retry_after": null,
       "checked_at": null
     }
