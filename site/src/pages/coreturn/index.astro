@@ -1,0 +1,64 @@
+---
+import ProductPage from '../../components/product/ProductPage.astro';
+
+export const prerender = true;
+---
+
+<ProductPage
+  id="coreturn"
+  title="Coreturn: Core Return Tracker for Mechanics"
+  description="See how much money is out on core charges, which return window ends next, what is in the van for which counter, and which credit never arrived."
+>
+  <Fragment slot="lede">The part is fitted, the customer has paid, and forty-five dollars of yours is lying in the van in a cardboard box.</Fragment>
+
+  <section class="prose-block">
+    <h2>Four old parts, one figure</h2>
+    <p>This is a board on 25 December, with a warning time of seven days.</p>
+    <table>
+      <thead>
+        <tr><th scope="col">Old part</th><th scope="col">Where it is</th><th scope="col">Charge</th><th scope="col">Its tag says</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Alternator</td><td>On the job</td><td>$45.00</td><td>6 days left</td></tr>
+        <tr><td>Starter</td><td>In the van</td><td>$30.00</td><td>5 days over</td></tr>
+        <tr><td>Brake caliper</td><td>In the van</td><td>$60.50</td><td>No window</td></tr>
+        <tr><td>Steering rack</td><td>Handed over</td><td>$120.00</td><td>23 days waiting</td></tr>
+      </tbody>
+    </table>
+    <p>
+      Still out: $255.50. At risk: $75.00, the alternator and the starter. The steering rack went back in time, but it
+      still counts as money out, because nobody has seen the credit.
+    </p>
+
+    <h2>Gone is not the same as paid</h2>
+    <p>
+      Most lists would tick the steering rack off at the counter. Coreturn moves it to a third bin, and there it stays
+      until you enter what came back. If 100 comes back for a 120 charge, the missing 20 is kept with the core and turns
+      up on the statement for that supplier.
+    </p>
+
+    <h2>One stop per counter</h2>
+    <p>
+      Drop-off groups what is in the van by supplier, the tightest window first, with the receipt numbers. Untick what
+      stays in the van and hand over the rest in one go.
+    </p>
+  </section>
+
+  <section class="prose-block" slot="details">
+    <h2>What you have to bring</h2>
+    <p>
+      The charge and the window from your own receipt. Coreturn has no price list and does not know any supplier's
+      conditions. It cannot tell whether a credit is on your account; you look, and then you tell it.
+    </p>
+    <h2>What it leaves out</h2>
+    <p>
+      Photos of receipts, barcode scanning, repair orders, invoices, bookkeeping, and one list on several phones. A
+      backup file moves everything to another phone, where it replaces what was there.
+    </p>
+    <h2>Your records and our statistics</h2>
+    <p>
+      What you write on the tags is stored on your phone. We receive anonymous usage statistics, on from the start, with
+      a switch in Settings. The <a href="/apps/coreturn/privacy/">privacy page</a> says what is in them.
+    </p>
+  </section>
+</ProductPage>
