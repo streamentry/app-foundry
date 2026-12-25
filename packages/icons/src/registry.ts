@@ -172,7 +172,6 @@ export const ICONS = {
   // Parts counters (Coreturn)
   storefront: { ios: 'storefront', android: 'storefront' },
   // Cutting tests (Cutweigh)
-  cut: { ios: 'scissors', android: 'content_cut' },
   byproduct: { ios: 'arrow.triangle.2.circlepath', android: 'autorenew' },
   again: { ios: 'repeat', android: 'repeat' },
   // Sprinkler yards (Zoneflag). The four arrows move a flag on a photo, so they never flip.
