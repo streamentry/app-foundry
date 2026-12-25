@@ -1,0 +1,84 @@
+---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Boltrun privacy"
+  description="Where Boltrun keeps your upholstery jobs, what a cut sheet, CSV or backup contains, what a nudge shows on the lock screen, and the statistics we receive."
+  path="/boltrun/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Boltrun · Privacy</p>
+    <h1>Your book stays in the workshop</h1>
+    <p class="updated-line">Effective December 25, 2026</p>
+
+    {!supportEmail && (
+      <aside class="draft-notice" aria-label="Publication status">
+        <strong>Pre-release notice</strong>
+        <p>There is no privacy contact yet, so this page cannot serve as the store privacy policy.</p>
+      </aside>
+    )}
+
+    <div class="prose-block">
+      <h2>The short version</h2>
+      <p>
+        Jobs, pieces, cloth, prices and notes are stored on your device and nowhere with us. There is no account. We do
+        receive anonymous usage statistics, and you can turn them off.
+      </p>
+
+      <h2>On the device</h2>
+      <p>Besides your jobs, saved cloth and settings, the app keeps a few notes for itself:</p>
+      <ul>
+        <li>the day of your last backup;</li>
+        <li>for the nudges: your answer, which were shown, the day of your last visit and the hours you usually open the app;</li>
+        <li>for the rating prompt: how many jobs you finished, on which recent days, and when it last asked;</li>
+        <li>for the usage statistics: your choice, a random install ID, and events that are not sent yet.</li>
+      </ul>
+      <p>
+        A job you delete is removed at once. An entry that could not be read is kept as it is until you tell Settings to
+        forget it. If your phone backs itself up, its backup may include all of this.
+      </p>
+
+      <h2>What you send, if you send it</h2>
+      <dl>
+        <dt><strong>Cut sheet, PDF or text</strong></dt>
+        <dd>Name of the job, cloth, price, sizes and layout. The PDF also has your note.</dd>
+        <dt><strong>Pieces as CSV</strong></dt>
+        <dd>Name of the job and its pieces with their sizes.</dd>
+        <dt><strong>Backup</strong></dt>
+        <dd>Everything you entered, and your settings. The file is not encrypted.</dd>
+        <dt><strong>Copy of damaged entries</strong></dt>
+        <dd>The entries letter for letter, which can include names and notes.</dd>
+      </dl>
+      <p>
+        Each of them goes where you choose in the share sheet of your phone. For files the app first writes a temporary
+        copy. On iPhone and iPad it is deleted when the share sheet closes; on Android at the next share or the next start.
+      </p>
+
+      <h2>Lock screen</h2>
+      <p>
+        A nudge names the job. If you put customers' names into the names of jobs, anybody who sees your phone can read
+        them there. Nudges come from the device itself, without a push service, only after you agreed, and every kind has
+        a switch in Settings.
+      </p>
+
+      <UsageStatistics appName="Boltrun" />
+
+      <h2>Deleting</h2>
+      <p>
+        Jobs and saved cloth can be deleted one at a time. Deleting the app deletes everything it stored on the device.
+        What you have shared stays where you sent it.
+      </p>
+
+      <h2>Children</h2>
+      <p>Boltrun is made for people who cover furniture. It does not knowingly collect information from children.</p>
+
+      <h2>Contact</h2>
+      {supportEmail ? <p>Write to <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>An address will be published before release.</p>}
+    </div>
+  </article>
+</SiteLayout>

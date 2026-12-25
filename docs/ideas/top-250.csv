@@ -148,7 +148,7 @@ rank,queue,family,reference,working_title,next_step,existing_path,target_user,co
 147,Reserve,Family and care,Q26-E07,Family recipe archive,Explore concept,,Families,Preserve handwritten originals alongside scaled recipes,family recipe archive,,,,
 148,Reserve,Home,AF-028,Key Handover Record,Review project,apps/ideas/key-handover,Property caretakers,Record who holds a physical key,key handover register,equipment-checkout,,,
 149,Reserve,Hobbies and animals,AF-108,E-Bike Service: VoltCare,Review project,apps/ideas/volt-care,Daily e-bike commuters and multi-brand owners,Record battery cycles and component service dates,e bike maintenance tracker,,,,
-150,Reserve,Professional,Q26-A41,Upholstery fabric calculator,Explore concept,,Upholsterers,Estimate yardage with repeat and direction constraints,upholstery fabric calculator,,,,
+150,Reserve,Professional,Q26-A41,Upholstery fabric calculator,Finish build and device checks,apps/boltrun,Upholsterers,Estimate yardage with repeat and direction constraints,upholstery fabric calculator,,,,
 151,Reserve,Personal,AF-086,Donation Receipt Ledger,Review project,apps/ideas/charity-donation-ledger,Donors,Record giving and receipt dates,charitable donation tracker,,,,
 152,Reserve,Professional,Q26-A42,Alterations order book,Explore concept,,Sewing businesses,"Track fittings, garment changes and pickup promises",alterations order book,,,,
 153,Reserve,Professional,Q26-A43,Construction daily diary,Explore concept,,Building supervisors,"Summarize labor, deliveries, weather and delays by day",construction daily diary,,,,
