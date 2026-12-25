@@ -197,6 +197,28 @@ export const ICONS = {
   zoomOut: { ios: 'minus.magnifyingglass', android: 'zoom_out' },
   fit: { ios: 'arrow.up.left.and.arrow.down.right', android: 'fit_screen' },
   directionUp: { ios: 'arrow.up', android: 'arrow_upward' },
+  // Roof maps (Arraytag). The four compass arrows name a direction on a drawing and never flip.
+  barcode: { ios: 'barcode.viewfinder', android: 'barcode_scanner' },
+  torch: { ios: 'flashlight.on.fill', android: 'flashlight_on' },
+  torchOff: { ios: 'flashlight.off.fill', android: 'flashlight_off' },
+  wiring: { ios: 'cable.connector', android: 'cable' },
+  pdf: { ios: 'doc.richtext', android: 'picture_as_pdf' },
+  toRight: { ios: 'arrow.right', android: 'east' },
+  toLeft: { ios: 'arrow.left', android: 'west' },
+  toTop: { ios: 'arrow.up', android: 'north' },
+  toBottom: { ios: 'arrow.down', android: 'south' },
+  walkRows: { ios: 'line.3.horizontal', android: 'table_rows' },
+  walkSnake: { ios: 'point.topleft.down.to.point.bottomright.curvepath', android: 'conversion_path' },
+  walkColumns: { ios: 'rectangle.split.3x1', android: 'view_column' },
+  upright: { ios: 'rectangle.portrait', android: 'crop_portrait' },
+  lying: { ios: 'rectangle', android: 'crop_landscape' },
+  markCircle: { ios: 'circle.fill', android: 'circle' },
+  markTriangle: { ios: 'triangle.fill', android: 'change_history' },
+  markSquare: { ios: 'square.fill', android: 'square' },
+  markDiamond: { ios: 'diamond.fill', android: 'diamond' },
+  markHexagon: { ios: 'hexagon.fill', android: 'hexagon' },
+  markStar: { ios: 'star.fill', android: 'star' },
+  markPentagon: { ios: 'pentagon.fill', android: 'pentagon' },
 } as const satisfies Record<string, PlatformSymbol>;
 
 export type IconName = keyof typeof ICONS;

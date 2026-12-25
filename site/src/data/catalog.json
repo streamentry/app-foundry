@@ -57,6 +57,33 @@
     "color": "#F2F0EA"
   },
   {
+    "id": "arraytag",
+    "name": "Arraytag",
+    "title": "Arraytag: Solar Serial Map",
+    "tagline": "Panel serials on a roof layout",
+    "descriptionShort": "Scan a module, and its serial lands on the roof drawing. The frame moves to the next place. Any brand, no account, no signal needed.",
+    "description": "Three years from now, module 7 on string B has a hot spot, and the maker wants its serial number. It is printed on the back, under the glass, on the roof.\n\nArraytag is for writing it down on the day when it was easy.\n\nDRAW THE ROOF\nRows, columns, upright or lying. Tap away the places where the chimney and the skylight are. A house can have twelve faces.\n\nFILL IT\nPick the first place and how you walk: in rows, back and forth, or down the columns. Scan, and the serial lands. The orange frame is already on the next place. The roof stays on screen the whole time, so you see where each one went.\n\nLabel facing the rail? Skip it. Torn? Type it: the beginning that its neighbors share is there already.\n\nLET IT DISAGREE\nThe same serial twice, a letter O among zeros, a module from another pallet, a place left empty, eleven modules on a string of twelve. Arraytag points at the place. You decide.\n\nHAND IT OVER\nA PDF with every face drawn and every serial listed, or a CSV for the office. If something is still open, the page says so.\n\nCOME BACK TO IT\nType the last digits of a serial and see which roof it is on. Swap a module, and the old serial stays in the history with day and reason.\n\nWHAT IT IS NOT\nIt does not talk to inverters or monitoring portals, import layouts, or sync between phones. It does not know whether a serial is genuine and gives no electrical or warranty advice. English only for now.\n\nYOUR ROOFS\nThey are stored on your phone and work without a signal. A backup file goes wherever you send it. Free, without ads or an account.\n\nWe do count how many people use the app: anonymous usage statistics (app opens, session length, feature counts) go to our own server. They are not linked to you and never hold a serial, a name or anything else you enter. Settings has the switch.",
+    "keywords": [
+      "photovoltaic",
+      "module",
+      "barcode",
+      "scanner",
+      "installer",
+      "string",
+      "inverter",
+      "pv",
+      "roof",
+      "offline",
+      "csv"
+    ],
+    "category": "Business",
+    "descriptor": "Solar Serial Map",
+    "ascAppId": null,
+    "bundleId": "app.runlumi.tiniapps.arraytag",
+    "live": false,
+    "color": "#E9EFF1"
+  },
+  {
     "id": "beadmark",
     "name": "BeadMark",
     "title": "BeadMark: Weld Inspection Log",

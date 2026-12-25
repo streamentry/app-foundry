@@ -165,7 +165,7 @@ rank,queue,family,reference,working_title,next_step,existing_path,target_user,co
 164,Reserve,Professional,Q26-A47,Snag list report,Explore concept,,Property inspectors,Group defects by room and export open items by contractor,snag list report,,,,
 165,Reserve,Professional,Q26-A48,Water leak survey,Explore concept,,Caretakers,Map suspected leak locations and compare readings after repairs,water leak survey,,,,
 166,Reserve,Home,AF-115,Emergency Kit: KitCycle,Review project,apps/ideas/kit-cycle,Preparedness-oriented households,"Record kit quantities, expiration and review dates",emergency kit expiry tracker,,,,
-167,Reserve,Professional,Q26-A49,Solar panel serial map,Explore concept,,Solar installers,Attach panel serials to roof positions for servicing,solar panel serial map,,,,
+167,Reserve,Professional,Q26-A49,Solar panel serial map,Finish build and device checks,apps/arraytag,Solar installers,Attach panel serials to roof positions for servicing,solar panel serial map,,,,
 168,Reserve,Hobbies and animals,AF-062,Sewing Measurement Cards,Review project,apps/ideas/sewing-measurements,Sewists,Keep person and garment measurements,sewing measurements app,,,,
 169,Reserve,Personal,AF-079,Math Mistake Notebook,Review project,apps/ideas/math-error-notebook,Exam students,Revisit common solved mistakes,math error log notebook,,,,
 170,Reserve,Professional,Q26-A50,Network port mapper,Explore concept,,IT technicians,Trace patch panel ports to wall jacks and devices,network port mapper,,,,
