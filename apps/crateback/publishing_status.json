@@ -3,22 +3,22 @@
   "type": "app",
   "bundle_id": "app.runlumi.tiniapps.crateback",
   "version": "1.0.0",
-  "build": "1",
-  "commit": "0ee153a2",
-  "stage": "building",
+  "build": "2",
+  "commit": null,
+  "stage": "built",
   "demand_validated": false,
-  "updated_at": "2026-12-25T13:30:00+07:00",
+  "updated_at": "2026-12-25T21:20:00+07:00",
   "stores": {
     "app_store": {
-      "status": "uploaded",
+      "status": "blocked",
       "published": false,
       "store_id": "6851717563",
       "reason_code": "needs_owner",
-      "reason": "Build 1.0.0 (1) is at Apple (TestFlight), not submitted for review; version 1.0 is PREPARE_FOR_SUBMISSION (App Store Connect API, 2026-12-25 between 12:32 and 12:43). Since the owner's rule of 2026-12-25 (workspace AGENTS.md, submit after the automated tests) a screen check, device QA and a rival comparison no longer block; they stay 'not checked'. Done on 2026-12-25 by launch-factory through the API: content rights, free price, all countries and the age rating (4+) set and read back; listing text and categories pushed. The store tool's dry run (storekit submit, between 12:32 and 12:43) still reports: 'listing: no screenshots' and 'review: missing contactFirstName, contactLastName, contactEmail, contactPhone, notes'. Screenshots: the app now has store/shots.json, store/frame.json and a DemoRoute hook for scripts/store/capture-screenshots.mjs, but the script needs an iOS simulator and the simulator tool refused this schedule-started session ('Mobile simulator tools require an attended session, and nobody is at this one'); no picture was taken and the routes were checked by a test and by reading code only. Review contact: Apple refused the phone number stored in key-backups/asc-review.env (error pointer /data/attributes/contactPhone; it is '+' and 9 digits, the contact on ColdHold's live version has 11). App Privacy is not answered: Apple has no API for it and appstoreconnect.apple.com showed its sign-in page in the built-in browser (between 12:32 and 12:43).",
-      "next_action": "In a session the owner starts by hand: build the simulator app with EXPO_PUBLIC_DEMO_SEED=1, run capture-screenshots.mjs and frame-screenshots.swift, look at the pictures, push them; the owner corrects the review phone number and signs in to App Store Connect for App Privacy; then storekit submit.",
+      "reason": "Not submitted. Build 1.0.0 (1) at Apple was made from branch commit 0ee153a2, which is not on origin/main (the pull request was squash-merged), and the store pictures were taken from later code, so it is not sent. The source is now set to build 2; no build 2 exists yet, so 'commit' is empty. Read on 2026-12-25 at 21:12 with the store tool's dry run (storekit submit, nothing sent) against origin/main 808d1060: every check passes for this app: listing text, pictures (iPhone and iPad), review contact and notes, content rights, free price, countries and age rating are at Apple. App Privacy was published on 2026-12-25 (Data Not Linked to You: Device ID and Product Interaction, Analytics, no tracking), as recorded in the work log; not read again in this run. Not checked: any simulator or device, a rival comparison, the pictures by this run.",
+      "next_action": "The owner (or a session allowed to merge) merges the pull request that sets build 2. Then: scripts/store/local-build.sh ios crateback from that main commit with green CI, wait for Apple to process build 2, write the release record and run storekit submit --execute.",
       "owner_action_required": true,
       "retry_after": null,
-      "checked_at": "2026-12-25T12:43:00+07:00"
+      "checked_at": "2026-12-25T21:12:00+07:00"
     },
     "google_play": {
       "status": "blocked",
