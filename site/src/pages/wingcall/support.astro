@@ -1,0 +1,61 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Wingcall support"
+  description="Help with a first programme, change times, the suggested order, running the recital, sharing papers and moving to a new phone."
+  path="/wingcall/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Wingcall · Support</p>
+    <h1>From first act to last bow</h1>
+
+    <section class="contact-block">
+      <h2>Ask a person</h2>
+      {supportEmail ? <p>Send a line to <a href={`mailto:${supportEmail}`}>{supportEmail}</a>. Please leave out students' names.</p> : <p>Contact details will be published before release.</p>}
+    </section>
+
+    <div class="faq-list">
+      <section>
+        <h2>Why does it say "Ends about"?</h2>
+        <p>At least one act has no length yet. It is counted at a guess, three minutes unless you change that on the Stage page. Open the act and set its length, and the word disappears when the last one is timed.</p>
+      </section>
+      <section>
+        <h2>A stage change is too long or too short.</h2>
+        <p>Open Stage changes at the end of the programme. Choose a setup and set the time to each of the others; it counts in both directions. If only one act is special, open that act and turn on Own change time before.</p>
+      </section>
+      <section>
+        <h2>There is no change after the interval.</h2>
+        <p>The stage can be set while the audience is outside or somebody speaks, so an interval or a welcome hides the change. If it is shorter than the change, the rest is still counted. Awards and photos hide nothing, because people are standing there.</p>
+      </section>
+      <section>
+        <h2>I cannot drag an act.</h2>
+        <p>Rest your finger on the three lines for a moment, then move. You can also open the act and use Move up and Move down. With VoiceOver or TalkBack, both are actions on the act itself.</p>
+      </section>
+      <section>
+        <h2>The suggested order moved something that has to stay.</h2>
+        <p>Tap the arrow at the top of the programme to go back. Open the act, turn on Pin to this place, and ask again. Breaks always stay where they are.</p>
+      </section>
+      <section>
+        <h2>Somebody is late or does not come.</h2>
+        <p>On the Run page, Move later puts the next act behind the one after it. Skip act leaves it out. Both change the times that follow, and the arrow at the top takes back your last tap.</p>
+      </section>
+      <section>
+        <h2>Can I rehearse with the Run page?</h2>
+        <p>Yes. A run that starts more than an hour before the printed time is a rehearsal and is measured from your first tap. Afterwards choose Clear times, and the programme is ready for the day.</p>
+      </section>
+      <section>
+        <h2>The programme is locked.</h2>
+        <p>It has been run, and its report belongs to that order. Clear times unlocks it and deletes the report. To plan the next recital from it, open Edit and choose Copy recital.</p>
+      </section>
+      <section>
+        <h2>How do I move to a new phone?</h2>
+        <p>In Settings, Save backup makes a file. Send it to yourself, install Wingcall on the new phone and choose Restore backup there. Restoring replaces what is on that phone.</p>
+      </section>
+    </div>
+  </article>
+</SiteLayout>

@@ -1093,5 +1093,33 @@
     "bundleId": "app.runlumi.tiniapps.unitminute",
     "live": false,
     "color": "#F4F1F3"
+  },
+  {
+    "id": "wingcall",
+    "name": "Wingcall",
+    "title": "Wingcall: Recital Planner",
+    "tagline": "Running order with real times",
+    "descriptionShort": "When does the recital end, and who should be in the wings? Put the acts in order, see the stage changes counted in, and run the day with one button.",
+    "description": "A recital with twenty short pieces is not twenty short pieces long. Between them somebody moves a stand, lowers the piano stool, waits for a cellist to find the endpin hole. Wingcall counts that too.\n\nPlan it. Add each act with who plays, what, how long, and what stands on stage. The programme appears as a clock: times down the side, long acts taller than short ones, and the stage changes drawn between them. At the top: when it ends, and whether that is before you have to be out of the hall.\n\nMove it. Drag an act and watch the end time change under your finger. Wingcall points out a student who plays twice in a row, an accompanist with two jobs, an act nobody has timed, a long programme with no interval.\n\nAsk for an order. Suggest puts acts with the same setup together, keeps repeat performers apart and leaves your pinned acts where they are. It tells you how many minutes that saves, and why, before you accept it.\n\nRun it. On the day there is one button: start, finish, start. You see who is on, who is next and who should be waiting in the wings, how far behind you are, and the new end time. If the phone restarts, it carries on where it was.\n\nPrint it. A programme for the audience without times. A call sheet for backstage with them. Text for a message, a table for a spreadsheet. Afterwards, planned against actual, act by act.\n\nGood to know: the change times it starts with are guesses, so time a few in your own hall. One phone holds the book; a backup file moves it to another. English only for now.\n\nStudents’ names stay on your phone and appear only in the papers and files you share. No ages, no birth dates, no photos. It is free, with no account and no ads, and works without a signal. We receive anonymous usage statistics (app opens, session length, feature counts, never what you type) unless you switch that off in Settings.",
+    "keywords": [
+      "running",
+      "order",
+      "music",
+      "teacher",
+      "studio",
+      "concert",
+      "program",
+      "stage",
+      "timing",
+      "call",
+      "sheet",
+      "offline"
+    ],
+    "category": "Productivity",
+    "descriptor": "Recital Planner",
+    "ascAppId": null,
+    "bundleId": "app.runlumi.tiniapps.wingcall",
+    "live": false,
+    "color": "#F2F4F1"
   }
 ]

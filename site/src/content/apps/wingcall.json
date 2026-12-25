@@ -1,0 +1,58 @@
+{
+  "id": "wingcall",
+  "primaryQuery": "recital planner",
+  "h1": "Wingcall: a recital planner that counts the stage changes",
+  "answer": "Wingcall is a free recital planner for music teachers on iPhone, iPad and Android. You enter the acts and what each one needs on stage. The app works out the changes between them, the start time of every act and when the recital ends. On the day, one button keeps the clock and shows who is next. It works offline.",
+  "facts": {
+    "price": "Free, with no ads and nothing to buy",
+    "highlight": "Stage changes worked out from piano, violin, cello and more",
+    "export": "Audience programme and call sheet as PDF, text, CSV, backup",
+    "reminders": "Only if you say yes, and never with a student's name"
+  },
+  "bestFor": [
+    "Independent teachers who run the student recital themselves",
+    "Programmes where the piano, stands and chairs move between acts",
+    "Halls that have to be empty at a fixed time"
+  ],
+  "notFor": [
+    "Lesson notes, invoices, tickets or seating plans.",
+    "Several helpers editing one programme from their own phones."
+  ],
+  "steps": [
+    {
+      "title": "Enter the acts",
+      "text": "Who plays, what, how long, and what stands on stage. An act nobody has timed is counted at a guess and marked."
+    },
+    {
+      "title": "Fix the order",
+      "text": "Drag an act and watch the end time change, or ask for an order with fewer changes and read why before you accept it."
+    },
+    {
+      "title": "Run the day",
+      "text": "Tap Start and Finish. The page shows now, next, who waits in the wings and how far behind you are."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is Wingcall free?",
+      "a": "Yes. The planner, the papers, the run page and the backup cost nothing, and there are no ads."
+    },
+    {
+      "q": "Does it work in a hall with no signal?",
+      "a": "Yes. The programme and the run are on your phone and need no internet connection. If the phone restarts during the recital, the run carries on from your last tap."
+    },
+    {
+      "q": "How does it know how long a stage change takes?",
+      "a": "It starts with guesses for each pair of setups, such as piano to cello. Time a few in your own hall and correct them on the Stage page. A single act can have a time of its own."
+    },
+    {
+      "q": "Who can see my students' names?",
+      "a": "You can. Names stay on your phone and appear only in the papers and files you share. Wingcall asks for no ages, birth dates or photos, and its reminders never show a student's name."
+    },
+    {
+      "q": "How does it suggest an order?",
+      "a": "By fixed rules on your phone. It groups acts with the same setup, keeps repeat performers apart and leaves pinned acts and breaks in place. The same programme always gets the same suggestion."
+    }
+  ],
+  "related": ["flipdeck", "unitminute"]
+}

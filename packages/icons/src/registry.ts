@@ -166,6 +166,17 @@ export const ICONS = {
   outbound: { ios: 'arrow.up.right', android: 'north_east' },
   inbound: { ios: 'arrow.down.left', android: 'south_west' },
   becomes: { ios: 'arrow.forward', android: 'arrow_forward' },
+  // Running orders (Wingcall)
+  music: { ios: 'music.note', android: 'music_note' },
+  piano: { ios: 'pianokeys', android: 'piano' },
+  microphone: { ios: 'music.mic', android: 'mic' },
+  grip: { ios: 'line.3.horizontal', android: 'drag_handle' },
+  moveUp: { ios: 'arrow.up', android: 'arrow_upward' },
+  moveDown: { ios: 'arrow.down', android: 'arrow_downward' },
+  refreshments: { ios: 'cup.and.saucer', android: 'local_cafe' },
+  award: { ios: 'trophy', android: 'trophy' },
+  announce: { ios: 'megaphone', android: 'campaign' },
+  finishFlag: { ios: 'flag.checkered', android: 'sports_score' },
 } as const satisfies Record<string, PlatformSymbol>;
 
 export type IconName = keyof typeof ICONS;
