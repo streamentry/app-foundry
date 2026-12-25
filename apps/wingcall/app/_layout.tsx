@@ -6,6 +6,7 @@ import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { TelemetryProvider } from '@foundry/telemetry';
+import { useDemoRoute } from '../src/demoRoute.ts';
 import { sweep } from '../src/services/files.ts';
 import { hello } from '../src/services/nudger.ts';
 import { current, open, useStore } from '../src/state/store.ts';
@@ -40,6 +41,7 @@ export default function Root() {
   const { phase, trouble } = useStore();
   const path = usePathname();
   const here = useRef(path);
+  useDemoRoute();
   useEffect(() => {
     here.current = path;
   }, [path]);

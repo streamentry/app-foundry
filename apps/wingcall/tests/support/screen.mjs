@@ -88,6 +88,7 @@ export const TextInput = ({ value, placeholder, accessibilityLabel, style }) =>
 export const Switch = ({ value }) => h('span', null, value ? '[on]' : '[off]');
 export const ActivityIndicator = () => h('span', null, '...');
 export const Platform = { OS: 'ios', select: (o) => o.ios ?? o.default };
+export const Settings = { get: () => undefined };
 export const { Alert, Share } = device;
 export const useColorScheme = () => (scene.dark ? 'dark' : 'light');
 export const useWindowDimensions = () => ({
