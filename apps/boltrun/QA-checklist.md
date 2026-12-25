@@ -188,4 +188,7 @@ This app's own risks. Every case is open: nothing here has been run on a device,
 - [ ] BR-35 300 jobs on the Jobs page: the budgets in DESIGN.md hold on the slowest supported phone.
 - [ ] BR-36 Review request: only on the Jobs page, after three jobs cut on three days, once per version.
 - [ ] BR-37 The steps for App Review in `store.config.js`, word for word, on a fresh install.
+- [ ] BR-39 A patterned sofa made of panels: a buyer is told clearly enough that the pattern does not run on across the seams.
+- [ ] BR-40 A cloth where two pieces are turned alone: the arrow on the drawing, the list, the sheet and the PDF agree with the cloth on the table.
+- [ ] BR-41 Double-tap every Save, Duplicate, New job and list row as fast as possible: one result, one page.
 - [ ] BR-38 Beside Skeinlot, Crateback and the rivals of BRIEF.md, with names and colors hidden: a reviewer tells it apart by layout and behavior.

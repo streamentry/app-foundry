@@ -42,7 +42,8 @@ Measurable targets:
 2. The total is never below a lower bound worked out independently, every piece lies inside the roll, none overlap, and
    every repeat rule holds. Held by property tests (`tests/layout.test.mjs`).
 
-Where we are weaker: rectangles only (no curved or nested shapes), a heuristic and not the shortest possible layout, no
+Where we are weaker: rectangles only (no curved or nested shapes), no pattern carried on across a seam or from back to
+seat (which a patterned sofa of several panels needs), a heuristic and not the shortest possible layout, no
 customers, invoices or photos, no sync, English only, and rivals are on the market while Boltrun is not.
 
 ## Difference from the rivals and the siblings
@@ -67,6 +68,10 @@ nobody has compared running builds. The look of the rivals is unknown beyond the
   about. If the cut list is ever built out, it could borrow the packing idea, not the rules.
 - `apps/ideas/fabric-stash` keeps a stock of fabric. `apps/ideas/sewing-measurements` keeps body measurements.
   `apps/skeinlot` keeps yarn by dye lot. `apps/patchyard` does not exist on this branch. None works out a layout.
+
+The closest rival by its listing is Fabric Calculator: Cut Planner, which already lays rectangles on a roll with straight
+repeats. What Boltrun adds to that is half drop, centered motifs, welt and the comparison of both runs. That this is
+worth switching for is not shown.
 
 **Decision:** standalone. Separate user (a trade), separate job, and no app here that could host it. Review the decision
 after the first field look.

@@ -22,7 +22,7 @@ The app is a table with a roll on it. The cloth lies between two tape edges, pie
 number is only ever a reading on that tape. The one thing worth ordering, the length, is the largest thing on every page
 that has it, and the drawing below it is the reason for it.
 
-**Signature visual: the roll.** Repeat lines run across it as basting stitches, a ring marks the middle of each motif, and
+**Signature visual: the roll.** Repeat lines run across it as thin chalk lines, a ring marks the middle of each motif, and
 every piece carries its number, its name and the chalk mark of its part of the furniture. Lists and worksheets show the
 same roll lying on its side, small, as the picture of the job. Nothing else in the app is decorative.
 
@@ -134,8 +134,8 @@ say anything about customers or suppliers that the worksheet does not know.
 Local notifications, offered on the worksheet once a job has been quoted, never at launch. Three kinds, each with a
 switch, and one time of day:
 
-- **Quoted, not ordered**, after 4 days. "Armchair for Lena: yes, no, or silence? The quote has been out for 6 days. It
-  stood at 9 5/8 yd."
+- **Quoted, not ordered**, after 4 days. "Armchair for Lena: yes, no, or silence? The quote has been out for 6 days. The
+  worksheet says 9 5/8 yd."
 - **Ordered, not cut**, after 10 days. "Measure the roll before Armchair for Lena. You ordered 9 5/8 yd. A minute with
   the tape is cheaper than a short back panel."
 - **Typical sizes left**, 3 days after a draft was last touched. "Tape first, price second. Armchair for Lena still has 4
@@ -146,8 +146,9 @@ number that hangs on it. No date is ever asked for or used, so none can fire abo
 
 Rules, in `src/core/nudge.ts`: between 8:00 and 20:59, not within 2 days of a visit, at most 3 waiting, the gap between
 two starts at 3 days and doubles within a series and for each one ignored, none after 4 ignored in a row until a nudge
-setting is touched, none from the 21st day after the last visit, the same job about the same thing once in 45 days.
-Everything waiting is thrown away and worked out again at every visit and every change. Lines, six or more a kind, in
+setting is touched (Settings says so and has a button for it), none from the 21st day after the last visit, the same job about the same thing once in 45 days.
+A job that cannot be laid, or that needs more than was ordered,
+causes no nudge to cut it. Everything waiting is thrown away and worked out again at every visit and every change. Lines, six or more a kind, in
 `src/core/lines.ts`, take turns. Names of jobs appear on the lock screen; Settings says so.
 
 ## Review request
