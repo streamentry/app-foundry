@@ -1,11 +1,11 @@
 import { useSyncExternalStore } from 'react';
 import { File } from 'expo-file-system';
 import { defaultDatabaseDirectory, openDatabaseSync, type SQLiteDatabase } from 'expo-sqlite';
-import { dayOf, isDay, addDays } from '../domain/days.ts';
+import { isDay } from '../domain/days.ts';
+import { demoRecitals } from '../domain/demo.ts';
 import { DEFAULT_HOUSE, mendIds } from '../domain/house.ts';
 import { NO_MEMORY, readMemory, type NudgeMemory } from '../domain/nudgeMemory.ts';
 import { readHouse, readRecital } from '../domain/read.ts';
-import { sampleRecital } from '../domain/sample.ts';
 import { DEFAULT_SETTINGS, readSettings, type Settings } from '../domain/settings.ts';
 import {
   LIMITS,
@@ -54,7 +54,7 @@ export type Change = {
 };
 export type Outcome = 'saved' | 'full' | 'refused' | 'many';
 
-/** Builds for store pictures: the sample, and nothing is read, written or scheduled. */
+/** Builds for store pictures: made-up recitals, and nothing is read, written or scheduled. */
 export const isDemo = process.env.EXPO_PUBLIC_DEMO_SEED === '1';
 
 const CLOSED: State = {
@@ -177,7 +177,7 @@ function openAll(on: SQLiteDatabase, desk: ReadonlyMap<string, string>): Partial
 
 export function open(): void {
   if (isDemo) {
-    set({ phase: 'ready', recitals: [sampleRecital(addDays(dayOf(new Date()), 12))] });
+    set({ phase: 'ready', recitals: demoRecitals(Date.now(), state.house) });
     return;
   }
   try {

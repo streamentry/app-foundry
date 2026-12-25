@@ -27,7 +27,7 @@ export const TOUCH = 48;
 /** The margin that holds the clock. */
 export const MARGIN = 74;
 export const EDGE = 16;
-const WIDEST = 720;
+export const WIDEST = 720;
 
 /** Side padding: the page keeps a readable width on a tablet and clear of a notch in landscape. */
 export function useSides(): { readonly paddingStart: number; readonly paddingEnd: number } {

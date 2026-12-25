@@ -1,0 +1,44 @@
+[
+  {
+    "name": "01-programme",
+    "path": "/programme?id=sample-recital",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "See when the recital really ends" }
+  },
+  {
+    "name": "02-run",
+    "path": "/run?id=sample-running",
+    "appearance": "dark",
+    "waitMs": 3000,
+    "caption": { "en": "Now, next and in the wings" }
+  },
+  {
+    "name": "03-suggest",
+    "path": "/suggest?id=sample-recital",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "An order with less stage changing" }
+  },
+  {
+    "name": "04-report",
+    "path": "/report?id=sample-finished",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "Planned against actual, act by act" }
+  },
+  {
+    "name": "05-papers",
+    "path": "/papers?id=sample-recital",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "Programme and call sheet to share" }
+  },
+  {
+    "name": "06-home",
+    "path": "/",
+    "appearance": "dark",
+    "waitMs": 3000,
+    "caption": { "en": "All your recitals in one book" }
+  }
+]
