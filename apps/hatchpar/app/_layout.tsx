@@ -5,6 +5,7 @@ import { StatusBar } from 'expo-status-bar';
 import * as Notifications from 'expo-notifications';
 import { TelemetryProvider } from '@foundry/telemetry';
 import { applyDemo } from '../src/demo.ts';
+import { useDemoRoute } from '../src/demoRoute.ts';
 import { onReminderTap } from '../src/domain/nudges.ts';
 import { clearDelivered, refreshNudge } from '../src/services/nudges.ts';
 import { arrived } from '../src/nav.ts';
@@ -22,6 +23,7 @@ if (!applyDemo()) load();
 
 export default function RootLayout() {
   const p = useInk();
+  useDemoRoute();
   const path = usePathname();
   const here = useRef(path);
   useEffect(() => { here.current = path; arrived(); }, [path]);

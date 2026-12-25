@@ -5,6 +5,7 @@ import { StatusBar } from 'expo-status-bar';
 import * as Notifications from 'expo-notifications';
 import * as SystemUI from 'expo-system-ui';
 import { TelemetryProvider } from '@foundry/telemetry';
+import { useDemoRoute } from '../src/demoRoute.ts';
 import { clearCopies } from '../src/services/files.ts';
 import { noteOpened, refreshReminders } from '../src/services/reminders.ts';
 import { load, useBook } from '../src/store.ts';
@@ -26,6 +27,7 @@ export default function Layout() {
   const still = useStillness();
   const path = usePathname();
   const { status, failure, settingsReset } = useBook();
+  useDemoRoute();
 
   useEffect(() => {
     if (settingsReset)

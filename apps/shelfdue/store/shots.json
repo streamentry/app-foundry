@@ -1,0 +1,44 @@
+[
+  {
+    "name": "01-walk",
+    "path": "/",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "Today's date check, shelf by shelf" }
+  },
+  {
+    "name": "02-mark",
+    "path": "/mark?id=demo-b8&kind=markdown",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "Log a markdown and count what's left" }
+  },
+  {
+    "name": "03-shelf",
+    "path": "/shelf",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "Every batch in date order" }
+  },
+  {
+    "name": "04-batch",
+    "path": "/batch?id=demo-b3",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "One batch, its date and its entries" }
+  },
+  {
+    "name": "05-losses",
+    "path": "/losses",
+    "appearance": "dark",
+    "waitMs": 3000,
+    "caption": { "en": "What was pulled this month" }
+  },
+  {
+    "name": "06-add",
+    "path": "/add?product=demo-p0",
+    "appearance": "dark",
+    "waitMs": 3000,
+    "caption": { "en": "Add a batch: the date and a count" }
+  }
+]

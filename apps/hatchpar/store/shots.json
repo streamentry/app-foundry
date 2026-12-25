@@ -1,0 +1,44 @@
+[
+  {
+    "name": "01-board",
+    "path": "/",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "Today's prep list, pan by pan" }
+  },
+  {
+    "name": "02-why",
+    "path": "/line?id=pork",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "See why it suggests each amount" }
+  },
+  {
+    "name": "03-close",
+    "path": "/close?id=demo-8",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "Record what ran out, and when" }
+  },
+  {
+    "name": "04-history",
+    "path": "/history",
+    "appearance": "dark",
+    "waitMs": 3000,
+    "caption": { "en": "Past services: sell-outs and waste" }
+  },
+  {
+    "name": "05-menu",
+    "path": "/menu",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "Amounts learned per 100 customers" }
+  },
+  {
+    "name": "06-plan",
+    "path": "/plan-form",
+    "appearance": "dark",
+    "waitMs": 3000,
+    "caption": { "en": "Plan by pitch and expected customers" }
+  }
+]

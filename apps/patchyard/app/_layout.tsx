@@ -5,6 +5,7 @@ import { Stack, router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { TelemetryProvider } from '@foundry/telemetry';
+import { useDemoRoute } from '../src/demoRoute.ts';
 import { refreshNudges } from '../src/services/nudges.ts';
 import { load, planById } from '../src/store.ts';
 import { usePalette } from '../src/ui/theme.ts';
@@ -24,6 +25,7 @@ function openFrom(response: Notifications.NotificationResponse | null): void {
 
 export default function RootLayout() {
   const p = usePalette();
+  useDemoRoute();
   useEffect(() => {
     SystemUI.setBackgroundColorAsync(p.ground).catch(() => undefined);
   }, [p.ground]);

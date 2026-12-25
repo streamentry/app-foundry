@@ -5,6 +5,7 @@ import * as Notifications from 'expo-notifications';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { TelemetryProvider } from '@foundry/telemetry';
+import { useDemoRoute } from '../src/demoRoute.ts';
 import { changePrefs } from '../src/keep/act.ts';
 import { look, open, useBoard } from '../src/keep/store.ts';
 import { NUDGES } from '../src/logic/prefs.ts';
@@ -57,6 +58,7 @@ export default function Layout() {
   const { phase, prefsLost } = useBoard();
   const path = usePathname();
   const here = useRef(path);
+  useDemoRoute();
   useEffect(() => {
     here.current = path;
   }, [path]);

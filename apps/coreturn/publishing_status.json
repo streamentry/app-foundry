@@ -7,27 +7,27 @@
   "commit": "b50a0f84",
   "stage": "building",
   "demand_validated": false,
-  "updated_at": "2026-12-25T01:16:00+07:00",
+  "updated_at": "2026-12-25T13:30:00+07:00",
   "stores": {
     "app_store": {
       "status": "blocked",
       "published": false,
       "store_id": null,
-      "reason_code": "gate_failed",
-      "reason": "Never run on a screen: the simulator tool refused this schedule-started session at 00:31 on 2026-12-25 with \"Mobile simulator tools require an attended session, and nobody is at this one.\" Also missing: a native and a signed build, screenshots, device QA, a scored checklist, performance figures and a rival comparison; release:check was not run and the name is not cleared. No store record was looked for or created.",
-      "next_action": "In a session the owner starts by hand, run the app on an iPhone simulator and work through CT-01 to CT-49 in QA-checklist.md, beside Crateback for guideline 4.3.",
+      "reason_code": "needs_owner",
+      "reason": "No App Store Connect record (API, 2026-12-25 between 12:32 and 12:43) and no signed build. Creating the record needs the browser, and appstoreconnect.apple.com showed its sign-in page in the built-in browser (between 12:32 and 12:43). Since the owner's rule of 2026-12-25 a screen check no longer blocks; it stays 'not checked'. The app now has store/shots.json, store/frame.json and a DemoRoute hook for scripts/store/capture-screenshots.mjs; no picture was taken, because the simulator tool refused this schedule-started session ('Mobile simulator tools require an attended session, and nobody is at this one'). Listing, declarations, review contact and App Privacy: not set.",
+      "next_action": "The owner signs in to App Store Connect in the built-in browser; then create the record (storekit form and register-bundle), build and upload with scripts/store/local-build.sh, take the pictures in a session the owner starts by hand, and submit.",
       "owner_action_required": true,
       "retry_after": null,
-      "checked_at": null
+      "checked_at": "2026-12-25T12:43:00+07:00"
     },
     "google_play": {
       "status": "blocked",
       "published": false,
       "store_id": null,
       "reason_code": "gate_failed",
-      "reason": "Never run on Android and no native build made; only the JavaScript bundle was exported. The same gates are missing as for the App Store. Play Console: not checked.",
-      "next_action": "Run an Android build on a phone or emulator in a session the owner starts by hand.",
-      "owner_action_required": true,
+      "reason": "No Play Console record was looked for or created and no signed Android bundle exists. Finished products already waiting for a Play record come first (66 products had no Play record between 12:32 and 12:43 on 2026-12-25). Store pictures need an emulator or simulator, which a schedule-started session may not use. Never run on Android: not checked, and since the owner's rule of 2026-12-25 not required before submission. Play Console was open and signed in in the built-in browser between 12:32 and 12:43; this app's state there was not read.",
+      "next_action": "After the waiting products have their Play records: create the record, build and upload the bundle, answer data safety from docs/TELEMETRY.md, add pictures.",
+      "owner_action_required": false,
       "retry_after": null,
       "checked_at": null
     }
