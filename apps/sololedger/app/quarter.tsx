@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@foundry/icons';
 import { closeQuarterRecord } from '../src/data/repository';
 import {
-  isQuarterStart, LEAN_WORDS, positionLean, quarterEnd, quarterLabel, quarterStatus, quarterTotals, shiftQuarter,
+  categoryTotals, isQuarterStart, KIND_LABELS, LEAN_WORDS, positionLean, quarterEnd, quarterLabel, quarterStatus, quarterTotals, shiftQuarter, yearCells,
 } from '../src/domain/index.ts';
 import { shareQuarterPdf } from '../src/services/report';
 import { useApp } from '../src/state/AppState';
@@ -13,6 +13,7 @@ import { DetailRow } from '../src/ui/DetailRows';
 import { longDate, money, plural } from '../src/ui/format';
 import { QuarterChip } from '../src/ui/status';
 import { space, useLedgerTheme } from '../src/ui/theme';
+import { YearStrip } from '../src/ui/YearStrip';
 import { useRunner } from '../src/ui/useRunner';
 
 /** One quarter: the totals as a printout, the history of closing and reopening, the PDF, and Close or Reopen. */
@@ -28,6 +29,7 @@ export default function QuarterScreen() {
   const currency = records.settings.currency;
   const status = quarterStatus(records.quarterEvents, start);
   const t = quarterTotals(records.entries, start);
+  const categories = categoryTotals(records.entries, records.categories, start);
   const events = records.quarterEvents.filter((e) => e.quarterStart === start);
   const ended = end < today;
   const go = (steps: number) => router.setParams({ start: shiftQuarter(start, steps) });
@@ -55,6 +57,7 @@ export default function QuarterScreen() {
         <IconButton icon="chevronRight" label="Next quarter" onPress={() => go(1)} />
       </View>
       <QuarterChip status={status} />
+      <YearStrip cells={yearCells(records.entries, start, fiscal)} selected={start} currency={currency} onSelect={(s) => router.setParams({ start: s })} />
       <SectionLabel icon="chart">Totals</SectionLabel>
       <DetailRow label="Income, net of tax" value={money(t.incomeNetMinor, currency)} numeric />
       <DetailRow label="Expenses, net of tax" value={money(-t.expenseNetMinor, currency)} numeric />
@@ -63,6 +66,15 @@ export default function QuarterScreen() {
       <DetailRow label="Tax paid" value={money(-t.taxPaidMinor, currency)} numeric />
       <DetailRow label="Tax position" value={money(t.taxPositionMinor, currency)} numeric />
       <Body muted>{`${LEAN_WORDS[positionLean(t.taxPositionMinor)]}: collected minus paid, for your records. ${plural(t.activeCount, 'active entry', 'active entries')}${t.voidCount ? `, ${plural(t.voidCount, 'void entry', 'void entries')} left out` : ''}.`}</Body>
+      {categories.length > 0 ? <SectionLabel icon="tag">By category</SectionLabel> : null}
+      {categories.map((c) => (
+        <View key={`${c.kind}-${c.categoryId}-${c.name}`} style={styles.categoryRow}>
+          <Icon name={c.kind === 'income' ? 'addCircle' : 'coins'} size={18} color={c.kind === 'income' ? p.income : p.expense} />
+          <View style={styles.categoryDetail}>
+            <DetailRow label={`${KIND_LABELS[c.kind]}, ${c.name}`} value={money(c.kind === 'income' ? c.netMinor : -c.netMinor, currency)} numeric />
+          </View>
+        </View>
+      ))}
       {events.length > 0 ? <SectionLabel icon="history">History</SectionLabel> : null}
       {events.map((e) => (
         <Row key={e.id} icon={e.kind === 'closed' ? 'locked' : 'undo'} title={e.kind === 'closed' ? `Closed ${e.on}` : `Reopened ${e.on}`} subtitle={e.reason || undefined} />
@@ -98,4 +110,6 @@ const styles = StyleSheet.create({
   navText: { flex: 1, alignItems: 'center' },
   title: { fontSize: 26, fontWeight: '700' },
   note: { flexDirection: 'row', alignItems: 'center', gap: space.s, marginTop: space.m },
+  categoryRow: { flexDirection: 'row', alignItems: 'center', gap: space.s },
+  categoryDetail: { flex: 1 },
 });

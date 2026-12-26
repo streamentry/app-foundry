@@ -1,0 +1,7 @@
+[
+  { "name": "01-tape", "path": "/", "appearance": "light", "waitMs": 3000, "caption": { "en": "Your cash book on one paper tape" } },
+  { "name": "02-entry", "path": "/entry-form", "appearance": "light", "waitMs": 3000, "caption": { "en": "Add an entry in a few taps" } },
+  { "name": "03-working", "path": "/entry", "appearance": "light", "waitMs": 3000, "caption": { "en": "Your own rates, the working shown" } },
+  { "name": "04-quarter", "path": "/quarter", "appearance": "light", "waitMs": 3000, "caption": { "en": "Quarter totals and where they came from" } },
+  { "name": "05-closed", "path": "/quarter-closed", "appearance": "dark", "waitMs": 3000, "caption": { "en": "Close a quarter, keep its history" } }
+]

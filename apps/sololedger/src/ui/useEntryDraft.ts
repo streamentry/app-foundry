@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import {
-  adjustmentDraft, amountToKeypadText, amountsOf, entryDefaults, fieldsChanged, parseMoney, pressKey, trimTrailingPoint, type Amounts, type Category, type Entry, type EntryKind, type KeypadKey, type TaxMode, type TaxRate,
+  adjustmentDraft, amountToKeypadText, amountsOf, entryDefaults, fieldsChanged, parseMoney, pressKey, repeatValues, trimTrailingPoint, type Amounts, type Category, type Entry, type EntryKind, type KeypadKey, type TaxMode, type TaxRate,
 } from '../domain/index.ts';
 import type { DecimalSep } from '../domain/index.ts';
 import { rateChoices, type RateChoice } from './TaxPicker';
@@ -40,8 +40,8 @@ function draftDefaults(entries: readonly Entry[], kind: EntryKind, rates: readon
   };
 }
 
-/** The entry to start from: the stored entry when editing, an adjusting draft when correcting, otherwise a blank one. */
-export function startingEntry(records: { entries: readonly Entry[] }, params: { id?: string; adjusts?: string }, today: string): Entry | null {
+/** The entry to start from: the stored entry when editing, an adjusting draft when correcting, otherwise a blank one. A repeat is a new entry, so it returns null. */
+export function startingEntry(records: { entries: readonly Entry[] }, params: { id?: string; adjusts?: string; repeat?: string }, today: string): Entry | null {
   if (params.id) return records.entries.find((e) => e.id === params.id) ?? null;
   const original = params.adjusts ? records.entries.find((e) => e.id === params.adjusts) : undefined;
   return original ? adjustmentDraft(original, { id: 'draft', number: 1, date: today }) : null;
@@ -49,7 +49,17 @@ export function startingEntry(records: { entries: readonly Entry[] }, params: { 
 
 interface InitialDraft { readonly draft: Draft; readonly filledFrom: EntryKind | null }
 
-function initialDraft(base: Entry | null, rates: readonly TaxRate[], categories: readonly Category[], entries: readonly Entry[], today: string, sep: DecimalSep): InitialDraft {
+function repeatDraft(source: Entry, rates: readonly TaxRate[], categories: readonly Category[], today: string, sep: DecimalSep): Draft {
+  const v = repeatValues(source, rates, categories, today);
+  const choice = rateChoices(rates, sep, v.taxBps).find((c) => c.bps === v.taxBps);
+  return {
+    amountText: amountToKeypadText(v.amountMinor), kind: v.kind, date: v.date, description: v.description, categoryId: v.categoryId ?? defaultCategory(v.kind, categories),
+    rateKey: choice?.key ?? 'none', taxBps: v.taxBps, taxMode: v.taxMode, method: v.method, note: '',
+  };
+}
+
+function initialDraft(base: Entry | null, repeatOf: Entry | null, rates: readonly TaxRate[], categories: readonly Category[], entries: readonly Entry[], today: string, sep: DecimalSep): InitialDraft {
+  if (!base && repeatOf) return { draft: repeatDraft(repeatOf, rates, categories, today, sep), filledFrom: null };
   if (!base) {
     const blank: Draft = { amountText: '', kind: 'expense', date: today, description: '', categoryId: defaultCategory('expense', categories), rateKey: 'none', taxBps: 0, taxMode: 'includes', method: '', note: '' };
     const fromLast = draftDefaults(entries, 'expense', rates, categories, sep);
@@ -66,9 +76,9 @@ function initialDraft(base: Entry | null, rates: readonly TaxRate[], categories:
 }
 
 /** Form state for the entry sheet, with the live net, tax and gross for the typed amount. */
-export function useEntryDraft(args: { base: Entry | null; rates: readonly TaxRate[]; categories: readonly Category[]; entries: readonly Entry[]; today: string; sep: DecimalSep }) {
-  const { base, rates, categories, entries, today, sep } = args;
-  const [start] = useState<InitialDraft>(() => initialDraft(base, rates, categories, entries, today, sep));
+export function useEntryDraft(args: { base: Entry | null; repeatOf?: Entry | null; rates: readonly TaxRate[]; categories: readonly Category[]; entries: readonly Entry[]; today: string; sep: DecimalSep }) {
+  const { base, repeatOf = null, rates, categories, entries, today, sep } = args;
+  const [start] = useState<InitialDraft>(() => initialDraft(base, repeatOf, rates, categories, entries, today, sep));
   const [draft, setDraft] = useState<Draft>(start.draft);
   const [filledFrom, setFilledFrom] = useState<EntryKind | null>(start.filledFrom);
   const [touchedCategory, setTouchedCategory] = useState(base !== null);
