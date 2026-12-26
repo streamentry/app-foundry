@@ -12,7 +12,7 @@
   },
   "peerDependencies": {
     "expo-constants": "*",
-    "expo-router": "*",
+    "expo-router": "^58.1.2",
     "expo-sqlite": "*",
     "react": "*",
     "react-native": "*"

@@ -23,7 +23,7 @@
     "expo-iap": "6.6.0",
     "expo-linking": "~58.0.17",
     "expo-notifications": "~58.1.11",
-    "expo-router": "~58.1.0",
+    "expo-router": "~58.1.2",
     "expo-sharing": "~58.0.24",
     "expo-sqlite": "~58.0.19",
     "expo-status-bar": "~58.0.6",
