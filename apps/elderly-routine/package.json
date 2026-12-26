@@ -16,7 +16,7 @@
     "@foundry/design-system": "0.1.0",
     "@foundry/mobile-kit": "0.1.0",
     "expo": "~58.1.3",
-    "expo-router": "~58.1.0",
+    "expo-router": "~58.1.2",
     "expo-status-bar": "~58.0.6",
     "expo-linking": "~58.0.17",
     "expo-constants": "~58.0.16",
