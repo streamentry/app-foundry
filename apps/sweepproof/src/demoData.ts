@@ -23,6 +23,7 @@ interface SiteSpec {
   readonly address: string;
   readonly contactName: string;
   readonly phone: string;
+  readonly email: string;
   /** Weekdays as offsets from today's weekday, so the screenshots look the same whatever day they are taken. */
   readonly offsets: readonly number[];
   readonly window: readonly [number, number] | null;
@@ -37,17 +38,17 @@ const OFFICE: SiteSpec['checklist'] = [
 ];
 
 const SITES: readonly SiteSpec[] = [
-  { id: DEMO_SITE_ID, name: 'Northgate Offices', address: '400 Northgate Ave, Suite 2', contactName: 'Dana Ruiz', phone: '+1 (555) 010-0142', offsets: [0, 1, 2, 3, 4, 5], window: [18 * 60, 21 * 60], checklist: OFFICE },
-  { id: 'demo-harbor', name: 'Harbor Family Clinic', address: '12 Pier Road', contactName: 'Sam Okafor', phone: '+1 (555) 010-0177', offsets: [0, 1, 2, 3, 4, 5, 6], window: [19 * 60, 23 * 60], checklist: [
+  { id: DEMO_SITE_ID, name: 'Northgate Offices', address: '400 Northgate Ave, Suite 2', contactName: 'Dana Ruiz', phone: '+1 (555) 010-0142', email: 'dana@example.com', offsets: [0, 1, 2, 3, 4, 5], window: [18 * 60, 21 * 60], checklist: OFFICE },
+  { id: 'demo-harbor', name: 'Harbor Family Clinic', address: '12 Pier Road', contactName: 'Sam Okafor', phone: '+1 (555) 010-0177', email: 'front.desk@example.com', offsets: [0, 1, 2, 3, 4, 5, 6], window: [19 * 60, 23 * 60], checklist: [
     ['Waiting room', ['Wipe chairs', 'Vacuum floor']],
     ['Exam rooms', ['Wipe counters', 'Empty bins', 'Mop floors']],
     ['Restrooms', ['Clean sinks', 'Restock soap']],
   ] },
-  { id: 'demo-corner', name: 'Corner Pharmacy', address: '88 Market Street', contactName: 'Lee Park', phone: '+1 (555) 010-0123', offsets: [0, 2, 4], window: [21 * 60, 23 * 60], checklist: [
+  { id: 'demo-corner', name: 'Corner Pharmacy', address: '88 Market Street', contactName: 'Lee Park', phone: '+1 (555) 010-0123', email: '', offsets: [0, 2, 4], window: [21 * 60, 23 * 60], checklist: [
     ['Floors', ['Sweep aisles', 'Mop entrance']],
     ['Trash', ['Empty bins']],
   ] },
-  { id: 'demo-maple', name: 'Maple Street Library', address: '5 Maple Street', contactName: 'Ava Brooks', phone: '+1 (555) 010-0164', offsets: [1, 3, 5], window: null, checklist: [
+  { id: 'demo-maple', name: 'Maple Street Library', address: '5 Maple Street', contactName: 'Ava Brooks', phone: '+1 (555) 010-0164', email: '', offsets: [1, 3, 5], window: null, checklist: [
     ['Reading room', ['Dust shelves', 'Vacuum carpet']],
     ['Restrooms', ['Clean sinks', 'Restock paper towels']],
   ] },
@@ -67,7 +68,7 @@ function maskFor(today: string, offsets: readonly number[]): number {
 function buildSite(spec: SiteSpec, today: string): { site: Site; areas: Area[]; tasks: Task[] } {
   const site = makeSite({
     id: spec.id, name: spec.name, address: spec.address, contactName: spec.contactName, contactPhone: spec.phone,
-    contactEmail: '', weekdays: maskFor(today, spec.offsets), windowStart: spec.window?.[0] ?? null,
+    contactEmail: spec.email, weekdays: maskFor(today, spec.offsets), windowStart: spec.window?.[0] ?? null,
     windowEnd: spec.window?.[1] ?? null, startDate: addDays(today, -HISTORY_DAYS),
   });
   const areas: Area[] = [];

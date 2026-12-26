@@ -34,7 +34,7 @@ function visitRows(s: SiteSummary, f: HtmlFormat): string {
     <td>${e(f.date(v.date))}</td><td>${e(v.cleaner || '-')}</td>
     <td>${e(f.time(v.startedAt))}${v.endedAt === null ? '' : ` to ${e(f.time(v.endedAt))}`}</td>
     <td>${v.durationMinutes === null ? '-' : e(f.duration(v.durationMinutes))}</td>
-    <td>${v.done} done, ${v.skipped} skipped, ${v.issues} issues${v.notMarked ? `, ${v.notMarked} not marked` : ''}</td>
+    <td>${v.done} done, ${v.skipped} skipped, ${v.issues} ${v.issues === 1 ? 'issue' : 'issues'}${v.notMarked ? `, ${v.notMarked} not marked` : ''}</td>
     <td>${e(STATUS_TEXT[v.status])}</td><td>${v.addenda}</td></tr>`).join('');
 }
 

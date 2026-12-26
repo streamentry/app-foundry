@@ -36,7 +36,7 @@ export function HistoryRow({ entry, now }: { entry: HistoryEntry; now: number })
         <Text style={[styles.meta, tabular, { color: p.muted }]}>
           {`${formatTime(v.startedAt)}${v.durationMinutes === null ? '' : `, ${formatMinutes(v.durationMinutes)}`}`}
         </Text>
-        <Text style={[styles.meta, tabular, { color: p.ink }]}>{`${c.done} done, ${c.skipped} skipped, ${c.issues} issues`}</Text>
+        <Text style={[styles.meta, tabular, { color: p.ink }]}>{`${c.done} done, ${c.skipped} skipped, ${c.issues} ${c.issues === 1 ? 'issue' : 'issues'}`}</Text>
         {v.voidReason ? <Text style={[styles.meta, { color: p.void }]} numberOfLines={2}>{`Void: ${v.voidReason}`}</Text> : null}
       </View>
       <Icon name="chevronRight" size={18} color={p.muted} />
