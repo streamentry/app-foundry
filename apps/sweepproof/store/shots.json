@@ -1,0 +1,7 @@
+[
+  { "name": "01-today", "path": "/", "appearance": "light", "waitMs": 3000, "caption": { "en": "See which sites are due today" } },
+  { "name": "02-visit", "path": "/visit", "appearance": "light", "waitMs": 3000, "caption": { "en": "Mark every task in a tap" } },
+  { "name": "03-site", "path": "/site", "appearance": "light", "waitMs": 3000, "caption": { "en": "Four weeks of visits at a glance" } },
+  { "name": "04-report", "path": "/report", "appearance": "light", "waitMs": 3000, "caption": { "en": "A monthly report for the manager" } },
+  { "name": "05-history", "path": "/history", "appearance": "dark", "waitMs": 3000, "caption": { "en": "Every visit kept, missed days shown" } }
+]

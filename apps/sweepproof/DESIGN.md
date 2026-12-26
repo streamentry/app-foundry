@@ -26,11 +26,16 @@ that the record cannot support.
 
 1. Home: today's sites as cards with a state chip (symbol + word), expected-time window (optional), and the last visit
    date. A progress ring of sites done out of sites expected today. Primary action: Start visit (picks the site).
+   Below the summary, **Recent issues** lists the issue results of the last seven days (task, site, note, date; at
+   most five rows, each opening its visit). It is named "recent", not "open": the app has no resolved state.
    The site picker is a virtualised list (FlashList) so the 60-site budget stays fast. It opens on **Expected today**
    (count in the chip label), switches to **All sites**, searches by name, address, contact name or phone digits
    (spaces and punctuation ignored), and sorts expected sites first then by time window and name. No matches shows an
    EmptyState with Clear search; a day with nothing expected shows an EmptyState with Show all sites.
-2. Site: name, address, contact name and phone (the property manager), expected weekdays (seven toggles), optional
+2. Site: under the state chip, a **four-week strip**: 28 day squares in rows of seven, oldest first, today ringed.
+   Done is a filled done-colour square, done with issues a filled issue-colour square, missed an outlined square
+   with a cross, expected an outline, not expected a well-colour fill, so shape carries the meaning as well as colour.
+   The strip is one spoken element ("Last 4 weeks: 14 done, 2 with issues, 1 missed."). Then name, address, contact name and phone (the property manager), expected weekdays (seven toggles), optional
    expected window start/end (minutes since midnight, time pickers), and the checklist. Checklist areas are editable
    (Entry, Restrooms, Kitchen, Floors, Trash, Windows, Other; starter names only). Each area has tasks. Primary action:
    Start visit.
@@ -110,7 +115,9 @@ DryTrace/FlareCheck: a recurring service log, not an inspection with dry goals o
 
 **Date, owner and design-review evidence:** 2026-12-06, App Foundry agent draft. 2026-12-16: picker moved to a
 virtualised list with search, Expected today/All scope, expected-first ordering and designed empty states; domain
-search test added. Device captures and five-user timing still pending. 2026-12-18: area done-all with Undo, visit result bar,
+search test added. Device captures and five-user timing still pending. 2026-12-26: four-week strip on the site
+screen, Recent issues on Today, spoken state words on site cards, demo records for store screenshots (cycle run
+20261226-2012). 2026-12-18: area done-all with Undo, visit result bar,
 spoken result confirmations and the backup reminder (cycle run 20261218-2012); device and user checks still pending.
 
 ## Performance budgets

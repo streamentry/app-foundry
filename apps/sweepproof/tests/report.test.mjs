@@ -114,3 +114,10 @@ test('reportHtml escapes every interpolated string and carries the disclaimer', 
   assert.ok(html.includes("Generated from the cleaner&#39;s own records on this device. Times are as recorded by the phone. Not independently verified."));
   assert.ok(html.includes('Expected days'));
 });
+
+test('reportHtml says "1 issue" and "0 issues"', () => {
+  const s = summarizeSite(site, visits, '2026-11-30', '2026-12-05', '2026-12-05', NOW);
+  const html = reportHtml(s, 'Biz', '', { date: (k) => k, time: () => 't', duration: (m) => `${m}m` });
+  assert.match(html, /0 done, 2 skipped, 1 issue</);
+  assert.match(html, /2 done, 1 skipped, 0 issues/);
+});
