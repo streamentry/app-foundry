@@ -29,7 +29,7 @@ export function YearStrip({ cells, selected, currency, onSelect }: {
           >
             <Text style={[styles.label, { color: isSelected ? p.ink : p.muted }]}>{c.label}</Text>
             <View style={styles.barWell}>
-              <View style={{ height, width: '60%', borderRadius: 2, backgroundColor: c.profitMinor >= 0 ? p.income : p.expense }} />
+              <View style={{ height, width: '50%', borderRadius: 2, backgroundColor: c.profitMinor >= 0 ? p.income : p.expense }} />
             </View>
             <Text numberOfLines={1} adjustsFontSizeToFit style={[mono, styles.figure, { color: p.ink }]}>{figure}</Text>
           </Pressable>
@@ -40,9 +40,9 @@ export function YearStrip({ cells, selected, currency, onSelect }: {
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', gap: space.s, marginBottom: space.l },
+  row: { flexDirection: 'row', gap: space.s, marginTop: space.m, marginBottom: space.l },
   cell: { flex: 1, minWidth: MIN_TARGET, minHeight: 72, borderRadius: RADIUS.chip, paddingVertical: space.s, paddingHorizontal: space.xs, alignItems: 'center', gap: space.xs },
   label: { fontSize: 12, fontWeight: '700', letterSpacing: 1 },
-  barWell: { height: BAR_MAX, justifyContent: 'flex-end', alignItems: 'center' },
+  barWell: { height: BAR_MAX, alignSelf: 'stretch', justifyContent: 'flex-end', alignItems: 'center' },
   figure: { fontSize: 12, width: '100%', textAlign: 'center' },
 });

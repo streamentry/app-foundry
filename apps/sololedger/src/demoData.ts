@@ -14,7 +14,7 @@ const STANDARD = 2000;
 const REDUCED = 500;
 
 /** The demo entry with a tax working worth showing on the entry screen. */
-export const DEMO_ENTRY_ID = 'demo-e12';
+export const DEMO_ENTRY_ID = 'demo-e15';
 
 interface Line {
   readonly day: number;
@@ -26,6 +26,12 @@ interface Line {
   readonly taxMode?: TaxMode;
   readonly method: string;
 }
+
+const EARLIER_QUARTER: readonly Line[] = [
+  { day: 10, kind: 'income', description: 'Piano lessons, spring term', categoryId: 'cat-sales', amountMinor: 41000, taxBps: STANDARD, method: 'Transfer' },
+  { day: 31, kind: 'expense', description: 'Studio rent', categoryId: 'cat-rent', amountMinor: 55000, taxBps: 0, method: 'Transfer' },
+  { day: 52, kind: 'income', description: 'Summer masterclass', categoryId: 'cat-sales', amountMinor: 64000, taxBps: STANDARD, method: 'Transfer' },
+];
 
 const LAST_QUARTER: readonly Line[] = [
   { day: 3, kind: 'income', description: 'Piano lessons, week 1', categoryId: 'cat-sales', amountMinor: 48000, taxBps: STANDARD, method: 'Transfer' },
@@ -68,33 +74,36 @@ function entryOf(line: Line, number: number, date: DateKey): Entry {
   });
 }
 
-/** Two quarters of a fictional piano teacher's tape: the last one closed, this one open with a void and an adjustment. */
+/** Three quarters of a fictional piano teacher's tape: the earlier two closed, this one open with a void and an adjustment. */
 export function demoRecords(today: DateKey): Records {
   const currentStart = quarterStartFor(today, FISCAL_START);
   const lastStart = shiftQuarter(currentStart, -1);
   const lastEnd = quarterEnd(lastStart);
+  const earlierStart = shiftQuarter(currentStart, -2);
   const lines = [
+    ...EARLIER_QUARTER.map((l) => ({ line: l, date: dayIn(earlierStart, l.day, quarterEnd(earlierStart)) })),
     ...LAST_QUARTER.map((l) => ({ line: l, date: dayIn(lastStart, l.day, lastEnd) })),
     ...THIS_QUARTER.map((l) => ({ line: l, date: dayIn(currentStart, l.day, today) })),
   ];
   const base = lines.map(({ line, date }, i) => entryOf(line, i + 1, date));
-  const voided = base.map((e) => e.id === 'demo-e10'
+  const voided = base.map((e) => e.id === 'demo-e13'
     ? makeEntry({ ...e, status: 'void', voided: { on: e.date, reason: 'Entered twice' } })
     : e);
   const refund = makeEntry({
     id: `demo-e${base.length + 1}`, number: base.length + 1, date: dayIn(currentStart, 8, today), kind: 'expense',
     description: 'Workshop: one refund', categoryId: 'cat-sales', amountMinor: 6000, taxBps: STANDARD, taxMode: 'includes',
-    method: 'Transfer', note: 'Corrects the group workshop in the closed quarter.', status: 'active', voided: null, adjustsId: 'demo-e3',
+    method: 'Transfer', note: 'Corrects the group workshop in the closed quarter.', status: 'active', voided: null, adjustsId: 'demo-e6',
   });
-  const closed: QuarterEvent = makeQuarterEvent(
-    { id: 'demo-qe1', quarterStart: lastStart, kind: 'closed', on: currentStart, reason: '' }, FISCAL_START,
-  );
+  const closed: readonly QuarterEvent[] = [
+    makeQuarterEvent({ id: 'demo-qe1', quarterStart: earlierStart, kind: 'closed', on: lastStart, reason: '' }, FISCAL_START),
+    makeQuarterEvent({ id: 'demo-qe2', quarterStart: lastStart, kind: 'closed', on: currentStart, reason: '' }, FISCAL_START),
+  ];
   return {
     settings: makeSettings({ businessName: 'Ivy Lane Piano', currency: 'EUR', fiscalStartMonth: FISCAL_START, setupDone: true }),
     counters: makeCounters({ nextEntry: base.length + 2 }),
     rates: [makeRate({ id: 'demo-r1', name: 'Standard', bps: STANDARD }), makeRate({ id: 'demo-r2', name: 'Reduced', bps: REDUCED })],
     categories: STARTER_CATEGORIES.map(makeCategory),
     entries: [...voided, refund],
-    quarterEvents: [closed],
+    quarterEvents: closed,
   };
 }
