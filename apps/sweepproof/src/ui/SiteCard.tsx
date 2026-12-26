@@ -2,7 +2,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@foundry/icons';
 import type { Site, SiteToday } from '../domain/index.ts';
 import { formatShortDate, formatWindow } from './format';
-import { fonts, PANEL_RADIUS, space, tabular, useSweepTheme } from './theme';
+import { fonts, PANEL_RADIUS, space, STATE_WORD, tabular, useSweepTheme } from './theme';
 import { GlyphTile, StateChip } from './visuals';
 
 /** Home card: site, today's state as symbol plus word, window and the last visit. */
@@ -18,7 +18,7 @@ export function SiteCard({ site, today, onPress }: { site: Site; today: SiteToda
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${site.name}, ${showMissedChip ? 'Missed' : today.state}. ${last}`}
+      accessibilityLabel={`${site.name}, ${showMissedChip ? STATE_WORD.missed : STATE_WORD[today.state]}. ${last}`}
       onPress={onPress}
       style={({ pressed }) => [styles.card, { backgroundColor: p.panel, borderColor: p.rule, opacity: pressed ? 0.85 : 1 }]}
     >

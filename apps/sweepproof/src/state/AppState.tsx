@@ -1,6 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { AppState as RNAppState } from 'react-native';
 import * as repo from '../data/repository';
+import { demoOn } from '../demo';
+import { DEMO_BUSINESS, demoCollections } from '../demoData.ts';
 import {
   addAddendum as domainAddAddendum, dateKey, finishVisit as domainFinish, makeArea, makeSite, makeTask, markPendingDone, newId, parseVisit,
   setTaskResult as domainSetResult, startVisit as domainStart, updateVisitText, voidVisit as domainVoid,
@@ -225,6 +227,13 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
 
   const refresh = useCallback(async () => {
     try {
+      if (demoOn()) {
+        // Store screenshots only (EXPO_PUBLIC_DEMO_SEED=1 builds): fictional records, never written to the database.
+        setDataState(demoCollections(Date.now()));
+        setPrefsState({ ...DEFAULT_PREFS, businessName: DEMO_BUSINESS, onboarded: true, lastBackupAt: Date.now() });
+        setError(null);
+        return;
+      }
       const [collections, raw] = await Promise.all([repo.loadCollections(), repo.loadPreferences()]);
       setDataState(collections);
       setPrefsState(readPrefs(raw));

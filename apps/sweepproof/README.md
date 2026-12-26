@@ -37,6 +37,12 @@ Area done-all with Undo, a visit result bar with a symbol legend, spoken result 
 reminder; App Store listings in 37 locales plus the numbered Guideline 2.1 answers (the screens stay in English). See
 `docs/app-improve-runs/20261218-2012-sweepproof.md`.
 
+## Cycle improvements (2026-12-26)
+
+A four-week strip of day squares on each site, Recent issues (last seven days) on Today, spoken state words on site
+cards, demo records and store screenshots (`EXPO_PUBLIC_DEMO_SEED=1` builds only), and a Google Play listing source in
+`store/play.json`. See `docs/app-improve-runs/20261226-2012-sweepproof.md`.
+
 ## Launch and price
 
 Launches **free** with no billing, per the free-first policy in `AGENTS.md`. The research file's target price is an

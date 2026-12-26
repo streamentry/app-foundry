@@ -3,10 +3,13 @@ import { router } from 'expo-router';
 import { ActivityIndicator, Alert, StyleSheet, Text, View } from 'react-native';
 import { siteToday, todayProgress, type Site, type SiteToday } from '../src/domain/index.ts';
 import { backupDue, daysSince, oldestVisitStart } from '../src/domain/backupDue.ts';
+import { recentIssues } from '../src/domain/openIssues.ts';
+import { useDemoRoute } from '../src/demo';
 import { shareBackup } from '../src/services/files';
 import { useRecords } from '../src/state/AppState';
 import { Button, Field, IconButton } from '../src/ui/controls';
 import { formatDate } from '../src/ui/format';
+import { IssueList } from '../src/ui/IssueList';
 import { Banner, EmptyState, Panel, ScreenTitle, SectionLabel } from '../src/ui/layout';
 import { ListScreen } from '../src/ui/ListScreen';
 import { useNow } from '../src/ui/motion';
@@ -73,6 +76,7 @@ export default function Home() {
   const { loading, error, sites, visits, today, prefs, actions } = useRecords();
   const now = useNow(60_000);
   const [backupNudgeHidden, setBackupNudgeHidden] = useState(false);
+  useDemoRoute(loading);
 
   const rows = useMemo<Row[]>(() => {
     const all = sites.map((site) => ({ site, today: siteToday(site, visits, today, now) }))
@@ -82,6 +86,7 @@ export default function Home() {
   }, [sites, visits, today, now]);
 
   const progress = todayProgress(rows.map((r) => r.today.state));
+  const issues = useMemo(() => recentIssues(sites, visits, today, 7), [sites, visits, today]);
   const missedSites = rows.filter((r) => r.today.recentMissed.length > 0).length;
   const start = () => router.push(sites.length === 0 ? '/site-form' : '/pick-site');
   const showBackupNudge = !loading && !error && !backupNudgeHidden && backupDue(prefs.lastBackupAt, Date.now(), oldestVisitStart(visits));
@@ -112,6 +117,9 @@ export default function Home() {
           action={{ label: 'Back up', icon: 'backup', accessibilityLabel: 'Share a backup file', onPress: () => void backUpNow() }}
           onDismiss={() => setBackupNudgeHidden(true)}
         />
+      ) : null}
+      {!loading && !error ? (
+        <IssueList issues={issues} onOpen={(id) => router.push({ pathname: '/visit/[id]', params: { id } })} />
       ) : null}
       {!loading && !error && sites.length > 0 ? (
         <SectionLabel icon="business" right={<IconButton icon="add" label="Add site" onPress={() => router.push('/site-form')} />}>Sites</SectionLabel>

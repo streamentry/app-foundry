@@ -1,9 +1,11 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { dayState, isOpen } from '../../src/domain/index.ts';
+import { recentDays } from '../../src/domain/recentDays.ts';
 import { useRecords } from '../../src/state/AppState';
 import { ChecklistView } from '../../src/ui/ChecklistView';
+import { DayStrip } from '../../src/ui/DayStrip';
 import { Button, IconButton } from '../../src/ui/controls';
 import { Banner, EmptyState, Screen, ScreenTitle } from '../../src/ui/layout';
 import { SiteInfo } from '../../src/ui/SiteInfo';
@@ -17,6 +19,7 @@ export default function SiteScreen() {
   const startVisit = useStartVisit();
   const [error, setError] = useState<string | null>(null);
   const site = sites.find((s) => s.id === id);
+  const days = useMemo(() => (site ? recentDays(site, visits, today, Date.now(), 28) : []), [site, visits, today]);
 
   if (!site) {
     return (
@@ -40,6 +43,7 @@ export default function SiteScreen() {
       />
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
       <View style={styles.chip}><StateChip state={state} /></View>
+      <DayStrip days={days} />
       <SiteInfo site={site} onError={setError} />
       <View style={styles.row}>
         <View style={styles.grow}><Button kind="quiet" label="History" icon="history" onPress={() => router.push({ pathname: '/history/[id]', params: { id: site.id } })} /></View>
