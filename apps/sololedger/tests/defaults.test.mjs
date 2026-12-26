@@ -73,3 +73,48 @@ test('only the reusable fields are returned', () => {
   const got = d.entryDefaults([source], 'income', rates, categories);
   assert.deepEqual(Object.keys(got).sort(), ['categoryId', 'method', 'taxBps', 'taxMode']);
 });
+
+test('repeatValues copies the reusable fields and dates the copy today', () => {
+  const source = entry({ kind: 'expense', description: 'Printer ink', categoryId: 'cat-supplies', amountMinor: 4550, taxBps: 825, taxMode: 'excludes', method: 'Card', date: '2026-10-30' });
+  const got = d.repeatValues(source, rates, categories, '2026-12-26');
+  assert.deepEqual(got, {
+    kind: 'expense', description: 'Printer ink', amountMinor: 4550, categoryId: 'cat-supplies', taxBps: 825, taxMode: 'excludes', method: 'Card', date: '2026-12-26',
+  });
+});
+
+test('repeatValues never copies the note, status, void record or adjustment link', () => {
+  const source = entry({ note: 'Private', status: 'void', voided: { on: '2026-10-10', reason: 'Duplicate' }, adjustsId: 'e0' });
+  const got = d.repeatValues(source, rates, categories, '2026-12-26');
+  assert.deepEqual(Object.keys(got).sort(), ['amountMinor', 'categoryId', 'date', 'description', 'kind', 'method', 'taxBps', 'taxMode']);
+});
+
+test('repeatValues does not change the source entry', () => {
+  const source = entry({ date: '2026-10-05', note: 'Keep' });
+  const before = JSON.stringify(source);
+  d.repeatValues(source, rates, categories, '2026-12-26');
+  assert.equal(JSON.stringify(source), before);
+});
+
+test('repeatValues gives a null category when the category was deleted', () => {
+  assert.equal(d.repeatValues(entry({ categoryId: 'cat-gone' }), rates, categories, '2026-12-26').categoryId, null);
+});
+
+test('repeatValues falls back to no tax and includes when the rate is no longer saved', () => {
+  const got = d.repeatValues(entry({ taxBps: 1500, taxMode: 'excludes' }), rates, categories, '2026-12-26');
+  assert.equal(got.taxBps, 0);
+  assert.equal(got.taxMode, 'includes');
+});
+
+test('repeatValues keeps a zero rate with its tax mode', () => {
+  const got = d.repeatValues(entry({ taxBps: 0, taxMode: 'excludes' }), rates, categories, '2026-12-26');
+  assert.equal(got.taxBps, 0);
+  assert.equal(got.taxMode, 'excludes');
+});
+
+test('repeatValues works from a void source', () => {
+  const voided = entry({ status: 'void', voided: { on: '2026-10-10', reason: 'Duplicate' }, description: 'Old sale', amountMinor: 8000 });
+  const got = d.repeatValues(voided, rates, categories, '2026-12-26');
+  assert.equal(got.description, 'Old sale');
+  assert.equal(got.amountMinor, 8000);
+  assert.equal(got.date, '2026-12-26');
+});

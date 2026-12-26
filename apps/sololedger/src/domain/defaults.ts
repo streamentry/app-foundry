@@ -22,3 +22,30 @@ export function entryDefaults(entries: readonly Entry[], kind: EntryKind, rates:
     method: newest.method,
   };
 }
+
+/** Values for a new entry that repeats `source`: same kind, description, amount, category, tax and method, dated `today`. Never the note, date, status, void record or adjustment link. */
+export interface RepeatValues {
+  readonly kind: EntryKind;
+  readonly description: string;
+  readonly amountMinor: number;
+  readonly categoryId: string | null;
+  readonly taxBps: number;
+  readonly taxMode: TaxMode;
+  readonly method: string;
+  readonly date: string;
+}
+
+export function repeatValues(source: Entry, rates: readonly TaxRate[], categories: readonly Category[], today: string): RepeatValues {
+  const categoryId = categories.some((c) => c.id === source.categoryId) ? source.categoryId : null;
+  const knownRate = source.taxBps === 0 || rates.some((r) => r.bps === source.taxBps);
+  return {
+    kind: source.kind,
+    description: source.description,
+    amountMinor: source.amountMinor,
+    categoryId,
+    taxBps: knownRate ? source.taxBps : 0,
+    taxMode: knownRate ? source.taxMode : 'includes',
+    method: source.method,
+    date: today,
+  };
+}

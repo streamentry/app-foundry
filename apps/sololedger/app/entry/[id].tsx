@@ -27,14 +27,20 @@ export default function EntryDetail() {
   const sign = entry.kind === 'income' ? 1 : -1;
   const open = entry.status === 'active' && !locked;
 
-  const footer = open ? (
+  const primary = open ? (
     <>
       <Button icon="edit" label="Edit" accessibilityLabel="Edit this entry" onPress={() => router.push({ pathname: '/entry-form', params: { id: entry.id } })} />
       <Button kind="danger" icon="void" label="Void" accessibilityLabel="Void this entry" onPress={() => router.push({ pathname: '/void-form', params: { id: entry.id } })} />
     </>
   ) : entry.status === 'active' ? (
     <Button icon="addCircle" label="Adjust" accessibilityLabel="Add an adjusting entry that corrects this one" onPress={() => router.push({ pathname: '/entry-form', params: { adjusts: entry.id } })} />
-  ) : undefined;
+  ) : null;
+  const footer = (
+    <>
+      {primary}
+      <Button kind="quiet" icon="again" label="Repeat" accessibilityLabel="Add a new entry like this one, dated today" onPress={() => router.push({ pathname: '/entry-form', params: { repeat: entry.id } })} />
+    </>
+  );
 
   return (
     <Screen footer={footer}>
