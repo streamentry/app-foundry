@@ -33,7 +33,7 @@ const listing = (
 const english = (keywords) =>
   listing(
     'Furrowlot: Farm Harvest Log',
-    'Weigh crates by bed and lot',
+    'Market garden crop tracker',
     'Weigh each crate at the wash table, know which bed it came from, and see where every lot went.',
     keywords,
     [
@@ -62,13 +62,13 @@ const english = (keywords) =>
 
 module.exports = {
   'en-GB': english(
-    'market,garden,vegetable,yield,crop,trace,weight,grower,offline,csv,allotment,veg',
+    'vegetable,yield,record,journal,produce,veg,allotment,grower,weigh,crate,bed,lot,trace,offline,csv',
   ),
   'en-AU': english(
-    'market,garden,vegetable,yield,crop,trace,weight,grower,offline,csv,produce,veggie',
+    'vegetable,yield,record,journal,produce,veggie,grower,weigh,crate,bed,lot,scale,trace,offline,csv',
   ),
   'en-CA': english(
-    'market,garden,vegetable,yield,crop,trace,weight,grower,offline,csv,produce,csa',
+    'vegetable,yield,record,journal,produce,csa,grower,weigh,crate,bed,lot,scale,tare,trace,offline,csv',
   ),
   'de-DE': listing(
     'Furrowlot: Erntebuch',
