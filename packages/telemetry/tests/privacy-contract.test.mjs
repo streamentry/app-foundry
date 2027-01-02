@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
 
-const src = new URL('../src/', import.meta.url).pathname;
+const src = fileURLToPath(new URL('../src/', import.meta.url));
 const files = readdirSync(src).filter((f) => /\.tsx?$/.test(f));
 const read = (f) => readFileSync(join(src, f), 'utf8');
 const code = (f) =>

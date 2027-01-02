@@ -36,7 +36,7 @@ export function appDirs() {
   const list = [];
   for (const base of ['apps', 'apps/ideas']) {
     for (const name of readdirSync(join(root, base)).sort()) {
-      const dir = join(base, name);
+      const dir = `${base}/${name}`; // forward slashes on every system, as callers compare them
       if (existsSync(join(root, dir, 'app.json'))) list.push(dir);
     }
   }

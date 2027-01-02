@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { checkTranslation, createTranslator } from '@foundry/i18n/core';
 import { en } from '../src/i18n/en.ts';
 import { LANGUAGE_TAGS, LANGUAGES } from '../src/i18n/languages.ts';
@@ -13,7 +14,7 @@ import { parseBackup } from '../src/domain/backup.ts';
 import { spokenTemp } from '../src/domain/temperature.ts';
 import { describeLimits, makeUnit } from '../src/domain/units.ts';
 
-const root = new URL('..', import.meta.url).pathname;
+const root = fileURLToPath(new URL('..', import.meta.url));
 const dictionary = (tag) => JSON.parse(readFileSync(join(root, 'src/i18n/locales', `${tag}.json`), 'utf8'));
 const translator = (tag) => createTranslator(en, tag === 'en' ? null : dictionary(tag), tag);
 const TRANSLATED = LANGUAGE_TAGS.filter((tag) => tag !== 'en');

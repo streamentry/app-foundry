@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { LOCALES, TABLE, pickLocale, t } from '../src/i18n/index.ts';
 import { matchLocale, RTL_LOCALES } from '../src/i18n/pick.ts';
 import { en } from '../src/i18n/locales/en.ts';
@@ -119,7 +120,7 @@ function* tsxFiles(dir) {
 }
 
 test('screens and components hold no raw English text', () => {
-  const root = new URL('../', import.meta.url).pathname;
+  const root = fileURLToPath(new URL('../', import.meta.url));
   const problems = [];
   const child = /(?<![=-])>([^<>{}=();]*[A-Za-z]{2,}[^<>{}=();]*)</g;
   const prop = /\b(?:label|title|placeholder|hint|help|text|accessibilityLabel|accessibilityHint)="[^"]*[A-Za-z]{2,}[^"]*"/g;
