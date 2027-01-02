@@ -11,6 +11,7 @@ import { dropRechecks } from '../services/reminders.ts';
 import { useHold } from '../state/AppState';
 import { hapticSelection, hapticSuccess } from './haptics.ts';
 import { limitEntry, showTenths } from './numbers.ts';
+import { useCount } from './useCount.ts';
 
 /** One whole degree up or down in the reader's scale, kept inside the thermometer range. */
 function nudged(text: string, by: 1 | -1, scale: TempScale, fallback: number): string {
@@ -46,6 +47,7 @@ async function confirmDeleteUnit(existing: HoldUnit, refresh: () => Promise<void
 /** State, reference limits, save and confirmed delete for the unit form. Limits are typed in the reader's scale. */
 export function useUnitForm(existing: HoldUnit | undefined) {
   const { units, scale, refresh } = useHold();
+  const count = useCount();
   const [preset, setPreset] = useState<Preset | null>(existing ? presetOf(existing) : null);
   const [name, setName] = useState(existing?.name ?? '');
   const [min, setMin] = useState(limitEntry(existing?.minTenths ?? null, scale));
@@ -86,6 +88,7 @@ export function useUnitForm(existing: HoldUnit | undefined) {
         id: existing?.id ?? newId('unit'), name: name.trim() === '' && !existing ? suggestedName : name, kind: PRESET_KIND[preset], intervalHours: hours,
         minTenths: editedLimit(existing?.minTenths ?? null, min, scale), maxTenths: editedLimit(existing?.maxTenths ?? null, max, scale),
       }));
+      if (!existing) count('unit_added');
       hapticSuccess();
       await refresh();
       router.back();

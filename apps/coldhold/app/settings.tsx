@@ -16,6 +16,7 @@ import { Choice } from '../src/ui/forms';
 import { ControlRow, Group, GroupBody, Row } from '../src/ui/rows';
 import { Screen } from '../src/ui/Screen';
 import { useRecordFiles } from '../src/ui/settings/useRecordFiles.ts';
+import { useCount } from '../src/ui/useCount.ts';
 import { fonts, MIN_TARGET, space, useHoldTheme } from '../src/ui/theme.ts';
 import { useRunner, type Run } from '../src/ui/useRunner.ts';
 import { Text, TextInput } from '../src/ui/Text';
@@ -59,6 +60,7 @@ function KitchenSection({ run }: { run: Run }) {
 export default function Settings() {
   const { p } = useHoldTheme();
   const { busy, message, setMessage, run } = useRunner();
+  const count = useCount();
   const files = useRecordFiles(run);
   const { available } = useTelemetryConsent();
   return (
@@ -67,7 +69,7 @@ export default function Settings() {
       <KitchenSection run={run} />
       <SectionLabel>{t('settings.records')}</SectionLabel>
       <Group caption={t('records.note')}>
-        <Row testID="export-all" icon="exportTable" label={t('report.csv')} chevron={false} disabled={busy} onPress={() => void run(async () => { await shareReadingsCSV(null); return null; })} />
+        <Row testID="export-all" icon="exportTable" label={t('report.csv')} chevron={false} disabled={busy} onPress={() => void run(async () => { await shareReadingsCSV(null); count('log_shared'); return null; })} />
         <Row testID="backup" icon="archive" label={t('settings.backup')} chevron={false} disabled={busy} onPress={files.backup} />
         <Row testID="restore" icon="restore" label={t('settings.restore')} chevron={false} disabled={busy} onPress={files.restore} />
         <Row testID="delete-all" icon="delete" danger label={t('settings.deleteAll')} chevron={false} disabled={busy} onPress={files.deleteAll} />

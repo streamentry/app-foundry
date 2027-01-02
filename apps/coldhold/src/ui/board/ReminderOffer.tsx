@@ -7,15 +7,18 @@ import { useHold } from '../../state/AppState';
 import { Badge, Banner, Body, Button, Card } from '../components';
 import { fonts, space, useHoldTheme } from '../theme.ts';
 import { Text } from '../Text';
+import { useCount } from '../useCount.ts';
 
 /** Offered once, after the first reading is saved. Declining is remembered; Settings can switch reminders on later. */
 export function ReminderOffer() {
   const { p } = useHoldTheme();
   const { setReminders } = useHold();
   const [denied, setDenied] = useState(false);
+  const count = useCount();
   const accept = async () => {
-    if (await askForNotifications().catch(() => false)) await setReminders(REMINDERS_ON);
-    else setDenied(true);
+    if (!(await askForNotifications().catch(() => false))) { setDenied(true); return; }
+    await setReminders(REMINDERS_ON);
+    count('reminders_on');
   };
   const decline = () => void setReminders(REMINDERS_OFF);
   if (denied) return <Banner tone="error" text={t('reminders.denied')} onDismiss={decline} />;

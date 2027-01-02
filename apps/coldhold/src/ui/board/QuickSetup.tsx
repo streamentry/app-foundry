@@ -14,6 +14,7 @@ import { hapticSuccess } from '../haptics.ts';
 import { fonts, presetLook, space, useHoldTheme, useStacked } from '../theme.ts';
 import { useRunner } from '../useRunner.ts';
 import { Text } from '../Text';
+import { useCount } from '../useCount.ts';
 
 /**
  * First run: count the units in the kitchen and add them all at once. The limit each will get is written next to its
@@ -22,6 +23,7 @@ import { Text } from '../Text';
 export function QuickSetup() {
   const { p } = useHoldTheme();
   const { scale, refresh } = useHold();
+  const count = useCount();
   const [counts, setCounts] = useState<SetupCounts>(FIRST_COUNTS);
   const { busy, message, setMessage, run } = useRunner();
   const stacked = useStacked();
@@ -32,6 +34,7 @@ export function QuickSetup() {
   };
   const add = () => void run(async () => {
     await saveUnits(setupUnits(counts, scale, (preset) => t(PRESET_KEYS[preset]), () => newId('unit')));
+    count('unit_added');
     hapticSuccess();
     await refresh();
     return null;
