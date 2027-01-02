@@ -3,6 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { TelemetryProvider } from '@foundry/telemetry';
 import { AppStateProvider } from '../src/state/AppState';
 import { fonts, useHoistTheme } from '../src/ui/theme';
+import { t } from '../src/i18n';
 
 export default function RootLayout() {
   const { p, dark } = useHoistTheme();
@@ -19,18 +20,18 @@ export default function RootLayout() {
           contentStyle: { backgroundColor: p.canvas },
         }}
       >
-        <Stack.Screen name="index" options={{ headerShown: false, title: 'Route' }} />
+        <Stack.Screen name="index" options={{ headerShown: false, title: t.titles.route }} />
         <Stack.Screen name="building/[id]" options={{ title: '' }} />
         <Stack.Screen name="unit/[id]" options={{ title: '' }} />
-        <Stack.Screen name="building-form" options={{ title: 'Building', presentation: 'modal' }} />
-        <Stack.Screen name="unit-form" options={{ title: 'Unit', presentation: 'modal' }} />
-        <Stack.Screen name="task-form" options={{ title: 'Task', presentation: 'modal' }} />
-        <Stack.Screen name="task-picker" options={{ title: 'Add tasks', presentation: 'modal' }} />
-        <Stack.Screen name="visit-form" options={{ title: 'Log visit', presentation: 'modal' }} />
-        <Stack.Screen name="finding/[id]" options={{ title: 'Finding', presentation: 'modal' }} />
-        <Stack.Screen name="templates" options={{ title: 'Task templates' }} />
-        <Stack.Screen name="template-form" options={{ title: 'Template', presentation: 'modal' }} />
-        <Stack.Screen name="settings" options={{ title: 'Settings' }} />
+        <Stack.Screen name="building-form" options={{ title: t.titles.building, presentation: 'modal' }} />
+        <Stack.Screen name="unit-form" options={{ title: t.titles.unit, presentation: 'modal' }} />
+        <Stack.Screen name="task-form" options={{ title: t.titles.task, presentation: 'modal' }} />
+        <Stack.Screen name="task-picker" options={{ title: t.titles.addTasks, presentation: 'modal' }} />
+        <Stack.Screen name="visit-form" options={{ title: t.titles.visit, presentation: 'modal' }} />
+        <Stack.Screen name="finding/[id]" options={{ title: t.titles.finding, presentation: 'modal' }} />
+        <Stack.Screen name="templates" options={{ title: t.titles.templates }} />
+        <Stack.Screen name="template-form" options={{ title: t.titles.template, presentation: 'modal' }} />
+        <Stack.Screen name="settings" options={{ title: t.titles.settings }} />
       </Stack>
       <StatusBar style={dark ? 'light' : 'dark'} />
     </AppStateProvider>

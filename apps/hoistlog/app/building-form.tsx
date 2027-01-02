@@ -4,6 +4,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { deleteBuilding, saveBuilding } from '../src/data/repository';
 import { makeBuilding, newId } from '../src/domain';
 import { useRecords } from '../src/state/AppState';
+import { localizeError, t } from '../src/i18n';
 import { Banner, Button, Field, Screen } from '../src/ui/components';
 import { hapticSuccess } from '../src/ui/haptics';
 
@@ -28,7 +29,7 @@ export default function BuildingForm() {
       if (existing) router.back();
       else router.replace({ pathname: '/building/[id]', params: { id: building.id } });
     } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : 'This building could not be saved.');
+      setError(e instanceof Error ? localizeError(e.message, t) : t.building.saveFailed);
     } finally {
       setSaving(false);
     }
@@ -40,18 +41,18 @@ export default function BuildingForm() {
     const vis = visits.filter((v) => v.buildingId === existing.id).length;
     const fin = findings.filter((f) => f.buildingId === existing.id).length;
     Alert.alert(
-      `Delete ${existing.name}?`,
-      `This also removes its ${own} ${own === 1 ? 'unit' : 'units'}, their tasks, ${vis} ${vis === 1 ? 'visit' : 'visits'} and ${fin} ${fin === 1 ? 'finding' : 'findings'}. This cannot be undone.`,
+      t.building.deleteTitle(existing.name),
+      t.building.deleteBody(own, vis, fin),
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: t.common.cancel, style: 'cancel' },
         {
-          text: 'Delete building', style: 'destructive', onPress: async () => {
+          text: t.building.deleteAction, style: 'destructive', onPress: async () => {
             try {
               await deleteBuilding(existing.id);
               await refresh();
               router.dismissAll();
             } catch (e: unknown) {
-              setError(e instanceof Error ? e.message : 'This building could not be deleted.');
+              setError(e instanceof Error ? localizeError(e.message, t) : t.building.deleteFailed);
             }
           },
         },
@@ -60,20 +61,20 @@ export default function BuildingForm() {
   };
 
   return (
-    <Screen footer={<Button label={existing ? 'Save changes' : 'Save building'} onPress={save} disabled={saving} />}>
+    <Screen footer={<Button label={existing ? t.common.saveChanges : t.building.saveBuilding} icon="save" onPress={save} disabled={saving} />}>
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
-      <Field label="Building name" value={name} onChangeText={setName} placeholder="Name or site code" maxLength={80} autoFocus={!existing} />
-      <Field label="Address" value={address} onChangeText={setAddress} placeholder="Optional" maxLength={500} multiline />
+      <Field label={t.building.fieldName} value={name} onChangeText={setName} placeholder={t.building.namePlaceholder} maxLength={80} autoFocus={!existing} />
+      <Field label={t.building.fieldAddress} value={address} onChangeText={setAddress} placeholder={t.building.addressPlaceholder} maxLength={500} multiline />
       <Field
-        label="Access notes"
+        label={t.building.fieldAccessNotes}
         value={access}
         onChangeText={setAccess}
-        placeholder="Who to ask, where to park, which entrance"
-        help="Plain text. Avoid storing door or lockbox codes here."
+        placeholder={t.building.accessNotesPlaceholder}
+        help={t.building.accessNotesHelp}
         maxLength={500}
         multiline
       />
-      {existing ? <Button kind="danger" label="Delete this building" onPress={remove} /> : null}
+      {existing ? <Button kind="danger" label={t.building.deleteThis} icon="delete" onPress={remove} /> : null}
     </Screen>
   );
 }

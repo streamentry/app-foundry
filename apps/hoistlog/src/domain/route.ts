@@ -179,6 +179,16 @@ export function applyVisit(tasks: readonly Task[], visit: Visit): Task[] {
   });
 }
 
+/** Ids of tasks that are overdue or due this month on `today`, in input order. Never ok or no-date tasks. */
+export function dueTaskIds(tasks: readonly Task[], today: DateKey): string[] {
+  return tasks
+    .filter((t) => {
+      const { status } = taskState(t, today);
+      return status === 'overdue' || status === 'dueMonth';
+    })
+    .map((t) => t.id);
+}
+
 export function completedFrom(tasks: readonly Task[], selectedIds: readonly string[]): CompletedTask[] {
   const picked = new Set(selectedIds);
   return tasks.filter((t) => picked.has(t.id)).map((t) => ({ taskId: t.id, name: t.name }));
@@ -206,13 +216,7 @@ export function upcomingFirsts(today: DateKey, count: number): DateKey[] {
  * (overdue ones included) and open findings, from the records as they are now.
  */
 export function monthlySummaries(today: DateKey, tasks: readonly Task[], findings: readonly Finding[], count: number): MonthlySummary[] {
-  const open = findings.filter(isOpen).length;
-  return upcomingFirsts(today, count).map((on) => {
-    const last = endOfMonth(on);
-    const due = tasks.filter((t) => {
-      const d = nextDue(t);
-      return d !== null && daysBetween(d, last) >= 0;
-    }).length;
+  return summaryFacts(today, tasks, findings, count).map(({ on, due, open }) => {
     const month = monthName(on);
     const parts = [`${plural(due, 'task', 'tasks')} due or overdue by the end of ${month}`, plural(open, 'open finding', 'open findings')];
     return {
@@ -220,5 +224,25 @@ export function monthlySummaries(today: DateKey, tasks: readonly Task[], finding
       title: `HoistLog: ${month} route`,
       body: `${parts.join(' · ')}. Counted from your records when you last opened the app.`,
     };
+  });
+}
+
+export interface SummaryFacts {
+  readonly on: DateKey;
+  /** Tasks whose next due date falls on or before the end of that month, overdue ones included. */
+  readonly due: number;
+  readonly open: number;
+}
+
+/** The counts behind each upcoming 1st's summary, from the records as they are now. Words are left to the caller. */
+export function summaryFacts(today: DateKey, tasks: readonly Task[], findings: readonly Finding[], count: number): SummaryFacts[] {
+  const open = findings.filter(isOpen).length;
+  return upcomingFirsts(today, count).map((on) => {
+    const last = endOfMonth(on);
+    const due = tasks.filter((t) => {
+      const d = nextDue(t);
+      return d !== null && daysBetween(d, last) >= 0;
+    }).length;
+    return { on, due, open };
   });
 }

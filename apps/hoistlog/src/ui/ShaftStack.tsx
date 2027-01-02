@@ -1,16 +1,14 @@
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import {
-  describeDue, STATUS_SHORT, STATUS_WORD, taskCode, taskState, UNIT_TYPE_CODES, UNIT_TYPE_LABELS, type UnitSummary,
-} from '../domain';
+import { taskCode, taskState, type UnitSummary } from '../domain';
+import { t } from '../i18n';
 import { fonts, MIN_TARGET, space, statusColor, tabular, useHoistTheme, useLargeText } from './theme';
 
 const SHAFT_WIDTH = 88;
 const CELL_HEIGHT = 44;
 
 function unitSpoken(s: UnitSummary, today: string): string {
-  const tasks = s.tasks.map((t) => `${t.name}, ${STATUS_WORD[taskState(t, today).status].toLowerCase()}`);
-  const body = tasks.length === 0 ? 'No tasks yet' : tasks.join('. ');
-  return `${s.unit.designation}, ${UNIT_TYPE_LABELS[s.unit.type]}. ${body}.`;
+  const tasks = s.tasks.map((task) => t.taskSpoken(task.name, t.status[taskState(task, today).status].toLowerCase()));
+  return t.unitSpoken(s.unit.designation, t.unitTypes[s.unit.type], tasks);
 }
 
 function Shaft({ summary, today, onOpen }: { summary: UnitSummary; today: string; onOpen: (unitId: string) => void }) {
@@ -20,27 +18,27 @@ function Shaft({ summary, today, onOpen }: { summary: UnitSummary; today: string
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={unitSpoken(summary, today)}
-      accessibilityHint="Opens this unit"
+      accessibilityHint={t.unit.opensUnit}
       onPress={() => onOpen(unit.id)}
       style={({ pressed }) => [styles.shaft, { borderColor: p.ink, backgroundColor: pressed ? p.well : p.panel }]}
     >
       <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
         <View style={[styles.shaftHead, { borderBottomColor: p.rule }]}>
           <Text style={[styles.designation, { color: p.ink }]} numberOfLines={2}>{unit.designation.toUpperCase()}</Text>
-          <Text style={[styles.typeCode, { color: p.muted }]}>{UNIT_TYPE_CODES[unit.type]}</Text>
+          <Text style={[styles.typeCode, { color: p.muted }]}>{t.unitTypeCodes[unit.type]}</Text>
         </View>
         {tasks.length === 0 ? (
           <View style={[styles.cell, { backgroundColor: p.well }]}>
-            <Text style={[styles.cellStatus, { color: p.muted }]}>NO TASKS</Text>
+            <Text style={[styles.cellStatus, { color: p.muted }]}>{t.unit.noTasksShort}</Text>
           </View>
-        ) : tasks.map((t) => {
-          const { status } = taskState(t, today);
+        ) : tasks.map((task) => {
+          const { status } = taskState(task, today);
           const c = statusColor(p, status);
           return (
-            <View key={t.id} style={[styles.cell, { backgroundColor: p.well }]}>
+            <View key={task.id} style={[styles.cell, { backgroundColor: p.well }]}>
               <View style={[styles.cellBar, { backgroundColor: c }]} />
-              <Text style={[styles.cellCode, { color: p.ink }]} numberOfLines={1}>{taskCode(t.name)}</Text>
-              <Text style={[styles.cellStatus, { color: c }]} numberOfLines={1}>{STATUS_SHORT[status]}</Text>
+              <Text style={[styles.cellCode, { color: p.ink }]} numberOfLines={1}>{taskCode(task.name)}</Text>
+              <Text style={[styles.cellStatus, { color: c }]} numberOfLines={1}>{t.statusShort[status]}</Text>
             </View>
           );
         })}
@@ -56,19 +54,19 @@ function ListUnit({ summary, today, onOpen }: { summary: UnitSummary; today: str
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={unitSpoken(summary, today)}
-      accessibilityHint="Opens this unit"
+      accessibilityHint={t.unit.opensUnit}
       onPress={() => onOpen(unit.id)}
       style={({ pressed }) => [styles.listUnit, { borderColor: p.ink, backgroundColor: pressed ? p.well : p.panel }]}
     >
-      <Text style={[styles.listTitle, { color: p.ink }]}>{unit.designation.toUpperCase()} · {UNIT_TYPE_LABELS[unit.type].toUpperCase()}</Text>
-      {tasks.length === 0 ? <Text style={[styles.listLine, { color: p.muted }]}>No tasks yet</Text> : null}
-      {tasks.map((t) => {
-        const state = taskState(t, today);
+      <Text style={[styles.listTitle, { color: p.ink }]}>{unit.designation.toUpperCase()} · {t.unitTypes[unit.type].toUpperCase()}</Text>
+      {tasks.length === 0 ? <Text style={[styles.listLine, { color: p.muted }]}>{t.unit.noTasksYet}</Text> : null}
+      {tasks.map((task) => {
+        const state = taskState(task, today);
         return (
-          <View key={t.id} style={styles.listRow}>
-            <Text style={[styles.listLine, { color: p.ink }]}>{t.name}</Text>
-            <Text style={[styles.listStatus, { color: statusColor(p, state.status) }]}>{STATUS_WORD[state.status]}</Text>
-            <Text style={[styles.listLine, tabular, { color: p.muted }]}>{describeDue(state)}</Text>
+          <View key={task.id} style={styles.listRow}>
+            <Text style={[styles.listLine, { color: p.ink }]}>{task.name}</Text>
+            <Text style={[styles.listStatus, { color: statusColor(p, state.status) }]}>{t.status[state.status]}</Text>
+            <Text style={[styles.listLine, tabular, { color: p.muted }]}>{t.describeDue(state)}</Text>
           </View>
         );
       })}
@@ -87,7 +85,7 @@ export function ShaftStack({ units, today, onOpenUnit }: { units: readonly UnitS
     return <View>{units.map((s) => <ListUnit key={s.unit.id} summary={s} today={today} onOpen={onOpenUnit} />)}</View>;
   }
   return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.stack} accessibilityLabel="Units in this building">
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.stack} accessibilityLabel={t.unit.unitsInBuilding}>
       {units.map((s) => <Shaft key={s.unit.id} summary={s} today={today} onOpen={onOpenUnit} />)}
     </ScrollView>
   );

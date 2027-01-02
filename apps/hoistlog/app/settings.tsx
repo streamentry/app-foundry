@@ -10,16 +10,15 @@ import {
 import { disableSummary, enableSummary, summaryEnabled } from '../src/services/reminders';
 import { useRecords } from '../src/state/AppState';
 import { LINKS } from '../src/links';
+import { localizeError, t } from '../src/i18n';
 import { Banner, Body, Button, Screen, SectionLabel } from '../src/ui/components';
 import { ToggleRow } from '../src/ui/controls';
 import { space, useHoistTheme } from '../src/ui/theme';
 
-const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
-
 function confirm(title: string, message: string, action: string): Promise<boolean> {
   return new Promise<boolean>((resolve) => Alert.alert(
     title, message,
-    [{ text: 'Cancel', style: 'cancel', onPress: () => resolve(false) }, { text: action, style: 'destructive', onPress: () => resolve(true) }],
+    [{ text: t.common.cancel, style: 'cancel', onPress: () => resolve(false) }, { text: action, style: 'destructive', onPress: () => resolve(true) }],
     { cancelable: true, onDismiss: () => resolve(false) },
   ));
 }
@@ -40,48 +39,49 @@ export default function Settings() {
       const text = await task();
       if (text) setMessage({ text, tone: 'info' });
     } catch (e: unknown) {
-      setMessage({ text: e instanceof Error ? e.message : 'Something went wrong.', tone: 'error' });
+      setMessage({ text: e instanceof Error ? localizeError(e.message, t) : t.common.somethingWrong, tone: 'error' });
     } finally {
       setBusy(false);
     }
   };
 
   const toggleSummary = (on: boolean) => void run(async () => {
-    if (!on) { await disableSummary(); setSummary(false); return 'Monthly summary is off.'; }
+    if (!on) { await disableSummary(); setSummary(false); return t.settings.summaryOff; }
     const ok = await enableSummary();
     setSummary(ok);
-    return ok
-      ? 'You will get a summary on the 1st of each month at 9:00, counted from your records when you last opened the app.'
-      : 'Notifications are turned off for HoistLog in system settings. The app works the same without them.';
+    return ok ? t.settings.summaryOn : t.settings.notificationsOff;
   });
 
   const restore = () => void run(async () => {
     const backup = await pickBackup();
     if (!backup) return null;
-    const text = `This backup has ${plural(backup.buildings.length, 'building', 'buildings')}, ${plural(backup.units.length, 'unit', 'units')}, ${plural(backup.tasks.length, 'task', 'tasks')}, ${plural(backup.visits.length, 'visit', 'visits')} and ${plural(backup.findings.length, 'finding', 'findings')}. Everything currently in HoistLog will be replaced. This cannot be undone.`;
-    if (!(await confirm('Replace all records?', text, 'Replace'))) return 'Restore cancelled. Nothing was changed.';
+    const text = t.settings.backupSummary({
+      buildings: backup.buildings.length, units: backup.units.length, tasks: backup.tasks.length,
+      visits: backup.visits.length, findings: backup.findings.length,
+    });
+    if (!(await confirm(t.settings.replaceTitle, text, t.settings.replace))) return t.settings.restoreCancelled;
     await restoreBackup(backup);
     await refresh();
-    return 'Backup restored.';
+    return t.settings.backupRestored;
   });
 
   const deleteAll = () => {
     Alert.alert(
-      'Delete all records?',
-      'Every building, unit, task, visit and finding on this device will be removed, and the task templates return to the starter list. Files you exported or backed up elsewhere are not affected.',
+      t.settings.deleteAllTitle,
+      t.settings.deleteAllBody,
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: t.common.cancel, style: 'cancel' },
         {
-          text: 'Continue', style: 'destructive', onPress: () => Alert.alert(
-            'Really delete everything?',
-            'This cannot be undone. Save a backup first if you may need these records again.',
+          text: t.settings.continue, style: 'destructive', onPress: () => Alert.alert(
+            t.settings.deleteEverythingTitle,
+            t.settings.deleteEverythingBody,
             [
-              { text: 'Cancel', style: 'cancel' },
+              { text: t.common.cancel, style: 'cancel' },
               {
-                text: 'Delete everything', style: 'destructive', onPress: () => void run(async () => {
+                text: t.settings.deleteEverything, style: 'destructive', onPress: () => void run(async () => {
                   await deleteAllRecords();
                   await refresh();
-                  return 'All records were deleted from this device.';
+                  return t.settings.allDeleted;
                 }),
               },
             ],
@@ -95,42 +95,38 @@ export default function Settings() {
     <Screen>
       {message ? <Banner tone={message.tone} text={message.text} onDismiss={() => setMessage(null)} /> : null}
 
-      <SectionLabel>Task templates</SectionLabel>
-      <Body muted>Your list of task names and intervals, used when you add tasks to a unit.</Body>
-      <Button kind="quiet" label="Edit task templates" onPress={() => router.push('/templates')} />
+      <SectionLabel>{t.settings.sectionTemplates}</SectionLabel>
+      <Body muted>{t.settings.templatesNote}</Body>
+      <Button kind="quiet" label={t.settings.editTemplates} icon="list" onPress={() => router.push('/templates')} />
 
-      <SectionLabel>Reminder</SectionLabel>
+      <SectionLabel>{t.settings.sectionReminder}</SectionLabel>
       <ToggleRow
-        label="Monthly summary on the 1st"
+        label={t.settings.monthlySummary}
         value={summary}
         onChange={toggleSummary}
         disabled={busy}
-        help="A local notification. Permission is asked only when you turn this on."
+        help={t.settings.summaryHelp}
       />
 
-      <SectionLabel>Your records</SectionLabel>
-      <Body muted>Your records stay on this device. They are not uploaded unless you choose where to send a file.</Body>
-      <Button kind="quiet" label="Export visits CSV" hint="Saves the visit log as a CSV file" disabled={busy}
-        onPress={() => void run(async () => `Exported ${plural(await shareVisitLog(), 'visit', 'visits')}.`)} />
-      <Button kind="quiet" label="Export tasks CSV" hint="Saves task status as a CSV file" disabled={busy}
-        onPress={() => void run(async () => `Exported ${plural(await shareTaskStatus(), 'task', 'tasks')}.`)} />
-      <Button kind="quiet" label="Export findings (CSV)" disabled={busy}
-        onPress={() => void run(async () => `Exported ${plural(await shareFindings(), 'finding', 'findings')}.`)} />
-      <Button kind="quiet" label="Save a backup" disabled={busy} onPress={() => void run(async () => { await shareBackup(); return null; })} />
-      <Button kind="quiet" label="Restore from backup" disabled={busy} onPress={restore} />
-      <Button kind="danger" label="Delete all records" disabled={busy} onPress={deleteAll} />
+      <SectionLabel>{t.settings.sectionRecords}</SectionLabel>
+      <Body muted>{t.settings.recordsNote}</Body>
+      <Button kind="quiet" label={t.settings.exportVisits} icon="exportTable" hint={t.settings.exportVisitsHint} disabled={busy}
+        onPress={() => void run(async () => t.settings.exportedVisits(await shareVisitLog()))} />
+      <Button kind="quiet" label={t.settings.exportTasks} icon="exportTable" hint={t.settings.exportTasksHint} disabled={busy}
+        onPress={() => void run(async () => t.settings.exportedTasks(await shareTaskStatus()))} />
+      <Button kind="quiet" label={t.settings.exportFindings} icon="exportTable" disabled={busy}
+        onPress={() => void run(async () => t.settings.exportedFindings(await shareFindings()))} />
+      <Button kind="quiet" label={t.settings.saveBackup} icon="backup" disabled={busy} onPress={() => void run(async () => { await shareBackup(); return null; })} />
+      <Button kind="quiet" label={t.settings.restoreBackup} icon="restore" disabled={busy} onPress={restore} />
+      <Button kind="danger" label={t.settings.deleteAllRecords} icon="delete" disabled={busy} onPress={deleteAll} />
 
-      <SectionLabel>About</SectionLabel>
-      <Body muted>
-        HoistLog is a personal record of the routes, tasks, visits and findings you enter. Intervals, task names and
-        priorities are yours; the app only does date arithmetic. It is not an inspection, code-compliance or safety tool
-        and does not replace your maintenance control program, your jurisdiction's rules or your employer's procedures.
-      </Body>
-      <Body muted>Access notes are plain text. Avoid storing door or lockbox codes in them.</Body>
+      <SectionLabel>{t.settings.sectionAbout}</SectionLabel>
+      <Body muted>{t.settings.aboutBody}</Body>
+      <Body muted>{t.settings.accessNotesNote}</Body>
       <TelemetryConsentToggle p={{ ink: p.ink, muted: p.muted, accent: p.accent, border: p.rule, surface: p.panel }} />
-      <Button kind="quiet" label="Privacy" onPress={() => void Linking.openURL(LINKS.privacy)} />
-      <Button kind="quiet" label="Support" onPress={() => void Linking.openURL(LINKS.support)} />
-      <Text style={[styles.version, { color: p.muted }]}>Version {Constants.expoConfig?.version ?? '—'}</Text>
+      <Button kind="quiet" label={t.settings.privacy} icon="privacy" onPress={() => void Linking.openURL(LINKS.privacy)} />
+      <Button kind="quiet" label={t.settings.support} icon="message" onPress={() => void Linking.openURL(LINKS.support)} />
+      <Text style={[styles.version, { color: p.muted }]}>{t.common.version(Constants.expoConfig?.version ?? '—')}</Text>
     </Screen>
   );
 }

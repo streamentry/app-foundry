@@ -7,6 +7,7 @@ import {
   dateKey, routeOrder, totalCounts, type Building, type BuildingSummary, type Counts, type Finding, type Task, type TaskTemplate, type Unit, type Visit,
 } from '../domain';
 import { syncSummary } from '../services/reminders';
+import { t } from '../i18n';
 
 interface Records {
   readonly loading: boolean;
@@ -41,7 +42,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       setData({ templates, buildings, units, tasks, visits, findings });
       setError(null);
     } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : 'Your records could not be opened.');
+      setError(e instanceof Error ? e.message : t.errorMessages.recordsCouldNotOpen);
     } finally {
       setLoading(false);
       setToday(dateKey(new Date()));

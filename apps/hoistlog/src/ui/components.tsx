@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
+import { Icon, type IconName } from '@foundry/icons';
 import DateTimePicker, { type DateTimePickerEvent } from '@react-native-community/datetimepicker';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useKeyboardVisible } from './useKeyboardVisible';
@@ -7,6 +8,7 @@ import { dateKey, fromDateKey } from '../domain';
 import { hapticSelection } from './haptics';
 import { fonts, MIN_TARGET, space, tabular, useHoistTheme } from './theme';
 import { KeyboardFill } from './KeyboardFill';
+import { t } from '../i18n';
 
 export function ScreenFooter({ footer, inFlow = false }: { footer: ReactNode; inFlow?: boolean }) {
   const { p } = useHoistTheme();
@@ -65,8 +67,10 @@ export function SectionLabel({ children, right }: { children: string; right?: Re
   );
 }
 
-export function Button({ label, onPress, kind = 'primary', disabled = false, hint }: {
+export function Button({ label, onPress, kind = 'primary', disabled = false, hint, icon }: {
   label: string; onPress: () => void; kind?: 'primary' | 'quiet' | 'danger'; disabled?: boolean; hint?: string;
+  /** Leading symbol. Decorative: the visible label already names the action. */
+  icon?: IconName;
 }) {
   const { p } = useHoistTheme();
   const bg = kind === 'primary' ? p.accent : 'transparent';
@@ -81,7 +85,20 @@ export function Button({ label, onPress, kind = 'primary', disabled = false, hin
       onPress={onPress}
       style={({ pressed }) => [styles.button, { backgroundColor: bg, borderColor: border, opacity: disabled ? 0.45 : pressed ? 0.8 : 1 }]}
     >
-      <Text style={[styles.buttonText, { color: fg }]}>{label}</Text>
+      <View style={styles.buttonInner}>
+        {icon ? <Icon name={icon} size={20} color={fg} weight="semibold" /> : null}
+        <Text style={[styles.buttonText, { color: fg }]}>{label}</Text>
+      </View>
+    </Pressable>
+  );
+}
+
+/** Icon-only action for a universal verb (add, edit, delete, settings). The spoken name is required. */
+export function IconButton({ icon, label, onPress }: { icon: IconName; label: string; onPress: () => void }) {
+  const { p } = useHoistTheme();
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} style={({ pressed }) => [styles.iconButton, { opacity: pressed ? 0.6 : 1 }]}>
+      <Icon name={icon} size={24} color={p.accent} weight="semibold" />
     </Pressable>
   );
 }
@@ -151,16 +168,17 @@ export function DateField({ label, value, onChange, optional = false, help, maxi
       <View style={styles.dateRow}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`${label}: ${value ?? 'not set'}`}
-          accessibilityHint="Opens a date picker"
+          accessibilityLabel={t.common.fieldValue(label, value ?? t.common.notSet)}
+          accessibilityHint={t.controls.dateButtonHint}
           onPress={() => setOpen((v) => !v)}
           style={[styles.input, styles.dateButton, { backgroundColor: p.panel, borderColor: p.rule }]}
         >
-          <Text style={[styles.dateText, tabular, { color: value ? p.ink : p.muted }]}>{value ?? 'Choose a date'}</Text>
+          <Icon name="calendar" size={18} color={p.muted} />
+          <Text style={[styles.dateText, tabular, { color: value ? p.ink : p.muted }]}>{value ?? t.common.chooseDate}</Text>
         </Pressable>
         {optional && value ? (
-          <Pressable accessibilityRole="button" accessibilityLabel={`Clear ${label}`} onPress={() => onChange(null)} style={styles.clear}>
-            <Text style={[styles.chipText, { color: p.accent }]}>Clear</Text>
+          <Pressable accessibilityRole="button" accessibilityLabel={t.common.clearField(label)} onPress={() => onChange(null)} style={styles.clear}>
+            <Icon name="close" size={20} color={p.accent} weight="semibold" />
           </Pressable>
         ) : null}
       </View>
@@ -187,8 +205,8 @@ export function Banner({ text, tone = 'info', onDismiss }: { text: string; tone?
     <View accessibilityRole="alert" style={[styles.banner, { borderLeftColor: tone === 'error' ? p.overdue : p.accent, backgroundColor: p.well }]}>
       <Text style={[styles.bannerText, { color: c }]}>{text}</Text>
       {onDismiss ? (
-        <Pressable accessibilityRole="button" accessibilityLabel="Dismiss message" onPress={onDismiss} style={styles.clear}>
-          <Text style={[styles.chipText, { color: c }]}>Dismiss</Text>
+        <Pressable accessibilityRole="button" accessibilityLabel={t.common.dismissMessage} onPress={onDismiss} style={styles.clear}>
+          <Icon name="close" size={20} color={c} weight="semibold" />
         </Pressable>
       ) : null}
     </View>
@@ -198,6 +216,19 @@ export function Banner({ text, tone = 'info', onDismiss }: { text: string; tone?
 export function Body({ children, muted = false }: { children: ReactNode; muted?: boolean }) {
   const { p } = useHoistTheme();
   return <Text style={[styles.body, { color: muted ? p.muted : p.ink }]}>{children}</Text>;
+}
+
+/** A designed empty state: a symbol, one headline, one hint and an optional action. */
+export function EmptyState({ icon, title, hint, action }: { icon: IconName; title: string; hint: string; action?: ReactNode }) {
+  const { p } = useHoistTheme();
+  return (
+    <View style={[styles.emptyState, { borderColor: p.rule, backgroundColor: p.panel }]}>
+      <Icon name={icon} size={44} color={p.accent} weight="regular" />
+      <Text accessibilityRole="header" style={[styles.emptyTitle, { color: p.ink }]}>{title}</Text>
+      <Text style={[styles.emptyHint, { color: p.muted }]}>{hint}</Text>
+      {action ? <View style={styles.emptyAction}>{action}</View> : null}
+    </View>
+  );
 }
 
 export function HeaderLink({ label, onPress, accessibilityLabel }: { label: string; onPress: () => void; accessibilityLabel?: string }) {
@@ -233,7 +264,7 @@ const styles = StyleSheet.create({
   chip: { minHeight: MIN_TARGET, justifyContent: 'center', paddingHorizontal: space.m, borderWidth: 1, borderRadius: 3 },
   chipText: { fontFamily: fonts.body, fontSize: 15, fontWeight: '600' },
   dateRow: { flexDirection: 'row', alignItems: 'center', gap: space.s },
-  dateButton: { flex: 1, justifyContent: 'center' },
+  dateButton: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: space.s },
   dateText: { fontFamily: fonts.figure, fontSize: 17 },
   clear: { minHeight: MIN_TARGET, minWidth: MIN_TARGET, justifyContent: 'center', alignItems: 'center', paddingHorizontal: space.s },
   banner: { borderLeftWidth: 4, borderRadius: 2, padding: space.m, marginBottom: space.l, flexDirection: 'row', alignItems: 'center', gap: space.s },
@@ -241,4 +272,10 @@ const styles = StyleSheet.create({
   body: { fontFamily: fonts.body, fontSize: 16, lineHeight: 23, marginBottom: space.s },
   headerLink: { minHeight: MIN_TARGET, minWidth: MIN_TARGET, justifyContent: 'center', alignItems: 'flex-end' },
   headerLinkText: { fontFamily: fonts.body, fontSize: 17, fontWeight: '600' },
+  iconButton: { minHeight: 48, minWidth: 48, justifyContent: 'center', alignItems: 'center' },
+  buttonInner: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.s },
+  emptyState: { borderWidth: 1, borderRadius: 4, padding: space.l, marginBottom: space.l, alignItems: 'center', gap: space.s },
+  emptyTitle: { fontFamily: fonts.body, fontSize: 22, lineHeight: 28, fontWeight: '800', textAlign: 'center' },
+  emptyHint: { fontFamily: fonts.body, fontSize: 16, lineHeight: 23, textAlign: 'center' },
+  emptyAction: { alignSelf: 'stretch' },
 });

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  applyVisit, completedFrom, intervalText, countTasks, describeCounts, describeDue, makeBuilding, makeTask, makeVisit, monthlySummaries,
+  applyVisit, completedFrom, intervalText, countTasks, describeCounts, describeDue, dueTaskIds, makeBuilding, makeTask, makeVisit, monthlySummaries,
   nextDue, routeOrder, sortFindings, STATUS_WORD, summarizeUnit, taskCode, taskState, totalCounts, upcomingFirsts,
 } from '../src/domain/index.ts';
 import { buildings, findings, tasks, TODAY, units } from './fixtures.mjs';
@@ -115,4 +115,27 @@ test('interval wording', () => {
   assert.equal(intervalText(12), 'Every year');
   assert.equal(intervalText(60), 'Every 5 years');
   assert.equal(intervalText(18), 'Every 18 months');
+});
+
+test('due task ids are overdue and due-this-month tasks in input order', () => {
+  assert.deepEqual(dueTaskIds(tasks, TODAY), ['t1', 't3', 't4', 't5']);
+  assert.deepEqual(dueTaskIds([tasks[3], tasks[0], tasks[2]], TODAY), ['t4', 't1', 't3']);
+});
+
+test('due task ids exclude ok and no-date tasks', () => {
+  const ids = dueTaskIds(tasks, TODAY);
+  assert.equal(ids.includes('t2'), false);
+  assert.equal(ids.includes('t6'), false);
+});
+
+test('due task ids are empty for no tasks', () => {
+  assert.deepEqual(dueTaskIds([], TODAY), []);
+});
+
+test('due task ids do not mutate the input', () => {
+  const input = [...tasks];
+  const snapshot = structuredClone(input);
+  dueTaskIds(input, TODAY);
+  assert.deepEqual(input, snapshot);
+  assert.equal(input.length, tasks.length);
 });

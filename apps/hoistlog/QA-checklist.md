@@ -47,6 +47,7 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] UX-05 First run, empty, loading, offline, success, and error states give a clear next action. Pending operations show progress and failures explain recovery.
 - [ ] UX-06 Back, cancel, dismiss, undo, and confirmation behave predictably. A person can recover from an accidental action without losing unrelated work.
 - [ ] UX-90 An elevator mechanic opens the route, logs a visit (building, unit, date, 3 tasks and 1 finding) in under 60 seconds, and sees the building's due counts update.
+- [ ] UX-91 On Log visit, "Pick due tasks" appears only when an overdue or due-this-month task is unticked; one tap ticks exactly those tasks, keeps manual ticks, and each stays untickable. No-date and OK tasks are never ticked.
 
 ## DSN — Design and visual craft
 
@@ -66,6 +67,7 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] A11Y-04 Verify rendered text and essential graphics against the contrast requirements in both themes. Status and meaning have a cue beyond color, sound, or motion.
 - [ ] A11Y-05 Large system text, reduced motion, and system accessibility settings preserve access to every core action and result.
 - [ ] A11Y-06 Test each shipping locale for missing strings, long text, pluralization, formats, and keyboard behavior. Test right-to-left layout wherever supported.
+- [ ] A11Y-90 The app in each of its 34 languages: route, building, unit, Log visit, finding and Settings show no English except codes (TRC, HYD, MRL, LULA), user text, CSV contents and starter template names; long German, Finnish and Hungarian labels wrap; Arabic and Hebrew mirror rows while dates stay YYYY-MM-DD.
 - [ ] A11Y-07 (If the app supports keyboard, pointer, or switch navigation) Complete the key workflows with the supported input methods and verify focus and activation.
 
 ## FUNC — Function and reliability
@@ -149,4 +151,6 @@ Record one row per observed result or link to a report that lists the check IDs 
 
 | Check ID | Scenario and device | Expected outcome | Observed outcome | Evidence |
 | -------- | ------------------- | ---------------- | ---------------- | -------- |
-|          |                     |                  |                  |          |
+| UX-91    | `dueTaskIds` unit tests (run 20270102-1814) | Only overdue and due-this-month ids, input order, no mutation | 4 tests pass | `tests/route.test.mjs` |
+| A11Y-90  | `tests/i18n.test.mjs` (run 20270102-1814) | 34 tables with the English shape; clean phrases; numbers kept | See run log | No screen of any language seen yet |
+| DSN-06   | App Store banners (run 20270102-1814) | Original art, no text, safe areas | Recorded | `docs/improvements/art-log.md` |

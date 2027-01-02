@@ -1,13 +1,15 @@
 import { router } from 'expo-router';
 import { FlashList } from '@shopify/flash-list';
+import { useReviewAtRest } from '@foundry/review-request';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { review } from '../src/review';
 import { useRecords } from '../src/state/AppState';
 import type { BuildingSummary } from '../src/domain';
 import { BuildingPanel } from '../src/ui/BuildingPanel';
-import { Banner, Body, Button, HeaderLink, PanelHeader, ScreenFooter, SectionLabel } from '../src/ui/components';
-import { EmptyPanel } from '../src/ui/controls';
+import { Banner, Button, EmptyState, IconButton, PanelHeader, ScreenFooter, SectionLabel } from '../src/ui/components';
 import { fonts, space, tabular, useHoistTheme } from '../src/ui/theme';
+import { localizeError, t } from '../src/i18n';
 
 function Counter({ value, label, color }: { value: number; label: string; color: string }) {
   const { p } = useHoistTheme();
@@ -25,35 +27,30 @@ function RouteHeader() {
   return (
     <View>
       <PanelHeader
-        reference={`HOISTLOG · ${today}`}
-        title="This month's route"
-        note="Units with overdue or due tasks, and findings still open, from the dates you enter."
-        right={<HeaderLink label="Settings" onPress={() => router.push('/settings')} />}
+        reference={t.route.reference(today)}
+        title={t.route.title}
+        note={t.route.note}
+        right={<IconButton icon="settings" label={t.titles.settings} onPress={() => router.push('/settings')} />}
       />
-      {error ? <Banner tone="error" text={`Records could not be opened: ${error}`} /> : null}
-      {loading ? <ActivityIndicator accessibilityLabel="Loading records" color={p.accent} /> : null}
+      {error ? <Banner tone="error" text={t.common.recordsNotOpened(localizeError(error, t))} /> : null}
+      {loading ? <ActivityIndicator accessibilityLabel={t.common.loadingRecords} color={p.accent} /> : null}
       {!loading && buildings.length === 0 ? (
-        <EmptyPanel title="Add your first building.">
-          <Body muted>
-            Add a building, then its elevators and escalators, then the recurring tasks for each unit from your own
-            template list. HoistLog shows what is overdue or due this month, and keeps findings open until you close
-            them. Your records stay on this device. No account.
-          </Body>
-        </EmptyPanel>
+        <EmptyState icon="business" title={t.route.emptyTitle} hint={t.route.emptyHint} />
       ) : null}
       {route.length > 0 ? (
         <View style={[styles.counters, { borderColor: p.rule, backgroundColor: p.panel }]}>
-          <Counter value={totals.overdue} label="overdue" color={totals.overdue ? p.overdue : p.muted} />
-          <Counter value={totals.dueMonth} label="due this month" color={totals.dueMonth ? p.due : p.muted} />
-          <Counter value={totals.openFindings} label="open findings" color={totals.openFindings ? p.finding : p.muted} />
+          <Counter value={totals.overdue} label={t.route.overdue} color={totals.overdue ? p.overdue : p.muted} />
+          <Counter value={totals.dueMonth} label={t.route.dueThisMonth} color={totals.dueMonth ? p.due : p.muted} />
+          <Counter value={totals.openFindings} label={t.route.openFindings} color={totals.openFindings ? p.finding : p.muted} />
         </View>
       ) : null}
-      {route.length > 0 ? <SectionLabel>Buildings, most urgent first</SectionLabel> : null}
+      {route.length > 0 ? <SectionLabel>{t.route.buildingsSection}</SectionLabel> : null}
     </View>
   );
 }
 
 export default function Route() {
+  useReviewAtRest(review);
   const { p } = useHoistTheme();
   const insets = useSafeAreaInsets();
   const { route, today, units } = useRecords();
@@ -73,10 +70,10 @@ export default function Route() {
       <ScreenFooter
         footer={
           <>
-            {units.length > 0 ? <Button label="Log visit" onPress={() => router.push('/visit-form')} /> : null}
+            {units.length > 0 ? <Button label={t.common.logVisit} icon="wrench" onPress={() => router.push('/visit-form')} /> : null}
             <Button
               kind={units.length > 0 ? 'quiet' : 'primary'}
-              label={route.length ? 'Add a building' : 'Add your first building'}
+              label={route.length ? t.route.addBuilding : t.route.addFirstBuilding} icon="add"
               onPress={() => router.push('/building-form')}
             />
           </>

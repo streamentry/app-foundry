@@ -2,24 +2,25 @@ import { router } from 'expo-router';
 import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 import { deleteVisit } from '../data/repository';
 import { useRecords } from '../state/AppState';
-import { isOpen, PRIORITY_LABELS, type Finding, type Visit } from '../domain';
+import { isOpen, type Finding, type Visit } from '../domain';
+import { t } from '../i18n';
 import { fonts, MIN_TARGET, space, tabular, useHoistTheme } from './theme';
 
 export function FindingRow({ finding, unitName }: { finding: Finding; unitName: string }) {
   const { p } = useHoistTheme();
   const open = isOpen(finding);
-  const meta = [open ? 'OPEN' : 'CLOSED', PRIORITY_LABELS[finding.priority].toUpperCase(), finding.redTagged ? 'RED-TAGGED / OUT OF SERVICE (AS RECORDED)' : ''].filter(Boolean);
+  const meta = [open ? t.finding.openWord : t.finding.closedWord, t.priorities[finding.priority].toUpperCase(), finding.redTagged ? t.finding.redTaggedWords : ''].filter(Boolean);
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${unitName}. ${finding.description}. ${meta.join(', ').toLowerCase()}. Opened ${finding.openedOn}.`}
-      accessibilityHint="Opens this finding"
+      accessibilityLabel={t.finding.findingSpoken(unitName, finding.description, meta.join(', '), finding.openedOn)}
+      accessibilityHint={t.finding.opensFinding}
       onPress={() => router.push({ pathname: '/finding/[id]', params: { id: finding.id } })}
       style={({ pressed }) => [styles.row, { borderBottomColor: p.rule, backgroundColor: pressed ? p.well : p.panel }]}
     >
       <Text style={[styles.rowMeta, { color: open ? p.finding : p.muted }]}>{unitName.toUpperCase()} · {meta.join(' · ')}</Text>
       <Text style={[styles.rowText, { color: p.ink }]}>{finding.description}</Text>
-      <Text style={[styles.rowSub, tabular, { color: p.muted }]}>Opened {finding.openedOn}{finding.closedOn ? ` · closed ${finding.closedOn}` : ''}</Text>
+      <Text style={[styles.rowSub, tabular, { color: p.muted }]}>{t.finding.openedLine(finding.openedOn, finding.closedOn)}</Text>
     </Pressable>
   );
 }
@@ -29,11 +30,11 @@ export function VisitRow({ visit, unitName }: { visit: Visit; unitName: string }
   const { refresh } = useRecords();
   const done = visit.completed.map((c) => c.name).join(', ');
   const confirmDelete = () => Alert.alert(
-    'Delete this visit?',
-    `The visit on ${visit.date} will be removed from the log. Task dates are not changed. This cannot be undone.`,
+    t.visit.deleteTitle,
+    t.visit.deleteBody(visit.date),
     [
-      { text: 'Cancel', style: 'cancel' },
-      { text: 'Delete visit', style: 'destructive', onPress: () => { void deleteVisit(visit.id).then(refresh).catch(() => undefined); } },
+      { text: t.common.cancel, style: 'cancel' },
+      { text: t.visit.deleteAction, style: 'destructive', onPress: () => { void deleteVisit(visit.id).then(refresh).catch(() => undefined); } },
     ],
   );
   return (
@@ -41,14 +42,14 @@ export function VisitRow({ visit, unitName }: { visit: Visit; unitName: string }
       <View
         style={styles.visitText}
         accessible
-        accessibilityLabel={`${visit.date}. ${unitName}.${visit.callback ? ' Call-back.' : ''} ${done ? `Completed ${done}.` : 'No tasks completed.'} ${visit.notes}`}
+        accessibilityLabel={t.visit.visitSpoken(visit.date, unitName, visit.callback, done, visit.notes)}
       >
-        <Text style={[styles.rowMeta, tabular, { color: p.muted }]}>{visit.date} · {unitName.toUpperCase()}{visit.callback ? ' · CALL-BACK' : ''}</Text>
-        <Text style={[styles.rowText, { color: p.ink }]}>{done || 'No tasks completed'}</Text>
+        <Text style={[styles.rowMeta, tabular, { color: p.muted }]}>{visit.date} · {unitName.toUpperCase()}{visit.callback ? ` · ${t.visit.callbackWord}` : ''}</Text>
+        <Text style={[styles.rowText, { color: p.ink }]}>{done || t.visit.noTasksDone}</Text>
         {visit.notes ? <Text style={[styles.rowSub, { color: p.muted }]} numberOfLines={2}>{visit.notes}</Text> : null}
       </View>
-      <Pressable accessibilityRole="button" accessibilityLabel={`Delete visit on ${visit.date}`} onPress={confirmDelete} style={styles.delete}>
-        <Text style={[styles.deleteText, { color: p.overdue }]}>Delete</Text>
+      <Pressable accessibilityRole="button" accessibilityLabel={t.visit.deleteOn(visit.date)} onPress={confirmDelete} style={styles.delete}>
+        <Text style={[styles.deleteText, { color: p.overdue }]}>{t.common.delete}</Text>
       </Pressable>
     </View>
   );

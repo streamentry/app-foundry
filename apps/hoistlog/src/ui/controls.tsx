@@ -1,17 +1,30 @@
 import { type ReactNode } from 'react';
 import { Pressable, StyleSheet, Switch, Text, View } from 'react-native';
-import { STATUS_WORD, type TaskStatus } from '../domain';
+import { Icon, type IconName } from '@foundry/icons';
+import type { TaskStatus } from '../domain';
+import { t } from '../i18n';
 import { hapticSelection } from './haptics';
 import { fonts, MIN_TARGET, space, statusColor, useHoistTheme } from './theme';
 
-/** Status in words with a solid indicator bar; colour is never the only signal. */
+/** Symbol for each status. Decorative: the word next to it still says the status. */
+const STATUS_ICON: Readonly<Record<TaskStatus, IconName>> = {
+  overdue: 'overdue',
+  dueMonth: 'soon',
+  ok: 'ok',
+  noDate: 'calendar',
+};
+
+/** Status in words with a solid indicator bar and a symbol; colour is never the only signal. */
 export function StatusTag({ status }: { status: TaskStatus }) {
   const { p } = useHoistTheme();
   const c = statusColor(p, status);
   return (
     <View style={[styles.tag, { borderColor: c }]}>
       <View style={[styles.tagBar, { backgroundColor: c }]} />
-      <Text style={[styles.tagText, { color: c }]}>{STATUS_WORD[status]}</Text>
+      <View style={styles.tagIcon}>
+        <Icon name={STATUS_ICON[status]} size={14} color={c} weight="semibold" />
+      </View>
+      <Text style={[styles.tagText, { color: c }]}>{t.status[status]}</Text>
     </View>
   );
 }
@@ -38,7 +51,7 @@ export function ToggleRow({ label, value, onChange, help, disabled = false }: {
 }
 
 /** Multi-select row. The state is spoken as checked/unchecked and also written as a word. */
-export function CheckRow({ label, detail, checked, onToggle, checkedWord = 'DONE', uncheckedWord = 'NOT DONE', disabled = false, accessibilityNote }: {
+export function CheckRow({ label, detail, checked, onToggle, checkedWord = t.common.done, uncheckedWord = t.common.notDone, disabled = false, accessibilityNote }: {
   label: string; detail?: string; checked: boolean; onToggle: () => void;
   /** Words beside the box. Pass null to rely on the box alone. */
   checkedWord?: string | null; uncheckedWord?: string | null;
@@ -59,7 +72,7 @@ export function CheckRow({ label, detail, checked, onToggle, checkedWord = 'DONE
       style={[styles.pick, { borderColor: checked ? p.accent : p.rule, backgroundColor: checked ? p.well : p.panel }]}
     >
       <View style={[styles.box, { borderColor: checked ? p.accent : disabled ? p.rule : p.muted, backgroundColor: checked ? p.accent : 'transparent' }]}>
-        <Text style={[styles.tick, { color: p.onAccent }]}>{checked ? '✓' : ''}</Text>
+        {checked ? <Icon name="check" size={18} color={p.onAccent} weight="bold" /> : null}
       </View>
       <View style={styles.pickText}>
         <Text style={[styles.pickLabel, { color: p.ink }]}>{label}</Text>
@@ -88,7 +101,7 @@ export function RadioRow({ label, detail, selected, onSelect }: { label: string;
         <Text style={[styles.pickLabel, { color: p.ink }]}>{label}</Text>
         {detail ? <Text style={[styles.pickDetail, { color: p.muted }]}>{detail}</Text> : null}
       </View>
-      {selected ? <Text style={[styles.pickState, { color: p.accent }]}>SELECTED</Text> : null}
+      {selected ? <Text style={[styles.pickState, { color: p.accent }]}>{t.common.selected}</Text> : null}
     </Pressable>
   );
 }
@@ -106,6 +119,7 @@ export function EmptyPanel({ title, children }: { title: string; children: React
 const styles = StyleSheet.create({
   tag: { flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderRadius: 2, overflow: 'hidden', alignSelf: 'flex-start' },
   tagBar: { width: 5, alignSelf: 'stretch' },
+  tagIcon: { justifyContent: 'center', paddingStart: 7 },
   tagText: { fontFamily: fonts.display, fontSize: 13, fontWeight: '800', letterSpacing: 1.2, paddingHorizontal: 7, paddingVertical: 3 },
   fieldGap: { marginBottom: space.l },
   row: { minHeight: MIN_TARGET + 8, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderTopWidth: StyleSheet.hairlineWidth, borderBottomWidth: StyleSheet.hairlineWidth, gap: space.m },
@@ -113,7 +127,6 @@ const styles = StyleSheet.create({
   help: { fontFamily: fonts.body, fontSize: 14, lineHeight: 20, marginTop: space.xs },
   pick: { minHeight: MIN_TARGET + 8, flexDirection: 'row', alignItems: 'center', gap: space.m, borderWidth: 1, borderRadius: 4, padding: space.m, marginBottom: space.s },
   box: { width: 26, height: 26, borderWidth: 2, borderRadius: 4, alignItems: 'center', justifyContent: 'center' },
-  tick: { fontSize: 16, fontWeight: '800', lineHeight: 20 },
   radio: { width: 26, height: 26, borderWidth: 2, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   radioDot: { width: 12, height: 12, borderRadius: 6 },
   pickText: { flex: 1 },

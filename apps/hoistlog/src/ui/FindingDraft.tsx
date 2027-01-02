@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { makeFinding, newId, PRIORITIES, PRIORITY_LABELS, type Priority } from '../domain';
+import { makeFinding, newId, PRIORITIES, type Priority } from '../domain';
+import { localizeError, t } from '../i18n';
 import { Button, Field, Choice, SectionLabel } from './components';
 import { ToggleRow } from './controls';
 import { fonts, MIN_TARGET, space, useHoistTheme } from './theme';
@@ -21,7 +22,7 @@ export function checkDraft(draft: Omit<FindingDraft, 'key'>): string | null {
     });
     return null;
   } catch (e: unknown) {
-    return e instanceof Error ? e.message : 'This finding is not valid.';
+    return e instanceof Error ? localizeError(e.message, t) : t.finding.draftNotValid;
   }
 }
 
@@ -44,25 +45,25 @@ export function FindingDrafts({ drafts, onChange }: { drafts: readonly FindingDr
 
   return (
     <View>
-      <SectionLabel>New findings</SectionLabel>
+      <SectionLabel>{t.finding.newFindings}</SectionLabel>
       {drafts.map((d) => (
         <View key={d.key} style={[styles.draft, { borderColor: p.rule, backgroundColor: p.panel }]}>
-          <View style={styles.draftText} accessible accessibilityLabel={`${PRIORITY_LABELS[d.priority]} priority finding${d.redTagged ? ', red-tagged or out of service as recorded' : ''}. ${d.description}`}>
-            <Text style={[styles.meta, { color: p.finding }]}>{PRIORITY_LABELS[d.priority].toUpperCase()}{d.redTagged ? ' · RED-TAGGED / OUT OF SERVICE (AS RECORDED)' : ''}</Text>
+          <View style={styles.draftText} accessible accessibilityLabel={t.finding.draftSpoken(t.priorities[d.priority], d.redTagged, d.description)}>
+            <Text style={[styles.meta, { color: p.finding }]}>{[t.priorities[d.priority].toUpperCase(), d.redTagged ? t.finding.redTaggedWords : ''].filter(Boolean).join(' · ')}</Text>
             <Text style={[styles.desc, { color: p.ink }]}>{d.description}</Text>
           </View>
-          <Pressable accessibilityRole="button" accessibilityLabel={`Remove finding: ${d.description}`}
+          <Pressable accessibilityRole="button" accessibilityLabel={t.finding.removeFinding(d.description)}
             onPress={() => onChange(drafts.filter((x) => x.key !== d.key))} style={styles.remove}>
-            <Text style={[styles.removeText, { color: p.overdue }]}>Remove</Text>
+            <Text style={[styles.removeText, { color: p.overdue }]}>{t.finding.removeAction}</Text>
           </Pressable>
         </View>
       ))}
-      <Field label="Finding" value={description} onChangeText={(t) => { setDescription(t); setError(null); }}
-        placeholder="What you found" error={error} multiline maxLength={500} />
-      <Choice label="Priority" options={PRIORITIES} labels={PRIORITY_LABELS} value={priority} onChange={setPriority} />
-      <ToggleRow label="Red-tagged / out of service" value={redTagged} onChange={setRedTagged}
-        help="Recorded as you describe it. HoistLog does not decide whether a unit is safe." />
-      <Button kind="quiet" label="Add this finding" onPress={add} />
+      <Field label={t.finding.fieldFinding} value={description} onChangeText={(text) => { setDescription(text); setError(null); }}
+        placeholder={t.finding.draftPlaceholder} error={error} multiline maxLength={500} />
+      <Choice label={t.finding.fieldPriority} options={PRIORITIES} labels={t.priorities} value={priority} onChange={setPriority} />
+      <ToggleRow label={t.finding.redTaggedToggle} value={redTagged} onChange={setRedTagged}
+        help={t.finding.redTaggedHelp} />
+      <Button kind="quiet" label={t.finding.addThisFinding} icon="add" onPress={add} />
     </View>
   );
 }

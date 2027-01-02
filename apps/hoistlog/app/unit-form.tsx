@@ -2,8 +2,9 @@ import { useState } from 'react';
 import { Alert } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { deleteUnit, saveUnit } from '../src/data/repository';
-import { makeUnit, newId, UNIT_TYPE_LABELS, UNIT_TYPES, type UnitType } from '../src/domain';
+import { makeUnit, newId, UNIT_TYPES, type UnitType } from '../src/domain';
 import { useRecords } from '../src/state/AppState';
+import { localizeError, t } from '../src/i18n';
 import { Banner, Body, Button, Choice, Field, Screen } from '../src/ui/components';
 import { hapticSuccess } from '../src/ui/haptics';
 
@@ -23,8 +24,8 @@ export default function UnitForm() {
   if (!building) {
     return (
       <Screen>
-        <Body>This building is no longer in your records.</Body>
-        <Button kind="quiet" label="Close" onPress={() => router.back()} />
+        <Body>{t.common.buildingGone}</Body>
+        <Button kind="quiet" label={t.common.close} icon="close" onPress={() => router.back()} />
       </Screen>
     );
   }
@@ -40,7 +41,7 @@ export default function UnitForm() {
       if (existing) router.back();
       else router.replace({ pathname: '/unit/[id]', params: { id: unit.id } });
     } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : 'This unit could not be saved.');
+      setError(e instanceof Error ? localizeError(e.message, t) : t.unit.saveFailed);
     } finally {
       setSaving(false);
     }
@@ -48,22 +49,22 @@ export default function UnitForm() {
 
   const remove = () => {
     if (!existing) return;
-    const t = tasks.filter((x) => x.unitId === existing.id).length;
-    const v = visits.filter((x) => x.unitId === existing.id).length;
-    const f = findings.filter((x) => x.unitId === existing.id).length;
+    const taskCount = tasks.filter((x) => x.unitId === existing.id).length;
+    const visitCount = visits.filter((x) => x.unitId === existing.id).length;
+    const findingCount = findings.filter((x) => x.unitId === existing.id).length;
     Alert.alert(
-      `Delete ${existing.designation}?`,
-      `This also removes its ${t} ${t === 1 ? 'task' : 'tasks'}, ${v} ${v === 1 ? 'visit' : 'visits'} and ${f} ${f === 1 ? 'finding' : 'findings'}. This cannot be undone.`,
+      t.unit.deleteTitle(existing.designation),
+      t.unit.deleteBody(taskCount, visitCount, findingCount),
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: t.common.cancel, style: 'cancel' },
         {
-          text: 'Delete unit', style: 'destructive', onPress: async () => {
+          text: t.unit.deleteAction, style: 'destructive', onPress: async () => {
             try {
               await deleteUnit(existing.id);
               await refresh();
               router.dismissAll();
             } catch (e: unknown) {
-              setError(e instanceof Error ? e.message : 'This unit could not be deleted.');
+              setError(e instanceof Error ? localizeError(e.message, t) : t.unit.deleteFailed);
             }
           },
         },
@@ -72,15 +73,15 @@ export default function UnitForm() {
   };
 
   return (
-    <Screen footer={<Button label={existing ? 'Save changes' : 'Save unit'} onPress={save} disabled={saving} />}>
+    <Screen footer={<Button label={existing ? t.common.saveChanges : t.unit.saveUnit} icon="save" onPress={save} disabled={saving} />}>
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
       <Body muted>{building.name}</Body>
-      <Field label="Unit designation" value={designation} onChangeText={setDesignation} placeholder="Car 1, Freight A, Escalator N" maxLength={60} autoFocus={!existing} />
-      <Choice label="Type" options={UNIT_TYPES} labels={UNIT_TYPE_LABELS} value={type} onChange={setType} />
-      <Field label="State or registry number" value={registry} onChangeText={setRegistry} placeholder="As shown on the unit, optional" maxLength={60} autoCapitalize="characters" />
-      <Field label="Capacity" value={capacity} onChangeText={setCapacity} placeholder="For example 2500 lb, optional" maxLength={60} />
-      <Field label="Floors served" value={floors} onChangeText={setFloors} placeholder="For example L to 6, optional" maxLength={60} />
-      {existing ? <Button kind="danger" label="Delete this unit" onPress={remove} /> : null}
+      <Field label={t.unit.fieldDesignation} value={designation} onChangeText={setDesignation} placeholder={t.unit.designationPlaceholder} maxLength={60} autoFocus={!existing} />
+      <Choice label={t.unit.fieldType} options={UNIT_TYPES} labels={t.unitTypes} value={type} onChange={setType} />
+      <Field label={t.unit.fieldRegistry} value={registry} onChangeText={setRegistry} placeholder={t.unit.registryPlaceholder} maxLength={60} autoCapitalize="characters" />
+      <Field label={t.unit.fieldCapacity} value={capacity} onChangeText={setCapacity} placeholder={t.unit.capacityPlaceholder} maxLength={60} />
+      <Field label={t.unit.fieldFloors} value={floors} onChangeText={setFloors} placeholder={t.unit.floorsPlaceholder} maxLength={60} />
+      {existing ? <Button kind="danger" label={t.unit.deleteThis} icon="delete" onPress={remove} /> : null}
     </Screen>
   );
 }

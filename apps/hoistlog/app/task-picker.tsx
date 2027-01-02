@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
 import { saveTasks } from '../src/data/repository';
-import { dateKey, daysBetween, intervalText, makeTask, newId } from '../src/domain';
+import { dateKey, daysBetween, makeTask, newId } from '../src/domain';
 import { useRecords } from '../src/state/AppState';
+import { localizeError, t } from '../src/i18n';
 import { Banner, Body, Button, DateField, Screen } from '../src/ui/components';
 import { CheckRow } from '../src/ui/controls';
 import { hapticSuccess } from '../src/ui/haptics';
@@ -20,57 +21,57 @@ export default function TaskPicker() {
   if (!unit) {
     return (
       <Screen>
-        <Body>This unit is no longer in your records.</Body>
-        <Button kind="quiet" label="Close" onPress={() => router.back()} />
+        <Body>{t.common.unitGone}</Body>
+        <Button kind="quiet" label={t.common.close} icon="close" onPress={() => router.back()} />
       </Screen>
     );
   }
 
-  const has = new Set(tasks.filter((t) => t.unitId === unit.id).map((t) => t.name.toLowerCase()));
+  const has = new Set(tasks.filter((task) => task.unitId === unit.id).map((task) => task.name.toLowerCase()));
   const toggle = (id: string) => setPicked((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id]));
 
   const save = async () => {
     setError(null);
-    if (picked.length === 0) { setError('Choose at least one task.'); return; }
-    if (lastDone && daysBetween(today, lastDone) > 0) { setError('The last-done date cannot be in the future.'); return; }
+    if (picked.length === 0) { setError(t.tasks.chooseOneTask); return; }
+    if (lastDone && daysBetween(today, lastDone) > 0) { setError(t.tasks.lastDoneFuture); return; }
     try {
       setSaving(true);
-      const chosen = templates.filter((t) => picked.includes(t.id));
-      await saveTasks(chosen.map((t) => makeTask({ id: newId('task'), unitId: unit.id, name: t.name, intervalMonths: t.intervalMonths, lastDone })));
+      const chosen = templates.filter((tpl) => picked.includes(tpl.id));
+      await saveTasks(chosen.map((tpl) => makeTask({ id: newId('task'), unitId: unit.id, name: tpl.name, intervalMonths: tpl.intervalMonths, lastDone })));
       hapticSuccess();
       await refresh();
       router.back();
     } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : 'These tasks could not be saved.');
+      setError(e instanceof Error ? localizeError(e.message, t) : t.tasks.pickerSaveFailed);
     } finally {
       setSaving(false);
     }
   };
 
   return (
-    <Screen footer={<Button label={picked.length ? `Add ${picked.length} ${picked.length === 1 ? 'task' : 'tasks'}` : 'Add tasks'} onPress={save} disabled={saving} />}>
+    <Screen footer={<Button label={t.tasks.addTasksLabel(picked.length)} icon="add" onPress={save} disabled={saving} />}>
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
-      <Body muted>{`${unit.designation}. Intervals come from your templates and can be edited on each task afterwards.`}</Body>
+      <Body muted>{t.tasks.pickerIntro(unit.designation)}</Body>
       {templates.length === 0 ? (
-        <Banner text="Your template list is empty. Add templates in Settings, or add a custom task to this unit." />
-      ) : templates.map((t) => {
-        const onUnit = has.has(t.name.toLowerCase());
+        <Banner text={t.tasks.templatesEmpty} />
+      ) : templates.map((tpl) => {
+        const onUnit = has.has(tpl.name.toLowerCase());
         return (
           <CheckRow
-            key={t.id}
-            label={t.name}
-            detail={intervalText(t.intervalMonths)}
-            checked={picked.includes(t.id)}
-            onToggle={() => toggle(t.id)}
+            key={tpl.id}
+            label={tpl.name}
+            detail={t.intervalText(tpl.intervalMonths)}
+            checked={picked.includes(tpl.id)}
+            onToggle={() => toggle(tpl.id)}
             disabled={onUnit}
             checkedWord={null}
-            uncheckedWord={onUnit ? 'ON UNIT' : null}
-            accessibilityNote={onUnit ? 'Already on this unit' : undefined}
+            uncheckedWord={onUnit ? t.tasks.onUnitWord : null}
+            accessibilityNote={onUnit ? t.tasks.alreadyOnUnit : undefined}
           />
         );
       })}
-      <DateField label="Last done (optional, applied to all)" value={lastDone} onChange={setLastDone} optional maximumDate={new Date()}
-        help="Leave blank if unknown. Tasks with no date show as NO DATE until a visit completes them." />
+      <DateField label={t.tasks.fieldLastDoneAll} value={lastDone} onChange={setLastDone} optional maximumDate={new Date()}
+        help={t.tasks.lastDoneAllHelp} />
     </Screen>
   );
 }

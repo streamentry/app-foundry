@@ -6,6 +6,7 @@ import {
 import {
   dateKey, findingsToCSV, makeBackup, parseBackup, tasksToCSV, visitsToCSV, type Backup, type Records,
 } from '../domain';
+import { t } from '../i18n';
 
 const MAX_BACKUP_BYTES = 20 * 1024 * 1024;
 
@@ -29,25 +30,25 @@ const stamp = (): string => new Date().toISOString().slice(0, 10);
 /** User-initiated only: nothing leaves the device unless the mechanic picks a destination. */
 export async function shareVisitLog(): Promise<number> {
   const r = await loadAll();
-  await shareFile(`hoistlog-visits-${stamp()}.csv`, 'text/csv', visitsToCSV(r.buildings, r.units, r.visits, r.findings), 'Export visit log');
+  await shareFile(`hoistlog-visits-${stamp()}.csv`, 'text/csv', visitsToCSV(r.buildings, r.units, r.visits, r.findings), t.sharing.exportVisits);
   return r.visits.length;
 }
 
 export async function shareTaskStatus(): Promise<number> {
   const r = await loadAll();
-  await shareFile(`hoistlog-tasks-${stamp()}.csv`, 'text/csv', tasksToCSV(r.buildings, r.units, r.tasks, dateKey(new Date())), 'Export task status');
+  await shareFile(`hoistlog-tasks-${stamp()}.csv`, 'text/csv', tasksToCSV(r.buildings, r.units, r.tasks, dateKey(new Date())), t.sharing.exportTasks);
   return r.tasks.length;
 }
 
 export async function shareFindings(): Promise<number> {
   const r = await loadAll();
-  await shareFile(`hoistlog-findings-${stamp()}.csv`, 'text/csv', findingsToCSV(r.buildings, r.units, r.findings), 'Export findings');
+  await shareFile(`hoistlog-findings-${stamp()}.csv`, 'text/csv', findingsToCSV(r.buildings, r.units, r.findings), t.sharing.exportFindings);
   return r.findings.length;
 }
 
 export async function shareBackup(): Promise<void> {
   const json = JSON.stringify(makeBackup(await loadAll(), new Date()), null, 2);
-  await shareFile(`hoistlog-backup-${stamp()}.json`, 'application/json', json, 'Save HoistLog backup');
+  await shareFile(`hoistlog-backup-${stamp()}.json`, 'application/json', json, t.sharing.saveBackup);
 }
 
 /** Opens the system picker and validates the whole file. Returns null if the user cancels. */

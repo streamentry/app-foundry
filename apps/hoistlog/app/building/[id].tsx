@@ -1,9 +1,9 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
-import { describeCounts, sortFindings, sortVisits, summarizeBuilding } from '../../src/domain';
+import { sortFindings, sortVisits, summarizeBuilding } from '../../src/domain';
 import { useRecords } from '../../src/state/AppState';
-import { Banner, Body, Button, HeaderLink, PanelHeader, Screen, SectionLabel } from '../../src/ui/components';
-import { EmptyPanel } from '../../src/ui/controls';
+import { t } from '../../src/i18n';
+import { Banner, Body, Button, EmptyState, IconButton, PanelHeader, Screen, SectionLabel } from '../../src/ui/components';
 import { FindingRow, VisitRow } from '../../src/ui/Rows';
 import { ShaftStack } from '../../src/ui/ShaftStack';
 import { space, useHoistTheme } from '../../src/ui/theme';
@@ -17,15 +17,15 @@ export default function BuildingScreen() {
   if (!building) {
     return (
       <Screen>
-        <Body>This building is no longer in your records.</Body>
-        <Button kind="quiet" label="Back to route" onPress={() => router.dismissAll()} />
+        <Body>{t.common.buildingGone}</Body>
+        <Button kind="quiet" label={t.common.backToRoute} icon="chevronLeft" onPress={() => router.dismissAll()} />
       </Screen>
     );
   }
 
   const own = findings.filter((f) => f.buildingId === building.id);
   const summary = summarizeBuilding(building, units, tasks, own, today);
-  const unitName = (unitId: string) => units.find((u) => u.id === unitId)?.designation ?? 'Unit';
+  const unitName = (unitId: string) => units.find((u) => u.id === unitId)?.designation ?? t.common.unitWord;
   const recent = sortVisits(visits.filter((v) => v.buildingId === building.id)).slice(0, 8);
 
   return (
@@ -33,39 +33,37 @@ export default function BuildingScreen() {
       footer={
         <>
           {summary.units.length > 0 ? (
-            <Button label="Log visit" onPress={() => router.push({ pathname: '/visit-form', params: { buildingId: building.id } })} />
+            <Button label={t.common.logVisit} icon="wrench" onPress={() => router.push({ pathname: '/visit-form', params: { buildingId: building.id } })} />
           ) : null}
-          <Button kind={summary.units.length > 0 ? 'quiet' : 'primary'} label="Add a unit"
+          <Button kind={summary.units.length > 0 ? 'quiet' : 'primary'} label={t.building.addUnit} icon="add"
             onPress={() => router.push({ pathname: '/unit-form', params: { buildingId: building.id } })} />
         </>
       }
     >
       <Stack.Screen options={{
         title: '',
-        headerRight: () => <HeaderLink label="Edit" accessibilityLabel={`Edit ${building.name}`} onPress={() => router.push({ pathname: '/building-form', params: { id: building.id } })} />,
+        headerRight: () => <IconButton icon="edit" label={t.common.editNamed(building.name)} onPress={() => router.push({ pathname: '/building-form', params: { id: building.id } })} />,
       }} />
-      <PanelHeader reference={describeCounts(summary.counts, summary.units.length).toUpperCase()} title={building.name} note={building.address || undefined} />
-      {building.accessNotes ? <Banner text={`Access: ${building.accessNotes}`} /> : null}
+      <PanelHeader reference={t.describeCounts(summary.counts, summary.units.length).toUpperCase()} title={building.name} note={building.address || undefined} />
+      {building.accessNotes ? <Banner text={t.building.accessLine(building.accessNotes)} /> : null}
 
-      <SectionLabel>Units</SectionLabel>
+      <SectionLabel>{t.building.sectionUnits}</SectionLabel>
       {summary.units.length === 0 ? (
-        <EmptyPanel title="Add the first unit.">
-          <Body muted>Add each elevator or escalator in this building, then give it tasks from your templates.</Body>
-        </EmptyPanel>
+        <EmptyState icon="stairs" title={t.building.emptyUnitsTitle} hint={t.building.emptyUnitsHint} />
       ) : (
         <ShaftStack units={summary.units} today={today}
           onOpenUnit={(unitId) => router.push({ pathname: '/unit/[id]', params: { id: unitId } })} />
       )}
 
-      <SectionLabel>Findings</SectionLabel>
-      {own.length === 0 ? <Body muted>No findings recorded for this building.</Body> : (
+      <SectionLabel>{t.building.sectionFindings}</SectionLabel>
+      {own.length === 0 ? <Body muted>{t.building.noFindings}</Body> : (
         <View style={[styles.table, { borderColor: p.rule }]}>
           {sortFindings(own).map((f) => <FindingRow key={f.id} finding={f} unitName={unitName(f.unitId)} />)}
         </View>
       )}
 
-      <SectionLabel>Recent visits</SectionLabel>
-      {recent.length === 0 ? <Body muted>No visits logged yet.</Body> : (
+      <SectionLabel>{t.building.sectionRecentVisits}</SectionLabel>
+      {recent.length === 0 ? <Body muted>{t.building.noVisits}</Body> : (
         <View style={[styles.table, { borderColor: p.rule }]}>
           {recent.map((v) => <VisitRow key={v.id} visit={v} unitName={unitName(v.unitId)} />)}
         </View>

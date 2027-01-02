@@ -49,19 +49,34 @@ sans body. Counts and dates use tabular digits.
 **Shape / spacing / density:** Shaft columns are 88pt wide with 4pt corners. Task cells are 44pt tall and stacked.
 The stack scrolls horizontally when there are more than 3 units on a phone.
 
-**Art direction, image roles, and sources:** None. The icon is an original shaft with car and up/down chevrons (SVG
-in-repo).
+**Art direction, image roles, and sources:** None in the app. The icon is an original shaft with car and up/down
+chevrons (SVG in-repo). App Store banners (2027-01-02): the hoistway stack as four lit shafts on concrete (header) and
+the icon as a brass-and-green object (search), made with Codex image_gen; see `docs/improvements/art-log.md`.
+
+**Icons (2027-01-02):** `@foundry/icons` only. Semibold 20pt symbols in the button's own colour on every button
+(Log visit = wrench, Add = add, Save = save, CSV = export table); Settings and Edit are icon-only buttons with spoken
+labels; status tags carry overdue / soon / ok / calendar before the word; check boxes draw the `check` symbol. Building
+rows lead with a `business` symbol and end with a chevron. Shaft cells stay text-only so the 88pt columns keep their
+words. No text glyphs as icons.
 
 **Motion and reduced-motion equivalent:** Native only, plus a light haptic on task toggle.
 
-**First run, empty, loading, success, offline, error and recovery states:** "Add your first building". A unit with no
-tasks says "Add tasks from templates".
+**First run, empty, loading, success, offline, error and recovery states:** Designed empty states (44pt accent symbol,
+one-line title, one-line hint): first run "Add your first building" (business), a building without units "Add the
+first unit" (stairs), a unit without tasks "Add tasks from templates" (checklist).
+
+**Log visit speed (2027-01-02):** when the chosen unit has overdue or due-this-month tasks that are not ticked, a quiet
+"Pick due tasks" button ticks exactly those (never OK or no-date tasks, never by default); each stays untickable.
+Saving a visit is the completion event for the native review request (`@foundry/review-request`: three completions on
+three local days, asked on the route after the save, at most once per version and 120 days).
 
 **Platform differences and native components:** Native stack, modal sheets, the OS date picker, multi-select lists,
 `Alert` and local notifications.
 
-**Localization / RTL / dynamic-type checks:** The shaft stack reverses order in RTL. Large text switches the stack to
-a list layout.
+**Localization / RTL / dynamic-type checks:** 34 in-app languages (2027-01-02) from the typed table in `src/i18n/`
+(gridwell/drytrace pattern), chosen from the device language at launch. Unit codes (TRC, HYD, MRL, LULA…), dates
+(YYYY-MM-DD), user text, CSV headers and contents, and starter template names (stored data) stay as they are. The shaft
+stack reverses order in RTL. Large text switches the stack to a list layout.
 
 **Usability targets:** A mechanic logs a visit completing 3 tasks with 1 finding in under 60 seconds. The route
 ordering matches a hand-checked due list.

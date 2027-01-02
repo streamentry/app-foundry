@@ -1,5 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { describeCounts, taskState, type BuildingSummary } from '../domain';
+import { Icon } from '@foundry/icons';
+import { taskState, type BuildingSummary } from '../domain';
+import { t } from '../i18n';
 import { fonts, MIN_TARGET, space, statusColor, useHoistTheme } from './theme';
 
 /** Tiny decorative shaft glyph per unit; the counts line next to it carries the real information in words. */
@@ -22,16 +24,17 @@ function MiniStack({ summary, today }: { summary: BuildingSummary; today: string
 export function BuildingPanel({ summary, today, onPress }: { summary: BuildingSummary; today: string; onPress: () => void }) {
   const { p } = useHoistTheme();
   const { building, units, counts } = summary;
-  const line = describeCounts(counts, units.length);
-  const unitWord = `${units.length} ${units.length === 1 ? 'unit' : 'units'}`;
+  const line = t.describeCounts(counts, units.length);
+  const unitWord = t.unitCount(units.length);
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${building.name}. ${unitWord}. ${line}.`}
-      accessibilityHint="Opens the building"
+      accessibilityLabel={t.panels.buildingSpoken(building.name, unitWord, line)}
+      accessibilityHint={t.route.opensBuilding}
       onPress={onPress}
       style={({ pressed }) => [styles.panel, { backgroundColor: p.panel, borderColor: pressed ? p.accent : p.rule }]}
     >
+      <Icon name="business" size={22} color={p.accent} />
       <View style={styles.text} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
         <Text style={[styles.name, { color: p.ink }]}>{building.name}</Text>
         {building.address ? <Text style={[styles.address, { color: p.muted }]} numberOfLines={1}>{building.address}</Text> : null}
@@ -39,6 +42,7 @@ export function BuildingPanel({ summary, today, onPress }: { summary: BuildingSu
         <Text style={[styles.units, { color: p.muted }]}>{unitWord.toUpperCase()}</Text>
       </View>
       <MiniStack summary={summary} today={today} />
+      <Icon name="chevronRight" size={18} color={p.muted} />
     </Pressable>
   );
 }

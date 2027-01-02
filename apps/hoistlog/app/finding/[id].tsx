@@ -3,9 +3,10 @@ import { Alert } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { deleteFinding, saveFinding } from '../../src/data/repository';
 import {
-  closeFinding, dateKey, daysBetween, isOpen, makeFinding, PRIORITIES, PRIORITY_LABELS, type Priority,
+  closeFinding, dateKey, daysBetween, isOpen, makeFinding, PRIORITIES, type Priority,
 } from '../../src/domain';
 import { useRecords } from '../../src/state/AppState';
+import { localizeError, t } from '../../src/i18n';
 import { Banner, Body, Button, Choice, DateField, Field, Screen, SectionLabel } from '../../src/ui/components';
 import { ToggleRow } from '../../src/ui/controls';
 import { hapticSuccess } from '../../src/ui/haptics';
@@ -25,8 +26,8 @@ export default function FindingScreen() {
   if (!finding) {
     return (
       <Screen>
-        <Body>This finding is no longer in your records.</Body>
-        <Button kind="quiet" label="Close" onPress={() => router.back()} />
+        <Body>{t.common.findingGone}</Body>
+        <Button kind="quiet" label={t.common.close} icon="close" onPress={() => router.back()} />
       </Screen>
     );
   }
@@ -34,6 +35,7 @@ export default function FindingScreen() {
   const open = isOpen(finding);
   const unit = units.find((u) => u.id === finding.unitId);
   const building = buildings.find((b) => b.id === finding.buildingId);
+  const place = t.finding.place(building?.name ?? t.common.buildingWord, unit?.designation ?? t.common.unitWord);
 
   const commit = async (next: () => ReturnType<typeof makeFinding>) => {
     setError(null);
@@ -44,7 +46,7 @@ export default function FindingScreen() {
       await refresh();
       router.back();
     } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : 'This finding could not be saved.');
+      setError(e instanceof Error ? localizeError(e.message, t) : t.finding.saveFailed);
     } finally {
       setSaving(false);
     }
@@ -52,21 +54,21 @@ export default function FindingScreen() {
 
   const saveEdits = () => commit(() => makeFinding({ ...finding, description, priority, redTagged }));
   const close = () => {
-    if (!closedOn) { setError('Choose the date it was closed.'); return; }
-    if (daysBetween(dateKey(new Date()), closedOn) > 0) { setError('The close date cannot be in the future.'); return; }
+    if (!closedOn) { setError(t.finding.chooseCloseDate); return; }
+    if (daysBetween(dateKey(new Date()), closedOn) > 0) { setError(t.finding.closeDateFuture); return; }
     return commit(() => closeFinding(makeFinding({ ...finding, description, priority, redTagged }), closedOn, resolution));
   };
 
-  const remove = () => Alert.alert('Delete this finding?', 'It is removed from the history as well. This cannot be undone.', [
-    { text: 'Cancel', style: 'cancel' },
+  const remove = () => Alert.alert(t.finding.deleteTitle, t.finding.deleteBody, [
+    { text: t.common.cancel, style: 'cancel' },
     {
-      text: 'Delete finding', style: 'destructive', onPress: async () => {
+      text: t.finding.deleteAction, style: 'destructive', onPress: async () => {
         try {
           await deleteFinding(finding.id);
           await refresh();
           router.back();
         } catch (e: unknown) {
-          setError(e instanceof Error ? e.message : 'This finding could not be deleted.');
+          setError(e instanceof Error ? localizeError(e.message, t) : t.finding.deleteFailed);
         }
       },
     },
@@ -75,31 +77,31 @@ export default function FindingScreen() {
   if (!open) {
     return (
       <Screen>
-        <Body muted>{`${building?.name ?? 'Building'} · ${unit?.designation ?? 'Unit'}`}</Body>
-        <Banner text={`CLOSED ${finding.closedOn}. Closed findings stay in the history.`} />
-        <SectionLabel>Finding</SectionLabel>
+        <Body muted>{place}</Body>
+        <Banner text={t.finding.closedBanner(finding.closedOn ?? '')} />
+        <SectionLabel>{t.finding.sectionFinding}</SectionLabel>
         <Body>{finding.description}</Body>
-        <Body muted>{`${PRIORITY_LABELS[finding.priority]} priority · opened ${finding.openedOn}${finding.redTagged ? ' · red-tagged / out of service (as recorded)' : ''}`}</Body>
-        <SectionLabel>Resolution</SectionLabel>
+        <Body muted>{t.finding.closedMeta(t.priorities[finding.priority], finding.openedOn, finding.redTagged)}</Body>
+        <SectionLabel>{t.finding.sectionResolution}</SectionLabel>
         <Body>{finding.resolution}</Body>
-        <Button kind="danger" label="Delete this finding" onPress={remove} />
+        <Button kind="danger" label={t.finding.deleteThis} icon="delete" onPress={remove} />
       </Screen>
     );
   }
 
   return (
-    <Screen footer={<Button label="Save changes" onPress={saveEdits} disabled={saving} />}>
+    <Screen footer={<Button label={t.common.saveChanges} icon="save" onPress={saveEdits} disabled={saving} />}>
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
-      <Body muted>{`${building?.name ?? 'Building'} · ${unit?.designation ?? 'Unit'} · OPEN since ${finding.openedOn}`}</Body>
-      <Field label="Finding" value={description} onChangeText={setDescription} multiline maxLength={500} />
-      <Choice label="Priority" options={PRIORITIES} labels={PRIORITY_LABELS} value={priority} onChange={setPriority} />
-      <ToggleRow label="Red-tagged / out of service" value={redTagged} onChange={setRedTagged}
-        help="Recorded as you describe it. HoistLog does not decide whether a unit is safe." />
-      <SectionLabel>Close this finding</SectionLabel>
-      <DateField label="Closed on" value={closedOn} onChange={setClosedOn} maximumDate={new Date()} />
-      <Field label="Resolution" value={resolution} onChangeText={setResolution} placeholder="What was done to resolve it" multiline maxLength={500} />
-      <Button kind="quiet" label="Close finding" hint="Keeps it in history with the date and resolution" onPress={close} disabled={saving} />
-      <Button kind="danger" label="Delete this finding" onPress={remove} />
+      <Body muted>{t.finding.openLine(building?.name ?? t.common.buildingWord, unit?.designation ?? t.common.unitWord, finding.openedOn)}</Body>
+      <Field label={t.finding.fieldFinding} value={description} onChangeText={setDescription} multiline maxLength={500} />
+      <Choice label={t.finding.fieldPriority} options={PRIORITIES} labels={t.priorities} value={priority} onChange={setPriority} />
+      <ToggleRow label={t.finding.redTaggedToggle} value={redTagged} onChange={setRedTagged}
+        help={t.finding.redTaggedHelp} />
+      <SectionLabel>{t.finding.sectionClose}</SectionLabel>
+      <DateField label={t.finding.fieldClosedOn} value={closedOn} onChange={setClosedOn} maximumDate={new Date()} />
+      <Field label={t.finding.fieldResolution} value={resolution} onChangeText={setResolution} placeholder={t.finding.resolutionPlaceholder} multiline maxLength={500} />
+      <Button kind="quiet" label={t.finding.closeFinding} icon="done" hint={t.finding.closeFindingHint} onPress={close} disabled={saving} />
+      <Button kind="danger" label={t.finding.deleteThis} icon="delete" onPress={remove} />
     </Screen>
   );
 }
