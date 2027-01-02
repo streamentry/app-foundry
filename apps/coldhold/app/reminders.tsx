@@ -13,12 +13,14 @@ import { Banner, Button, SectionLabel } from '../src/ui/components';
 import { TimeField } from '../src/ui/forms';
 import { Group, GroupBody, Row, SwitchRow } from '../src/ui/rows';
 import { Screen } from '../src/ui/Screen';
+import { useCount } from '../src/ui/useCount.ts';
 
 type Toggle = 'checks' | 'followUps' | 'weekly';
 
 /** Every reminder ColdHold can send, each with its own switch, and the hours it may use. */
 export default function Reminders() {
   const { reminders, setReminders } = useHold();
+  const count = useCount();
   const [recent, setRecent] = useState<readonly Reading[]>([]);
   const [denied, setDenied] = useState(false);
   const [rechecks, setRechecks] = useState(0);
@@ -35,6 +37,7 @@ export default function Reminders() {
     if (on && !(await askForNotifications().catch(() => false))) { setDenied(true); return; }
     setDenied(false);
     await setReminders({ ...reminders, [key]: on });
+    if (on) count('reminders_on');
   };
   const followUps = reminders.followUps || reminders.weekly;
   return (

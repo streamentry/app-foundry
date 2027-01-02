@@ -76,7 +76,7 @@ test('the app list covers the workspaces', () => {
   // appDirs() finds apps by app.json. An app without one would skip every check below.
   for (const base of ['apps', 'apps/ideas']) {
     for (const name of readdirSync(join(root, base))) {
-      const dir = join(base, name);
+      const dir = `${base}/${name}`;
       if (existsSync(join(root, dir, 'package.json'))) assert.ok(APPS.includes(dir), `${dir} needs an app.json`);
     }
   }

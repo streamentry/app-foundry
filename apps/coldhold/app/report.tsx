@@ -11,6 +11,7 @@ import { Choice, DateField, Field } from '../src/ui/forms';
 import { Group, GroupBody, Row } from '../src/ui/rows';
 import { Screen } from '../src/ui/Screen';
 import { space } from '../src/ui/theme.ts';
+import { useCount } from '../src/ui/useCount.ts';
 import { useRunner } from '../src/ui/useRunner.ts';
 
 type Preset = '1' | '7' | '30' | 'custom';
@@ -35,12 +36,14 @@ export default function Report() {
   const [custom, setCustom] = useState({ from: addDays(today, -6), to: today });
   const [name, setName] = useState(kitchen);
   const { busy, message, setMessage, run } = useRunner();
+  const count = useCount();
   const range = preset === 'custom' ? custom : { from: addDays(today, 1 - Number(preset)), to: today };
   const valid = range.from <= range.to;
   const counts = useCounts(range.from, range.to);
   const make = (task: () => Promise<void>) => () => void run(async () => {
     if (name.trim() !== kitchen) await setKitchen(name);
     await task();
+    count('log_shared');
     return null;
   });
   const now = new Date();

@@ -21,6 +21,14 @@ or tables are embedded.
 - Target price hypothesis for a human to test after months of store analytics: **$29.99/month**. This is an
   **unvalidated** hypothesis; listing prices are not evidence of revenue.
 
+## What is counted
+
+Besides app opens and sessions, ColdHold counts five steps of a first visit as `feature_used` (`src/usage.ts`):
+`unit_added`, `reading_saved`, `round_done`, `log_shared` and `reminders_on`. A count is a constant name and nothing
+about the kitchen, and the Settings switch turns it off with the rest. Read where a first visit stops with the
+telemetry connector: `app_funnel` from `first_open` to `feature_used:unit_added`, `feature_used:reading_saved` and on.
+A build made before this count sends none of them.
+
 ## Data model (`src/domain/`)
 
 - **Temperatures** are stored in tenths of °C (`temperature.ts`). What is typed in °C is a whole number of tenths; what

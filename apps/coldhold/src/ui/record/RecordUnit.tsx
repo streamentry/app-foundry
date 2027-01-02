@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { router, Stack } from 'expo-router';
 import { Icon } from '@foundry/icons';
@@ -16,6 +16,7 @@ import { InitialsBar } from './InitialsBar';
 import { RecheckPrompt } from './RecheckPrompt';
 import { useRecordForm } from './useRecordForm.ts';
 import { Text } from '../Text';
+import { useCount } from '../useCount.ts';
 
 export interface RoundPosition { readonly index: number; readonly total: number }
 
@@ -103,6 +104,10 @@ export function RecordUnit({ unit, round, params, onNext }: {
 /** Shown once every unit in a round has been read or skipped. */
 export function RoundDone({ readings }: { readings: readonly Reading[] }) {
   const { p } = useHoldTheme();
+  const count = useCount();
+  const recorded = readings.length > 0;
+  // A round in which every unit was skipped is not counted as done.
+  useEffect(() => { if (recorded) count('round_done'); }, [recorded, count]);
   const out = readings.filter((r) => isOut(r.status)).length;
   return (
     <>

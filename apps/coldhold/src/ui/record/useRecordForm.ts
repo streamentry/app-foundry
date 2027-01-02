@@ -9,11 +9,13 @@ import { errorText } from '../../i18n';
 import { cancelRecheckFor } from '../../services/reminders.ts';
 import { useHold } from '../../state/AppState';
 import { hapticSuccess } from '../haptics.ts';
+import { useCount } from '../useCount.ts';
 import { useInitials } from './useInitials.ts';
 
 /** State and save logic of the record sheet. The corrective-action rule is enforced by buildReading, not just the button. */
 export function useRecordForm(unit: HoldUnit, params: { readonly c?: RouteParam; readonly action?: RouteParam }) {
   const { latest, actions, scale, refresh } = useHold();
+  const count = useCount();
   // The reading being rechecked is fixed when the sheet opens, so a refresh cannot swap it mid-entry.
   const [last] = useState<Reading | null>(() => latest.get(unit.id) ?? null);
   const [prefill] = useState(() => prefillRecord(params, scale));
@@ -39,6 +41,7 @@ export function useRecordForm(unit: HoldUnit, params: { readonly c?: RouteParam;
       const action = actions.find((a) => a.id === actionId)?.label ?? '';
       const reading = buildReading({ id: newId('rd'), unit, tenths, initials: initials.value, now: Date.now(), action, note, recheckOf });
       await saveReading(reading);
+      count('reading_saved');
       await initials.remember(reading.initials);
       if (recheckOf) await cancelRecheckFor(recheckOf);
       hapticSuccess();

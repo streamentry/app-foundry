@@ -12,6 +12,7 @@ import { AppStateProvider } from '../src/state/AppState';
 import { IconButton } from '../src/ui/components';
 import { DARK, LIGHT, type HoldPalette } from '../src/ui/palette.ts';
 import { fonts, useHoldTheme } from '../src/ui/theme.ts';
+import { APP_EVENTS } from '../src/usage.ts';
 
 const CloseButton = () => <IconButton testID="close-sheet" icon="close" tone="muted" label={t('common.close')} onPress={() => router.back()} />;
 
@@ -46,7 +47,7 @@ export default function RootLayout() {
   useDemoRoute();
   useNotificationRoute();
   return (
-    <TelemetryProvider>
+    <TelemetryProvider events={APP_EVENTS}>
       <AppStateProvider>
         <ThemeProvider value={dark ? NAVIGATOR.dark : NAVIGATOR.light}>
           <Stack
